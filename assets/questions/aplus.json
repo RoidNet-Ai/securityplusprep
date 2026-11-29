@@ -1435,6 +1435,356 @@
    "answer": 0,
    "explanation": "Carrier aggregation bonds multiple LTE/5G bands so the phone downloads over several carriers at once.",
    "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-106",
+   "q": "You are terminating a Cat6 jack using the T568B standard. Which pair lands on pins 1 and 2?",
+   "choices": [
+    "Green pair",
+    "Orange pair",
+    "Blue pair",
+    "Brown pair"
+   ],
+   "answer": 1,
+   "explanation": "T568B places the orange pair on pins 1-2 and the green pair on pins 3-6, with blue on 4-5 and brown on 7-8. T568A swaps the orange and green pairs.",
+   "source": "CompTIA A+ 220-1101 objective 2.2 (cable standards: T568A/T568B)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-107",
+   "q": "Which tool seats individual wires into a 110 or 66 block or a keystone jack?",
+   "choices": [
+    "A crimper",
+    "A cable certifier",
+    "A punchdown tool",
+    "A tone generator"
+   ],
+   "answer": 2,
+   "explanation": "A punchdown tool pushes each conductor into the insulation-displacement contacts and trims the excess in one press. A crimper attaches RJ-45 plugs; it cannot terminate jacks or blocks.",
+   "source": "CompTIA A+ 220-1101 objective 2.7 (network tools)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-108",
+   "q": "A wall of unlabeled cables runs to a patch panel and you must find which jack a specific cable serves. Which tool pair does this?",
+   "choices": [
+    "Multimeter and loopback plug",
+    "Cable certifier and TDR",
+    "Crimper and wire stripper",
+    "Tone generator and probe"
+   ],
+   "answer": 3,
+   "explanation": "The tone generator puts an audible signal on the cable; the inductive probe sounds when held near the matching conductor, tracing it without disconnecting anything.",
+   "source": "CompTIA A+ 220-1101 objective 2.7 (network tools)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-109",
+   "q": "Why must cable run through a building's air-handling spaces be plenum-rated?",
+   "choices": [
+    "Plenum cable supports 10 Gbps over longer distances",
+    "Plenum jackets resist rodent damage in ceiling voids",
+    "Plenum jackets limit flame spread and toxic smoke in shared air spaces",
+    "Plenum cable includes a foil shield against electromagnetic interference"
+   ],
+   "answer": 2,
+   "explanation": "Plenum (CMP) jackets are fire-retardant and low-smoke because air ducts circulate a fire's smoke through the building. Standard PVC in a plenum space is a code violation.",
+   "source": "CompTIA A+ 220-1101 objective 2.2 (cable types: plenum)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-110",
+   "q": "Which fiber type carries a signal farthest without repeaters?",
+   "choices": [
+    "Multimode fiber",
+    "Single-mode fiber",
+    "Shielded twisted pair",
+    "Direct attach copper twinax"
+   ],
+   "answer": 1,
+   "explanation": "Single-mode's tiny core carries one light path, so dispersion is minimal and runs reach tens of kilometers. Multimode's larger core limits it to hundreds of meters.",
+   "source": "CompTIA A+ 220-1101 objective 2.2 (fiber types)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-111",
+   "q": "Which small-form-factor fiber connector is most common on modern SFP transceivers?",
+   "choices": [
+    "ST",
+    "SC",
+    "LC",
+    "BNC"
+   ],
+   "answer": 2,
+   "explanation": "LC is the small push-latch connector used on SFP/SFP+ modules. ST uses a bayonet twist and SC a larger push-pull body; both are bulkier and common in older installations.",
+   "source": "CompTIA A+ 220-1101 objective 2.2 (fiber connectors)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-112",
+   "q": "A PoE+ wireless access point needs about 25 watts. Which standard delivers it?",
+   "choices": [
+    "802.3af",
+    "802.3at",
+    "802.11ax",
+    "802.1X"
+   ],
+   "answer": 1,
+   "explanation": "802.3at (PoE+) supplies up to about 30 W at the PSE; 802.3af tops out near 15.4 W. 802.11ax is a wireless standard and 802.1X is port authentication, not power.",
+   "source": "CompTIA A+ 220-1101 objective 2.2 (PoE standards)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-113",
+   "q": "In the DHCP lease process, which message does the client broadcast FIRST?",
+   "choices": [
+    "Request",
+    "Offer",
+    "Acknowledge",
+    "Discover"
+   ],
+   "answer": 3,
+   "explanation": "The sequence is Discover, Offer, Request, Acknowledge (DORA). A new client broadcasts Discover to locate any listening DHCP server.",
+   "source": "CompTIA A+ 220-1101 objective 2.4 (DHCP)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-114",
+   "q": "Which DNS record type directs email for a domain to the correct mail server?",
+   "choices": [
+    "A",
+    "MX",
+    "CNAME",
+    "PTR"
+   ],
+   "answer": 1,
+   "explanation": "MX (mail exchanger) records name the servers that accept mail for a domain, with priorities. A records map names to IPv4 addresses and PTR records reverse that mapping.",
+   "source": "CompTIA A+ 220-1101 objective 2.4 (DNS records)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-115",
+   "q": "A small office wants voice calls to stay clear when employees download large files. Which SOHO router feature should be configured?",
+   "choices": [
+    "Port forwarding",
+    "Quality of Service",
+    "Universal Plug and Play",
+    "MAC address filtering"
+   ],
+   "answer": 1,
+   "explanation": "QoS prioritizes latency-sensitive traffic such as VoIP over bulk transfers. Port forwarding exposes inbound services and UPnP opens ports dynamically; neither manages priority.",
+   "source": "CompTIA A+ 220-1101 objective 2.5 (SOHO router settings)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-116",
+   "q": "A home user wants to reach their internal game server from the internet. Which router setting maps an external port to that server's internal address?",
+   "choices": [
+    "Port forwarding",
+    "DHCP reservation",
+    "DMZ host isolation",
+    "NAT loopback"
+   ],
+   "answer": 0,
+   "explanation": "Port forwarding maps a public port to a specific private IP and port. A DHCP reservation only fixes the server's lease; pairing both keeps the mapping stable.",
+   "source": "CompTIA A+ 220-1101 objective 2.5 (SOHO router settings)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-117",
+   "q": "Which memory form factor is used in most laptops and small-form-factor PCs?",
+   "choices": [
+    "DIMM",
+    "SO-DIMM",
+    "SIMM",
+    "RDIMM"
+   ],
+   "answer": 1,
+   "explanation": "SO-DIMM modules are about half the length of desktop DIMMs and fit laptop and mini-PC slots. RDIMMs are registered server modules, and SIMMs are obsolete.",
+   "source": "CompTIA A+ 220-1101 objective 3.2 (memory form factors)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-118",
+   "q": "With a multimeter probing a PSU's 24-pin connector, what reading should the yellow wires give against ground?",
+   "choices": [
+    "+3.3 V",
+    "+5 V",
+    "+12 V",
+    "-12 V"
+   ],
+   "answer": 2,
+   "explanation": "On ATX power connectors yellow carries +12 V, red +5 V, orange +3.3 V and black is ground. A rail reading far outside its tolerance points to a failing supply.",
+   "source": "CompTIA A+ 220-1101 objective 3.5 (power supply troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-119",
+   "q": "Why would you initialize a new 4 TB boot drive as GPT rather than MBR?",
+   "choices": [
+    "MBR does not support NTFS volumes at all",
+    "MBR tops out at 2 TB and four primary partitions",
+    "GPT formats twice as fast as MBR",
+    "GPT is required to enable write caching"
+   ],
+   "answer": 1,
+   "explanation": "MBR's 32-bit addressing caps disks at 2 TB and four primary partitions; GPT supports far larger disks, 128 partitions and UEFI boot. File system support is unrelated to the partition scheme.",
+   "source": "CompTIA A+ 220-1102 objective 1.1 (partitioning: GPT vs MBR)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-120",
+   "q": "Which built-in Windows tool lets you review application crash records and system error events after an intermittent failure?",
+   "choices": [
+    "Event Viewer",
+    "Resource Monitor",
+    "System Information",
+    "Disk Management"
+   ],
+   "answer": 0,
+   "explanation": "Event Viewer stores Application, System and Security logs with timestamps and error codes, making it the first stop when reconstructing an intermittent crash.",
+   "source": "CompTIA A+ 220-1102 objective 1.5 (Windows tools)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-121",
+   "q": "A disk shows signs of file-system corruption after an improper shutdown. Which command checks the volume and repairs logical errors?",
+   "choices": [
+    "format c: /fs:ntfs",
+    "bootrec /fixboot",
+    "diskpart clean",
+    "chkdsk /f"
+   ],
+   "answer": 3,
+   "explanation": "chkdsk /f scans the file system structure and fixes logical errors; /r also locates bad sectors and recovers readable data. format and diskpart clean destroy data rather than repair it.",
+   "source": "CompTIA A+ 220-1102 objective 1.4 (command-line tools)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-122",
+   "q": "Which command lists a Windows PC's current TCP connections and the ports it is listening on?",
+   "choices": [
+    "ipconfig",
+    "netstat",
+    "nslookup",
+    "tracert"
+   ],
+   "answer": 1,
+   "explanation": "netstat -an shows active connections and listening ports with their numeric addresses; -b adds the owning process. ipconfig reports interface configuration, not live sessions.",
+   "source": "CompTIA A+ 220-1102 objective 1.4 (command-line tools)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-123",
+   "q": "A site fails to load by name. Which command queries a specific DNS server directly to test name resolution?",
+   "choices": [
+    "nslookup",
+    "net use",
+    "route print",
+    "arp -a"
+   ],
+   "answer": 0,
+   "explanation": "nslookup server.name dns.server queries a chosen resolver and shows the returned records, isolating DNS faults from local client problems. arp and route inspect layer-2/layer-3 tables, not names.",
+   "source": "CompTIA A+ 220-1102 objective 1.4 (command-line tools)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-124",
+   "q": "Why should you never run a classic defragmentation pass on an SSD?",
+   "choices": [
+    "It causes immediate data loss on every run",
+    "It deletes the drive's TRIM mapping table",
+    "It converts the volume from NTFS to exFAT",
+    "It adds write wear without any performance benefit"
+   ],
+   "answer": 3,
+   "explanation": "SSD access is uniform regardless of file layout, so defrag gains nothing while burning finite program/erase cycles. Windows instead issues TRIM, which lets the controller reclaim deleted blocks.",
+   "source": "CompTIA A+ 220-1102 objective 1.5 (drive maintenance)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-125",
+   "q": "What does joining a computer to an Active Directory domain provide that a workgroup cannot?",
+   "choices": [
+    "Automatic driver updates for domain hardware",
+    "Faster file sharing between local machines",
+    "Centralized account, policy and resource management",
+    "A built-in antivirus managed by the router"
+   ],
+   "answer": 2,
+   "explanation": "A domain centralizes authentication and Group Policy on domain controllers; workgroup machines each keep their own local accounts and settings with no central control.",
+   "source": "CompTIA A+ 220-1102 objective 1.2 (domain vs workgroup)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-126",
+   "q": "Which Windows feature prompts for consent or credentials before a program makes system-level changes?",
+   "choices": [
+    "User Account Control",
+    "Windows Defender Firewall",
+    "Credential Guard",
+    "Secure Boot"
+   ],
+   "answer": 0,
+   "explanation": "UAC interrupts administrative actions with a consent or credential prompt so silent privilege escalation is visible to the user. Secure Boot and Credential Guard operate before and beneath the OS session.",
+   "source": "CompTIA A+ 220-1102 objective 2.1 (Windows security: UAC)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-127",
+   "q": "Windows fails to boot normally after a bad driver install. Which startup mode loads only minimal drivers so you can roll it back?",
+   "choices": [
+    "Last Known Good Configuration",
+    "Directory Services Restore Mode",
+    "Safe Mode",
+    "Preinstallation Environment"
+   ],
+   "answer": 2,
+   "explanation": "Safe Mode starts Windows with a minimal driver and service set, letting you uninstall the faulty driver or run System Restore. WinRE offers similar tools from outside the installed OS.",
+   "source": "CompTIA A+ 220-1102 objective 3.1 (Windows troubleshooting: Safe Mode)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-128",
+   "q": "What distinguishes a type-1 (bare-metal) hypervisor from a type-2 hypervisor?",
+   "choices": [
+    "Type-1 runs directly on hardware; type-2 runs as an application on a host OS",
+    "Type-1 supports only Linux guests; type-2 supports only Windows",
+    "Type-1 cannot virtualize network devices; type-2 can",
+    "Type-1 requires no virtualization extensions in the CPU"
+   ],
+   "answer": 0,
+   "explanation": "A type-1 hypervisor (ESXi, Hyper-V role, KVM) owns the hardware and hosts guests directly, giving better isolation and performance; type-2 (VirtualBox, Workstation) sits on top of a general-purpose OS.",
+   "source": "CompTIA A+ 220-1101 objective 4.2 (client-side virtualization)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-129",
+   "q": "An online retailer scales its web servers up for a holiday rush and back down automatically the next week. Which cloud characteristic is this?",
+   "choices": [
+    "Metered utilization",
+    "High availability",
+    "Rapid elasticity",
+    "Resource pooling"
+   ],
+   "answer": 2,
+   "explanation": "Rapid elasticity is scaling capacity out and in quickly, ideally automatically, to follow demand. Metered utilization describes pay-per-use billing; high availability describes surviving failures.",
+   "source": "CompTIA A+ 220-1101 objective 4.1 (cloud characteristics)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-130",
+   "q": "A new 3D printer's first layers will not stick and prints come out warped on one side. What should the user calibrate first?",
+   "choices": [
+    "The extruder feed rate",
+    "The filament spool tension",
+    "The print bed level",
+    "The nozzle diameter setting"
+   ],
+   "answer": 2,
+   "explanation": "An unlevel bed leaves the nozzle too high on one side so plastic cannot adhere, causing the warping described. Bed leveling is the first calibration step before tuning extrusion settings.",
+   "source": "CompTIA A+ 220-1101 objective 3.6 (printer types: 3D printers)",
+   "sh": "ok"
   }
  ]
 }

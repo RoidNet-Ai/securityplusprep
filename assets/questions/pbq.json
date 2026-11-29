@@ -1025,6 +1025,356 @@
    "answer": 0,
    "explanation": "Matching acquisition and verification hashes mathematically prove the image is bit-for-bit unchanged.",
    "source": "CompTIA PBQ-style practice"
+  },
+  {
+   "id": "pb-076",
+   "q": "Scenario: a contractor plugs an unknown laptop into a wall port and it immediately gets full network access. You want unknown devices to authenticate before any access. Which control fits?",
+   "choices": [
+    "MAC address filtering on the core switch",
+    "802.1X port-based network access control",
+    "A stronger Wi-Fi pre-shared key",
+    "An outbound web proxy"
+   ],
+   "answer": 1,
+   "explanation": "802.1X forces a device to authenticate (usually against RADIUS) before the switch opens the port, so unknown devices land in a guest or quarantine VLAN. MAC filtering alone is trivially spoofed.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (port security, 802.1X)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-077",
+   "q": "Scenario: users in the lobby connect to a Wi-Fi network named like yours and report password prompts. IT confirms a rogue AP with a copied SSID. What is the FIRST defensive step?",
+   "choices": [
+    "Change every user's password that same day",
+    "Jam the rogue AP's radio frequency",
+    "Locate and remove the rogue AP, then alert users and review wireless logs",
+    "File an abuse report with the ISP hosting the AP"
+   ],
+   "answer": 2,
+   "explanation": "An evil twin must be found and shut down first; the physical source is on or near your premises. Jamming is illegal in many jurisdictions, and password changes help only after the capture point is gone.",
+   "source": "CompTIA Security+ SY0-701 objective 2.4 (wireless attacks: evil twin)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-078",
+   "q": "Scenario: antivirus with signature scanning reports nothing, but EDR shows PowerShell downloading a payload into memory and never touching disk. How should detection focus change?",
+   "choices": [
+    "Add more signature feeds to the antivirus",
+    "Schedule daily full-disk scans instead",
+    "Block all PowerShell on every workstation",
+    "Alert on behavior: encoded commands, script block logging and memory injection patterns"
+   ],
+   "answer": 3,
+   "explanation": "Fileless malware lives in memory and abused built-in tools, so signatures miss it. Behavioral analytics, script block logging and AMSI-style inspection catch the execution patterns instead.",
+   "source": "CompTIA Security+ SY0-701 objective 4.5 (EDR, user behavior analytics)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-079",
+   "q": "Scenario: an analyst notices an employee uploading design files to a personal webmail account each evening this week. Which control best prevents the exfiltration channel itself?",
+   "choices": [
+    "A DLP rule blocking sensitive uploads to personal webmail and cloud drives",
+    "A policy reminder emailed to all staff monthly",
+    "Disabling USB ports on all workstations",
+    "Requiring VPN use for all browsing"
+   ],
+   "answer": 0,
+   "explanation": "A data loss prevention rule inspecting outbound content can block or alert on sensitive files heading to unsanctioned destinations. Policy reminders do not enforce, and USB blocking misses network channels.",
+   "source": "CompTIA Security+ SY0-701 objective 4.5 (DLP)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-080",
+   "q": "Scenario: a marketing SaaS asks for full read/write access to the entire company mailbox via an OAuth consent screen, though it only sends newsletters. What should the security review require?",
+   "choices": [
+    "Approval as requested, since OAuth is encrypted",
+    "A domain-wide service account with the same rights",
+    "Refusal until the app requests only the minimal scopes it needs",
+    "A shared mailbox password stored in the SaaS"
+   ],
+   "answer": 2,
+   "explanation": "OAuth scopes should follow least privilege: an app that sends campaigns needs send-only or a single shared mailbox, not tenant-wide mail.readwrite. Over-scoped grants are a common breach path.",
+   "source": "CompTIA Security+ SY0-701 objective 4.6 (authorization, least privilege)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-081",
+   "q": "Scenario: management suspects staff use dozens of unsanctioned cloud services but the firewall logs are inconclusive. Which tool gives visibility and policy control over shadow cloud usage?",
+   "choices": [
+    "A cloud access security broker (CASB)",
+    "An intrusion prevention system",
+    "A network vulnerability scanner",
+    "A syslog collector"
+   ],
+   "answer": 0,
+   "explanation": "A CASB sits between users and cloud services, discovering unsanctioned apps and enforcing policy on sanctioned ones. IPS and scanners watch threats and flaws, not SaaS adoption.",
+   "source": "CompTIA Security+ SY0-701 objective 3.1 (cloud security, shadow IT visibility)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-082",
+   "q": "Scenario: a quarterly scan reports a fully patched server as missing critical patches. The scan was unauthenticated. What explains the false report?",
+   "choices": [
+    "Uncredentialed scans only see banners and open ports, so they miss patches",
+    "The scanner's clock was set to the wrong year",
+    "The server blocks ICMP, so the scan was skipped",
+    "Credentialed scans never report patch findings"
+   ],
+   "answer": 0,
+   "explanation": "Without credentials a scanner infers versions from banners, which vendors backport without changing. Credentialed scans query the patch inventory directly and are far more accurate.",
+   "source": "CompTIA Security+ SY0-701 objective 4.3 (credentialed vs non-credentialed scans)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-083",
+   "q": "Scenario: before an external penetration test, the tester asks for a signed document listing target ranges, forbidden techniques and emergency contacts. Which document is this?",
+   "choices": [
+    "A service level agreement",
+    "The rules of engagement",
+    "A master service agreement",
+    "A non-disclosure agreement"
+   ],
+   "answer": 1,
+   "explanation": "The rules of engagement define scope, timing, permitted techniques and contacts for a penetration test. An NDA protects information but does not authorize or bound the testing itself.",
+   "source": "CompTIA Security+ SY0-701 objective 5.5 (penetration testing: rules of engagement)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-084",
+   "q": "Scenario: ransomware has twice encrypted the file server AND the backup share on the same network. Which backup change most directly survives the next attack?",
+   "choices": [
+    "Move backups to immutable or offline storage the backup client cannot rewrite",
+    "Increase backup frequency from nightly to hourly",
+    "Encrypt the backup share with the same domain admin key",
+    "Switch from incremental to differential jobs"
+   ],
+   "answer": 0,
+   "explanation": "Immutable (object-lock/WORM) or physically offline copies cannot be encrypted or deleted by ransomware that owns the production network. More frequent jobs to the same reachable share fail the same way.",
+   "source": "CompTIA Security+ SY0-701 objective 3.4 (backup types, resilience)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-085",
+   "q": "Scenario: CI/CD pipelines keep leaking cloud keys committed to repositories. Where should pipeline secrets live instead?",
+   "choices": [
+    "In a private Git repository with branch protection",
+    "Base64-encoded in the pipeline YAML file",
+    "In a secrets manager with short-lived tokens fetched at run time",
+    "In environment variables documented in the wiki"
+   ],
+   "answer": 2,
+   "explanation": "A secrets manager (vault) issues short-lived credentials at run time and audits access, so nothing long-lived sits in code. Base64 is encoding, not protection, and private repos still leak.",
+   "source": "CompTIA Security+ SY0-701 objective 3.1 (IaC, secrets management)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-086",
+   "q": "Scenario: auditors flag that three admins share a standing domain-admin password. Which PAM practice removes the shared standing privilege?",
+   "choices": [
+    "Rotate the shared password monthly and log its use",
+    "Move the password into an encrypted spreadsheet",
+    "Issue just-in-time ephemeral admin credentials checked out per task",
+    "Require admins to also log in with a smart card"
+   ],
+   "answer": 2,
+   "explanation": "Just-in-time privileged access grants an elevated account only for an approved window and task, then revokes it, eliminating shared standing credentials. Rotation of a shared password keeps the sharing problem.",
+   "source": "CompTIA Security+ SY0-701 objective 4.6 (PAM: ephemeral credentials, vaulting)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-087",
+   "q": "Scenario: a vendor needs weekly remote access to one production server for maintenance. Security wants controlled, recorded access. What design fits best?",
+   "choices": [
+    "Open RDP from the internet restricted to the vendor's IP",
+    "Share the local admin password by encrypted email",
+    "Install the vendor's own remote-access tool as requested",
+    "Route the vendor through a jump host with MFA, least privilege and session recording"
+   ],
+   "answer": 3,
+   "explanation": "A jump host brokers the session: vendor authenticates with MFA, reaches only the target server, and the session is recorded for audit. Direct RDP exposure and vendor tools bypass your control plane.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (jump server, secure administration)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-088",
+   "q": "Scenario: laptops with self-encrypting NVMe drives are being retired and resold. Which sanitization method is fastest and renders the data unrecoverable?",
+   "choices": [
+    "Degaussing each drive for one minute",
+    "Overwriting the whole drive with zeros seven times",
+    "Cryptographic erase by destroying the media encryption key",
+    "Reformatting the drive with a quick format"
+   ],
+   "answer": 2,
+   "explanation": "On self-encrypting drives, destroying the key makes all ciphertext unrecoverable instantly. Degaussing does not affect flash, and multi-pass overwrite rules were designed for magnetic media.",
+   "source": "CompTIA Security+ SY0-701 objective 4.1 (asset disposal: sanitization)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-089",
+   "q": "Scenario: a power plant's control network must never exchange traffic with the business LAN, yet engineers want email on the plant floor. What architecture is appropriate?",
+   "choices": [
+    "A single firewall rule denying most traffic",
+    "An air-gapped control network with no path to the LAN",
+    "One VLAN for IT and one for OT on the same switch",
+    "A jump server reachable from both networks"
+   ],
+   "answer": 1,
+   "explanation": "An air gap physically separates the ICS network, removing the attack path entirely. VLANs and single firewalls still share infrastructure and have failed to segmentation errors; a jump host creates the bridge you are trying to avoid.",
+   "source": "CompTIA Security+ SY0-701 objective 3.1 (physical isolation, air gap, ICS/SCADA)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-090",
+   "q": "Scenario: users intermittently get 10.10.x.x addresses and lose internet access; a rogue DHCP server is suspected on a user wall jack. Which switch feature stops it?",
+   "choices": [
+    "DHCP snooping, allowing offers only from trusted ports",
+    "Spanning Tree Protocol with root guard",
+    "802.1Q tagging on all access ports",
+    "PortFast enabled on user ports"
+   ],
+   "answer": 0,
+   "explanation": "DHCP snooping trusts only designated uplink ports to send DHCP offers and drops them from user ports, killing rogue servers. Spanning Tree and tagging do not filter DHCP messages.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (network hardening: DHCP snooping)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-091",
+   "q": "Scenario: an on-path attacker poisons ARP caches so hosts send gateway traffic to the attacker's laptop. Which switch feature blocks this?",
+   "choices": [
+    "Dynamic ARP inspection against the DHCP snooping binding table",
+    "Flood guards on all trunk ports",
+    "A larger CAM table on each switch",
+    "Storm control for unicast traffic"
+   ],
+   "answer": 0,
+   "explanation": "Dynamic ARP inspection validates ARP replies against the IP-to-MAC bindings learned by DHCP snooping and drops forged ones. Storm control and CAM sizes address different failure modes.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (network hardening: dynamic ARP inspection)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-092",
+   "q": "Scenario: a security team plants a fake VPN credential file named 'finance-vpn-backup.txt' on shares and alerts the moment anyone uses it. What is this technique?",
+   "choices": [
+    "A canary token",
+    "A tarpit",
+    "A sandbox detonation",
+    "A sinkhole domain"
+   ],
+   "answer": 0,
+   "explanation": "Canary tokens are honey credentials or files that no legitimate user should touch, so any use is a high-fidelity intrusion alert. Sinkholes and tarpits act on network traffic, not planted artifacts.",
+   "source": "CompTIA Security+ SY0-701 objective 4.1 (deception: honeypots/honey credentials)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-093",
+   "q": "Scenario: a bank wants cloud storage encryption where the provider's staff cannot decrypt data even under subpoena, and keys rotate on the bank's schedule. Which model fits?",
+   "choices": [
+    "Provider-managed encryption keys (default)",
+    "TLS 1.3 in transit only",
+    "Client-side hashing of all files",
+    "Customer-managed keys (BYOK/HYOK) in an external key manager"
+   ],
+   "answer": 3,
+   "explanation": "With customer-managed or customer-held keys the provider never controls key material, so it cannot decrypt on its own; rotation and revocation stay with the customer. Provider-managed keys fail the subpoena requirement.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (key management)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-094",
+   "q": "Scenario: a security researcher shows your facility badges can be cloned with a $25 reader in an elevator. Which upgrade most directly defeats cloning at the door?",
+   "choices": [
+    "Longer badge ID numbers",
+    "A badge design with the employee photo in color",
+    "Smart cards with cryptographic challenge-response plus a PIN at sensitive doors",
+    "Replacing door logs with a sign-in sheet"
+   ],
+   "answer": 2,
+   "explanation": "Contactless smart cards that perform a cryptographic challenge cannot be copied by replaying a static ID; adding a PIN gives a second factor. Longer IDs and photos do not stop electronic cloning.",
+   "source": "CompTIA Security+ SY0-701 objective 2.4 (RFID cloning) and 1.1 (physical controls)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-095",
+   "q": "Scenario: a leased office copier goes back to the vendor next month; its internal drive cached every scanned document. What must happen before return?",
+   "choices": [
+    "Delete the stored jobs from the copier's menu",
+    "Sanitize or remove the copier's hard drive and get a certificate of destruction",
+    "Print a configuration page for the records",
+    "Upgrade the copier firmware to the latest version"
+   ],
+   "answer": 1,
+   "explanation": "Copier drives hold full document images; menu deletes do not erase them. Wipe to a sanitization standard or remove/destroy the drive, and obtain the destruction certificate for the audit trail.",
+   "source": "CompTIA Security+ SY0-701 objective 4.1 (asset disposal: destruction, certification)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-096",
+   "q": "Scenario: an AP is set to WPA3 transition mode for older clients. What residual risk does transition mode carry?",
+   "choices": [
+    "It forces all clients to share one PMF key",
+    "It halves the wireless throughput permanently",
+    "It disables roaming between access points",
+    "A downgrade path: attackers can force clients onto the weaker WPA2 handshake"
+   ],
+   "answer": 3,
+   "explanation": "Transition mode accepts WPA2 associations, so an attacker can downgrade a client and attack the four-way handshake offline. Pure WPA3 with SAE and protected management frames closes that path.",
+   "source": "CompTIA Security+ SY0-701 objective 2.4 (downgrade attacks) and 4.1 (WPA3)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-097",
+   "q": "Scenario: a public API key is being hammered with credential-guessing login calls from rotating IPs. Which control blunts the attack without blocking legitimate bursts?",
+   "choices": [
+    "Increasing TLS to 1.3 on the endpoint",
+    "Rate limiting with progressive lockout and anomaly detection on the endpoint",
+    "Moving the API behind a longer URL path",
+    "Rotating TLS certificates weekly"
+   ],
+   "answer": 1,
+   "explanation": "Rate limiting and progressive delays raise the attacker's cost per guess and kill spray velocity while real users rarely hit thresholds. URL obscurity and TLS versions do not slow guessing.",
+   "source": "CompTIA Security+ SY0-701 objective 2.5 (hardening: monitoring, access control)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-098",
+   "q": "Scenario: corporate data must stay off any phone whose OS integrity is compromised. Which MDM capability enforces this?",
+   "choices": [
+    "Jailbreak/root detection that quarantines the device from corporate apps",
+    "A longer device unlock PIN requirement",
+    "Disabling the device camera in profiles",
+    "Pushing the corporate wallpaper to all devices"
+   ],
+   "answer": 0,
+   "explanation": "MDM jailbreak/root attestation detects a compromised OS and blocks the device from corporate apps and data until remediated. PIN length hardens the lock screen but not a broken OS.",
+   "source": "CompTIA Security+ SY0-701 objective 4.1 (MDM, jailbreaking detection)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-099",
+   "q": "Scenario: attackers keep spoofing your exact domain to invoice your customers, who cannot tell the mail is fake. Which email control gives receivers a basis to reject the spoofs?",
+   "choices": [
+    "A longer SPF include chain",
+    "DMARC published at p=reject with aligned SPF and DKIM",
+    "TLS 1.3 on the inbound mail gateway",
+    "A bounce-back auto-reply to unknown senders"
+   ],
+   "answer": 1,
+   "explanation": "DMARC at p=reject tells receivers to refuse mail that fails aligned SPF/DKIM checks, closing exact-domain spoofing. TLS encrypts transport between servers but says nothing about sender authenticity.",
+   "source": "CompTIA Security+ SY0-701 objective 2.2 (email security: DMARC)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-100",
+   "q": "Scenario: an attacker phishes a session cookie and replays it from another country to skip login entirely. Which design most directly limits replay?",
+   "choices": [
+    "Longer session cookie values of 256 bits",
+    "Short token lifetimes with re-authentication and device/IP binding where feasible",
+    "HttpOnly flags on all cookies",
+    "Base64-encoding the cookie contents"
+   ],
+   "answer": 1,
+   "explanation": "Short-lived tokens plus re-authentication and binding to device or network context shrink the replay window and break stolen-cookie reuse. HttpOnly stops script theft but not replay, and encoding is not protection.",
+   "source": "CompTIA Security+ SY0-701 objective 2.4 (credential replay) and 4.6 (session management)",
+   "sh": "ok"
   }
  ]
 }

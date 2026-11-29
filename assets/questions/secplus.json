@@ -1905,6 +1905,356 @@
    "answer": 0,
    "explanation": "Logins from geographically distant locations too quickly for physical travel indicate credential compromise.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+  },
+  {
+   "id": "sp-144",
+   "q": "An attacker tricks a logged-in user's browser into sending an unwanted request to a banking site using the user's existing session. Which attack is this?",
+   "choices": [
+    "Cross-site scripting",
+    "Cross-site request forgery",
+    "SQL injection",
+    "On-path interception"
+   ],
+   "answer": 1,
+   "explanation": "CSRF abuses the browser's automatic attachment of session cookies, so the forged request runs with the victim's authenticated session. XSS runs attacker script in the page itself; CSRF only rides the session.",
+   "source": "CompTIA Security+ SY0-701 objective 2.4 (request forgery)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-145",
+   "q": "A program checks whether a file has safe permissions and then opens it; an attacker swaps the file for a symlink between the check and the open. What flaw class is this?",
+   "choices": [
+    "Buffer overflow",
+    "Directory traversal",
+    "Race condition (TOCTOU)",
+    "Privilege escalation by token theft"
+   ],
+   "answer": 2,
+   "explanation": "This is time-of-check to time-of-use (TOCTOU): state changes between validation and use. Defenses include atomic operations, file descriptors instead of paths, and locking.",
+   "source": "CompTIA Security+ SY0-701 objective 2.3 (race conditions / TOCTOU)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-146",
+   "q": "A service crashes when it receives an input longer than its fixed-size buffer, and an analyst sees overwritten return addresses in the dump. What attack occurred?",
+   "choices": [
+    "Integer overflow",
+    "XML external entity injection",
+    "Heap spraying",
+    "Buffer overflow"
+   ],
+   "answer": 3,
+   "explanation": "A buffer overflow writes past the allocated region; overwritten return addresses let an attacker redirect execution. Modern mitigations include ASLR, DEP/NX and stack canaries.",
+   "source": "CompTIA Security+ SY0-701 objective 2.3 (buffer overflow)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-147",
+   "q": "A web request for /files/../../etc/passwd returns the server's password file. Which vulnerability was exploited?",
+   "choices": [
+    "Directory traversal",
+    "Cross-site scripting",
+    "DNS poisoning",
+    "Insecure direct object caching"
+   ],
+   "answer": 0,
+   "explanation": "Directory (path) traversal escapes the intended web root with ../ sequences. Fix by canonicalizing paths, rejecting traversal sequences and confining the process to its document root.",
+   "source": "CompTIA Security+ SY0-701 objective 2.4 (directory traversal)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-148",
+   "q": "A cloud app fetches a user-supplied URL; an attacker supplies the instance metadata address 169.254.169.254 and reads temporary credentials. What is this attack?",
+   "choices": [
+    "Cross-site request forgery",
+    "Server-side request forgery",
+    "Clickjacking",
+    "Reflected cross-site scripting"
+   ],
+   "answer": 1,
+   "explanation": "SSRF makes the server issue attacker-chosen requests, reaching internal addresses the attacker cannot touch directly. Allow-list destinations and block link-local/metadata ranges.",
+   "source": "CompTIA Security+ SY0-701 objective 2.4 (request forgery)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-149",
+   "q": "A widely used open-source library ships a maintainer-approved update that quietly exfiltrates environment variables. What kind of attack is this?",
+   "choices": [
+    "Typosquatting",
+    "Watering-hole attack",
+    "Software supply chain attack",
+    "On-path attack"
+   ],
+   "answer": 2,
+   "explanation": "A malicious update to a trusted dependency is a supply chain attack: trust in the vendor or package delivers the payload. Pin versions, verify signatures and scan dependencies.",
+   "source": "CompTIA Security+ SY0-701 objective 2.3 (supply chain, malicious update)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-150",
+   "q": "Why are organizations beginning to plan migrations to post-quantum cryptography?",
+   "choices": [
+    "Quantum computers already broke AES-256 in practice",
+    "Symmetric ciphers will stop working entirely within two years",
+    "Quantum key distribution is now mandated for all TLS endpoints",
+    "Future large quantum computers could break RSA and elliptic-curve cryptography"
+   ],
+   "answer": 3,
+   "explanation": "Shor's algorithm on a cryptographically relevant quantum computer would break RSA and ECC; symmetric algorithms only need larger keys (Grover). 'Harvest now, decrypt later' makes early migration urgent.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (cryptographic algorithms)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-151",
+   "q": "Which technique makes offline cracking of stolen password hashes expensive by running the hash function through many thousands of iterations?",
+   "choices": [
+    "Salting",
+    "Key stretching",
+    "Perfect forward secrecy",
+    "Certificate stapling"
+   ],
+   "answer": 1,
+   "explanation": "Key stretching (bcrypt, PBKDF2, Argon2) deliberately slows each guess. Salting defeats rainbow tables but does not slow single-password guessing; the two controls are complementary.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (hashing, salting, key stretching)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-152",
+   "q": "Which certificate type secures both example.com and *.example.com with one certificate?",
+   "choices": [
+    "A self-signed root certificate",
+    "A code-signing certificate",
+    "A subject alternative name (SAN) certificate combined with wildcard",
+    "An extended validation certificate"
+   ],
+   "answer": 2,
+   "explanation": "A wildcard SAN entry covers one level of subdomains, and SAN certificates can mix the apex name with the wildcard in a single certificate. Self-signed and EV describe trust/validation, not name coverage.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (certificate types: wildcard, SAN)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-153",
+   "q": "What problem does OCSP stapling solve in TLS certificate validation?",
+   "choices": [
+    "It lets the server attach a time-stamped CA-signed revocation status, sparing clients a live OCSP lookup",
+    "It prevents certificate authorities from ever revoking a compromised intermediate",
+    "It pins the server's public key inside the browser permanently",
+    "It encrypts the OCSP responder's database at rest"
+   ],
+   "answer": 0,
+   "explanation": "With stapling the server periodically fetches a signed OCSP response and delivers it in the handshake, improving privacy and removing the latency and failure modes of client-side OCSP checks.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (CRL, OCSP, stapling)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-154",
+   "q": "A smartphone stores biometric templates and payment keys in an isolated processor area that even the main OS kernel cannot read. What is this called?",
+   "choices": [
+    "A hardware security module",
+    "A trusted execution environment (secure enclave)",
+    "A UEFI secure boot partition",
+    "A trusted platform module"
+   ],
+   "answer": 1,
+   "explanation": "A secure enclave / TEE is an isolated execution area inside the main processor that protects sensitive code and keys from a compromised OS. An HSM is a separate dedicated appliance; a TPM provides sealed storage and attestation.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (secure enclave, TPM, HSM)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-155",
+   "q": "An insider hides stolen data inside the low-order bits of image files posted to a public site. Which obfuscation technique is this?",
+   "choices": [
+    "Tokenization",
+    "Data masking",
+    "Steganography",
+    "Homomorphic encryption"
+   ],
+   "answer": 2,
+   "explanation": "Steganography conceals the existence of data inside an innocuous carrier such as an image or audio file. Tokenization and masking replace or redact visible data rather than hiding a payload in a carrier.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (obfuscation: steganography)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-156",
+   "q": "A regulator requires that citizens' personal data be stored and processed only within the country's borders. Which concept does this requirement describe?",
+   "choices": [
+    "Data sovereignty",
+    "Data masking",
+    "Data retention",
+    "Data normalization"
+   ],
+   "answer": 0,
+   "explanation": "Data sovereignty means data is subject to the laws of the country where it is stored or processed. Geolocation controls and regional cloud deployments are common ways to enforce it.",
+   "source": "CompTIA Security+ SY0-701 objective 3.3 (data sovereignty, geolocation)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-157",
+   "q": "Which data state is hardest to protect with conventional encryption because the data must be decrypted for an application to compute on it?",
+   "choices": [
+    "Data at rest on disk",
+    "Data in transit over TLS",
+    "Data in use in memory",
+    "Data in backup archives"
+   ],
+   "answer": 2,
+   "explanation": "Data in use must be processed in cleartext unless techniques like homomorphic encryption or secure enclaves are used. Data at rest and in transit are covered by storage and transport encryption.",
+   "source": "CompTIA Security+ SY0-701 objective 3.3 (data states)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-158",
+   "q": "A SOC wants incoming alerts to automatically enrich, quarantine the host and open a ticket without analyst action. Which capability provides this?",
+   "choices": [
+    "A network access control list",
+    "A vulnerability scanner schedule",
+    "A syslog aggregation server",
+    "SOAR playbooks"
+   ],
+   "answer": 3,
+   "explanation": "SOAR (security orchestration, automation and response) executes playbooks that chain enrichment, containment and ticketing. A SIEM detects and correlates; SOAR acts on the detections automatically.",
+   "source": "CompTIA Security+ SY0-701 objective 4.4 (SOAR, playbooks)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-159",
+   "q": "How does a runbook differ from a playbook in security operations?",
+   "choices": [
+    "A runbook is a step-by-step procedure for one specific task; a playbook is the broader strategy for an incident type",
+    "A runbook is written by vendors; a playbook is always written in house",
+    "A runbook only covers disaster recovery; a playbook only covers phishing",
+    "A runbook is automated code; a playbook is always a paper checklist"
+   ],
+   "answer": 0,
+   "explanation": "Playbooks describe the overall response strategy for an incident category, while runbooks give detailed, repeatable steps for individual tasks inside that response. Both can be manual or automated.",
+   "source": "CompTIA Security+ SY0-701 objective 4.4 (playbooks and runbooks)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-160",
+   "q": "Which source of threat intelligence is gathered from publicly available information such as websites, forums and public records?",
+   "choices": [
+    "Proprietary vendor feeds",
+    "OSINT",
+    "Honeypot telemetry",
+    "Internal SIEM correlation"
+   ],
+   "answer": 1,
+   "explanation": "Open-source intelligence (OSINT) is collected from public sources. It is cheap and broad but needs vetting, unlike closed commercial feeds or an organization's own telemetry.",
+   "source": "CompTIA Security+ SY0-701 objective 4.3 (threat intelligence: OSINT)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-161",
+   "q": "A hash of a known malicious executable found on a file server is best classified as what?",
+   "choices": [
+    "A rule of engagement",
+    "A recovery point objective",
+    "A key risk indicator",
+    "An indicator of compromise"
+   ],
+   "answer": 3,
+   "explanation": "An IoC is a forensic artifact, such as a file hash, domain or registry key, that indicates a probable intrusion. TTPs instead describe how adversaries behave, and KRIs are business risk metrics.",
+   "source": "CompTIA Security+ SY0-701 objective 4.8 (indicators of compromise)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-162",
+   "q": "When collecting forensic evidence from a compromised server, what should be captured FIRST according to the order of volatility?",
+   "choices": [
+    "The contents of RAM and CPU state",
+    "The system event logs on disk",
+    "The contents of the swap file",
+    "Archived backups on tape"
+   ],
+   "answer": 0,
+   "explanation": "The order of volatility collects the most perishable evidence first: registers and memory, then temporary files and disk state, then logs and archives. Powering off first would destroy RAM evidence.",
+   "source": "CompTIA Security+ SY0-701 objective 4.8 (order of volatility)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-163",
+   "q": "Why do investigators maintain a chain of custody document for digital evidence?",
+   "choices": [
+    "To encrypt evidence so only the court can read it",
+    "To prove who handled the evidence, when and where, preserving its admissibility",
+    "To track which analyst owns each open incident ticket",
+    "To schedule the order in which evidence drives are wiped"
+   ],
+   "answer": 1,
+   "explanation": "Chain of custody records every transfer and handler of evidence from collection to court, demonstrating integrity and provenance. Gaps let opposing counsel challenge the evidence's admissibility.",
+   "source": "CompTIA Security+ SY0-701 objective 4.8 (chain of custody)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-164",
+   "q": "Legal counsel instructs IT to suspend all routine deletion of a former employee's mailbox during a lawsuit. What is this instruction called?",
+   "choices": [
+    "An e-discovery request",
+    "A data retention exception",
+    "A legal hold",
+    "A right-to-audit clause"
+   ],
+   "answer": 2,
+   "explanation": "A legal (litigation) hold overrides normal retention and disposal so potentially relevant data is preserved once litigation is reasonably anticipated. Destroying data under a hold risks sanctions.",
+   "source": "CompTIA Security+ SY0-701 objective 4.8 (legal hold)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-165",
+   "q": "A threat is expected to occur twice a year and costs $50,000 each time. What is the annualized loss expectancy?",
+   "choices": [
+    "$25,000",
+    "$50,000",
+    "$100,000",
+    "$200,000"
+   ],
+   "answer": 2,
+   "explanation": "ALE = SLE x ARO = $50,000 x 2 = $100,000 per year. Comparing ALE with the annual cost of a safeguard shows whether the control is economically justified.",
+   "source": "CompTIA Security+ SY0-701 objective 5.2 (quantitative risk: SLE, ARO, ALE)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-166",
+   "q": "After a company applies every planned control to a risk, some exposure remains and management signs off on it. What is this leftover exposure called?",
+   "choices": [
+    "Inherent risk",
+    "Residual risk",
+    "Control risk",
+    "Risk appetite"
+   ],
+   "answer": 1,
+   "explanation": "Residual risk remains after controls; inherent risk is the exposure before any controls. Management formally accepts residual risk that falls within the organization's risk appetite.",
+   "source": "CompTIA Security+ SY0-701 objective 5.2 (inherent and residual risk)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-167",
+   "q": "An attacker tries the single password 'Spring2026!' against every account in the directory to avoid lockouts. Which attack is this?",
+   "choices": [
+    "Credential stuffing",
+    "Password spraying",
+    "Pass-the-hash",
+    "Rainbow table lookup"
+   ],
+   "answer": 1,
+   "explanation": "Spraying tries one or a few common passwords across many accounts, staying under per-account lockout thresholds. Credential stuffing instead replays known breached username/password pairs.",
+   "source": "CompTIA Security+ SY0-701 objective 2.4 (password attacks: spraying)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-168",
+   "q": "Attackers send small DNS queries with the victim's spoofed source address to open resolvers, which answer with much larger responses to the victim. What is this technique?",
+   "choices": [
+    "DNS cache poisoning",
+    "DNS amplification DDoS",
+    "BGP route hijacking",
+    "A DNS zone transfer abuse"
+   ],
+   "answer": 1,
+   "explanation": "Amplification attacks abuse UDP services whose answers far exceed the query size, reflecting magnified traffic at the spoofed victim. Egress filtering (BCP 38) and resolver hardening mitigate it.",
+   "source": "CompTIA Security+ SY0-701 objective 2.4 (amplified/reflected DDoS)",
+   "sh": "ok"
   }
  ]
 }
