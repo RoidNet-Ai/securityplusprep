@@ -1785,6 +1785,356 @@
    "explanation": "An unlevel bed leaves the nozzle too high on one side so plastic cannot adhere, causing the warping described. Bed leveling is the first calibration step before tuning extrusion settings.",
    "source": "CompTIA A+ 220-1101 objective 3.6 (printer types: 3D printers)",
    "sh": "ok"
+  },
+  {
+   "id": "ap-131",
+   "q": "A workstation's hard drive begins reporting S.M.A.R.T. errors. What should a technician do FIRST?",
+   "choices": [
+    "Run disk cleanup",
+    "Back up the data immediately and plan drive replacement",
+    "Reformat the drive",
+    "Disable S.M.A.R.T. in BIOS"
+   ],
+   "answer": 1,
+   "explanation": "S.M.A.R.T. errors predict impending drive failure; data comes first, then replace the drive.",
+   "source": "CompTIA A+ 220-1102 objective 3.1",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-132",
+   "q": "Which tool should be used to repair a damaged Windows component store before running sfc /scannow?",
+   "choices": [
+    "chkdsk",
+    "DISM",
+    "format",
+    "ipconfig"
+   ],
+   "answer": 1,
+   "explanation": "DISM /Online /Cleanup-Image /RestoreHealth repairs the component store sfc depends on.",
+   "source": "CompTIA A+ 220-1102 objective 1.4",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-133",
+   "q": "A dual-boot PC no longer shows the Linux boot option after Windows updates. Which Windows feature most likely interferes?",
+   "choices": [
+    "BitLocker",
+    "Fast Startup (hibernated boot)",
+    "Cortana",
+    "ReadyBoost"
+   ],
+   "answer": 1,
+   "explanation": "Fast Startup leaves the disk hibernated and can override boot managers; disabling it restores dual-boot menus.",
+   "source": "CompTIA A+ 220-1102 objective 1.3",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-134",
+   "q": "What is the Windows Recovery Environment (WinRE) used for?",
+   "choices": [
+    "Game optimization",
+    "Startup repair, system restore and command-line recovery when Windows will not boot",
+    "Disk compression",
+    "Driver updates"
+   ],
+   "answer": 1,
+   "explanation": "WinRE provides startup repair, restore points, reset and a command prompt for unbootable systems.",
+   "source": "CompTIA A+ 220-1102 objective 1.5",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-135",
+   "q": "Which utility shows and edits Windows startup entries, services and boot options in one place?",
+   "choices": [
+    "msconfig",
+    "notepad",
+    "dxdiag",
+    "mstsc"
+   ],
+   "answer": 0,
+   "explanation": "System Configuration (msconfig) manages boot options, services and startup items.",
+   "source": "CompTIA A+ 220-1102 objective 1.4",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-136",
+   "q": "Why must regedit changes be made cautiously?",
+   "choices": [
+    "The registry is encrypted",
+    "Incorrect edits can prevent Windows from booting or break applications",
+    "Changes cost money",
+    "It requires internet access"
+   ],
+   "answer": 1,
+   "explanation": "The registry holds system and application configuration; bad edits can render Windows unbootable.",
+   "source": "CompTIA A+ 220-1102 objective 1.4",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-137",
+   "q": "Which command refreshes Group Policy settings on a domain-joined PC without a reboot?",
+   "choices": [
+    "gpupdate /force",
+    "netstat -a",
+    "chkdsk /f",
+    "sfc /scannow"
+   ],
+   "answer": 0,
+   "explanation": "gpupdate /force reapplies computer and user Group Policy settings immediately.",
+   "source": "CompTIA A+ 220-1102 objective 1.6",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-138",
+   "q": "Which file system should you format a 64 GB USB drive with so it works on both Windows and macOS with files over 4 GB?",
+   "choices": [
+    "FAT32",
+    "exFAT",
+    "NTFS",
+    "ReFS"
+   ],
+   "answer": 1,
+   "explanation": "exFAT supports files over 4 GB and is read/writable on both Windows and macOS.",
+   "source": "CompTIA A+ 220-1101 objective 3.4",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-139",
+   "q": "What does the TRIM command do for an SSD?",
+   "choices": [
+    "Overclocks it",
+    "Tells the SSD which blocks are no longer in use so it can erase them efficiently",
+    "Encrypts the drive",
+    "Increases capacity"
+   ],
+   "answer": 1,
+   "explanation": "TRIM lets the SSD proactively erase freed blocks, preserving write performance and endurance.",
+   "source": "CompTIA A+ 220-1101 objective 3.3",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-140",
+   "q": "What does a PSU's '80 Plus Gold' rating indicate?",
+   "choices": [
+    "The warranty length",
+    "Power efficiency at typical loads",
+    "The number of connectors",
+    "Noise level"
+   ],
+   "answer": 1,
+   "explanation": "80 Plus tiers certify conversion efficiency; Gold means at least ~87-90% efficiency across load levels.",
+   "source": "CompTIA A+ 220-1101 objective 3.5",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-141",
+   "q": "What is the approximate combined bandwidth of a Thunderbolt 3 / USB4 port?",
+   "choices": [
+    "480 Mbps",
+    "5 Gbps",
+    "10 Gbps",
+    "40 Gbps"
+   ],
+   "answer": 3,
+   "explanation": "Thunderbolt 3 and USB4 provide up to 40 Gbps for data, display and power over USB-C.",
+   "source": "CompTIA A+ 220-1101 objective 3.1",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-142",
+   "q": "A wireless mouse and keyboard intermittently lag. The PC sits under a metal desk near a Wi-Fi router. What is the most likely cause?",
+   "choices": [
+    "Bad USB drivers",
+    "2.4 GHz interference and poor line of sight",
+    "Low RAM",
+    "A failing CMOS battery"
+   ],
+   "answer": 1,
+   "explanation": "Many wireless peripherals share the congested 2.4 GHz band; moving the receiver/dongle closer usually fixes it.",
+   "source": "CompTIA A+ 220-1101 objective 5.4",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-143",
+   "q": "Which laser printer component melts toner onto the paper and often needs replacement after high page counts?",
+   "choices": [
+    "Transfer belt",
+    "Fuser assembly",
+    "Pickup roller",
+    "Duplexer"
+   ],
+   "answer": 1,
+   "explanation": "The fuser uses heat and pressure to bond toner to paper and wears out over time.",
+   "source": "CompTIA A+ 220-1101 objective 3.7",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-144",
+   "q": "A print queue shows jobs stuck and nothing prints, though the printer is online. What is the best first fix?",
+   "choices": [
+    "Reinstall Windows",
+    "Restart the Print Spooler service and clear the queue",
+    "Replace the toner",
+    "Change the paper size"
+   ],
+   "answer": 1,
+   "explanation": "Stuck jobs usually mean a hung spooler; restarting it and clearing jobs resolves most queue jams.",
+   "source": "CompTIA A+ 220-1102 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-145",
+   "q": "In a crowded apartment building, Wi-Fi is slow despite full signal. What change most likely helps?",
+   "choices": [
+    "Longer Ethernet cables",
+    "Move the network to a less congested channel or the 5/6 GHz band",
+    "Increase transmit power",
+    "Disable WPA3"
+   ],
+   "answer": 1,
+   "explanation": "Co-channel congestion on 2.4 GHz is common in dense areas; cleaner channels or higher bands avoid it.",
+   "source": "CompTIA A+ 220-1101 objective 2.7",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-146",
+   "q": "What advantage does a mesh Wi-Fi system have over a single range extender?",
+   "choices": [
+    "Lower cost",
+    "Seamless roaming on one network name with backhaul coordination",
+    "No power needed",
+    "Faster than Ethernet"
+   ],
+   "answer": 1,
+   "explanation": "Mesh nodes coordinate and hand clients between nodes under one SSID, unlike half-duplex extenders with separate networks.",
+   "source": "CompTIA A+ 220-1101 objective 2.7",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-147",
+   "q": "What do powerline adapters use to extend a network between rooms?",
+   "choices": [
+    "Phone lines",
+    "The building's electrical wiring",
+    "Coax only",
+    "Fiber strands"
+   ],
+   "answer": 1,
+   "explanation": "Powerline adapters carry network traffic over existing AC wiring, useful where Wi-Fi and Ethernet runs fail.",
+   "source": "CompTIA A+ 220-1101 objective 2.2",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-148",
+   "q": "Pinging 127.0.0.1 succeeds, but pinging the gateway fails. What does this confirm?",
+   "choices": [
+    "The router is broken",
+    "The local TCP/IP stack works; the problem is beyond the loopback interface",
+    "DNS is fine",
+    "The cable is good"
+   ],
+   "answer": 1,
+   "explanation": "Loopback success proves the local TCP/IP stack functions; the fault lies with the NIC, link or gateway path.",
+   "source": "CompTIA A+ 220-1101 objective 5.3",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-149",
+   "q": "Which PowerShell cmdlet tests connectivity to a specific TCP port on a remote host?",
+   "choices": [
+    "Test-NetConnection",
+    "ipconfig",
+    "ping",
+    "tracert"
+   ],
+   "answer": 0,
+   "explanation": "Test-NetConnection -ComputerName host -Port 443 checks port-level reachability, which ping cannot do.",
+   "source": "CompTIA A+ 220-1102 objective 1.4",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-150",
+   "q": "Where should a BitLocker recovery key be stored?",
+   "choices": [
+    "On the encrypted drive itself",
+    "In a Microsoft account, Active Directory or a printed copy kept separately",
+    "In the device's email",
+    "Nowhere, it is not needed"
+   ],
+   "answer": 1,
+   "explanation": "A recovery key on the encrypted drive is useless; it must be escrowed outside the device.",
+   "source": "CompTIA A+ 220-1102 objective 2.2",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-151",
+   "q": "What is the macOS equivalent of BitLocker full-disk encryption?",
+   "choices": [
+    "Time Machine",
+    "FileVault",
+    "Keychain",
+    "Gatekeeper"
+   ],
+   "answer": 1,
+   "explanation": "FileVault encrypts the macOS startup volume with XTS-AES-128.",
+   "source": "CompTIA A+ 220-1102 objective 1.10",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-152",
+   "q": "What does the sudo command do on Linux and macOS?",
+   "choices": [
+    "Deletes user accounts",
+    "Runs a command with elevated (root) privileges after re-authentication",
+    "Mounts network shares",
+    "Updates the OS"
+   ],
+   "answer": 1,
+   "explanation": "sudo temporarily elevates privileges for one command, logging the action.",
+   "source": "CompTIA A+ 220-1102 objective 1.11",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-153",
+   "q": "A gaming laptop slows dramatically after 20 minutes of play and feels hot, with loud fans. What maintenance should come FIRST?",
+   "choices": [
+    "Add more RAM",
+    "Clean dust from vents/heatsinks and repaste if needed to stop thermal throttling",
+    "Reinstall the GPU driver",
+    "Replace the screen"
+   ],
+   "answer": 1,
+   "explanation": "Dust-clogged cooling causes thermal throttling under sustained load; cleaning restores clock speeds.",
+   "source": "CompTIA A+ 220-1101 objective 5.2",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-154",
+   "q": "What does RAID 10 (1+0) provide?",
+   "choices": [
+    "Parity across three disks",
+    "Striped pairs of mirrored disks: speed plus tolerance of one disk failure per mirror",
+    "Two-disk striping only",
+    "Backup to tape"
+   ],
+   "answer": 1,
+   "explanation": "RAID 10 mirrors pairs then stripes across them, combining RAID 1 redundancy with RAID 0 performance.",
+   "source": "CompTIA A+ 220-1101 objective 3.4",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-155",
+   "q": "A user gets pop-ups and browser redirects after installing a 'free PDF converter'. What is the best remediation?",
+   "choices": [
+    "Change the homepage",
+    "Uninstall the PUP, run an antimalware scan and reset browser settings",
+    "Reboot once",
+    "Install more extensions"
+   ],
+   "answer": 1,
+   "explanation": "Potentially unwanted programs hijack browsers; removal plus a scan and browser reset cleans the infection.",
+   "source": "CompTIA A+ 220-1102 objective 3.3",
+   "sh": "ok"
   }
  ]
 }

@@ -2243,6 +2243,356 @@
    "explanation": "Amplification attacks abuse UDP services whose answers far exceed the query size, reflecting magnified traffic at the spoofed victim. Egress filtering (BCP 38) and resolver hardening mitigate it.",
    "source": "CompTIA Security+ SY0-701 objective 2.4 (amplified/reflected DDoS)",
    "sh": "ok"
+  },
+  {
+   "id": "sp-169",
+   "q": "What does SASE (Secure Access Service Edge) combine?",
+   "choices": [
+    "Antivirus and firewall appliances",
+    "SD-WAN networking with cloud-delivered security services like SWG, CASB and ZTNA",
+    "SIEM and SOAR platforms",
+    "VPN concentrators only"
+   ],
+   "answer": 1,
+   "explanation": "SASE converges SD-WAN with cloud security functions (SWG, CASB, FWaaS, ZTNA) delivered as a service at the edge.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-170",
+   "q": "What is protective DNS (PDNS) used for?",
+   "choices": [
+    "Encrypting all web traffic",
+    "Blocking resolution of domains known or predicted to be malicious",
+    "Speeding up DNS lookups",
+    "Replacing internal DNS entirely"
+   ],
+   "answer": 1,
+   "explanation": "Protective DNS filters name resolution, preventing clients from reaching malicious or unwanted domains.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-171",
+   "q": "Why is out-of-band (OOB) management used for critical infrastructure?",
+   "choices": [
+    "It is faster than in-band",
+    "Management stays reachable and isolated even when the production network is down or compromised",
+    "It removes the need for credentials",
+    "It is required by law"
+   ],
+   "answer": 1,
+   "explanation": "OOB management uses a separate path (console servers, cellular) so devices can be managed when the main network fails or is hostile.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-172",
+   "q": "What is a screened subnet (DMZ)?",
+   "choices": [
+    "The internal LAN",
+    "A buffer network between the internet and the internal LAN hosting public-facing services",
+    "A wireless guest network",
+    "An encrypted tunnel"
+   ],
+   "answer": 1,
+   "explanation": "A DMZ isolates public-facing servers so a compromise there does not expose the internal network directly.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-173",
+   "q": "What does 802.1X provide on a wired or wireless network?",
+   "choices": [
+    "Link encryption",
+    "Port-based network access control requiring authentication before network access",
+    "VPN tunneling",
+    "Bandwidth shaping"
+   ],
+   "answer": 1,
+   "explanation": "802.1X authenticates the device or user (typically via RADIUS/EAP) before the switch port grants network access.",
+   "source": "CompTIA Security+ SY0-701 objective 4.1",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-174",
+   "q": "Which two standards provide end-to-end email message encryption?",
+   "choices": [
+    "SMTP and POP3",
+    "S/MIME and OpenPGP",
+    "TLS and SSH",
+    "DKIM and SPF"
+   ],
+   "answer": 1,
+   "explanation": "S/MIME and OpenPGP encrypt email content end to end; TLS only protects the transport between servers.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-175",
+   "q": "What does homomorphic encryption allow?",
+   "choices": [
+    "Faster hashing",
+    "Computation on encrypted data without decrypting it first",
+    "Quantum-proof key exchange",
+    "Compression of ciphertext"
+   ],
+   "answer": 1,
+   "explanation": "Homomorphic encryption permits processing (e.g., sums) directly on ciphertext, keeping data encrypted in use.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-176",
+   "q": "Why is obfuscation used by attackers on malicious scripts?",
+   "choices": [
+    "To reduce file size",
+    "To hide intent and evade signature-based detection and analysis",
+    "To improve execution speed",
+    "To license the code"
+   ],
+   "answer": 1,
+   "explanation": "Obfuscated code disguises its logic so analysts and signature scanners cannot easily recognize it.",
+   "source": "CompTIA Security+ SY0-701 objective 1.2",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-177",
+   "q": "Why should development, test and production environments be separated?",
+   "choices": [
+    "It reduces license costs",
+    "Untested or unstable code and test data cannot affect live systems and real data",
+    "It is required by TCP/IP",
+    "It doubles performance"
+   ],
+   "answer": 1,
+   "explanation": "Environment separation prevents untested changes and weak test controls from impacting production data and availability.",
+   "source": "CompTIA Security+ SY0-701 objective 3.1",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-178",
+   "q": "What is the purpose of a formal change management process?",
+   "choices": [
+    "To slow down all work",
+    "To ensure changes are reviewed, approved, tested and can be rolled back",
+    "To assign blame after outages",
+    "To track staff hours"
+   ],
+   "answer": 1,
+   "explanation": "Change management requires documented approval, testing and rollback plans so changes do not introduce outages or vulnerabilities.",
+   "source": "CompTIA Security+ SY0-701 objective 5.5",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-179",
+   "q": "In data governance, what distinguishes the data owner from the data custodian?",
+   "choices": [
+    "They are the same role",
+    "The owner classifies and authorizes access; the custodian implements and maintains the controls",
+    "The custodian sets policy; the owner runs backups",
+    "The owner is always external"
+   ],
+   "answer": 1,
+   "explanation": "Owners (often business managers) decide classification and access; custodians (often IT) carry out the technical protection.",
+   "source": "CompTIA Security+ SY0-701 objective 5.1",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-180",
+   "q": "How does PHI differ from PII?",
+   "choices": [
+    "PHI is always public",
+    "PHI is health-related personal data subject to rules like HIPAA; PII is any data identifying a person",
+    "PII only covers email addresses",
+    "There is no difference"
+   ],
+   "answer": 1,
+   "explanation": "PHI is a regulated subset of personal data about health; PII covers any information that can identify an individual.",
+   "source": "CompTIA Security+ SY0-701 objective 5.5",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-181",
+   "q": "What does geofencing enforce on mobile devices?",
+   "choices": [
+    "Faster GPS",
+    "Policy actions (allow, block, wipe) based on the device's physical location",
+    "Better battery life",
+    "Call routing"
+   ],
+   "answer": 1,
+   "explanation": "Geofencing applies controls when a device enters or leaves a defined area, such as disabling camera use on site.",
+   "source": "CompTIA Security+ SY0-701 objective 4.1",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-182",
+   "q": "Why does sideloading apps on managed phones raise risk?",
+   "choices": [
+    "It voids the warranty only",
+    "Apps bypass store vetting and may carry malware or excessive permissions",
+    "It slows the device",
+    "It uses more data"
+   ],
+   "answer": 1,
+   "explanation": "Sideloaded apps skip official store review, so MDM policies typically block sideloading on managed devices.",
+   "source": "CompTIA Security+ SY0-701 objective 4.1",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-183",
+   "q": "Why should service account credentials be stored in a password vault (PAM solution)?",
+   "choices": [
+    "So admins can share them easily",
+    "To control checkout, rotate automatically and audit every use of privileged credentials",
+    "To make passwords memorable",
+    "To skip MFA"
+   ],
+   "answer": 1,
+   "explanation": "Vaulting gives controlled checkout, automatic rotation and full audit trails for privileged and service credentials.",
+   "source": "CompTIA Security+ SY0-701 objective 4.5",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-184",
+   "q": "What does just-in-time (JIT) privileged access provide?",
+   "choices": [
+    "Permanent admin rights",
+    "Elevation only when needed, for a limited time, then automatic removal",
+    "Shared admin accounts",
+    "Faster logins"
+   ],
+   "answer": 1,
+   "explanation": "JIT grants privileged access on request for a bounded window, shrinking the standing-privilege attack surface.",
+   "source": "CompTIA Security+ SY0-701 objective 4.5",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-185",
+   "q": "Buying cyber insurance is an example of which risk response?",
+   "choices": [
+    "Mitigation",
+    "Transference",
+    "Acceptance",
+    "Avoidance"
+   ],
+   "answer": 1,
+   "explanation": "Insurance shifts (transfers) part of the financial impact of a risk to a third party.",
+   "source": "CompTIA Security+ SY0-701 objective 5.2",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-186",
+   "q": "What does a business impact analysis (BIA) identify?",
+   "choices": [
+    "Employee satisfaction",
+    "Critical processes, their dependencies and the impact of disruption over time",
+    "Network topology",
+    "Software license counts"
+   ],
+   "answer": 1,
+   "explanation": "The BIA ranks business functions and quantifies downtime/data-loss impact, driving RTO/RPO and continuity plans.",
+   "source": "CompTIA Security+ SY0-701 objective 5.4",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-187",
+   "q": "How does passive reconnaissance differ from active reconnaissance?",
+   "choices": [
+    "Passive is illegal",
+    "Passive gathers information without touching the target's systems; active interacts with them directly",
+    "Active uses only social media",
+    "There is no difference"
+   ],
+   "answer": 1,
+   "explanation": "Passive recon uses public sources (OSINT, DNS records) without contacting the target; active recon (scans, probes) does.",
+   "source": "CompTIA Security+ SY0-701 objective 1.1",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-188",
+   "q": "What best defeats replay attacks on authentication exchanges?",
+   "choices": [
+    "Longer passwords",
+    "Timestamps, nonces and session tokens that expire",
+    "More firewall rules",
+    "Static IP addresses"
+   ],
+   "answer": 1,
+   "explanation": "Including timestamps and one-time nonces makes captured exchanges unusable when replayed later.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-189",
+   "q": "What is a TLS downgrade attack?",
+   "choices": [
+    "A certificate expiry",
+    "Forcing a connection to negotiate a weaker, older protocol or cipher the attacker can break",
+    "Redirecting DNS",
+    "Stealing the private key"
+   ],
+   "answer": 1,
+   "explanation": "Downgrade attacks push both ends to weaker protocol versions; disabling legacy versions (TLS 1.0/1.1) prevents them.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-190",
+   "q": "What characterizes fileless malware?",
+   "choices": [
+    "It has no network traffic",
+    "It runs in memory using legitimate tools and leaves few or no files on disk",
+    "It only targets Linux",
+    "It cannot persist"
+   ],
+   "answer": 1,
+   "explanation": "Fileless malware lives in memory and abuses built-in tools (PowerShell, WMI), evading signature antivirus.",
+   "source": "CompTIA Security+ SY0-701 objective 1.2",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-191",
+   "q": "What does 'living off the land' (LotL) describe?",
+   "choices": [
+    "Offline attacks",
+    "Attackers using legitimate built-in system tools (PowerShell, certutil) for malicious ends",
+    "Physical theft",
+    "Air-gapped malware"
+   ],
+   "answer": 1,
+   "explanation": "LotL attacks abuse trusted admin tools, blending into normal activity and bypassing allowlist assumptions.",
+   "source": "CompTIA Security+ SY0-701 objective 1.2",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-192",
+   "q": "What does UEBA (user and entity behavior analytics) add to a SOC?",
+   "choices": [
+    "Packet capture",
+    "Baselines of normal user/entity behavior so anomalies like unusual logins stand out",
+    "Email filtering",
+    "Patch management"
+   ],
+   "answer": 1,
+   "explanation": "UEBA builds behavioral baselines and flags deviations such as impossible travel or unusual data access.",
+   "source": "CompTIA Security+ SY0-701 objective 4.4",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-193",
+   "q": "In incident metrics, what do MTTD and MTTR measure?",
+   "choices": [
+    "Budget and staffing",
+    "Mean time to detect and mean time to respond/repair",
+    "Backup sizes",
+    "Uptime percentages"
+   ],
+   "answer": 1,
+   "explanation": "MTTD measures how fast incidents are detected; MTTR how fast they are contained/repaired. Lower is better.",
+   "source": "CompTIA Security+ SY0-701 objective 4.4",
+   "sh": "ok"
   }
  ]
 }

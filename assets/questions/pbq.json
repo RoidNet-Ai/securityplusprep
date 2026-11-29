@@ -1375,6 +1375,356 @@
    "explanation": "Short-lived tokens plus re-authentication and binding to device or network context shrink the replay window and break stolen-cookie reuse. HttpOnly stops script theft but not replay, and encoding is not protection.",
    "source": "CompTIA Security+ SY0-701 objective 2.4 (credential replay) and 4.6 (session management)",
    "sh": "ok"
+  },
+  {
+   "id": "pb-101",
+   "q": "A scan finds several servers still running SMBv1. Ransomware is known to spread through SMBv1 flaws. What is the best action?",
+   "choices": [
+    "Rename the servers",
+    "Disable SMBv1 and patch the SMB service on all affected systems",
+    "Move the servers to a new subnet",
+    "Increase SMB session timeouts"
+   ],
+   "answer": 1,
+   "explanation": "Disabling the legacy protocol and patching removes the exploit path used by worms like WannaCry/NotPetya.",
+   "source": "CompTIA Security+ SY0-701 objective 4.5",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-102",
+   "q": "Several servers never print anything, yet the Print Spooler service runs on all of them. An analyst cites spooler vulnerabilities. What is the best hardening step?",
+   "choices": [
+    "Restart the spooler weekly",
+    "Disable the Print Spooler service on servers that do not need to print",
+    "Change the spooler's display name",
+    "Move spooler logs to another disk"
+   ],
+   "answer": 1,
+   "explanation": "Disabling unneeded services reduces the attack surface; PrintNightmare-class flaws only matter where the spooler runs.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-103",
+   "q": "A company's Kubernetes dashboard is found reachable from the internet without authentication. What is the FIRST action?",
+   "choices": [
+    "Add it to the CMDB",
+    "Remove public exposure and require authenticated, network-restricted access",
+    "Change the dashboard theme",
+    "Increase replica counts"
+   ],
+   "answer": 1,
+   "explanation": "Exposed management interfaces must be taken off the public internet and placed behind authentication and network controls immediately.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-104",
+   "q": "A breach dump reveals an employee reused their work password on a compromised forum. MFA is not yet enabled. What should the security team do FIRST?",
+   "choices": [
+    "Send a warning email",
+    "Force a password reset and enable MFA, then review logs for unauthorized access",
+    "Disable the account permanently",
+    "Nothing, if no alert fired"
+   ],
+   "answer": 1,
+   "explanation": "Resetting the credential and enabling MFA closes the immediate hole; log review checks whether it was already used.",
+   "source": "CompTIA Security+ SY0-701 objective 4.6",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-105",
+   "q": "New office security cameras ship with default admin credentials and join the corporate LAN. What is the best deployment approach?",
+   "choices": [
+    "Leave defaults for convenience",
+    "Change default credentials and place the cameras on a segmented IoT VLAN",
+    "Give each camera a public IP",
+    "Disable camera logging"
+   ],
+   "answer": 1,
+   "explanation": "Default credentials are trivially abused, and IoT devices belong on a segment isolated from corporate systems.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-106",
+   "q": "An audit finds a SQL Server instance listening on TCP 1433 with a public IP 'for vendor convenience'. What is the correct remediation?",
+   "choices": [
+    "Rename the instance",
+    "Remove public exposure; require access through a VPN or private endpoint",
+    "Change the port to 1434",
+    "Enable SQL Browser"
+   ],
+   "answer": 1,
+   "explanation": "Databases must never be internet-facing; access should traverse authenticated private connectivity.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-107",
+   "q": "Developers request permanent local admin rights to install tools. What best balances their need with security?",
+   "choices": [
+    "Grant permanent admin",
+    "Use just-in-time elevation with approval and logging for installs",
+    "Give everyone the domain admin password",
+    "Deny all installs"
+   ],
+   "answer": 1,
+   "explanation": "JIT elevation grants admin only for the task and window approved, with an audit trail.",
+   "source": "CompTIA Security+ SY0-701 objective 4.5",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-108",
+   "q": "A user with push-based MFA approved a login they did not initiate, and an attacker gained access. What MFA change best prevents this?",
+   "choices": [
+    "Send more push prompts",
+    "Switch to number-matching or phishing-resistant MFA (FIDO2)",
+    "Remove MFA",
+    "Extend session lifetimes"
+   ],
+   "answer": 1,
+   "explanation": "MFA fatigue succeeds when a tap approves a login; number matching and FIDO2 resist this social engineering.",
+   "source": "CompTIA Security+ SY0-701 objective 4.6",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-109",
+   "q": "After deploying TLS inspection, several banking apps with certificate pinning stop working. What is the right fix?",
+   "choices": [
+    "Disable pinning in the apps",
+    "Exempt pinned applications from TLS inspection",
+    "Inspect all traffic anyway",
+    "Block the banking apps"
+   ],
+   "answer": 1,
+   "explanation": "Pinning is a deliberate security control; inspection proxies must bypass destinations whose apps pin certificates.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-110",
+   "q": "DLP flags an engineer repeatedly uploading proprietary source code to a personal code repository days before their resignation. What is the best FIRST step?",
+   "choices": [
+    "Confront them publicly",
+    "Preserve evidence, restrict further exfiltration and involve HR/legal per the incident process",
+    "Delete their repo",
+    "Ignore until exit interview"
+   ],
+   "answer": 1,
+   "explanation": "Insider exfiltration requires evidence preservation, containment and HR/legal involvement, not ad-hoc confrontation.",
+   "source": "CompTIA Security+ SY0-701 objective 4.8",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-111",
+   "q": "A facilities employee finds an unknown USB device plugged into a lobby kiosk. What should happen next?",
+   "choices": [
+    "Plug it into a test PC to inspect",
+    "Treat it as a suspicious device: isolate the kiosk and hand the device to security",
+    "Throw it away",
+    "Format it for reuse"
+   ],
+   "answer": 1,
+   "explanation": "Unknown USB devices may be malicious (rubber ducky, malware); they are evidence and must not be attached to any system.",
+   "source": "CompTIA Security+ SY0-701 objective 2.4",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-112",
+   "q": "A firewall admin adds a temporary 'any-any' rule to fix an outage. Six months later it is still there. What process failed?",
+   "choices": [
+    "Change management: temporary rules need expiry, review and removal",
+    "Nothing failed",
+    "The rule needs a better name",
+    "The firewall needs more RAM"
+   ],
+   "answer": 0,
+   "explanation": "Unreviewed temporary rules become permanent holes; change management must track expiry and removal.",
+   "source": "CompTIA Security+ SY0-701 objective 5.5",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-113",
+   "q": "The server room door is regularly found propped open during hot days. Which risk does this primarily create?",
+   "choices": [
+    "Higher cooling costs only",
+    "Unauthorized physical access and tailgating into critical infrastructure",
+    "Slower network speeds",
+    "Static electricity"
+   ],
+   "answer": 1,
+   "explanation": "Physical access bypasses most logical controls; door props defeat access control entirely.",
+   "source": "CompTIA Security+ SY0-701 objective 3.4",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-114",
+   "q": "An attacker used the MSP's legitimate remote-management tool to move through client networks. What control best limits this abuse?",
+   "choices": [
+    "Ban all remote tools",
+    "Application allowlisting plus monitoring of remote-access tool usage",
+    "Rename the tools",
+    "Disable logging"
+   ],
+   "answer": 1,
+   "explanation": "Legitimate RMM tools are frequently abused; allowlisting and monitoring catch unapproved use.",
+   "source": "CompTIA Security+ SY0-701 objective 4.9",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-115",
+   "q": "A finance officer receives a voice call that sounds exactly like the CFO requesting an urgent transfer. What verification step defeats this?",
+   "choices": [
+    "Trust caller ID",
+    "Verify the request out of band via a known channel before acting",
+    "Ask the caller more questions",
+    "Reply to the same call"
+   ],
+   "answer": 1,
+   "explanation": "Deepfake audio defeats voice recognition; out-of-band verification through a known number or in person stops it.",
+   "source": "CompTIA Security+ SY0-701 objective 2.2",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-116",
+   "q": "An executive's SMS codes stopped arriving and their email was reset; the carrier confirms a SIM swap. What should replace SMS-based 2FA for executives?",
+   "choices": [
+    "Longer SMS codes",
+    "Authenticator apps or hardware security keys",
+    "Voice calls",
+    "Security questions"
+   ],
+   "answer": 1,
+   "explanation": "SIM swapping defeats SMS codes; app-based and hardware-key factors do not depend on the phone number.",
+   "source": "CompTIA Security+ SY0-701 objective 4.6",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-117",
+   "q": "A decommissioned app's DNS record still points to a released cloud IP that an attacker claimed, serving content under the company's subdomain. What failed?",
+   "choices": [
+    "DNS caching",
+    "Asset decommissioning: DNS records must be removed when cloud resources are released",
+    "TLS renewal",
+    "Load balancing"
+   ],
+   "answer": 1,
+   "explanation": "Dangling DNS enables subdomain takeover; decommissioning must retire DNS entries with the resource.",
+   "source": "CompTIA Security+ SY0-701 objective 3.1",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-118",
+   "q": "A container scan shows most production containers running as root with host mounts. What is the best hardening step?",
+   "choices": [
+    "Add more containers",
+    "Run containers as non-root, drop capabilities and restrict host mounts",
+    "Encrypt the container names",
+    "Move to larger hosts"
+   ],
+   "answer": 1,
+   "explanation": "Non-root execution, dropped capabilities and limited mounts contain a container breakout's blast radius.",
+   "source": "CompTIA Security+ SY0-701 objective 3.1",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-119",
+   "q": "An attacker phished the backup admin's credentials and deleted all online backups before detonating ransomware. What backup property would have saved the company?",
+   "choices": [
+    "Faster backup jobs",
+    "Immutable (WORM) or offline backups the admin credentials cannot alter",
+    "More backup admins",
+    "Cloud-only backups"
+   ],
+   "answer": 1,
+   "explanation": "Immutable or air-gapped copies survive even fully compromised admin credentials.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-120",
+   "q": "A security team finds attackers dumped Kerberos service tickets (Kerberoasting) and cracked a service account's weak password offline. What prevents this?",
+   "choices": [
+    "Shorter ticket lifetimes only",
+    "Long random service-account passwords or group Managed Service Accounts (gMSA)",
+    "More domain controllers",
+    "Disabling Kerberos"
+   ],
+   "answer": 1,
+   "explanation": "Kerberoasting succeeds on crackable SPN passwords; long random secrets or gMSA-managed rotation make cracking infeasible.",
+   "source": "CompTIA Security+ SY0-701 objective 4.5",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-121",
+   "q": "A pentester poisons LLMNR/NBT-NS responses on the LAN and captures authentication hashes. What is the standard remediation?",
+   "choices": [
+    "Renew DHCP leases",
+    "Disable LLMNR and NetBIOS name resolution where not required",
+    "Shorten hostnames",
+    "Enable IPv6"
+   ],
+   "answer": 1,
+   "explanation": "Disabling these legacy broadcast name-resolution protocols removes the poisoning vector.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-122",
+   "q": "An internet scan shows RDP (3389) open on a production server, and brute-force attempts fill the logs. What is the correct fix?",
+   "choices": [
+    "Change RDP to port 3390",
+    "Remove direct exposure; require VPN or an RD Gateway with MFA and NLA",
+    "Disable the firewall temporarily",
+    "Rename the administrator account"
+   ],
+   "answer": 1,
+   "explanation": "RDP must not face the internet; gateway/VPN access with MFA and network-level authentication is the standard.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-123",
+   "q": "A departing employee is caught copying client data to a personal USB drive on their last week. Which control should have limited this?",
+   "choices": [
+    "Stronger NDA",
+    "Endpoint DLP with USB device control plus prompt offboarding of access",
+    "Longer notice periods",
+    "Screen privacy filters"
+   ],
+   "answer": 1,
+   "explanation": "USB device control and DLP block or flag mass copies; offboarding revokes access at departure.",
+   "source": "CompTIA Security+ SY0-701 objective 4.8",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-124",
+   "q": "Certificate transparency logs reveal hostnames of an internal 'secret' project portal that should not be public. What is the actual exposure?",
+   "choices": [
+    "None, CT is private",
+    "Issued certificates publicly disclose names, revealing internal infrastructure naming",
+    "Only the CA can read CT logs",
+    "CT only logs expired certificates"
+   ],
+   "answer": 1,
+   "explanation": "CT logs are public; internal names on public certificates leak infrastructure details to anyone watching.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-125",
+   "q": "After an incident, the team wants a repeatable, testable set of response steps for the next ransomware event. What should they build?",
+   "choices": [
+    "A longer firewall ruleset",
+    "An incident response playbook, then exercise it with tabletop drills",
+    "A new org chart only",
+    "A stricter password policy"
+   ],
+   "answer": 1,
+   "explanation": "Playbooks codify response steps and tabletop exercises validate them before a real incident.",
+   "source": "CompTIA Security+ SY0-701 objective 4.8",
+   "sh": "ok"
   }
  ]
 }

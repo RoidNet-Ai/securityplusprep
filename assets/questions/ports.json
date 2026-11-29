@@ -1440,6 +1440,356 @@
    "explanation": "The kpasswd service runs on TCP/UDP 464 while authentication (AS/TGS exchanges) uses 88. Both belong to a Kerberos realm's exposed surface on domain controllers.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (Kerberos 88, kpasswd 464)",
    "sh": "ok"
+  },
+  {
+   "id": "pt-106",
+   "q": "In passive-mode FTP, which ports does the server use for data connections?",
+   "choices": [
+    "Port 20 only",
+    "Ephemeral high ports the client connects to",
+    "Port 21 only",
+    "UDP 53"
+   ],
+   "answer": 1,
+   "explanation": "Passive FTP has the server open a random high port and wait for the client's data connection, unlike active mode's port 20 callback.",
+   "source": "IANA service name registry; RFC 959",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-107",
+   "q": "Which TCP port does SIP use when secured with TLS?",
+   "choices": [
+    "5060",
+    "5061",
+    "5070",
+    "1720"
+   ],
+   "answer": 1,
+   "explanation": "SIP over TLS (SIPS) listens on TCP 5061; 5060 is cleartext signaling.",
+   "source": "IANA service name registry; RFC 3261",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-108",
+   "q": "Which port does the H.323 video-conferencing protocol use for call setup?",
+   "choices": [
+    "1720",
+    "5060",
+    "3389",
+    "1433"
+   ],
+   "answer": 0,
+   "explanation": "H.323 call signaling uses TCP 1720.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-109",
+   "q": "Which TCP port does iSCSI storage traffic use by default?",
+   "choices": [
+    "2049",
+    "3260",
+    "873",
+    "548"
+   ],
+   "answer": 1,
+   "explanation": "iSCSI target portals listen on TCP 3260.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-110",
+   "q": "Which port does NFS (Network File System) use in modern implementations?",
+   "choices": [
+    "111 only",
+    "2049",
+    "445",
+    "3260"
+   ],
+   "answer": 1,
+   "explanation": "NFSv4 runs over TCP 2049; earlier versions also used portmapper 111.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-111",
+   "q": "Which TCP port does a SOCKS proxy typically listen on?",
+   "choices": [
+    "3128",
+    "8080",
+    "1080",
+    "8888"
+   ],
+   "answer": 2,
+   "explanation": "SOCKS proxies conventionally use TCP 1080.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-112",
+   "q": "Which port is the de-facto default for Squid and many HTTP proxy servers?",
+   "choices": [
+    "3128",
+    "443",
+    "8443",
+    "9090"
+   ],
+   "answer": 0,
+   "explanation": "HTTP caching proxies commonly listen on TCP 3128 (Squid) or 8080.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-113",
+   "q": "Which UDP port, when exposed to the internet, allowed memcached servers to be abused for massive DDoS amplification?",
+   "choices": [
+    "11211",
+    "6379",
+    "9200",
+    "27017"
+   ],
+   "answer": 0,
+   "explanation": "Open memcached on UDP 11211 was abused for record amplification attacks; it must never be internet-exposed.",
+   "source": "IANA service name registry; US-CERT alert TA18-201A",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-114",
+   "q": "Which TCP port does the Redis in-memory data store use by default?",
+   "choices": [
+    "6379",
+    "11211",
+    "27017",
+    "5432"
+   ],
+   "answer": 0,
+   "explanation": "Redis listens on TCP 6379 and ships without authentication by default in older versions.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-115",
+   "q": "Which TCP port does MongoDB use by default?",
+   "choices": [
+    "27017",
+    "9200",
+    "1521",
+    "3306"
+   ],
+   "answer": 0,
+   "explanation": "MongoDB listens on TCP 27017; unsecured exposed instances are a common breach source.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-116",
+   "q": "Which TCP port serves Elasticsearch's HTTP REST API by default?",
+   "choices": [
+    "9200",
+    "9300",
+    "8080",
+    "5601"
+   ],
+   "answer": 0,
+   "explanation": "Elasticsearch exposes its REST API on TCP 9200 (9300 is node-to-node transport).",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-117",
+   "q": "An exposed Docker daemon API without TLS listens on which TCP port, a frequent container-takeover vector?",
+   "choices": [
+    "2375",
+    "2376",
+    "6443",
+    "10250"
+   ],
+   "answer": 0,
+   "explanation": "Docker's unauthenticated plain-HTTP API uses TCP 2375; 2376 is the TLS-protected port.",
+   "source": "Docker documentation; IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-118",
+   "q": "Which TCP port does the Kubernetes API server use for secure HTTPS access?",
+   "choices": [
+    "6443",
+    "2379",
+    "8080",
+    "9090"
+   ],
+   "answer": 0,
+   "explanation": "The Kubernetes API server listens on TCP 6443 for authenticated HTTPS requests.",
+   "source": "Kubernetes documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-119",
+   "q": "Which TCP port does the etcd key-value store (Kubernetes backing store) use for client traffic?",
+   "choices": [
+    "2379",
+    "6443",
+    "8200",
+    "9090"
+   ],
+   "answer": 0,
+   "explanation": "etcd serves client requests on TCP 2379 (2380 is peer traffic).",
+   "source": "etcd documentation; IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-120",
+   "q": "Which UDP port does the IPMI/BMC Remote Management Control Protocol use, a known bare-metal attack surface?",
+   "choices": [
+    "623",
+    "161",
+    "514",
+    "69"
+   ],
+   "answer": 0,
+   "explanation": "IPMI RMCP runs on UDP 623; exposed BMCs allow full server takeover and need isolation.",
+   "source": "IANA service name registry; CISA guidance",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-121",
+   "q": "Which UDP port does SSDP (UPnP discovery) use, often abused for DDoS amplification?",
+   "choices": [
+    "1900",
+    "5353",
+    "5355",
+    "137"
+   ],
+   "answer": 0,
+   "explanation": "SSDP listens on UDP 1900; internet-exposed UPnP devices reflect and amplify traffic.",
+   "source": "IANA service name registry; US-CERT alert TA14-017A",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-122",
+   "q": "Which UDP port does the Modbus industrial protocol use for its TCP variant's well-known counterpart... which TCP port does Modbus/TCP use?",
+   "choices": [
+    "502",
+    "47808",
+    "20000",
+    "102"
+   ],
+   "answer": 0,
+   "explanation": "Modbus/TCP listens on TCP 502 and has no built-in authentication.",
+   "source": "IANA service name registry; CISA ICS guidance",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-123",
+   "q": "Which UDP port carries BACnet building-automation traffic?",
+   "choices": [
+    "47808",
+    "502",
+    "20000",
+    "102"
+   ],
+   "answer": 0,
+   "explanation": "BACnet/IP uses UDP 47808; exposed building controllers are a known OT risk.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-124",
+   "q": "Which TCP port does the DNP3 SCADA protocol use?",
+   "choices": [
+    "20000",
+    "502",
+    "47808",
+    "102"
+   ],
+   "answer": 0,
+   "explanation": "DNP3 uses TCP/UDP 20000 in electric-utility SCADA networks.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-125",
+   "q": "Which TCP port does Siemens S7 industrial protocol use?",
+   "choices": [
+    "102",
+    "502",
+    "20000",
+    "47808"
+   ],
+   "answer": 0,
+   "explanation": "S7comm uses TCP 102 (ISO-TSAP); the Stuxnet incident targeted S7 systems.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-126",
+   "q": "Which IP protocol number identifies Authentication Header (AH), the IPsec protocol providing integrity without encryption?",
+   "choices": [
+    "50",
+    "51",
+    "47",
+    "89"
+   ],
+   "answer": 1,
+   "explanation": "AH is IP protocol 51; ESP is 50 and encrypts.",
+   "source": "IANA protocol numbers registry; RFC 4302",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-127",
+   "q": "Which IP protocol number does GRE (Generic Routing Encapsulation), used by PPTP for its tunneled data, use?",
+   "choices": [
+    "47",
+    "50",
+    "51",
+    "112"
+   ],
+   "answer": 0,
+   "explanation": "GRE is IP protocol 47; PPTP control runs on TCP 1723 while tunneled data rides GRE.",
+   "source": "IANA protocol numbers registry; RFC 2784",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-128",
+   "q": "Which IP protocol number does OSPF use directly (it does not run over TCP or UDP)?",
+   "choices": [
+    "89",
+    "88",
+    "112",
+    "47"
+   ],
+   "answer": 0,
+   "explanation": "OSPF runs directly over IP as protocol 89.",
+   "source": "IANA protocol numbers registry; RFC 2328",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-129",
+   "q": "Which IP protocol number does VRRP (Virtual Router Redundancy Protocol) use?",
+   "choices": [
+    "112",
+    "89",
+    "47",
+    "50"
+   ],
+   "answer": 0,
+   "explanation": "VRRP is IP protocol 112, used for first-hop gateway redundancy.",
+   "source": "IANA protocol numbers registry; RFC 5798",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-130",
+   "q": "Which UDP/TCP port does DNS over TLS (DoT) use?",
+   "choices": [
+    "853",
+    "443",
+    "53",
+    "8853"
+   ],
+   "answer": 0,
+   "explanation": "DoT encrypts DNS inside TLS on port 853; DoH instead shares 443 with HTTPS.",
+   "source": "IANA service name registry; RFC 7858",
+   "sh": "ok"
   }
  ]
 }
