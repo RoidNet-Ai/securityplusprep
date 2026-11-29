@@ -1,695 +1,835 @@
 {
- "category": "pbq",
- "questions": [
-  {
-   "id": "pb-001",
-   "q": "Scenario: an e-commerce site must stay up during a regional cloud outage. You can change one architectural element today. Which change best improves availability?",
-   "choices": [
-    "Enable verbose logging",
-    "Deploy the app across multiple availability zones behind a load balancer with health checks",
-    "Deploy a single very large instance in the biggest region with a generous headroom margin for growth",
-    "Add more local SSD to the web server"
-   ],
-   "answer": 1,
-   "explanation": "Multi-AZ deployment behind health-checked load balancing removes the single point of failure. Bigger single servers and logs do not survive a zone loss.",
-   "source": "CompTIA Security+ SY0-701 objective 3.4 (resilience design)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-002",
-   "q": "Scenario: a user clicks a link and a fake login page steals their credentials. The URL is one letter off from the real site. Which layered defenses would most directly have stopped account takeover?",
-   "choices": [
-    "Stronger password complexity rules plus monthly expiry for all users and admins",
-    "Full disk encryption",
-    "Phishing-resistant MFA (FIDO2) plus user awareness and web filtering",
-    "Longer session timeouts"
-   ],
-   "answer": 2,
-   "explanation": "FIDO2 keys bind authentication to the real origin, so a look-alike domain cannot replay the credential. Filtering blocks the page and training reduces clicks.",
-   "source": "CompTIA Security+ SY0-701 objectives 2.2 and 4.6",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-003",
-   "q": "Scenario: logs show an internal host beaconing to an uncommon external IP every 60 seconds on TCP 443, then downloading a second-stage payload. What is the FIRST containment action?",
-   "choices": [
-    "Isolate the host from the network (EDR containment or switch quarantine)",
-    "Reimage the host immediately",
-    "Block the destination IP at the perimeter firewall and close the case as resolved",
-    "Delete the local logs to protect privacy"
-   ],
-   "answer": 0,
-   "explanation": "Isolate first to stop command-and-control and lateral movement, then investigate and eradicate. Blocking the IP alone leaves the implant resident; reimaging before scoping may lose evidence.",
-   "source": "CompTIA Security+ SY0-701 objective 4.8 (containment)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-004",
-   "q": "Scenario: developers hard-code API keys into a mobile app that ships to stores. Decompiling apps is trivial. What is the correct remediation pattern?",
-   "choices": [
-    "Encode keys in Base64",
-    "Move secrets server-side; the app calls your API with short-lived user tokens, and rotate exposed keys",
-    "Obfuscate the keys in the binary with a stronger encoding scheme so extraction takes attackers much longer",
-    "Obfuscate the keys harder"
-   ],
-   "answer": 1,
-   "explanation": "Anything in a shipped binary is public. Secrets belong on the server; clients get short-lived scoped tokens, and already-shipped keys must be rotated.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (secrets management)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-005",
-   "q": "Scenario: a hospital must give doctors fast access to records while proving who saw which record for compliance. Which combination fits best?",
-   "choices": [
-    "One shared account per ward for speed, with a signed usage policy",
-    "Export records to USB for each ward",
-    "Individual accounts, role-based access, and audited access logs",
-    "Open access inside the LAN"
-   ],
-   "answer": 2,
-   "explanation": "Individual accounts with RBAC give fast, appropriate access, and audit logs provide attribution. Shared accounts destroy non-repudiation.",
-   "source": "CompTIA Security+ SY0-701 objectives 5.1 and 5.3",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-006",
-   "q": "Scenario: after a vendor breach, your SOC must find whether any employee credentials from that vendor work on your SSO. What is the most direct control?",
-   "choices": [
-    "Block the vendor's domain at the email gateway and brief staff not to reuse corporate passwords anywhere",
-    "Check for credential-stuffing attempts, enforce MFA, and require resets for reused passwords",
-    "Block the vendor's website",
-    "Disable the SSO"
-   ],
-   "answer": 1,
-   "explanation": "Credential stuffing reuses leaked passwords. Detect anomalous logins, enforce MFA so a password alone fails, and reset exposed credentials.",
-   "source": "CompTIA Security+ SY0-701 objectives 2.2 and 4.6",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-007",
-   "q": "Scenario: a branch office needs its own firewall. Which default policy best follows zero-standing-trust?",
-   "choices": [
-    "Deny all by default; permit only documented required flows",
-    "Permit all by default; deny documented abuse cases as they appear over time",
-    "Mirror the ISP router's defaults",
-    "Allow all; log everything"
-   ],
-   "answer": 0,
-   "explanation": "Default-deny with explicit allows minimizes attack surface; anything not needed is blocked.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (firewall rules)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-008",
-   "q": "Scenario: ransomware hit one file server at 14:05. Backups: full every Sunday 01:00, incremental nightly 01:00. It is now Thursday 15:00. What is the data loss window if you restore correctly?",
-   "choices": [
-    "Everything including the operating system",
-    "All data since Sunday",
-    "Only changes since Thursday 01:00",
-    "Everything"
-   ],
-   "answer": 2,
-   "explanation": "Restore Sunday's full plus each incremental through Thursday 01:00; only work after the last incremental is lost. The RPO is one day.",
-   "source": "CompTIA Security+ SY0-701 objective 3.4 (backup restoration)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-009",
-   "q": "Scenario: a public web form starts returning database errors when the input contains a single quote. What class of bug and fix?",
-   "choices": [
-    "SQL injection; parameterized queries and input validation",
-    "Brute-force attack; rate limiting and account lockout controls",
-    "CSRF; add tokens",
-    "XSS; encode output"
-   ],
-   "answer": 0,
-   "explanation": "A quote breaking the query into an error is a classic injection signal. Parameterized statements stop input from changing the query structure.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (SQL injection)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-010",
-   "q": "Scenario: your company onboards 50 remote workers. Management wants access to internal apps without a flat VPN into the whole LAN. Which architecture fits?",
-   "choices": [
-    "ZTNA: per-app, identity- and device-aware brokered access",
-    "Open RDP to the internet with MFA",
-    "Split-tunnel VPN for everyone with longer session timeouts",
-    "Site-to-site VPN to every home"
-   ],
-   "answer": 0,
-   "explanation": "Zero trust network access brokers access to specific applications based on identity and device posture instead of granting network-wide reach.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (ZTNA)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-011",
-   "q": "Scenario: an auditor asks you to prove terminated employees lose access within 24 hours. Which process artifact provides this?",
-   "choices": [
-    "The signed offer letters of their replacements in each role",
-    "The offboarding checklist tied to IAM deprovisioning logs",
-    "The org chart",
-    "The dress code policy"
-   ],
-   "answer": 1,
-   "explanation": "A documented offboarding workflow plus IAM logs showing disabled accounts gives auditable evidence of timely deprovisioning.",
-   "source": "CompTIA Security+ SY0-701 objective 5.1 (personnel policies)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-012",
-   "q": "Scenario: a smart-TV in the meeting room phones home to an unknown cloud service. Policy forbids removing it. Which network control best limits the risk?",
-   "choices": [
-    "Give it a static IP on the server VLAN",
-    "Put it on the guest VLAN with client isolation and internet-only access",
-    "Disable DHCP for the whole building",
-    "Factory-reset it weekly and keep it on the main corporate VLAN for patching"
-   ],
-   "answer": 1,
-   "explanation": "Segmenting IoT onto an isolated VLAN with no internal reach contains a compromised or chatty device while keeping it usable.",
-   "source": "CompTIA Security+ SY0-701 objectives 3.2 and 3.5 (IoT segmentation)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-013",
-   "q": "Scenario: your CA must issue a certificate for a service that answers on many hostnames under one domain (api.example.com, cdn.example.com). Which certificate type is most cost-effective?",
-   "choices": [
-    "A wildcard certificate for *.example.com",
-    "An EV certificate per host",
-    "An extended validation certificate for every subdomain individually",
-    "A self-signed cert per host"
-   ],
-   "answer": 0,
-   "explanation": "A wildcard covers all first-level subdomains with one certificate. Note it does not cover the bare domain or second-level names, and a stolen wildcard key has wide impact.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (certificate types)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-014",
-   "q": "Scenario: a database holds EU customer data. Legal says it must not leave the EU region. Which concept applies?",
-   "choices": [
-    "Data sovereignty/residency",
-    "Tokenization",
-    "Data loss prevention tooling",
-    "Data masking"
-   ],
-   "answer": 0,
-   "explanation": "Data residency/sovereignty requirements dictate where data may be stored and processed; pin the region and restrict replication.",
-   "source": "CompTIA Security+ SY0-701 objective 5.5 (data sovereignty)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-015",
-   "q": "Scenario: a web app must allow users to upload images but uploads keep arriving with embedded web shells. Which control set is appropriate?",
-   "choices": [
-    "Trust the client-supplied Content-Type header and store files in a folder outside version control on the server",
-    "Rename files to .jpg",
-    "Trust the file extension",
-    "Validate content type and magic bytes, store outside the web root, scan, and serve with safe headers"
-   ],
-   "answer": 3,
-   "explanation": "Verify real content, never execute uploads, keep them outside executable paths, and scan for malware. Extensions and renames are cosmetic.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (file upload attacks)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-016",
-   "q": "Scenario: an engineer's home ISP router is compromised and they administer production over SSH. Which changes reduce the exposure MOST?",
-   "choices": [
-    "Require VPN/ZTNA first, restrict SSH to the jump host by source IP, and use key-based auth only",
-    "Change the SSH port to 2222",
-    "Enable Telnet as a backup path",
-    "Give the engineer a static IP at home and open SSH to that address only, leaving everything else unchanged"
-   ],
-   "answer": 0,
-   "explanation": "Layered access: reachability only through the hardened access path, source restrictions, and phishing-resistant key auth. Port changes are obscurity, not security.",
-   "source": "CompTIA Security+ SY0-701 objectives 3.2 and 4.6",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-017",
-   "q": "Scenario: marketing wants third-party analytics on the payment page. Security review flags script-skimming risk (Magecart-style). Best mitigation?",
-   "choices": [
-    "Allow it but monitor monthly",
-    "Load all vendor scripts synchronously in the page head so marketing dashboards stay accurate and complete at all times",
-    "Rename the payment page URL",
-    "Keep third-party scripts off the payment flow; where unavoidable, use SRI, CSP and a separate payment iframe"
-   ],
-   "answer": 3,
-   "explanation": "Remove third-party JS from card flows; subresource integrity pins script hashes, CSP limits sources, and isolating payment fields in a PCI provider's iframe shrinks scope.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (web supply chain)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-018",
-   "q": "Scenario: you must choose between storing passwords with SHA-256 + salt or bcrypt(cost 12). Which and why?",
-   "choices": [
-    "SHA-256 with a single global salt, since a stronger hash always beats a slow one",
-    "Either: a salt makes them equal",
-    "bcrypt: it is deliberately slow with tunable cost, resisting offline cracking",
-    "SHA-256: faster verification"
-   ],
-   "answer": 2,
-   "explanation": "Fast hashes let attackers test billions of guesses per second on a leaked database. bcrypt/scrypt/Argon2/PBKDF2 are memory- or time-hard and tunable.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (password hashing)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-019",
-   "q": "Scenario: a SaaS dashboard alerts that TLS certificates expire at random times because renewals are manual. What is the durable fix?",
-   "choices": [
-    "Switch to self-signed certs",
-    "Calendar reminders for the on-call engineer to renew manually each quarter",
-    "Buy 5-year certificates",
-    "Automate issuance and renewal (e.g., ACME) with expiry monitoring"
-   ],
-   "answer": 3,
-   "explanation": "Automated certificate lifecycle management (ACME such as Let's Encrypt) plus monitoring eliminates expired-cert outages; manual tracking does not scale.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (certificate lifecycle)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-020",
-   "q": "Scenario: a critical legacy app cannot be patched but has a known remote exploit. What is the best compensating control set?",
-   "choices": [
-    "Isolate it on a restricted segment, put a virtual-patching IPS rule in front, restrict access to named admins, and monitor",
-    "Accept the risk silently",
-    "Patch it anyway during the next maintenance window, accepting the outage and regression risk to the critical business process it supports",
-    "Rename the server"
-   ],
-   "answer": 0,
-   "explanation": "When patching is impossible, compensating controls shrink exposure: segmentation, virtual patching, strict access and detection, documented as a risk decision.",
-   "source": "CompTIA Security+ SY0-701 objectives 1.1 and 4.1 (compensating controls)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-021",
-   "q": "Scenario: employees plug found USB drives into workstations 'to find the owner'. Two machines are now infected. Which controls target this behavior?",
-   "choices": [
-    "A policy reminder email to all staff and a freshly signed acceptable-use agreement from everyone",
-    "Shredding paper records",
-    "Stronger Wi-Fi passwords",
-    "USB device control (block unapproved storage), autorun disabled, and targeted training"
-   ],
-   "answer": 3,
-   "explanation": "Technical device control stops the drive from mounting; disabling autorun prevents automatic execution; training addresses the baiting behavior.",
-   "source": "CompTIA Security+ SY0-701 objectives 2.2 and 3.5",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-022",
-   "q": "Scenario: a cloud storage bucket with customer exports was public for 6 hours. What is the correct FIRST response step?",
-   "choices": [
-    "Rename the files",
-    "Restrict access, then review access logs to scope what was read, and follow breach-notification requirements",
-    "Delete the bucket",
-    "Make the bucket private and move on; no customer notice is ever needed for simple storage misconfigurations like this one"
-   ],
-   "answer": 1,
-   "explanation": "Contain (make private) then scope with object-access logs; if personal data was exposed, legal/notification duties (e.g., GDPR 72-hour clock) apply.",
-   "source": "CompTIA Security+ SY0-701 objectives 4.8 and 5.5 (data breach response)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-023",
-   "q": "Scenario: your SIEM raises 4,000 alerts a day and analysts ignore most. What is the most effective improvement?",
-   "choices": [
-    "Forward all alerts to email",
-    "Hire more analysts until every single alert gets a full manual review each day, whatever the cost to the security budget",
-    "Disable noisy sources",
-    "Tune rules, deduplicate, risk-score alerts and automate enrichment so analysts see fewer, higher-fidelity cases"
-   ],
-   "answer": 3,
-   "explanation": "Alert fatigue is fixed by tuning and prioritization, not volume. Enrichment and SOAR automation cut triage time per true positive.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (alert tuning)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-024",
-   "q": "Scenario: two data centers must fail over within 5 minutes with at most 1 minute of data loss for the payment DB. Which design meets it?",
-   "choices": [
-    "Nightly backups shipped to the second site with a documented same-day restore procedure",
-    "Cold standby server",
-    "Weekly tape shipped by courier",
-    "Synchronous or near-sync replication with automated failover and tested runbooks"
-   ],
-   "answer": 3,
-   "explanation": "RTO 5 min / RPO 1 min requires continuous replication and automatic failover, rehearsed regularly. Backups and cold standbys cannot meet the window.",
-   "source": "CompTIA Security+ SY0-701 objective 3.4 (RTO/RPO design)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-025",
-   "q": "Scenario: a developer reports that `npm install` pulled a package version released 10 minutes ago that exfiltrates environment variables. How should the pipeline have caught this?",
-   "choices": [
-    "Lock dependencies, use a private registry with vetting/scanning, and require review for new versions",
-    "Install packages only at night",
-    "Pin the package version and add a code comment warning developers never to update it again under any circumstances",
-    "Run builds as root for speed"
-   ],
-   "answer": 0,
-   "explanation": "Dependency confusion and malicious releases are stopped by lockfiles, vetted internal registries/proxies, scanning and change review, not timing or privileges.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (supply chain / dependency attacks)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-026",
-   "q": "Scenario: staff must reach internal apps from home. Policy forbids exposing the apps publicly. Which solution best fits?",
-   "choices": [
-    "Port-forward RDP on the edge firewall to each worker's registered home IP address",
-    "A public proxy with a secret URL",
-    "A VPN concentrator with MFA so remote users tunnel into the internal network",
-    "Port-forwarding each app on the firewall"
-   ],
-   "answer": 2,
-   "explanation": "A VPN with MFA gives authenticated, encrypted remote access without public exposure. Port forwards and obscurity expose services directly.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (secure remote access)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-027",
-   "q": "Scenario: an auditor asks for proof that firewall rule changes are reviewed and approved before deployment. Which process artifact best provides this?",
-   "choices": [
-    "The DHCP lease table",
-    "The firewall vendor's configuration backup archives",
-    "Change management tickets with recorded approvals",
-    "A list of admin passwords"
-   ],
-   "answer": 2,
-   "explanation": "Change management records show who requested, approved and implemented each rule change, which is exactly the audit trail requested.",
-   "source": "CompTIA Security+ SY0-701 objective 5.1/5.5 (change management)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-028",
-   "q": "Scenario: a hospital must let doctors read patient records but prevent them from copying records to USB. Which control pairing best meets both needs?",
-   "choices": [
-    "WPA3 plus MAC filtering",
-    "Screen filters plus cable locks",
-    "Network DLP plus endpoint USB device control",
-    "Encrypted email alone between named doctors and staff"
-   ],
-   "answer": 2,
-   "explanation": "DLP flags record exfiltration while endpoint device control blocks USB storage writes; encryption and physical controls do not stop an authorized reader copying files.",
-   "source": "CompTIA Security+ SY0-701 objective 4.2 (data protection controls)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-029",
-   "q": "Scenario: after a phishing email, one workstation ran a malicious macro. It is contained but you must prevent recurrence. Which two changes help most?",
-   "choices": [
-    "Block macros from internet-sourced files and run user phishing training",
-    "Restore the workstation from backup and increase email attachment size limits",
-    "Remove antivirus and reimage yearly",
-    "Buy larger monitors and disable the firewall"
-   ],
-   "answer": 0,
-   "explanation": "Mark-of-the-web macro blocking kills the technical vector; training reduces the human vector. The distractors weaken security.",
-   "source": "CompTIA Security+ SY0-701 objectives 2.4/5.4 (phishing, awareness)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-030",
-   "q": "Scenario: a web app stores session tokens in localStorage and was hit by XSS that stole them. Which change best reduces token theft via XSS?",
-   "choices": [
-    "Rename the storage key",
-    "Encrypt localStorage with a key shipped in the JavaScript bundle",
-    "Move tokens to HttpOnly, Secure, SameSite cookies",
-    "Increase the token length"
-   ],
-   "answer": 2,
-   "explanation": "HttpOnly cookies are unreadable from JavaScript, so injected script cannot exfiltrate them. Length or renaming does not stop script access to localStorage.",
-   "source": "OWASP session management cheat sheet; SY0-701 objective 3.2",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-031",
-   "q": "Scenario: two sites must fail over automatically with at most seconds of data loss for the database. Which design fits best?",
-   "choices": [
-    "A cold site with documentation",
-    "Synchronous replication to a standby site with automated promotion",
-    "Weekly rsync of database files",
-    "Weekly tape backups couriered to the standby site in a fireproof case"
-   ],
-   "answer": 1,
-   "explanation": "Synchronous replication keeps the standby current (near-zero RPO) and automated promotion gives fast failover. Tapes and weekly copies lose hours to days of data.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (resilience)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-032",
-   "q": "Scenario: developers hard-code API keys in a public Git repo. The leak is found during a scan. What is the correct immediate sequence?",
-   "choices": [
-    "Revoke/rotate the exposed keys, remove them from history, then adopt a secrets manager",
-    "Delete the repository and recreate it under a different name so old links break for attackers",
-    "Email the team the keys so they remember them",
-    "Change the keys next quarter"
-   ],
-   "answer": 0,
-   "explanation": "Exposed credentials must be considered compromised: revoke and rotate first, scrub history, then prevent recurrence with managed secrets.",
-   "source": "CompTIA Security+ SY0-701 objectives 3.2/5.4 (secrets management)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-033",
-   "q": "Scenario: a company onboards 200 contractors yearly. Each needs temporary access to one project folder, auto-expiring at contract end. What should you implement?",
-   "choices": [
-    "A spreadsheet of passwords",
-    "One shared contractor account",
-    "One shared contractor account per team with the password rotated monthly by the IT department",
-    "Group-based access tied to the contract end date with automated deprovisioning"
-   ],
-   "answer": 3,
-   "explanation": "Group-based RBAC with lifecycle automation grants least privilege and guarantees removal at end date. Shared accounts destroy accountability.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (identity lifecycle)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-034",
-   "q": "Scenario: your IDS alerts on beaconing from an internal host to an unknown IP every 10 minutes. First response step?",
-   "choices": [
-    "Reboot the host to clear the beacon",
-    "Isolate the host from the network and begin forensic triage",
-    "Increase logging verbosity and watch for a second beacon from the host",
-    "Block all outbound traffic company-wide"
-   ],
-   "answer": 1,
-   "explanation": "Regular-interval outbound connections suggest C2 beaconing; isolating the host stops exfiltration while preserving evidence for triage.",
-   "source": "CompTIA Security+ SY0-701 objective 4.4 (incident response)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-035",
-   "q": "Scenario: an executive demands access to all systems 'just in case'. Which principle should you cite to limit this?",
-   "choices": [
-    "Least privilege",
-    "Availability requires universal access",
-    "Defense in depth means everyone gets everything",
-    "Separation of duties only applies to finance"
-   ],
-   "answer": 0,
-   "explanation": "Least privilege grants only what the role requires. Convenience is not a business need, and broad standing access inflates blast radius.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (access control concepts)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-036",
-   "q": "Scenario: logs show a service account logging in interactively at 3 AM from a foreign country. The account only runs batch jobs on one server. What does this most likely indicate?",
-   "choices": [
-    "A scheduled task running under that account credentials",
-    "A time zone display bug",
-    "Credential compromise of the service account",
-    "Normal batch behavior"
-   ],
-   "answer": 2,
-   "explanation": "Service accounts should not log in interactively, especially off-hours from unusual locations; treat as compromised and investigate.",
-   "source": "CompTIA Security+ SY0-701 objective 4.9 (log analysis, indicators)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-037",
-   "q": "Scenario: you must share a large confidential file with an external auditor once. Which method is most appropriate?",
-   "choices": [
-    "A managed file-sharing service with expiring link, MFA and download logging",
-    "A public FTP server",
-    "A USB stick mailed without encryption",
-    "A personal email account with a ZIP password sent in the very same email message"
-   ],
-   "answer": 0,
-   "explanation": "Managed sharing gives authentication, expiry and audit logging. Personal email, public FTP and unencrypted media lack control and traceability.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (secure data exchange)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-038",
-   "q": "Scenario: ransomware hit a file server at midnight. Backups run nightly and are immutable. What is the expected data loss window?",
-   "choices": [
-    "Nothing at all; RAID mirroring already covers the loss",
-    "One week",
-    "Up to the time since the last backup (roughly a day)",
-    "Loss depends on the ransom amount"
-   ],
-   "answer": 2,
-   "explanation": "Recovery point is the last good backup; nightly backups mean up to ~24 hours of changes lost. Immutability protects backups, not live data.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (backup concepts, RPO)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-039",
-   "q": "Scenario: a new SaaS vendor will process customer PII. Before signing, which document best confirms their security posture?",
-   "choices": [
-    "Their pricing page",
-    "Their marketing brochure",
-    "A signed NDA and the vendor's own published security whitepaper",
-    "A recent SOC 2 Type II report or equivalent independent audit"
-   ],
-   "answer": 3,
-   "explanation": "SOC 2 Type II is an independent audit of controls over time, the standard third-party assurance artifact for vendor risk review.",
-   "source": "CompTIA Security+ SY0-701 objective 5.1 (third-party risk)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-040",
-   "q": "Scenario: Wi-Fi for guests must be isolated from the corporate LAN on the same access points. Which features achieve this?",
-   "choices": [
-    "MAC address filtering only",
-    "WPA3 with a shared passphrase given to guests verbally at reception",
-    "WEP on the corporate SSID",
-    "A separate guest SSID mapped to a guest VLAN with client isolation"
-   ],
-   "answer": 3,
-   "explanation": "A distinct SSID into a VLAN with client isolation segments guests from corporate resources. Hidden SSIDs, WEP and MAC filters are not real segmentation.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (network segmentation)",
-   "sh": "ok"
-  },
-  {
-   "id": "pb-041",
-   "q": "Scenario: a file server must keep serving shares if one disk fails, and rebuild automatically when a hot spare is present. Which configuration achieves this?",
-   "choices": [
-    "RAID 0 with no spare",
-    "RAID 5 or RAID 6 with a configured hot spare",
-    "A single large disk",
-    "Two disks in RAID 0"
-   ],
-   "answer": 0,
-   "explanation": "Redundant RAID levels tolerate disk failure; a hot spare automatically replaces the failed member and rebuild starts without intervention.",
-   "source": "CompTIA SY0-701 objective 4.2"
-  },
-  {
-   "id": "pb-042",
-   "q": "Scenario: developers need production-like data for testing but privacy rules forbid using real customer records. What is the BEST solution?",
-   "choices": [
-    "A read-only copy of the production database for maximum realism",
-    "Use data masking/synthetic data in the test environment",
-    "Email the data to the test team",
-    "Disable logging"
-   ],
-   "answer": 1,
-   "explanation": "Masked or synthetic data preserves format and volume without exposing real personal data, satisfying privacy requirements.",
-   "source": "CompTIA SY0-701 objective 5.5; GDPR anonymization guidance"
-  },
-  {
-   "id": "pb-043",
-   "q": "Scenario: after an outage, logs show one server flooding the network with broadcast traffic. Which switch feature would have limited the impact?",
-   "choices": [
-    "Jumbo frames",
-    "Storm control limiting broadcast rates",
-    "Port mirroring",
-    "Link aggregation"
-   ],
-   "answer": 2,
-   "explanation": "Storm control caps broadcast/multicast traffic per port, containing broadcast storms to the offending segment.",
-   "source": "CompTIA SY0-701 objective 2.2; Cisco storm control documentation"
-  },
-  {
-   "id": "pb-044",
-   "q": "Scenario: staff must access internal apps from personal phones, but corporate data must stay contained and remotely wipeable without wiping personal photos. Which technology fits?",
-   "choices": [
-    "Full device wipe only",
-    "Containerization separating work and personal data",
-    "Sharing one VPN password",
-    "Disabling encryption"
-   ],
-   "answer": 3,
-   "explanation": "MDM containerization creates a managed work profile: corporate data stays encrypted and wipeable inside the container, personal data untouched.",
-   "source": "CompTIA SY0-701 objective 3.1"
-  },
-  {
-   "id": "pb-045",
-   "q": "Scenario: an alert shows a workstation making DNS queries to random-looking domains at 3 AM. What is the MOST likely explanation?",
-   "choices": [
-    "Normal DHCP renewal",
-    "DGA-based malware beaconing to command and control",
-    "Windows Update",
-    "NTP synchronisation"
-   ],
-   "answer": 0,
-   "explanation": "Domain generation algorithms produce pseudo-random domains for C2; odd-hours queries to many random domains are classic beaconing.",
-   "source": "CompTIA SY0-701 objective 4.4; threat detection guidance"
-  },
-  {
-   "id": "pb-046",
-   "q": "Scenario: two offices must share files over the internet as if on one LAN, with all traffic encrypted. Which solution fits BEST?",
-   "choices": [
-    "Open FTP",
-    "A site-to-site IPsec VPN between the offices' gateways",
-    "Public SMB shares",
-    "A shared SFTP account on a public cloud VM instance in one office"
-   ],
-   "answer": 1,
-   "explanation": "Site-to-site IPsec tunnels encrypt all traffic between gateways transparently, joining the sites securely over untrusted networks.",
-   "source": "CompTIA SY0-701 objective 3.2; RFC 4301"
-  },
-  {
-   "id": "pb-047",
-   "q": "Scenario: you must prove to auditors that only approved software runs on payment servers. Which control directly enforces this?",
-   "choices": [
-    "Antivirus scans weekly",
-    "Application allow listing",
-    "Screen savers",
-    "Disk quotas"
-   ],
-   "answer": 2,
-   "explanation": "Allow listing permits only explicitly approved executables to run, directly blocking unauthorized software on critical systems.",
-   "source": "CompTIA SY0-701 objective 3.2; NIST SP 800-167"
-  },
-  {
-   "id": "pb-048",
-   "q": "Scenario: a phishing email passed the gateway because the sender spoofed your own domain. Which published record would have let receivers reject it?",
-   "choices": [
-    "A longer TTL",
-    "A DMARC reject policy backed by SPF and DKIM",
-    "A larger MX priority",
-    "An AAAA record"
-   ],
-   "answer": 3,
-   "explanation": "With DMARC p=reject and aligned SPF/DKIM, receiving servers reject spoofed mail claiming your domain.",
-   "source": "CompTIA SY0-701 objective 1.4; RFC 7489"
-  },
-  {
-   "id": "pb-049",
-   "q": "Scenario: legacy software requires an OS version that no longer receives patches, but cannot be replaced this year. What compensating control BEST reduces risk?",
-   "choices": [
-    "Give it full internet access",
-    "Isolate it on a segmented VLAN with strict ACLs and monitoring",
-    "Disable its firewall",
-    "Share its admin password"
-   ],
-   "answer": 0,
-   "explanation": "Segmentation and tight access rules contain an unpatchable legacy system; monitoring detects compromise of the high-risk asset.",
-   "source": "CompTIA SY0-701 objective 3.2; compensating controls guidance"
-  },
-  {
-   "id": "pb-050",
-   "q": "Scenario: users report slowness, and monitoring shows the DNS server resolving the same external name thousands of times per second from many internal hosts. What is happening?",
-   "choices": [
-    "Normal caching",
-    "A DNS amplification or tunneling pattern worth investigating as malicious",
-    "The server is too new",
-    "Normal load from a new software rollout across the entire corporate estate"
-   ],
-   "answer": 1,
-   "explanation": "Abnormal repeated external DNS queries from many hosts suggest DNS tunneling for exfiltration or participation in amplification abuse.",
-   "source": "CompTIA SY0-701 objective 4.4; DNS security guidance"
-  }
- ]
+  "category": "pbq",
+  "questions": [
+    {
+      "id": "pb-001",
+      "q": "Scenario: an e-commerce site must stay up during a regional cloud outage. You can change one architectural element today. Which change best improves availability?",
+      "choices": [
+        "Enable verbose logging",
+        "Deploy the app across multiple availability zones behind a load balancer with health checks",
+        "Deploy a single very large instance in the biggest region with a generous headroom margin for growth",
+        "Add more local SSD to the web server"
+      ],
+      "answer": 1,
+      "explanation": "Multi-AZ deployment behind health-checked load balancing removes the single point of failure. Bigger single servers and logs do not survive a zone loss.",
+      "source": "CompTIA Security+ SY0-701 objective 3.4 (resilience design)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-002",
+      "q": "Scenario: a user clicks a link and a fake login page steals their credentials. The URL is one letter off from the real site. Which layered defenses would most directly have stopped account takeover?",
+      "choices": [
+        "Stronger password complexity rules plus monthly expiry for all users and admins",
+        "Full disk encryption",
+        "Phishing-resistant MFA (FIDO2) plus user awareness and web filtering",
+        "Longer session timeouts"
+      ],
+      "answer": 2,
+      "explanation": "FIDO2 keys bind authentication to the real origin, so a look-alike domain cannot replay the credential. Filtering blocks the page and training reduces clicks.",
+      "source": "CompTIA Security+ SY0-701 objectives 2.2 and 4.6",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-003",
+      "q": "Scenario: logs show an internal host beaconing to an uncommon external IP every 60 seconds on TCP 443, then downloading a second-stage payload. What is the FIRST containment action?",
+      "choices": [
+        "Isolate the host from the network (EDR containment or switch quarantine)",
+        "Reimage the host immediately",
+        "Block the destination IP at the perimeter firewall and close the case as resolved",
+        "Delete the local logs to protect privacy"
+      ],
+      "answer": 0,
+      "explanation": "Isolate first to stop command-and-control and lateral movement, then investigate and eradicate. Blocking the IP alone leaves the implant resident; reimaging before scoping may lose evidence.",
+      "source": "CompTIA Security+ SY0-701 objective 4.8 (containment)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-004",
+      "q": "Scenario: developers hard-code API keys into a mobile app that ships to stores. Decompiling apps is trivial. What is the correct remediation pattern?",
+      "choices": [
+        "Encode keys in Base64",
+        "Move secrets server-side; the app calls your API with short-lived user tokens, and rotate exposed keys",
+        "Obfuscate the keys in the binary with a stronger encoding scheme so extraction takes attackers much longer",
+        "Obfuscate the keys harder"
+      ],
+      "answer": 1,
+      "explanation": "Anything in a shipped binary is public. Secrets belong on the server; clients get short-lived scoped tokens, and already-shipped keys must be rotated.",
+      "source": "CompTIA Security+ SY0-701 objective 3.2 (secrets management)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-005",
+      "q": "Scenario: a hospital must give doctors fast access to records while proving who saw which record for compliance. Which combination fits best?",
+      "choices": [
+        "One shared account per ward for speed, with a signed usage policy",
+        "Export records to USB for each ward",
+        "Individual accounts, role-based access, and audited access logs",
+        "Open access inside the LAN"
+      ],
+      "answer": 2,
+      "explanation": "Individual accounts with RBAC give fast, appropriate access, and audit logs provide attribution. Shared accounts destroy non-repudiation.",
+      "source": "CompTIA Security+ SY0-701 objectives 5.1 and 5.3",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-006",
+      "q": "Scenario: after a vendor breach, your SOC must find whether any employee credentials from that vendor work on your SSO. What is the most direct control?",
+      "choices": [
+        "Block the vendor's domain at the email gateway and brief staff not to reuse corporate passwords anywhere",
+        "Check for credential-stuffing attempts, enforce MFA, and require resets for reused passwords",
+        "Block the vendor's website",
+        "Disable the SSO"
+      ],
+      "answer": 1,
+      "explanation": "Credential stuffing reuses leaked passwords. Detect anomalous logins, enforce MFA so a password alone fails, and reset exposed credentials.",
+      "source": "CompTIA Security+ SY0-701 objectives 2.2 and 4.6",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-007",
+      "q": "Scenario: a branch office needs its own firewall. Which default policy best follows zero-standing-trust?",
+      "choices": [
+        "Deny all by default; permit only documented required flows",
+        "Permit all by default; deny documented abuse cases as they appear over time",
+        "Mirror the ISP router's defaults",
+        "Allow all; log everything"
+      ],
+      "answer": 0,
+      "explanation": "Default-deny with explicit allows minimizes attack surface; anything not needed is blocked.",
+      "source": "CompTIA Security+ SY0-701 objective 3.2 (firewall rules)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-008",
+      "q": "Scenario: ransomware hit one file server at 14:05. Backups: full every Sunday 01:00, incremental nightly 01:00. It is now Thursday 15:00. What is the data loss window if you restore correctly?",
+      "choices": [
+        "Everything including the operating system",
+        "All data since Sunday",
+        "Only changes since Thursday 01:00",
+        "Everything"
+      ],
+      "answer": 2,
+      "explanation": "Restore Sunday's full plus each incremental through Thursday 01:00; only work after the last incremental is lost. The RPO is one day.",
+      "source": "CompTIA Security+ SY0-701 objective 3.4 (backup restoration)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-009",
+      "q": "Scenario: a public web form starts returning database errors when the input contains a single quote. What class of bug and fix?",
+      "choices": [
+        "SQL injection; parameterized queries and input validation",
+        "Brute-force attack; rate limiting and account lockout controls",
+        "CSRF; add tokens",
+        "XSS; encode output"
+      ],
+      "answer": 0,
+      "explanation": "A quote breaking the query into an error is a classic injection signal. Parameterized statements stop input from changing the query structure.",
+      "source": "CompTIA Security+ SY0-701 objective 2.3 (SQL injection)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-010",
+      "q": "Scenario: your company onboards 50 remote workers. Management wants access to internal apps without a flat VPN into the whole LAN. Which architecture fits?",
+      "choices": [
+        "ZTNA: per-app, identity- and device-aware brokered access",
+        "Open RDP to the internet with MFA",
+        "Split-tunnel VPN for everyone with longer session timeouts",
+        "Site-to-site VPN to every home"
+      ],
+      "answer": 0,
+      "explanation": "Zero trust network access brokers access to specific applications based on identity and device posture instead of granting network-wide reach.",
+      "source": "CompTIA Security+ SY0-701 objective 3.2 (ZTNA)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-011",
+      "q": "Scenario: an auditor asks you to prove terminated employees lose access within 24 hours. Which process artifact provides this?",
+      "choices": [
+        "The signed offer letters of their replacements in each role",
+        "The offboarding checklist tied to IAM deprovisioning logs",
+        "The org chart",
+        "The dress code policy"
+      ],
+      "answer": 1,
+      "explanation": "A documented offboarding workflow plus IAM logs showing disabled accounts gives auditable evidence of timely deprovisioning.",
+      "source": "CompTIA Security+ SY0-701 objective 5.1 (personnel policies)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-012",
+      "q": "Scenario: a smart-TV in the meeting room phones home to an unknown cloud service. Policy forbids removing it. Which network control best limits the risk?",
+      "choices": [
+        "Give it a static IP on the server VLAN",
+        "Put it on the guest VLAN with client isolation and internet-only access",
+        "Disable DHCP for the whole building",
+        "Factory-reset it weekly and keep it on the main corporate VLAN for patching"
+      ],
+      "answer": 1,
+      "explanation": "Segmenting IoT onto an isolated VLAN with no internal reach contains a compromised or chatty device while keeping it usable.",
+      "source": "CompTIA Security+ SY0-701 objectives 3.2 and 3.5 (IoT segmentation)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-013",
+      "q": "Scenario: your CA must issue a certificate for a service that answers on many hostnames under one domain (api.example.com, cdn.example.com). Which certificate type is most cost-effective?",
+      "choices": [
+        "A wildcard certificate for *.example.com",
+        "An EV certificate per host",
+        "An extended validation certificate for every subdomain individually",
+        "A self-signed cert per host"
+      ],
+      "answer": 0,
+      "explanation": "A wildcard covers all first-level subdomains with one certificate. Note it does not cover the bare domain or second-level names, and a stolen wildcard key has wide impact.",
+      "source": "CompTIA Security+ SY0-701 objective 1.4 (certificate types)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-014",
+      "q": "Scenario: a database holds EU customer data. Legal says it must not leave the EU region. Which concept applies?",
+      "choices": [
+        "Data sovereignty/residency",
+        "Tokenization",
+        "Data loss prevention tooling",
+        "Data masking"
+      ],
+      "answer": 0,
+      "explanation": "Data residency/sovereignty requirements dictate where data may be stored and processed; pin the region and restrict replication.",
+      "source": "CompTIA Security+ SY0-701 objective 5.5 (data sovereignty)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-015",
+      "q": "Scenario: a web app must allow users to upload images but uploads keep arriving with embedded web shells. Which control set is appropriate?",
+      "choices": [
+        "Trust the client-supplied Content-Type header and store files in a folder outside version control on the server",
+        "Rename files to .jpg",
+        "Trust the file extension",
+        "Validate content type and magic bytes, store outside the web root, scan, and serve with safe headers"
+      ],
+      "answer": 3,
+      "explanation": "Verify real content, never execute uploads, keep them outside executable paths, and scan for malware. Extensions and renames are cosmetic.",
+      "source": "CompTIA Security+ SY0-701 objective 2.3 (file upload attacks)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-016",
+      "q": "Scenario: an engineer's home ISP router is compromised and they administer production over SSH. Which changes reduce the exposure MOST?",
+      "choices": [
+        "Require VPN/ZTNA first, restrict SSH to the jump host by source IP, and use key-based auth only",
+        "Change the SSH port to 2222",
+        "Enable Telnet as a backup path",
+        "Give the engineer a static IP at home and open SSH to that address only, leaving everything else unchanged"
+      ],
+      "answer": 0,
+      "explanation": "Layered access: reachability only through the hardened access path, source restrictions, and phishing-resistant key auth. Port changes are obscurity, not security.",
+      "source": "CompTIA Security+ SY0-701 objectives 3.2 and 4.6",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-017",
+      "q": "Scenario: marketing wants third-party analytics on the payment page. Security review flags script-skimming risk (Magecart-style). Best mitigation?",
+      "choices": [
+        "Allow it but monitor monthly",
+        "Load all vendor scripts synchronously in the page head so marketing dashboards stay accurate and complete at all times",
+        "Rename the payment page URL",
+        "Keep third-party scripts off the payment flow; where unavoidable, use SRI, CSP and a separate payment iframe"
+      ],
+      "answer": 3,
+      "explanation": "Remove third-party JS from card flows; subresource integrity pins script hashes, CSP limits sources, and isolating payment fields in a PCI provider's iframe shrinks scope.",
+      "source": "CompTIA Security+ SY0-701 objective 2.3 (web supply chain)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-018",
+      "q": "Scenario: you must choose between storing passwords with SHA-256 + salt or bcrypt(cost 12). Which and why?",
+      "choices": [
+        "SHA-256 with a single global salt, since a stronger hash always beats a slow one",
+        "Either: a salt makes them equal",
+        "bcrypt: it is deliberately slow with tunable cost, resisting offline cracking",
+        "SHA-256: faster verification"
+      ],
+      "answer": 2,
+      "explanation": "Fast hashes let attackers test billions of guesses per second on a leaked database. bcrypt/scrypt/Argon2/PBKDF2 are memory- or time-hard and tunable.",
+      "source": "CompTIA Security+ SY0-701 objective 1.4 (password hashing)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-019",
+      "q": "Scenario: a SaaS dashboard alerts that TLS certificates expire at random times because renewals are manual. What is the durable fix?",
+      "choices": [
+        "Switch to self-signed certs",
+        "Calendar reminders for the on-call engineer to renew manually each quarter",
+        "Buy 5-year certificates",
+        "Automate issuance and renewal (e.g., ACME) with expiry monitoring"
+      ],
+      "answer": 3,
+      "explanation": "Automated certificate lifecycle management (ACME such as Let's Encrypt) plus monitoring eliminates expired-cert outages; manual tracking does not scale.",
+      "source": "CompTIA Security+ SY0-701 objective 1.4 (certificate lifecycle)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-020",
+      "q": "Scenario: a critical legacy app cannot be patched but has a known remote exploit. What is the best compensating control set?",
+      "choices": [
+        "Isolate it on a restricted segment, put a virtual-patching IPS rule in front, restrict access to named admins, and monitor",
+        "Accept the risk silently",
+        "Patch it anyway during the next maintenance window, accepting the outage and regression risk to the critical business process it supports",
+        "Rename the server"
+      ],
+      "answer": 0,
+      "explanation": "When patching is impossible, compensating controls shrink exposure: segmentation, virtual patching, strict access and detection, documented as a risk decision.",
+      "source": "CompTIA Security+ SY0-701 objectives 1.1 and 4.1 (compensating controls)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-021",
+      "q": "Scenario: employees plug found USB drives into workstations 'to find the owner'. Two machines are now infected. Which controls target this behavior?",
+      "choices": [
+        "A policy reminder email to all staff and a freshly signed acceptable-use agreement from everyone",
+        "Shredding paper records",
+        "Stronger Wi-Fi passwords",
+        "USB device control (block unapproved storage), autorun disabled, and targeted training"
+      ],
+      "answer": 3,
+      "explanation": "Technical device control stops the drive from mounting; disabling autorun prevents automatic execution; training addresses the baiting behavior.",
+      "source": "CompTIA Security+ SY0-701 objectives 2.2 and 3.5",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-022",
+      "q": "Scenario: a cloud storage bucket with customer exports was public for 6 hours. What is the correct FIRST response step?",
+      "choices": [
+        "Rename the files",
+        "Restrict access, then review access logs to scope what was read, and follow breach-notification requirements",
+        "Delete the bucket",
+        "Make the bucket private and move on; no customer notice is ever needed for simple storage misconfigurations like this one"
+      ],
+      "answer": 1,
+      "explanation": "Contain (make private) then scope with object-access logs; if personal data was exposed, legal/notification duties (e.g., GDPR 72-hour clock) apply.",
+      "source": "CompTIA Security+ SY0-701 objectives 4.8 and 5.5 (data breach response)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-023",
+      "q": "Scenario: your SIEM raises 4,000 alerts a day and analysts ignore most. What is the most effective improvement?",
+      "choices": [
+        "Forward all alerts to email",
+        "Hire more analysts until every single alert gets a full manual review each day, whatever the cost to the security budget",
+        "Disable noisy sources",
+        "Tune rules, deduplicate, risk-score alerts and automate enrichment so analysts see fewer, higher-fidelity cases"
+      ],
+      "answer": 3,
+      "explanation": "Alert fatigue is fixed by tuning and prioritization, not volume. Enrichment and SOAR automation cut triage time per true positive.",
+      "source": "CompTIA Security+ SY0-701 objective 4.3 (alert tuning)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-024",
+      "q": "Scenario: two data centers must fail over within 5 minutes with at most 1 minute of data loss for the payment DB. Which design meets it?",
+      "choices": [
+        "Nightly backups shipped to the second site with a documented same-day restore procedure",
+        "Cold standby server",
+        "Weekly tape shipped by courier",
+        "Synchronous or near-sync replication with automated failover and tested runbooks"
+      ],
+      "answer": 3,
+      "explanation": "RTO 5 min / RPO 1 min requires continuous replication and automatic failover, rehearsed regularly. Backups and cold standbys cannot meet the window.",
+      "source": "CompTIA Security+ SY0-701 objective 3.4 (RTO/RPO design)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-025",
+      "q": "Scenario: a developer reports that `npm install` pulled a package version released 10 minutes ago that exfiltrates environment variables. How should the pipeline have caught this?",
+      "choices": [
+        "Lock dependencies, use a private registry with vetting/scanning, and require review for new versions",
+        "Install packages only at night",
+        "Pin the package version and add a code comment warning developers never to update it again under any circumstances",
+        "Run builds as root for speed"
+      ],
+      "answer": 0,
+      "explanation": "Dependency confusion and malicious releases are stopped by lockfiles, vetted internal registries/proxies, scanning and change review, not timing or privileges.",
+      "source": "CompTIA Security+ SY0-701 objective 2.3 (supply chain / dependency attacks)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-026",
+      "q": "Scenario: staff must reach internal apps from home. Policy forbids exposing the apps publicly. Which solution best fits?",
+      "choices": [
+        "Port-forward RDP on the edge firewall to each worker's registered home IP address",
+        "A public proxy with a secret URL",
+        "A VPN concentrator with MFA so remote users tunnel into the internal network",
+        "Port-forwarding each app on the firewall"
+      ],
+      "answer": 2,
+      "explanation": "A VPN with MFA gives authenticated, encrypted remote access without public exposure. Port forwards and obscurity expose services directly.",
+      "source": "CompTIA Security+ SY0-701 objective 3.2 (secure remote access)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-027",
+      "q": "Scenario: an auditor asks for proof that firewall rule changes are reviewed and approved before deployment. Which process artifact best provides this?",
+      "choices": [
+        "The DHCP lease table",
+        "The firewall vendor's configuration backup archives",
+        "Change management tickets with recorded approvals",
+        "A list of admin passwords"
+      ],
+      "answer": 2,
+      "explanation": "Change management records show who requested, approved and implemented each rule change, which is exactly the audit trail requested.",
+      "source": "CompTIA Security+ SY0-701 objective 5.1/5.5 (change management)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-028",
+      "q": "Scenario: a hospital must let doctors read patient records but prevent them from copying records to USB. Which control pairing best meets both needs?",
+      "choices": [
+        "WPA3 plus MAC filtering",
+        "Screen filters plus cable locks",
+        "Network DLP plus endpoint USB device control",
+        "Encrypted email alone between named doctors and staff"
+      ],
+      "answer": 2,
+      "explanation": "DLP flags record exfiltration while endpoint device control blocks USB storage writes; encryption and physical controls do not stop an authorized reader copying files.",
+      "source": "CompTIA Security+ SY0-701 objective 4.2 (data protection controls)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-029",
+      "q": "Scenario: after a phishing email, one workstation ran a malicious macro. It is contained but you must prevent recurrence. Which two changes help most?",
+      "choices": [
+        "Block macros from internet-sourced files and run user phishing training",
+        "Restore the workstation from backup and increase email attachment size limits",
+        "Remove antivirus and reimage yearly",
+        "Buy larger monitors and disable the firewall"
+      ],
+      "answer": 0,
+      "explanation": "Mark-of-the-web macro blocking kills the technical vector; training reduces the human vector. The distractors weaken security.",
+      "source": "CompTIA Security+ SY0-701 objectives 2.4/5.4 (phishing, awareness)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-030",
+      "q": "Scenario: a web app stores session tokens in localStorage and was hit by XSS that stole them. Which change best reduces token theft via XSS?",
+      "choices": [
+        "Rename the storage key",
+        "Encrypt localStorage with a key shipped in the JavaScript bundle",
+        "Move tokens to HttpOnly, Secure, SameSite cookies",
+        "Increase the token length"
+      ],
+      "answer": 2,
+      "explanation": "HttpOnly cookies are unreadable from JavaScript, so injected script cannot exfiltrate them. Length or renaming does not stop script access to localStorage.",
+      "source": "OWASP session management cheat sheet; SY0-701 objective 3.2",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-031",
+      "q": "Scenario: two sites must fail over automatically with at most seconds of data loss for the database. Which design fits best?",
+      "choices": [
+        "A cold site with documentation",
+        "Synchronous replication to a standby site with automated promotion",
+        "Weekly rsync of database files",
+        "Weekly tape backups couriered to the standby site in a fireproof case"
+      ],
+      "answer": 1,
+      "explanation": "Synchronous replication keeps the standby current (near-zero RPO) and automated promotion gives fast failover. Tapes and weekly copies lose hours to days of data.",
+      "source": "CompTIA Security+ SY0-701 objective 4.3 (resilience)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-032",
+      "q": "Scenario: developers hard-code API keys in a public Git repo. The leak is found during a scan. What is the correct immediate sequence?",
+      "choices": [
+        "Revoke/rotate the exposed keys, remove them from history, then adopt a secrets manager",
+        "Delete the repository and recreate it under a different name so old links break for attackers",
+        "Email the team the keys so they remember them",
+        "Change the keys next quarter"
+      ],
+      "answer": 0,
+      "explanation": "Exposed credentials must be considered compromised: revoke and rotate first, scrub history, then prevent recurrence with managed secrets.",
+      "source": "CompTIA Security+ SY0-701 objectives 3.2/5.4 (secrets management)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-033",
+      "q": "Scenario: a company onboards 200 contractors yearly. Each needs temporary access to one project folder, auto-expiring at contract end. What should you implement?",
+      "choices": [
+        "A spreadsheet of passwords",
+        "One shared contractor account",
+        "One shared contractor account per team with the password rotated monthly by the IT department",
+        "Group-based access tied to the contract end date with automated deprovisioning"
+      ],
+      "answer": 3,
+      "explanation": "Group-based RBAC with lifecycle automation grants least privilege and guarantees removal at end date. Shared accounts destroy accountability.",
+      "source": "CompTIA Security+ SY0-701 objective 4.6 (identity lifecycle)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-034",
+      "q": "Scenario: your IDS alerts on beaconing from an internal host to an unknown IP every 10 minutes. First response step?",
+      "choices": [
+        "Reboot the host to clear the beacon",
+        "Isolate the host from the network and begin forensic triage",
+        "Increase logging verbosity and watch for a second beacon from the host",
+        "Block all outbound traffic company-wide"
+      ],
+      "answer": 1,
+      "explanation": "Regular-interval outbound connections suggest C2 beaconing; isolating the host stops exfiltration while preserving evidence for triage.",
+      "source": "CompTIA Security+ SY0-701 objective 4.4 (incident response)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-035",
+      "q": "Scenario: an executive demands access to all systems 'just in case'. Which principle should you cite to limit this?",
+      "choices": [
+        "Least privilege",
+        "Availability requires universal access",
+        "Defense in depth means everyone gets everything",
+        "Separation of duties only applies to finance"
+      ],
+      "answer": 0,
+      "explanation": "Least privilege grants only what the role requires. Convenience is not a business need, and broad standing access inflates blast radius.",
+      "source": "CompTIA Security+ SY0-701 objective 4.6 (access control concepts)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-036",
+      "q": "Scenario: logs show a service account logging in interactively at 3 AM from a foreign country. The account only runs batch jobs on one server. What does this most likely indicate?",
+      "choices": [
+        "A scheduled task running under that account credentials",
+        "A time zone display bug",
+        "Credential compromise of the service account",
+        "Normal batch behavior"
+      ],
+      "answer": 2,
+      "explanation": "Service accounts should not log in interactively, especially off-hours from unusual locations; treat as compromised and investigate.",
+      "source": "CompTIA Security+ SY0-701 objective 4.9 (log analysis, indicators)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-037",
+      "q": "Scenario: you must share a large confidential file with an external auditor once. Which method is most appropriate?",
+      "choices": [
+        "A managed file-sharing service with expiring link, MFA and download logging",
+        "A public FTP server",
+        "A USB stick mailed without encryption",
+        "A personal email account with a ZIP password sent in the very same email message"
+      ],
+      "answer": 0,
+      "explanation": "Managed sharing gives authentication, expiry and audit logging. Personal email, public FTP and unencrypted media lack control and traceability.",
+      "source": "CompTIA Security+ SY0-701 objective 3.2 (secure data exchange)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-038",
+      "q": "Scenario: ransomware hit a file server at midnight. Backups run nightly and are immutable. What is the expected data loss window?",
+      "choices": [
+        "Nothing at all; RAID mirroring already covers the loss",
+        "One week",
+        "Up to the time since the last backup (roughly a day)",
+        "Loss depends on the ransom amount"
+      ],
+      "answer": 2,
+      "explanation": "Recovery point is the last good backup; nightly backups mean up to ~24 hours of changes lost. Immutability protects backups, not live data.",
+      "source": "CompTIA Security+ SY0-701 objective 4.3 (backup concepts, RPO)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-039",
+      "q": "Scenario: a new SaaS vendor will process customer PII. Before signing, which document best confirms their security posture?",
+      "choices": [
+        "Their pricing page",
+        "Their marketing brochure",
+        "A signed NDA and the vendor's own published security whitepaper",
+        "A recent SOC 2 Type II report or equivalent independent audit"
+      ],
+      "answer": 3,
+      "explanation": "SOC 2 Type II is an independent audit of controls over time, the standard third-party assurance artifact for vendor risk review.",
+      "source": "CompTIA Security+ SY0-701 objective 5.1 (third-party risk)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-040",
+      "q": "Scenario: Wi-Fi for guests must be isolated from the corporate LAN on the same access points. Which features achieve this?",
+      "choices": [
+        "MAC address filtering only",
+        "WPA3 with a shared passphrase given to guests verbally at reception",
+        "WEP on the corporate SSID",
+        "A separate guest SSID mapped to a guest VLAN with client isolation"
+      ],
+      "answer": 3,
+      "explanation": "A distinct SSID into a VLAN with client isolation segments guests from corporate resources. Hidden SSIDs, WEP and MAC filters are not real segmentation.",
+      "source": "CompTIA Security+ SY0-701 objective 3.2 (network segmentation)",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-041",
+      "q": "Scenario: a file server must keep serving shares if one disk fails, and rebuild automatically when a hot spare is present. Which configuration achieves this?",
+      "choices": [
+        "RAID 0 with no spare",
+        "RAID 5 or RAID 6 with a configured hot spare",
+        "A single large disk",
+        "Two disks in RAID 0"
+      ],
+      "answer": 0,
+      "explanation": "Redundant RAID levels tolerate disk failure; a hot spare automatically replaces the failed member and rebuild starts without intervention.",
+      "source": "CompTIA SY0-701 objective 4.2"
+    },
+    {
+      "id": "pb-042",
+      "q": "Scenario: developers need production-like data for testing but privacy rules forbid using real customer records. What is the BEST solution?",
+      "choices": [
+        "A read-only copy of the production database for maximum realism",
+        "Use data masking/synthetic data in the test environment",
+        "Email the data to the test team",
+        "Disable logging"
+      ],
+      "answer": 1,
+      "explanation": "Masked or synthetic data preserves format and volume without exposing real personal data, satisfying privacy requirements.",
+      "source": "CompTIA SY0-701 objective 5.5; GDPR anonymization guidance"
+    },
+    {
+      "id": "pb-043",
+      "q": "Scenario: after an outage, logs show one server flooding the network with broadcast traffic. Which switch feature would have limited the impact?",
+      "choices": [
+        "Jumbo frames",
+        "Storm control limiting broadcast rates",
+        "Port mirroring",
+        "Link aggregation"
+      ],
+      "answer": 2,
+      "explanation": "Storm control caps broadcast/multicast traffic per port, containing broadcast storms to the offending segment.",
+      "source": "CompTIA SY0-701 objective 2.2; Cisco storm control documentation"
+    },
+    {
+      "id": "pb-044",
+      "q": "Scenario: staff must access internal apps from personal phones, but corporate data must stay contained and remotely wipeable without wiping personal photos. Which technology fits?",
+      "choices": [
+        "Full device wipe only",
+        "Containerization separating work and personal data",
+        "Sharing one VPN password",
+        "Disabling encryption"
+      ],
+      "answer": 3,
+      "explanation": "MDM containerization creates a managed work profile: corporate data stays encrypted and wipeable inside the container, personal data untouched.",
+      "source": "CompTIA SY0-701 objective 3.1"
+    },
+    {
+      "id": "pb-045",
+      "q": "Scenario: an alert shows a workstation making DNS queries to random-looking domains at 3 AM. What is the MOST likely explanation?",
+      "choices": [
+        "Normal DHCP renewal",
+        "DGA-based malware beaconing to command and control",
+        "Windows Update",
+        "NTP synchronisation"
+      ],
+      "answer": 0,
+      "explanation": "Domain generation algorithms produce pseudo-random domains for C2; odd-hours queries to many random domains are classic beaconing.",
+      "source": "CompTIA SY0-701 objective 4.4; threat detection guidance"
+    },
+    {
+      "id": "pb-046",
+      "q": "Scenario: two offices must share files over the internet as if on one LAN, with all traffic encrypted. Which solution fits BEST?",
+      "choices": [
+        "Open FTP",
+        "A site-to-site IPsec VPN between the offices' gateways",
+        "Public SMB shares",
+        "A shared SFTP account on a public cloud VM instance in one office"
+      ],
+      "answer": 1,
+      "explanation": "Site-to-site IPsec tunnels encrypt all traffic between gateways transparently, joining the sites securely over untrusted networks.",
+      "source": "CompTIA SY0-701 objective 3.2; RFC 4301"
+    },
+    {
+      "id": "pb-047",
+      "q": "Scenario: you must prove to auditors that only approved software runs on payment servers. Which control directly enforces this?",
+      "choices": [
+        "Antivirus scans weekly",
+        "Application allow listing",
+        "Screen savers",
+        "Disk quotas"
+      ],
+      "answer": 2,
+      "explanation": "Allow listing permits only explicitly approved executables to run, directly blocking unauthorized software on critical systems.",
+      "source": "CompTIA SY0-701 objective 3.2; NIST SP 800-167"
+    },
+    {
+      "id": "pb-048",
+      "q": "Scenario: a phishing email passed the gateway because the sender spoofed your own domain. Which published record would have let receivers reject it?",
+      "choices": [
+        "A longer TTL",
+        "A DMARC reject policy backed by SPF and DKIM",
+        "A larger MX priority",
+        "An AAAA record"
+      ],
+      "answer": 3,
+      "explanation": "With DMARC p=reject and aligned SPF/DKIM, receiving servers reject spoofed mail claiming your domain.",
+      "source": "CompTIA SY0-701 objective 1.4; RFC 7489"
+    },
+    {
+      "id": "pb-049",
+      "q": "Scenario: legacy software requires an OS version that no longer receives patches, but cannot be replaced this year. What compensating control BEST reduces risk?",
+      "choices": [
+        "Give it full internet access",
+        "Isolate it on a segmented VLAN with strict ACLs and monitoring",
+        "Disable its firewall",
+        "Share its admin password"
+      ],
+      "answer": 0,
+      "explanation": "Segmentation and tight access rules contain an unpatchable legacy system; monitoring detects compromise of the high-risk asset.",
+      "source": "CompTIA SY0-701 objective 3.2; compensating controls guidance"
+    },
+    {
+      "id": "pb-050",
+      "q": "Scenario: users report slowness, and monitoring shows the DNS server resolving the same external name thousands of times per second from many internal hosts. What is happening?",
+      "choices": [
+        "Normal caching",
+        "A DNS amplification or tunneling pattern worth investigating as malicious",
+        "The server is too new",
+        "Normal load from a new software rollout across the entire corporate estate"
+      ],
+      "answer": 1,
+      "explanation": "Abnormal repeated external DNS queries from many hosts suggest DNS tunneling for exfiltration or participation in amplification abuse.",
+      "source": "CompTIA SY0-701 objective 4.4; DNS security guidance"
+    },
+    {
+      "id": "pb-051",
+      "q": "A web server in a DMZ must be reachable from the internet on HTTPS only. Which firewall rule achieves this?",
+      "choices": [
+        "Permit TCP 443 from any source to the DMZ server, then deny all other inbound traffic to that host",
+        "Permit TCP 80 and TCP 443 from any source, since both are standard web ports",
+        "Permit TCP 80 and TCP 443 from any source, since both are standard web ports that sites normally need",
+        "Deny TCP 80 from any source and allow all other ports to the DMZ server"
+      ],
+      "answer": 0,
+      "explanation": "Least exposure means permitting only the required port (443) and ending with an explicit deny; allowing 80 or all ports widens the attack surface unnecessarily.",
+      "source": "CompTIA Security+ SY0-701 - firewall rule scenarios",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-052",
+      "q": "A log shows one account failing to log in hundreds of times in ten minutes from a single IP, with a different password each time. This indicates...",
+      "choices": [
+        "A brute-force or password-guessing attack against that account",
+        "A normal pattern for a user who has forgotten their password",
+        "A distributed denial-of-service attack against the login server",
+        "A misconfigured NTP client flooding the authentication logs"
+      ],
+      "answer": 0,
+      "explanation": "Rapid repeated failures from one source are the signature of password guessing; account lockout, throttling and blocking the source IP are standard countermeasures.",
+      "source": "CompTIA Security+ SY0-701 - log analysis scenarios",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-053",
+      "q": "An email urges the CFO to pay an invoice, uses a look-alike domain, and references a real project. This is best classified as...",
+      "choices": [
+        "Spear phishing (whaling), a targeted message aimed at a senior executive",
+        "Bulk spam, an untargeted nuisance message sent to thousands of recipients at once",
+        "Vishing, an attack conducted over voice telephone calls",
+        "Pharming, an attack that silently redirects website traffic"
+      ],
+      "answer": 0,
+      "explanation": "The targeted content, executive recipient and look-alike sender domain mark it as spear phishing/whaling; verification out of band and reporting are the correct responses.",
+      "source": "CompTIA Security+ SY0-701 - social engineering scenarios",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-054",
+      "q": "Which incident response step comes immediately after containment of an infected workstation?",
+      "choices": [
+        "Eradication - removing the malware and the root cause from the environment",
+        "Lessons learned - documenting what the team could improve next time",
+        "Recovery - restoring the workstation to normal business operation",
+        "Lessons learned - documenting what the team could improve the next time around"
+      ],
+      "answer": 0,
+      "explanation": "The IR lifecycle runs preparation, detection/analysis, containment, eradication, recovery, lessons learned; eradication removes the threat before systems are restored.",
+      "source": "CompTIA Security+ SY0-701 - incident response",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-055",
+      "q": "An administrator must verify that a downloaded firmware image was not tampered with. The correct check is to...",
+      "choices": [
+        "Hash the file and compare the digest with the vendor's published hash value",
+        "Scan the file signature header to confirm it uses the expected format",
+        "Rename the file extension and confirm the operating system still opens it",
+        "Check that the file size in bytes exactly matches the vendor's announcement"
+      ],
+      "answer": 0,
+      "explanation": "A cryptographic hash (e.g. SHA-256) changes completely if a single bit differs, so matching the vendor digest proves integrity; size and headers are easy to fake.",
+      "source": "CompTIA Security+ SY0-701 - cryptography scenarios",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-056",
+      "q": "Users report 'certificate not trusted' warnings on an internal site after a renewal. The most likely cause is...",
+      "choices": [
+        "The new certificate chains to an intermediate CA that is missing from the server configuration",
+        "The site's TLS certificate has been signed with a key that is too long",
+        "The site's TLS certificate has been signed with a key length that is too long for modern clients to accept",
+        "The web server is listening on TCP 443 instead of the required TCP 80"
+      ],
+      "answer": 0,
+      "explanation": "Missing intermediate certificates break the chain of trust even when the server certificate itself is valid; installing the full chain on the server resolves the warning.",
+      "source": "CompTIA Security+ SY0-701 - PKI scenarios",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-057",
+      "q": "A company wants servers in different security zones to share one physical switch. The correct technology is...",
+      "choices": [
+        "VLANs with ACLs between them, logically segmenting the zones on shared hardware",
+        "A single flat subnet, which keeps routing simple and avoids configuration errors",
+        "Port mirroring, which copies all traffic to a monitoring port for review",
+        "MAC filtering, which permanently binds each switch port to one address"
+      ],
+      "answer": 0,
+      "explanation": "VLANs segment broadcast domains on shared switches; inter-VLAN traffic passes through a firewall or layer-3 ACLs so zones stay isolated by policy.",
+      "source": "CompTIA Security+ SY0-701 - network segmentation scenarios",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-058",
+      "q": "Which backup strategy restores fastest after a full loss, given daily backups?",
+      "choices": [
+        "Daily full backups - a single recent set contains everything needed to restore",
+        "Weekly full plus daily incremental - needing every day's tape in sequence",
+        "Weekly full plus daily differential - needing the full and the latest differential",
+        "Continuous snapshots retained for one hour, with no off-site copy at all"
+      ],
+      "answer": 0,
+      "explanation": "Daily full backups restore in one step (fastest recovery, most storage); incremental restores require the full plus every incremental, and differential the full plus the latest differential.",
+      "source": "CompTIA Security+ SY0-701 - backup and availability scenarios",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-059",
+      "q": "A SIEM correlates a login from a foreign country two minutes after a login from the user's home city. This detection technique is called...",
+      "choices": [
+        "Impossible travel time, a behavioural indicator that credentials may be compromised",
+        "Baseline deviation, a comparison of traffic volume against the rolling weekly average",
+        "Signature matching, a comparison of packets against known attack patterns",
+        "Honeypot triggering, an alert raised by interaction with a decoy system"
+      ],
+      "answer": 0,
+      "explanation": "Two logins from locations too far apart for physical travel flag likely credential theft; conditional access and MFA reduce the risk of such account takeovers.",
+      "source": "CompTIA Security+ SY0-701 - monitoring scenarios",
+      "sh": "ok"
+    },
+    {
+      "id": "pb-060",
+      "q": "To protect a public web app from SQL injection and XSS without changing its code, deploy...",
+      "choices": [
+        "A web application firewall (WAF) filtering malicious payloads at layer 7",
+        "A stateless packet filter blocking unused ports at layer 3 and layer 4 of the stack",
+        "A forward proxy caching responses to reduce load on the server",
+        "A VPN concentrator forcing all visitors to authenticate first"
+      ],
+      "answer": 0,
+      "explanation": "A WAF inspects HTTP requests for injection, XSS and similar layer-7 attacks; network firewalls cannot parse application payloads, though fixing the code remains the real solution.",
+      "source": "CompTIA Security+ SY0-701 - application security scenarios",
+      "sh": "ok"
+    }
+  ]
 }

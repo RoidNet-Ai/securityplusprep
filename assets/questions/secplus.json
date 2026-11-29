@@ -1,1110 +1,1390 @@
 {
- "category": "secplus",
- "questions": [
-  {
-   "id": "sp-001",
-   "q": "A company wants to ensure that a stolen laptop's data cannot be read even if the drive is removed and attached to another machine. Which control best meets this goal?",
-   "choices": [
-    "Full disk encryption with a TPM-bound key",
-    "NTFS file permissions",
-    "A BIOS boot password",
-    "A strong BIOS boot password and cable lock"
-   ],
-   "answer": 0,
-   "explanation": "Full disk encryption (FDE) with a TPM-bound key protects data at rest even when the drive is moved to another system. File permissions and boot passwords are bypassed once the drive is read externally.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (data protection)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-002",
-   "q": "Which authentication factor category does a hardware security key using FIDO2 represent?",
-   "choices": [
-    "Something you have",
-    "Something you are",
-    "Something you know",
-    "Somewhere you are"
-   ],
-   "answer": 0,
-   "explanation": "A FIDO2 hardware key is a possession factor: something you have. It can also hold a biometric or PIN, but the key itself is possession.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-003",
-   "q": "An attacker sends emails that appear to come from the CEO asking finance staff to pay an urgent invoice. What is this attack called?",
-   "choices": [
-    "Whaling",
-    "Vishing",
-    "Smishing",
-    "Typosquatting"
-   ],
-   "answer": 0,
-   "explanation": "Whaling is spear phishing aimed at senior executives or impersonating them. Smishing is SMS phishing, vishing is voice phishing, and typosquatting registers look-alike domains.",
-   "source": "CompTIA Security+ SY0-701 objective 2.2 (social engineering)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-004",
-   "q": "Which symmetric algorithm is currently recommended for new deployments and is used by default in TLS 1.3 cipher suites?",
-   "choices": [
-    "DES",
-    "AES",
-    "RC4",
-    "3DES"
-   ],
-   "answer": 1,
-   "explanation": "AES is the modern standard symmetric cipher. DES, 3DES and RC4 are deprecated because of small keys or known weaknesses.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (cryptographic algorithms)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-005",
-   "q": "What does a SIEM primarily provide to a security operations team?",
-   "choices": [
-    "Deep packet inspection of all network traffic in real time",
-    "Physical access control",
-    "Centralized log aggregation, correlation and alerting",
-    "Endpoint disk encryption"
-   ],
-   "answer": 2,
-   "explanation": "A SIEM aggregates logs from many sources, correlates events and raises alerts so analysts can detect and investigate incidents.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (security monitoring)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-006",
-   "q": "Which attack floods a target with traffic from many compromised devices at once?",
-   "choices": [
-    "DNS cache poisoning",
-    "DoS from a single host",
-    "DDoS using a botnet",
-    "ARP poisoning"
-   ],
-   "answer": 2,
-   "explanation": "A distributed denial-of-service (DDoS) attack uses many bots to overwhelm a target. ARP and DNS poisoning redirect or corrupt name/address resolution instead of flooding.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (network attacks)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-007",
-   "q": "A developer stores user passwords as unsalted MD5 hashes. What is the main risk?",
-   "choices": [
-    "Identical passwords produce identical hashes and rainbow tables crack them quickly",
-    "MD5 is reversible with enough compute, so an attacker can simply decrypt the stored hashes offline",
-    "MD5 hashes cannot be backed up",
-    "MD5 is too slow for login"
-   ],
-   "answer": 0,
-   "explanation": "Unsalted fast hashes are vulnerable to rainbow tables and GPU cracking; identical passwords share one hash. Passwords should use salted, slow functions such as bcrypt, scrypt, Argon2 or PBKDF2.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (hashing and password storage)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-008",
-   "q": "Which RAID level provides striping with parity and survives a single disk failure?",
-   "choices": [
-    "RAID 10",
-    "RAID 0",
-    "RAID 1",
-    "RAID 5"
-   ],
-   "answer": 3,
-   "explanation": "RAID 5 stripes data with distributed parity and tolerates one disk failure. RAID 0 has no redundancy; RAID 1 mirrors two disks; RAID 10 mirrors stripes and can survive one disk per mirror pair.",
-   "source": "CompTIA Security+ SY0-701 objective 3.4 (resilience)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-009",
-   "q": "In the CIA triad, which property does a hashing control like SHA-256 primarily support?",
-   "choices": [
-    "Confidentiality",
-    "Non-repudiation",
-    "Integrity",
-    "Availability"
-   ],
-   "answer": 2,
-   "explanation": "Hashing detects changes to data, which supports integrity. Confidentiality needs encryption; non-repudiation additionally needs a private-key signature.",
-   "source": "CompTIA Security+ SY0-701 objective 1.2 (security concepts)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-010",
-   "q": "Which document defines the rules employees must follow when using company devices and data?",
-   "choices": [
-    "Service level agreement",
-    "Memorandum of understanding",
-    "Business continuity plan",
-    "Acceptable use policy"
-   ],
-   "answer": 3,
-   "explanation": "An acceptable use policy (AUP) states what employees may and may not do with company IT resources.",
-   "source": "CompTIA Security+ SY0-701 objective 5.1 (policies)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-011",
-   "q": "A zero-day vulnerability is best described as a flaw that:",
-   "choices": [
-    "Has a public exploit but no CVE identifier assigned yet by MITRE",
-    "Requires physical access to exploit",
-    "Is unknown to the vendor with no fix available when exploited",
-    "Only affects legacy systems"
-   ],
-   "answer": 2,
-   "explanation": "A zero-day is exploited before the vendor knows about it or ships a fix, so defenders have zero days of warning.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (vulnerability types)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-012",
-   "q": "Which control category does a security awareness training program belong to?",
-   "choices": [
-    "Technical (logical) access control",
-    "Physical",
-    "Technical",
-    "Administrative (managerial)"
-   ],
-   "answer": 3,
-   "explanation": "Training is an administrative control: it directs people's behavior. Firewalls are technical, fences are physical, and a compensating control substitutes for a primary one.",
-   "source": "CompTIA Security+ SY0-701 objective 1.1 (control categories)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-013",
-   "q": "An analyst finds traffic where DNS queries carry unusual encoded subdomains to an external domain. What technique is likely in use?",
-   "choices": [
-    "A misconfigured resolver leaking internal zone data",
-    "Split-horizon DNS",
-    "DNSSEC validation",
-    "DNS tunneling for data exfiltration"
-   ],
-   "answer": 3,
-   "explanation": "DNS tunneling encodes data in DNS queries/responses to smuggle it past controls. DNSSEC signs records; round robin and split horizon are legitimate resolution patterns.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (data exfiltration techniques)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-014",
-   "q": "Which wireless security protocol should a new enterprise deployment choose today?",
-   "choices": [
-    "WPA2 with TKIP",
-    "WEP",
-    "WPA",
-    "WPA3"
-   ],
-   "answer": 3,
-   "explanation": "WPA3 is the current standard with SAE replacing the PSK handshake and forward secrecy. WEP, WPA and TKIP are deprecated for known weaknesses.",
-   "source": "CompTIA Security+ SY0-701 objective 3.3 (wireless security)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-015",
-   "q": "What is the purpose of a jump server (jump box) in a network design?",
-   "choices": [
-    "Inspect TLS traffic",
-    "Cache DNS responses",
-    "Provide a single hardened access point into a restricted management zone",
-    "Load-balance administrative sessions across several servers for resilience"
-   ],
-   "answer": 2,
-   "explanation": "A jump server is a hardened intermediary through which administrators reach systems in a protected segment, concentrating logging and access control.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (secure network design)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-016",
-   "q": "Which incident response phase comes immediately after containment?",
-   "choices": [
-    "Identification",
-    "Eradication",
-    "Preparation",
-    "Lessons learned"
-   ],
-   "answer": 1,
-   "explanation": "The typical order is preparation, identification, containment, eradication, recovery, then lessons learned. Eradication removes the root cause after the spread is contained.",
-   "source": "CompTIA Security+ SY0-701 objective 4.8 (incident response process)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-017",
-   "q": "A certificate's private key is suspected stolen. What should the CA do so clients stop trusting it before expiry?",
-   "choices": [
-    "Move it to a new SAN entry",
-    "Reissue the certificate with a longer validity period",
-    "Lower the key length",
-    "Add it to the CRL or serve it via OCSP as revoked"
-   ],
-   "answer": 3,
-   "explanation": "Revocation through the certificate revocation list (CRL) or OCSP tells clients the certificate is no longer trustworthy before its expiry date.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (PKI and revocation)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-018",
-   "q": "Which authentication protocol uses tickets and a key distribution center (KDC)?",
-   "choices": [
-    "RADIUS",
-    "RADIUS/TACACS+",
-    "Kerberos",
-    "EAP"
-   ],
-   "answer": 2,
-   "explanation": "Kerberos authenticates with tickets issued by a KDC (AS and TGS). RADIUS and TACACS+ are AAA protocols for network access, and EAP is an authentication framework.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication protocols)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-019",
-   "q": "What does the principle of least privilege require?",
-   "choices": [
-    "Access is reviewed once per decade",
-    "Only managers may access data",
-    "Users get broad access initially, trimmed after their first audit",
-    "Users get only the access needed for their job, no more"
-   ],
-   "answer": 3,
-   "explanation": "Least privilege grants the minimum rights required for a role, limiting damage from misuse or compromise.",
-   "source": "CompTIA Security+ SY0-701 objective 5.3 (access control concepts)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-020",
-   "q": "Which backup strategy copies only data changed since the last backup of any kind?",
-   "choices": [
-    "Differential backup",
-    "Full backup",
-    "Incremental backup",
-    "Snapshot of the full volume"
-   ],
-   "answer": 2,
-   "explanation": "Incremental backups capture changes since the last backup (full or incremental). Differential captures changes since the last full backup.",
-   "source": "CompTIA Security+ SY0-701 objective 3.4 (backup types)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-021",
-   "q": "An IDS and an IPS differ mainly in that an IPS:",
-   "choices": [
-    "Requires agents on every endpoint",
-    "Cannot detect network attacks",
-    "Only monitors mirrored traffic out-of-band and cannot affect live flows in any way at all",
-    "Sits inline and can block traffic in real time, while an IDS only detects and alerts"
-   ],
-   "answer": 3,
-   "explanation": "An intrusion prevention system is deployed inline and can drop malicious traffic; an intrusion detection system monitors out-of-band and only raises alerts.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (IDS/IPS)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-022",
-   "q": "What is typosquatting?",
-   "choices": [
-    "Registering domain names that are common misspellings of a target site",
-    "Compromising a registrar account to transfer a domain away to another provider",
-    "Injecting scripts into web pages",
-    "Cloning RFID badges"
-   ],
-   "answer": 0,
-   "explanation": "Typosquatting (URL hijacking) registers misspelled domains to catch mistyped traffic, often for phishing or malware.",
-   "source": "CompTIA Security+ SY0-701 objective 2.2 (social engineering)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-023",
-   "q": "Which cloud service model gives the customer control over the operating system and above, but not the hypervisor or hardware?",
-   "choices": [
-    "DaaS",
-    "SaaS",
-    "PaaS",
-    "IaaS"
-   ],
-   "answer": 3,
-   "explanation": "In IaaS the provider runs facilities, hardware and virtualization while the customer manages the OS, runtime and apps. PaaS hides the OS; SaaS hides everything below the application.",
-   "source": "CompTIA Security+ SY0-701 objective 3.6 (cloud service models)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-024",
-   "q": "What does multifactor authentication (MFA) require at minimum?",
-   "choices": [
-    "Two passwords of at least twelve characters each",
-    "Two devices",
-    "Two passwords",
-    "Two factors from different categories"
-   ],
-   "answer": 3,
-   "explanation": "MFA combines factors from at least two different categories: knowledge, possession, inherence, location or behavior. A password plus a security question is still one category (knowledge).",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (MFA)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-025",
-   "q": "Which email authentication standard lets a domain owner publish a policy telling receivers how to handle messages that fail SPF/DKIM checks?",
-   "choices": [
-    "DMARC",
-    "MTA-STS only",
-    "S/MIME",
-    "SRS"
-   ],
-   "answer": 0,
-   "explanation": "DMARC builds on SPF and DKIM and publishes a policy (none, quarantine, reject) plus reporting for failed alignment.",
-   "source": "CompTIA Security+ SY0-701 objective 3.3 (email security)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-026",
-   "q": "A company wants employees to use personal phones for email while keeping corporate data containerized and remotely wipeable without touching personal photos. Which approach fits?",
-   "choices": [
-    "Carrier-level blocking",
-    "MDM with BYOD containerization (work profile)",
-    "No management, just a policy",
-    "A company-owned phone for every employee (COPE)"
-   ],
-   "answer": 1,
-   "explanation": "Mobile device management with a work container/profile separates corporate data so it can be wiped selectively without erasing personal content.",
-   "source": "CompTIA Security+ SY0-701 objective 3.5 (mobile device management)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-027",
-   "q": "Which physical security control is a small lobby that requires one door to close and authenticate before the second opens?",
-   "choices": [
-    "Air gap",
-    "Bollard",
-    "Access control vestibule (mantrap)",
-    "A CCTV-monitored parking barrier gate"
-   ],
-   "answer": 2,
-   "explanation": "A mantrap (access control vestibule) uses two interlocked doors to control entry one person at a time and stop tailgating.",
-   "source": "CompTIA Security+ SY0-701 objective 1.1 (physical controls)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-028",
-   "q": "What is the main purpose of salting a password before hashing?",
-   "choices": [
-    "Encrypt the password",
-    "Ensure identical passwords produce different hashes and defeat precomputed tables",
-    "Speed up verification",
-    "Make the hash output longer so brute-force attacks take more memory and time on the attacker's hardware"
-   ],
-   "answer": 1,
-   "explanation": "A unique random salt per password defeats rainbow tables and forces attackers to crack each hash individually.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (salting and key stretching)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-029",
-   "q": "Which vulnerability management step should come after assets are scanned and findings are prioritized?",
-   "choices": [
-    "Delete old scan reports",
-    "Immediately rescan everything daily forever",
-    "Remediate or mitigate, then validate the fix",
-    "Move all findings to the risk register as accepted"
-   ],
-   "answer": 2,
-   "explanation": "The cycle is identify/scan, analyze and prioritize, remediate or mitigate, then validate. Acceptance is a governance decision, not the default for every finding.",
-   "source": "CompTIA Security+ SY0-701 objective 4.1 (vulnerability management)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-030",
-   "q": "What kind of malware encrypts a victim's files and demands payment for the decryption key?",
-   "choices": [
-    "Spyware/Adware",
-    "Spyware",
-    "Adware",
-    "Ransomware"
-   ],
-   "answer": 3,
-   "explanation": "Ransomware encrypts victim data and extorts payment. Spyware steals information, rootkits hide deep access, adware shows unwanted ads.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (malware types)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-031",
-   "q": "In PKI, what does the certificate authority (CA) do?",
-   "choices": [
-    "Assigns IP addresses",
-    "Verifies website content is free of malware before signing anything for customers",
-    "Stores user passwords",
-    "Issues and signs digital certificates that bind public keys to identities"
-   ],
-   "answer": 3,
-   "explanation": "The CA vouches for identity by signing certificates that bind a public key to a subject, forming the trust anchor of PKI.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (PKI trust model)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-032",
-   "q": "Which network segmentation approach isolates workloads so each gets only explicitly allowed communication paths, assuming breach?",
-   "choices": [
-    "Flat network with one VLAN",
-    "A single flat VLAN for all servers with strong ACLs at the edge",
-    "Single perimeter firewall",
-    "Zero trust with microsegmentation"
-   ],
-   "answer": 3,
-   "explanation": "Zero trust removes implicit trust and verifies every request; microsegmentation enforces fine-grained per-workload paths, limiting lateral movement.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (zero trust and segmentation)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-033",
-   "q": "What is the purpose of a tabletop exercise?",
-   "choices": [
-    "Benchmark firewall throughput",
-    "Walk incident responders through a simulated scenario to test the plan",
-    "Restore a real backup to prove that recovery works end to end under load",
-    "Restore backups to production"
-   ],
-   "answer": 1,
-   "explanation": "A tabletop is a discussion-based simulation where the team walks through an incident scenario to validate roles, decisions and the response plan.",
-   "source": "CompTIA Security+ SY0-701 objective 4.8 (exercises and testing)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-034",
-   "q": "Which attack injects malicious SQL into an input field to read or change a database?",
-   "choices": [
-    "Directory traversal",
-    "CSRF",
-    "Cross-site scripting",
-    "SQL injection"
-   ],
-   "answer": 3,
-   "explanation": "SQL injection puts crafted SQL into unvalidated input so the database executes it. Parameterized queries and least-privilege DB accounts prevent it.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (application attacks)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-035",
-   "q": "Cross-site scripting (XSS) primarily targets:",
-   "choices": [
-    "The web server's memory with injected payloads",
-    "The web server's database",
-    "The DNS resolver",
-    "Other users' browsers with injected scripts"
-   ],
-   "answer": 3,
-   "explanation": "XSS injects attacker scripts into pages viewed by other users, running with the site's origin in their browsers. Output encoding and CSP mitigate it.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (application attacks)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-036",
-   "q": "Which metric means the maximum tolerable length of time a business process can be down after a disruption?",
-   "choices": [
-    "RPO",
-    "ALE",
-    "RTO",
-    "MTBF"
-   ],
-   "answer": 2,
-   "explanation": "Recovery time objective (RTO) is how quickly service must be restored. Recovery point objective (RPO) is how much data loss is tolerable.",
-   "source": "CompTIA Security+ SY0-701 objective 3.4 (continuity metrics)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-037",
-   "q": "A security team wants developers to find flaws in source code before it runs. Which testing method fits?",
-   "choices": [
-    "Fuzzing the running API",
-    "Penetration test of production",
-    "Dynamic analysis (DAST)",
-    "Static analysis (SAST)"
-   ],
-   "answer": 3,
-   "explanation": "Static application security testing analyzes source or bytecode without executing it, catching issues early in development.",
-   "source": "CompTIA Security+ SY0-701 objective 4.1 (application testing)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-038",
-   "q": "What does data masking do?",
-   "choices": [
-    "Compresses backups",
-    "Encrypts the whole disk",
-    "Encrypts data so only authorized applications can read it in production environments at runtime",
-    "Replaces sensitive values with realistic but fictional ones in non-production environments"
-   ],
-   "answer": 3,
-   "explanation": "Masking substitutes obfuscated values (for example fake card numbers) so developers and testers can work without seeing real sensitive data.",
-   "source": "CompTIA Security+ SY0-701 objective 5.4 (data protection techniques)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-039",
-   "q": "Which governance document classifies data by sensitivity such as public, internal, confidential?",
-   "choices": [
-    "Change management plan",
-    "Acceptable use policy (AUP)",
-    "Asset inventory",
-    "Data classification policy"
-   ],
-   "answer": 3,
-   "explanation": "A classification policy defines sensitivity levels and the handling each level requires, driving labeling and controls.",
-   "source": "CompTIA Security+ SY0-701 objective 5.1 (data governance)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-040",
-   "q": "An on-path (man-in-the-middle) attacker who cannot break TLS might still strip HTTPS by:",
-   "choices": [
-    "Downgrading the connection to HTTP before the browser upgrades, unless HSTS prevents it",
-    "Flooding the CA with requests",
-    "Guessing the TLS session key",
-    "Replaying an old recorded TLS handshake to decrypt the session keys afterwards offline at leisure"
-   ],
-   "answer": 0,
-   "explanation": "SSL-stripping keeps the victim on plain HTTP. HSTS tells browsers to only use HTTPS for the domain, defeating the downgrade after first contact (or via preload).",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (on-path attacks)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-041",
-   "q": "Which secure coding practice best prevents injection attacks?",
-   "choices": [
-    "Server-side input validation with parameterized queries",
-    "Escaping output with a client-side sanitizer library alone",
-    "Obfuscating the code",
-    "Longer passwords for users"
-   ],
-   "answer": 0,
-   "explanation": "Server-side validation plus parameterized (prepared) statements stops input from becoming code. Client-side checks are convenience only.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (secure coding)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-042",
-   "q": "What does a honeypot provide?",
-   "choices": [
-    "Encrypted storage",
-    "Automatic patching",
-    "A decoy system that lures attackers and reveals their techniques",
-    "A second firewall with stricter rules than the first one on the perimeter"
-   ],
-   "answer": 2,
-   "explanation": "A honeypot is a decoy with no legitimate users; any interaction is suspicious, giving early warning and threat intelligence.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (deception technology)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-043",
-   "q": "Which factor makes SMS one-time codes a weaker second factor than an authenticator app or hardware key?",
-   "choices": [
-    "SMS can be intercepted via SIM swap and SS7 attacks",
-    "SMS codes are too long",
-    "Users often forward the codes to attackers in phishing emails",
-    "SMS requires a smartphone"
-   ],
-   "answer": 0,
-   "explanation": "SIM swapping and signaling weaknesses let attackers receive the victim's SMS codes. Phishing-resistant methods (TOTP apps, FIDO2 keys) avoid the phone network.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (MFA weaknesses)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-044",
-   "q": "Which disaster recovery site has equipment and connectivity ready but needs current data restored before it can run?",
-   "choices": [
-    "Active-active site",
-    "Warm site",
-    "Cold site",
-    "Hot site"
-   ],
-   "answer": 1,
-   "explanation": "A warm site has hardware and links in place but not live data; restoration takes hours to days. Hot sites run near-real-time replicas; cold sites are empty space.",
-   "source": "CompTIA Security+ SY0-701 objective 3.4 (recovery sites)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-045",
-   "q": "Role-based access control (RBAC) assigns permissions according to:",
-   "choices": [
-    "The data owner's daily choice",
-    "A user's job function",
-    "The time of day",
-    "Network location only"
-   ],
-   "answer": 1,
-   "explanation": "RBAC grants permissions to roles matching job functions; users inherit rights from their assigned roles, simplifying least privilege.",
-   "source": "CompTIA Security+ SY0-701 objective 5.3 (access control models)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-046",
-   "q": "Which attack floods a target with traffic from many distributed compromised hosts?",
-   "choices": [
-    "Evil twin",
-    "ARP poisoning",
-    "DDoS",
-    "Bluejacking"
-   ],
-   "answer": 2,
-   "explanation": "A distributed denial-of-service uses a botnet of many hosts. ARP poisoning is local spoofing; an evil twin is a rogue AP.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (attack types)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-047",
-   "q": "What does the principle of non-repudiation primarily provide?",
-   "choices": [
-    "Redundancy across sites",
-    "Proof of origin and integrity that a sender cannot later deny",
-    "Anonymous communication",
-    "Encryption of messages so only the intended recipient can read them"
-   ],
-   "answer": 1,
-   "explanation": "Non-repudiation, typically via digital signatures, binds an action to a signer with integrity evidence so it cannot be credibly denied.",
-   "source": "CompTIA Security+ SY0-701 objective 1.2 (security concepts)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-048",
-   "q": "Which algorithm is a modern asymmetric signature scheme based on elliptic curves?",
-   "choices": [
-    "AES-256-GCM",
-    "MD5",
-    "DES",
-    "ECDSA"
-   ],
-   "answer": 3,
-   "explanation": "ECDSA is the elliptic-curve digital signature algorithm. MD5 is a broken hash; RC4 and DES are obsolete symmetric ciphers.",
-   "source": "NIST FIPS 186-5; SY0-701 objective 1.4 (cryptography)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-049",
-   "q": "A SIEM correlation rule fires when a single account fails login on ten servers within a minute. Which attack pattern is this most consistent with?",
-   "choices": [
-    "A single user repeatedly forgetting their password",
-    "A smurf attack",
-    "Typosquatting",
-    "Password spraying across hosts"
-   ],
-   "answer": 3,
-   "explanation": "One account tried against many systems in a short window is spraying or lateral probing; the SIEM correlation is designed to catch exactly that.",
-   "source": "CompTIA Security+ SY0-701 objective 4.9 (indicators, SIEM)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-050",
-   "q": "Which control type is a security awareness training program?",
-   "choices": [
-    "Technical control",
-    "Technical (logical) preventive control",
-    "Administrative (managerial) control",
-    "Physical control"
-   ],
-   "answer": 2,
-   "explanation": "Policies, procedures and training are administrative controls. Firewalls are technical; locks and guards are physical.",
-   "source": "CompTIA Security+ SY0-701 objective 1.1 (control categories)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-051",
-   "q": "What is the main purpose of salting passwords before hashing?",
-   "choices": [
-    "Speed up brute force",
-    "Make identical passwords produce different hashes and defeat rainbow tables",
-    "Compress the database",
-    "Make the hash output longer so precomputed lookup tables need more disk space"
-   ],
-   "answer": 1,
-   "explanation": "A per-password random salt makes precomputed rainbow tables useless and gives identical passwords distinct hashes. Hashing stays one-way.",
-   "source": "OWASP password storage cheat sheet; SY0-701 objective 1.4",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-052",
-   "q": "Which wireless attack uses a rogue access point copying a legitimate SSID?",
-   "choices": [
-    "Deauthentication flood only",
-    "Bluesnarfing",
-    "IV attack",
-    "Evil twin"
-   ],
-   "answer": 3,
-   "explanation": "An evil twin mimics the legitimate SSID to lure clients. Deauth floods knock clients off but are a helper technique, not the impersonation itself.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (wireless attacks)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-053",
-   "q": "In PKI, what does a certificate revocation list (CRL) contain?",
-   "choices": [
-    "Public keys of all certificates currently in force in the domain",
-    "Serial numbers of certificates revoked before expiry",
-    "All expired passwords",
-    "Encrypted private keys"
-   ],
-   "answer": 1,
-   "explanation": "A CA publishes the CRL with serials of certificates revoked early so relying parties can reject them.",
-   "source": "RFC 5280; SY0-701 objective 1.4 (PKI)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-054",
-   "q": "Which zero-trust principle replaces the idea of a trusted internal network?",
-   "choices": [
-    "VPN access implies full access",
-    "Trust all RFC1918 traffic",
-    "Trust internal traffic but log every packet fully forever",
-    "Never trust, always verify each request explicitly"
-   ],
-   "answer": 3,
-   "explanation": "Zero trust authenticates and authorizes every request regardless of network location; being 'inside' grants no implicit trust.",
-   "source": "NIST SP 800-207; SY0-701 objective 1.2",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-055",
-   "q": "What does an endpoint detection and response (EDR) agent primarily provide that legacy antivirus does not?",
-   "choices": [
-    "Email filtering",
-    "Only signature matching of files",
-    "Continuous telemetry and behavioral detection with response actions",
-    "Signature-only antivirus scanning on a fixed daily schedule overnight"
-   ],
-   "answer": 2,
-   "explanation": "EDR records process/behavior telemetry, detects suspicious activity patterns and can isolate hosts; legacy AV is mainly signature-based.",
-   "source": "CompTIA Security+ SY0-701 objective 4.5 (endpoint security)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-056",
-   "q": "Which backup strategy keeps only changes since the last full backup, needing the full plus one incremental set to restore?",
-   "choices": [
-    "RAID 1",
-    "Grandfather-father-son rotation",
-    "Differential backup",
-    "Snapshot only"
-   ],
-   "answer": 2,
-   "explanation": "Differential copies everything changed since the last full; restore needs full + latest differential. Incremental needs every increment since full.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (backup types)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-057",
-   "q": "A developer reviews code for unsanitized user input reaching SQL queries. Which vulnerability class is being hunted?",
-   "choices": [
-    "Directory traversal",
-    "Cross-site request forgery",
-    "SQL injection",
-    "Race condition"
-   ],
-   "answer": 2,
-   "explanation": "Unsanitized input concatenated into SQL enables injection. CSRF rides on user sessions; traversal targets file paths.",
-   "source": "OWASP Top 10; SY0-701 objective 2.3 (application vulnerabilities)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-058",
-   "q": "Which document defines the expected time to restore a service after an outage, agreed between IT and the business?",
-   "choices": [
-    "Memorandum of understanding",
-    "Recovery time objective in the BIA/DR plan",
-    "Service level agreement with the vendor (SLA)",
-    "Acceptable use policy"
-   ],
-   "answer": 1,
-   "explanation": "RTO is the target restoration time set during business impact analysis and used in disaster recovery planning.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (BCP/DR)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-059",
-   "q": "What is the purpose of a jump box (bastion host) in a secure network design?",
-   "choices": [
-    "Accelerate web traffic",
-    "Store backups offsite",
-    "Spread admin access across many entry points so no single outage ever blocks administrators",
-    "Provide a single hardened, monitored entry point for admin access to internal systems"
-   ],
-   "answer": 3,
-   "explanation": "A bastion concentrates administrative access on one hardened, logged host so internal systems accept admin connections only from it.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (secure architecture)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-060",
-   "q": "Which authentication factor category does a hardware security key like a FIDO2 token represent?",
-   "choices": [
-    "Something you know",
-    "Something you have",
-    "Something you are",
-    "Somewhere you are"
-   ],
-   "answer": 1,
-   "explanation": "A physical token is a possession factor; biometrics are inherence, PINs knowledge, geolocation is location.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-061",
-   "q": "What does tokenization do in a payment system?",
-   "choices": [
-    "Replaces card numbers with non-sensitive surrogates mapped in a vault",
-    "Hashes the card for storage",
-    "Masks logs only",
-    "Hashes card numbers so they cannot be reversed by anyone, including the merchant's own systems"
-   ],
-   "answer": 0,
-   "explanation": "Tokenization swaps PANs for random tokens whose mapping lives in a secure vault, shrinking PCI scope. Hashing cards is not reversible for use.",
-   "source": "PCI DSS guidance; SY0-701 objective 3.3 (data protection)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-062",
-   "q": "Which incident response phase includes eradication and recovery?",
-   "choices": [
-    "The phase after containment, before lessons learned",
-    "The phase after lessons learned, before the preparation",
-    "Preparation",
-    "Detection and analysis"
-   ],
-   "answer": 0,
-   "explanation": "NIST IR lifecycle: preparation; detection & analysis; containment, eradication & recovery; post-incident activity (lessons learned).",
-   "source": "NIST SP 800-61; SY0-701 objective 4.8",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-063",
-   "q": "A company wants login risk scoring using device health, location and behavior before granting access. Which concept applies?",
-   "choices": [
-    "Time-based one-time passwords (TOTP)",
-    "MAC filtering",
-    "Port security",
-    "Adaptive/risk-based authentication"
-   ],
-   "answer": 3,
-   "explanation": "Adaptive authentication evaluates contextual signals (device posture, location, behavior) to adjust requirements dynamically.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication concepts)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-064",
-   "q": "Which technique lets a cloud customer prove data deletion when hardware is shared?",
-   "choices": [
-    "Degaussing the provider's disks",
-    "Physical shredding",
-    "Degaussing the physical drives in the provider's facility",
-    "Cryptographic erasure by destroying the encryption keys"
-   ],
-   "answer": 3,
-   "explanation": "With customer-managed keys, destroying keys renders ciphertext unrecoverable, which is practical crypto-shredding on shared cloud media.",
-   "source": "NIST SP 800-88; SY0-701 objectives 1.4/3.3",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-065",
-   "q": "What is the primary risk of shadow IT?",
-   "choices": [
-    "Faster procurement",
-    "Unmanaged systems handling data without security review or monitoring",
-    "Too many approved tools",
-    "Employees spending too much time on personal devices during working hours, reducing productivity"
-   ],
-   "answer": 1,
-   "explanation": "Shadow IT bypasses governance: no risk assessment, patching, monitoring or data controls, creating blind spots for the security team.",
-   "source": "CompTIA Security+ SY0-701 objective 5.1 (governance risks)",
-   "sh": "ok"
-  },
-  {
-   "id": "sp-066",
-   "q": "Which control BEST mitigates pass-the-hash attacks on Windows networks?",
-   "choices": [
-    "Longer passwords",
-    "Limiting local admin rights, using LAPS and credential tiering",
-    "Disabling NTP",
-    "Enabling NetBIOS"
-   ],
-   "answer": 0,
-   "explanation": "Pass-the-hash reuses stolen password hashes; reducing local admin reuse, unique local passwords (LAPS) and tiered admin accounts break reuse paths.",
-   "source": "CompTIA SY0-701 objective 3.3; Microsoft LAPS documentation"
-  },
-  {
-   "id": "sp-067",
-   "q": "A WAF primarily protects against which class of attack?",
-   "choices": [
-    "SQL injection and cross-site scripting at the application layer",
-    "ARP poisoning",
-    "DNS cache poisoning",
-    "Rogue DHCP servers"
-   ],
-   "answer": 1,
-   "explanation": "A web application firewall inspects HTTP traffic for application-layer attacks like SQLi and XSS; network-layer spoofing needs other controls.",
-   "source": "CompTIA SY0-701 objective 3.2; OWASP WAF guidance"
-  },
-  {
-   "id": "sp-068",
-   "q": "What does the 'recovery point objective' (RPO) define?",
-   "choices": [
-    "How quickly systems must be restored",
-    "The maximum acceptable amount of data loss measured in time",
-    "The cost of backups",
-    "The number of backup tapes"
-   ],
-   "answer": 2,
-   "explanation": "RPO is how much data you can afford to lose, expressed as time since the last good backup; RTO is how fast you must recover.",
-   "source": "CompTIA SY0-701 objective 4.2; NIST SP 800-34"
-  },
-  {
-   "id": "sp-069",
-   "q": "Which authentication factor category does a hardware security key belong to?",
-   "choices": [
-    "Something you know",
-    "Something you are",
-    "Something you have",
-    "Somewhere you are"
-   ],
-   "answer": 3,
-   "explanation": "Possession factor: the user proves they hold the physical key. Biometrics are inherence; passwords are knowledge.",
-   "source": "CompTIA SY0-701 objective 2.4; NIST SP 800-63B"
-  },
-  {
-   "id": "sp-070",
-   "q": "What is the main purpose of a honeypot?",
-   "choices": [
-    "To speed up the network",
-    "To act as a decoy that detects and studies attacker behaviour",
-    "To block all inbound mail",
-    "To cache web pages"
-   ],
-   "answer": 0,
-   "explanation": "Honeypots are decoy systems with no production value, so any interaction is suspicious and reveals attacker tactics.",
-   "source": "CompTIA SY0-701 objective 4.4; NIST deception guidance"
-  },
-  {
-   "id": "sp-071",
-   "q": "DNSSEC protects DNS by...",
-   "choices": [
-    "Encrypting DNS queries between the client and resolver with TLS or HTTPS",
-    "Digitally signing DNS records so resolvers can validate authenticity",
-    "Hiding domain names",
-    "Blocking all UDP"
-   ],
-   "answer": 1,
-   "explanation": "DNSSEC adds cryptographic signatures to DNS records, letting resolvers detect forged answers; it authenticates, not encrypts.",
-   "source": "CompTIA SY0-701 objective 1.4; RFC 4033"
-  },
-  {
-   "id": "sp-072",
-   "q": "Which attack targets the time between a user clicking a link and the certificate check completing, downgrading HTTPS to HTTP?",
-   "choices": [
-    "SSL stripping",
-    "Bluejacking",
-    "Smurf attack",
-    "Xmas scan"
-   ],
-   "answer": 2,
-   "explanation": "SSL stripping intercepts the initial HTTP connection and prevents the upgrade to HTTPS; HSTS is the standard mitigation.",
-   "source": "CompTIA SY0-701 objective 1.4; OWASP transport layer guidance"
-  },
-  {
-   "id": "sp-073",
-   "q": "What does 'non-repudiation' provide?",
-   "choices": [
-    "Deniability for senders",
-    "Proof of origin and delivery that a party cannot credibly deny",
-    "Faster encryption",
-    "Anonymous communication"
-   ],
-   "answer": 3,
-   "explanation": "Digital signatures and logging give non-repudiation: evidence tying an action to an identity that cannot later be denied.",
-   "source": "CompTIA SY0-701 objective 1.4"
-  },
-  {
-   "id": "sp-074",
-   "q": "Which wireless attack clones a legitimate access point to harvest credentials?",
-   "choices": [
-    "Evil twin (rogue AP)",
-    "Evil twin",
-    "Deauthentication flood attack",
-    "Jamming"
-   ],
-   "answer": 0,
-   "explanation": "An evil twin is a rogue AP impersonating a trusted SSID; victims connect and surrender credentials or traffic.",
-   "source": "CompTIA SY0-701 objective 1.2"
-  },
-  {
-   "id": "sp-075",
-   "q": "What is the PRIMARY purpose of security baselines?",
-   "choices": [
-    "Marketing compliance",
-    "A consistent minimum security configuration for systems",
-    "Documenting the maximum security settings for compliance audits",
-    "Removing all software"
-   ],
-   "answer": 1,
-   "explanation": "Baselines define the standard hardened configuration every system starts from, enabling consistent hardening and deviation detection.",
-   "source": "CompTIA SY0-701 objective 3.2; CIS Benchmarks"
-  },
-  {
-   "id": "sp-076",
-   "q": "Which email authentication standard tells receivers what to do with messages failing SPF and DKIM checks?",
-   "choices": [
-    "S/MIME",
-    "DMARC",
-    "POP3",
-    "SNMP"
-   ],
-   "answer": 2,
-   "explanation": "DMARC builds on SPF and DKIM, publishing a policy (none/quarantine/reject) for failed messages plus reporting.",
-   "source": "CompTIA SY0-701 objective 1.4; RFC 7489"
-  },
-  {
-   "id": "sp-077",
-   "q": "What does the CVSS score communicate about a vulnerability?",
-   "choices": [
-    "Its market price",
-    "Standardized severity based on exploitability and impact metrics",
-    "The vendor name",
-    "The patch download size"
-   ],
-   "answer": 3,
-   "explanation": "CVSS provides a common 0-10 severity scoring framework from exploitability and impact characteristics, aiding prioritization.",
-   "source": "CompTIA SY0-701 objective 4.3; FIRST CVSS specification"
-  },
-  {
-   "id": "sp-078",
-   "q": "Why are service accounts a frequent attack target?",
-   "choices": [
-    "They are always disabled",
-    "They often have broad privileges, rarely rotate credentials and lack MFA",
-    "They use quantum crypto",
-    "They cannot authenticate"
-   ],
-   "answer": 0,
-   "explanation": "Service accounts commonly hold elevated rights with static passwords and no MFA, making their theft high-value and low-noise.",
-   "source": "CompTIA SY0-701 objective 3.3"
-  },
-  {
-   "id": "sp-079",
-   "q": "What is the role of a SIEM in incident response?",
-   "choices": [
-    "Blocking all traffic",
-    "Aggregating and correlating logs to detect, alert on and investigate incidents",
-    "Blocking malicious traffic inline before it reaches endpoints anywhere on the network",
-    "Backing up files"
-   ],
-   "answer": 1,
-   "explanation": "A SIEM centralizes logs from many sources and correlates events to surface incidents and support forensics.",
-   "source": "CompTIA SY0-701 objective 4.9; NIST SP 800-92"
-  },
-  {
-   "id": "sp-080",
-   "q": "Which secure development practice catches vulnerabilities by running the application and probing it with attack inputs?",
-   "choices": [
-    "Static analysis (SAST)",
-    "Dynamic analysis (DAST)",
-    "Code signing",
-    "Obfuscation"
-   ],
-   "answer": 2,
-   "explanation": "DAST tests the running application from the outside with malicious inputs; SAST examines source code without executing it.",
-   "source": "CompTIA SY0-701 objective 1.3; OWASP testing guide"
-  }
- ]
+  "category": "secplus",
+  "questions": [
+    {
+      "id": "sp-001",
+      "q": "A company wants to ensure that a stolen laptop's data cannot be read even if the drive is removed and attached to another machine. Which control best meets this goal?",
+      "choices": [
+        "Full disk encryption with a TPM-bound key",
+        "NTFS file permissions",
+        "A BIOS boot password",
+        "A strong BIOS boot password and cable lock"
+      ],
+      "answer": 0,
+      "explanation": "Full disk encryption (FDE) with a TPM-bound key protects data at rest even when the drive is moved to another system. File permissions and boot passwords are bypassed once the drive is read externally.",
+      "source": "CompTIA Security+ SY0-701 objective 1.4 (data protection)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-002",
+      "q": "Which authentication factor category does a hardware security key using FIDO2 represent?",
+      "choices": [
+        "Something you have",
+        "Something you are",
+        "Something you know",
+        "Somewhere you are"
+      ],
+      "answer": 0,
+      "explanation": "A FIDO2 hardware key is a possession factor: something you have. It can also hold a biometric or PIN, but the key itself is possession.",
+      "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-003",
+      "q": "An attacker sends emails that appear to come from the CEO asking finance staff to pay an urgent invoice. What is this attack called?",
+      "choices": [
+        "Whaling",
+        "Vishing",
+        "Smishing",
+        "Typosquatting"
+      ],
+      "answer": 0,
+      "explanation": "Whaling is spear phishing aimed at senior executives or impersonating them. Smishing is SMS phishing, vishing is voice phishing, and typosquatting registers look-alike domains.",
+      "source": "CompTIA Security+ SY0-701 objective 2.2 (social engineering)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-004",
+      "q": "Which symmetric algorithm is currently recommended for new deployments and is used by default in TLS 1.3 cipher suites?",
+      "choices": [
+        "DES",
+        "AES",
+        "RC4",
+        "3DES"
+      ],
+      "answer": 1,
+      "explanation": "AES is the modern standard symmetric cipher. DES, 3DES and RC4 are deprecated because of small keys or known weaknesses.",
+      "source": "CompTIA Security+ SY0-701 objective 1.4 (cryptographic algorithms)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-005",
+      "q": "What does a SIEM primarily provide to a security operations team?",
+      "choices": [
+        "Deep packet inspection of all network traffic in real time",
+        "Physical access control",
+        "Centralized log aggregation, correlation and alerting",
+        "Endpoint disk encryption"
+      ],
+      "answer": 2,
+      "explanation": "A SIEM aggregates logs from many sources, correlates events and raises alerts so analysts can detect and investigate incidents.",
+      "source": "CompTIA Security+ SY0-701 objective 4.3 (security monitoring)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-006",
+      "q": "Which attack floods a target with traffic from many compromised devices at once?",
+      "choices": [
+        "DNS cache poisoning",
+        "DoS from a single host",
+        "DDoS using a botnet",
+        "ARP poisoning"
+      ],
+      "answer": 2,
+      "explanation": "A distributed denial-of-service (DDoS) attack uses many bots to overwhelm a target. ARP and DNS poisoning redirect or corrupt name/address resolution instead of flooding.",
+      "source": "CompTIA Security+ SY0-701 objective 2.4 (network attacks)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-007",
+      "q": "A developer stores user passwords as unsalted MD5 hashes. What is the main risk?",
+      "choices": [
+        "Identical passwords produce identical hashes and rainbow tables crack them quickly",
+        "MD5 is reversible with enough compute, so an attacker can simply decrypt the stored hashes offline",
+        "MD5 hashes cannot be backed up",
+        "MD5 is too slow for login"
+      ],
+      "answer": 0,
+      "explanation": "Unsalted fast hashes are vulnerable to rainbow tables and GPU cracking; identical passwords share one hash. Passwords should use salted, slow functions such as bcrypt, scrypt, Argon2 or PBKDF2.",
+      "source": "CompTIA Security+ SY0-701 objective 1.4 (hashing and password storage)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-008",
+      "q": "Which RAID level provides striping with parity and survives a single disk failure?",
+      "choices": [
+        "RAID 10",
+        "RAID 0",
+        "RAID 1",
+        "RAID 5"
+      ],
+      "answer": 3,
+      "explanation": "RAID 5 stripes data with distributed parity and tolerates one disk failure. RAID 0 has no redundancy; RAID 1 mirrors two disks; RAID 10 mirrors stripes and can survive one disk per mirror pair.",
+      "source": "CompTIA Security+ SY0-701 objective 3.4 (resilience)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-009",
+      "q": "In the CIA triad, which property does a hashing control like SHA-256 primarily support?",
+      "choices": [
+        "Confidentiality",
+        "Non-repudiation",
+        "Integrity",
+        "Availability"
+      ],
+      "answer": 2,
+      "explanation": "Hashing detects changes to data, which supports integrity. Confidentiality needs encryption; non-repudiation additionally needs a private-key signature.",
+      "source": "CompTIA Security+ SY0-701 objective 1.2 (security concepts)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-010",
+      "q": "Which document defines the rules employees must follow when using company devices and data?",
+      "choices": [
+        "Service level agreement",
+        "Memorandum of understanding",
+        "Business continuity plan",
+        "Acceptable use policy"
+      ],
+      "answer": 3,
+      "explanation": "An acceptable use policy (AUP) states what employees may and may not do with company IT resources.",
+      "source": "CompTIA Security+ SY0-701 objective 5.1 (policies)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-011",
+      "q": "A zero-day vulnerability is best described as a flaw that:",
+      "choices": [
+        "Has a public exploit but no CVE identifier assigned yet by MITRE",
+        "Requires physical access to exploit",
+        "Is unknown to the vendor with no fix available when exploited",
+        "Only affects legacy systems"
+      ],
+      "answer": 2,
+      "explanation": "A zero-day is exploited before the vendor knows about it or ships a fix, so defenders have zero days of warning.",
+      "source": "CompTIA Security+ SY0-701 objective 2.3 (vulnerability types)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-012",
+      "q": "Which control category does a security awareness training program belong to?",
+      "choices": [
+        "Technical (logical) access control",
+        "Physical",
+        "Technical",
+        "Administrative (managerial)"
+      ],
+      "answer": 3,
+      "explanation": "Training is an administrative control: it directs people's behavior. Firewalls are technical, fences are physical, and a compensating control substitutes for a primary one.",
+      "source": "CompTIA Security+ SY0-701 objective 1.1 (control categories)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-013",
+      "q": "An analyst finds traffic where DNS queries carry unusual encoded subdomains to an external domain. What technique is likely in use?",
+      "choices": [
+        "A misconfigured resolver leaking internal zone data",
+        "Split-horizon DNS",
+        "DNSSEC validation",
+        "DNS tunneling for data exfiltration"
+      ],
+      "answer": 3,
+      "explanation": "DNS tunneling encodes data in DNS queries/responses to smuggle it past controls. DNSSEC signs records; round robin and split horizon are legitimate resolution patterns.",
+      "source": "CompTIA Security+ SY0-701 objective 2.4 (data exfiltration techniques)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-014",
+      "q": "Which wireless security protocol should a new enterprise deployment choose today?",
+      "choices": [
+        "WPA2 with TKIP",
+        "WEP",
+        "WPA",
+        "WPA3"
+      ],
+      "answer": 3,
+      "explanation": "WPA3 is the current standard with SAE replacing the PSK handshake and forward secrecy. WEP, WPA and TKIP are deprecated for known weaknesses.",
+      "source": "CompTIA Security+ SY0-701 objective 3.3 (wireless security)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-015",
+      "q": "What is the purpose of a jump server (jump box) in a network design?",
+      "choices": [
+        "Inspect TLS traffic",
+        "Cache DNS responses",
+        "Provide a single hardened access point into a restricted management zone",
+        "Load-balance administrative sessions across several servers for resilience"
+      ],
+      "answer": 2,
+      "explanation": "A jump server is a hardened intermediary through which administrators reach systems in a protected segment, concentrating logging and access control.",
+      "source": "CompTIA Security+ SY0-701 objective 3.2 (secure network design)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-016",
+      "q": "Which incident response phase comes immediately after containment?",
+      "choices": [
+        "Identification",
+        "Eradication",
+        "Preparation",
+        "Lessons learned"
+      ],
+      "answer": 1,
+      "explanation": "The typical order is preparation, identification, containment, eradication, recovery, then lessons learned. Eradication removes the root cause after the spread is contained.",
+      "source": "CompTIA Security+ SY0-701 objective 4.8 (incident response process)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-017",
+      "q": "A certificate's private key is suspected stolen. What should the CA do so clients stop trusting it before expiry?",
+      "choices": [
+        "Move it to a new SAN entry",
+        "Reissue the certificate with a longer validity period",
+        "Lower the key length",
+        "Add it to the CRL or serve it via OCSP as revoked"
+      ],
+      "answer": 3,
+      "explanation": "Revocation through the certificate revocation list (CRL) or OCSP tells clients the certificate is no longer trustworthy before its expiry date.",
+      "source": "CompTIA Security+ SY0-701 objective 1.4 (PKI and revocation)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-018",
+      "q": "Which authentication protocol uses tickets and a key distribution center (KDC)?",
+      "choices": [
+        "RADIUS",
+        "RADIUS/TACACS+",
+        "Kerberos",
+        "EAP"
+      ],
+      "answer": 2,
+      "explanation": "Kerberos authenticates with tickets issued by a KDC (AS and TGS). RADIUS and TACACS+ are AAA protocols for network access, and EAP is an authentication framework.",
+      "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication protocols)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-019",
+      "q": "What does the principle of least privilege require?",
+      "choices": [
+        "Access is reviewed once per decade",
+        "Only managers may access data",
+        "Users get broad access initially, trimmed after their first audit",
+        "Users get only the access needed for their job, no more"
+      ],
+      "answer": 3,
+      "explanation": "Least privilege grants the minimum rights required for a role, limiting damage from misuse or compromise.",
+      "source": "CompTIA Security+ SY0-701 objective 5.3 (access control concepts)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-020",
+      "q": "Which backup strategy copies only data changed since the last backup of any kind?",
+      "choices": [
+        "Differential backup",
+        "Full backup",
+        "Incremental backup",
+        "Snapshot of the full volume"
+      ],
+      "answer": 2,
+      "explanation": "Incremental backups capture changes since the last backup (full or incremental). Differential captures changes since the last full backup.",
+      "source": "CompTIA Security+ SY0-701 objective 3.4 (backup types)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-021",
+      "q": "An IDS and an IPS differ mainly in that an IPS:",
+      "choices": [
+        "Requires agents on every endpoint",
+        "Cannot detect network attacks",
+        "Only monitors mirrored traffic out-of-band and cannot affect live flows in any way at all",
+        "Sits inline and can block traffic in real time, while an IDS only detects and alerts"
+      ],
+      "answer": 3,
+      "explanation": "An intrusion prevention system is deployed inline and can drop malicious traffic; an intrusion detection system monitors out-of-band and only raises alerts.",
+      "source": "CompTIA Security+ SY0-701 objective 3.2 (IDS/IPS)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-022",
+      "q": "What is typosquatting?",
+      "choices": [
+        "Registering domain names that are common misspellings of a target site",
+        "Compromising a registrar account to transfer a domain away to another provider",
+        "Injecting scripts into web pages",
+        "Cloning RFID badges"
+      ],
+      "answer": 0,
+      "explanation": "Typosquatting (URL hijacking) registers misspelled domains to catch mistyped traffic, often for phishing or malware.",
+      "source": "CompTIA Security+ SY0-701 objective 2.2 (social engineering)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-023",
+      "q": "Which cloud service model gives the customer control over the operating system and above, but not the hypervisor or hardware?",
+      "choices": [
+        "DaaS",
+        "SaaS",
+        "PaaS",
+        "IaaS"
+      ],
+      "answer": 3,
+      "explanation": "In IaaS the provider runs facilities, hardware and virtualization while the customer manages the OS, runtime and apps. PaaS hides the OS; SaaS hides everything below the application.",
+      "source": "CompTIA Security+ SY0-701 objective 3.6 (cloud service models)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-024",
+      "q": "What does multifactor authentication (MFA) require at minimum?",
+      "choices": [
+        "Two passwords of at least twelve characters each",
+        "Two devices",
+        "Two passwords",
+        "Two factors from different categories"
+      ],
+      "answer": 3,
+      "explanation": "MFA combines factors from at least two different categories: knowledge, possession, inherence, location or behavior. A password plus a security question is still one category (knowledge).",
+      "source": "CompTIA Security+ SY0-701 objective 4.6 (MFA)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-025",
+      "q": "Which email authentication standard lets a domain owner publish a policy telling receivers how to handle messages that fail SPF/DKIM checks?",
+      "choices": [
+        "DMARC",
+        "MTA-STS only",
+        "S/MIME",
+        "SRS"
+      ],
+      "answer": 0,
+      "explanation": "DMARC builds on SPF and DKIM and publishes a policy (none, quarantine, reject) plus reporting for failed alignment.",
+      "source": "CompTIA Security+ SY0-701 objective 3.3 (email security)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-026",
+      "q": "A company wants employees to use personal phones for email while keeping corporate data containerized and remotely wipeable without touching personal photos. Which approach fits?",
+      "choices": [
+        "Carrier-level blocking",
+        "MDM with BYOD containerization (work profile)",
+        "No management, just a policy",
+        "A company-owned phone for every employee (COPE)"
+      ],
+      "answer": 1,
+      "explanation": "Mobile device management with a work container/profile separates corporate data so it can be wiped selectively without erasing personal content.",
+      "source": "CompTIA Security+ SY0-701 objective 3.5 (mobile device management)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-027",
+      "q": "Which physical security control is a small lobby that requires one door to close and authenticate before the second opens?",
+      "choices": [
+        "Air gap",
+        "Bollard",
+        "Access control vestibule (mantrap)",
+        "A CCTV-monitored parking barrier gate"
+      ],
+      "answer": 2,
+      "explanation": "A mantrap (access control vestibule) uses two interlocked doors to control entry one person at a time and stop tailgating.",
+      "source": "CompTIA Security+ SY0-701 objective 1.1 (physical controls)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-028",
+      "q": "What is the main purpose of salting a password before hashing?",
+      "choices": [
+        "Encrypt the password",
+        "Ensure identical passwords produce different hashes and defeat precomputed tables",
+        "Speed up verification",
+        "Make the hash output longer so brute-force attacks take more memory and time on the attacker's hardware"
+      ],
+      "answer": 1,
+      "explanation": "A unique random salt per password defeats rainbow tables and forces attackers to crack each hash individually.",
+      "source": "CompTIA Security+ SY0-701 objective 1.4 (salting and key stretching)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-029",
+      "q": "Which vulnerability management step should come after assets are scanned and findings are prioritized?",
+      "choices": [
+        "Delete old scan reports",
+        "Immediately rescan everything daily forever",
+        "Remediate or mitigate, then validate the fix",
+        "Move all findings to the risk register as accepted"
+      ],
+      "answer": 2,
+      "explanation": "The cycle is identify/scan, analyze and prioritize, remediate or mitigate, then validate. Acceptance is a governance decision, not the default for every finding.",
+      "source": "CompTIA Security+ SY0-701 objective 4.1 (vulnerability management)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-030",
+      "q": "What kind of malware encrypts a victim's files and demands payment for the decryption key?",
+      "choices": [
+        "Spyware/Adware",
+        "Spyware",
+        "Adware",
+        "Ransomware"
+      ],
+      "answer": 3,
+      "explanation": "Ransomware encrypts victim data and extorts payment. Spyware steals information, rootkits hide deep access, adware shows unwanted ads.",
+      "source": "CompTIA Security+ SY0-701 objective 2.4 (malware types)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-031",
+      "q": "In PKI, what does the certificate authority (CA) do?",
+      "choices": [
+        "Assigns IP addresses",
+        "Verifies website content is free of malware before signing anything for customers",
+        "Stores user passwords",
+        "Issues and signs digital certificates that bind public keys to identities"
+      ],
+      "answer": 3,
+      "explanation": "The CA vouches for identity by signing certificates that bind a public key to a subject, forming the trust anchor of PKI.",
+      "source": "CompTIA Security+ SY0-701 objective 1.4 (PKI trust model)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-032",
+      "q": "Which network segmentation approach isolates workloads so each gets only explicitly allowed communication paths, assuming breach?",
+      "choices": [
+        "Flat network with one VLAN",
+        "A single flat VLAN for all servers with strong ACLs at the edge",
+        "Single perimeter firewall",
+        "Zero trust with microsegmentation"
+      ],
+      "answer": 3,
+      "explanation": "Zero trust removes implicit trust and verifies every request; microsegmentation enforces fine-grained per-workload paths, limiting lateral movement.",
+      "source": "CompTIA Security+ SY0-701 objective 3.2 (zero trust and segmentation)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-033",
+      "q": "What is the purpose of a tabletop exercise?",
+      "choices": [
+        "Benchmark firewall throughput",
+        "Walk incident responders through a simulated scenario to test the plan",
+        "Restore a real backup to prove that recovery works end to end under load",
+        "Restore backups to production"
+      ],
+      "answer": 1,
+      "explanation": "A tabletop is a discussion-based simulation where the team walks through an incident scenario to validate roles, decisions and the response plan.",
+      "source": "CompTIA Security+ SY0-701 objective 4.8 (exercises and testing)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-034",
+      "q": "Which attack injects malicious SQL into an input field to read or change a database?",
+      "choices": [
+        "Directory traversal",
+        "CSRF",
+        "Cross-site scripting",
+        "SQL injection"
+      ],
+      "answer": 3,
+      "explanation": "SQL injection puts crafted SQL into unvalidated input so the database executes it. Parameterized queries and least-privilege DB accounts prevent it.",
+      "source": "CompTIA Security+ SY0-701 objective 2.3 (application attacks)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-035",
+      "q": "Cross-site scripting (XSS) primarily targets:",
+      "choices": [
+        "The web server's memory with injected payloads",
+        "The web server's database",
+        "The DNS resolver",
+        "Other users' browsers with injected scripts"
+      ],
+      "answer": 3,
+      "explanation": "XSS injects attacker scripts into pages viewed by other users, running with the site's origin in their browsers. Output encoding and CSP mitigate it.",
+      "source": "CompTIA Security+ SY0-701 objective 2.3 (application attacks)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-036",
+      "q": "Which metric means the maximum tolerable length of time a business process can be down after a disruption?",
+      "choices": [
+        "RPO",
+        "ALE",
+        "RTO",
+        "MTBF"
+      ],
+      "answer": 2,
+      "explanation": "Recovery time objective (RTO) is how quickly service must be restored. Recovery point objective (RPO) is how much data loss is tolerable.",
+      "source": "CompTIA Security+ SY0-701 objective 3.4 (continuity metrics)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-037",
+      "q": "A security team wants developers to find flaws in source code before it runs. Which testing method fits?",
+      "choices": [
+        "Fuzzing the running API",
+        "Penetration test of production",
+        "Dynamic analysis (DAST)",
+        "Static analysis (SAST)"
+      ],
+      "answer": 3,
+      "explanation": "Static application security testing analyzes source or bytecode without executing it, catching issues early in development.",
+      "source": "CompTIA Security+ SY0-701 objective 4.1 (application testing)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-038",
+      "q": "What does data masking do?",
+      "choices": [
+        "Compresses backups",
+        "Encrypts the whole disk",
+        "Encrypts data so only authorized applications can read it in production environments at runtime",
+        "Replaces sensitive values with realistic but fictional ones in non-production environments"
+      ],
+      "answer": 3,
+      "explanation": "Masking substitutes obfuscated values (for example fake card numbers) so developers and testers can work without seeing real sensitive data.",
+      "source": "CompTIA Security+ SY0-701 objective 5.4 (data protection techniques)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-039",
+      "q": "Which governance document classifies data by sensitivity such as public, internal, confidential?",
+      "choices": [
+        "Change management plan",
+        "Acceptable use policy (AUP)",
+        "Asset inventory",
+        "Data classification policy"
+      ],
+      "answer": 3,
+      "explanation": "A classification policy defines sensitivity levels and the handling each level requires, driving labeling and controls.",
+      "source": "CompTIA Security+ SY0-701 objective 5.1 (data governance)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-040",
+      "q": "An on-path (man-in-the-middle) attacker who cannot break TLS might still strip HTTPS by:",
+      "choices": [
+        "Downgrading the connection to HTTP before the browser upgrades, unless HSTS prevents it",
+        "Flooding the CA with requests",
+        "Guessing the TLS session key",
+        "Replaying an old recorded TLS handshake to decrypt the session keys afterwards offline at leisure"
+      ],
+      "answer": 0,
+      "explanation": "SSL-stripping keeps the victim on plain HTTP. HSTS tells browsers to only use HTTPS for the domain, defeating the downgrade after first contact (or via preload).",
+      "source": "CompTIA Security+ SY0-701 objective 2.4 (on-path attacks)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-041",
+      "q": "Which secure coding practice best prevents injection attacks?",
+      "choices": [
+        "Server-side input validation with parameterized queries",
+        "Escaping output with a client-side sanitizer library alone",
+        "Obfuscating the code",
+        "Longer passwords for users"
+      ],
+      "answer": 0,
+      "explanation": "Server-side validation plus parameterized (prepared) statements stops input from becoming code. Client-side checks are convenience only.",
+      "source": "CompTIA Security+ SY0-701 objective 2.3 (secure coding)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-042",
+      "q": "What does a honeypot provide?",
+      "choices": [
+        "Encrypted storage",
+        "Automatic patching",
+        "A decoy system that lures attackers and reveals their techniques",
+        "A second firewall with stricter rules than the first one on the perimeter"
+      ],
+      "answer": 2,
+      "explanation": "A honeypot is a decoy with no legitimate users; any interaction is suspicious, giving early warning and threat intelligence.",
+      "source": "CompTIA Security+ SY0-701 objective 4.3 (deception technology)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-043",
+      "q": "Which factor makes SMS one-time codes a weaker second factor than an authenticator app or hardware key?",
+      "choices": [
+        "SMS can be intercepted via SIM swap and SS7 attacks",
+        "SMS codes are too long",
+        "Users often forward the codes to attackers in phishing emails",
+        "SMS requires a smartphone"
+      ],
+      "answer": 0,
+      "explanation": "SIM swapping and signaling weaknesses let attackers receive the victim's SMS codes. Phishing-resistant methods (TOTP apps, FIDO2 keys) avoid the phone network.",
+      "source": "CompTIA Security+ SY0-701 objective 4.6 (MFA weaknesses)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-044",
+      "q": "Which disaster recovery site has equipment and connectivity ready but needs current data restored before it can run?",
+      "choices": [
+        "Active-active site",
+        "Warm site",
+        "Cold site",
+        "Hot site"
+      ],
+      "answer": 1,
+      "explanation": "A warm site has hardware and links in place but not live data; restoration takes hours to days. Hot sites run near-real-time replicas; cold sites are empty space.",
+      "source": "CompTIA Security+ SY0-701 objective 3.4 (recovery sites)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-045",
+      "q": "Role-based access control (RBAC) assigns permissions according to:",
+      "choices": [
+        "The data owner's daily choice",
+        "A user's job function",
+        "The time of day",
+        "Network location only"
+      ],
+      "answer": 1,
+      "explanation": "RBAC grants permissions to roles matching job functions; users inherit rights from their assigned roles, simplifying least privilege.",
+      "source": "CompTIA Security+ SY0-701 objective 5.3 (access control models)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-046",
+      "q": "Which attack floods a target with traffic from many distributed compromised hosts?",
+      "choices": [
+        "Evil twin",
+        "ARP poisoning",
+        "DDoS",
+        "Bluejacking"
+      ],
+      "answer": 2,
+      "explanation": "A distributed denial-of-service uses a botnet of many hosts. ARP poisoning is local spoofing; an evil twin is a rogue AP.",
+      "source": "CompTIA Security+ SY0-701 objective 2.4 (attack types)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-047",
+      "q": "What does the principle of non-repudiation primarily provide?",
+      "choices": [
+        "Redundancy across sites",
+        "Proof of origin and integrity that a sender cannot later deny",
+        "Anonymous communication",
+        "Encryption of messages so only the intended recipient can read them"
+      ],
+      "answer": 1,
+      "explanation": "Non-repudiation, typically via digital signatures, binds an action to a signer with integrity evidence so it cannot be credibly denied.",
+      "source": "CompTIA Security+ SY0-701 objective 1.2 (security concepts)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-048",
+      "q": "Which algorithm is a modern asymmetric signature scheme based on elliptic curves?",
+      "choices": [
+        "AES-256-GCM",
+        "MD5",
+        "DES",
+        "ECDSA"
+      ],
+      "answer": 3,
+      "explanation": "ECDSA is the elliptic-curve digital signature algorithm. MD5 is a broken hash; RC4 and DES are obsolete symmetric ciphers.",
+      "source": "NIST FIPS 186-5; SY0-701 objective 1.4 (cryptography)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-049",
+      "q": "A SIEM correlation rule fires when a single account fails login on ten servers within a minute. Which attack pattern is this most consistent with?",
+      "choices": [
+        "A single user repeatedly forgetting their password",
+        "A smurf attack",
+        "Typosquatting",
+        "Password spraying across hosts"
+      ],
+      "answer": 3,
+      "explanation": "One account tried against many systems in a short window is spraying or lateral probing; the SIEM correlation is designed to catch exactly that.",
+      "source": "CompTIA Security+ SY0-701 objective 4.9 (indicators, SIEM)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-050",
+      "q": "Which control type is a security awareness training program?",
+      "choices": [
+        "Technical control",
+        "Technical (logical) preventive control",
+        "Administrative (managerial) control",
+        "Physical control"
+      ],
+      "answer": 2,
+      "explanation": "Policies, procedures and training are administrative controls. Firewalls are technical; locks and guards are physical.",
+      "source": "CompTIA Security+ SY0-701 objective 1.1 (control categories)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-051",
+      "q": "What is the main purpose of salting passwords before hashing?",
+      "choices": [
+        "Speed up brute force",
+        "Make identical passwords produce different hashes and defeat rainbow tables",
+        "Compress the database",
+        "Make the hash output longer so precomputed lookup tables need more disk space"
+      ],
+      "answer": 1,
+      "explanation": "A per-password random salt makes precomputed rainbow tables useless and gives identical passwords distinct hashes. Hashing stays one-way.",
+      "source": "OWASP password storage cheat sheet; SY0-701 objective 1.4",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-052",
+      "q": "Which wireless attack uses a rogue access point copying a legitimate SSID?",
+      "choices": [
+        "Deauthentication flood only",
+        "Bluesnarfing",
+        "IV attack",
+        "Evil twin"
+      ],
+      "answer": 3,
+      "explanation": "An evil twin mimics the legitimate SSID to lure clients. Deauth floods knock clients off but are a helper technique, not the impersonation itself.",
+      "source": "CompTIA Security+ SY0-701 objective 2.4 (wireless attacks)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-053",
+      "q": "In PKI, what does a certificate revocation list (CRL) contain?",
+      "choices": [
+        "Public keys of all certificates currently in force in the domain",
+        "Serial numbers of certificates revoked before expiry",
+        "All expired passwords",
+        "Encrypted private keys"
+      ],
+      "answer": 1,
+      "explanation": "A CA publishes the CRL with serials of certificates revoked early so relying parties can reject them.",
+      "source": "RFC 5280; SY0-701 objective 1.4 (PKI)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-054",
+      "q": "Which zero-trust principle replaces the idea of a trusted internal network?",
+      "choices": [
+        "VPN access implies full access",
+        "Trust all RFC1918 traffic",
+        "Trust internal traffic but log every packet fully forever",
+        "Never trust, always verify each request explicitly"
+      ],
+      "answer": 3,
+      "explanation": "Zero trust authenticates and authorizes every request regardless of network location; being 'inside' grants no implicit trust.",
+      "source": "NIST SP 800-207; SY0-701 objective 1.2",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-055",
+      "q": "What does an endpoint detection and response (EDR) agent primarily provide that legacy antivirus does not?",
+      "choices": [
+        "Email filtering",
+        "Only signature matching of files",
+        "Continuous telemetry and behavioral detection with response actions",
+        "Signature-only antivirus scanning on a fixed daily schedule overnight"
+      ],
+      "answer": 2,
+      "explanation": "EDR records process/behavior telemetry, detects suspicious activity patterns and can isolate hosts; legacy AV is mainly signature-based.",
+      "source": "CompTIA Security+ SY0-701 objective 4.5 (endpoint security)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-056",
+      "q": "Which backup strategy keeps only changes since the last full backup, needing the full plus one incremental set to restore?",
+      "choices": [
+        "RAID 1",
+        "Grandfather-father-son rotation",
+        "Differential backup",
+        "Snapshot only"
+      ],
+      "answer": 2,
+      "explanation": "Differential copies everything changed since the last full; restore needs full + latest differential. Incremental needs every increment since full.",
+      "source": "CompTIA Security+ SY0-701 objective 4.3 (backup types)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-057",
+      "q": "A developer reviews code for unsanitized user input reaching SQL queries. Which vulnerability class is being hunted?",
+      "choices": [
+        "Directory traversal",
+        "Cross-site request forgery",
+        "SQL injection",
+        "Race condition"
+      ],
+      "answer": 2,
+      "explanation": "Unsanitized input concatenated into SQL enables injection. CSRF rides on user sessions; traversal targets file paths.",
+      "source": "OWASP Top 10; SY0-701 objective 2.3 (application vulnerabilities)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-058",
+      "q": "Which document defines the expected time to restore a service after an outage, agreed between IT and the business?",
+      "choices": [
+        "Memorandum of understanding",
+        "Recovery time objective in the BIA/DR plan",
+        "Service level agreement with the vendor (SLA)",
+        "Acceptable use policy"
+      ],
+      "answer": 1,
+      "explanation": "RTO is the target restoration time set during business impact analysis and used in disaster recovery planning.",
+      "source": "CompTIA Security+ SY0-701 objective 4.3 (BCP/DR)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-059",
+      "q": "What is the purpose of a jump box (bastion host) in a secure network design?",
+      "choices": [
+        "Accelerate web traffic",
+        "Store backups offsite",
+        "Spread admin access across many entry points so no single outage ever blocks administrators",
+        "Provide a single hardened, monitored entry point for admin access to internal systems"
+      ],
+      "answer": 3,
+      "explanation": "A bastion concentrates administrative access on one hardened, logged host so internal systems accept admin connections only from it.",
+      "source": "CompTIA Security+ SY0-701 objective 3.2 (secure architecture)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-060",
+      "q": "Which authentication factor category does a hardware security key like a FIDO2 token represent?",
+      "choices": [
+        "Something you know",
+        "Something you have",
+        "Something you are",
+        "Somewhere you are"
+      ],
+      "answer": 1,
+      "explanation": "A physical token is a possession factor; biometrics are inherence, PINs knowledge, geolocation is location.",
+      "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-061",
+      "q": "What does tokenization do in a payment system?",
+      "choices": [
+        "Replaces card numbers with non-sensitive surrogates mapped in a vault",
+        "Hashes the card for storage",
+        "Masks logs only",
+        "Hashes card numbers so they cannot be reversed by anyone, including the merchant's own systems"
+      ],
+      "answer": 0,
+      "explanation": "Tokenization swaps PANs for random tokens whose mapping lives in a secure vault, shrinking PCI scope. Hashing cards is not reversible for use.",
+      "source": "PCI DSS guidance; SY0-701 objective 3.3 (data protection)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-062",
+      "q": "Which incident response phase includes eradication and recovery?",
+      "choices": [
+        "The phase after containment, before lessons learned",
+        "The phase after lessons learned, before the preparation",
+        "Preparation",
+        "Detection and analysis"
+      ],
+      "answer": 0,
+      "explanation": "NIST IR lifecycle: preparation; detection & analysis; containment, eradication & recovery; post-incident activity (lessons learned).",
+      "source": "NIST SP 800-61; SY0-701 objective 4.8",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-063",
+      "q": "A company wants login risk scoring using device health, location and behavior before granting access. Which concept applies?",
+      "choices": [
+        "Time-based one-time passwords (TOTP)",
+        "MAC filtering",
+        "Port security",
+        "Adaptive/risk-based authentication"
+      ],
+      "answer": 3,
+      "explanation": "Adaptive authentication evaluates contextual signals (device posture, location, behavior) to adjust requirements dynamically.",
+      "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication concepts)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-064",
+      "q": "Which technique lets a cloud customer prove data deletion when hardware is shared?",
+      "choices": [
+        "Degaussing the provider's disks",
+        "Physical shredding",
+        "Degaussing the physical drives in the provider's facility",
+        "Cryptographic erasure by destroying the encryption keys"
+      ],
+      "answer": 3,
+      "explanation": "With customer-managed keys, destroying keys renders ciphertext unrecoverable, which is practical crypto-shredding on shared cloud media.",
+      "source": "NIST SP 800-88; SY0-701 objectives 1.4/3.3",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-065",
+      "q": "What is the primary risk of shadow IT?",
+      "choices": [
+        "Faster procurement",
+        "Unmanaged systems handling data without security review or monitoring",
+        "Too many approved tools",
+        "Employees spending too much time on personal devices during working hours, reducing productivity"
+      ],
+      "answer": 1,
+      "explanation": "Shadow IT bypasses governance: no risk assessment, patching, monitoring or data controls, creating blind spots for the security team.",
+      "source": "CompTIA Security+ SY0-701 objective 5.1 (governance risks)",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-066",
+      "q": "Which control BEST mitigates pass-the-hash attacks on Windows networks?",
+      "choices": [
+        "Longer passwords",
+        "Limiting local admin rights, using LAPS and credential tiering",
+        "Disabling NTP",
+        "Enabling NetBIOS"
+      ],
+      "answer": 0,
+      "explanation": "Pass-the-hash reuses stolen password hashes; reducing local admin reuse, unique local passwords (LAPS) and tiered admin accounts break reuse paths.",
+      "source": "CompTIA SY0-701 objective 3.3; Microsoft LAPS documentation"
+    },
+    {
+      "id": "sp-067",
+      "q": "A WAF primarily protects against which class of attack?",
+      "choices": [
+        "SQL injection and cross-site scripting at the application layer",
+        "ARP poisoning",
+        "DNS cache poisoning",
+        "Rogue DHCP servers"
+      ],
+      "answer": 1,
+      "explanation": "A web application firewall inspects HTTP traffic for application-layer attacks like SQLi and XSS; network-layer spoofing needs other controls.",
+      "source": "CompTIA SY0-701 objective 3.2; OWASP WAF guidance"
+    },
+    {
+      "id": "sp-068",
+      "q": "What does the 'recovery point objective' (RPO) define?",
+      "choices": [
+        "How quickly systems must be restored",
+        "The maximum acceptable amount of data loss measured in time",
+        "The cost of backups",
+        "The number of backup tapes"
+      ],
+      "answer": 2,
+      "explanation": "RPO is how much data you can afford to lose, expressed as time since the last good backup; RTO is how fast you must recover.",
+      "source": "CompTIA SY0-701 objective 4.2; NIST SP 800-34"
+    },
+    {
+      "id": "sp-069",
+      "q": "Which authentication factor category does a hardware security key belong to?",
+      "choices": [
+        "Something you know",
+        "Something you are",
+        "Something you have",
+        "Somewhere you are"
+      ],
+      "answer": 3,
+      "explanation": "Possession factor: the user proves they hold the physical key. Biometrics are inherence; passwords are knowledge.",
+      "source": "CompTIA SY0-701 objective 2.4; NIST SP 800-63B"
+    },
+    {
+      "id": "sp-070",
+      "q": "What is the main purpose of a honeypot?",
+      "choices": [
+        "To speed up the network",
+        "To act as a decoy that detects and studies attacker behaviour",
+        "To block all inbound mail",
+        "To cache web pages"
+      ],
+      "answer": 0,
+      "explanation": "Honeypots are decoy systems with no production value, so any interaction is suspicious and reveals attacker tactics.",
+      "source": "CompTIA SY0-701 objective 4.4; NIST deception guidance"
+    },
+    {
+      "id": "sp-071",
+      "q": "DNSSEC protects DNS by...",
+      "choices": [
+        "Encrypting DNS queries between the client and resolver with TLS or HTTPS",
+        "Digitally signing DNS records so resolvers can validate authenticity",
+        "Hiding domain names",
+        "Blocking all UDP"
+      ],
+      "answer": 1,
+      "explanation": "DNSSEC adds cryptographic signatures to DNS records, letting resolvers detect forged answers; it authenticates, not encrypts.",
+      "source": "CompTIA SY0-701 objective 1.4; RFC 4033"
+    },
+    {
+      "id": "sp-072",
+      "q": "Which attack targets the time between a user clicking a link and the certificate check completing, downgrading HTTPS to HTTP?",
+      "choices": [
+        "SSL stripping",
+        "Bluejacking",
+        "Smurf attack",
+        "Xmas scan"
+      ],
+      "answer": 2,
+      "explanation": "SSL stripping intercepts the initial HTTP connection and prevents the upgrade to HTTPS; HSTS is the standard mitigation.",
+      "source": "CompTIA SY0-701 objective 1.4; OWASP transport layer guidance"
+    },
+    {
+      "id": "sp-073",
+      "q": "What does 'non-repudiation' provide?",
+      "choices": [
+        "Deniability for senders",
+        "Proof of origin and delivery that a party cannot credibly deny",
+        "Faster encryption",
+        "Anonymous communication"
+      ],
+      "answer": 3,
+      "explanation": "Digital signatures and logging give non-repudiation: evidence tying an action to an identity that cannot later be denied.",
+      "source": "CompTIA SY0-701 objective 1.4"
+    },
+    {
+      "id": "sp-074",
+      "q": "Which wireless attack clones a legitimate access point to harvest credentials?",
+      "choices": [
+        "Evil twin (rogue AP)",
+        "Evil twin",
+        "Deauthentication flood attack",
+        "Jamming"
+      ],
+      "answer": 0,
+      "explanation": "An evil twin is a rogue AP impersonating a trusted SSID; victims connect and surrender credentials or traffic.",
+      "source": "CompTIA SY0-701 objective 1.2"
+    },
+    {
+      "id": "sp-075",
+      "q": "What is the PRIMARY purpose of security baselines?",
+      "choices": [
+        "Marketing compliance",
+        "A consistent minimum security configuration for systems",
+        "Documenting the maximum security settings for compliance audits",
+        "Removing all software"
+      ],
+      "answer": 1,
+      "explanation": "Baselines define the standard hardened configuration every system starts from, enabling consistent hardening and deviation detection.",
+      "source": "CompTIA SY0-701 objective 3.2; CIS Benchmarks"
+    },
+    {
+      "id": "sp-076",
+      "q": "Which email authentication standard tells receivers what to do with messages failing SPF and DKIM checks?",
+      "choices": [
+        "S/MIME",
+        "DMARC",
+        "POP3",
+        "SNMP"
+      ],
+      "answer": 2,
+      "explanation": "DMARC builds on SPF and DKIM, publishing a policy (none/quarantine/reject) for failed messages plus reporting.",
+      "source": "CompTIA SY0-701 objective 1.4; RFC 7489"
+    },
+    {
+      "id": "sp-077",
+      "q": "What does the CVSS score communicate about a vulnerability?",
+      "choices": [
+        "Its market price",
+        "Standardized severity based on exploitability and impact metrics",
+        "The vendor name",
+        "The patch download size"
+      ],
+      "answer": 3,
+      "explanation": "CVSS provides a common 0-10 severity scoring framework from exploitability and impact characteristics, aiding prioritization.",
+      "source": "CompTIA SY0-701 objective 4.3; FIRST CVSS specification"
+    },
+    {
+      "id": "sp-078",
+      "q": "Why are service accounts a frequent attack target?",
+      "choices": [
+        "They are always disabled",
+        "They often have broad privileges, rarely rotate credentials and lack MFA",
+        "They use quantum crypto",
+        "They cannot authenticate"
+      ],
+      "answer": 0,
+      "explanation": "Service accounts commonly hold elevated rights with static passwords and no MFA, making their theft high-value and low-noise.",
+      "source": "CompTIA SY0-701 objective 3.3"
+    },
+    {
+      "id": "sp-079",
+      "q": "What is the role of a SIEM in incident response?",
+      "choices": [
+        "Blocking all traffic",
+        "Aggregating and correlating logs to detect, alert on and investigate incidents",
+        "Blocking malicious traffic inline before it reaches endpoints anywhere on the network",
+        "Backing up files"
+      ],
+      "answer": 1,
+      "explanation": "A SIEM centralizes logs from many sources and correlates events to surface incidents and support forensics.",
+      "source": "CompTIA SY0-701 objective 4.9; NIST SP 800-92"
+    },
+    {
+      "id": "sp-080",
+      "q": "Which secure development practice catches vulnerabilities by running the application and probing it with attack inputs?",
+      "choices": [
+        "Static analysis (SAST)",
+        "Dynamic analysis (DAST)",
+        "Code signing",
+        "Obfuscation"
+      ],
+      "answer": 2,
+      "explanation": "DAST tests the running application from the outside with malicious inputs; SAST examines source code without executing it.",
+      "source": "CompTIA SY0-701 objective 1.3; OWASP testing guide"
+    },
+    {
+      "id": "sp-081",
+      "q": "Hashing a password before storing it primarily protects...",
+      "choices": [
+        "Confidentiality of the stored credential, because the original password cannot be reversed from the digest",
+        "Integrity of the password database, by detecting any unauthorised modification of the stored file contents by an attacker",
+        "Availability of the authentication service, by speeding up the login process",
+        "Authenticity of the user, by proving they possess a hardware token"
+      ],
+      "answer": 0,
+      "explanation": "Hashing is one-way: the database holds digests, not passwords, so a breach does not expose the originals directly. Salting and slow algorithms (bcrypt, Argon2) resist cracking.",
+      "source": "CompTIA Security+ SY0-701 objectives - cryptography",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-082",
+      "q": "Adding a unique random 'salt' to each password before hashing defeats...",
+      "choices": [
+        "Rainbow table attacks, because precomputed digests no longer match the salted hashes",
+        "Brute-force login attempts made directly against the online authentication service exposed to the internet",
+        "Phishing attacks that trick users into revealing their passwords",
+        "Replay attacks that capture and resend authentication traffic"
+      ],
+      "answer": 0,
+      "explanation": "A salt makes every digest unique even for identical passwords, so precomputed rainbow tables become useless; each hash must be cracked individually.",
+      "source": "CompTIA Security+ SY0-701 objectives - cryptography",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-083",
+      "q": "Something you have, something you know and something you are describe...",
+      "choices": [
+        "The three classic authentication factors combined in multifactor authentication",
+        "The three elements of the CIA security triad used in organisational risk assessment",
+        "The three states of data that encryption must always protect",
+        "The three actors in every Kerberos authentication exchange"
+      ],
+      "answer": 0,
+      "explanation": "Authentication factors: knowledge (password), possession (token, phone) and inherence (biometrics). MFA combines factors from different categories, not two of the same kind.",
+      "source": "CompTIA Security+ SY0-701 objectives - identity and access management",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-084",
+      "q": "A zero-trust architecture is best summarised by the principle...",
+      "choices": [
+        "Never trust, always verify - every request is authenticated and authorised regardless of network location",
+        "Trust but verify - internal users are trusted implicitly once they have passed the corporate perimeter firewall",
+        "Trust nothing outside, everything inside - the LAN is a safe zone by definition",
+        "Verify once, then trust - a valid login grants access for the whole session"
+      ],
+      "answer": 0,
+      "explanation": "Zero trust removes implicit trust from network position: identity, device health and context are evaluated continuously for every request, with least-privilege access.",
+      "source": "CompTIA Security+ SY0-701 objectives - security architecture",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-085",
+      "q": "Ransomware has encrypted a department's file share. The FIRST response step is to...",
+      "choices": [
+        "Isolate the affected systems from the network to stop the encryption spreading",
+        "Pay the ransom quickly so operations can resume with minimal downtime",
+        "Pay the ransom demand quickly so that operations can resume with minimal downtime",
+        "Reboot the affected servers to clear the malware from memory"
+      ],
+      "answer": 0,
+      "explanation": "Containment comes first: isolating infected hosts stops lateral spread. Payment is discouraged, and restoration only follows containment and eradication of the root cause.",
+      "source": "CompTIA Security+ SY0-701 objectives - incident response",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-086",
+      "q": "The difference between a vulnerability scan and a penetration test is that...",
+      "choices": [
+        "A scan identifies potential weaknesses automatically, while a pentest actively attempts to exploit them",
+        "A scan requires written authorisation, while a pentest can be run at any time without any special permission",
+        "A pentest only reviews policy documents, while a scan examines live systems",
+        "A scan simulates a real attacker, while a pentest lists missing patches"
+      ],
+      "answer": 0,
+      "explanation": "Vulnerability scanners enumerate known weaknesses and missing patches; penetration testers chain and exploit weaknesses manually to demonstrate real business impact.",
+      "source": "CompTIA Security+ SY0-701 objectives - vulnerability management",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-087",
+      "q": "RTO and RPO in disaster recovery planning refer respectively to...",
+      "choices": [
+        "How quickly a service must be restored, and how much data loss is tolerable measured in time",
+        "How much a recovery operation costs overall, and how long the backup tapes must be retained in the archive",
+        "How often backups run, and how long the restore takes to complete",
+        "Which team recovers first, and which system has the highest priority"
+      ],
+      "answer": 0,
+      "explanation": "RTO is the target time to restore service after disruption; RPO is the maximum tolerable data-loss window, which drives backup and replication frequency.",
+      "source": "CompTIA Security+ SY0-701 objectives - resilience and recovery",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-088",
+      "q": "A warm site for disaster recovery is characterised by...",
+      "choices": [
+        "Hardware and connectivity in place but needing data restoration and configuration before use",
+        "A fully equipped duplicate site that is running live and ready to take over all operations instantly",
+        "An empty facility with power and space but no equipment installed",
+        "A cloud backup folder that users can download when needed"
+      ],
+      "answer": 0,
+      "explanation": "Hot sites run live replicas (immediate, costly); warm sites have equipment but need loading and configuration (hours-days); cold sites provide only the facility.",
+      "source": "CompTIA Security+ SY0-701 objectives - resilience and recovery",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-089",
+      "q": "Data loss prevention (DLP) tools are designed to...",
+      "choices": [
+        "Detect and block sensitive data leaving the organisation via email, endpoints or the network",
+        "Encrypt all data at rest on file servers so it cannot be stolen",
+        "Back up sensitive data continuously to prevent accidental deletion",
+        "Encrypt all data at rest on file servers and laptops so that it cannot be read if the hardware is stolen"
+      ],
+      "answer": 0,
+      "explanation": "DLP inspects content in motion, at rest and in use, blocking or alerting on policy violations such as card numbers or source code leaving the organisation.",
+      "source": "CompTIA Security+ SY0-701 objectives - data protection",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-090",
+      "q": "Tokenisation protects stored card numbers by...",
+      "choices": [
+        "Replacing the real number with a random token whose mapping lives in a separate secure vault",
+        "Encrypting the number with a symmetric key that is stored in a column alongside the protected data",
+        "Hashing the number so it can be compared but never recovered",
+        "Masking all but the last four digits in the database itself"
+      ],
+      "answer": 0,
+      "explanation": "Tokenisation substitutes a non-sensitive token for the real value; only the vault holds the mapping, so a database breach exposes no usable card data. Hashing cannot be reversed for later use.",
+      "source": "CompTIA Security+ SY0-701 objectives - data protection",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-091",
+      "q": "A hardware security module (HSM) provides...",
+      "choices": [
+        "Tamper-resistant hardware for generating, storing and using cryptographic keys securely",
+        "A software library that speeds up hashing operations on the server",
+        "A software library that speeds up hashing and signing operations on the server by caching results",
+        "A backup device that stores copies of certificates on removable media"
+      ],
+      "answer": 0,
+      "explanation": "HSMs keep private keys inside tamper-resistant hardware and perform signing/decryption internally, so keys never leave the device - used by CAs, payment systems and PKI.",
+      "source": "CompTIA Security+ SY0-701 objectives - cryptography",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-092",
+      "q": "An EDR solution differs from traditional antivirus because it...",
+      "choices": [
+        "Continuously records endpoint activity and uses behavioural analytics to detect and respond to threats",
+        "It relies purely on malware signatures that are updated daily from the vendor's cloud database of known malware",
+        "Protects only the network perimeter instead of individual devices",
+        "Scans email attachments in the cloud before delivery to the inbox"
+      ],
+      "answer": 0,
+      "explanation": "EDR (endpoint detection and response) collects telemetry, detects suspicious behaviour rather than known signatures, and supports investigation and remote containment.",
+      "source": "CompTIA Security+ SY0-701 objectives - endpoint security",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-093",
+      "q": "In a federated identity model, SAML is used to...",
+      "choices": [
+        "Exchange authentication and authorisation assertions between an identity provider and a service provider",
+        "Encrypt the channel between the user's browser and the web application server using symmetric session keys",
+        "Synchronise password databases between two independent directories",
+        "Issue hardware tokens that generate one-time passcodes for users"
+      ],
+      "answer": 0,
+      "explanation": "SAML carries signed assertions about identity and attributes, enabling single sign-on across organisations; OAuth 2.0 and OpenID Connect serve related delegation and login roles.",
+      "source": "CompTIA Security+ SY0-701 objectives - identity federation",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-094",
+      "q": "A honeypot is deployed in a network primarily to...",
+      "choices": [
+        "Act as a decoy that attracts attackers, revealing their techniques without exposing real assets",
+        "Filter malicious traffic before it is able to reach the production servers hosted in the corporate data centre",
+        "Store encrypted backups that ransomware cannot reach",
+        "Accelerate incident response by automatically patching systems"
+      ],
+      "answer": 0,
+      "explanation": "Honeypots have no production traffic, so any interaction is suspicious; they gather intelligence on attacker methods and can feed indicators into detection systems.",
+      "source": "CompTIA Security+ SY0-701 objectives - deception and detection",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-095",
+      "q": "Defense in depth means...",
+      "choices": [
+        "Layering multiple independent controls so a single failure does not compromise the whole system",
+        "Concentrating the entire security budget on the strongest possible perimeter firewall appliance available",
+        "Rotating encryption keys frequently to limit the value of stolen keys",
+        "Hiding system details so attackers cannot plan their intrusion"
+      ],
+      "answer": 0,
+      "explanation": "Layered controls (firewall, segmentation, EDR, MFA, patching, training) mean an attacker who defeats one layer meets another; no single control is trusted alone.",
+      "source": "CompTIA Security+ SY0-701 objectives - security architecture",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-096",
+      "q": "Which statement correctly distinguishes symmetric from asymmetric encryption?",
+      "choices": [
+        "Symmetric uses one shared key and is fast for bulk data; asymmetric uses a key pair and solves key distribution",
+        "Symmetric uses a public and private key pair for each session; asymmetric reuses one shared key for both directions of traffic",
+        "Asymmetric is always faster, so it is used to encrypt large files and disks",
+        "Symmetric cannot be used over the internet, while asymmetric cannot be used offline"
+      ],
+      "answer": 0,
+      "explanation": "AES (symmetric) encrypts bulk data efficiently but needs a shared key; RSA/ECC (asymmetric) enable secure exchange and signatures at higher cost, so real systems hybridise both.",
+      "source": "CompTIA Security+ SY0-701 objectives - cryptography",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-097",
+      "q": "The principle of least privilege requires that...",
+      "choices": [
+        "Users and processes receive only the minimum permissions needed for their tasks, and no more",
+        "Administrator accounts are used for daily work so that staff are not interrupted by privilege-escalation prompts",
+        "All employees share one standard permission set to keep management simple",
+        "Permissions are reviewed only after a security incident has occurred"
+      ],
+      "answer": 0,
+      "explanation": "Least privilege limits damage from compromise or error: rights match the role, admin accounts are separate from daily accounts, and access is reviewed regularly.",
+      "source": "CompTIA Security+ SY0-701 objectives - access control",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-098",
+      "q": "A watering-hole attack compromises targets by...",
+      "choices": [
+        "Infecting a website that the target group is known to visit regularly",
+        "Sending personalised phishing emails to the executives of the target company",
+        "Calling employees and impersonating the IT helpdesk staff",
+        "Leaving infected USB drives in the company's car park"
+      ],
+      "answer": 0,
+      "explanation": "Rather than contacting victims directly, the attacker compromises a site the group trusts and waits for them to visit; drive-by downloads then exploit their browsers.",
+      "source": "CompTIA Security+ SY0-701 objectives - threat types",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-099",
+      "q": "Secure boot protects a device by...",
+      "choices": [
+        "Verifying digital signatures on the bootloader and OS components before they are allowed to run",
+        "Encrypting the entire system drive so that its contents cannot be read without the correct password",
+        "Requiring a PIN before the operating system's login screen appears",
+        "Blocking unsigned network traffic from reaching the network card"
+      ],
+      "answer": 0,
+      "explanation": "Secure boot uses keys anchored in firmware (often with a TPM) to verify each boot component's signature, stopping bootkits and rootkits from loading before the OS.",
+      "source": "CompTIA Security+ SY0-701 objectives - hardware security",
+      "sh": "ok"
+    },
+    {
+      "id": "sp-100",
+      "q": "The main security concern with shadow IT is that...",
+      "choices": [
+        "Unapproved systems and cloud services operate outside the organisation's visibility, policies and controls",
+        "Employees work overtime on unapproved projects without authorisation",
+        "Employees working overtime on unapproved projects without any management authorisation or formal budget approval at all",
+        "Personal devices are faster than the approved corporate hardware"
+      ],
+      "answer": 0,
+      "explanation": "Shadow IT (unsanctioned apps and cloud services) holds data beyond governance: no patching, logging, DLP or backup, and unknown breach exposure. Discovery and sanctioned alternatives are the remedy.",
+      "source": "CompTIA Security+ SY0-701 objectives - governance and risk",
+      "sh": "ok"
+    }
+  ]
 }
