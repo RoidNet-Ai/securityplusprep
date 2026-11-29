@@ -1,0 +1,32 @@
+{
+  "categories": [
+    {
+      "id": "secplus",
+      "title": "Security+ SY0-701",
+      "subtitle": "All five domains",
+      "icon": "shield",
+      "endorsement": false
+    },
+    {
+      "id": "aplus",
+      "title": "A+ Core 1 & 2",
+      "subtitle": "220-1101 / 220-1102",
+      "icon": "computer",
+      "endorsement": false
+    },
+    {
+      "id": "ports",
+      "title": "Ports & Protocols",
+      "subtitle": "Well-known port drills",
+      "icon": "lan",
+      "endorsement": false
+    },
+    {
+      "id": "pbq",
+      "title": "PBQ Scenarios",
+      "subtitle": "Performance-based style",
+      "icon": "quiz",
+      "endorsement": false
+    }
+  ]
+}

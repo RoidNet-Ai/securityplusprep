@@ -1,0 +1,25 @@
+🛡️ Security+ & A+ Exam Prep 2027 - practice for CompTIA Security+ SY0-701 and CompTIA A+
+
+Getting ready for the CompTIA Security+ SY0-701 exam or the CompTIA A+ 220-1101/220-1102 exams? This app is a complete, offline practice companion with original questions written to the official exam objectives. Every question shows a clear explanation and the objective it maps to, so your prep is verifiable, not guesswork.
+
+✅ Security+ SY0-701 practice across all five domains: general security concepts; threats, vulnerabilities and mitigations; security architecture; security operations; security program management
+✅ A+ 220-1101 and 220-1102 practice: hardware, networking, operating systems, security and troubleshooting
+✅ Ports and protocols drills: the well-known ports the exams keep asking about
+✅ PBQ-style scenario questions that train performance-based thinking
+✅ Timed mock exams with a passing bar matched to the real scaled score
+
+📚 Study by objective
+
+Pick your track once and the app orders your study plan around it. Practice one domain at a time, drill weak areas, or mix everything into a marathon session. Explanations cite the exam objective (for example SY0-701 objective 3.2) so you always know why an answer is right.
+
+⏱️ Real exam pressure
+
+Each timed mock hides answers until the end, then walks you through every missed question. The passing bar follows the real 750/900 scaled score. Exam history shows your readiness over time.
+
+🎯 Smarter prep
+
+Missed questions come back until you answer them correctly twice. Bookmark hard questions, search any topic, and set a daily goal with reminders. Progress stats show how ready you are for exam day.
+
+🔒 Private by design: your progress stays on your device. No account needed.
+
+This is an independent study app. It is not affiliated with, sponsored by, or endorsed by CompTIA. CompTIA, Security+ and A+ are trademarks of CompTIA, Inc. Questions are original practice material aligned to public exam objectives, not real exam questions.
