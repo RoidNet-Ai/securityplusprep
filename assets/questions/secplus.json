@@ -1425,19 +1425,7 @@
    "explanation": "One shared secret key vs. a mathematically linked public/private pair is the defining distinction.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
   },
-  {
-   "id": "sp-104",
-   "q": "Which authentication factor category does a hardware security key (like a FIDO2 token) represent?",
-   "choices": [
-    "Something you know",
-    "Something you have",
-    "Something you are",
-    "Somewhere you are"
-   ],
-   "answer": 1,
-   "explanation": "Possession of the physical token is the factor; it may combine with a PIN or biometric for MFA.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
-  },
+  {"id": "sp-104", "q": "A user signs in with a password and then approves a prompt on a phone registered to the account. Which two factor categories are used?", "choices": ["Something you know and something you have", "Something you know and something you are", "Something you have and something you are", "Something you know and somewhere you are"], "answer": 0, "explanation": "The password is knowledge. The registered phone that receives the approval is possession. No biometric or location check is involved.", "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors); NIST SP 800-63B"},
   {
    "id": "sp-105",
    "q": "An analyst finds a workstation beaconing to a known botnet domain every 60 seconds. What is the FIRST containment step?",
