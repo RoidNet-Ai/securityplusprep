@@ -560,6 +560,286 @@
    "explanation": "Disk cloning (via an enclosure or imaging tool) copies the whole drive so the SSD boots identically after the swap.",
    "source": "CompTIA A+ 220-1101 objective 1.2 (storage upgrade)",
    "sh": "ok"
+  },
+  {
+   "id": "ap-041",
+   "q": "A laptop screen shows a very dim image that is barely visible with a flashlight held to it. The external monitor output is fine. What is the most likely failed part?",
+   "choices": [
+    "The LCD panel matrix itself",
+    "The backlight or its inverter/LED driver circuit",
+    "The display cable between GPU and panel",
+    "The GPU"
+   ],
+   "answer": 1,
+   "explanation": "A dim image visible under strong light means the panel still draws pixels; the backlight (or its driver) has failed. External video working rules out the GPU.",
+   "source": "CompTIA A+ 220-1101 objective 5.2 (display troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-042",
+   "q": "Which connector provides both DisplayPort video and up to 100 W charging over a single cable on modern laptops?",
+   "choices": [
+    "USB-C with DisplayPort Alt Mode and USB Power Delivery",
+    "Micro HDMI",
+    "Thunderbolt 2 over Mini DisplayPort",
+    "USB-A 3.2 Gen 2"
+   ],
+   "answer": 0,
+   "explanation": "USB-C carries DisplayPort Alt Mode for video and USB PD for charging up to 100 W (240 W with PD 3.1 EPR). USB-A carries no native video.",
+   "source": "USB-IF USB-C and USB Power Delivery specifications; A+ 220-1101 objective 1.2",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-043",
+   "q": "A user reports their phone battery drains in two hours after a recent app install spree. What is the best first troubleshooting step?",
+   "choices": [
+    "Flash a custom ROM",
+    "Factory reset the phone",
+    "Check battery usage stats to find the offending app",
+    "Replace the battery"
+   ],
+   "answer": 2,
+   "explanation": "Battery usage statistics directly show which app drains power, so you can uninstall or restrict it. Drastic steps come only after identifying the cause.",
+   "source": "CompTIA A+ 220-1102 objective 1.4 (mobile OS troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-044",
+   "q": "Which RAID level stripes data across disks without redundancy and offers the best write performance but no fault tolerance?",
+   "choices": [
+    "RAID 5",
+    "RAID 10",
+    "RAID 0",
+    "RAID 1"
+   ],
+   "answer": 2,
+   "explanation": "RAID 0 stripes without parity or mirroring: fastest, but one disk failure loses everything.",
+   "source": "CompTIA A+ 220-1101 objective 3.4 (RAID types)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-045",
+   "q": "A PC repeatedly shuts down under load after a new graphics card was installed. Temperatures are normal. What is the most probable cause?",
+   "choices": [
+    "The PSU cannot supply enough wattage for the new card",
+    "The case fans are too loud",
+    "The SATA cable is loose",
+    "The RAM is incompatible"
+   ],
+   "answer": 0,
+   "explanation": "A GPU raises power draw sharply; an undersized PSU trips its protection under load. Normal temperatures rule out overheating.",
+   "source": "CompTIA A+ 220-1101 objective 5.1 (power issues)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-046",
+   "q": "Which Windows tool checks and repairs protected system files from an elevated prompt?",
+   "choices": [
+    "diskpart",
+    "chkdsk /f",
+    "sfc /scannow",
+    "gpupdate /force"
+   ],
+   "answer": 2,
+   "explanation": "System File Checker (sfc /scannow) verifies and restores protected Windows system files. chkdsk fixes the filesystem, not system files.",
+   "source": "Microsoft documentation; A+ 220-1102 objective 1.7",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-047",
+   "q": "A printer produces blank pages even with a new toner cartridge installed and all seals removed. It is a laser printer. What is a likely cause?",
+   "choices": [
+    "A corrupted print spooler job",
+    "An empty paper tray",
+    "The wrong paper size setting",
+    "A failed laser scanner or imaging drum"
+   ],
+   "answer": 3,
+   "explanation": "Blank output with good toner points to the imaging components (drum/laser scanner). Spooler issues cause stuck jobs, not blank pages from a working engine.",
+   "source": "CompTIA A+ 220-1101 objective 5.4 (printer troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-048",
+   "q": "Which wireless standard operates only in the 6 GHz band?",
+   "choices": [
+    "Bluetooth 5.3",
+    "Wi-Fi 6E",
+    "Wi-Fi 5",
+    "Wi-Fi 4"
+   ],
+   "answer": 1,
+   "explanation": "Wi-Fi 6E extends 802.11ax into the 6 GHz band. Wi-Fi 5 is 5 GHz only; Bluetooth uses 2.4 GHz.",
+   "source": "IEEE 802.11ax / Wi-Fi Alliance; A+ 220-1101 objective 2.4",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-049",
+   "q": "What does a solid amber motherboard debug LED labeled DRAM indicate on a failed boot?",
+   "choices": [
+    "The BIOS battery is dead",
+    "The CPU is overheating",
+    "The boot drive is missing",
+    "The board detected a memory initialization problem"
+   ],
+   "answer": 3,
+   "explanation": "Vendor debug LEDs mark the subsystem that failed POST; DRAM means memory training/init failed, so reseat or test modules.",
+   "source": "Typical motherboard vendor documentation; A+ 220-1101 objective 5.2",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-050",
+   "q": "Which command displays the Windows IP configuration including DNS servers and DHCP lease?",
+   "choices": [
+    "ipconfig /all",
+    "tracert",
+    "ping -t",
+    "netstat -an"
+   ],
+   "answer": 0,
+   "explanation": "ipconfig /all lists addresses, gateway, DNS servers and DHCP lease details. netstat shows connections, not interface config.",
+   "source": "Microsoft documentation; A+ 220-1102 objective 1.8",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-051",
+   "q": "A desktop powers on, fans spin, but there is no display and no beeps. You already reseated RAM and GPU. What is a reasonable next step?",
+   "choices": [
+    "Clear CMOS to reset firmware settings to defaults",
+    "Replace the monitor",
+    "Install a larger heatsink",
+    "Convert the drive to GPT"
+   ],
+   "answer": 0,
+   "explanation": "Corrupted firmware settings can block POST; clearing CMOS is cheap and non-destructive before board-level swaps. The monitor is already ruled less likely by no beeps.",
+   "source": "CompTIA A+ 220-1101 objective 5.2 (no-POST troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-052",
+   "q": "Which storage form factor connects directly to PCIe lanes without a cable and is common in modern laptops?",
+   "choices": [
+    "M.2 NVMe",
+    "IDE/PATA",
+    "2.5-inch SATA",
+    "mSATA"
+   ],
+   "answer": 0,
+   "explanation": "M.2 NVMe SSDs plug into a slot wired to PCIe lanes. 2.5-inch SATA drives need data and power cables; PATA is legacy parallel.",
+   "source": "CompTIA A+ 220-1101 objective 3.3 (storage)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-053",
+   "q": "A user cannot reach any websites, but pinging 8.8.8.8 works. What is the most likely fault?",
+   "choices": [
+    "The default gateway is wrong",
+    "The NIC driver is corrupted",
+    "DNS resolution is failing",
+    "The DHCP server is down"
+   ],
+   "answer": 2,
+   "explanation": "Reaching a public IP but not names means DNS is broken; gateway/NIC/DHCP faults would block the ping too.",
+   "source": "CompTIA A+ 220-1102 objective 1.8 (network troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-054",
+   "q": "What is the primary benefit of ECC memory in a workstation?",
+   "choices": [
+    "It removes the need for a memory controller",
+    "It allows mixing DDR4 and DDR5",
+    "It detects and corrects single-bit memory errors",
+    "It doubles memory bandwidth"
+   ],
+   "answer": 2,
+   "explanation": "ECC adds check bits to detect and correct single-bit errors, protecting data integrity. It does not change bandwidth or generation compatibility.",
+   "source": "JEDEC / vendor documentation; A+ 220-1101 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-055",
+   "q": "Which tool creates a bootable Windows installer USB from an ISO using official Microsoft means?",
+   "choices": [
+    "Registry Editor",
+    "Media Creation Tool",
+    "System Restore",
+    "Disk Management"
+   ],
+   "answer": 1,
+   "explanation": "Microsoft's Media Creation Tool downloads Windows and writes a bootable USB. The others do not author installation media.",
+   "source": "Microsoft documentation; A+ 220-1102 objective 1.5",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-056",
+   "q": "A thermal printer used for receipts fades quickly on one side of the paper. What is the likely cause?",
+   "choices": [
+    "Low toner",
+    "Wrong ribbon",
+    "Empty ink cartridge",
+    "A dirty or damaged print head element row"
+   ],
+   "answer": 3,
+   "explanation": "Thermal heads have heating elements across the width; dirt or dead elements fade a stripe. Thermal printers use no toner, ink, or ribbon.",
+   "source": "CompTIA A+ 220-1101 objective 5.4",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-057",
+   "q": "Which BIOS/UEFI setting must usually be enabled to run hardware virtual machines efficiently?",
+   "choices": [
+    "CSM legacy mode",
+    "Secure Boot",
+    "Intel VT-x or AMD-V virtualization",
+    "Fast Boot"
+   ],
+   "answer": 2,
+   "explanation": "Hypervisors need the CPU virtualization extensions (VT-x/AMD-V) enabled in firmware. Secure Boot and Fast Boot are unrelated.",
+   "source": "CompTIA A+ 220-1102 objective 1.9 (virtualization)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-058",
+   "q": "A user's mouse and keyboard freeze only when a USB hub is under load from an external drive. What is the best fix?",
+   "choices": [
+    "Disable USB in BIOS",
+    "Move to PS/2 adapters",
+    "Use a powered USB hub",
+    "Replace the keyboard switch"
+   ],
+   "answer": 2,
+   "explanation": "Bus-powered hubs share limited 5 V budget; storage spikes starve other devices. A powered hub supplies its own current.",
+   "source": "USB-IF power specs; A+ 220-1101 objective 5.2",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-059",
+   "q": "Which file system is required for Windows features like BitLocker, EFS and permissions on the system drive?",
+   "choices": [
+    "exFAT",
+    "NTFS",
+    "ext4",
+    "FAT32"
+   ],
+   "answer": 1,
+   "explanation": "BitLocker, EFS and ACL permissions are NTFS features. FAT32/exFAT lack them; ext4 is a Linux filesystem.",
+   "source": "Microsoft documentation; A+ 220-1102 objective 1.3",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-060",
+   "q": "After replacing a laptop keyboard, several keys type the wrong characters. The layout in Windows matches the physical keyboard. What should you check first?",
+   "choices": [
+    "The GPU driver",
+    "The Num Lock state",
+    "The regional time format",
+    "That the keyboard ribbon cable is fully seated"
+   ],
+   "answer": 3,
+   "explanation": "A partly seated ribbon maps matrix lines incorrectly, producing wrong characters. Regional formats and Num Lock would not scramble specific keys this way.",
+   "source": "CompTIA A+ 220-1101 objective 1.4 (laptop hardware)",
+   "sh": "ok"
   }
  ]
 }

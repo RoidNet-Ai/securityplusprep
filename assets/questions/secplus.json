@@ -630,6 +630,286 @@
    "explanation": "RBAC grants permissions to roles matching job functions; users inherit rights from their assigned roles, simplifying least privilege.",
    "source": "CompTIA Security+ SY0-701 objective 5.3 (access control models)",
    "sh": "ok"
+  },
+  {
+   "id": "sp-046",
+   "q": "Which attack floods a target with traffic from many distributed compromised hosts?",
+   "choices": [
+    "Evil twin",
+    "ARP poisoning",
+    "DDoS",
+    "Bluejacking"
+   ],
+   "answer": 2,
+   "explanation": "A distributed denial-of-service uses a botnet of many hosts. ARP poisoning is local spoofing; an evil twin is a rogue AP.",
+   "source": "CompTIA Security+ SY0-701 objective 2.4 (attack types)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-047",
+   "q": "What does the principle of non-repudiation primarily provide?",
+   "choices": [
+    "Redundancy across sites",
+    "Proof of origin and integrity that a sender cannot later deny",
+    "Anonymous communication",
+    "Encryption of data at rest"
+   ],
+   "answer": 1,
+   "explanation": "Non-repudiation, typically via digital signatures, binds an action to a signer with integrity evidence so it cannot be credibly denied.",
+   "source": "CompTIA Security+ SY0-701 objective 1.2 (security concepts)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-048",
+   "q": "Which algorithm is a modern asymmetric signature scheme based on elliptic curves?",
+   "choices": [
+    "RC4",
+    "MD5",
+    "DES",
+    "ECDSA"
+   ],
+   "answer": 3,
+   "explanation": "ECDSA is the elliptic-curve digital signature algorithm. MD5 is a broken hash; RC4 and DES are obsolete symmetric ciphers.",
+   "source": "NIST FIPS 186-5; SY0-701 objective 1.4 (cryptography)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-049",
+   "q": "A SIEM correlation rule fires when a single account fails login on ten servers within a minute. Which attack pattern is this most consistent with?",
+   "choices": [
+    "A successful SQL injection",
+    "A smurf attack",
+    "Typosquatting",
+    "Password spraying across hosts"
+   ],
+   "answer": 3,
+   "explanation": "One account tried against many systems in a short window is spraying or lateral probing; the SIEM correlation is designed to catch exactly that.",
+   "source": "CompTIA Security+ SY0-701 objective 4.9 (indicators, SIEM)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-050",
+   "q": "Which control type is a security awareness training program?",
+   "choices": [
+    "Technical control",
+    "Detective hardware",
+    "Administrative (managerial) control",
+    "Physical control"
+   ],
+   "answer": 2,
+   "explanation": "Policies, procedures and training are administrative controls. Firewalls are technical; locks and guards are physical.",
+   "source": "CompTIA Security+ SY0-701 objective 1.1 (control categories)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-051",
+   "q": "What is the main purpose of salting passwords before hashing?",
+   "choices": [
+    "Speed up brute force",
+    "Make identical passwords produce different hashes and defeat rainbow tables",
+    "Compress the database",
+    "Encrypt the password reversibly"
+   ],
+   "answer": 1,
+   "explanation": "A per-password random salt makes precomputed rainbow tables useless and gives identical passwords distinct hashes. Hashing stays one-way.",
+   "source": "OWASP password storage cheat sheet; SY0-701 objective 1.4",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-052",
+   "q": "Which wireless attack uses a rogue access point copying a legitimate SSID?",
+   "choices": [
+    "Deauthentication flood only",
+    "Bluesnarfing",
+    "IV attack",
+    "Evil twin"
+   ],
+   "answer": 3,
+   "explanation": "An evil twin mimics the legitimate SSID to lure clients. Deauth floods knock clients off but are a helper technique, not the impersonation itself.",
+   "source": "CompTIA Security+ SY0-701 objective 2.4 (wireless attacks)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-053",
+   "q": "In PKI, what does a certificate revocation list (CRL) contain?",
+   "choices": [
+    "A list of trusted root keys",
+    "Serial numbers of certificates revoked before expiry",
+    "All expired passwords",
+    "Encrypted private keys"
+   ],
+   "answer": 1,
+   "explanation": "A CA publishes the CRL with serials of certificates revoked early so relying parties can reject them.",
+   "source": "RFC 5280; SY0-701 objective 1.4 (PKI)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-054",
+   "q": "Which zero-trust principle replaces the idea of a trusted internal network?",
+   "choices": [
+    "VPN access implies full access",
+    "Trust all RFC1918 traffic",
+    "Perimeter firewall is sufficient",
+    "Never trust, always verify each request explicitly"
+   ],
+   "answer": 3,
+   "explanation": "Zero trust authenticates and authorizes every request regardless of network location; being 'inside' grants no implicit trust.",
+   "source": "NIST SP 800-207; SY0-701 objective 1.2",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-055",
+   "q": "What does an endpoint detection and response (EDR) agent primarily provide that legacy antivirus does not?",
+   "choices": [
+    "Email filtering",
+    "Only signature matching of files",
+    "Continuous telemetry and behavioral detection with response actions",
+    "Packet capture for the whole network"
+   ],
+   "answer": 2,
+   "explanation": "EDR records process/behavior telemetry, detects suspicious activity patterns and can isolate hosts; legacy AV is mainly signature-based.",
+   "source": "CompTIA Security+ SY0-701 objective 4.5 (endpoint security)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-056",
+   "q": "Which backup strategy keeps only changes since the last full backup, needing the full plus one incremental set to restore?",
+   "choices": [
+    "RAID 1",
+    "Grandfather-father-son rotation",
+    "Differential backup",
+    "Snapshot only"
+   ],
+   "answer": 2,
+   "explanation": "Differential copies everything changed since the last full; restore needs full + latest differential. Incremental needs every increment since full.",
+   "source": "CompTIA Security+ SY0-701 objective 4.3 (backup types)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-057",
+   "q": "A developer reviews code for unsanitized user input reaching SQL queries. Which vulnerability class is being hunted?",
+   "choices": [
+    "Directory traversal",
+    "Cross-site request forgery",
+    "SQL injection",
+    "Race condition"
+   ],
+   "answer": 2,
+   "explanation": "Unsanitized input concatenated into SQL enables injection. CSRF rides on user sessions; traversal targets file paths.",
+   "source": "OWASP Top 10; SY0-701 objective 2.3 (application vulnerabilities)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-058",
+   "q": "Which document defines the expected time to restore a service after an outage, agreed between IT and the business?",
+   "choices": [
+    "Memorandum of understanding",
+    "Recovery time objective in the BIA/DR plan",
+    "Service level agreement for support desk",
+    "Acceptable use policy"
+   ],
+   "answer": 1,
+   "explanation": "RTO is the target restoration time set during business impact analysis and used in disaster recovery planning.",
+   "source": "CompTIA Security+ SY0-701 objective 4.3 (BCP/DR)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-059",
+   "q": "What is the purpose of a jump box (bastion host) in a secure network design?",
+   "choices": [
+    "Accelerate web traffic",
+    "Store backups offsite",
+    "Load-balance VPN tunnels",
+    "Provide a single hardened, monitored entry point for admin access to internal systems"
+   ],
+   "answer": 3,
+   "explanation": "A bastion concentrates administrative access on one hardened, logged host so internal systems accept admin connections only from it.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (secure architecture)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-060",
+   "q": "Which authentication factor category does a hardware security key like a FIDO2 token represent?",
+   "choices": [
+    "Something you know",
+    "Something you have",
+    "Something you are",
+    "Somewhere you are"
+   ],
+   "answer": 1,
+   "explanation": "A physical token is a possession factor; biometrics are inherence, PINs knowledge, geolocation is location.",
+   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-061",
+   "q": "What does tokenization do in a payment system?",
+   "choices": [
+    "Replaces card numbers with non-sensitive surrogates mapped in a vault",
+    "Hashes the card for storage",
+    "Masks logs only",
+    "Encrypts the card with a public key"
+   ],
+   "answer": 0,
+   "explanation": "Tokenization swaps PANs for random tokens whose mapping lives in a secure vault, shrinking PCI scope. Hashing cards is not reversible for use.",
+   "source": "PCI DSS guidance; SY0-701 objective 3.3 (data protection)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-062",
+   "q": "Which incident response phase includes eradication and recovery?",
+   "choices": [
+    "The phase after containment, before lessons learned",
+    "Post-incident activity",
+    "Preparation",
+    "Detection and analysis"
+   ],
+   "answer": 0,
+   "explanation": "NIST IR lifecycle: preparation; detection & analysis; containment, eradication & recovery; post-incident activity (lessons learned).",
+   "source": "NIST SP 800-61; SY0-701 objective 4.8",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-063",
+   "q": "A company wants login risk scoring using device health, location and behavior before granting access. Which concept applies?",
+   "choices": [
+    "Static password policy",
+    "MAC filtering",
+    "Port security",
+    "Adaptive/risk-based authentication"
+   ],
+   "answer": 3,
+   "explanation": "Adaptive authentication evaluates contextual signals (device posture, location, behavior) to adjust requirements dynamically.",
+   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication concepts)",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-064",
+   "q": "Which technique lets a cloud customer prove data deletion when hardware is shared?",
+   "choices": [
+    "Degaussing the provider's disks",
+    "Physical shredding",
+    "Overwriting with zeros on shared arrays",
+    "Cryptographic erasure by destroying the encryption keys"
+   ],
+   "answer": 3,
+   "explanation": "With customer-managed keys, destroying keys renders ciphertext unrecoverable, which is practical crypto-shredding on shared cloud media.",
+   "source": "NIST SP 800-88; SY0-701 objectives 1.4/3.3",
+   "sh": "ok"
+  },
+  {
+   "id": "sp-065",
+   "q": "What is the primary risk of shadow IT?",
+   "choices": [
+    "Faster procurement",
+    "Unmanaged systems handling data without security review or monitoring",
+    "Too many approved tools",
+    "Higher software license counts only"
+   ],
+   "answer": 1,
+   "explanation": "Shadow IT bypasses governance: no risk assessment, patching, monitoring or data controls, creating blind spots for the security team.",
+   "source": "CompTIA Security+ SY0-701 objective 5.1 (governance risks)",
+   "sh": "ok"
   }
  ]
 }

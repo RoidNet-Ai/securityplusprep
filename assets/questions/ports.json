@@ -420,6 +420,146 @@
    "explanation": "Spanning Tree Protocol blocks redundant paths to prevent L2 loops, then unblocks them on failure (RSTP/MSTP converge faster).",
    "source": "IEEE 802.1D",
    "sh": "ok"
+  },
+  {
+   "id": "pt-031",
+   "q": "Which port does DNS primarily use for standard queries?",
+   "choices": [
+    "67",
+    "110",
+    "80",
+    "53"
+   ],
+   "answer": 3,
+   "explanation": "DNS uses UDP/TCP 53. 67/68 is DHCP, 80 HTTP, 110 POP3.",
+   "source": "IANA service name registry; Network+ / Security+ SY0-701 objective 1.4",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-032",
+   "q": "A mail client uses IMAP over TLS. Which port does it connect to?",
+   "choices": [
+    "995",
+    "587",
+    "143",
+    "993"
+   ],
+   "answer": 3,
+   "explanation": "IMAPS is TCP 993. 995 is POP3S, 143 plaintext IMAP, 587 is SMTP submission.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-033",
+   "q": "Which port does RDP listen on by default?",
+   "choices": [
+    "445",
+    "22",
+    "3389",
+    "389"
+   ],
+   "answer": 2,
+   "explanation": "Remote Desktop Protocol uses TCP/UDP 3389. 22 is SSH, 389 LDAP, 445 SMB.",
+   "source": "IANA service name registry; Microsoft documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-034",
+   "q": "Which protocol and port securely transfers files using SSH as transport?",
+   "choices": [
+    "FTPS over 990",
+    "SFTP over 22",
+    "FTP over 21",
+    "TFTP over 69"
+   ],
+   "answer": 1,
+   "explanation": "SFTP rides inside SSH on port 22. TFTP (69) is insecure and FTP (21) is plaintext; FTPS is TLS-wrapped FTP, a different protocol.",
+   "source": "IANA service name registry; RFC 4253/draft SFTP",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-035",
+   "q": "Which port does LDAPS (LDAP over TLS) use?",
+   "choices": [
+    "3268",
+    "88",
+    "636",
+    "389"
+   ],
+   "answer": 2,
+   "explanation": "LDAPS is TCP 636. 389 is plaintext LDAP/StartTLS, 3268 global catalog, 88 Kerberos.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-036",
+   "q": "SNMP managers receive traps from agents on which port?",
+   "choices": [
+    "123",
+    "162",
+    "161",
+    "514"
+   ],
+   "answer": 1,
+   "explanation": "SNMP traps arrive at the manager on UDP 162; agents are polled on 161. 514 is syslog, 123 NTP.",
+   "source": "IANA service name registry; RFC 3416",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-037",
+   "q": "Which port does HTTPS use and which protocol secures it?",
+   "choices": [
+    "443 with TLS",
+    "443 with SSH",
+    "80 with TLS",
+    "8080 with IPsec"
+   ],
+   "answer": 0,
+   "explanation": "HTTPS is HTTP over TLS on TCP 443. 80 is plaintext HTTP; SSH and IPsec are not what secures web TLS sessions.",
+   "source": "IANA service name registry; RFC 8446",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-038",
+   "q": "Kerberos authentication primarily uses which port?",
+   "choices": [
+    "1812",
+    "88",
+    "749",
+    "464"
+   ],
+   "answer": 1,
+   "explanation": "Kerberos KDC uses TCP/UDP 88. 464 is kpasswd, 749 kadmin, 1812 RADIUS.",
+   "source": "IANA service name registry; RFC 4120",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-039",
+   "q": "A SIP-based VoIP system uses which port for signaling by default?",
+   "choices": [
+    "5060",
+    "554",
+    "2000",
+    "1720"
+   ],
+   "answer": 0,
+   "explanation": "SIP signaling is UDP/TCP 5060 (5061 for TLS). 1720 is H.323, 2000 SCCP, 554 RTSP.",
+   "source": "IANA service name registry; RFC 3261",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-040",
+   "q": "Which port does Microsoft SQL Server listen on by default?",
+   "choices": [
+    "5432",
+    "1521",
+    "1433",
+    "1434"
+   ],
+   "answer": 2,
+   "explanation": "SQL Server default instance listens on TCP 1433; 1434 UDP is the browser service. 1521 Oracle, 5432 PostgreSQL.",
+   "source": "Microsoft documentation; IANA service name registry",
+   "sh": "ok"
   }
  ]
 }

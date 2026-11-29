@@ -350,6 +350,216 @@
    "explanation": "Dependency confusion and malicious releases are stopped by lockfiles, vetted internal registries/proxies, scanning and change review, not timing or privileges.",
    "source": "CompTIA Security+ SY0-701 objective 2.3 (supply chain / dependency attacks)",
    "sh": "ok"
+  },
+  {
+   "id": "pb-026",
+   "q": "Scenario: staff must reach internal apps from home. Policy forbids exposing the apps publicly. Which solution best fits?",
+   "choices": [
+    "Moving the apps to a public bucket with obscured names",
+    "A public proxy with a secret URL",
+    "A VPN concentrator with MFA so remote users tunnel into the internal network",
+    "Port-forwarding each app on the firewall"
+   ],
+   "answer": 2,
+   "explanation": "A VPN with MFA gives authenticated, encrypted remote access without public exposure. Port forwards and obscurity expose services directly.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (secure remote access)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-027",
+   "q": "Scenario: an auditor asks for proof that firewall rule changes are reviewed and approved before deployment. Which process artifact best provides this?",
+   "choices": [
+    "The DHCP lease table",
+    "The firewall's packet capture",
+    "Change management tickets with recorded approvals",
+    "A list of admin passwords"
+   ],
+   "answer": 2,
+   "explanation": "Change management records show who requested, approved and implemented each rule change, which is exactly the audit trail requested.",
+   "source": "CompTIA Security+ SY0-701 objective 5.1/5.5 (change management)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-028",
+   "q": "Scenario: a hospital must let doctors read patient records but prevent them from copying records to USB. Which control pairing best meets both needs?",
+   "choices": [
+    "WPA3 plus MAC filtering",
+    "Screen filters plus cable locks",
+    "Network DLP plus endpoint USB device control",
+    "Full disk encryption plus BIOS password"
+   ],
+   "answer": 2,
+   "explanation": "DLP flags record exfiltration while endpoint device control blocks USB storage writes; encryption and physical controls do not stop an authorized reader copying files.",
+   "source": "CompTIA Security+ SY0-701 objective 4.2 (data protection controls)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-029",
+   "q": "Scenario: after a phishing email, one workstation ran a malicious macro. It is contained but you must prevent recurrence. Which two changes help most?",
+   "choices": [
+    "Block macros from internet-sourced files and run user phishing training",
+    "Disable Windows Update and enable macros everywhere",
+    "Remove antivirus and reimage yearly",
+    "Buy larger monitors and disable the firewall"
+   ],
+   "answer": 0,
+   "explanation": "Mark-of-the-web macro blocking kills the technical vector; training reduces the human vector. The distractors weaken security.",
+   "source": "CompTIA Security+ SY0-701 objectives 2.4/5.4 (phishing, awareness)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-030",
+   "q": "Scenario: a web app stores session tokens in localStorage and was hit by XSS that stole them. Which change best reduces token theft via XSS?",
+   "choices": [
+    "Rename the storage key",
+    "Compress responses with gzip",
+    "Move tokens to HttpOnly, Secure, SameSite cookies",
+    "Increase the token length"
+   ],
+   "answer": 2,
+   "explanation": "HttpOnly cookies are unreadable from JavaScript, so injected script cannot exfiltrate them. Length or renaming does not stop script access to localStorage.",
+   "source": "OWASP session management cheat sheet; SY0-701 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-031",
+   "q": "Scenario: two sites must fail over automatically with at most seconds of data loss for the database. Which design fits best?",
+   "choices": [
+    "A cold site with documentation",
+    "Synchronous replication to a standby site with automated promotion",
+    "Weekly rsync of database files",
+    "Nightly tape backups to the second site"
+   ],
+   "answer": 1,
+   "explanation": "Synchronous replication keeps the standby current (near-zero RPO) and automated promotion gives fast failover. Tapes and weekly copies lose hours to days of data.",
+   "source": "CompTIA Security+ SY0-701 objective 4.3 (resilience)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-032",
+   "q": "Scenario: developers hard-code API keys in a public Git repo. The leak is found during a scan. What is the correct immediate sequence?",
+   "choices": [
+    "Revoke/rotate the exposed keys, remove them from history, then adopt a secrets manager",
+    "Delete the repo and create a new one with the same keys",
+    "Email the team the keys so they remember them",
+    "Change the keys next quarter"
+   ],
+   "answer": 0,
+   "explanation": "Exposed credentials must be considered compromised: revoke and rotate first, scrub history, then prevent recurrence with managed secrets.",
+   "source": "CompTIA Security+ SY0-701 objectives 3.2/5.4 (secrets management)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-033",
+   "q": "Scenario: a company onboards 200 contractors yearly. Each needs temporary access to one project folder, auto-expiring at contract end. What should you implement?",
+   "choices": [
+    "A spreadsheet of passwords",
+    "One shared contractor account",
+    "Local admin for all contractors",
+    "Group-based access tied to the contract end date with automated deprovisioning"
+   ],
+   "answer": 3,
+   "explanation": "Group-based RBAC with lifecycle automation grants least privilege and guarantees removal at end date. Shared accounts destroy accountability.",
+   "source": "CompTIA Security+ SY0-701 objective 4.6 (identity lifecycle)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-034",
+   "q": "Scenario: your IDS alerts on beaconing from an internal host to an unknown IP every 10 minutes. First response step?",
+   "choices": [
+    "Reboot the host to clear the beacon",
+    "Isolate the host from the network and begin forensic triage",
+    "Ignore it because IDS often false-alarms",
+    "Block all outbound traffic company-wide"
+   ],
+   "answer": 1,
+   "explanation": "Regular-interval outbound connections suggest C2 beaconing; isolating the host stops exfiltration while preserving evidence for triage.",
+   "source": "CompTIA Security+ SY0-701 objective 4.4 (incident response)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-035",
+   "q": "Scenario: an executive demands access to all systems 'just in case'. Which principle should you cite to limit this?",
+   "choices": [
+    "Least privilege",
+    "Availability requires universal access",
+    "Defense in depth means everyone gets everything",
+    "Separation of duties only applies to finance"
+   ],
+   "answer": 0,
+   "explanation": "Least privilege grants only what the role requires. Convenience is not a business need, and broad standing access inflates blast radius.",
+   "source": "CompTIA Security+ SY0-701 objective 4.6 (access control concepts)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-036",
+   "q": "Scenario: logs show a service account logging in interactively at 3 AM from a foreign country. The account only runs batch jobs on one server. What does this most likely indicate?",
+   "choices": [
+    "Successful password rotation",
+    "A time zone display bug",
+    "Credential compromise of the service account",
+    "Normal batch behavior"
+   ],
+   "answer": 2,
+   "explanation": "Service accounts should not log in interactively, especially off-hours from unusual locations; treat as compromised and investigate.",
+   "source": "CompTIA Security+ SY0-701 objective 4.9 (log analysis, indicators)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-037",
+   "q": "Scenario: you must share a large confidential file with an external auditor once. Which method is most appropriate?",
+   "choices": [
+    "A managed file-sharing service with expiring link, MFA and download logging",
+    "A public FTP server",
+    "A USB stick mailed without encryption",
+    "An email attachment to the auditor's personal Gmail"
+   ],
+   "answer": 0,
+   "explanation": "Managed sharing gives authentication, expiry and audit logging. Personal email, public FTP and unencrypted media lack control and traceability.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (secure data exchange)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-038",
+   "q": "Scenario: ransomware hit a file server at midnight. Backups run nightly and are immutable. What is the expected data loss window?",
+   "choices": [
+    "No loss, immutable means real-time",
+    "One week",
+    "Up to the time since the last backup (roughly a day)",
+    "Loss depends on the ransom amount"
+   ],
+   "answer": 2,
+   "explanation": "Recovery point is the last good backup; nightly backups mean up to ~24 hours of changes lost. Immutability protects backups, not live data.",
+   "source": "CompTIA Security+ SY0-701 objective 4.3 (backup concepts, RPO)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-039",
+   "q": "Scenario: a new SaaS vendor will process customer PII. Before signing, which document best confirms their security posture?",
+   "choices": [
+    "Their pricing page",
+    "Their marketing brochure",
+    "A verbal assurance from the sales rep",
+    "A recent SOC 2 Type II report or equivalent independent audit"
+   ],
+   "answer": 3,
+   "explanation": "SOC 2 Type II is an independent audit of controls over time, the standard third-party assurance artifact for vendor risk review.",
+   "source": "CompTIA Security+ SY0-701 objective 5.1 (third-party risk)",
+   "sh": "ok"
+  },
+  {
+   "id": "pb-040",
+   "q": "Scenario: Wi-Fi for guests must be isolated from the corporate LAN on the same access points. Which features achieve this?",
+   "choices": [
+    "MAC address filtering only",
+    "Sharing the corporate SSID but hiding it",
+    "WEP on the corporate SSID",
+    "A separate guest SSID mapped to a guest VLAN with client isolation"
+   ],
+   "answer": 3,
+   "explanation": "A distinct SSID into a VLAN with client isolation segments guests from corporate resources. Hidden SSIDs, WEP and MAC filters are not real segmentation.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (network segmentation)",
+   "sh": "ok"
   }
  ]
 }
