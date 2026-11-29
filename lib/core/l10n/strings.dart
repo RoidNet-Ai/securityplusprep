@@ -252,6 +252,40 @@ class Strings {
       'cat_ports': 'Ports & Protocols',
       'cat_pbq': 'PBQ Scenarios',
       'questionsEnglishNote': 'Questions are in English, like the real test. Explanations are translated.',
+      'settingsWhatsNew': '''What's new''',
+      'whatsNewTitle': '''What's new''',
+      'whatsNewBody': '''This release grows the question bank to 600 original practice questions across all four areas: Security+ SY0-701, A+ Core 1/2, ports & protocols and PBQ-style scenarios.
+
+Every question carries its own explanation and a source reference to the published exam objective it aligns with.
+
+New: a short study guide for each area - find it under Settings > Study guides.''',
+      'settingsGuides': '''Study guides''',
+      'guidesTitle': '''Study guides''',
+      'guidesSub': '''A short orientation for each question area before you start drilling.''',
+      'guide_secplus_title': '''Security+ SY0-701''',
+      'guide_secplus_body': '''The SY0-701 exam covers five domains: general security concepts; threats, vulnerabilities and mitigations; security architecture; security operations; and program management.
+
+How to study: work through one domain at a time in Practice mode, read every explanation - including for the choices you got right - and bookmark anything that names a concept you cannot define yet. Finish each domain with an Exam run of that category and aim for 80% or better twice in a row.
+
+Watch for: the difference between detection and prevention controls, symmetric vs asymmetric encryption use cases, and the incident-response phases in order. These are the most commonly confused topics.''',
+      'guide_aplus_title': '''A+ Core 1 & 2''',
+      'guide_aplus_body': '''Core 1 (220-1101) is hardware, networking and mobile devices; Core 2 (220-1102) is operating systems, security, software troubleshooting and procedures.
+
+How to study: answer scenario questions by asking 'what is the cheapest, safest first step?' - the exam rewards diagnosis before replacement. Learn cable, connector and port facts cold; they are pure recall and easy points.
+
+Watch for: RAID level trade-offs, the troubleshooting methodology order, and which Windows tool fixes which symptom.''',
+      'guide_ports_title': '''Ports & Protocols''',
+      'guide_ports_body': '''Port questions are pure memory work, which makes them the fastest points on the exam.
+
+How to study: drill in short daily sessions rather than long ones - spaced repetition beats marathon cramming for recall. Group ports by service family (mail, file transfer, remote access, databases) so related numbers reinforce each other.
+
+Watch for: the pairs people mix up - 20/21 FTP, 67/68 DHCP, 161/162 SNMP, 389/636 LDAP vs LDAPS - and protocols that use UDP where you might expect TCP, like DNS queries and DHCP.''',
+      'guide_pbq_title': '''PBQ Scenarios''',
+      'guide_pbq_body': '''Performance-based questions drop you into a scenario: an incident, a log excerpt, a broken config. They test judgment, not recall.
+
+How to study: for each scenario, name the threat or failure out loud before looking at the choices, then eliminate answers that fix the wrong problem. Read the explanation even when you answer correctly - the reasoning chain is the skill being trained.
+
+Watch for: scenarios where two answers are partially right; the exam wants the FIRST or BEST step, which is usually contain, preserve evidence or verify, not eradicate.''',
     },
     'es': {
       'appName': 'Security+ Prep',
@@ -456,6 +490,40 @@ class Strings {
       'cat_ports': 'Puertos y protocolos',
       'cat_pbq': 'Escenarios PBQ',
       'questionsEnglishNote': 'Las preguntas están en inglés, como el examen real. Las explicaciones están traducidas.',
+      'settingsWhatsNew': '''Novedades''',
+      'whatsNewTitle': '''Novedades''',
+      'whatsNewBody': '''Esta version amplia el banco a 600 preguntas de practica originales en las cuatro areas: Security+ SY0-701, A+ Core 1/2, puertos y protocolos y escenarios tipo PBQ.
+
+Cada pregunta incluye su explicacion y una referencia al objetivo oficial del examen con el que se alinea.
+
+Nuevo: una guia de estudio breve por area, en Ajustes > Guias de estudio.''',
+      'settingsGuides': '''Guias de estudio''',
+      'guidesTitle': '''Guias de estudio''',
+      'guidesSub': '''Una orientacion breve para cada area de preguntas antes de empezar a practicar.''',
+      'guide_secplus_title': '''Security+ SY0-701''',
+      'guide_secplus_body': '''El examen SY0-701 cubre cinco dominios: conceptos generales de seguridad; amenazas, vulnerabilidades y mitigaciones; arquitectura de seguridad; operaciones de seguridad; y gestion de programas.
+
+Como estudiar: trabaja un dominio cada vez en modo Practica, lee cada explicacion - incluso en las que aciertes - y marca lo que nombre conceptos que aun no sabes definir. Cierra cada dominio con un Examen de esa categoria y busca 80% o mas dos veces seguidas.
+
+Atencion a: la diferencia entre controles de deteccion y de prevencion, los casos de uso de cifrado simetrico frente a asimetrico, y las fases de respuesta a incidentes en orden.''',
+      'guide_aplus_title': '''A+ Core 1 y 2''',
+      'guide_aplus_body': '''Core 1 (220-1101) trata hardware, redes y dispositivos moviles; Core 2 (220-1102) trata sistemas operativos, seguridad, resolucion de problemas de software y procedimientos.
+
+Como estudiar: ante cada escenario preguntate '¿cual es el primer paso mas barato y seguro?' - el examen premia diagnosticar antes de reemplazar. Aprende de memoria cables, conectores y puertos: son recuerdo puro y puntos faciles.
+
+Atencion a: las diferencias entre niveles RAID, el orden de la metodologia de resolucion de problemas y que herramienta de Windows corrige cada sintoma.''',
+      'guide_ports_title': '''Puertos y protocolos''',
+      'guide_ports_body': '''Las preguntas de puertos son memoria pura, lo que las convierte en los puntos mas rapidos del examen.
+
+Como estudiar: practica en sesiones cortas diarias en vez de maratones - la repeticion espaciada vence al atracon para recordar. Agrupa los puertos por familia de servicio (correo, transferencia de archivos, acceso remoto, bases de datos) para que los numeros se refuercen entre si.
+
+Atencion a: las parejas que todos confunden - 20/21 FTP, 67/68 DHCP, 161/162 SNMP, 389/636 LDAP frente a LDAPS - y los protocolos que usan UDP donde esperarias TCP, como las consultas DNS y DHCP.''',
+      'guide_pbq_title': '''Escenarios PBQ''',
+      'guide_pbq_body': '''Las preguntas de rendimiento te situan en un escenario: un incidente, un registro, una configuracion rota. Miden juicio, no memoria.
+
+Como estudiar: en cada escenario, nombra la amenaza o el fallo en voz alta antes de mirar las opciones y descarta las que arreglan el problema equivocado. Lee la explicacion incluso cuando aciertes: la cadena de razonamiento es la habilidad que entrenas.
+
+Atencion a: escenarios donde dos respuestas son parcialmente correctas; el examen pide el PRIMER o MEJOR paso, que suele ser contener, preservar evidencia o verificar, no erradicar.''',
     },
     'ar': {
       'appName': 'تحضير Security+',
@@ -660,6 +728,40 @@ class Strings {
       'cat_ports': 'المنافذ والبروتوكولات',
       'cat_pbq': 'سيناريوهات PBQ',
       'questionsEnglishNote': 'الأسئلة بالإنجليزية، مثل الاختبار الحقيقي. الشروح مترجمة.',
+      'settingsWhatsNew': '''ما الجديد''',
+      'whatsNewTitle': '''ما الجديد''',
+      'whatsNewBody': '''يوسع هذا الاصدار بنك الاسئلة الى 600 سؤال تدريبي اصلي عبر المجالات الاربعة: Security+ SY0-701 و A+ Core 1/2 والمنافذ والبروتوكولات وسيناريوهات PBQ.
+
+كل سؤال يحمل شرحه الخاص ومرجعا الى هدف الامتحان الرسمي الذي يتوافق معه.
+
+جديد: دليل دراسة قصير لكل مجال، تجده في الاعدادات ثم ادلة الدراسة.''',
+      'settingsGuides': '''ادلة الدراسة''',
+      'guidesTitle': '''ادلة الدراسة''',
+      'guidesSub': '''توجيه قصير لكل مجال من مجالات الاسئلة قبل بدء التدريب.''',
+      'guide_secplus_title': '''Security+ SY0-701''',
+      'guide_secplus_body': '''يغطي امتحان SY0-701 خمسة مجالات: المفاهيم الامنية العامة؛ التهديدات والثغرات والتخفيفات؛ البنية الامنية؛ العمليات الامنية؛ وادارة البرامج.
+
+طريقة الدراسة: اعمل على مجال واحد في كل مرة في وضع التدريب، واقرأ كل شرح حتى في الاسئلة التي تجيب عنها صحيحا، واحفظ ما يذكر مفاهيم لا تستطيع تعريفها بعد. اختم كل مجال بجولة امتحان لتلك الفئة واستهدف 80% او اكثر مرتين متتاليتين.
+
+انتبه الى: الفرق بين ضوابط الكشف وضوابط المنع، وحالات استخدام التشفير المتماثل مقابل غير المتماثل، ومراحل الاستجابة للحوادث بالترتيب.''',
+      'guide_aplus_title': '''A+ Core 1 و 2''',
+      'guide_aplus_body': '''يتناول Core 1 (220-1101) العتاد والشبكات والاجهزة المحمولة؛ ويتناول Core 2 (220-1102) انظمة التشغيل والامان واستكشاف اخطاء البرمجيات والاجراءات.
+
+طريقة الدراسة: في كل سيناريو اسال نفسك: ما الخطوة الاولى الارخص والامان؟ فالامتحان يكافئ التشخيص قبل الاستبدال. احفظ حقائق الكابلات والموصلات والمنافذ عن ظهر قلب؛ فهي استذكار محض ونقاط سهلة.
+
+انتبه الى: مفاضلات مستويات RAID، وترتيب منهجية استكشاف الاخطاء، واي اداة في ويندوز تعالج اي عرض.''',
+      'guide_ports_title': '''المنافذ والبروتوكولات''',
+      'guide_ports_body': '''اسئلة المنافذ عمل حفظ محض، ما يجعلها اسرع نقاط الامتحان.
+
+طريقة الدراسة: تدرب في جلسات يومية قصيرة بدل جلسات ماراتونية؛ فالتكرار المتباعد يتفوق على الحشو في الاستذكار. جمّع المنافذ حسب عائلة الخدمة (البريد، نقل الملفات، الوصول عن بعد، قواعد البيانات) لتتعزز الارقام بعضها ببعض.
+
+انتبه الى: الازواج التي يخلط بينها الجميع مثل 20/21 لـ FTP و 67/68 لـ DHCP و 161/162 لـ SNMP و 389/636 لـ LDAP مقابل LDAPS، والبروتوكولات التي تستخدم UDP حيث تتوقع TCP مثل استعلامات DNS و DHCP.''',
+      'guide_pbq_title': '''سيناريوهات PBQ''',
+      'guide_pbq_body': '''تضعك اسئلة الاداء في سيناريو: حادث، مقتطف سجل، اعداد معطل. فهي تقيس الحكم لا الحفظ.
+
+طريقة الدراسة: في كل سيناريو سمِّ التهديد او العطل بصوت عال قبل النظر الى الخيارات، ثم استبعد الاجابات التي تعالج المشكلة الخطا. اقرأ الشرح حتى عندما تجيب صحيحا؛ فسلسلة الاستدلال هي المهارة التي تتدرب عليها.
+
+انتبه الى: سيناريوهات يكون فيها جوابان صحيحين جزئيا؛ الامتحان يريد الخطوة الاولى او الافضل، وهي غالبا الاحتواء او حفظ الادلة او التحقق، لا الاستئصال.''',
     },
   };
 }
