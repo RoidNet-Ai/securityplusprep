@@ -1,835 +1,1095 @@
 {
-  "category": "ports",
-  "questions": [
-    {
-      "id": "pt-001",
-      "q": "Which port does SSH use by default?",
-      "choices": [
-        "23",
-        "25",
-        "22",
-        "21"
-      ],
-      "answer": 2,
-      "explanation": "SSH listens on TCP 22. Telnet (23) is its insecure predecessor; FTP uses 21 for control.",
-      "source": "IANA service name registry; CompTIA A+ 220-1101 objective 2.1",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-002",
-      "q": "Which protocol and port receive email at a mail server from other servers?",
-      "choices": [
-        "SNMP on 161",
-        "SMTP on 25",
-        "POP3 on 110",
-        "IMAP on 143"
-      ],
-      "answer": 1,
-      "explanation": "Server-to-server mail transfer uses SMTP on TCP 25 (submission from clients uses 587). POP3/IMAP are for reading mail.",
-      "source": "RFC 5321; IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-003",
-      "q": "Which port does DNS use for most queries, and which transport?",
-      "choices": [
-        "TCP 443",
-        "UDP 67",
-        "UDP 53, with TCP 53 for zone transfers and large responses",
-        "TCP 53 only, for both standard queries and zone transfers alike"
-      ],
-      "answer": 2,
-      "explanation": "DNS primarily uses UDP 53; TCP 53 handles zone transfers (AXFR) and oversized responses including DNSSEC.",
-      "source": "RFC 1035; IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-004",
-      "q": "A technician needs to manage switches over an encrypted command-line session. Which protocol/port?",
-      "choices": [
-        "SSH 22",
-        "Telnet 23",
-        "HTTP 80",
-        "SNMP 161"
-      ],
-      "answer": 0,
-      "explanation": "SSH (TCP 22) encrypts the session. Telnet and HTTP send credentials in clear text; SNMP is for monitoring, not shell access.",
-      "source": "CompTIA A+ 220-1101 objective 2.1",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-005",
-      "q": "Which ports does DHCP use?",
-      "choices": [
-        "UDP 67 (server) and UDP 68 (client)",
-        "UDP 68 (server side) and UDP 67 (client side)",
-        "TCP 67 and 68",
-        "UDP 53 and 54"
-      ],
-      "answer": 0,
-      "explanation": "DHCPv4 servers listen on UDP 67 and clients on UDP 68. DHCPv6 uses UDP 546/547.",
-      "source": "RFC 2131; IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-006",
-      "q": "Which port does RDP use?",
-      "choices": [
-        "TCP 445",
-        "TCP 1433",
-        "TCP 5900",
-        "TCP 3389"
-      ],
-      "answer": 3,
-      "explanation": "Remote Desktop Protocol listens on TCP/UDP 3389. VNC typically uses 5900; SMB uses 445; MS SQL uses 1433.",
-      "source": "IANA registry; CompTIA A+ 220-1101 objective 2.1",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-007",
-      "q": "Which protocol syncs clocks across a network and on which port?",
-      "choices": [
-        "SNTP, TCP 13",
-        "LDAP, 389",
-        "NTP, UDP 123",
-        "PTP, TCP 319 only"
-      ],
-      "answer": 2,
-      "explanation": "Network Time Protocol uses UDP 123. Accurate time matters for Kerberos, certificates and log correlation.",
-      "source": "RFC 5905; IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-008",
-      "q": "Which port does secure LDAP (LDAPS) use?",
-      "choices": [
-        "88",
-        "636",
-        "389",
-        "3268"
-      ],
-      "answer": 1,
-      "explanation": "LDAPS wraps LDAP in TLS on TCP 636. Port 389 is plain LDAP (or StartTLS), 88 is Kerberos, 3268 is the AD global catalog.",
-      "source": "IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-009",
-      "q": "Which protocol resolves IPv4 addresses to MAC addresses on a LAN?",
-      "choices": [
-        "DNS",
-        "ICMP",
-        "DHCP",
-        "ARP"
-      ],
-      "answer": 3,
-      "explanation": "Address Resolution Protocol maps IPv4 addresses to link-layer MAC addresses; IPv6 uses NDP (ICMPv6) instead.",
-      "source": "RFC 826",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-010",
-      "q": "Which port does SMB file sharing use on modern Windows networks?",
-      "choices": [
-        "139",
-        "2049",
-        "548",
-        "445"
-      ],
-      "answer": 3,
-      "explanation": "SMB runs directly over TCP 445 (older NetBIOS session service used 139). AFP used 548, NFS commonly 2049.",
-      "source": "IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-011",
-      "q": "What does ICMP primarily provide?",
-      "choices": [
-        "Time sync",
-        "Reliable delivery of small packets between hosts on the LAN, with retransmission on loss",
-        "File transfer",
-        "Echo requests (ping) and error messages like destination unreachable"
-      ],
-      "answer": 3,
-      "explanation": "ICMP carries diagnostics: ping echo, traceroute time-exceeded messages and unreachable errors. It has no ports.",
-      "source": "RFC 792",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-012",
-      "q": "Which port should you block at the perimeter to stop legacy clear-text remote shell access?",
-      "choices": [
-        "443",
-        "23",
-        "3389",
-        "22"
-      ],
-      "answer": 1,
-      "explanation": "Telnet (TCP 23) sends everything including passwords in clear text and should be blocked and replaced with SSH.",
-      "source": "CompTIA Security+ SY0-701 objective 3.3",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-013",
-      "q": "Which protocol and port does a web browser use for an HTTPS API call?",
-      "choices": [
-        "HTTPS, TCP 443",
-        "SMTPS, TCP 465",
-        "FTPS, TCP 990",
-        "HTTP, TCP 80"
-      ],
-      "answer": 0,
-      "explanation": "HTTPS (HTTP over TLS) uses TCP 443. 465 is mail submission over TLS; 990 is implicit FTPS control.",
-      "source": "RFC 9110; IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-014",
-      "q": "Which email protocol keeps messages on the server and syncs folders across devices, on which default port?",
-      "choices": [
-        "POP3 on port 110 (995 over TLS)",
-        "IMAP4 on 143 (993 with TLS)",
-        "POP3 on 110",
-        "LDAP on 389"
-      ],
-      "answer": 1,
-      "explanation": "IMAP keeps mail on the server and syncs state across clients: TCP 143 plain/StartTLS, 993 over TLS. POP3 downloads to one device.",
-      "source": "RFC 3501; IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-015",
-      "q": "Which port does Kerberos authentication use?",
-      "choices": [
-        "464",
-        "135",
-        "389",
-        "88"
-      ],
-      "answer": 3,
-      "explanation": "Kerberos KDC listens on TCP/UDP 88. Port 464 handles password changes; 389 is LDAP; 135 is the RPC endpoint mapper.",
-      "source": "RFC 4120; IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-016",
-      "q": "Which protocol carries voice media in most VoIP systems?",
-      "choices": [
-        "SIP over TCP 5060 for media",
-        "RTP over dynamic UDP ports",
-        "SIP over UDP 5060",
-        "MGCP only"
-      ],
-      "answer": 1,
-      "explanation": "RTP carries the actual audio/video streams, usually over dynamic UDP. SIP (5060/5061) is signaling that sets the call up.",
-      "source": "RFC 3550",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-017",
-      "q": "An admin wants to transfer files securely using SSH. Which two protocols fit?",
-      "choices": [
-        "SMB and NFS",
-        "FTPS explicit and TFTP",
-        "SFTP and SCP",
-        "FTP and TFTP"
-      ],
-      "answer": 2,
-      "explanation": "SFTP and SCP both ride over SSH (TCP 22). TFTP is insecure and connectionless; FTP is clear text.",
-      "source": "CompTIA Security+ SY0-701 objective 3.3",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-018",
-      "q": "Which well-known port does Microsoft SQL Server listen on by default?",
-      "choices": [
-        "1521",
-        "5432",
-        "1433",
-        "3306"
-      ],
-      "answer": 2,
-      "explanation": "MS SQL uses TCP 1433. Oracle commonly 1521, MySQL/MariaDB 3306, PostgreSQL 5432.",
-      "source": "IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-019",
-      "q": "Which protocol gathers device metrics and can change device configuration, using UDP 161/162?",
-      "choices": [
-        "NetFlow",
-        "Syslog",
-        "LLDP",
-        "SNMP"
-      ],
-      "answer": 3,
-      "explanation": "SNMP managers poll agents on UDP 161 and receive traps on 162. Syslog (514) only collects messages; NetFlow exports flow data; LLDP is link-layer discovery.",
-      "source": "RFC 3411-3418; IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-020",
-      "q": "What is the destination port range officially registered for dynamic/private (ephemeral) use?",
-      "choices": [
-        "49152-65535",
-        "1024-49151 inclusive range",
-        "0-1023",
-        "1024-49151"
-      ],
-      "answer": 0,
-      "explanation": "IANA splits ports into well-known (0-1023), registered (1024-49151) and dynamic/private (49152-65535) used for ephemeral source ports.",
-      "source": "RFC 6335",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-021",
-      "q": "Which port does the SNMP trap listener receive alerts on?",
-      "choices": [
-        "UDP 161",
-        "TCP 161",
-        "UDP 162",
-        "UDP 514"
-      ],
-      "answer": 2,
-      "explanation": "Agents send unsolicited trap messages to the manager on UDP 162; polls go to agents on 161.",
-      "source": "IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-022",
-      "q": "Which port is used by the BGP routing protocol?",
-      "choices": [
-        "UDP 1812",
-        "TCP 179",
-        "UDP 520",
-        "TCP 89"
-      ],
-      "answer": 1,
-      "explanation": "BGP peers over TCP 179. RIP uses UDP 520; OSPF uses IP protocol 89; RADIUS auth uses UDP 1812.",
-      "source": "RFC 4271; IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-023",
-      "q": "A firewall must allow secure email submission from clients to the mail server. Which port?",
-      "choices": [
-        "TCP 465 only",
-        "TCP 587",
-        "TCP 25",
-        "TCP 110"
-      ],
-      "answer": 1,
-      "explanation": "The message submission port is TCP 587 with StartTLS (and authentication). Port 25 is for server-to-server relay; 465 is the older implicit-TLS variant.",
-      "source": "RFC 6409",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-024",
-      "q": "Which port does the TACACS+ AAA protocol use?",
-      "choices": [
-        "UDP 1645",
-        "TCP 88",
-        "TCP 49",
-        "UDP 1812"
-      ],
-      "answer": 2,
-      "explanation": "TACACS+ uses TCP 49 and encrypts the full payload. RADIUS uses UDP 1812/1813 (legacy 1645/1646) and encrypts only the password.",
-      "source": "RFC 8907; IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-025",
-      "q": "Which protocol translates domain names to IP addresses?",
-      "choices": [
-        "DHCP",
-        "ARP",
-        "NAT",
-        "DNS"
-      ],
-      "answer": 3,
-      "explanation": "DNS resolves names to addresses. DHCP assigns configuration, NAT rewrites addresses in transit, ARP maps IP to MAC locally.",
-      "source": "RFC 1034",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-026",
-      "q": "Which port does Syslog traditionally use?",
-      "choices": [
-        "UDP 161",
-        "UDP 514",
-        "TCP 601",
-        "TCP 515"
-      ],
-      "answer": 1,
-      "explanation": "Classic syslog sends to UDP 514 (TCP 514 and TLS 6514 exist too). LPD printing used 515.",
-      "source": "RFC 5424; IANA registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-027",
-      "q": "Which ports do RADIUS authentication and accounting use in the current standard?",
-      "choices": [
-        "UDP 1812 and 1813",
-        "TCP 1812 only",
-        "UDP 1645 and 1646 (current)",
-        "TCP 49 and 50"
-      ],
-      "answer": 0,
-      "explanation": "RADIUS authentication/authorization uses UDP 1812 and accounting UDP 1813; 1645/1646 are the deprecated legacy ports.",
-      "source": "RFC 2865/2866",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-028",
-      "q": "Which protocol automatically assigns IP address, mask, gateway and DNS to clients?",
-      "choices": [
-        "DHCP",
-        "NTP",
-        "ICMP",
-        "DNS"
-      ],
-      "answer": 0,
-      "explanation": "DHCP hands out leases with address, mask, gateway, DNS and more. Without it, clients self-assign APIPA link-local addresses.",
-      "source": "RFC 2131",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-029",
-      "q": "Which port does the HTTPS-based DoH (DNS over HTTPS) service share with regular web traffic?",
-      "choices": [
-        "443",
-        "53",
-        "8443 only",
-        "853"
-      ],
-      "answer": 0,
-      "explanation": "DoH rides HTTPS on TCP 443, blending with web traffic. DNS over TLS (DoT) uses the dedicated TCP 853.",
-      "source": "RFC 8484",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-030",
-      "q": "Which protocol provides loop prevention on switched Ethernet networks?",
-      "choices": [
-        "SIP",
-        "LACP (802.3ad) bonding",
-        "SMTP",
-        "STP (802.1D)"
-      ],
-      "answer": 3,
-      "explanation": "Spanning Tree Protocol blocks redundant paths to prevent L2 loops, then unblocks them on failure (RSTP/MSTP converge faster).",
-      "source": "IEEE 802.1D",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-031",
-      "q": "Which port does DNS primarily use for standard queries?",
-      "choices": [
-        "67",
-        "110",
-        "80",
-        "53"
-      ],
-      "answer": 3,
-      "explanation": "DNS uses UDP/TCP 53. 67/68 is DHCP, 80 HTTP, 110 POP3.",
-      "source": "IANA service name registry; Network+ / Security+ SY0-701 objective 1.4",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-032",
-      "q": "A mail client uses IMAP over TLS. Which port does it connect to?",
-      "choices": [
-        "995",
-        "587",
-        "143",
-        "993"
-      ],
-      "answer": 3,
-      "explanation": "IMAPS is TCP 993. 995 is POP3S, 143 plaintext IMAP, 587 is SMTP submission.",
-      "source": "IANA service name registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-033",
-      "q": "Which port does RDP listen on by default?",
-      "choices": [
-        "3390/tcp default",
-        "22",
-        "3389",
-        "389"
-      ],
-      "answer": 2,
-      "explanation": "Remote Desktop Protocol uses TCP/UDP 3389. 22 is SSH, 389 LDAP, 445 SMB.",
-      "source": "IANA service name registry; Microsoft documentation",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-034",
-      "q": "Which protocol and port securely transfers files using SSH as transport?",
-      "choices": [
-        "FTPS over 990",
-        "SFTP over 22",
-        "FTP over 21",
-        "TFTP over 69"
-      ],
-      "answer": 1,
-      "explanation": "SFTP rides inside SSH on port 22. TFTP (69) is insecure and FTP (21) is plaintext; FTPS is TLS-wrapped FTP, a different protocol.",
-      "source": "IANA service name registry; RFC 4253/draft SFTP",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-035",
-      "q": "Which port does LDAPS (LDAP over TLS) use?",
-      "choices": [
-        "3268",
-        "88",
-        "636",
-        "389"
-      ],
-      "answer": 2,
-      "explanation": "LDAPS is TCP 636. 389 is plaintext LDAP/StartTLS, 3268 global catalog, 88 Kerberos.",
-      "source": "IANA service name registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-036",
-      "q": "SNMP managers receive traps from agents on which port?",
-      "choices": [
-        "123",
-        "162",
-        "161",
-        "514"
-      ],
-      "answer": 1,
-      "explanation": "SNMP traps arrive at the manager on UDP 162; agents are polled on 161. 514 is syslog, 123 NTP.",
-      "source": "IANA service name registry; RFC 3416",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-037",
-      "q": "Which port does HTTPS use and which protocol secures it?",
-      "choices": [
-        "443 with TLS",
-        "443 with SSH",
-        "80 with TLS",
-        "8080 with IPsec"
-      ],
-      "answer": 0,
-      "explanation": "HTTPS is HTTP over TLS on TCP 443. 80 is plaintext HTTP; SSH and IPsec are not what secures web TLS sessions.",
-      "source": "IANA service name registry; RFC 8446",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-038",
-      "q": "Kerberos authentication primarily uses which port?",
-      "choices": [
-        "1812",
-        "88",
-        "749",
-        "464"
-      ],
-      "answer": 1,
-      "explanation": "Kerberos KDC uses TCP/UDP 88. 464 is kpasswd, 749 kadmin, 1812 RADIUS.",
-      "source": "IANA service name registry; RFC 4120",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-039",
-      "q": "A SIP-based VoIP system uses which port for signaling by default?",
-      "choices": [
-        "5060",
-        "554",
-        "2000",
-        "1720"
-      ],
-      "answer": 0,
-      "explanation": "SIP signaling is UDP/TCP 5060 (5061 for TLS). 1720 is H.323, 2000 SCCP, 554 RTSP.",
-      "source": "IANA service name registry; RFC 3261",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-040",
-      "q": "Which port does Microsoft SQL Server listen on by default?",
-      "choices": [
-        "5432",
-        "1521",
-        "1433",
-        "1434"
-      ],
-      "answer": 2,
-      "explanation": "SQL Server default instance listens on TCP 1433; 1434 UDP is the browser service. 1521 Oracle, 5432 PostgreSQL.",
-      "source": "Microsoft documentation; IANA service name registry",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-041",
-      "q": "Which port does LDAP use by default?",
-      "choices": [
-        "389",
-        "636",
-        "3268",
-        "1812"
-      ],
-      "answer": 0,
-      "explanation": "LDAP uses TCP/UDP 389 by default; 636 is LDAPS (TLS) and 3268 is the global catalog.",
-      "source": "IANA service name registry; RFC 4511"
-    },
-    {
-      "id": "pt-042",
-      "q": "Which port does the PostgreSQL database use by default?",
-      "choices": [
-        "5432",
-        "3306",
-        "1433",
-        "27017"
-      ],
-      "answer": 1,
-      "explanation": "PostgreSQL defaults to TCP 5432; MySQL 3306, MSSQL 1433, MongoDB 27017.",
-      "source": "IANA service name registry; PostgreSQL documentation"
-    },
-    {
-      "id": "pt-043",
-      "q": "Which port does the IPsec IKE (Internet Key Exchange) protocol use?",
-      "choices": [
-        "500",
-        "1701",
-        "1194",
-        "5060"
-      ],
-      "answer": 2,
-      "explanation": "IKE negotiates IPsec security associations on UDP 500; NAT-T adds UDP 4500. 1701 is L2TP, 1194 OpenVPN, 5060 SIP.",
-      "source": "IANA service name registry; RFC 7296"
-    },
-    {
-      "id": "pt-044",
-      "q": "Which port does the MySQL database listen on by default?",
-      "choices": [
-        "3306",
-        "5432",
-        "1433",
-        "1521"
-      ],
-      "answer": 3,
-      "explanation": "MySQL defaults to TCP 3306; 5432 PostgreSQL, 1433 MSSQL, 1521 Oracle.",
-      "source": "IANA service name registry; MySQL documentation"
-    },
-    {
-      "id": "pt-045",
-      "q": "Which port does POP3 use with TLS encryption?",
-      "choices": [
-        "995",
-        "993",
-        "110",
-        "587"
-      ],
-      "answer": 0,
-      "explanation": "POP3S uses TCP 995; plain POP3 is 110, IMAPS 993, submission 587.",
-      "source": "IANA service name registry; RFC 8314"
-    },
-    {
-      "id": "pt-046",
-      "q": "Which port does the TFTP protocol use?",
-      "choices": [
-        "69",
-        "21",
-        "20",
-        "989"
-      ],
-      "answer": 1,
-      "explanation": "TFTP uses UDP 69; FTP uses TCP 21 (control) and 20 (data), and FTPS uses 989/990.",
-      "source": "IANA service name registry; RFC 1350"
-    },
-    {
-      "id": "pt-047",
-      "q": "Which port does the VNC remote desktop service use by default?",
-      "choices": [
-        "5900",
-        "3389",
-        "5800",
-        "23"
-      ],
-      "answer": 2,
-      "explanation": "VNC listens on TCP 5900 (display :0); RDP is 3389 and Telnet 23.",
-      "source": "IANA service name registry; RFC 6143"
-    },
-    {
-      "id": "pt-048",
-      "q": "Which port does the LDAP global catalog service use?",
-      "choices": [
-        "3268",
-        "389",
-        "636",
-        "88"
-      ],
-      "answer": 3,
-      "explanation": "The Active Directory global catalog uses TCP 3268 (3269 over TLS); plain LDAP is 389, LDAPS 636.",
-      "source": "IANA service name registry; Microsoft documentation"
-    },
-    {
-      "id": "pt-049",
-      "q": "Which port does the OpenVPN service use by default?",
-      "choices": [
-        "1194",
-        "1723",
-        "500",
-        "4500"
-      ],
-      "answer": 0,
-      "explanation": "OpenVPN defaults to UDP 1194; 1723 is PPTP, 500/4500 are IKE/NAT-T for IPsec.",
-      "source": "IANA service name registry; OpenVPN documentation"
-    },
-    {
-      "id": "pt-050",
-      "q": "Which port does the PPTP VPN protocol use?",
-      "choices": [
-        "1723",
-        "1701",
-        "500",
-        "1194"
-      ],
-      "answer": 1,
-      "explanation": "PPTP uses TCP 1723 for control plus GRE; L2TP is UDP 1701, IKE 500, OpenVPN 1194.",
-      "source": "IANA service name registry; RFC 2637"
-    },
-    {
-      "id": "pt-051",
-      "q": "Kerberos authentication traffic uses which port by default?",
-      "choices": [
-        "TCP/UDP 88, used by the Key Distribution Center for ticket issuance",
-        "TCP 389, used for unencrypted directory lookups against an LDAP server",
-        "UDP 123, used for network time synchronization between hosts",
-        "TCP 636, used for directory access wrapped in TLS encryption"
-      ],
-      "answer": 0,
-      "explanation": "Kerberos listens on port 88 (both TCP and UDP). It issues tickets from the KDC and underpins domain authentication in Active Directory environments.",
-      "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-052",
-      "q": "Which port should be open on a firewall to allow secure LDAP queries to a directory server?",
-      "choices": [
-        "TCP 636 for LDAPS, the TLS-encrypted form of the directory protocol",
-        "UDP 53, the standard well-known port used for DNS name resolution traffic",
-        "UDP 53, the standard port used for DNS name resolution traffic",
-        "TCP 445, which is used for SMB file and printer sharing traffic"
-      ],
-      "answer": 0,
-      "explanation": "LDAPS uses TCP 636 and encrypts the session with TLS; plain LDAP on 389 sends credentials in cleartext and should be avoided or upgraded with StartTLS.",
-      "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-053",
-      "q": "A network scan shows TCP 3389 open on a Windows server. Which service is listening?",
-      "choices": [
-        "Remote Desktop Protocol, which provides graphical remote administration sessions",
-        "Secure Shell, which provides encrypted command-line remote access",
-        "Secure Shell, which provides encrypted command-line remote access to Unix and Linux servers",
-        "Simple Network Management Protocol, used for monitoring device status"
-      ],
-      "answer": 0,
-      "explanation": "RDP listens on TCP/UDP 3389. It is a frequent attack target, so exposure should be limited with network controls, MFA and patching.",
-      "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-054",
-      "q": "SNMP managers receive unsolicited alert messages (traps) from devices on which port?",
-      "choices": [
-        "UDP 162, while the agents respond to polling on UDP 161",
-        "UDP 161, while the agents send the traps from UDP 162",
-        "TCP 514, the standard port used for syslog message transport",
-        "TCP 23, the legacy port used by Telnet for remote sessions"
-      ],
-      "answer": 0,
-      "explanation": "SNMP agents listen on UDP 161 for queries and send traps to the manager on UDP 162. SNMPv3 adds authentication and encryption and should be preferred.",
-      "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-055",
-      "q": "Which pair of ports does DHCP use for its client-server communication?",
-      "choices": [
-        "UDP 67 on the server side and UDP 68 on the client side",
-        "TCP 67 on the server side and TCP 68 on the client side",
-        "UDP 53 and UDP 5353, shared with the DNS resolution service",
-        "TCP 80 and TCP 443, reused from the web service stack"
-      ],
-      "answer": 0,
-      "explanation": "DHCP servers listen on UDP 67 and clients use UDP 68. Rogue DHCP servers are a common network attack, countered by DHCP snooping on switches.",
-      "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-056",
-      "q": "Which protocol and port combination provides secure file transfer using an SSH tunnel?",
-      "choices": [
-        "SFTP over TCP 22, which runs the file transfer subsystem inside SSH",
-        "TFTP over UDP 69, used mainly for lightweight device boot images",
-        "FTPS over TCP 21, which adds TLS to the legacy FTP protocol",
-        "FTP over TCP 20 and 21, the classic cleartext file transfer protocol"
-      ],
-      "answer": 0,
-      "explanation": "SFTP rides inside SSH on port 22 with full encryption. It is unrelated to FTP; FTPS instead wraps FTP in TLS, and TFTP offers no security at all.",
-      "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-057",
-      "q": "A mail server that accepts messages from other mail servers listens for SMTP on...",
-      "choices": [
-        "TCP 25, while client submission typically uses TCP 587 with authentication",
-        "TCP 110, the standard well-known port for the POP3 mailbox retrieval protocol",
-        "TCP 143, the standard port for the IMAP mailbox access protocol",
-        "TCP 465, the preferred modern port for all client mail submission"
-      ],
-      "answer": 0,
-      "explanation": "Server-to-server SMTP relay uses TCP 25; mail clients submit on 587 (submission, STARTTLS) or legacy 465 (implicit TLS). POP3 is 110 and IMAP is 143.",
-      "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-058",
-      "q": "IPsec's Internet Key Exchange (IKE) negotiation traffic uses...",
-      "choices": [
-        "UDP 500 for IKE, with ESP and AH carried as IP protocols 50 and 51",
-        "TCP 500 for IKE, with ESP and AH also running over TCP 500",
-        "UDP 1701 for IKE, the same port that is used by the L2TP tunnel protocol",
-        "TCP 1723 for IKE, the control channel used by the PPTP protocol"
-      ],
-      "answer": 0,
-      "explanation": "IKE/IKEv2 uses UDP 500 (and 4500 for NAT traversal); ESP and AH are IP protocol numbers 50 and 51, not ports, which matters when writing firewall rules.",
-      "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-059",
-      "q": "A SIEM collector receives device logs using the traditional syslog protocol on...",
-      "choices": [
-        "UDP 514 by default, with TCP 514 or 6514 used when reliability or TLS is required",
-        "UDP 123, the well-known port used by the Network Time Protocol service on hosts and network devices",
-        "TCP 389, the well-known port of the directory services protocol",
-        "UDP 69, the well-known port of the Trivial File Transfer Protocol"
-      ],
-      "answer": 0,
-      "explanation": "Syslog traditionally uses UDP 514; reliable or encrypted transport uses TCP 514 or TLS on 6514. Centralized logging supports detection and forensic investigation.",
-      "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-      "sh": "ok"
-    },
-    {
-      "id": "pt-060",
-      "q": "Which service uses TCP 445 and is frequently abused by worms such as WannaCry?",
-      "choices": [
-        "SMB directly over TCP, used for Windows file sharing and named pipes",
-        "NetBIOS over UDP 137-139, the legacy name service for Windows",
-        "WinRM over TCP 5985, providing remote PowerShell management of Windows hosts",
-        "WinRM over TCP 5985, providing remote PowerShell management"
-      ],
-      "answer": 0,
-      "explanation": "Modern SMB runs directly over TCP 445. WannaCry exploited the SMBv1 EternalBlue vulnerability, which is why SMBv1 is disabled and 445 is blocked at perimeters.",
-      "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-      "sh": "ok"
-    }
-  ]
+ "category": "ports",
+ "questions": [
+  {
+   "id": "pt-001",
+   "q": "Which port does SSH use by default?",
+   "choices": [
+    "23",
+    "25",
+    "22",
+    "21"
+   ],
+   "answer": 2,
+   "explanation": "SSH listens on TCP 22. Telnet (23) is its insecure predecessor; FTP uses 21 for control.",
+   "source": "IANA service name registry; CompTIA A+ 220-1101 objective 2.1",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-002",
+   "q": "Which protocol and port receive email at a mail server from other servers?",
+   "choices": [
+    "SNMP on 161",
+    "SMTP on 25",
+    "POP3 on 110",
+    "IMAP on 143"
+   ],
+   "answer": 1,
+   "explanation": "Server-to-server mail transfer uses SMTP on TCP 25 (submission from clients uses 587). POP3/IMAP are for reading mail.",
+   "source": "RFC 5321; IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-003",
+   "q": "Which port does DNS use for most queries, and which transport?",
+   "choices": [
+    "TCP 443",
+    "UDP 67",
+    "UDP 53, with TCP 53 for zone transfers and large responses",
+    "TCP 53 only, for both standard queries and zone transfers alike"
+   ],
+   "answer": 2,
+   "explanation": "DNS primarily uses UDP 53; TCP 53 handles zone transfers (AXFR) and oversized responses including DNSSEC.",
+   "source": "RFC 1035; IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-004",
+   "q": "A technician needs to manage switches over an encrypted command-line session. Which protocol/port?",
+   "choices": [
+    "SSH 22",
+    "Telnet 23",
+    "HTTP 80",
+    "SNMP 161"
+   ],
+   "answer": 0,
+   "explanation": "SSH (TCP 22) encrypts the session. Telnet and HTTP send credentials in clear text; SNMP is for monitoring, not shell access.",
+   "source": "CompTIA A+ 220-1101 objective 2.1",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-005",
+   "q": "Which ports does DHCP use?",
+   "choices": [
+    "UDP 67 (server) and UDP 68 (client)",
+    "UDP 68 (server side) and UDP 67 (client side)",
+    "TCP 67 and 68",
+    "UDP 53 and 54"
+   ],
+   "answer": 0,
+   "explanation": "DHCPv4 servers listen on UDP 67 and clients on UDP 68. DHCPv6 uses UDP 546/547.",
+   "source": "RFC 2131; IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-006",
+   "q": "Which port does RDP use?",
+   "choices": [
+    "TCP 445",
+    "TCP 1433",
+    "TCP 5900",
+    "TCP 3389"
+   ],
+   "answer": 3,
+   "explanation": "Remote Desktop Protocol listens on TCP/UDP 3389. VNC typically uses 5900; SMB uses 445; MS SQL uses 1433.",
+   "source": "IANA registry; CompTIA A+ 220-1101 objective 2.1",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-007",
+   "q": "Which protocol syncs clocks across a network and on which port?",
+   "choices": [
+    "SNTP, TCP 13",
+    "LDAP, 389",
+    "NTP, UDP 123",
+    "PTP, TCP 319 only"
+   ],
+   "answer": 2,
+   "explanation": "Network Time Protocol uses UDP 123. Accurate time matters for Kerberos, certificates and log correlation.",
+   "source": "RFC 5905; IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-008",
+   "q": "Which port does secure LDAP (LDAPS) use?",
+   "choices": [
+    "88",
+    "636",
+    "389",
+    "3268"
+   ],
+   "answer": 1,
+   "explanation": "LDAPS wraps LDAP in TLS on TCP 636. Port 389 is plain LDAP (or StartTLS), 88 is Kerberos, 3268 is the AD global catalog.",
+   "source": "IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-009",
+   "q": "Which protocol resolves IPv4 addresses to MAC addresses on a LAN?",
+   "choices": [
+    "DNS",
+    "ICMP",
+    "DHCP",
+    "ARP"
+   ],
+   "answer": 3,
+   "explanation": "Address Resolution Protocol maps IPv4 addresses to link-layer MAC addresses; IPv6 uses NDP (ICMPv6) instead.",
+   "source": "RFC 826",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-010",
+   "q": "Which port does SMB file sharing use on modern Windows networks?",
+   "choices": [
+    "139",
+    "2049",
+    "548",
+    "445"
+   ],
+   "answer": 3,
+   "explanation": "SMB runs directly over TCP 445 (older NetBIOS session service used 139). AFP used 548, NFS commonly 2049.",
+   "source": "IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-011",
+   "q": "What does ICMP primarily provide?",
+   "choices": [
+    "Time sync",
+    "Reliable delivery of small packets between hosts on the LAN, with retransmission on loss",
+    "File transfer",
+    "Echo requests (ping) and error messages like destination unreachable"
+   ],
+   "answer": 3,
+   "explanation": "ICMP carries diagnostics: ping echo, traceroute time-exceeded messages and unreachable errors. It has no ports.",
+   "source": "RFC 792",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-012",
+   "q": "Which port should you block at the perimeter to stop legacy clear-text remote shell access?",
+   "choices": [
+    "443",
+    "23",
+    "3389",
+    "22"
+   ],
+   "answer": 1,
+   "explanation": "Telnet (TCP 23) sends everything including passwords in clear text and should be blocked and replaced with SSH.",
+   "source": "CompTIA Security+ SY0-701 objective 3.3",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-013",
+   "q": "Which protocol and port does a web browser use for an HTTPS API call?",
+   "choices": [
+    "HTTPS, TCP 443",
+    "SMTPS, TCP 465",
+    "FTPS, TCP 990",
+    "HTTP, TCP 80"
+   ],
+   "answer": 0,
+   "explanation": "HTTPS (HTTP over TLS) uses TCP 443. 465 is mail submission over TLS; 990 is implicit FTPS control.",
+   "source": "RFC 9110; IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-014",
+   "q": "Which email protocol keeps messages on the server and syncs folders across devices, on which default port?",
+   "choices": [
+    "POP3 on port 110 (995 over TLS)",
+    "IMAP4 on 143 (993 with TLS)",
+    "POP3 on 110",
+    "LDAP on 389"
+   ],
+   "answer": 1,
+   "explanation": "IMAP keeps mail on the server and syncs state across clients: TCP 143 plain/StartTLS, 993 over TLS. POP3 downloads to one device.",
+   "source": "RFC 3501; IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-015",
+   "q": "Which port does Kerberos authentication use?",
+   "choices": [
+    "464",
+    "135",
+    "389",
+    "88"
+   ],
+   "answer": 3,
+   "explanation": "Kerberos KDC listens on TCP/UDP 88. Port 464 handles password changes; 389 is LDAP; 135 is the RPC endpoint mapper.",
+   "source": "RFC 4120; IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-016",
+   "q": "Which protocol carries voice media in most VoIP systems?",
+   "choices": [
+    "SIP over TCP 5060 for media",
+    "RTP over dynamic UDP ports",
+    "SIP over UDP 5060",
+    "MGCP only"
+   ],
+   "answer": 1,
+   "explanation": "RTP carries the actual audio/video streams, usually over dynamic UDP. SIP (5060/5061) is signaling that sets the call up.",
+   "source": "RFC 3550",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-017",
+   "q": "An admin wants to transfer files securely using SSH. Which two protocols fit?",
+   "choices": [
+    "SMB and NFS",
+    "FTPS explicit and TFTP",
+    "SFTP and SCP",
+    "FTP and TFTP"
+   ],
+   "answer": 2,
+   "explanation": "SFTP and SCP both ride over SSH (TCP 22). TFTP is insecure and connectionless; FTP is clear text.",
+   "source": "CompTIA Security+ SY0-701 objective 3.3",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-018",
+   "q": "Which well-known port does Microsoft SQL Server listen on by default?",
+   "choices": [
+    "1521",
+    "5432",
+    "1433",
+    "3306"
+   ],
+   "answer": 2,
+   "explanation": "MS SQL uses TCP 1433. Oracle commonly 1521, MySQL/MariaDB 3306, PostgreSQL 5432.",
+   "source": "IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-019",
+   "q": "Which protocol gathers device metrics and can change device configuration, using UDP 161/162?",
+   "choices": [
+    "NetFlow",
+    "Syslog",
+    "LLDP",
+    "SNMP"
+   ],
+   "answer": 3,
+   "explanation": "SNMP managers poll agents on UDP 161 and receive traps on 162. Syslog (514) only collects messages; NetFlow exports flow data; LLDP is link-layer discovery.",
+   "source": "RFC 3411-3418; IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-020",
+   "q": "What is the destination port range officially registered for dynamic/private (ephemeral) use?",
+   "choices": [
+    "49152-65535",
+    "1024-49151 inclusive range",
+    "0-1023",
+    "1024-49151"
+   ],
+   "answer": 0,
+   "explanation": "IANA splits ports into well-known (0-1023), registered (1024-49151) and dynamic/private (49152-65535) used for ephemeral source ports.",
+   "source": "RFC 6335",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-021",
+   "q": "Which port does the SNMP trap listener receive alerts on?",
+   "choices": [
+    "UDP 161",
+    "TCP 161",
+    "UDP 162",
+    "UDP 514"
+   ],
+   "answer": 2,
+   "explanation": "Agents send unsolicited trap messages to the manager on UDP 162; polls go to agents on 161.",
+   "source": "IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-022",
+   "q": "Which port is used by the BGP routing protocol?",
+   "choices": [
+    "UDP 1812",
+    "TCP 179",
+    "UDP 520",
+    "TCP 89"
+   ],
+   "answer": 1,
+   "explanation": "BGP peers over TCP 179. RIP uses UDP 520; OSPF uses IP protocol 89; RADIUS auth uses UDP 1812.",
+   "source": "RFC 4271; IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-023",
+   "q": "A firewall must allow secure email submission from clients to the mail server. Which port?",
+   "choices": [
+    "TCP 465 only",
+    "TCP 587",
+    "TCP 25",
+    "TCP 110"
+   ],
+   "answer": 1,
+   "explanation": "The message submission port is TCP 587 with StartTLS (and authentication). Port 25 is for server-to-server relay; 465 is the older implicit-TLS variant.",
+   "source": "RFC 6409",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-024",
+   "q": "Which port does the TACACS+ AAA protocol use?",
+   "choices": [
+    "UDP 1645",
+    "TCP 88",
+    "TCP 49",
+    "UDP 1812"
+   ],
+   "answer": 2,
+   "explanation": "TACACS+ uses TCP 49 and encrypts the full payload. RADIUS uses UDP 1812/1813 (legacy 1645/1646) and encrypts only the password.",
+   "source": "RFC 8907; IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-025",
+   "q": "Which protocol translates domain names to IP addresses?",
+   "choices": [
+    "DHCP",
+    "ARP",
+    "NAT",
+    "DNS"
+   ],
+   "answer": 3,
+   "explanation": "DNS resolves names to addresses. DHCP assigns configuration, NAT rewrites addresses in transit, ARP maps IP to MAC locally.",
+   "source": "RFC 1034",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-026",
+   "q": "Which port does Syslog traditionally use?",
+   "choices": [
+    "UDP 161",
+    "UDP 514",
+    "TCP 601",
+    "TCP 515"
+   ],
+   "answer": 1,
+   "explanation": "Classic syslog sends to UDP 514 (TCP 514 and TLS 6514 exist too). LPD printing used 515.",
+   "source": "RFC 5424; IANA registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-027",
+   "q": "Which ports do RADIUS authentication and accounting use in the current standard?",
+   "choices": [
+    "UDP 1812 and 1813",
+    "TCP 1812 only",
+    "UDP 1645 and 1646 (current)",
+    "TCP 49 and 50"
+   ],
+   "answer": 0,
+   "explanation": "RADIUS authentication/authorization uses UDP 1812 and accounting UDP 1813; 1645/1646 are the deprecated legacy ports.",
+   "source": "RFC 2865/2866",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-028",
+   "q": "Which protocol automatically assigns IP address, mask, gateway and DNS to clients?",
+   "choices": [
+    "DHCP",
+    "NTP",
+    "ICMP",
+    "DNS"
+   ],
+   "answer": 0,
+   "explanation": "DHCP hands out leases with address, mask, gateway, DNS and more. Without it, clients self-assign APIPA link-local addresses.",
+   "source": "RFC 2131",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-029",
+   "q": "Which port does the HTTPS-based DoH (DNS over HTTPS) service share with regular web traffic?",
+   "choices": [
+    "443",
+    "53",
+    "8443 only",
+    "853"
+   ],
+   "answer": 0,
+   "explanation": "DoH rides HTTPS on TCP 443, blending with web traffic. DNS over TLS (DoT) uses the dedicated TCP 853.",
+   "source": "RFC 8484",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-030",
+   "q": "Which protocol provides loop prevention on switched Ethernet networks?",
+   "choices": [
+    "SIP",
+    "LACP (802.3ad) bonding",
+    "SMTP",
+    "STP (802.1D)"
+   ],
+   "answer": 3,
+   "explanation": "Spanning Tree Protocol blocks redundant paths to prevent L2 loops, then unblocks them on failure (RSTP/MSTP converge faster).",
+   "source": "IEEE 802.1D",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-031",
+   "q": "Which port does DNS primarily use for standard queries?",
+   "choices": [
+    "67",
+    "110",
+    "80",
+    "53"
+   ],
+   "answer": 3,
+   "explanation": "DNS uses UDP/TCP 53. 67/68 is DHCP, 80 HTTP, 110 POP3.",
+   "source": "IANA service name registry; Network+ / Security+ SY0-701 objective 1.4",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-032",
+   "q": "A mail client uses IMAP over TLS. Which port does it connect to?",
+   "choices": [
+    "995",
+    "587",
+    "143",
+    "993"
+   ],
+   "answer": 3,
+   "explanation": "IMAPS is TCP 993. 995 is POP3S, 143 plaintext IMAP, 587 is SMTP submission.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-033",
+   "q": "Which port does RDP listen on by default?",
+   "choices": [
+    "3390/tcp default",
+    "22",
+    "3389",
+    "389"
+   ],
+   "answer": 2,
+   "explanation": "Remote Desktop Protocol uses TCP/UDP 3389. 22 is SSH, 389 LDAP, 445 SMB.",
+   "source": "IANA service name registry; Microsoft documentation",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-034",
+   "q": "Which protocol and port securely transfers files using SSH as transport?",
+   "choices": [
+    "FTPS over 990",
+    "SFTP over 22",
+    "FTP over 21",
+    "TFTP over 69"
+   ],
+   "answer": 1,
+   "explanation": "SFTP rides inside SSH on port 22. TFTP (69) is insecure and FTP (21) is plaintext; FTPS is TLS-wrapped FTP, a different protocol.",
+   "source": "IANA service name registry; RFC 4253/draft SFTP",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-035",
+   "q": "Which port does LDAPS (LDAP over TLS) use?",
+   "choices": [
+    "3268",
+    "88",
+    "636",
+    "389"
+   ],
+   "answer": 2,
+   "explanation": "LDAPS is TCP 636. 389 is plaintext LDAP/StartTLS, 3268 global catalog, 88 Kerberos.",
+   "source": "IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-036",
+   "q": "SNMP managers receive traps from agents on which port?",
+   "choices": [
+    "123",
+    "162",
+    "161",
+    "514"
+   ],
+   "answer": 1,
+   "explanation": "SNMP traps arrive at the manager on UDP 162; agents are polled on 161. 514 is syslog, 123 NTP.",
+   "source": "IANA service name registry; RFC 3416",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-037",
+   "q": "Which port does HTTPS use and which protocol secures it?",
+   "choices": [
+    "443 with TLS",
+    "443 with SSH",
+    "80 with TLS",
+    "8080 with IPsec"
+   ],
+   "answer": 0,
+   "explanation": "HTTPS is HTTP over TLS on TCP 443. 80 is plaintext HTTP; SSH and IPsec are not what secures web TLS sessions.",
+   "source": "IANA service name registry; RFC 8446",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-038",
+   "q": "Kerberos authentication primarily uses which port?",
+   "choices": [
+    "1812",
+    "88",
+    "749",
+    "464"
+   ],
+   "answer": 1,
+   "explanation": "Kerberos KDC uses TCP/UDP 88. 464 is kpasswd, 749 kadmin, 1812 RADIUS.",
+   "source": "IANA service name registry; RFC 4120",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-039",
+   "q": "A SIP-based VoIP system uses which port for signaling by default?",
+   "choices": [
+    "5060",
+    "554",
+    "2000",
+    "1720"
+   ],
+   "answer": 0,
+   "explanation": "SIP signaling is UDP/TCP 5060 (5061 for TLS). 1720 is H.323, 2000 SCCP, 554 RTSP.",
+   "source": "IANA service name registry; RFC 3261",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-040",
+   "q": "Which port does Microsoft SQL Server listen on by default?",
+   "choices": [
+    "5432",
+    "1521",
+    "1433",
+    "1434"
+   ],
+   "answer": 2,
+   "explanation": "SQL Server default instance listens on TCP 1433; 1434 UDP is the browser service. 1521 Oracle, 5432 PostgreSQL.",
+   "source": "Microsoft documentation; IANA service name registry",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-041",
+   "q": "Which port does LDAP use by default?",
+   "choices": [
+    "389",
+    "636",
+    "3268",
+    "1812"
+   ],
+   "answer": 0,
+   "explanation": "LDAP uses TCP/UDP 389 by default; 636 is LDAPS (TLS) and 3268 is the global catalog.",
+   "source": "IANA service name registry; RFC 4511"
+  },
+  {
+   "id": "pt-042",
+   "q": "Which port does the PostgreSQL database use by default?",
+   "choices": [
+    "5432",
+    "3306",
+    "1433",
+    "27017"
+   ],
+   "answer": 1,
+   "explanation": "PostgreSQL defaults to TCP 5432; MySQL 3306, MSSQL 1433, MongoDB 27017.",
+   "source": "IANA service name registry; PostgreSQL documentation"
+  },
+  {
+   "id": "pt-043",
+   "q": "Which port does the IPsec IKE (Internet Key Exchange) protocol use?",
+   "choices": [
+    "500",
+    "1701",
+    "1194",
+    "5060"
+   ],
+   "answer": 2,
+   "explanation": "IKE negotiates IPsec security associations on UDP 500; NAT-T adds UDP 4500. 1701 is L2TP, 1194 OpenVPN, 5060 SIP.",
+   "source": "IANA service name registry; RFC 7296"
+  },
+  {
+   "id": "pt-044",
+   "q": "Which port does the MySQL database listen on by default?",
+   "choices": [
+    "3306",
+    "5432",
+    "1433",
+    "1521"
+   ],
+   "answer": 3,
+   "explanation": "MySQL defaults to TCP 3306; 5432 PostgreSQL, 1433 MSSQL, 1521 Oracle.",
+   "source": "IANA service name registry; MySQL documentation"
+  },
+  {
+   "id": "pt-045",
+   "q": "Which port does POP3 use with TLS encryption?",
+   "choices": [
+    "995",
+    "993",
+    "110",
+    "587"
+   ],
+   "answer": 0,
+   "explanation": "POP3S uses TCP 995; plain POP3 is 110, IMAPS 993, submission 587.",
+   "source": "IANA service name registry; RFC 8314"
+  },
+  {
+   "id": "pt-046",
+   "q": "Which port does the TFTP protocol use?",
+   "choices": [
+    "69",
+    "21",
+    "20",
+    "989"
+   ],
+   "answer": 1,
+   "explanation": "TFTP uses UDP 69; FTP uses TCP 21 (control) and 20 (data), and FTPS uses 989/990.",
+   "source": "IANA service name registry; RFC 1350"
+  },
+  {
+   "id": "pt-047",
+   "q": "Which port does the VNC remote desktop service use by default?",
+   "choices": [
+    "5900",
+    "3389",
+    "5800",
+    "23"
+   ],
+   "answer": 2,
+   "explanation": "VNC listens on TCP 5900 (display :0); RDP is 3389 and Telnet 23.",
+   "source": "IANA service name registry; RFC 6143"
+  },
+  {
+   "id": "pt-048",
+   "q": "Which port does the LDAP global catalog service use?",
+   "choices": [
+    "3268",
+    "389",
+    "636",
+    "88"
+   ],
+   "answer": 3,
+   "explanation": "The Active Directory global catalog uses TCP 3268 (3269 over TLS); plain LDAP is 389, LDAPS 636.",
+   "source": "IANA service name registry; Microsoft documentation"
+  },
+  {
+   "id": "pt-049",
+   "q": "Which port does the OpenVPN service use by default?",
+   "choices": [
+    "1194",
+    "1723",
+    "500",
+    "4500"
+   ],
+   "answer": 0,
+   "explanation": "OpenVPN defaults to UDP 1194; 1723 is PPTP, 500/4500 are IKE/NAT-T for IPsec.",
+   "source": "IANA service name registry; OpenVPN documentation"
+  },
+  {
+   "id": "pt-050",
+   "q": "Which port does the PPTP VPN protocol use?",
+   "choices": [
+    "1723",
+    "1701",
+    "500",
+    "1194"
+   ],
+   "answer": 1,
+   "explanation": "PPTP uses TCP 1723 for control plus GRE; L2TP is UDP 1701, IKE 500, OpenVPN 1194.",
+   "source": "IANA service name registry; RFC 2637"
+  },
+  {
+   "id": "pt-051",
+   "q": "Kerberos authentication traffic uses which port by default?",
+   "choices": [
+    "TCP/UDP 88, used by the Key Distribution Center for ticket issuance",
+    "TCP 389, used for unencrypted directory lookups against an LDAP server",
+    "UDP 123, used for network time synchronization between hosts",
+    "TCP 636, used for directory access wrapped in TLS encryption"
+   ],
+   "answer": 0,
+   "explanation": "Kerberos listens on port 88 (both TCP and UDP). It issues tickets from the KDC and underpins domain authentication in Active Directory environments.",
+   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-052",
+   "q": "Which port should be open on a firewall to allow secure LDAP queries to a directory server?",
+   "choices": [
+    "TCP 636 for LDAPS, the TLS-encrypted form of the directory protocol",
+    "UDP 53, the standard well-known port used for DNS name resolution traffic",
+    "UDP 53, the standard port used for DNS name resolution traffic",
+    "TCP 445, which is used for SMB file and printer sharing traffic"
+   ],
+   "answer": 0,
+   "explanation": "LDAPS uses TCP 636 and encrypts the session with TLS; plain LDAP on 389 sends credentials in cleartext and should be avoided or upgraded with StartTLS.",
+   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-053",
+   "q": "A network scan shows TCP 3389 open on a Windows server. Which service is listening?",
+   "choices": [
+    "Remote Desktop Protocol, which provides graphical remote administration sessions",
+    "Secure Shell, which provides encrypted command-line remote access",
+    "Secure Shell, which provides encrypted command-line remote access to Unix and Linux servers",
+    "Simple Network Management Protocol, used for monitoring device status"
+   ],
+   "answer": 0,
+   "explanation": "RDP listens on TCP/UDP 3389. It is a frequent attack target, so exposure should be limited with network controls, MFA and patching.",
+   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-054",
+   "q": "SNMP managers receive unsolicited alert messages (traps) from devices on which port?",
+   "choices": [
+    "UDP 162, while the agents respond to polling on UDP 161",
+    "UDP 161, while the agents send the traps from UDP 162",
+    "TCP 514, the standard port used for syslog message transport",
+    "TCP 23, the legacy port used by Telnet for remote sessions"
+   ],
+   "answer": 0,
+   "explanation": "SNMP agents listen on UDP 161 for queries and send traps to the manager on UDP 162. SNMPv3 adds authentication and encryption and should be preferred.",
+   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-055",
+   "q": "Which pair of ports does DHCP use for its client-server communication?",
+   "choices": [
+    "UDP 67 on the server side and UDP 68 on the client side",
+    "TCP 67 on the server side and TCP 68 on the client side",
+    "UDP 53 and UDP 5353, shared with the DNS resolution service",
+    "TCP 80 and TCP 443, reused from the web service stack"
+   ],
+   "answer": 0,
+   "explanation": "DHCP servers listen on UDP 67 and clients use UDP 68. Rogue DHCP servers are a common network attack, countered by DHCP snooping on switches.",
+   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-056",
+   "q": "Which protocol and port combination provides secure file transfer using an SSH tunnel?",
+   "choices": [
+    "SFTP over TCP 22, which runs the file transfer subsystem inside SSH",
+    "TFTP over UDP 69, used mainly for lightweight device boot images",
+    "FTPS over TCP 21, which adds TLS to the legacy FTP protocol",
+    "FTP over TCP 20 and 21, the classic cleartext file transfer protocol"
+   ],
+   "answer": 0,
+   "explanation": "SFTP rides inside SSH on port 22 with full encryption. It is unrelated to FTP; FTPS instead wraps FTP in TLS, and TFTP offers no security at all.",
+   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-057",
+   "q": "A mail server that accepts messages from other mail servers listens for SMTP on...",
+   "choices": [
+    "TCP 25, while client submission typically uses TCP 587 with authentication",
+    "TCP 110, the standard well-known port for the POP3 mailbox retrieval protocol",
+    "TCP 143, the standard port for the IMAP mailbox access protocol",
+    "TCP 465, the preferred modern port for all client mail submission"
+   ],
+   "answer": 0,
+   "explanation": "Server-to-server SMTP relay uses TCP 25; mail clients submit on 587 (submission, STARTTLS) or legacy 465 (implicit TLS). POP3 is 110 and IMAP is 143.",
+   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-058",
+   "q": "IPsec's Internet Key Exchange (IKE) negotiation traffic uses...",
+   "choices": [
+    "UDP 500 for IKE, with ESP and AH carried as IP protocols 50 and 51",
+    "TCP 500 for IKE, with ESP and AH also running over TCP 500",
+    "UDP 1701 for IKE, the same port that is used by the L2TP tunnel protocol",
+    "TCP 1723 for IKE, the control channel used by the PPTP protocol"
+   ],
+   "answer": 0,
+   "explanation": "IKE/IKEv2 uses UDP 500 (and 4500 for NAT traversal); ESP and AH are IP protocol numbers 50 and 51, not ports, which matters when writing firewall rules.",
+   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-059",
+   "q": "A SIEM collector receives device logs using the traditional syslog protocol on...",
+   "choices": [
+    "UDP 514 by default, with TCP 514 or 6514 used when reliability or TLS is required",
+    "UDP 123, the well-known port used by the Network Time Protocol service on hosts and network devices",
+    "TCP 389, the well-known port of the directory services protocol",
+    "UDP 69, the well-known port of the Trivial File Transfer Protocol"
+   ],
+   "answer": 0,
+   "explanation": "Syslog traditionally uses UDP 514; reliable or encrypted transport uses TCP 514 or TLS on 6514. Centralized logging supports detection and forensic investigation.",
+   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-060",
+   "q": "Which service uses TCP 445 and is frequently abused by worms such as WannaCry?",
+   "choices": [
+    "SMB directly over TCP, used for Windows file sharing and named pipes",
+    "NetBIOS over UDP 137-139, the legacy name service for Windows",
+    "WinRM over TCP 5985, providing remote PowerShell management of Windows hosts",
+    "WinRM over TCP 5985, providing remote PowerShell management"
+   ],
+   "answer": 0,
+   "explanation": "Modern SMB runs directly over TCP 445. WannaCry exploited the SMBv1 EternalBlue vulnerability, which is why SMBv1 is disabled and 445 is blocked at perimeters.",
+   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
+   "sh": "ok"
+  },
+  {
+   "id": "pt-061",
+   "q": "Which TCP port does the Remote Desktop Protocol use?",
+   "choices": [
+    "3389",
+    "3390",
+    "5900",
+    "5800"
+   ],
+   "answer": 0,
+   "explanation": "RDP listens on TCP and UDP 3389.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-062",
+   "q": "Which UDP port does the DHCP server listen on for client requests?",
+   "choices": [
+    "67",
+    "68",
+    "69",
+    "546"
+   ],
+   "answer": 0,
+   "explanation": "The DHCP server listens on UDP 67; the client side uses UDP 68.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-063",
+   "q": "Which port does the Post Office Protocol version 3 use when secured with TLS?",
+   "choices": [
+    "995",
+    "993",
+    "110",
+    "465"
+   ],
+   "answer": 0,
+   "explanation": "POP3 over TLS uses TCP 995; IMAP over TLS uses 993.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-064",
+   "q": "Which port does IMAP4 over TLS use?",
+   "choices": [
+    "993",
+    "995",
+    "143",
+    "587"
+   ],
+   "answer": 0,
+   "explanation": "IMAP4S listens on TCP 993.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-065",
+   "q": "Which UDP port does the NetBIOS name service use?",
+   "choices": [
+    "137",
+    "138",
+    "139",
+    "135"
+   ],
+   "answer": 0,
+   "explanation": "NetBIOS name resolution runs on UDP 137; datagrams use 138 and sessions use TCP 139.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-066",
+   "q": "Which TCP port does the Server Message Block protocol use directly in modern Windows networks?",
+   "choices": [
+    "445",
+    "139",
+    "137",
+    "389"
+   ],
+   "answer": 0,
+   "explanation": "Modern SMB runs directly over TCP 445 without NetBIOS.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-067",
+   "q": "Which UDP port does the Simple Network Management Protocol use for agent queries?",
+   "choices": [
+    "161",
+    "162",
+    "160",
+    "514"
+   ],
+   "answer": 0,
+   "explanation": "SNMP managers query agents on UDP 161; traps arrive on UDP 162.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-068",
+   "q": "Which UDP port carries SNMP trap notifications sent by agents?",
+   "choices": [
+    "162",
+    "161",
+    "163",
+    "199"
+   ],
+   "answer": 0,
+   "explanation": "SNMP traps are sent to the manager's UDP 162 listener.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-069",
+   "q": "Which TCP port does the LDAP directory protocol use for unencrypted or StartTLS connections?",
+   "choices": [
+    "389",
+    "636",
+    "3268",
+    "88"
+   ],
+   "answer": 0,
+   "explanation": "LDAP uses TCP/UDP 389; LDAPS uses 636.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-070",
+   "q": "Which TCP port does LDAPS (LDAP over TLS) use?",
+   "choices": [
+    "636",
+    "389",
+    "3269",
+    "464"
+   ],
+   "answer": 0,
+   "explanation": "LDAPS listens on TCP 636; the Global Catalog over TLS uses 3269.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-071",
+   "q": "Which port does the Kerberos authentication service use?",
+   "choices": [
+    "88",
+    "389",
+    "464",
+    "750"
+   ],
+   "answer": 0,
+   "explanation": "Kerberos uses TCP and UDP 88 for authentication exchanges.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-072",
+   "q": "Which UDP port does the Trivial File Transfer Protocol use?",
+   "choices": [
+    "69",
+    "68",
+    "67",
+    "20"
+   ],
+   "answer": 0,
+   "explanation": "TFTP uses UDP 69 with no authentication, commonly for network-boot images.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-073",
+   "q": "Which TCP port does the Microsoft SQL Server database engine listen on by default?",
+   "choices": [
+    "1433",
+    "1434",
+    "3306",
+    "1521"
+   ],
+   "answer": 0,
+   "explanation": "SQL Server's default instance listens on TCP 1433; the browser service uses UDP 1434.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-074",
+   "q": "Which TCP port does the MySQL database server use by default?",
+   "choices": [
+    "3306",
+    "1433",
+    "5432",
+    "1521"
+   ],
+   "answer": 0,
+   "explanation": "MySQL and MariaDB listen on TCP 3306 by default.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-075",
+   "q": "Which TCP port does the PostgreSQL database server use by default?",
+   "choices": [
+    "5432",
+    "3306",
+    "1433",
+    "27017"
+   ],
+   "answer": 0,
+   "explanation": "PostgreSQL listens on TCP 5432 by default.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-076",
+   "q": "Which TCP port does the Rsync file synchronization service use?",
+   "choices": [
+    "873",
+    "874",
+    "2049",
+    "111"
+   ],
+   "answer": 0,
+   "explanation": "Rsync's own daemon protocol listens on TCP 873.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-077",
+   "q": "Which port does the Network Time Protocol use?",
+   "choices": [
+    "UDP 123",
+    "TCP 123",
+    "UDP 113",
+    "TCP 161"
+   ],
+   "answer": 0,
+   "explanation": "NTP synchronizes clocks over UDP 123.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-078",
+   "q": "Which TCP port does the VNC remote framebuffer protocol use for its first display?",
+   "choices": [
+    "5900",
+    "5800",
+    "3389",
+    "6000"
+   ],
+   "answer": 0,
+   "explanation": "VNC display :0 listens on TCP 5900; the browser-based variant uses 5800.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-079",
+   "q": "Which TCP port does the Apple Filing Protocol use?",
+   "choices": [
+    "548",
+    "139",
+    "445",
+    "631"
+   ],
+   "answer": 0,
+   "explanation": "AFP file sharing runs on TCP 548.",
+   "source": "Professor Messer Network+"
+  },
+  {
+   "id": "pt-080",
+   "q": "Which TCP port does the Internet Printing Protocol use?",
+   "choices": [
+    "631",
+    "515",
+    "9100",
+    "548"
+   ],
+   "answer": 0,
+   "explanation": "IPP listens on TCP 631; the legacy LPD line-printer protocol uses 515.",
+   "source": "Professor Messer Network+"
+  }
+ ]
 }

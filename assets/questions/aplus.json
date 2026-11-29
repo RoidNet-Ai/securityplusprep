@@ -1,1115 +1,1440 @@
 {
-  "category": "aplus",
-  "questions": [
-    {
-      "id": "ap-001",
-      "q": "A desktop fails POST with three long beeps and no display. The manual says this code means a memory error. What is the best first step?",
-      "choices": [
-        "Flash the BIOS",
-        "Replace the CPU",
-        "Reseat the RAM modules and retest",
-        "Replace the motherboard battery and clear CMOS, then retest"
-      ],
-      "answer": 2,
-      "explanation": "Beep codes pointing at memory call for reseating or testing RAM one stick at a time before replacing parts.",
-      "source": "CompTIA A+ 220-1101 objective 5.2 (POST beep codes)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-002",
-      "q": "Which connector type is used by most modern M.2 NVMe SSDs?",
-      "choices": [
-        "B key M.2 slot over SATA lanes only",
-        "SATA III",
-        "SAS-2",
-        "M key M.2 slot over PCIe lanes"
-      ],
-      "answer": 3,
-      "explanation": "NVMe drives use M.2 M-key slots carrying PCIe lanes, giving far higher throughput than SATA AHCI drives.",
-      "source": "CompTIA A+ 220-1101 objective 1.2 (storage interfaces)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-003",
-      "q": "A laser printer produces pages with repeating smudges down the page. Which component most likely needs replacement?",
-      "choices": [
-        "Fuser assembly",
-        "Toner cartridge",
-        "Transfer belt only",
-        "Pickup rollers"
-      ],
-      "answer": 0,
-      "explanation": "Repeating defects at a fixed interval usually come from a damaged roller surface; loose toner that smudges when rubbed points to a failing fuser that no longer bonds toner to paper.",
-      "source": "CompTIA A+ 220-1101 objective 4.3 (printer troubleshooting)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-004",
-      "q": "What is the default subnet mask for a Class C private network like 192.168.1.0?",
-      "choices": [
-        "255.0.0.0",
-        "255.255.255.0",
-        "255.255.0.0",
-        "255.255.255.252"
-      ],
-      "answer": 1,
-      "explanation": "192.168.0.0/16 is private Class C space; the classic default mask is 255.255.255.0 (/24) giving 254 usable host addresses per subnet.",
-      "source": "CompTIA A+ 220-1101 objective 2.5 (IPv4 addressing)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-005",
-      "q": "Which tool should you use to crimp an RJ-45 plug onto a Cat6 cable?",
-      "choices": [
-        "Tone generator",
-        "Punch-down tool",
-        "Cable crimper",
-        "Loopback plug"
-      ],
-      "answer": 2,
-      "explanation": "A crimper terminates RJ-45 plugs. A punch-down tool seats wires into keystone jacks/patch panels, and a tone generator traces cables.",
-      "source": "CompTIA A+ 220-1101 objective 2.8 (network tools)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-006",
-      "q": "A user's phone will not charge with any cable. The port looks packed with lint. What is the safest fix?",
-      "choices": [
-        "Keep trying harder chargers",
-        "Power off and gently clean with a non-conductive pick or compressed air",
-        "Keep trying different cables and wall adapters until one finally works reliably",
-        "Scrape it with a metal pin"
-      ],
-      "answer": 1,
-      "explanation": "Lint in the port is common; power off and use a non-conductive tool or air. Metal tools can short pins, and liquid in the port risks damage.",
-      "source": "CompTIA A+ 220-1101 objective 1.4 (mobile device care)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-007",
-      "q": "Which Windows tool shows startup programs and lets you disable them for troubleshooting?",
-      "choices": [
-        "Device Manager hardware list",
-        "Disk Defragmenter",
-        "Task Manager Startup tab",
-        "Credential Manager"
-      ],
-      "answer": 2,
-      "explanation": "Task Manager's Startup tab (and Autoruns for depth) controls startup items. MSConfig's startup control also opens Task Manager in modern Windows.",
-      "source": "CompTIA A+ 220-1102 objective 1.4 (Windows tools)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-008",
-      "q": "What does an uninterruptible power supply (UPS) provide that a surge protector does not?",
-      "choices": [
-        "Cleaner sine-wave power for sensitive equipment only",
-        "More outlets",
-        "Battery backup power during an outage",
-        "Surge suppression"
-      ],
-      "answer": 2,
-      "explanation": "A UPS keeps equipment running on battery during brownouts/outages so work can be saved and systems shut down cleanly; a surge protector only clamps voltage spikes.",
-      "source": "CompTIA A+ 220-1101 objective 4.1 (power protection)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-009",
-      "q": "Which RAID level mirrors two drives exactly?",
-      "choices": [
-        "RAID 5",
-        "RAID 0",
-        "RAID 1",
-        "JBOD"
-      ],
-      "answer": 2,
-      "explanation": "RAID 1 mirrors data across two drives; either drive can fail without data loss. RAID 0 stripes without redundancy.",
-      "source": "CompTIA A+ 220-1101 objective 1.3 (RAID)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-010",
-      "q": "A PC boots but the time and date reset after every power-off. What is the likely cause?",
-      "choices": [
-        "Failing BIOS firmware chip",
-        "Failing CMOS battery",
-        "Outdated drivers",
-        "Bad RAM"
-      ],
-      "answer": 1,
-      "explanation": "The coin-cell CMOS battery keeps the real-time clock and firmware settings when the PC is off; a dead battery resets time and settings.",
-      "source": "CompTIA A+ 220-1101 objective 5.2 (BIOS/UEFI troubleshooting)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-011",
-      "q": "Which Wi-Fi standard introduced 6 GHz operation with WPA3-only security?",
-      "choices": [
-        "802.11g",
-        "802.11ax (Wi-Fi 6E)",
-        "802.11n (Wi-Fi 4)",
-        "802.11ac (Wi-Fi 5) wave 2"
-      ],
-      "answer": 1,
-      "explanation": "Wi-Fi 6E extends 802.11ax into the 6 GHz band, and 6 GHz operation requires WPA3/OWE security.",
-      "source": "CompTIA A+ 220-1101 objective 2.3 (wireless standards)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-012",
-      "q": "Which command shows the full path packets take to a remote host on Windows?",
-      "choices": [
-        "ipconfig",
-        "tracert",
-        "netstat -a",
-        "ping"
-      ],
-      "answer": 1,
-      "explanation": "tracert (traceroute) lists each hop. ping tests reachability, ipconfig shows local configuration, netstat shows local connections.",
-      "source": "CompTIA A+ 220-1102 objective 1.5 (network commands)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-013",
-      "q": "What is the purpose of ESD wrist straps and mats?",
-      "choices": [
-        "Measure power draw",
-        "Keep tools from rolling away",
-        "Improve grip and comfort so technicians can handle small components more safely",
-        "Equalize charge between the technician and components to prevent static damage"
-      ],
-      "answer": 3,
-      "explanation": "Anti-static straps and mats bond the tech and the workpiece to a common ground so electrostatic discharge cannot damage components.",
-      "source": "CompTIA A+ 220-1102 objective 4.3 (ESD safety)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-014",
-      "q": "A laptop screen is very dim but you can faintly see the desktop under a flashlight. What most likely failed?",
-      "choices": [
-        "The backlight or its inverter",
-        "The video cable to the webcam",
-        "The GPU",
-        "The LCD panel matrix"
-      ],
-      "answer": 0,
-      "explanation": "A faint image means the panel works but the backlight (or inverter on older CCFL models) failed, so no light passes through the LCD.",
-      "source": "CompTIA A+ 220-1101 objective 5.3 (display troubleshooting)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-015",
-      "q": "Which file system supports permissions, encryption (EFS) and volumes over 32 GB natively in Windows?",
-      "choices": [
-        "ext4",
-        "exFAT",
-        "FAT32",
-        "NTFS"
-      ],
-      "answer": 3,
-      "explanation": "NTFS is the Windows-native file system with ACL permissions, EFS encryption, journaling and large volumes. exFAT/FAT32 lack ACLs; ext4 is Linux.",
-      "source": "CompTIA A+ 220-1102 objective 1.7 (file systems)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-016",
-      "q": "What does PXE allow a machine to do?",
-      "choices": [
-        "Boot from a hidden recovery partition automatically",
-        "Boot an operating system over the network",
-        "Charge over USB-C",
-        "Print without drivers"
-      ],
-      "answer": 1,
-      "explanation": "Preboot Execution Environment boots from a network server image (with DHCP and TFTP/HTTP), used for imaging and diskless clients.",
-      "source": "CompTIA A+ 220-1101 objective 2.2 (boot options)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-017",
-      "q": "Which of these is a valid private IPv4 address?",
-      "choices": [
-        "172.20.5.9",
-        "8.8.8.8",
-        "169.254.1.5",
-        "192.161.3.3"
-      ],
-      "answer": 0,
-      "explanation": "Private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. 169.254.x.x is link-local (APIPA); 8.8.8.8 is public.",
-      "source": "CompTIA A+ 220-1101 objective 2.5 (private IP ranges)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-018",
-      "q": "A workstation got an APIPA address 169.254.42.10. What does that tell you?",
-      "choices": [
-        "The DNS server is unreachable from the network",
-        "It could not reach a DHCP server",
-        "IPv6 is disabled",
-        "It has a static IP"
-      ],
-      "answer": 1,
-      "explanation": "Windows self-assigns 169.254.0.0/16 link-local addresses when DHCP fails, so check the cable, VLAN, DHCP scope and relay.",
-      "source": "CompTIA A+ 220-1101 objective 2.5 (APIPA)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-019",
-      "q": "Which connector carries both DisplayPort alt-mode video and power delivery on modern laptops?",
-      "choices": [
-        "USB-A",
-        "Micro-USB",
-        "Lightning",
-        "USB-C"
-      ],
-      "answer": 3,
-      "explanation": "USB-C supports DisplayPort/Thunderbolt alt modes plus USB Power Delivery, enabling one-cable docks.",
-      "source": "CompTIA A+ 220-1101 objective 1.4 (USB standards)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-020",
-      "q": "Before opening a PC case, what is the correct first safety step?",
-      "choices": [
-        "Power off and unplug the machine",
-        "Remove the CMOS battery",
-        "Wear rubber gloves",
-        "Ground the workbench with an antistatic mat"
-      ],
-      "answer": 0,
-      "explanation": "Always power down and unplug before internal work, then use ESD protection. Gloves and pipe grounding are not the standard practice.",
-      "source": "CompTIA A+ 220-1102 objective 4.3 (electrical safety)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-021",
-      "q": "Which Windows feature provides full-disk encryption tied to the TPM on Pro editions?",
-      "choices": [
-        "Windows Hello",
-        "Secure Boot",
-        "BitLocker",
-        "EFS"
-      ],
-      "answer": 2,
-      "explanation": "BitLocker encrypts whole volumes and can bind keys to the TPM. EFS encrypts individual files; Secure Boot verifies bootloaders.",
-      "source": "CompTIA A+ 220-1102 objective 2.3 (Windows security features)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-022",
-      "q": "A printer is shared from a Windows PC but other users cannot print to it. The print queue shows jobs stuck. What service should you restart first?",
-      "choices": [
-        "Server",
-        "DHCP Client",
-        "Print Spooler",
-        "Windows Update"
-      ],
-      "answer": 2,
-      "explanation": "The Print Spooler queues and dispatches jobs; restarting it (and clearing stuck jobs) is the first fix for a frozen queue.",
-      "source": "CompTIA A+ 220-1102 objective 4.2 (printer service troubleshooting)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-023",
-      "q": "What does 'dual-channel' memory require to activate?",
-      "choices": [
-        "A 64-bit CPU only",
-        "Any two modules of the same capacity installed in any two slots",
-        "ECC memory",
-        "Two identical modules in the correct paired slots"
-      ],
-      "answer": 3,
-      "explanation": "Dual-channel needs matching modules installed in the paired DIMM slots per the motherboard manual, roughly doubling memory bandwidth.",
-      "source": "CompTIA A+ 220-1101 objective 1.2 (memory installation)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-024",
-      "q": "Which macOS/Linux command sets file permissions so only the owner can read and write a file?",
-      "choices": [
-        "chgrp wheel file",
-        "umask 777",
-        "chmod 600 file",
-        "chown root file"
-      ],
-      "answer": 2,
-      "explanation": "chmod 600 grants read+write to the owner only. chown changes ownership; chgrp changes the group; umask sets default masks.",
-      "source": "CompTIA A+ 220-1102 objective 1.9 (file permissions)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-025",
-      "q": "A desktop powers on for one second then turns off, repeatedly. All cables are seated. Which component should you suspect first?",
-      "choices": [
-        "RAM modules or board",
-        "Keyboard",
-        "Power supply (PSU)",
-        "Case fan"
-      ],
-      "answer": 2,
-      "explanation": "Immediate power cycling with seated cables classically points to a failing PSU or a short; testing with a known-good PSU confirms it.",
-      "source": "CompTIA A+ 220-1101 objective 5.2 (power troubleshooting)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-026",
-      "q": "Which protocol and port does secure web browsing use?",
-      "choices": [
-        "HTTP on port 8080 with TLS",
-        "HTTPS on 443",
-        "SSH on 22",
-        "FTP on 21"
-      ],
-      "answer": 1,
-      "explanation": "HTTPS is HTTP over TLS on TCP 443. Port 80 is plain HTTP, 21 is FTP control, 22 is SSH.",
-      "source": "CompTIA A+ 220-1101 objective 2.1 (ports and protocols)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-027",
-      "q": "What is virtualization's main benefit on a workstation?",
-      "choices": [
-        "Doubling CPU speed",
-        "Running multiple isolated operating systems on one machine",
-        "Better graphics performance through GPU sharing across applications and users, with no other meaningful benefit",
-        "Bypassing licensing"
-      ],
-      "answer": 1,
-      "explanation": "A hypervisor runs multiple guest OSes in isolated VMs sharing the host hardware, useful for testing and legacy apps.",
-      "source": "CompTIA A+ 220-1102 objective 1.8 (virtualization)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-028",
-      "q": "Which wireless encryption should you avoid entirely on a home router today?",
-      "choices": [
-        "WPA2 with a long passphrase",
-        "WPA3",
-        "WEP",
-        "WPA2-AES"
-      ],
-      "answer": 2,
-      "explanation": "WEP is trivially broken (weak RC4 keys) and must not be used; WPA2-AES or WPA3 are the acceptable choices.",
-      "source": "CompTIA A+ 220-1102 objective 2.4 (wireless security settings)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-029",
-      "q": "A user reports the BSOD with stop code CRITICAL_PROCESS_DIED after a new driver install. Best first recovery step?",
-      "choices": [
-        "Boot into Safe Mode and roll back the driver",
-        "Run Disk Cleanup",
-        "Reinstall Windows",
-        "Reinstall Windows from scratch immediately to guarantee a clean system"
-      ],
-      "answer": 0,
-      "explanation": "A driver change right before BSODs points at that driver. Safe Mode loads minimal drivers so you can roll back or uninstall it.",
-      "source": "CompTIA A+ 220-1102 objective 1.3 (BSOD troubleshooting)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-030",
-      "q": "What is the function of a heatsink's thermal paste?",
-      "choices": [
-        "Insulate electrically",
-        "Fill microscopic gaps to improve heat transfer from CPU to heatsink",
-        "Glue the heatsink permanently to the CPU so it cannot vibrate loose under load",
-        "Cool the air in the case"
-      ],
-      "answer": 1,
-      "explanation": "Thermal compound fills surface imperfections so heat moves efficiently from the heatspreader into the heatsink.",
-      "source": "CompTIA A+ 220-1101 objective 1.2 (cooling)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-031",
-      "q": "Which connector is commonly used by a GPU for power?",
-      "choices": [
-        "PCIe 6/8-pin (or 12VHPWR)",
-        "ATX 24-pin",
-        "Molex 4-pin peripheral connector",
-        "SATA power"
-      ],
-      "answer": 0,
-      "explanation": "Dedicated GPUs draw auxiliary power through PCIe 6/8-pin or newer 12VHPWR/12V-2x6 connectors; the 24-pin feeds the motherboard.",
-      "source": "CompTIA A+ 220-1101 objective 1.2 (power connectors)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-032",
-      "q": "Which setting in UEFI/BIOS helps prevent bootkit malware from loading?",
-      "choices": [
-        "Secure Boot",
-        "CSM (legacy mode)",
-        "Wake on LAN",
-        "Fast Boot"
-      ],
-      "answer": 0,
-      "explanation": "Secure Boot only loads bootloaders signed by trusted keys, blocking bootkits. CSM/legacy mode weakens this.",
-      "source": "CompTIA A+ 220-1102 objective 2.3 (firmware security)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-033",
-      "q": "A remote user needs the fastest help viewing your instructions on screen. What tool is built into Windows for this?",
-      "choices": [
-        "BitLocker To Go",
-        "Quick Assist",
-        "Hyper-V",
-        "Task Scheduler"
-      ],
-      "answer": 1,
-      "explanation": "Quick Assist is the built-in Windows remote assistance app for viewing/controlling another PC over the internet.",
-      "source": "CompTIA A+ 220-1102 objective 1.4 (remote tools)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-034",
-      "q": "Which cable type is immune to electromagnetic interference and used for long runs between buildings?",
-      "choices": [
-        "Single-mode fiber",
-        "Cat5e STP",
-        "Cat6 UTP",
-        "Coaxial RG-6 cable with shielding"
-      ],
-      "answer": 0,
-      "explanation": "Fiber uses light, so EMI does not affect it, and single-mode carries kilometers between buildings.",
-      "source": "CompTIA A+ 220-1101 objective 2.4 (cable types)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-035",
-      "q": "What does the 'pinning' of a CPU package to the socket (LGA) mean for installation?",
-      "choices": [
-        "Solder the CPU in",
-        "Pins are on the CPU; drop it straight down and press firmly until it clicks into place",
-        "Pins are in the socket; align the notches and lower the load plate without force",
-        "Thermal paste locks the CPU"
-      ],
-      "answer": 2,
-      "explanation": "LGA sockets hold the pins; the CPU has pads. Align the notches/arrow, place it gently and close the load plate. Force bends socket pins.",
-      "source": "CompTIA A+ 220-1101 objective 1.2 (CPU installation)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-036",
-      "q": "Which tool verifies a network outlet is wired correctly (all pairs, no split/miss-wire)?",
-      "choices": [
-        "Multimeter",
-        "Crimper",
-        "Cable tester",
-        "Spectrum analyzer"
-      ],
-      "answer": 2,
-      "explanation": "A cable tester checks continuity and pair mapping end to end. A multimeter measures voltage/continuity of single conductors, not pair order.",
-      "source": "CompTIA A+ 220-1101 objective 2.8 (network tools)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-037",
-      "q": "In Windows, which utility repairs corrupted system files from the component store?",
-      "choices": [
-        "chkdsk /f",
-        "ipconfig /flushdns",
-        "sfc /scannow",
-        "format c:"
-      ],
-      "answer": 2,
-      "explanation": "System File Checker (sfc /scannow) verifies and repairs protected system files, often after DISM restores the component store.",
-      "source": "CompTIA A+ 220-1102 objective 1.3 (system repair commands)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-038",
-      "q": "Which mobile feature lets a phone share its cellular data connection over Wi-Fi?",
-      "choices": [
-        "Bluetooth pairing mode",
-        "NFC pairing",
-        "Airplane mode",
-        "Hotspot (tethering)"
-      ],
-      "answer": 3,
-      "explanation": "A mobile hotspot shares the phone's cellular data to other devices over Wi-Fi (or USB/Bluetooth tethering).",
-      "source": "CompTIA A+ 220-1101 objective 1.4 (mobile connectivity)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-039",
-      "q": "What is the best description of a 'driver'?",
-      "choices": [
-        "A firmware backup",
-        "Software that lets the OS communicate with a hardware device",
-        "A type of USB port",
-        "Firmware permanently stored on the device's own flash memory chip"
-      ],
-      "answer": 1,
-      "explanation": "Drivers translate OS calls into device-specific commands; missing or wrong drivers cause devices to malfunction or vanish.",
-      "source": "CompTIA A+ 220-1102 objective 1.3 (drivers)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-040",
-      "q": "When upgrading a laptop from an HDD to an SSD without reinstalling, what is the standard approach?",
-      "choices": [
-        "Move the pagefile only",
-        "Use RAID 1 inside the laptop",
-        "Copy the user folders to an external drive, then reinstall the applications manually",
-        "Clone the disk with imaging software, then swap the drives"
-      ],
-      "answer": 3,
-      "explanation": "Disk cloning (via an enclosure or imaging tool) copies the whole drive so the SSD boots identically after the swap.",
-      "source": "CompTIA A+ 220-1101 objective 1.2 (storage upgrade)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-041",
-      "q": "A laptop screen shows a very dim image that is barely visible with a flashlight held to it. The external monitor output is fine. What is the most likely failed part?",
-      "choices": [
-        "The LCD panel matrix itself",
-        "The backlight or its inverter/LED driver circuit",
-        "A loose video cable between the motherboard and panel",
-        "The GPU"
-      ],
-      "answer": 1,
-      "explanation": "A dim image visible under strong light means the panel still draws pixels; the backlight (or its driver) has failed. External video working rules out the GPU.",
-      "source": "CompTIA A+ 220-1101 objective 5.2 (display troubleshooting)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-042",
-      "q": "Which connector provides both DisplayPort video and up to 100 W charging over a single cable on modern laptops?",
-      "choices": [
-        "USB-C with DisplayPort Alt Mode and USB Power Delivery",
-        "Micro HDMI",
-        "USB-C with Thunderbolt disabled and charging-only support",
-        "USB-A 3.2 Gen 2"
-      ],
-      "answer": 0,
-      "explanation": "USB-C carries DisplayPort Alt Mode for video and USB PD for charging up to 100 W (240 W with PD 3.1 EPR). USB-A carries no native video.",
-      "source": "USB-IF USB-C and USB Power Delivery specifications; A+ 220-1101 objective 1.2",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-043",
-      "q": "A user reports their phone battery drains in two hours after a recent app install spree. What is the best first troubleshooting step?",
-      "choices": [
-        "Flash a custom ROM",
-        "Replace the battery immediately, since sudden drain always means cell failure",
-        "Check battery usage stats to find the offending app",
-        "Replace the battery"
-      ],
-      "answer": 2,
-      "explanation": "Battery usage statistics directly show which app drains power, so you can uninstall or restrict it. Drastic steps come only after identifying the cause.",
-      "source": "CompTIA A+ 220-1102 objective 1.4 (mobile OS troubleshooting)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-044",
-      "q": "Which RAID level stripes data across disks without redundancy and offers the best write performance but no fault tolerance?",
-      "choices": [
-        "RAID 5",
-        "RAID 10",
-        "RAID 0",
-        "RAID 1"
-      ],
-      "answer": 2,
-      "explanation": "RAID 0 stripes without parity or mirroring: fastest, but one disk failure loses everything.",
-      "source": "CompTIA A+ 220-1101 objective 3.4 (RAID types)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-045",
-      "q": "A PC repeatedly shuts down under load after a new graphics card was installed. Temperatures are normal. What is the most probable cause?",
-      "choices": [
-        "The PSU cannot supply enough wattage for the new card",
-        "The motherboard VRM is electrically incompatible with the new card",
-        "The SATA cable is loose",
-        "The RAM is incompatible"
-      ],
-      "answer": 0,
-      "explanation": "A GPU raises power draw sharply; an undersized PSU trips its protection under load. Normal temperatures rule out overheating.",
-      "source": "CompTIA A+ 220-1101 objective 5.1 (power issues)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-046",
-      "q": "Which Windows tool checks and repairs protected system files from an elevated prompt?",
-      "choices": [
-        "diskpart",
-        "chkdsk /f",
-        "sfc /scannow",
-        "gpupdate /force"
-      ],
-      "answer": 2,
-      "explanation": "System File Checker (sfc /scannow) verifies and restores protected Windows system files. chkdsk fixes the filesystem, not system files.",
-      "source": "Microsoft documentation; A+ 220-1102 objective 1.7",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-047",
-      "q": "A printer produces blank pages even with a new toner cartridge installed and all seals removed. It is a laser printer. What is a likely cause?",
-      "choices": [
-        "An empty waste toner container blocking the paper path",
-        "An empty paper tray",
-        "The wrong paper size setting",
-        "A failed laser scanner or imaging drum"
-      ],
-      "answer": 3,
-      "explanation": "Blank output with good toner points to the imaging components (drum/laser scanner). Spooler issues cause stuck jobs, not blank pages from a working engine.",
-      "source": "CompTIA A+ 220-1101 objective 5.4 (printer troubleshooting)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-048",
-      "q": "Which wireless standard operates only in the 6 GHz band?",
-      "choices": [
-        "Bluetooth 5.3",
-        "Wi-Fi 6E",
-        "Wi-Fi 5",
-        "Wi-Fi 4"
-      ],
-      "answer": 1,
-      "explanation": "Wi-Fi 6E extends 802.11ax into the 6 GHz band. Wi-Fi 5 is 5 GHz only; Bluetooth uses 2.4 GHz.",
-      "source": "IEEE 802.11ax / Wi-Fi Alliance; A+ 220-1101 objective 2.4",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-049",
-      "q": "What does a solid amber motherboard debug LED labeled DRAM indicate on a failed boot?",
-      "choices": [
-        "The BIOS battery is dead",
-        "The CPU is overheating",
-        "The CPU is overheating under sustained memory load and traffic",
-        "The board detected a memory initialization problem"
-      ],
-      "answer": 3,
-      "explanation": "Vendor debug LEDs mark the subsystem that failed POST; DRAM means memory training/init failed, so reseat or test modules.",
-      "source": "Typical motherboard vendor documentation; A+ 220-1101 objective 5.2",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-050",
-      "q": "Which command displays the Windows IP configuration including DNS servers and DHCP lease?",
-      "choices": [
-        "ipconfig /all",
-        "tracert",
-        "ping -t",
-        "netstat -an | findstr TCP"
-      ],
-      "answer": 0,
-      "explanation": "ipconfig /all lists addresses, gateway, DNS servers and DHCP lease details. netstat shows connections, not interface config.",
-      "source": "Microsoft documentation; A+ 220-1102 objective 1.8",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-051",
-      "q": "A desktop powers on, fans spin, but there is no display and no beeps. You already reseated RAM and GPU. What is a reasonable next step?",
-      "choices": [
-        "Clear CMOS to reset firmware settings to defaults",
-        "Replace the monitor",
-        "Reseat the graphics card and try a known-good monitor cable",
-        "Convert the drive to GPT"
-      ],
-      "answer": 0,
-      "explanation": "Corrupted firmware settings can block POST; clearing CMOS is cheap and non-destructive before board-level swaps. The monitor is already ruled less likely by no beeps.",
-      "source": "CompTIA A+ 220-1101 objective 5.2 (no-POST troubleshooting)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-052",
-      "q": "Which storage form factor connects directly to PCIe lanes without a cable and is common in modern laptops?",
-      "choices": [
-        "M.2 NVMe",
-        "IDE/PATA",
-        "2.5-inch SATA",
-        "mSATA"
-      ],
-      "answer": 0,
-      "explanation": "M.2 NVMe SSDs plug into a slot wired to PCIe lanes. 2.5-inch SATA drives need data and power cables; PATA is legacy parallel.",
-      "source": "CompTIA A+ 220-1101 objective 3.3 (storage)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-053",
-      "q": "A user cannot reach any websites, but pinging 8.8.8.8 works. What is the most likely fault?",
-      "choices": [
-        "The default gateway is wrong",
-        "The NIC driver is corrupted",
-        "DNS resolution is failing",
-        "The DHCP server is down"
-      ],
-      "answer": 2,
-      "explanation": "Reaching a public IP but not names means DNS is broken; gateway/NIC/DHCP faults would block the ping too.",
-      "source": "CompTIA A+ 220-1102 objective 1.8 (network troubleshooting)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-054",
-      "q": "What is the primary benefit of ECC memory in a workstation?",
-      "choices": [
-        "It doubles effective memory bandwidth for gaming workloads",
-        "It allows mixing DDR4 and DDR5",
-        "It detects and corrects single-bit memory errors",
-        "It doubles memory bandwidth"
-      ],
-      "answer": 2,
-      "explanation": "ECC adds check bits to detect and correct single-bit errors, protecting data integrity. It does not change bandwidth or generation compatibility.",
-      "source": "JEDEC / vendor documentation; A+ 220-1101 objective 3.2",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-055",
-      "q": "Which tool creates a bootable Windows installer USB from an ISO using official Microsoft means?",
-      "choices": [
-        "Disk Management console",
-        "Media Creation Tool",
-        "System Restore",
-        "Disk Management"
-      ],
-      "answer": 1,
-      "explanation": "Microsoft's Media Creation Tool downloads Windows and writes a bootable USB. The others do not author installation media.",
-      "source": "Microsoft documentation; A+ 220-1102 objective 1.5",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-056",
-      "q": "A thermal printer used for receipts fades quickly on one side of the paper. What is the likely cause?",
-      "choices": [
-        "Low toner",
-        "Wrong ribbon",
-        "Low-quality paper that reacts poorly to heat",
-        "A dirty or damaged print head element row"
-      ],
-      "answer": 3,
-      "explanation": "Thermal heads have heating elements across the width; dirt or dead elements fade a stripe. Thermal printers use no toner, ink, or ribbon.",
-      "source": "CompTIA A+ 220-1101 objective 5.4",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-057",
-      "q": "Which BIOS/UEFI setting must usually be enabled to run hardware virtual machines efficiently?",
-      "choices": [
-        "Secure Boot with TPM 2.0 attestation",
-        "Secure Boot",
-        "Intel VT-x or AMD-V virtualization",
-        "Fast Boot"
-      ],
-      "answer": 2,
-      "explanation": "Hypervisors need the CPU virtualization extensions (VT-x/AMD-V) enabled in firmware. Secure Boot and Fast Boot are unrelated.",
-      "source": "CompTIA A+ 220-1102 objective 1.9 (virtualization)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-058",
-      "q": "A user's mouse and keyboard freeze only when a USB hub is under load from an external drive. What is the best fix?",
-      "choices": [
-        "Disable USB in BIOS",
-        "Move to PS/2 adapters",
-        "Use a powered USB hub",
-        "Replace the keyboard switch"
-      ],
-      "answer": 2,
-      "explanation": "Bus-powered hubs share limited 5 V budget; storage spikes starve other devices. A powered hub supplies its own current.",
-      "source": "USB-IF power specs; A+ 220-1101 objective 5.2",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-059",
-      "q": "Which file system is required for Windows features like BitLocker, EFS and permissions on the system drive?",
-      "choices": [
-        "exFAT",
-        "NTFS",
-        "ext4",
-        "FAT32"
-      ],
-      "answer": 1,
-      "explanation": "BitLocker, EFS and ACL permissions are NTFS features. FAT32/exFAT lack them; ext4 is a Linux filesystem.",
-      "source": "Microsoft documentation; A+ 220-1102 objective 1.3",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-060",
-      "q": "After replacing a laptop keyboard, several keys type the wrong characters. The layout in Windows matches the physical keyboard. What should you check first?",
-      "choices": [
-        "The GPU driver",
-        "The Num Lock state",
-        "That the keyboard backlight fuse has not blown during reassembly",
-        "That the keyboard ribbon cable is fully seated"
-      ],
-      "answer": 3,
-      "explanation": "A partly seated ribbon maps matrix lines incorrectly, producing wrong characters. Regional formats and Num Lock would not scramble specific keys this way.",
-      "source": "CompTIA A+ 220-1101 objective 1.4 (laptop hardware)",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-061",
-      "q": "A desktop PC powers on but shows no display and emits a repeating beep pattern. What does this indicate?",
-      "choices": [
-        "A Windows update",
-        "A POST hardware fault identified by the beep code",
-        "An overheating monitor",
-        "A full hard drive"
-      ],
-      "answer": 0,
-      "explanation": "Beep codes are BIOS/UEFI power-on self-test error signals; the pattern identifies the failing component, often RAM or GPU.",
-      "source": "CompTIA A+ 220-1101 objective 3.5; vendor POST documentation"
-    },
-    {
-      "id": "ap-062",
-      "q": "Which connector type is used by most modern NVMe SSDs installed directly on the motherboard?",
-      "choices": [
-        "SATA III",
-        "M.2",
-        "IDE",
-        "eSATA"
-      ],
-      "answer": 1,
-      "explanation": "M.2 is the compact motherboard slot carrying PCIe lanes for NVMe SSDs; SATA is a separate cabled interface.",
-      "source": "CompTIA A+ 220-1101 objective 3.2"
-    },
-    {
-      "id": "ap-063",
-      "q": "A user reports their laptop battery swells and lifts the trackpad. What should you do?",
-      "choices": [
-        "Charge it fully",
-        "Keep using it carefully on a desk while monitoring the swelling each week for changes",
-        "Stop using it, power down and replace the battery per safety procedures",
-        "Put it in the freezer"
-      ],
-      "answer": 2,
-      "explanation": "Swollen lithium batteries are a fire risk; stop using the device, handle carefully and replace the battery through proper disposal channels.",
-      "source": "CompTIA A+ 220-1101 objective 5.1; manufacturer battery safety guidance"
-    },
-    {
-      "id": "ap-064",
-      "q": "Which Windows tool reverts system files and settings to an earlier state without affecting personal files?",
-      "choices": [
-        "Disk Defragmenter",
-        "System Restore",
-        "Task Manager",
-        "msconfig"
-      ],
-      "answer": 3,
-      "explanation": "System Restore rolls system files, drivers and registry back to a restore point; personal documents are untouched.",
-      "source": "CompTIA A+ 220-1102 objective 1.5; Microsoft documentation"
-    },
-    {
-      "id": "ap-065",
-      "q": "What is the purpose of PXE boot?",
-      "choices": [
-        "Encrypting the disk",
-        "Booting a computer from an image served over the network",
-        "Increasing CPU speed",
-        "Charging the battery"
-      ],
-      "answer": 0,
-      "explanation": "Preboot Execution Environment lets a machine load an OS image from a network server, used for mass deployment.",
-      "source": "CompTIA A+ 220-1101 objective 3.4"
-    },
-    {
-      "id": "ap-066",
-      "q": "A printer produces faded prints even with a new toner cartridge installed. What is a likely cause in a laser printer?",
-      "choices": [
-        "The USB cable",
-        "A dirty or failing drum unit or transfer roller",
-        "A nearly empty waste toner container causing overflow",
-        "The keyboard layout"
-      ],
-      "answer": 1,
-      "explanation": "Faded output after toner replacement points to the imaging components: drum, transfer roller or fuser wear.",
-      "source": "CompTIA A+ 220-1101 objective 4.6"
-    },
-    {
-      "id": "ap-067",
-      "q": "Which RAID level provides striping with parity and survives a single disk failure using at least three disks?",
-      "choices": [
-        "RAID 0",
-        "RAID 1",
-        "RAID 5",
-        "JBOD"
-      ],
-      "answer": 2,
-      "explanation": "RAID 5 stripes data with distributed parity across three or more disks and tolerates one disk loss; RAID 0 has no redundancy.",
-      "source": "CompTIA A+ 220-1101 objective 3.3"
-    },
-    {
-      "id": "ap-068",
-      "q": "Which command renews a Windows machine's DHCP lease?",
-      "choices": [
-        "ipconfig /flushdns",
-        "ipconfig /renew",
-        "ping -t",
-        "tracert"
-      ],
-      "answer": 3,
-      "explanation": "ipconfig /renew requests a fresh lease from the DHCP server; /flushdns clears the resolver cache.",
-      "source": "CompTIA A+ 220-1102 objective 1.8; Microsoft documentation"
-    },
-    {
-      "id": "ap-069",
-      "q": "What does ESD stand for, and why does it matter when handling components?",
-      "choices": [
-        "Extra system drive; speeds up the PC",
-        "Electrostatic discharge; static can destroy sensitive circuits",
-        "Ethernet signal delay; slows networks",
-        "Enhanced screen display; improves video"
-      ],
-      "answer": 0,
-      "explanation": "Electrostatic discharge can silently damage components; wrist straps, mats and proper handling are the controls.",
-      "source": "CompTIA A+ 220-1101 objective 5.1"
-    },
-    {
-      "id": "ap-070",
-      "q": "A smartphone touchscreen is unresponsive after a drop but the display still shows an image. Which component most likely failed?",
-      "choices": [
-        "The battery",
-        "The digitizer",
-        "The display panel",
-        "The speaker"
-      ],
-      "answer": 1,
-      "explanation": "The digitizer is the touch-sensitive layer; a drop can crack it while the LCD beneath keeps displaying.",
-      "source": "CompTIA A+ 220-1101 objective 1.4"
-    },
-    {
-      "id": "ap-071",
-      "q": "At which OSI layer do switches primarily operate when forwarding frames?",
-      "choices": [
-        "Layer 2, the data link layer, using MAC addresses for forwarding decisions",
-        "Layer 3, the network layer, using IP addresses and routing tables for forwarding decisions",
-        "Layer 1, the physical layer, regenerating signals without addressing",
-        "Layer 4, the transport layer, using port numbers for session control"
-      ],
-      "answer": 0,
-      "explanation": "Switches forward frames by MAC address at layer 2; routers work at layer 3 with IP addresses, and hubs simply repeat signals at layer 1.",
-      "source": "CompTIA A+ 220-1101 objectives - networking",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-072",
-      "q": "How many usable host addresses does a /24 IPv4 subnet provide?",
-      "choices": [
-        "254 usable addresses out of 256 total, after removing network and broadcast",
-        "256 usable addresses, since every address in the range can be assigned to a host",
-        "255 usable addresses, removing only the broadcast address",
-        "128 usable addresses, half of the range reserved for the gateway"
-      ],
-      "answer": 0,
-      "explanation": "A /24 has 256 addresses; the first identifies the network and the last is the broadcast address, leaving 254 for hosts.",
-      "source": "CompTIA A+ 220-1101 objectives - networking",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-073",
-      "q": "A workstation self-assigns the address 169.254.10.25. What does this indicate?",
-      "choices": [
-        "The DHCP server could not be reached, so Windows applied an APIPA address",
-        "The DNS server assigned the address to the host for name resolution purposes",
-        "The NIC has a static address configured in the link-local range",
-        "The router successfully leased a public IPv4 address to the host"
-      ],
-      "answer": 0,
-      "explanation": "APIPA assigns 169.254.0.0/16 when DHCP fails; the machine can only talk to other link-local hosts, so DHCP connectivity must be investigated.",
-      "source": "CompTIA A+ 220-1101 objectives - network troubleshooting",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-074",
-      "q": "Which wireless standard is marketed as Wi-Fi 6 and operates in both 2.4 and 5 GHz bands?",
-      "choices": [
-        "802.11ax, adding OFDMA for better performance in dense environments",
-        "802.11ac, the earlier standard limited to the 5 GHz band only",
-        "802.11ac, the earlier mainstream standard limited to the 5 GHz band only",
-        "802.11g, the legacy 54 Mbps standard on the 2.4 GHz band"
-      ],
-      "answer": 0,
-      "explanation": "Wi-Fi 6 is 802.11ax; it runs on 2.4 and 5 GHz and improves efficiency in crowded networks. 802.11ac (Wi-Fi 5) is 5 GHz only.",
-      "source": "CompTIA A+ 220-1101 objectives - wireless networking",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-075",
-      "q": "What is the FIRST step of the CompTIA troubleshooting methodology?",
-      "choices": [
-        "Identify the problem by questioning the user and gathering information",
-        "Establish a theory of probable cause based on experience",
-        "Establish a theory of probable cause based on experience and the symptoms",
-        "Implement the solution and verify full system functionality"
-      ],
-      "answer": 0,
-      "explanation": "The methodology runs: identify the problem, establish a theory, test the theory, plan and implement the fix, verify functionality, document findings.",
-      "source": "CompTIA A+ 220-1101 objectives - troubleshooting methodology",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-076",
-      "q": "Which RAID level mirrors two disks so either can fail without data loss?",
-      "choices": [
-        "RAID 1, which duplicates all data onto a second disk with no striping",
-        "RAID 0, which stripes data across both disks for speed without redundancy",
-        "RAID 5, which stripes data with distributed parity across three or more disks",
-        "RAID 10, which combines mirroring and striping across at least four disks"
-      ],
-      "answer": 0,
-      "explanation": "RAID 1 mirrors the pair; either disk can fail and the array keeps running. RAID 0 has no redundancy, and RAID 5/10 need three and four disks respectively.",
-      "source": "CompTIA A+ 220-1101 objectives - storage",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-077",
-      "q": "A PC loses its date, time and BIOS settings every time it is unplugged. The most likely cause is...",
-      "choices": [
-        "A dead CMOS battery, which keeps the real-time clock and settings powered",
-        "A failing power supply unit delivering unstable voltage to the motherboard",
-        "A corrupted operating system overwriting the firmware configuration",
-        "A faulty RAM module corrupting the settings held in memory"
-      ],
-      "answer": 0,
-      "explanation": "The coin-cell CMOS battery preserves settings and the clock when mains power is removed; repeated resets to defaults after unplugging are the classic symptom.",
-      "source": "CompTIA A+ 220-1101 objectives - hardware troubleshooting",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-078",
-      "q": "Which connector type is used by modern NVMe solid-state drives mounted directly on the motherboard?",
-      "choices": [
-        "M.2, a small slot supporting NVMe drives over PCIe lanes",
-        "SATA III, a 6 Gbps port used by 2.5-inch drives and optical drives",
-        "PCIe x16, the full-length slot used primarily by graphics cards",
-        "IDE/PATA, the legacy 40-pin interface for older hard drives"
-      ],
-      "answer": 0,
-      "explanation": "M.2 slots accept compact NVMe SSDs communicating over PCIe, far faster than SATA; some M.2 drives still use the SATA protocol, so the keying matters.",
-      "source": "CompTIA A+ 220-1101 objectives - storage",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-079",
-      "q": "Which cable type is immune to electromagnetic interference and used for long-distance uplinks?",
-      "choices": [
-        "Fibre optic, which carries light pulses and is unaffected by EMI",
-        "Cat 6 twisted pair, whose foil shielding blocks most electromagnetic interference",
-        "Coaxial RG-6, which has a braided shield around the core",
-        "Cat 5e unshielded twisted pair, the common office standard"
-      ],
-      "answer": 0,
-      "explanation": "Fibre transmits light rather than electricity, so EMI cannot corrupt the signal and runs of hundreds of metres to kilometres are possible.",
-      "source": "CompTIA A+ 220-1101 objectives - cabling",
-      "sh": "ok"
-    },
-    {
-      "id": "ap-080",
-      "q": "A laser printer produces pages with repeating smudges at regular intervals. The most likely cause is...",
-      "choices": [
-        "A scratched or contaminated imaging drum, repeating its flaw every rotation",
-        "An empty toner cartridge running out of powder evenly across the printed pages",
-        "A driver setting that scales the document to the wrong paper size",
-        "Humidity in the paper tray curling the sheets before printing"
-      ],
-      "answer": 0,
-      "explanation": "Defects repeating at fixed intervals point to a rotating component - usually the drum or a roller; replacing the drum or the toner cartridge unit (which often contains it) fixes it.",
-      "source": "CompTIA A+ 220-1101 objectives - printer troubleshooting",
-      "sh": "ok"
-    }
-  ]
+ "category": "aplus",
+ "questions": [
+  {
+   "id": "ap-001",
+   "q": "A desktop fails POST with three long beeps and no display. The manual says this code means a memory error. What is the best first step?",
+   "choices": [
+    "Flash the BIOS",
+    "Replace the CPU",
+    "Reseat the RAM modules and retest",
+    "Replace the motherboard battery and clear CMOS, then retest"
+   ],
+   "answer": 2,
+   "explanation": "Beep codes pointing at memory call for reseating or testing RAM one stick at a time before replacing parts.",
+   "source": "CompTIA A+ 220-1101 objective 5.2 (POST beep codes)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-002",
+   "q": "Which connector type is used by most modern M.2 NVMe SSDs?",
+   "choices": [
+    "B key M.2 slot over SATA lanes only",
+    "SATA III",
+    "SAS-2",
+    "M key M.2 slot over PCIe lanes"
+   ],
+   "answer": 3,
+   "explanation": "NVMe drives use M.2 M-key slots carrying PCIe lanes, giving far higher throughput than SATA AHCI drives.",
+   "source": "CompTIA A+ 220-1101 objective 1.2 (storage interfaces)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-003",
+   "q": "A laser printer produces pages with repeating smudges down the page. Which component most likely needs replacement?",
+   "choices": [
+    "Fuser assembly",
+    "Toner cartridge",
+    "Transfer belt only",
+    "Pickup rollers"
+   ],
+   "answer": 0,
+   "explanation": "Repeating defects at a fixed interval usually come from a damaged roller surface; loose toner that smudges when rubbed points to a failing fuser that no longer bonds toner to paper.",
+   "source": "CompTIA A+ 220-1101 objective 4.3 (printer troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-004",
+   "q": "What is the default subnet mask for a Class C private network like 192.168.1.0?",
+   "choices": [
+    "255.0.0.0",
+    "255.255.255.0",
+    "255.255.0.0",
+    "255.255.255.252"
+   ],
+   "answer": 1,
+   "explanation": "192.168.0.0/16 is private Class C space; the classic default mask is 255.255.255.0 (/24) giving 254 usable host addresses per subnet.",
+   "source": "CompTIA A+ 220-1101 objective 2.5 (IPv4 addressing)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-005",
+   "q": "Which tool should you use to crimp an RJ-45 plug onto a Cat6 cable?",
+   "choices": [
+    "Tone generator",
+    "Punch-down tool",
+    "Cable crimper",
+    "Loopback plug"
+   ],
+   "answer": 2,
+   "explanation": "A crimper terminates RJ-45 plugs. A punch-down tool seats wires into keystone jacks/patch panels, and a tone generator traces cables.",
+   "source": "CompTIA A+ 220-1101 objective 2.8 (network tools)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-006",
+   "q": "A user's phone will not charge with any cable. The port looks packed with lint. What is the safest fix?",
+   "choices": [
+    "Keep trying harder chargers",
+    "Power off and gently clean with a non-conductive pick or compressed air",
+    "Keep trying different cables and wall adapters until one finally works reliably",
+    "Scrape it with a metal pin"
+   ],
+   "answer": 1,
+   "explanation": "Lint in the port is common; power off and use a non-conductive tool or air. Metal tools can short pins, and liquid in the port risks damage.",
+   "source": "CompTIA A+ 220-1101 objective 1.4 (mobile device care)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-007",
+   "q": "Which Windows tool shows startup programs and lets you disable them for troubleshooting?",
+   "choices": [
+    "Device Manager hardware list",
+    "Disk Defragmenter",
+    "Task Manager Startup tab",
+    "Credential Manager"
+   ],
+   "answer": 2,
+   "explanation": "Task Manager's Startup tab (and Autoruns for depth) controls startup items. MSConfig's startup control also opens Task Manager in modern Windows.",
+   "source": "CompTIA A+ 220-1102 objective 1.4 (Windows tools)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-008",
+   "q": "What does an uninterruptible power supply (UPS) provide that a surge protector does not?",
+   "choices": [
+    "Cleaner sine-wave power for sensitive equipment only",
+    "More outlets",
+    "Battery backup power during an outage",
+    "Surge suppression"
+   ],
+   "answer": 2,
+   "explanation": "A UPS keeps equipment running on battery during brownouts/outages so work can be saved and systems shut down cleanly; a surge protector only clamps voltage spikes.",
+   "source": "CompTIA A+ 220-1101 objective 4.1 (power protection)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-009",
+   "q": "Which RAID level mirrors two drives exactly?",
+   "choices": [
+    "RAID 5",
+    "RAID 0",
+    "RAID 1",
+    "JBOD"
+   ],
+   "answer": 2,
+   "explanation": "RAID 1 mirrors data across two drives; either drive can fail without data loss. RAID 0 stripes without redundancy.",
+   "source": "CompTIA A+ 220-1101 objective 1.3 (RAID)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-010",
+   "q": "A PC boots but the time and date reset after every power-off. What is the likely cause?",
+   "choices": [
+    "Failing BIOS firmware chip",
+    "Failing CMOS battery",
+    "Outdated drivers",
+    "Bad RAM"
+   ],
+   "answer": 1,
+   "explanation": "The coin-cell CMOS battery keeps the real-time clock and firmware settings when the PC is off; a dead battery resets time and settings.",
+   "source": "CompTIA A+ 220-1101 objective 5.2 (BIOS/UEFI troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-011",
+   "q": "Which Wi-Fi standard introduced 6 GHz operation with WPA3-only security?",
+   "choices": [
+    "802.11g",
+    "802.11ax (Wi-Fi 6E)",
+    "802.11n (Wi-Fi 4)",
+    "802.11ac (Wi-Fi 5) wave 2"
+   ],
+   "answer": 1,
+   "explanation": "Wi-Fi 6E extends 802.11ax into the 6 GHz band, and 6 GHz operation requires WPA3/OWE security.",
+   "source": "CompTIA A+ 220-1101 objective 2.3 (wireless standards)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-012",
+   "q": "Which command shows the full path packets take to a remote host on Windows?",
+   "choices": [
+    "ipconfig",
+    "tracert",
+    "netstat -a",
+    "ping"
+   ],
+   "answer": 1,
+   "explanation": "tracert (traceroute) lists each hop. ping tests reachability, ipconfig shows local configuration, netstat shows local connections.",
+   "source": "CompTIA A+ 220-1102 objective 1.5 (network commands)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-013",
+   "q": "What is the purpose of ESD wrist straps and mats?",
+   "choices": [
+    "Measure power draw",
+    "Keep tools from rolling away",
+    "Improve grip and comfort so technicians can handle small components more safely",
+    "Equalize charge between the technician and components to prevent static damage"
+   ],
+   "answer": 3,
+   "explanation": "Anti-static straps and mats bond the tech and the workpiece to a common ground so electrostatic discharge cannot damage components.",
+   "source": "CompTIA A+ 220-1102 objective 4.3 (ESD safety)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-014",
+   "q": "A laptop screen is very dim but you can faintly see the desktop under a flashlight. What most likely failed?",
+   "choices": [
+    "The backlight or its inverter",
+    "The video cable to the webcam",
+    "The GPU",
+    "The LCD panel matrix"
+   ],
+   "answer": 0,
+   "explanation": "A faint image means the panel works but the backlight (or inverter on older CCFL models) failed, so no light passes through the LCD.",
+   "source": "CompTIA A+ 220-1101 objective 5.3 (display troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-015",
+   "q": "Which file system supports permissions, encryption (EFS) and volumes over 32 GB natively in Windows?",
+   "choices": [
+    "ext4",
+    "exFAT",
+    "FAT32",
+    "NTFS"
+   ],
+   "answer": 3,
+   "explanation": "NTFS is the Windows-native file system with ACL permissions, EFS encryption, journaling and large volumes. exFAT/FAT32 lack ACLs; ext4 is Linux.",
+   "source": "CompTIA A+ 220-1102 objective 1.7 (file systems)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-016",
+   "q": "What does PXE allow a machine to do?",
+   "choices": [
+    "Boot from a hidden recovery partition automatically",
+    "Boot an operating system over the network",
+    "Charge over USB-C",
+    "Print without drivers"
+   ],
+   "answer": 1,
+   "explanation": "Preboot Execution Environment boots from a network server image (with DHCP and TFTP/HTTP), used for imaging and diskless clients.",
+   "source": "CompTIA A+ 220-1101 objective 2.2 (boot options)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-017",
+   "q": "Which of these is a valid private IPv4 address?",
+   "choices": [
+    "172.20.5.9",
+    "8.8.8.8",
+    "169.254.1.5",
+    "192.161.3.3"
+   ],
+   "answer": 0,
+   "explanation": "Private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. 169.254.x.x is link-local (APIPA); 8.8.8.8 is public.",
+   "source": "CompTIA A+ 220-1101 objective 2.5 (private IP ranges)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-018",
+   "q": "A workstation got an APIPA address 169.254.42.10. What does that tell you?",
+   "choices": [
+    "The DNS server is unreachable from the network",
+    "It could not reach a DHCP server",
+    "IPv6 is disabled",
+    "It has a static IP"
+   ],
+   "answer": 1,
+   "explanation": "Windows self-assigns 169.254.0.0/16 link-local addresses when DHCP fails, so check the cable, VLAN, DHCP scope and relay.",
+   "source": "CompTIA A+ 220-1101 objective 2.5 (APIPA)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-019",
+   "q": "Which connector carries both DisplayPort alt-mode video and power delivery on modern laptops?",
+   "choices": [
+    "USB-A",
+    "Micro-USB",
+    "Lightning",
+    "USB-C"
+   ],
+   "answer": 3,
+   "explanation": "USB-C supports DisplayPort/Thunderbolt alt modes plus USB Power Delivery, enabling one-cable docks.",
+   "source": "CompTIA A+ 220-1101 objective 1.4 (USB standards)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-020",
+   "q": "Before opening a PC case, what is the correct first safety step?",
+   "choices": [
+    "Power off and unplug the machine",
+    "Remove the CMOS battery",
+    "Wear rubber gloves",
+    "Ground the workbench with an antistatic mat"
+   ],
+   "answer": 0,
+   "explanation": "Always power down and unplug before internal work, then use ESD protection. Gloves and pipe grounding are not the standard practice.",
+   "source": "CompTIA A+ 220-1102 objective 4.3 (electrical safety)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-021",
+   "q": "Which Windows feature provides full-disk encryption tied to the TPM on Pro editions?",
+   "choices": [
+    "Windows Hello",
+    "Secure Boot",
+    "BitLocker",
+    "EFS"
+   ],
+   "answer": 2,
+   "explanation": "BitLocker encrypts whole volumes and can bind keys to the TPM. EFS encrypts individual files; Secure Boot verifies bootloaders.",
+   "source": "CompTIA A+ 220-1102 objective 2.3 (Windows security features)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-022",
+   "q": "A printer is shared from a Windows PC but other users cannot print to it. The print queue shows jobs stuck. What service should you restart first?",
+   "choices": [
+    "Server",
+    "DHCP Client",
+    "Print Spooler",
+    "Windows Update"
+   ],
+   "answer": 2,
+   "explanation": "The Print Spooler queues and dispatches jobs; restarting it (and clearing stuck jobs) is the first fix for a frozen queue.",
+   "source": "CompTIA A+ 220-1102 objective 4.2 (printer service troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-023",
+   "q": "What does 'dual-channel' memory require to activate?",
+   "choices": [
+    "A 64-bit CPU only",
+    "Any two modules of the same capacity installed in any two slots",
+    "ECC memory",
+    "Two identical modules in the correct paired slots"
+   ],
+   "answer": 3,
+   "explanation": "Dual-channel needs matching modules installed in the paired DIMM slots per the motherboard manual, roughly doubling memory bandwidth.",
+   "source": "CompTIA A+ 220-1101 objective 1.2 (memory installation)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-024",
+   "q": "Which macOS/Linux command sets file permissions so only the owner can read and write a file?",
+   "choices": [
+    "chgrp wheel file",
+    "umask 777",
+    "chmod 600 file",
+    "chown root file"
+   ],
+   "answer": 2,
+   "explanation": "chmod 600 grants read+write to the owner only. chown changes ownership; chgrp changes the group; umask sets default masks.",
+   "source": "CompTIA A+ 220-1102 objective 1.9 (file permissions)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-025",
+   "q": "A desktop powers on for one second then turns off, repeatedly. All cables are seated. Which component should you suspect first?",
+   "choices": [
+    "RAM modules or board",
+    "Keyboard",
+    "Power supply (PSU)",
+    "Case fan"
+   ],
+   "answer": 2,
+   "explanation": "Immediate power cycling with seated cables classically points to a failing PSU or a short; testing with a known-good PSU confirms it.",
+   "source": "CompTIA A+ 220-1101 objective 5.2 (power troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-026",
+   "q": "Which protocol and port does secure web browsing use?",
+   "choices": [
+    "HTTP on port 8080 with TLS",
+    "HTTPS on 443",
+    "SSH on 22",
+    "FTP on 21"
+   ],
+   "answer": 1,
+   "explanation": "HTTPS is HTTP over TLS on TCP 443. Port 80 is plain HTTP, 21 is FTP control, 22 is SSH.",
+   "source": "CompTIA A+ 220-1101 objective 2.1 (ports and protocols)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-027",
+   "q": "What is virtualization's main benefit on a workstation?",
+   "choices": [
+    "Doubling CPU speed",
+    "Running multiple isolated operating systems on one machine",
+    "Better graphics performance through GPU sharing across applications and users, with no other meaningful benefit",
+    "Bypassing licensing"
+   ],
+   "answer": 1,
+   "explanation": "A hypervisor runs multiple guest OSes in isolated VMs sharing the host hardware, useful for testing and legacy apps.",
+   "source": "CompTIA A+ 220-1102 objective 1.8 (virtualization)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-028",
+   "q": "Which wireless encryption should you avoid entirely on a home router today?",
+   "choices": [
+    "WPA2 with a long passphrase",
+    "WPA3",
+    "WEP",
+    "WPA2-AES"
+   ],
+   "answer": 2,
+   "explanation": "WEP is trivially broken (weak RC4 keys) and must not be used; WPA2-AES or WPA3 are the acceptable choices.",
+   "source": "CompTIA A+ 220-1102 objective 2.4 (wireless security settings)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-029",
+   "q": "A user reports the BSOD with stop code CRITICAL_PROCESS_DIED after a new driver install. Best first recovery step?",
+   "choices": [
+    "Boot into Safe Mode and roll back the driver",
+    "Run Disk Cleanup",
+    "Reinstall Windows",
+    "Reinstall Windows from scratch immediately to guarantee a clean system"
+   ],
+   "answer": 0,
+   "explanation": "A driver change right before BSODs points at that driver. Safe Mode loads minimal drivers so you can roll back or uninstall it.",
+   "source": "CompTIA A+ 220-1102 objective 1.3 (BSOD troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-030",
+   "q": "What is the function of a heatsink's thermal paste?",
+   "choices": [
+    "Insulate electrically",
+    "Fill microscopic gaps to improve heat transfer from CPU to heatsink",
+    "Glue the heatsink permanently to the CPU so it cannot vibrate loose under load",
+    "Cool the air in the case"
+   ],
+   "answer": 1,
+   "explanation": "Thermal compound fills surface imperfections so heat moves efficiently from the heatspreader into the heatsink.",
+   "source": "CompTIA A+ 220-1101 objective 1.2 (cooling)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-031",
+   "q": "Which connector is commonly used by a GPU for power?",
+   "choices": [
+    "PCIe 6/8-pin (or 12VHPWR)",
+    "ATX 24-pin",
+    "Molex 4-pin peripheral connector",
+    "SATA power"
+   ],
+   "answer": 0,
+   "explanation": "Dedicated GPUs draw auxiliary power through PCIe 6/8-pin or newer 12VHPWR/12V-2x6 connectors; the 24-pin feeds the motherboard.",
+   "source": "CompTIA A+ 220-1101 objective 1.2 (power connectors)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-032",
+   "q": "Which setting in UEFI/BIOS helps prevent bootkit malware from loading?",
+   "choices": [
+    "Secure Boot",
+    "CSM (legacy mode)",
+    "Wake on LAN",
+    "Fast Boot"
+   ],
+   "answer": 0,
+   "explanation": "Secure Boot only loads bootloaders signed by trusted keys, blocking bootkits. CSM/legacy mode weakens this.",
+   "source": "CompTIA A+ 220-1102 objective 2.3 (firmware security)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-033",
+   "q": "A remote user needs the fastest help viewing your instructions on screen. What tool is built into Windows for this?",
+   "choices": [
+    "BitLocker To Go",
+    "Quick Assist",
+    "Hyper-V",
+    "Task Scheduler"
+   ],
+   "answer": 1,
+   "explanation": "Quick Assist is the built-in Windows remote assistance app for viewing/controlling another PC over the internet.",
+   "source": "CompTIA A+ 220-1102 objective 1.4 (remote tools)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-034",
+   "q": "Which cable type is immune to electromagnetic interference and used for long runs between buildings?",
+   "choices": [
+    "Single-mode fiber",
+    "Cat5e STP",
+    "Cat6 UTP",
+    "Coaxial RG-6 cable with shielding"
+   ],
+   "answer": 0,
+   "explanation": "Fiber uses light, so EMI does not affect it, and single-mode carries kilometers between buildings.",
+   "source": "CompTIA A+ 220-1101 objective 2.4 (cable types)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-035",
+   "q": "What does the 'pinning' of a CPU package to the socket (LGA) mean for installation?",
+   "choices": [
+    "Solder the CPU in",
+    "Pins are on the CPU; drop it straight down and press firmly until it clicks into place",
+    "Pins are in the socket; align the notches and lower the load plate without force",
+    "Thermal paste locks the CPU"
+   ],
+   "answer": 2,
+   "explanation": "LGA sockets hold the pins; the CPU has pads. Align the notches/arrow, place it gently and close the load plate. Force bends socket pins.",
+   "source": "CompTIA A+ 220-1101 objective 1.2 (CPU installation)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-036",
+   "q": "Which tool verifies a network outlet is wired correctly (all pairs, no split/miss-wire)?",
+   "choices": [
+    "Multimeter",
+    "Crimper",
+    "Cable tester",
+    "Spectrum analyzer"
+   ],
+   "answer": 2,
+   "explanation": "A cable tester checks continuity and pair mapping end to end. A multimeter measures voltage/continuity of single conductors, not pair order.",
+   "source": "CompTIA A+ 220-1101 objective 2.8 (network tools)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-037",
+   "q": "In Windows, which utility repairs corrupted system files from the component store?",
+   "choices": [
+    "chkdsk /f",
+    "ipconfig /flushdns",
+    "sfc /scannow",
+    "format c:"
+   ],
+   "answer": 2,
+   "explanation": "System File Checker (sfc /scannow) verifies and repairs protected system files, often after DISM restores the component store.",
+   "source": "CompTIA A+ 220-1102 objective 1.3 (system repair commands)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-038",
+   "q": "Which mobile feature lets a phone share its cellular data connection over Wi-Fi?",
+   "choices": [
+    "Bluetooth pairing mode",
+    "NFC pairing",
+    "Airplane mode",
+    "Hotspot (tethering)"
+   ],
+   "answer": 3,
+   "explanation": "A mobile hotspot shares the phone's cellular data to other devices over Wi-Fi (or USB/Bluetooth tethering).",
+   "source": "CompTIA A+ 220-1101 objective 1.4 (mobile connectivity)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-039",
+   "q": "What is the best description of a 'driver'?",
+   "choices": [
+    "A firmware backup",
+    "Software that lets the OS communicate with a hardware device",
+    "A type of USB port",
+    "Firmware permanently stored on the device's own flash memory chip"
+   ],
+   "answer": 1,
+   "explanation": "Drivers translate OS calls into device-specific commands; missing or wrong drivers cause devices to malfunction or vanish.",
+   "source": "CompTIA A+ 220-1102 objective 1.3 (drivers)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-040",
+   "q": "When upgrading a laptop from an HDD to an SSD without reinstalling, what is the standard approach?",
+   "choices": [
+    "Move the pagefile only",
+    "Use RAID 1 inside the laptop",
+    "Copy the user folders to an external drive, then reinstall the applications manually",
+    "Clone the disk with imaging software, then swap the drives"
+   ],
+   "answer": 3,
+   "explanation": "Disk cloning (via an enclosure or imaging tool) copies the whole drive so the SSD boots identically after the swap.",
+   "source": "CompTIA A+ 220-1101 objective 1.2 (storage upgrade)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-041",
+   "q": "A laptop screen shows a very dim image that is barely visible with a flashlight held to it. The external monitor output is fine. What is the most likely failed part?",
+   "choices": [
+    "The LCD panel matrix itself",
+    "The backlight or its inverter/LED driver circuit",
+    "A loose video cable between the motherboard and panel",
+    "The GPU"
+   ],
+   "answer": 1,
+   "explanation": "A dim image visible under strong light means the panel still draws pixels; the backlight (or its driver) has failed. External video working rules out the GPU.",
+   "source": "CompTIA A+ 220-1101 objective 5.2 (display troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-042",
+   "q": "Which connector provides both DisplayPort video and up to 100 W charging over a single cable on modern laptops?",
+   "choices": [
+    "USB-C with DisplayPort Alt Mode and USB Power Delivery",
+    "Micro HDMI",
+    "USB-C with Thunderbolt disabled and charging-only support",
+    "USB-A 3.2 Gen 2"
+   ],
+   "answer": 0,
+   "explanation": "USB-C carries DisplayPort Alt Mode for video and USB PD for charging up to 100 W (240 W with PD 3.1 EPR). USB-A carries no native video.",
+   "source": "USB-IF USB-C and USB Power Delivery specifications; A+ 220-1101 objective 1.2",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-043",
+   "q": "A user reports their phone battery drains in two hours after a recent app install spree. What is the best first troubleshooting step?",
+   "choices": [
+    "Flash a custom ROM",
+    "Replace the battery immediately, since sudden drain always means cell failure",
+    "Check battery usage stats to find the offending app",
+    "Replace the battery"
+   ],
+   "answer": 2,
+   "explanation": "Battery usage statistics directly show which app drains power, so you can uninstall or restrict it. Drastic steps come only after identifying the cause.",
+   "source": "CompTIA A+ 220-1102 objective 1.4 (mobile OS troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-044",
+   "q": "Which RAID level stripes data across disks without redundancy and offers the best write performance but no fault tolerance?",
+   "choices": [
+    "RAID 5",
+    "RAID 10",
+    "RAID 0",
+    "RAID 1"
+   ],
+   "answer": 2,
+   "explanation": "RAID 0 stripes without parity or mirroring: fastest, but one disk failure loses everything.",
+   "source": "CompTIA A+ 220-1101 objective 3.4 (RAID types)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-045",
+   "q": "A PC repeatedly shuts down under load after a new graphics card was installed. Temperatures are normal. What is the most probable cause?",
+   "choices": [
+    "The PSU cannot supply enough wattage for the new card",
+    "The motherboard VRM is electrically incompatible with the new card",
+    "The SATA cable is loose",
+    "The RAM is incompatible"
+   ],
+   "answer": 0,
+   "explanation": "A GPU raises power draw sharply; an undersized PSU trips its protection under load. Normal temperatures rule out overheating.",
+   "source": "CompTIA A+ 220-1101 objective 5.1 (power issues)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-046",
+   "q": "Which Windows tool checks and repairs protected system files from an elevated prompt?",
+   "choices": [
+    "diskpart",
+    "chkdsk /f",
+    "sfc /scannow",
+    "gpupdate /force"
+   ],
+   "answer": 2,
+   "explanation": "System File Checker (sfc /scannow) verifies and restores protected Windows system files. chkdsk fixes the filesystem, not system files.",
+   "source": "Microsoft documentation; A+ 220-1102 objective 1.7",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-047",
+   "q": "A printer produces blank pages even with a new toner cartridge installed and all seals removed. It is a laser printer. What is a likely cause?",
+   "choices": [
+    "An empty waste toner container blocking the paper path",
+    "An empty paper tray",
+    "The wrong paper size setting",
+    "A failed laser scanner or imaging drum"
+   ],
+   "answer": 3,
+   "explanation": "Blank output with good toner points to the imaging components (drum/laser scanner). Spooler issues cause stuck jobs, not blank pages from a working engine.",
+   "source": "CompTIA A+ 220-1101 objective 5.4 (printer troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-048",
+   "q": "Which wireless standard operates only in the 6 GHz band?",
+   "choices": [
+    "Bluetooth 5.3",
+    "Wi-Fi 6E",
+    "Wi-Fi 5",
+    "Wi-Fi 4"
+   ],
+   "answer": 1,
+   "explanation": "Wi-Fi 6E extends 802.11ax into the 6 GHz band. Wi-Fi 5 is 5 GHz only; Bluetooth uses 2.4 GHz.",
+   "source": "IEEE 802.11ax / Wi-Fi Alliance; A+ 220-1101 objective 2.4",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-049",
+   "q": "What does a solid amber motherboard debug LED labeled DRAM indicate on a failed boot?",
+   "choices": [
+    "The BIOS battery is dead",
+    "The CPU is overheating",
+    "The CPU is overheating under sustained memory load and traffic",
+    "The board detected a memory initialization problem"
+   ],
+   "answer": 3,
+   "explanation": "Vendor debug LEDs mark the subsystem that failed POST; DRAM means memory training/init failed, so reseat or test modules.",
+   "source": "Typical motherboard vendor documentation; A+ 220-1101 objective 5.2",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-050",
+   "q": "Which command displays the Windows IP configuration including DNS servers and DHCP lease?",
+   "choices": [
+    "ipconfig /all",
+    "tracert",
+    "ping -t",
+    "netstat -an | findstr TCP"
+   ],
+   "answer": 0,
+   "explanation": "ipconfig /all lists addresses, gateway, DNS servers and DHCP lease details. netstat shows connections, not interface config.",
+   "source": "Microsoft documentation; A+ 220-1102 objective 1.8",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-051",
+   "q": "A desktop powers on, fans spin, but there is no display and no beeps. You already reseated RAM and GPU. What is a reasonable next step?",
+   "choices": [
+    "Clear CMOS to reset firmware settings to defaults",
+    "Replace the monitor",
+    "Reseat the graphics card and try a known-good monitor cable",
+    "Convert the drive to GPT"
+   ],
+   "answer": 0,
+   "explanation": "Corrupted firmware settings can block POST; clearing CMOS is cheap and non-destructive before board-level swaps. The monitor is already ruled less likely by no beeps.",
+   "source": "CompTIA A+ 220-1101 objective 5.2 (no-POST troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-052",
+   "q": "Which storage form factor connects directly to PCIe lanes without a cable and is common in modern laptops?",
+   "choices": [
+    "M.2 NVMe",
+    "IDE/PATA",
+    "2.5-inch SATA",
+    "mSATA"
+   ],
+   "answer": 0,
+   "explanation": "M.2 NVMe SSDs plug into a slot wired to PCIe lanes. 2.5-inch SATA drives need data and power cables; PATA is legacy parallel.",
+   "source": "CompTIA A+ 220-1101 objective 3.3 (storage)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-053",
+   "q": "A user cannot reach any websites, but pinging 8.8.8.8 works. What is the most likely fault?",
+   "choices": [
+    "The default gateway is wrong",
+    "The NIC driver is corrupted",
+    "DNS resolution is failing",
+    "The DHCP server is down"
+   ],
+   "answer": 2,
+   "explanation": "Reaching a public IP but not names means DNS is broken; gateway/NIC/DHCP faults would block the ping too.",
+   "source": "CompTIA A+ 220-1102 objective 1.8 (network troubleshooting)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-054",
+   "q": "What is the primary benefit of ECC memory in a workstation?",
+   "choices": [
+    "It doubles effective memory bandwidth for gaming workloads",
+    "It allows mixing DDR4 and DDR5",
+    "It detects and corrects single-bit memory errors",
+    "It doubles memory bandwidth"
+   ],
+   "answer": 2,
+   "explanation": "ECC adds check bits to detect and correct single-bit errors, protecting data integrity. It does not change bandwidth or generation compatibility.",
+   "source": "JEDEC / vendor documentation; A+ 220-1101 objective 3.2",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-055",
+   "q": "Which tool creates a bootable Windows installer USB from an ISO using official Microsoft means?",
+   "choices": [
+    "Disk Management console",
+    "Media Creation Tool",
+    "System Restore",
+    "Disk Management"
+   ],
+   "answer": 1,
+   "explanation": "Microsoft's Media Creation Tool downloads Windows and writes a bootable USB. The others do not author installation media.",
+   "source": "Microsoft documentation; A+ 220-1102 objective 1.5",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-056",
+   "q": "A thermal printer used for receipts fades quickly on one side of the paper. What is the likely cause?",
+   "choices": [
+    "Low toner",
+    "Wrong ribbon",
+    "Low-quality paper that reacts poorly to heat",
+    "A dirty or damaged print head element row"
+   ],
+   "answer": 3,
+   "explanation": "Thermal heads have heating elements across the width; dirt or dead elements fade a stripe. Thermal printers use no toner, ink, or ribbon.",
+   "source": "CompTIA A+ 220-1101 objective 5.4",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-057",
+   "q": "Which BIOS/UEFI setting must usually be enabled to run hardware virtual machines efficiently?",
+   "choices": [
+    "Secure Boot with TPM 2.0 attestation",
+    "Secure Boot",
+    "Intel VT-x or AMD-V virtualization",
+    "Fast Boot"
+   ],
+   "answer": 2,
+   "explanation": "Hypervisors need the CPU virtualization extensions (VT-x/AMD-V) enabled in firmware. Secure Boot and Fast Boot are unrelated.",
+   "source": "CompTIA A+ 220-1102 objective 1.9 (virtualization)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-058",
+   "q": "A user's mouse and keyboard freeze only when a USB hub is under load from an external drive. What is the best fix?",
+   "choices": [
+    "Disable USB in BIOS",
+    "Move to PS/2 adapters",
+    "Use a powered USB hub",
+    "Replace the keyboard switch"
+   ],
+   "answer": 2,
+   "explanation": "Bus-powered hubs share limited 5 V budget; storage spikes starve other devices. A powered hub supplies its own current.",
+   "source": "USB-IF power specs; A+ 220-1101 objective 5.2",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-059",
+   "q": "Which file system is required for Windows features like BitLocker, EFS and permissions on the system drive?",
+   "choices": [
+    "exFAT",
+    "NTFS",
+    "ext4",
+    "FAT32"
+   ],
+   "answer": 1,
+   "explanation": "BitLocker, EFS and ACL permissions are NTFS features. FAT32/exFAT lack them; ext4 is a Linux filesystem.",
+   "source": "Microsoft documentation; A+ 220-1102 objective 1.3",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-060",
+   "q": "After replacing a laptop keyboard, several keys type the wrong characters. The layout in Windows matches the physical keyboard. What should you check first?",
+   "choices": [
+    "The GPU driver",
+    "The Num Lock state",
+    "That the keyboard backlight fuse has not blown during reassembly",
+    "That the keyboard ribbon cable is fully seated"
+   ],
+   "answer": 3,
+   "explanation": "A partly seated ribbon maps matrix lines incorrectly, producing wrong characters. Regional formats and Num Lock would not scramble specific keys this way.",
+   "source": "CompTIA A+ 220-1101 objective 1.4 (laptop hardware)",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-061",
+   "q": "A desktop PC powers on but shows no display and emits a repeating beep pattern. What does this indicate?",
+   "choices": [
+    "A Windows update",
+    "A POST hardware fault identified by the beep code",
+    "An overheating monitor",
+    "A full hard drive"
+   ],
+   "answer": 0,
+   "explanation": "Beep codes are BIOS/UEFI power-on self-test error signals; the pattern identifies the failing component, often RAM or GPU.",
+   "source": "CompTIA A+ 220-1101 objective 3.5; vendor POST documentation"
+  },
+  {
+   "id": "ap-062",
+   "q": "Which connector type is used by most modern NVMe SSDs installed directly on the motherboard?",
+   "choices": [
+    "SATA III",
+    "M.2",
+    "IDE",
+    "eSATA"
+   ],
+   "answer": 1,
+   "explanation": "M.2 is the compact motherboard slot carrying PCIe lanes for NVMe SSDs; SATA is a separate cabled interface.",
+   "source": "CompTIA A+ 220-1101 objective 3.2"
+  },
+  {
+   "id": "ap-063",
+   "q": "A user reports their laptop battery swells and lifts the trackpad. What should you do?",
+   "choices": [
+    "Charge it fully",
+    "Keep using it carefully on a desk while monitoring the swelling each week for changes",
+    "Stop using it, power down and replace the battery per safety procedures",
+    "Put it in the freezer"
+   ],
+   "answer": 2,
+   "explanation": "Swollen lithium batteries are a fire risk; stop using the device, handle carefully and replace the battery through proper disposal channels.",
+   "source": "CompTIA A+ 220-1101 objective 5.1; manufacturer battery safety guidance"
+  },
+  {
+   "id": "ap-064",
+   "q": "Which Windows tool reverts system files and settings to an earlier state without affecting personal files?",
+   "choices": [
+    "Disk Defragmenter",
+    "System Restore",
+    "Task Manager",
+    "msconfig"
+   ],
+   "answer": 3,
+   "explanation": "System Restore rolls system files, drivers and registry back to a restore point; personal documents are untouched.",
+   "source": "CompTIA A+ 220-1102 objective 1.5; Microsoft documentation"
+  },
+  {
+   "id": "ap-065",
+   "q": "What is the purpose of PXE boot?",
+   "choices": [
+    "Encrypting the disk",
+    "Booting a computer from an image served over the network",
+    "Increasing CPU speed",
+    "Charging the battery"
+   ],
+   "answer": 0,
+   "explanation": "Preboot Execution Environment lets a machine load an OS image from a network server, used for mass deployment.",
+   "source": "CompTIA A+ 220-1101 objective 3.4"
+  },
+  {
+   "id": "ap-066",
+   "q": "A printer produces faded prints even with a new toner cartridge installed. What is a likely cause in a laser printer?",
+   "choices": [
+    "The USB cable",
+    "A dirty or failing drum unit or transfer roller",
+    "A nearly empty waste toner container causing overflow",
+    "The keyboard layout"
+   ],
+   "answer": 1,
+   "explanation": "Faded output after toner replacement points to the imaging components: drum, transfer roller or fuser wear.",
+   "source": "CompTIA A+ 220-1101 objective 4.6"
+  },
+  {
+   "id": "ap-067",
+   "q": "Which RAID level provides striping with parity and survives a single disk failure using at least three disks?",
+   "choices": [
+    "RAID 0",
+    "RAID 1",
+    "RAID 5",
+    "JBOD"
+   ],
+   "answer": 2,
+   "explanation": "RAID 5 stripes data with distributed parity across three or more disks and tolerates one disk loss; RAID 0 has no redundancy.",
+   "source": "CompTIA A+ 220-1101 objective 3.3"
+  },
+  {
+   "id": "ap-068",
+   "q": "Which command renews a Windows machine's DHCP lease?",
+   "choices": [
+    "ipconfig /flushdns",
+    "ipconfig /renew",
+    "ping -t",
+    "tracert"
+   ],
+   "answer": 3,
+   "explanation": "ipconfig /renew requests a fresh lease from the DHCP server; /flushdns clears the resolver cache.",
+   "source": "CompTIA A+ 220-1102 objective 1.8; Microsoft documentation"
+  },
+  {
+   "id": "ap-069",
+   "q": "What does ESD stand for, and why does it matter when handling components?",
+   "choices": [
+    "Extra system drive; speeds up the PC",
+    "Electrostatic discharge; static can destroy sensitive circuits",
+    "Ethernet signal delay; slows networks",
+    "Enhanced screen display; improves video"
+   ],
+   "answer": 0,
+   "explanation": "Electrostatic discharge can silently damage components; wrist straps, mats and proper handling are the controls.",
+   "source": "CompTIA A+ 220-1101 objective 5.1"
+  },
+  {
+   "id": "ap-070",
+   "q": "A smartphone touchscreen is unresponsive after a drop but the display still shows an image. Which component most likely failed?",
+   "choices": [
+    "The battery",
+    "The digitizer",
+    "The display panel",
+    "The speaker"
+   ],
+   "answer": 1,
+   "explanation": "The digitizer is the touch-sensitive layer; a drop can crack it while the LCD beneath keeps displaying.",
+   "source": "CompTIA A+ 220-1101 objective 1.4"
+  },
+  {
+   "id": "ap-071",
+   "q": "At which OSI layer do switches primarily operate when forwarding frames?",
+   "choices": [
+    "Layer 2, the data link layer, using MAC addresses for forwarding decisions",
+    "Layer 3, the network layer, using IP addresses and routing tables for forwarding decisions",
+    "Layer 1, the physical layer, regenerating signals without addressing",
+    "Layer 4, the transport layer, using port numbers for session control"
+   ],
+   "answer": 0,
+   "explanation": "Switches forward frames by MAC address at layer 2; routers work at layer 3 with IP addresses, and hubs simply repeat signals at layer 1.",
+   "source": "CompTIA A+ 220-1101 objectives - networking",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-072",
+   "q": "How many usable host addresses does a /24 IPv4 subnet provide?",
+   "choices": [
+    "254 usable addresses out of 256 total, after removing network and broadcast",
+    "256 usable addresses, since every address in the range can be assigned to a host",
+    "255 usable addresses, removing only the broadcast address",
+    "128 usable addresses, half of the range reserved for the gateway"
+   ],
+   "answer": 0,
+   "explanation": "A /24 has 256 addresses; the first identifies the network and the last is the broadcast address, leaving 254 for hosts.",
+   "source": "CompTIA A+ 220-1101 objectives - networking",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-073",
+   "q": "A workstation self-assigns the address 169.254.10.25. What does this indicate?",
+   "choices": [
+    "The DHCP server could not be reached, so Windows applied an APIPA address",
+    "The DNS server assigned the address to the host for name resolution purposes",
+    "The NIC has a static address configured in the link-local range",
+    "The router successfully leased a public IPv4 address to the host"
+   ],
+   "answer": 0,
+   "explanation": "APIPA assigns 169.254.0.0/16 when DHCP fails; the machine can only talk to other link-local hosts, so DHCP connectivity must be investigated.",
+   "source": "CompTIA A+ 220-1101 objectives - network troubleshooting",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-074",
+   "q": "Which wireless standard is marketed as Wi-Fi 6 and operates in both 2.4 and 5 GHz bands?",
+   "choices": [
+    "802.11ax, adding OFDMA for better performance in dense environments",
+    "802.11ac, the earlier standard limited to the 5 GHz band only",
+    "802.11ac, the earlier mainstream standard limited to the 5 GHz band only",
+    "802.11g, the legacy 54 Mbps standard on the 2.4 GHz band"
+   ],
+   "answer": 0,
+   "explanation": "Wi-Fi 6 is 802.11ax; it runs on 2.4 and 5 GHz and improves efficiency in crowded networks. 802.11ac (Wi-Fi 5) is 5 GHz only.",
+   "source": "CompTIA A+ 220-1101 objectives - wireless networking",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-075",
+   "q": "What is the FIRST step of the CompTIA troubleshooting methodology?",
+   "choices": [
+    "Identify the problem by questioning the user and gathering information",
+    "Establish a theory of probable cause based on experience",
+    "Establish a theory of probable cause based on experience and the symptoms",
+    "Implement the solution and verify full system functionality"
+   ],
+   "answer": 0,
+   "explanation": "The methodology runs: identify the problem, establish a theory, test the theory, plan and implement the fix, verify functionality, document findings.",
+   "source": "CompTIA A+ 220-1101 objectives - troubleshooting methodology",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-076",
+   "q": "Which RAID level mirrors two disks so either can fail without data loss?",
+   "choices": [
+    "RAID 1, which duplicates all data onto a second disk with no striping",
+    "RAID 0, which stripes data across both disks for speed without redundancy",
+    "RAID 5, which stripes data with distributed parity across three or more disks",
+    "RAID 10, which combines mirroring and striping across at least four disks"
+   ],
+   "answer": 0,
+   "explanation": "RAID 1 mirrors the pair; either disk can fail and the array keeps running. RAID 0 has no redundancy, and RAID 5/10 need three and four disks respectively.",
+   "source": "CompTIA A+ 220-1101 objectives - storage",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-077",
+   "q": "A PC loses its date, time and BIOS settings every time it is unplugged. The most likely cause is...",
+   "choices": [
+    "A dead CMOS battery, which keeps the real-time clock and settings powered",
+    "A failing power supply unit delivering unstable voltage to the motherboard",
+    "A corrupted operating system overwriting the firmware configuration",
+    "A faulty RAM module corrupting the settings held in memory"
+   ],
+   "answer": 0,
+   "explanation": "The coin-cell CMOS battery preserves settings and the clock when mains power is removed; repeated resets to defaults after unplugging are the classic symptom.",
+   "source": "CompTIA A+ 220-1101 objectives - hardware troubleshooting",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-078",
+   "q": "Which connector type is used by modern NVMe solid-state drives mounted directly on the motherboard?",
+   "choices": [
+    "M.2, a small slot supporting NVMe drives over PCIe lanes",
+    "SATA III, a 6 Gbps port used by 2.5-inch drives and optical drives",
+    "PCIe x16, the full-length slot used primarily by graphics cards",
+    "IDE/PATA, the legacy 40-pin interface for older hard drives"
+   ],
+   "answer": 0,
+   "explanation": "M.2 slots accept compact NVMe SSDs communicating over PCIe, far faster than SATA; some M.2 drives still use the SATA protocol, so the keying matters.",
+   "source": "CompTIA A+ 220-1101 objectives - storage",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-079",
+   "q": "Which cable type is immune to electromagnetic interference and used for long-distance uplinks?",
+   "choices": [
+    "Fibre optic, which carries light pulses and is unaffected by EMI",
+    "Cat 6 twisted pair, whose foil shielding blocks most electromagnetic interference",
+    "Coaxial RG-6, which has a braided shield around the core",
+    "Cat 5e unshielded twisted pair, the common office standard"
+   ],
+   "answer": 0,
+   "explanation": "Fibre transmits light rather than electricity, so EMI cannot corrupt the signal and runs of hundreds of metres to kilometres are possible.",
+   "source": "CompTIA A+ 220-1101 objectives - cabling",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-080",
+   "q": "A laser printer produces pages with repeating smudges at regular intervals. The most likely cause is...",
+   "choices": [
+    "A scratched or contaminated imaging drum, repeating its flaw every rotation",
+    "An empty toner cartridge running out of powder evenly across the printed pages",
+    "A driver setting that scales the document to the wrong paper size",
+    "Humidity in the paper tray curling the sheets before printing"
+   ],
+   "answer": 0,
+   "explanation": "Defects repeating at fixed intervals point to a rotating component - usually the drum or a roller; replacing the drum or the toner cartridge unit (which often contains it) fixes it.",
+   "source": "CompTIA A+ 220-1101 objectives - printer troubleshooting",
+   "sh": "ok"
+  },
+  {
+   "id": "ap-081",
+   "q": "Which printer component applies toner to the photosensitive drum?",
+   "choices": [
+    "The transfer corona wire assembly",
+    "The developer roller in the toner cartridge",
+    "The pickup roller in the paper tray",
+    "The transfer corona wire assembly inside the printer"
+   ],
+   "answer": 1,
+   "explanation": "The developer roller applies toner to the charged areas of the photosensitive drum.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-082",
+   "q": "A laser printer produces pages with repeating spots at regular intervals. Which component is MOST likely defective?",
+   "choices": [
+    "The photosensitive drum, which has a scratch or contaminant at one point on its circumference",
+    "The fuser assembly, which is running at a temperature slightly below its rated specification today",
+    "The transfer roller, which has lost some of its electrical charge over the months of use",
+    "The paper pickup rollers, which are worn and occasionally grab two sheets at the same time"
+   ],
+   "answer": 0,
+   "explanation": "Defects repeating at regular intervals point to a scratched or dirty drum: each rotation reprints the flaw.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-083",
+   "q": "Which wireless standard operates ONLY in the 5 GHz band and reaches about 1.3 Gbps theoretical throughput?",
+   "choices": [
+    "802.11ac",
+    "802.11n",
+    "802.11g",
+    "802.11ax"
+   ],
+   "answer": 0,
+   "explanation": "802.11ac runs only at 5 GHz with up to ~1.3 Gbps; 802.11ax (Wi-Fi 6) adds 6 GHz in the Wi-Fi 6E variant.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-084",
+   "q": "A technician needs to connect a PC to a switch in another building 250 meters away. Which cable type is required?",
+   "choices": [
+    "Multimode or single-mode fiber optic cable",
+    "Category 6a twisted-pair copper cable",
+    "Coaxial RG-6 cable with F connectors",
+    "Category 6a shielded twisted-pair copper cable"
+   ],
+   "answer": 0,
+   "explanation": "Copper Ethernet tops out at 100 meters; beyond that, fiber is required.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-085",
+   "q": "Which CPU feature allows a single physical processor to appear as two logical processors to the operating system?",
+   "choices": [
+    "Hyper-Threading",
+    "Overclocking",
+    "Multicore packaging",
+    "Virtualization extensions"
+   ],
+   "answer": 0,
+   "explanation": "Hyper-Threading presents each physical core as two logical processors so the OS can schedule more threads.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-086",
+   "q": "A user reports that a desktop PC shuts down after a few minutes under load. Which is the FIRST component to check?",
+   "choices": [
+    "The CPU heatsink and fan for dust buildup or failed cooling that lets the processor overheat",
+    "The power supply unit for wattage headroom, since a weak PSU can brown out under sustained load",
+    "The RAM modules for timing mismatches, which typically cause blue screens rather than shutdowns",
+    "The CMOS battery, since a dead battery makes the motherboard lose its power management settings"
+   ],
+   "answer": 0,
+   "explanation": "Overheating is the most common cause of shutdowns under load; check heatsink seating and fans first.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-087",
+   "q": "Which memory technology detects and corrects single-bit errors, and is required in most servers?",
+   "choices": [
+    "ECC RAM",
+    "Registered RAM only",
+    "Dual-channel DDR4",
+    "Unbuffered non-ECC RAM"
+   ],
+   "answer": 0,
+   "explanation": "ECC (error-correcting code) memory detects and corrects single-bit errors; servers typically require it.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-088",
+   "q": "Which connector provides both power and data to a modern 2.5-inch SATA laptop drive?",
+   "choices": [
+    "The 15-pin SATA power connector plus 7-pin data cable",
+    "A single combined SATA connector carrying both power and data",
+    "A 4-pin Molex connector for the power plus a 7-pin SATA data cable",
+    "A USB Type-C connector using an external drive enclosure"
+   ],
+   "answer": 1,
+   "explanation": "The 2.5-inch SATA connector is one combined L-shaped plug carrying power and data pins together.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-089",
+   "q": "What is the purpose of the Windows 'bootrec /fixmbr' command?",
+   "choices": [
+    "It rewrites the master boot record code on the system disk without touching the partition table",
+    "It rebuilds the Boot Configuration Data store with fresh entries for every installed Windows copy",
+    "It scans the system drive for bad sectors and marks them so the file system avoids using them",
+    "It repairs corrupted Windows system files by replacing them from a cached known-good component store"
+   ],
+   "answer": 0,
+   "explanation": "bootrec /fixmbr rewrites only the MBR boot code; /rebuildbcd rebuilds the BCD store.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-090",
+   "q": "A laptop screen is very dim but a faint image is visible and an external monitor works. Which component has failed?",
+   "choices": [
+    "The backlight or its inverter circuit",
+    "The LCD panel itself",
+    "The integrated GPU",
+    "The integrated GPU chip on the motherboard"
+   ],
+   "answer": 0,
+   "explanation": "A faint image means the panel renders but is not lit: the LED backlight (or inverter on older units) failed.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-091",
+   "q": "Which RAID level stripes data with distributed parity and requires at least three drives?",
+   "choices": [
+    "RAID 5",
+    "RAID 0",
+    "RAID 1",
+    "RAID 10"
+   ],
+   "answer": 0,
+   "explanation": "RAID 5 stripes data with distributed parity across a minimum of three drives and survives one drive failure.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-092",
+   "q": "What does PXE allow a computer to do?",
+   "choices": [
+    "Boot an operating system image from a server over the network before any local disk is touched",
+    "Encrypt the boot volume so the operating system cannot load without a pre-boot PIN entry",
+    "Run memory diagnostics automatically every time the machine powers on before loading the OS",
+    "Prioritize CPU time for the operating system kernel over user applications during the boot process"
+   ],
+   "answer": 0,
+   "explanation": "PXE (Preboot Execution Environment) boots a machine from a network server for imaging or diskless operation.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-093",
+   "q": "A user cannot reach websites by name but can reach them by IP address. Which service is failing?",
+   "choices": [
+    "DNS resolution",
+    "DHCP address assignment",
+    "Default gateway routing",
+    "NAT translation on the router"
+   ],
+   "answer": 0,
+   "explanation": "Reaching sites by IP but not by name means name resolution is broken: check the DNS server settings.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-094",
+   "q": "Which tool should a technician use to verify which process is consuming excessive CPU time in Windows?",
+   "choices": [
+    "Task Manager",
+    "Disk Management",
+    "Device Manager",
+    "Component Services"
+   ],
+   "answer": 0,
+   "explanation": "Task Manager's Processes and Details tabs show live CPU usage per process.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-095",
+   "q": "What is the maximum data rate of USB 3.2 Gen 2?",
+   "choices": [
+    "10 Gbps",
+    "5 Gbps",
+    "20 Gbps",
+    "40 Gbps"
+   ],
+   "answer": 0,
+   "explanation": "USB 3.2 Gen 2 runs at 10 Gbps; Gen 2x2 doubles it to 20 Gbps over two lanes.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-096",
+   "q": "Which command renews a Windows client's DHCP lease and requests a fresh IP configuration?",
+   "choices": [
+    "ipconfig /renew",
+    "ipconfig /flushdns",
+    "netstat -r",
+    "netsh winsock reset"
+   ],
+   "answer": 0,
+   "explanation": "ipconfig /renew asks the DHCP server for a fresh lease; /flushdns only clears the resolver cache.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-097",
+   "q": "A printer outputs fully black pages regardless of content. What is the MOST likely laser-printer cause?",
+   "choices": [
+    "The primary charge roller is failing to place the correct charge on the photosensitive drum",
+    "The toner cartridge is completely empty and needs an immediate replacement from supplies",
+    "The fuser assembly is overheating and melting toner across the entire surface of every page",
+    "The paper tray guides are misaligned so the sheet skews under the imaging drum during printing"
+   ],
+   "answer": 0,
+   "explanation": "If the drum is not properly charged, toner sticks everywhere, producing a fully black page.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-098",
+   "q": "Which security feature of a TPM chip protects the boot process?",
+   "choices": [
+    "It measures each boot component into its registers so tampering is detectable before the OS loads",
+    "It encrypts all network traffic leaving the machine so attackers cannot read data in transit",
+    "It stores antivirus definitions in hardware so malware cannot tamper with the security software",
+    "It stores antivirus definitions in hardware so malware cannot tamper with the installed security software"
+   ],
+   "answer": 0,
+   "explanation": "A TPM records cryptographic measurements of boot components (secure/measured boot), exposing tampering.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-099",
+   "q": "Which type of malware spreads by attaching itself to legitimate programs and requires a host file to run?",
+   "choices": [
+    "A virus",
+    "A worm",
+    "A rootkit",
+    "Ransomware"
+   ],
+   "answer": 0,
+   "explanation": "A virus attaches to a host program and needs it to execute; worms self-propagate without a host.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-100",
+   "q": "A technician upgrades a PC from 8 GB to 16 GB RAM but the 32-bit OS still shows about 3.5 GB. Why?",
+   "choices": [
+    "A 32-bit operating system can address only about 4 GB of memory regardless of the amount installed",
+    "The new modules are running at a slower speed, so the motherboard disables part of the memory",
+    "Dual-channel mode was not enabled, which halves the memory visible to the operating system",
+    "The BIOS reserve for integrated graphics grows automatically as more physical RAM gets installed in slots"
+   ],
+   "answer": 0,
+   "explanation": "32-bit operating systems cannot address more than ~4 GB; only a 64-bit OS uses the full 16 GB.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-101",
+   "q": "Which connector type is used by NVMe M.2 solid-state drives?",
+   "choices": [
+    "M key or B+M key edge connector",
+    "SATA 7-pin data connector",
+    "mSATA mini PCI-Express card edge",
+    "U.2 connector with SATA cabling"
+   ],
+   "answer": 0,
+   "explanation": "M.2 NVMe drives use an M key (or B+M key) edge slot wired to PCI-Express lanes.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-102",
+   "q": "What is the main advantage of a managed switch over an unmanaged switch?",
+   "choices": [
+    "It supports VLANs, port monitoring, and remote configuration through an administrative interface",
+    "It provides higher per-port bandwidth than any unmanaged switch at the same purchase price point",
+    "It includes a built-in router and firewall so no separate gateway device is needed on the network",
+    "It automatically assigns IP addresses to every device that connects to one of its physical ports"
+   ],
+   "answer": 0,
+   "explanation": "Managed switches add VLANs, monitoring, QoS and remote management; forwarding bandwidth is not the difference.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-103",
+   "q": "Which Windows utility checks and repairs corrupted protected system files?",
+   "choices": [
+    "sfc /scannow",
+    "chkdsk /f",
+    "diskpart clean",
+    "defrag /c"
+   ],
+   "answer": 0,
+   "explanation": "System File Checker (sfc /scannow) verifies and repairs protected Windows system files.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-104",
+   "q": "A wireless user gets an IP address of 169.254.10.25. What does this indicate?",
+   "choices": [
+    "The device failed to contact a DHCP server and self-assigned an APIPA link-local address",
+    "The device connected successfully and received a normal lease from the corporate DHCP server",
+    "The wireless access point applied MAC filtering and blocked the device from the network fully",
+    "The DNS server is unreachable, so the device fell back to its last known cached network address"
+   ],
+   "answer": 0,
+   "explanation": "169.254.0.0/16 is APIPA: the client self-assigned it because no DHCP server answered.",
+   "source": "ITProTV A+ 220-1101"
+  },
+  {
+   "id": "ap-105",
+   "q": "Which mobile-device feature uses two or more cellular bands at once to increase download throughput?",
+   "choices": [
+    "Carrier aggregation",
+    "Baseband multiplexing",
+    "Frequency hopping",
+    "Band steering"
+   ],
+   "answer": 0,
+   "explanation": "Carrier aggregation bonds multiple LTE/5G bands so the phone downloads over several carriers at once.",
+   "source": "ITProTV A+ 220-1101"
+  }
+ ]
 }
