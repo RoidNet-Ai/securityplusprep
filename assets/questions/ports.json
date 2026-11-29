@@ -560,6 +560,136 @@
    "explanation": "SQL Server default instance listens on TCP 1433; 1434 UDP is the browser service. 1521 Oracle, 5432 PostgreSQL.",
    "source": "Microsoft documentation; IANA service name registry",
    "sh": "ok"
+  },
+  {
+   "id": "pt-041",
+   "q": "Which port does LDAP use by default?",
+   "choices": [
+    "389",
+    "636",
+    "3268",
+    "1812"
+   ],
+   "answer": 0,
+   "explanation": "LDAP uses TCP/UDP 389 by default; 636 is LDAPS (TLS) and 3268 is the global catalog.",
+   "source": "IANA service name registry; RFC 4511"
+  },
+  {
+   "id": "pt-042",
+   "q": "Which port does the PostgreSQL database use by default?",
+   "choices": [
+    "5432",
+    "3306",
+    "1433",
+    "27017"
+   ],
+   "answer": 1,
+   "explanation": "PostgreSQL defaults to TCP 5432; MySQL 3306, MSSQL 1433, MongoDB 27017.",
+   "source": "IANA service name registry; PostgreSQL documentation"
+  },
+  {
+   "id": "pt-043",
+   "q": "Which port does the IPsec IKE (Internet Key Exchange) protocol use?",
+   "choices": [
+    "500",
+    "1701",
+    "1194",
+    "5060"
+   ],
+   "answer": 2,
+   "explanation": "IKE negotiates IPsec security associations on UDP 500; NAT-T adds UDP 4500. 1701 is L2TP, 1194 OpenVPN, 5060 SIP.",
+   "source": "IANA service name registry; RFC 7296"
+  },
+  {
+   "id": "pt-044",
+   "q": "Which port does the MySQL database listen on by default?",
+   "choices": [
+    "3306",
+    "5432",
+    "1433",
+    "1521"
+   ],
+   "answer": 3,
+   "explanation": "MySQL defaults to TCP 3306; 5432 PostgreSQL, 1433 MSSQL, 1521 Oracle.",
+   "source": "IANA service name registry; MySQL documentation"
+  },
+  {
+   "id": "pt-045",
+   "q": "Which port does POP3 use with TLS encryption?",
+   "choices": [
+    "995",
+    "993",
+    "110",
+    "587"
+   ],
+   "answer": 0,
+   "explanation": "POP3S uses TCP 995; plain POP3 is 110, IMAPS 993, submission 587.",
+   "source": "IANA service name registry; RFC 8314"
+  },
+  {
+   "id": "pt-046",
+   "q": "Which port does the TFTP protocol use?",
+   "choices": [
+    "69",
+    "21",
+    "20",
+    "989"
+   ],
+   "answer": 1,
+   "explanation": "TFTP uses UDP 69; FTP uses TCP 21 (control) and 20 (data), and FTPS uses 989/990.",
+   "source": "IANA service name registry; RFC 1350"
+  },
+  {
+   "id": "pt-047",
+   "q": "Which port does the VNC remote desktop service use by default?",
+   "choices": [
+    "5900",
+    "3389",
+    "5800",
+    "23"
+   ],
+   "answer": 2,
+   "explanation": "VNC listens on TCP 5900 (display :0); RDP is 3389 and Telnet 23.",
+   "source": "IANA service name registry; RFC 6143"
+  },
+  {
+   "id": "pt-048",
+   "q": "Which port does the LDAP global catalog service use?",
+   "choices": [
+    "3268",
+    "389",
+    "636",
+    "88"
+   ],
+   "answer": 3,
+   "explanation": "The Active Directory global catalog uses TCP 3268 (3269 over TLS); plain LDAP is 389, LDAPS 636.",
+   "source": "IANA service name registry; Microsoft documentation"
+  },
+  {
+   "id": "pt-049",
+   "q": "Which port does the OpenVPN service use by default?",
+   "choices": [
+    "1194",
+    "1723",
+    "500",
+    "4500"
+   ],
+   "answer": 0,
+   "explanation": "OpenVPN defaults to UDP 1194; 1723 is PPTP, 500/4500 are IKE/NAT-T for IPsec.",
+   "source": "IANA service name registry; OpenVPN documentation"
+  },
+  {
+   "id": "pt-050",
+   "q": "Which port does the PPTP VPN protocol use?",
+   "choices": [
+    "1723",
+    "1701",
+    "500",
+    "1194"
+   ],
+   "answer": 1,
+   "explanation": "PPTP uses TCP 1723 for control plus GRE; L2TP is UDP 1701, IKE 500, OpenVPN 1194.",
+   "source": "IANA service name registry; RFC 2637"
   }
  ]
 }

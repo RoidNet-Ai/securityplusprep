@@ -910,6 +910,201 @@
    "explanation": "Shadow IT bypasses governance: no risk assessment, patching, monitoring or data controls, creating blind spots for the security team.",
    "source": "CompTIA Security+ SY0-701 objective 5.1 (governance risks)",
    "sh": "ok"
+  },
+  {
+   "id": "sp-066",
+   "q": "Which control BEST mitigates pass-the-hash attacks on Windows networks?",
+   "choices": [
+    "Longer passwords",
+    "Limiting local admin rights, using LAPS and credential tiering",
+    "Disabling NTP",
+    "Enabling NetBIOS"
+   ],
+   "answer": 0,
+   "explanation": "Pass-the-hash reuses stolen password hashes; reducing local admin reuse, unique local passwords (LAPS) and tiered admin accounts break reuse paths.",
+   "source": "CompTIA SY0-701 objective 3.3; Microsoft LAPS documentation"
+  },
+  {
+   "id": "sp-067",
+   "q": "A WAF primarily protects against which class of attack?",
+   "choices": [
+    "SQL injection and cross-site scripting at the application layer",
+    "ARP poisoning",
+    "DNS cache poisoning",
+    "Rogue DHCP servers"
+   ],
+   "answer": 1,
+   "explanation": "A web application firewall inspects HTTP traffic for application-layer attacks like SQLi and XSS; network-layer spoofing needs other controls.",
+   "source": "CompTIA SY0-701 objective 3.2; OWASP WAF guidance"
+  },
+  {
+   "id": "sp-068",
+   "q": "What does the 'recovery point objective' (RPO) define?",
+   "choices": [
+    "How quickly systems must be restored",
+    "The maximum acceptable amount of data loss measured in time",
+    "The cost of backups",
+    "The number of backup tapes"
+   ],
+   "answer": 2,
+   "explanation": "RPO is how much data you can afford to lose, expressed as time since the last good backup; RTO is how fast you must recover.",
+   "source": "CompTIA SY0-701 objective 4.2; NIST SP 800-34"
+  },
+  {
+   "id": "sp-069",
+   "q": "Which authentication factor category does a hardware security key belong to?",
+   "choices": [
+    "Something you know",
+    "Something you are",
+    "Something you have",
+    "Somewhere you are"
+   ],
+   "answer": 3,
+   "explanation": "Possession factor: the user proves they hold the physical key. Biometrics are inherence; passwords are knowledge.",
+   "source": "CompTIA SY0-701 objective 2.4; NIST SP 800-63B"
+  },
+  {
+   "id": "sp-070",
+   "q": "What is the main purpose of a honeypot?",
+   "choices": [
+    "To speed up the network",
+    "To act as a decoy that detects and studies attacker behaviour",
+    "To block all inbound mail",
+    "To cache web pages"
+   ],
+   "answer": 0,
+   "explanation": "Honeypots are decoy systems with no production value, so any interaction is suspicious and reveals attacker tactics.",
+   "source": "CompTIA SY0-701 objective 4.4; NIST deception guidance"
+  },
+  {
+   "id": "sp-071",
+   "q": "DNSSEC protects DNS by...",
+   "choices": [
+    "Encrypting DNS queries end to end",
+    "Digitally signing DNS records so resolvers can validate authenticity",
+    "Hiding domain names",
+    "Blocking all UDP"
+   ],
+   "answer": 1,
+   "explanation": "DNSSEC adds cryptographic signatures to DNS records, letting resolvers detect forged answers; it authenticates, not encrypts.",
+   "source": "CompTIA SY0-701 objective 1.4; RFC 4033"
+  },
+  {
+   "id": "sp-072",
+   "q": "Which attack targets the time between a user clicking a link and the certificate check completing, downgrading HTTPS to HTTP?",
+   "choices": [
+    "SSL stripping",
+    "Bluejacking",
+    "Smurf attack",
+    "Xmas scan"
+   ],
+   "answer": 2,
+   "explanation": "SSL stripping intercepts the initial HTTP connection and prevents the upgrade to HTTPS; HSTS is the standard mitigation.",
+   "source": "CompTIA SY0-701 objective 1.4; OWASP transport layer guidance"
+  },
+  {
+   "id": "sp-073",
+   "q": "What does 'non-repudiation' provide?",
+   "choices": [
+    "Deniability for senders",
+    "Proof of origin and delivery that a party cannot credibly deny",
+    "Faster encryption",
+    "Anonymous communication"
+   ],
+   "answer": 3,
+   "explanation": "Digital signatures and logging give non-repudiation: evidence tying an action to an identity that cannot later be denied.",
+   "source": "CompTIA SY0-701 objective 1.4"
+  },
+  {
+   "id": "sp-074",
+   "q": "Which wireless attack clones a legitimate access point to harvest credentials?",
+   "choices": [
+    "Deauthentication flood",
+    "Evil twin",
+    "War chalking",
+    "Jamming"
+   ],
+   "answer": 0,
+   "explanation": "An evil twin is a rogue AP impersonating a trusted SSID; victims connect and surrender credentials or traffic.",
+   "source": "CompTIA SY0-701 objective 1.2"
+  },
+  {
+   "id": "sp-075",
+   "q": "What is the PRIMARY purpose of security baselines?",
+   "choices": [
+    "Marketing compliance",
+    "A consistent minimum security configuration for systems",
+    "Maximum performance tuning",
+    "Removing all software"
+   ],
+   "answer": 1,
+   "explanation": "Baselines define the standard hardened configuration every system starts from, enabling consistent hardening and deviation detection.",
+   "source": "CompTIA SY0-701 objective 3.2; CIS Benchmarks"
+  },
+  {
+   "id": "sp-076",
+   "q": "Which email authentication standard tells receivers what to do with messages failing SPF and DKIM checks?",
+   "choices": [
+    "S/MIME",
+    "DMARC",
+    "POP3",
+    "SNMP"
+   ],
+   "answer": 2,
+   "explanation": "DMARC builds on SPF and DKIM, publishing a policy (none/quarantine/reject) for failed messages plus reporting.",
+   "source": "CompTIA SY0-701 objective 1.4; RFC 7489"
+  },
+  {
+   "id": "sp-077",
+   "q": "What does the CVSS score communicate about a vulnerability?",
+   "choices": [
+    "Its market price",
+    "Standardized severity based on exploitability and impact metrics",
+    "The vendor name",
+    "The patch download size"
+   ],
+   "answer": 3,
+   "explanation": "CVSS provides a common 0-10 severity scoring framework from exploitability and impact characteristics, aiding prioritization.",
+   "source": "CompTIA SY0-701 objective 4.3; FIRST CVSS specification"
+  },
+  {
+   "id": "sp-078",
+   "q": "Why are service accounts a frequent attack target?",
+   "choices": [
+    "They are always disabled",
+    "They often have broad privileges, rarely rotate credentials and lack MFA",
+    "They use quantum crypto",
+    "They cannot authenticate"
+   ],
+   "answer": 0,
+   "explanation": "Service accounts commonly hold elevated rights with static passwords and no MFA, making their theft high-value and low-noise.",
+   "source": "CompTIA SY0-701 objective 3.3"
+  },
+  {
+   "id": "sp-079",
+   "q": "What is the role of a SIEM in incident response?",
+   "choices": [
+    "Blocking all traffic",
+    "Aggregating and correlating logs to detect, alert on and investigate incidents",
+    "Assigning IP addresses",
+    "Backing up files"
+   ],
+   "answer": 1,
+   "explanation": "A SIEM centralizes logs from many sources and correlates events to surface incidents and support forensics.",
+   "source": "CompTIA SY0-701 objective 4.9; NIST SP 800-92"
+  },
+  {
+   "id": "sp-080",
+   "q": "Which secure development practice catches vulnerabilities by running the application and probing it with attack inputs?",
+   "choices": [
+    "Static analysis (SAST)",
+    "Dynamic analysis (DAST)",
+    "Code signing",
+    "Obfuscation"
+   ],
+   "answer": 2,
+   "explanation": "DAST tests the running application from the outside with malicious inputs; SAST examines source code without executing it.",
+   "source": "CompTIA SY0-701 objective 1.3; OWASP testing guide"
   }
  ]
 }

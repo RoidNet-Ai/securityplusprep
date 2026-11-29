@@ -840,6 +840,136 @@
    "explanation": "A partly seated ribbon maps matrix lines incorrectly, producing wrong characters. Regional formats and Num Lock would not scramble specific keys this way.",
    "source": "CompTIA A+ 220-1101 objective 1.4 (laptop hardware)",
    "sh": "ok"
+  },
+  {
+   "id": "ap-061",
+   "q": "A desktop PC powers on but shows no display and emits a repeating beep pattern. What does this indicate?",
+   "choices": [
+    "A Windows update",
+    "A POST hardware fault identified by the beep code",
+    "An overheating monitor",
+    "A full hard drive"
+   ],
+   "answer": 0,
+   "explanation": "Beep codes are BIOS/UEFI power-on self-test error signals; the pattern identifies the failing component, often RAM or GPU.",
+   "source": "CompTIA A+ 220-1101 objective 3.5; vendor POST documentation"
+  },
+  {
+   "id": "ap-062",
+   "q": "Which connector type is used by most modern NVMe SSDs installed directly on the motherboard?",
+   "choices": [
+    "SATA III",
+    "M.2",
+    "IDE",
+    "eSATA"
+   ],
+   "answer": 1,
+   "explanation": "M.2 is the compact motherboard slot carrying PCIe lanes for NVMe SSDs; SATA is a separate cabled interface.",
+   "source": "CompTIA A+ 220-1101 objective 3.2"
+  },
+  {
+   "id": "ap-063",
+   "q": "A user reports their laptop battery swells and lifts the trackpad. What should you do?",
+   "choices": [
+    "Charge it fully",
+    "Puncture it carefully to release gas",
+    "Stop using it, power down and replace the battery per safety procedures",
+    "Put it in the freezer"
+   ],
+   "answer": 2,
+   "explanation": "Swollen lithium batteries are a fire risk; stop using the device, handle carefully and replace the battery through proper disposal channels.",
+   "source": "CompTIA A+ 220-1101 objective 5.1; manufacturer battery safety guidance"
+  },
+  {
+   "id": "ap-064",
+   "q": "Which Windows tool reverts system files and settings to an earlier state without affecting personal files?",
+   "choices": [
+    "Disk Defragmenter",
+    "System Restore",
+    "Task Manager",
+    "msconfig"
+   ],
+   "answer": 3,
+   "explanation": "System Restore rolls system files, drivers and registry back to a restore point; personal documents are untouched.",
+   "source": "CompTIA A+ 220-1102 objective 1.5; Microsoft documentation"
+  },
+  {
+   "id": "ap-065",
+   "q": "What is the purpose of PXE boot?",
+   "choices": [
+    "Encrypting the disk",
+    "Booting a computer from an image served over the network",
+    "Increasing CPU speed",
+    "Charging the battery"
+   ],
+   "answer": 0,
+   "explanation": "Preboot Execution Environment lets a machine load an OS image from a network server, used for mass deployment.",
+   "source": "CompTIA A+ 220-1101 objective 3.4"
+  },
+  {
+   "id": "ap-066",
+   "q": "A printer produces faded prints even with a new toner cartridge installed. What is a likely cause in a laser printer?",
+   "choices": [
+    "The USB cable",
+    "A dirty or failing drum unit or transfer roller",
+    "The monitor resolution",
+    "The keyboard layout"
+   ],
+   "answer": 1,
+   "explanation": "Faded output after toner replacement points to the imaging components: drum, transfer roller or fuser wear.",
+   "source": "CompTIA A+ 220-1101 objective 4.6"
+  },
+  {
+   "id": "ap-067",
+   "q": "Which RAID level provides striping with parity and survives a single disk failure using at least three disks?",
+   "choices": [
+    "RAID 0",
+    "RAID 1",
+    "RAID 5",
+    "JBOD"
+   ],
+   "answer": 2,
+   "explanation": "RAID 5 stripes data with distributed parity across three or more disks and tolerates one disk loss; RAID 0 has no redundancy.",
+   "source": "CompTIA A+ 220-1101 objective 3.3"
+  },
+  {
+   "id": "ap-068",
+   "q": "Which command renews a Windows machine's DHCP lease?",
+   "choices": [
+    "ipconfig /flushdns",
+    "ipconfig /renew",
+    "ping -t",
+    "tracert"
+   ],
+   "answer": 3,
+   "explanation": "ipconfig /renew requests a fresh lease from the DHCP server; /flushdns clears the resolver cache.",
+   "source": "CompTIA A+ 220-1102 objective 1.8; Microsoft documentation"
+  },
+  {
+   "id": "ap-069",
+   "q": "What does ESD stand for, and why does it matter when handling components?",
+   "choices": [
+    "Extra system drive; speeds up the PC",
+    "Electrostatic discharge; static can destroy sensitive circuits",
+    "Ethernet signal delay; slows networks",
+    "Enhanced screen display; improves video"
+   ],
+   "answer": 0,
+   "explanation": "Electrostatic discharge can silently damage components; wrist straps, mats and proper handling are the controls.",
+   "source": "CompTIA A+ 220-1101 objective 5.1"
+  },
+  {
+   "id": "ap-070",
+   "q": "A smartphone touchscreen is unresponsive after a drop but the display still shows an image. Which component most likely failed?",
+   "choices": [
+    "The battery",
+    "The digitizer",
+    "The SIM card",
+    "The speaker"
+   ],
+   "answer": 1,
+   "explanation": "The digitizer is the touch-sensitive layer; a drop can crack it while the LCD beneath keeps displaying.",
+   "source": "CompTIA A+ 220-1101 objective 1.4"
   }
  ]
 }

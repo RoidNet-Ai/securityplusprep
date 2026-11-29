@@ -560,6 +560,136 @@
    "explanation": "A distinct SSID into a VLAN with client isolation segments guests from corporate resources. Hidden SSIDs, WEP and MAC filters are not real segmentation.",
    "source": "CompTIA Security+ SY0-701 objective 3.2 (network segmentation)",
    "sh": "ok"
+  },
+  {
+   "id": "pb-041",
+   "q": "Scenario: a file server must keep serving shares if one disk fails, and rebuild automatically when a hot spare is present. Which configuration achieves this?",
+   "choices": [
+    "RAID 0 with no spare",
+    "RAID 5 or RAID 6 with a configured hot spare",
+    "A single large disk",
+    "Two disks in RAID 0"
+   ],
+   "answer": 0,
+   "explanation": "Redundant RAID levels tolerate disk failure; a hot spare automatically replaces the failed member and rebuild starts without intervention.",
+   "source": "CompTIA SY0-701 objective 4.2"
+  },
+  {
+   "id": "pb-042",
+   "q": "Scenario: developers need production-like data for testing but privacy rules forbid using real customer records. What is the BEST solution?",
+   "choices": [
+    "Copy the live database directly",
+    "Use data masking/synthetic data in the test environment",
+    "Email the data to the test team",
+    "Disable logging"
+   ],
+   "answer": 1,
+   "explanation": "Masked or synthetic data preserves format and volume without exposing real personal data, satisfying privacy requirements.",
+   "source": "CompTIA SY0-701 objective 5.5; GDPR anonymization guidance"
+  },
+  {
+   "id": "pb-043",
+   "q": "Scenario: after an outage, logs show one server flooding the network with broadcast traffic. Which switch feature would have limited the impact?",
+   "choices": [
+    "Jumbo frames",
+    "Storm control limiting broadcast rates",
+    "Port mirroring",
+    "Link aggregation"
+   ],
+   "answer": 2,
+   "explanation": "Storm control caps broadcast/multicast traffic per port, containing broadcast storms to the offending segment.",
+   "source": "CompTIA SY0-701 objective 2.2; Cisco storm control documentation"
+  },
+  {
+   "id": "pb-044",
+   "q": "Scenario: staff must access internal apps from personal phones, but corporate data must stay contained and remotely wipeable without wiping personal photos. Which technology fits?",
+   "choices": [
+    "Full device wipe only",
+    "Containerization separating work and personal data",
+    "Sharing one VPN password",
+    "Disabling encryption"
+   ],
+   "answer": 3,
+   "explanation": "MDM containerization creates a managed work profile: corporate data stays encrypted and wipeable inside the container, personal data untouched.",
+   "source": "CompTIA SY0-701 objective 3.1"
+  },
+  {
+   "id": "pb-045",
+   "q": "Scenario: an alert shows a workstation making DNS queries to random-looking domains at 3 AM. What is the MOST likely explanation?",
+   "choices": [
+    "Normal DHCP renewal",
+    "DGA-based malware beaconing to command and control",
+    "Windows Update",
+    "NTP synchronisation"
+   ],
+   "answer": 0,
+   "explanation": "Domain generation algorithms produce pseudo-random domains for C2; odd-hours queries to many random domains are classic beaconing.",
+   "source": "CompTIA SY0-701 objective 4.4; threat detection guidance"
+  },
+  {
+   "id": "pb-046",
+   "q": "Scenario: two offices must share files over the internet as if on one LAN, with all traffic encrypted. Which solution fits BEST?",
+   "choices": [
+    "Open FTP",
+    "A site-to-site IPsec VPN between the offices' gateways",
+    "Public SMB shares",
+    "Telnet to the file server"
+   ],
+   "answer": 1,
+   "explanation": "Site-to-site IPsec tunnels encrypt all traffic between gateways transparently, joining the sites securely over untrusted networks.",
+   "source": "CompTIA SY0-701 objective 3.2; RFC 4301"
+  },
+  {
+   "id": "pb-047",
+   "q": "Scenario: you must prove to auditors that only approved software runs on payment servers. Which control directly enforces this?",
+   "choices": [
+    "Antivirus scans weekly",
+    "Application allow listing",
+    "Screen savers",
+    "Disk quotas"
+   ],
+   "answer": 2,
+   "explanation": "Allow listing permits only explicitly approved executables to run, directly blocking unauthorized software on critical systems.",
+   "source": "CompTIA SY0-701 objective 3.2; NIST SP 800-167"
+  },
+  {
+   "id": "pb-048",
+   "q": "Scenario: a phishing email passed the gateway because the sender spoofed your own domain. Which published record would have let receivers reject it?",
+   "choices": [
+    "A longer TTL",
+    "A DMARC reject policy backed by SPF and DKIM",
+    "A larger MX priority",
+    "An AAAA record"
+   ],
+   "answer": 3,
+   "explanation": "With DMARC p=reject and aligned SPF/DKIM, receiving servers reject spoofed mail claiming your domain.",
+   "source": "CompTIA SY0-701 objective 1.4; RFC 7489"
+  },
+  {
+   "id": "pb-049",
+   "q": "Scenario: legacy software requires an OS version that no longer receives patches, but cannot be replaced this year. What compensating control BEST reduces risk?",
+   "choices": [
+    "Give it full internet access",
+    "Isolate it on a segmented VLAN with strict ACLs and monitoring",
+    "Disable its firewall",
+    "Share its admin password"
+   ],
+   "answer": 0,
+   "explanation": "Segmentation and tight access rules contain an unpatchable legacy system; monitoring detects compromise of the high-risk asset.",
+   "source": "CompTIA SY0-701 objective 3.2; compensating controls guidance"
+  },
+  {
+   "id": "pb-050",
+   "q": "Scenario: users report slowness, and monitoring shows the DNS server resolving the same external name thousands of times per second from many internal hosts. What is happening?",
+   "choices": [
+    "Normal caching",
+    "A DNS amplification or tunneling pattern worth investigating as malicious",
+    "The server is too new",
+    "IPv6 autoconfiguration"
+   ],
+   "answer": 1,
+   "explanation": "Abnormal repeated external DNS queries from many hosts suggest DNS tunneling for exfiltration or participation in amplification abuse.",
+   "source": "CompTIA SY0-701 objective 4.4; DNS security guidance"
   }
  ]
 }
