@@ -7,7 +7,7 @@
    "choices": [
     "Enable verbose logging",
     "Deploy the app across multiple availability zones behind a load balancer with health checks",
-    "Increase the size of the single database server",
+    "Deploy a single very large instance in the biggest region with a generous headroom margin for growth",
     "Add more local SSD to the web server"
    ],
    "answer": 1,
@@ -19,7 +19,7 @@
    "id": "pb-002",
    "q": "Scenario: a user clicks a link and a fake login page steals their credentials. The URL is one letter off from the real site. Which layered defenses would most directly have stopped account takeover?",
    "choices": [
-    "Password complexity only",
+    "Stronger password complexity rules plus monthly expiry for all users and admins",
     "Full disk encryption",
     "Phishing-resistant MFA (FIDO2) plus user awareness and web filtering",
     "Longer session timeouts"
@@ -35,7 +35,7 @@
    "choices": [
     "Isolate the host from the network (EDR containment or switch quarantine)",
     "Reimage the host immediately",
-    "Block the IP at the perimeter and continue business as usual",
+    "Block the destination IP at the perimeter firewall and close the case as resolved",
     "Delete the local logs to protect privacy"
    ],
    "answer": 0,
@@ -49,7 +49,7 @@
    "choices": [
     "Encode keys in Base64",
     "Move secrets server-side; the app calls your API with short-lived user tokens, and rotate exposed keys",
-    "Ship keys only in the iOS build",
+    "Obfuscate the keys in the binary with a stronger encoding scheme so extraction takes attackers much longer",
     "Obfuscate the keys harder"
    ],
    "answer": 1,
@@ -61,7 +61,7 @@
    "id": "pb-005",
    "q": "Scenario: a hospital must give doctors fast access to records while proving who saw which record for compliance. Which combination fits best?",
    "choices": [
-    "One shared doctor account for speed",
+    "One shared account per ward for speed, with a signed usage policy",
     "Export records to USB for each ward",
     "Individual accounts, role-based access, and audited access logs",
     "Open access inside the LAN"
@@ -75,7 +75,7 @@
    "id": "pb-006",
    "q": "Scenario: after a vendor breach, your SOC must find whether any employee credentials from that vendor work on your SSO. What is the most direct control?",
    "choices": [
-    "Force a password reset only for executives",
+    "Block the vendor's domain at the email gateway and brief staff not to reuse corporate passwords anywhere",
     "Check for credential-stuffing attempts, enforce MFA, and require resets for reused passwords",
     "Block the vendor's website",
     "Disable the SSO"
@@ -90,7 +90,7 @@
    "q": "Scenario: a branch office needs its own firewall. Which default policy best follows zero-standing-trust?",
    "choices": [
     "Deny all by default; permit only documented required flows",
-    "Allow all outbound, block inbound ping only",
+    "Permit all by default; deny documented abuse cases as they appear over time",
     "Mirror the ISP router's defaults",
     "Allow all; log everything"
    ],
@@ -103,7 +103,7 @@
    "id": "pb-008",
    "q": "Scenario: ransomware hit one file server at 14:05. Backups: full every Sunday 01:00, incremental nightly 01:00. It is now Thursday 15:00. What is the data loss window if you restore correctly?",
    "choices": [
-    "Only changes since 14:05",
+    "Everything including the operating system",
     "All data since Sunday",
     "Only changes since Thursday 01:00",
     "Everything"
@@ -118,7 +118,7 @@
    "q": "Scenario: a public web form starts returning database errors when the input contains a single quote. What class of bug and fix?",
    "choices": [
     "SQL injection; parameterized queries and input validation",
-    "Buffer overflow; ASLR",
+    "Brute-force attack; rate limiting and account lockout controls",
     "CSRF; add tokens",
     "XSS; encode output"
    ],
@@ -133,7 +133,7 @@
    "choices": [
     "ZTNA: per-app, identity- and device-aware brokered access",
     "Open RDP to the internet with MFA",
-    "Full-tunnel VPN to the core switch",
+    "Split-tunnel VPN for everyone with longer session timeouts",
     "Site-to-site VPN to every home"
    ],
    "answer": 0,
@@ -145,7 +145,7 @@
    "id": "pb-011",
    "q": "Scenario: an auditor asks you to prove terminated employees lose access within 24 hours. Which process artifact provides this?",
    "choices": [
-    "Annual firewall exports",
+    "The signed offer letters of their replacements in each role",
     "The offboarding checklist tied to IAM deprovisioning logs",
     "The org chart",
     "The dress code policy"
@@ -162,7 +162,7 @@
     "Give it a static IP on the server VLAN",
     "Put it on the guest VLAN with client isolation and internet-only access",
     "Disable DHCP for the whole building",
-    "Wrap it in a Faraday bag during meetings only"
+    "Factory-reset it weekly and keep it on the main corporate VLAN for patching"
    ],
    "answer": 1,
    "explanation": "Segmenting IoT onto an isolated VLAN with no internal reach contains a compromised or chatty device while keeping it usable.",
@@ -175,7 +175,7 @@
    "choices": [
     "A wildcard certificate for *.example.com",
     "An EV certificate per host",
-    "One single-name cert per hostname",
+    "An extended validation certificate for every subdomain individually",
     "A self-signed cert per host"
    ],
    "answer": 0,
@@ -189,7 +189,7 @@
    "choices": [
     "Data sovereignty/residency",
     "Tokenization",
-    "Data at rest encryption",
+    "Data loss prevention tooling",
     "Data masking"
    ],
    "answer": 0,
@@ -201,7 +201,7 @@
    "id": "pb-015",
    "q": "Scenario: a web app must allow users to upload images but uploads keep arriving with embedded web shells. Which control set is appropriate?",
    "choices": [
-    "Move the uploads folder to /tmp",
+    "Trust the client-supplied Content-Type header and store files in a folder outside version control on the server",
     "Rename files to .jpg",
     "Trust the file extension",
     "Validate content type and magic bytes, store outside the web root, scan, and serve with safe headers"
@@ -218,7 +218,7 @@
     "Require VPN/ZTNA first, restrict SSH to the jump host by source IP, and use key-based auth only",
     "Change the SSH port to 2222",
     "Enable Telnet as a backup path",
-    "Publish SSH on all production hosts so it stays reachable"
+    "Give the engineer a static IP at home and open SSH to that address only, leaving everything else unchanged"
    ],
    "answer": 0,
    "explanation": "Layered access: reachability only through the hardened access path, source restrictions, and phishing-resistant key auth. Port changes are obscurity, not security.",
@@ -230,7 +230,7 @@
    "q": "Scenario: marketing wants third-party analytics on the payment page. Security review flags script-skimming risk (Magecart-style). Best mitigation?",
    "choices": [
     "Allow it but monitor monthly",
-    "Load scripts with HTTP for speed",
+    "Load all vendor scripts synchronously in the page head so marketing dashboards stay accurate and complete at all times",
     "Rename the payment page URL",
     "Keep third-party scripts off the payment flow; where unavoidable, use SRI, CSP and a separate payment iframe"
    ],
@@ -243,7 +243,7 @@
    "id": "pb-018",
    "q": "Scenario: you must choose between storing passwords with SHA-256 + salt or bcrypt(cost 12). Which and why?",
    "choices": [
-    "SHA-256: it is collision resistant",
+    "SHA-256 with a single global salt, since a stronger hash always beats a slow one",
     "Either: a salt makes them equal",
     "bcrypt: it is deliberately slow with tunable cost, resisting offline cracking",
     "SHA-256: faster verification"
@@ -258,7 +258,7 @@
    "q": "Scenario: a SaaS dashboard alerts that TLS certificates expire at random times because renewals are manual. What is the durable fix?",
    "choices": [
     "Switch to self-signed certs",
-    "Set calendar reminders per cert",
+    "Calendar reminders for the on-call engineer to renew manually each quarter",
     "Buy 5-year certificates",
     "Automate issuance and renewal (e.g., ACME) with expiry monitoring"
    ],
@@ -273,7 +273,7 @@
    "choices": [
     "Isolate it on a restricted segment, put a virtual-patching IPS rule in front, restrict access to named admins, and monitor",
     "Accept the risk silently",
-    "Move it to the DMZ with full internet access",
+    "Patch it anyway during the next maintenance window, accepting the outage and regression risk to the critical business process it supports",
     "Rename the server"
    ],
    "answer": 0,
@@ -285,7 +285,7 @@
    "id": "pb-021",
    "q": "Scenario: employees plug found USB drives into workstations 'to find the owner'. Two machines are now infected. Which controls target this behavior?",
    "choices": [
-    "A signed poster in the lobby",
+    "A policy reminder email to all staff and a freshly signed acceptable-use agreement from everyone",
     "Shredding paper records",
     "Stronger Wi-Fi passwords",
     "USB device control (block unapproved storage), autorun disabled, and targeted training"
@@ -302,7 +302,7 @@
     "Rename the files",
     "Restrict access, then review access logs to scope what was read, and follow breach-notification requirements",
     "Delete the bucket",
-    "Make the bucket private and declare the incident closed"
+    "Make the bucket private and move on; no customer notice is ever needed for simple storage misconfigurations like this one"
    ],
    "answer": 1,
    "explanation": "Contain (make private) then scope with object-access logs; if personal data was exposed, legal/notification duties (e.g., GDPR 72-hour clock) apply.",
@@ -314,7 +314,7 @@
    "q": "Scenario: your SIEM raises 4,000 alerts a day and analysts ignore most. What is the most effective improvement?",
    "choices": [
     "Forward all alerts to email",
-    "Add more log sources immediately",
+    "Hire more analysts until every single alert gets a full manual review each day, whatever the cost to the security budget",
     "Disable noisy sources",
     "Tune rules, deduplicate, risk-score alerts and automate enrichment so analysts see fewer, higher-fidelity cases"
    ],
@@ -327,7 +327,7 @@
    "id": "pb-024",
    "q": "Scenario: two data centers must fail over within 5 minutes with at most 1 minute of data loss for the payment DB. Which design meets it?",
    "choices": [
-    "Nightly backup to the second site",
+    "Nightly backups shipped to the second site with a documented same-day restore procedure",
     "Cold standby server",
     "Weekly tape shipped by courier",
     "Synchronous or near-sync replication with automated failover and tested runbooks"
@@ -343,7 +343,7 @@
    "choices": [
     "Lock dependencies, use a private registry with vetting/scanning, and require review for new versions",
     "Install packages only at night",
-    "Skip version pinning to stay current",
+    "Pin the package version and add a code comment warning developers never to update it again under any circumstances",
     "Run builds as root for speed"
    ],
    "answer": 0,
@@ -355,7 +355,7 @@
    "id": "pb-026",
    "q": "Scenario: staff must reach internal apps from home. Policy forbids exposing the apps publicly. Which solution best fits?",
    "choices": [
-    "Moving the apps to a public bucket with obscured names",
+    "Port-forward RDP on the edge firewall to each worker's registered home IP address",
     "A public proxy with a secret URL",
     "A VPN concentrator with MFA so remote users tunnel into the internal network",
     "Port-forwarding each app on the firewall"
@@ -370,7 +370,7 @@
    "q": "Scenario: an auditor asks for proof that firewall rule changes are reviewed and approved before deployment. Which process artifact best provides this?",
    "choices": [
     "The DHCP lease table",
-    "The firewall's packet capture",
+    "The firewall vendor's configuration backup archives",
     "Change management tickets with recorded approvals",
     "A list of admin passwords"
    ],
@@ -386,7 +386,7 @@
     "WPA3 plus MAC filtering",
     "Screen filters plus cable locks",
     "Network DLP plus endpoint USB device control",
-    "Full disk encryption plus BIOS password"
+    "Encrypted email alone between named doctors and staff"
    ],
    "answer": 2,
    "explanation": "DLP flags record exfiltration while endpoint device control blocks USB storage writes; encryption and physical controls do not stop an authorized reader copying files.",
@@ -398,7 +398,7 @@
    "q": "Scenario: after a phishing email, one workstation ran a malicious macro. It is contained but you must prevent recurrence. Which two changes help most?",
    "choices": [
     "Block macros from internet-sourced files and run user phishing training",
-    "Disable Windows Update and enable macros everywhere",
+    "Restore the workstation from backup and increase email attachment size limits",
     "Remove antivirus and reimage yearly",
     "Buy larger monitors and disable the firewall"
    ],
@@ -412,7 +412,7 @@
    "q": "Scenario: a web app stores session tokens in localStorage and was hit by XSS that stole them. Which change best reduces token theft via XSS?",
    "choices": [
     "Rename the storage key",
-    "Compress responses with gzip",
+    "Encrypt localStorage with a key shipped in the JavaScript bundle",
     "Move tokens to HttpOnly, Secure, SameSite cookies",
     "Increase the token length"
    ],
@@ -428,7 +428,7 @@
     "A cold site with documentation",
     "Synchronous replication to a standby site with automated promotion",
     "Weekly rsync of database files",
-    "Nightly tape backups to the second site"
+    "Weekly tape backups couriered to the standby site in a fireproof case"
    ],
    "answer": 1,
    "explanation": "Synchronous replication keeps the standby current (near-zero RPO) and automated promotion gives fast failover. Tapes and weekly copies lose hours to days of data.",
@@ -440,7 +440,7 @@
    "q": "Scenario: developers hard-code API keys in a public Git repo. The leak is found during a scan. What is the correct immediate sequence?",
    "choices": [
     "Revoke/rotate the exposed keys, remove them from history, then adopt a secrets manager",
-    "Delete the repo and create a new one with the same keys",
+    "Delete the repository and recreate it under a different name so old links break for attackers",
     "Email the team the keys so they remember them",
     "Change the keys next quarter"
    ],
@@ -455,7 +455,7 @@
    "choices": [
     "A spreadsheet of passwords",
     "One shared contractor account",
-    "Local admin for all contractors",
+    "One shared contractor account per team with the password rotated monthly by the IT department",
     "Group-based access tied to the contract end date with automated deprovisioning"
    ],
    "answer": 3,
@@ -469,7 +469,7 @@
    "choices": [
     "Reboot the host to clear the beacon",
     "Isolate the host from the network and begin forensic triage",
-    "Ignore it because IDS often false-alarms",
+    "Increase logging verbosity and watch for a second beacon from the host",
     "Block all outbound traffic company-wide"
    ],
    "answer": 1,
@@ -495,7 +495,7 @@
    "id": "pb-036",
    "q": "Scenario: logs show a service account logging in interactively at 3 AM from a foreign country. The account only runs batch jobs on one server. What does this most likely indicate?",
    "choices": [
-    "Successful password rotation",
+    "A scheduled task running under that account credentials",
     "A time zone display bug",
     "Credential compromise of the service account",
     "Normal batch behavior"
@@ -512,7 +512,7 @@
     "A managed file-sharing service with expiring link, MFA and download logging",
     "A public FTP server",
     "A USB stick mailed without encryption",
-    "An email attachment to the auditor's personal Gmail"
+    "A personal email account with a ZIP password sent in the very same email message"
    ],
    "answer": 0,
    "explanation": "Managed sharing gives authentication, expiry and audit logging. Personal email, public FTP and unencrypted media lack control and traceability.",
@@ -523,7 +523,7 @@
    "id": "pb-038",
    "q": "Scenario: ransomware hit a file server at midnight. Backups run nightly and are immutable. What is the expected data loss window?",
    "choices": [
-    "No loss, immutable means real-time",
+    "Nothing at all; RAID mirroring already covers the loss",
     "One week",
     "Up to the time since the last backup (roughly a day)",
     "Loss depends on the ransom amount"
@@ -539,7 +539,7 @@
    "choices": [
     "Their pricing page",
     "Their marketing brochure",
-    "A verbal assurance from the sales rep",
+    "A signed NDA and the vendor's own published security whitepaper",
     "A recent SOC 2 Type II report or equivalent independent audit"
    ],
    "answer": 3,
@@ -552,7 +552,7 @@
    "q": "Scenario: Wi-Fi for guests must be isolated from the corporate LAN on the same access points. Which features achieve this?",
    "choices": [
     "MAC address filtering only",
-    "Sharing the corporate SSID but hiding it",
+    "WPA3 with a shared passphrase given to guests verbally at reception",
     "WEP on the corporate SSID",
     "A separate guest SSID mapped to a guest VLAN with client isolation"
    ],
@@ -578,7 +578,7 @@
    "id": "pb-042",
    "q": "Scenario: developers need production-like data for testing but privacy rules forbid using real customer records. What is the BEST solution?",
    "choices": [
-    "Copy the live database directly",
+    "A read-only copy of the production database for maximum realism",
     "Use data masking/synthetic data in the test environment",
     "Email the data to the test team",
     "Disable logging"
@@ -633,7 +633,7 @@
     "Open FTP",
     "A site-to-site IPsec VPN between the offices' gateways",
     "Public SMB shares",
-    "Telnet to the file server"
+    "A shared SFTP account on a public cloud VM instance in one office"
    ],
    "answer": 1,
    "explanation": "Site-to-site IPsec tunnels encrypt all traffic between gateways transparently, joining the sites securely over untrusted networks.",
@@ -685,7 +685,7 @@
     "Normal caching",
     "A DNS amplification or tunneling pattern worth investigating as malicious",
     "The server is too new",
-    "IPv6 autoconfiguration"
+    "Normal load from a new software rollout across the entire corporate estate"
    ],
    "answer": 1,
    "explanation": "Abnormal repeated external DNS queries from many hosts suggest DNS tunneling for exfiltration or participation in amplification abuse.",

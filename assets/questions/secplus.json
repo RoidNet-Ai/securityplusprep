@@ -8,7 +8,7 @@
     "Full disk encryption with a TPM-bound key",
     "NTFS file permissions",
     "A BIOS boot password",
-    "Screensaver lock with password"
+    "A strong BIOS boot password and cable lock"
    ],
    "answer": 0,
    "explanation": "Full disk encryption (FDE) with a TPM-bound key protects data at rest even when the drive is moved to another system. File permissions and boot passwords are bypassed once the drive is read externally.",
@@ -61,7 +61,7 @@
    "id": "sp-005",
    "q": "What does a SIEM primarily provide to a security operations team?",
    "choices": [
-    "Automated firewall rule generation",
+    "Deep packet inspection of all network traffic in real time",
     "Physical access control",
     "Centralized log aggregation, correlation and alerting",
     "Endpoint disk encryption"
@@ -90,7 +90,7 @@
    "q": "A developer stores user passwords as unsalted MD5 hashes. What is the main risk?",
    "choices": [
     "Identical passwords produce identical hashes and rainbow tables crack them quickly",
-    "The hashes take too much storage",
+    "MD5 is reversible with enough compute, so an attacker can simply decrypt the stored hashes offline",
     "MD5 hashes cannot be backed up",
     "MD5 is too slow for login"
    ],
@@ -145,7 +145,7 @@
    "id": "sp-011",
    "q": "A zero-day vulnerability is best described as a flaw that:",
    "choices": [
-    "Has a patch available but not applied",
+    "Has a public exploit but no CVE identifier assigned yet by MITRE",
     "Requires physical access to exploit",
     "Is unknown to the vendor with no fix available when exploited",
     "Only affects legacy systems"
@@ -157,9 +157,9 @@
   },
   {
    "id": "sp-012",
-   "q": "Which control type is a security awareness training program?",
+   "q": "Which control category does a security awareness training program belong to?",
    "choices": [
-    "Compensating",
+    "Technical (logical) access control",
     "Physical",
     "Technical",
     "Administrative (managerial)"
@@ -173,7 +173,7 @@
    "id": "sp-013",
    "q": "An analyst finds traffic where DNS queries carry unusual encoded subdomains to an external domain. What technique is likely in use?",
    "choices": [
-    "Round-robin load balancing",
+    "A misconfigured resolver leaking internal zone data",
     "Split-horizon DNS",
     "DNSSEC validation",
     "DNS tunneling for data exfiltration"
@@ -204,7 +204,7 @@
     "Inspect TLS traffic",
     "Cache DNS responses",
     "Provide a single hardened access point into a restricted management zone",
-    "Load balance web traffic"
+    "Load-balance administrative sessions across several servers for resilience"
    ],
    "answer": 2,
    "explanation": "A jump server is a hardened intermediary through which administrators reach systems in a protected segment, concentrating logging and access control.",
@@ -230,7 +230,7 @@
    "q": "A certificate's private key is suspected stolen. What should the CA do so clients stop trusting it before expiry?",
    "choices": [
     "Move it to a new SAN entry",
-    "Renew the certificate early",
+    "Reissue the certificate with a longer validity period",
     "Lower the key length",
     "Add it to the CRL or serve it via OCSP as revoked"
    ],
@@ -244,7 +244,7 @@
    "q": "Which authentication protocol uses tickets and a key distribution center (KDC)?",
    "choices": [
     "RADIUS",
-    "TACACS+",
+    "RADIUS/TACACS+",
     "Kerberos",
     "EAP"
    ],
@@ -259,7 +259,7 @@
    "choices": [
     "Access is reviewed once per decade",
     "Only managers may access data",
-    "All users get admin rights to avoid delays",
+    "Users get broad access initially, trimmed after their first audit",
     "Users get only the access needed for their job, no more"
    ],
    "answer": 3,
@@ -287,7 +287,7 @@
    "choices": [
     "Requires agents on every endpoint",
     "Cannot detect network attacks",
-    "Only monitors and alerts while IDS blocks",
+    "Only monitors mirrored traffic out-of-band and cannot affect live flows in any way at all",
     "Sits inline and can block traffic in real time, while an IDS only detects and alerts"
    ],
    "answer": 3,
@@ -300,7 +300,7 @@
    "q": "What is typosquatting?",
    "choices": [
     "Registering domain names that are common misspellings of a target site",
-    "Guessing passwords from leaked lists",
+    "Compromising a registrar account to transfer a domain away to another provider",
     "Injecting scripts into web pages",
     "Cloning RFID badges"
    ],
@@ -327,7 +327,7 @@
    "id": "sp-024",
    "q": "What does multifactor authentication (MFA) require at minimum?",
    "choices": [
-    "A password plus a security question",
+    "Two passwords of at least twelve characters each",
     "Two devices",
     "Two passwords",
     "Two factors from different categories"
@@ -358,7 +358,7 @@
     "Carrier-level blocking",
     "MDM with BYOD containerization (work profile)",
     "No management, just a policy",
-    "COPE with full device wipe only"
+    "A company-owned phone for every employee (COPE)"
    ],
    "answer": 1,
    "explanation": "Mobile device management with a work container/profile separates corporate data so it can be wiped selectively without erasing personal content.",
@@ -372,7 +372,7 @@
     "Air gap",
     "Bollard",
     "Access control vestibule (mantrap)",
-    "Faraday cage"
+    "A CCTV-monitored parking barrier gate"
    ],
    "answer": 2,
    "explanation": "A mantrap (access control vestibule) uses two interlocked doors to control entry one person at a time and stop tailgating.",
@@ -386,7 +386,7 @@
     "Encrypt the password",
     "Ensure identical passwords produce different hashes and defeat precomputed tables",
     "Speed up verification",
-    "Make the hash reversible"
+    "Make the hash output longer so brute-force attacks take more memory and time on the attacker's hardware"
    ],
    "answer": 1,
    "explanation": "A unique random salt per password defeats rainbow tables and forces attackers to crack each hash individually.",
@@ -411,7 +411,7 @@
    "id": "sp-030",
    "q": "What kind of malware encrypts a victim's files and demands payment for the decryption key?",
    "choices": [
-    "Rootkit",
+    "Spyware/Adware",
     "Spyware",
     "Adware",
     "Ransomware"
@@ -426,7 +426,7 @@
    "q": "In PKI, what does the certificate authority (CA) do?",
    "choices": [
     "Assigns IP addresses",
-    "Routes encrypted traffic",
+    "Verifies website content is free of malware before signing anything for customers",
     "Stores user passwords",
     "Issues and signs digital certificates that bind public keys to identities"
    ],
@@ -440,7 +440,7 @@
    "q": "Which network segmentation approach isolates workloads so each gets only explicitly allowed communication paths, assuming breach?",
    "choices": [
     "Flat network with one VLAN",
-    "MAC filtering on one switch",
+    "A single flat VLAN for all servers with strong ACLs at the edge",
     "Single perimeter firewall",
     "Zero trust with microsegmentation"
    ],
@@ -455,7 +455,7 @@
    "choices": [
     "Benchmark firewall throughput",
     "Walk incident responders through a simulated scenario to test the plan",
-    "Physically evacuate the building",
+    "Restore a real backup to prove that recovery works end to end under load",
     "Restore backups to production"
    ],
    "answer": 1,
@@ -481,7 +481,7 @@
    "id": "sp-035",
    "q": "Cross-site scripting (XSS) primarily targets:",
    "choices": [
-    "The TLS certificate store",
+    "The web server's memory with injected payloads",
     "The web server's database",
     "The DNS resolver",
     "Other users' browsers with injected scripts"
@@ -525,7 +525,7 @@
    "choices": [
     "Compresses backups",
     "Encrypts the whole disk",
-    "Deletes data permanently",
+    "Encrypts data so only authorized applications can read it in production environments at runtime",
     "Replaces sensitive values with realistic but fictional ones in non-production environments"
    ],
    "answer": 3,
@@ -538,7 +538,7 @@
    "q": "Which governance document classifies data by sensitivity such as public, internal, confidential?",
    "choices": [
     "Change management plan",
-    "Penetration test report",
+    "Acceptable use policy (AUP)",
     "Asset inventory",
     "Data classification policy"
    ],
@@ -554,7 +554,7 @@
     "Downgrading the connection to HTTP before the browser upgrades, unless HSTS prevents it",
     "Flooding the CA with requests",
     "Guessing the TLS session key",
-    "Changing the server's public key"
+    "Replaying an old recorded TLS handshake to decrypt the session keys afterwards offline at leisure"
    ],
    "answer": 0,
    "explanation": "SSL-stripping keeps the victim on plain HTTP. HSTS tells browsers to only use HTTPS for the domain, defeating the downgrade after first contact (or via preload).",
@@ -566,7 +566,7 @@
    "q": "Which secure coding practice best prevents injection attacks?",
    "choices": [
     "Server-side input validation with parameterized queries",
-    "Client-side validation only",
+    "Escaping output with a client-side sanitizer library alone",
     "Obfuscating the code",
     "Longer passwords for users"
    ],
@@ -582,7 +582,7 @@
     "Encrypted storage",
     "Automatic patching",
     "A decoy system that lures attackers and reveals their techniques",
-    "Faster production servers"
+    "A second firewall with stricter rules than the first one on the perimeter"
    ],
    "answer": 2,
    "explanation": "A honeypot is a decoy with no legitimate users; any interaction is suspicious, giving early warning and threat intelligence.",
@@ -595,7 +595,7 @@
    "choices": [
     "SMS can be intercepted via SIM swap and SS7 attacks",
     "SMS codes are too long",
-    "SMS codes expire too fast",
+    "Users often forward the codes to attackers in phishing emails",
     "SMS requires a smartphone"
    ],
    "answer": 0,
@@ -652,7 +652,7 @@
     "Redundancy across sites",
     "Proof of origin and integrity that a sender cannot later deny",
     "Anonymous communication",
-    "Encryption of data at rest"
+    "Encryption of messages so only the intended recipient can read them"
    ],
    "answer": 1,
    "explanation": "Non-repudiation, typically via digital signatures, binds an action to a signer with integrity evidence so it cannot be credibly denied.",
@@ -663,7 +663,7 @@
    "id": "sp-048",
    "q": "Which algorithm is a modern asymmetric signature scheme based on elliptic curves?",
    "choices": [
-    "RC4",
+    "AES-256-GCM",
     "MD5",
     "DES",
     "ECDSA"
@@ -677,7 +677,7 @@
    "id": "sp-049",
    "q": "A SIEM correlation rule fires when a single account fails login on ten servers within a minute. Which attack pattern is this most consistent with?",
    "choices": [
-    "A successful SQL injection",
+    "A single user repeatedly forgetting their password",
     "A smurf attack",
     "Typosquatting",
     "Password spraying across hosts"
@@ -692,7 +692,7 @@
    "q": "Which control type is a security awareness training program?",
    "choices": [
     "Technical control",
-    "Detective hardware",
+    "Technical (logical) preventive control",
     "Administrative (managerial) control",
     "Physical control"
    ],
@@ -708,7 +708,7 @@
     "Speed up brute force",
     "Make identical passwords produce different hashes and defeat rainbow tables",
     "Compress the database",
-    "Encrypt the password reversibly"
+    "Make the hash output longer so precomputed lookup tables need more disk space"
    ],
    "answer": 1,
    "explanation": "A per-password random salt makes precomputed rainbow tables useless and gives identical passwords distinct hashes. Hashing stays one-way.",
@@ -733,7 +733,7 @@
    "id": "sp-053",
    "q": "In PKI, what does a certificate revocation list (CRL) contain?",
    "choices": [
-    "A list of trusted root keys",
+    "Public keys of all certificates currently in force in the domain",
     "Serial numbers of certificates revoked before expiry",
     "All expired passwords",
     "Encrypted private keys"
@@ -749,7 +749,7 @@
    "choices": [
     "VPN access implies full access",
     "Trust all RFC1918 traffic",
-    "Perimeter firewall is sufficient",
+    "Trust internal traffic but log every packet fully forever",
     "Never trust, always verify each request explicitly"
    ],
    "answer": 3,
@@ -764,7 +764,7 @@
     "Email filtering",
     "Only signature matching of files",
     "Continuous telemetry and behavioral detection with response actions",
-    "Packet capture for the whole network"
+    "Signature-only antivirus scanning on a fixed daily schedule overnight"
    ],
    "answer": 2,
    "explanation": "EDR records process/behavior telemetry, detects suspicious activity patterns and can isolate hosts; legacy AV is mainly signature-based.",
@@ -805,7 +805,7 @@
    "choices": [
     "Memorandum of understanding",
     "Recovery time objective in the BIA/DR plan",
-    "Service level agreement for support desk",
+    "Service level agreement with the vendor (SLA)",
     "Acceptable use policy"
    ],
    "answer": 1,
@@ -819,7 +819,7 @@
    "choices": [
     "Accelerate web traffic",
     "Store backups offsite",
-    "Load-balance VPN tunnels",
+    "Spread admin access across many entry points so no single outage ever blocks administrators",
     "Provide a single hardened, monitored entry point for admin access to internal systems"
    ],
    "answer": 3,
@@ -848,7 +848,7 @@
     "Replaces card numbers with non-sensitive surrogates mapped in a vault",
     "Hashes the card for storage",
     "Masks logs only",
-    "Encrypts the card with a public key"
+    "Hashes card numbers so they cannot be reversed by anyone, including the merchant's own systems"
    ],
    "answer": 0,
    "explanation": "Tokenization swaps PANs for random tokens whose mapping lives in a secure vault, shrinking PCI scope. Hashing cards is not reversible for use.",
@@ -860,7 +860,7 @@
    "q": "Which incident response phase includes eradication and recovery?",
    "choices": [
     "The phase after containment, before lessons learned",
-    "Post-incident activity",
+    "The phase after lessons learned, before the preparation",
     "Preparation",
     "Detection and analysis"
    ],
@@ -873,7 +873,7 @@
    "id": "sp-063",
    "q": "A company wants login risk scoring using device health, location and behavior before granting access. Which concept applies?",
    "choices": [
-    "Static password policy",
+    "Time-based one-time passwords (TOTP)",
     "MAC filtering",
     "Port security",
     "Adaptive/risk-based authentication"
@@ -889,7 +889,7 @@
    "choices": [
     "Degaussing the provider's disks",
     "Physical shredding",
-    "Overwriting with zeros on shared arrays",
+    "Degaussing the physical drives in the provider's facility",
     "Cryptographic erasure by destroying the encryption keys"
    ],
    "answer": 3,
@@ -904,7 +904,7 @@
     "Faster procurement",
     "Unmanaged systems handling data without security review or monitoring",
     "Too many approved tools",
-    "Higher software license counts only"
+    "Employees spending too much time on personal devices during working hours, reducing productivity"
    ],
    "answer": 1,
    "explanation": "Shadow IT bypasses governance: no risk assessment, patching, monitoring or data controls, creating blind spots for the security team.",
@@ -980,7 +980,7 @@
    "id": "sp-071",
    "q": "DNSSEC protects DNS by...",
    "choices": [
-    "Encrypting DNS queries end to end",
+    "Encrypting DNS queries between the client and resolver with TLS or HTTPS",
     "Digitally signing DNS records so resolvers can validate authenticity",
     "Hiding domain names",
     "Blocking all UDP"
@@ -1019,9 +1019,9 @@
    "id": "sp-074",
    "q": "Which wireless attack clones a legitimate access point to harvest credentials?",
    "choices": [
-    "Deauthentication flood",
+    "Evil twin (rogue AP)",
     "Evil twin",
-    "War chalking",
+    "Deauthentication flood attack",
     "Jamming"
    ],
    "answer": 0,
@@ -1034,7 +1034,7 @@
    "choices": [
     "Marketing compliance",
     "A consistent minimum security configuration for systems",
-    "Maximum performance tuning",
+    "Documenting the maximum security settings for compliance audits",
     "Removing all software"
    ],
    "answer": 1,
@@ -1086,7 +1086,7 @@
    "choices": [
     "Blocking all traffic",
     "Aggregating and correlating logs to detect, alert on and investigate incidents",
-    "Assigning IP addresses",
+    "Blocking malicious traffic inline before it reaches endpoints anywhere on the network",
     "Backing up files"
    ],
    "answer": 1,

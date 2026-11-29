@@ -8,7 +8,7 @@
     "Flash the BIOS",
     "Replace the CPU",
     "Reseat the RAM modules and retest",
-    "Replace the power supply"
+    "Replace the motherboard battery and clear CMOS, then retest"
    ],
    "answer": 2,
    "explanation": "Beep codes pointing at memory call for reseating or testing RAM one stick at a time before replacing parts.",
@@ -19,7 +19,7 @@
    "id": "ap-002",
    "q": "Which connector type is used by most modern M.2 NVMe SSDs?",
    "choices": [
-    "PATA (IDE)",
+    "B key M.2 slot over SATA lanes only",
     "SATA III",
     "SAS-2",
     "M key M.2 slot over PCIe lanes"
@@ -77,7 +77,7 @@
    "choices": [
     "Keep trying harder chargers",
     "Power off and gently clean with a non-conductive pick or compressed air",
-    "Pour isopropyl alcohol into the port",
+    "Keep trying different cables and wall adapters until one finally works reliably",
     "Scrape it with a metal pin"
    ],
    "answer": 1,
@@ -89,7 +89,7 @@
    "id": "ap-007",
    "q": "Which Windows tool shows startup programs and lets you disable them for troubleshooting?",
    "choices": [
-    "Windows Fax and Scan",
+    "Device Manager hardware list",
     "Disk Defragmenter",
     "Task Manager Startup tab",
     "Credential Manager"
@@ -103,7 +103,7 @@
    "id": "ap-008",
    "q": "What does an uninterruptible power supply (UPS) provide that a surge protector does not?",
    "choices": [
-    "Ground fault interruption",
+    "Cleaner sine-wave power for sensitive equipment only",
     "More outlets",
     "Battery backup power during an outage",
     "Surge suppression"
@@ -131,7 +131,7 @@
    "id": "ap-010",
    "q": "A PC boots but the time and date reset after every power-off. What is the likely cause?",
    "choices": [
-    "Loose SATA cable",
+    "Failing BIOS firmware chip",
     "Failing CMOS battery",
     "Outdated drivers",
     "Bad RAM"
@@ -148,7 +148,7 @@
     "802.11g",
     "802.11ax (Wi-Fi 6E)",
     "802.11n (Wi-Fi 4)",
-    "802.11ac (Wi-Fi 5)"
+    "802.11ac (Wi-Fi 5) wave 2"
    ],
    "answer": 1,
    "explanation": "Wi-Fi 6E extends 802.11ax into the 6 GHz band, and 6 GHz operation requires WPA3/OWE security.",
@@ -175,7 +175,7 @@
    "choices": [
     "Measure power draw",
     "Keep tools from rolling away",
-    "Improve grounding of the building",
+    "Improve grip and comfort so technicians can handle small components more safely",
     "Equalize charge between the technician and components to prevent static damage"
    ],
    "answer": 3,
@@ -215,7 +215,7 @@
    "id": "ap-016",
    "q": "What does PXE allow a machine to do?",
    "choices": [
-    "Encrypt the hard drive",
+    "Boot from a hidden recovery partition automatically",
     "Boot an operating system over the network",
     "Charge over USB-C",
     "Print without drivers"
@@ -243,7 +243,7 @@
    "id": "ap-018",
    "q": "A workstation got an APIPA address 169.254.42.10. What does that tell you?",
    "choices": [
-    "DNS is misconfigured",
+    "The DNS server is unreachable from the network",
     "It could not reach a DHCP server",
     "IPv6 is disabled",
     "It has a static IP"
@@ -274,7 +274,7 @@
     "Power off and unplug the machine",
     "Remove the CMOS battery",
     "Wear rubber gloves",
-    "Ground the case to a water pipe"
+    "Ground the workbench with an antistatic mat"
    ],
    "answer": 0,
    "explanation": "Always power down and unplug before internal work, then use ESD protection. Gloves and pipe grounding are not the standard practice.",
@@ -314,7 +314,7 @@
    "q": "What does 'dual-channel' memory require to activate?",
    "choices": [
     "A 64-bit CPU only",
-    "Four modules of any size",
+    "Any two modules of the same capacity installed in any two slots",
     "ECC memory",
     "Two identical modules in the correct paired slots"
    ],
@@ -341,7 +341,7 @@
    "id": "ap-025",
    "q": "A desktop powers on for one second then turns off, repeatedly. All cables are seated. Which component should you suspect first?",
    "choices": [
-    "Optical drive",
+    "RAM modules or board",
     "Keyboard",
     "Power supply (PSU)",
     "Case fan"
@@ -355,7 +355,7 @@
    "id": "ap-026",
    "q": "Which protocol and port does secure web browsing use?",
    "choices": [
-    "HTTP on 80",
+    "HTTP on port 8080 with TLS",
     "HTTPS on 443",
     "SSH on 22",
     "FTP on 21"
@@ -371,7 +371,7 @@
    "choices": [
     "Doubling CPU speed",
     "Running multiple isolated operating systems on one machine",
-    "Removing the need for RAM",
+    "Better graphics performance through GPU sharing across applications and users, with no other meaningful benefit",
     "Bypassing licensing"
    ],
    "answer": 1,
@@ -400,7 +400,7 @@
     "Boot into Safe Mode and roll back the driver",
     "Run Disk Cleanup",
     "Reinstall Windows",
-    "Replace the motherboard"
+    "Reinstall Windows from scratch immediately to guarantee a clean system"
    ],
    "answer": 0,
    "explanation": "A driver change right before BSODs points at that driver. Safe Mode loads minimal drivers so you can roll back or uninstall it.",
@@ -413,7 +413,7 @@
    "choices": [
     "Insulate electrically",
     "Fill microscopic gaps to improve heat transfer from CPU to heatsink",
-    "Glue the CPU to the socket",
+    "Glue the heatsink permanently to the CPU so it cannot vibrate loose under load",
     "Cool the air in the case"
    ],
    "answer": 1,
@@ -427,7 +427,7 @@
    "choices": [
     "PCIe 6/8-pin (or 12VHPWR)",
     "ATX 24-pin",
-    "Molex 4-pin",
+    "Molex 4-pin peripheral connector",
     "SATA power"
    ],
    "answer": 0,
@@ -470,7 +470,7 @@
     "Single-mode fiber",
     "Cat5e STP",
     "Cat6 UTP",
-    "Coaxial RG-6"
+    "Coaxial RG-6 cable with shielding"
    ],
    "answer": 0,
    "explanation": "Fiber uses light, so EMI does not affect it, and single-mode carries kilometers between buildings.",
@@ -482,7 +482,7 @@
    "q": "What does the 'pinning' of a CPU package to the socket (LGA) mean for installation?",
    "choices": [
     "Solder the CPU in",
-    "Pins are on the CPU and must align with socket holes",
+    "Pins are on the CPU; drop it straight down and press firmly until it clicks into place",
     "Pins are in the socket; align the notches and lower the load plate without force",
     "Thermal paste locks the CPU"
    ],
@@ -523,7 +523,7 @@
    "id": "ap-038",
    "q": "Which mobile feature lets a phone share its cellular data connection over Wi-Fi?",
    "choices": [
-    "Screen mirroring",
+    "Bluetooth pairing mode",
     "NFC pairing",
     "Airplane mode",
     "Hotspot (tethering)"
@@ -540,7 +540,7 @@
     "A firmware backup",
     "Software that lets the OS communicate with a hardware device",
     "A type of USB port",
-    "A hardware ID sticker"
+    "Firmware permanently stored on the device's own flash memory chip"
    ],
    "answer": 1,
    "explanation": "Drivers translate OS calls into device-specific commands; missing or wrong drivers cause devices to malfunction or vanish.",
@@ -553,7 +553,7 @@
    "choices": [
     "Move the pagefile only",
     "Use RAID 1 inside the laptop",
-    "Copy the Windows folder over USB",
+    "Copy the user folders to an external drive, then reinstall the applications manually",
     "Clone the disk with imaging software, then swap the drives"
    ],
    "answer": 3,
@@ -567,7 +567,7 @@
    "choices": [
     "The LCD panel matrix itself",
     "The backlight or its inverter/LED driver circuit",
-    "The display cable between GPU and panel",
+    "A loose video cable between the motherboard and panel",
     "The GPU"
    ],
    "answer": 1,
@@ -581,7 +581,7 @@
    "choices": [
     "USB-C with DisplayPort Alt Mode and USB Power Delivery",
     "Micro HDMI",
-    "Thunderbolt 2 over Mini DisplayPort",
+    "USB-C with Thunderbolt disabled and charging-only support",
     "USB-A 3.2 Gen 2"
    ],
    "answer": 0,
@@ -594,7 +594,7 @@
    "q": "A user reports their phone battery drains in two hours after a recent app install spree. What is the best first troubleshooting step?",
    "choices": [
     "Flash a custom ROM",
-    "Factory reset the phone",
+    "Replace the battery immediately, since sudden drain always means cell failure",
     "Check battery usage stats to find the offending app",
     "Replace the battery"
    ],
@@ -622,7 +622,7 @@
    "q": "A PC repeatedly shuts down under load after a new graphics card was installed. Temperatures are normal. What is the most probable cause?",
    "choices": [
     "The PSU cannot supply enough wattage for the new card",
-    "The case fans are too loud",
+    "The motherboard VRM is electrically incompatible with the new card",
     "The SATA cable is loose",
     "The RAM is incompatible"
    ],
@@ -649,7 +649,7 @@
    "id": "ap-047",
    "q": "A printer produces blank pages even with a new toner cartridge installed and all seals removed. It is a laser printer. What is a likely cause?",
    "choices": [
-    "A corrupted print spooler job",
+    "An empty waste toner container blocking the paper path",
     "An empty paper tray",
     "The wrong paper size setting",
     "A failed laser scanner or imaging drum"
@@ -679,7 +679,7 @@
    "choices": [
     "The BIOS battery is dead",
     "The CPU is overheating",
-    "The boot drive is missing",
+    "The CPU is overheating under sustained memory load and traffic",
     "The board detected a memory initialization problem"
    ],
    "answer": 3,
@@ -694,7 +694,7 @@
     "ipconfig /all",
     "tracert",
     "ping -t",
-    "netstat -an"
+    "netstat -an | findstr TCP"
    ],
    "answer": 0,
    "explanation": "ipconfig /all lists addresses, gateway, DNS servers and DHCP lease details. netstat shows connections, not interface config.",
@@ -707,7 +707,7 @@
    "choices": [
     "Clear CMOS to reset firmware settings to defaults",
     "Replace the monitor",
-    "Install a larger heatsink",
+    "Reseat the graphics card and try a known-good monitor cable",
     "Convert the drive to GPT"
    ],
    "answer": 0,
@@ -747,7 +747,7 @@
    "id": "ap-054",
    "q": "What is the primary benefit of ECC memory in a workstation?",
    "choices": [
-    "It removes the need for a memory controller",
+    "It doubles effective memory bandwidth for gaming workloads",
     "It allows mixing DDR4 and DDR5",
     "It detects and corrects single-bit memory errors",
     "It doubles memory bandwidth"
@@ -761,7 +761,7 @@
    "id": "ap-055",
    "q": "Which tool creates a bootable Windows installer USB from an ISO using official Microsoft means?",
    "choices": [
-    "Registry Editor",
+    "Disk Management console",
     "Media Creation Tool",
     "System Restore",
     "Disk Management"
@@ -777,7 +777,7 @@
    "choices": [
     "Low toner",
     "Wrong ribbon",
-    "Empty ink cartridge",
+    "Low-quality paper that reacts poorly to heat",
     "A dirty or damaged print head element row"
    ],
    "answer": 3,
@@ -789,7 +789,7 @@
    "id": "ap-057",
    "q": "Which BIOS/UEFI setting must usually be enabled to run hardware virtual machines efficiently?",
    "choices": [
-    "CSM legacy mode",
+    "Secure Boot with TPM 2.0 attestation",
     "Secure Boot",
     "Intel VT-x or AMD-V virtualization",
     "Fast Boot"
@@ -833,7 +833,7 @@
    "choices": [
     "The GPU driver",
     "The Num Lock state",
-    "The regional time format",
+    "That the keyboard backlight fuse has not blown during reassembly",
     "That the keyboard ribbon cable is fully seated"
    ],
    "answer": 3,
@@ -872,7 +872,7 @@
    "q": "A user reports their laptop battery swells and lifts the trackpad. What should you do?",
    "choices": [
     "Charge it fully",
-    "Puncture it carefully to release gas",
+    "Keep using it carefully on a desk while monitoring the swelling each week for changes",
     "Stop using it, power down and replace the battery per safety procedures",
     "Put it in the freezer"
    ],
@@ -912,7 +912,7 @@
    "choices": [
     "The USB cable",
     "A dirty or failing drum unit or transfer roller",
-    "The monitor resolution",
+    "A nearly empty waste toner container causing overflow",
     "The keyboard layout"
    ],
    "answer": 1,
@@ -964,7 +964,7 @@
    "choices": [
     "The battery",
     "The digitizer",
-    "The SIM card",
+    "The display panel",
     "The speaker"
    ],
    "answer": 1,

@@ -36,7 +36,7 @@
     "TCP 443",
     "UDP 67",
     "UDP 53, with TCP 53 for zone transfers and large responses",
-    "TCP 53 only"
+    "TCP 53 only, for both standard queries and zone transfers alike"
    ],
    "answer": 2,
    "explanation": "DNS primarily uses UDP 53; TCP 53 handles zone transfers (AXFR) and oversized responses including DNSSEC.",
@@ -62,7 +62,7 @@
    "q": "Which ports does DHCP use?",
    "choices": [
     "UDP 67 (server) and UDP 68 (client)",
-    "TCP 546 and 547 only",
+    "UDP 68 (server side) and UDP 67 (client side)",
     "TCP 67 and 68",
     "UDP 53 and 54"
    ],
@@ -146,7 +146,7 @@
    "q": "What does ICMP primarily provide?",
    "choices": [
     "Time sync",
-    "Name resolution",
+    "Reliable delivery of small packets between hosts on the LAN, with retransmission on loss",
     "File transfer",
     "Echo requests (ping) and error messages like destination unreachable"
    ],
@@ -187,7 +187,7 @@
    "id": "pt-014",
    "q": "Which email protocol keeps messages on the server and syncs folders across devices, on which default port?",
    "choices": [
-    "SMTP on 587",
+    "POP3 on port 110 (995 over TLS)",
     "IMAP4 on 143 (993 with TLS)",
     "POP3 on 110",
     "LDAP on 389"
@@ -215,7 +215,7 @@
    "id": "pt-016",
    "q": "Which protocol carries voice media in most VoIP systems?",
    "choices": [
-    "H.323 gatekeeper only",
+    "SIP over TCP 5060 for media",
     "RTP over dynamic UDP ports",
     "SIP over UDP 5060",
     "MGCP only"
@@ -272,7 +272,7 @@
    "q": "What is the destination port range officially registered for dynamic/private (ephemeral) use?",
    "choices": [
     "49152-65535",
-    "1024-65535",
+    "1024-49151 inclusive range",
     "0-1023",
     "1024-49151"
    ],
@@ -412,7 +412,7 @@
    "q": "Which protocol provides loop prevention on switched Ethernet networks?",
    "choices": [
     "SIP",
-    "SNMP",
+    "LACP (802.3ad) bonding",
     "SMTP",
     "STP (802.1D)"
    ],
@@ -453,7 +453,7 @@
    "id": "pt-033",
    "q": "Which port does RDP listen on by default?",
    "choices": [
-    "445",
+    "3390/tcp default",
     "22",
     "3389",
     "389"
