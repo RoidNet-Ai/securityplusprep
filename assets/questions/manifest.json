@@ -34,6 +34,13 @@
       "subtitle": "Blue team: hardening, monitoring, IR",
       "icon": "security",
       "endorsement": false
+    },
+    {
+      "id": "riskmath",
+      "title": "Security Math",
+      "subtitle": "Risk, keyspace and availability drills",
+      "icon": "calculate",
+      "endorsement": false
     }
   ]
 }
