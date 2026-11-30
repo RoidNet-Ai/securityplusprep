@@ -27,6 +27,13 @@
       "subtitle": "Performance-based style",
       "icon": "quiz",
       "endorsement": false
+    },
+    {
+      "id": "defensive",
+      "title": "Defensive Security",
+      "subtitle": "Blue team: hardening, monitoring, IR",
+      "icon": "security",
+      "endorsement": false
     }
   ]
 }
