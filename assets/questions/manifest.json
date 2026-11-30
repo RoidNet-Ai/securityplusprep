@@ -8,13 +8,6 @@
       "endorsement": false
     },
     {
-      "id": "aplus",
-      "title": "A+ Core 1 & 2",
-      "subtitle": "220-1101 / 220-1102",
-      "icon": "computer",
-      "endorsement": false
-    },
-    {
       "id": "ports",
       "title": "Ports & Protocols",
       "subtitle": "Well-known port drills",

@@ -13,7 +13,8 @@
    "answer": 3,
    "explanation": "Least privilege limits every account to the minimum rights required, shrinking the attack surface.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): access control models",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-102",
@@ -27,7 +28,8 @@
    "answer": 2,
    "explanation": "File integrity monitoring hashes critical files and alerts when they change.",
    "source": "NIST Cybersecurity Framework 2.0 (nist.gov): Detect function",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-103",
@@ -41,7 +43,8 @@
    "answer": 1,
    "explanation": "SSH login attempts are recorded in the authentication log or the systemd journal.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): logging and monitoring",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-104",
@@ -55,7 +58,8 @@
    "answer": 1,
    "explanation": "A SIEM aggregates logs from many sources, correlates events and raises alerts.",
    "source": "NIST Cybersecurity Framework 2.0 (nist.gov): Detect function; CompTIA Security+ SY0-701 objectives (comptia.org): SIEM use cases",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-105",
@@ -69,7 +73,8 @@
    "answer": 2,
    "explanation": "Ransomware encrypts reachable backups too; offline or immutable copies that are restore-tested survive.",
    "source": "CISA guidance (cisa.gov): ransomware guidance",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "df-106",
@@ -83,7 +88,8 @@
    "answer": 1,
    "explanation": "Endpoint detection and response records endpoint telemetry and supports containment actions.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): endpoint protection",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-107",
@@ -97,7 +103,8 @@
    "answer": 1,
    "explanation": "MFA requires a second factor, so a stolen password alone is not enough to sign in.",
    "source": "CISA guidance (cisa.gov): MFA guidance",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-108",
@@ -111,7 +118,8 @@
    "answer": 1,
    "explanation": "Segments with filtered traffic contain a compromise instead of letting it spread flatly.",
    "source": "NIST Cybersecurity Framework 2.0 (nist.gov): Protect function",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "df-109",
@@ -125,7 +133,8 @@
    "answer": 0,
    "explanation": "Preparation (policies, tooling, playbooks, training) comes before any incident is detected.",
    "source": "NIST Cybersecurity Framework 2.0 (nist.gov): incident response; SP 800-61",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-110",
@@ -139,7 +148,8 @@
    "answer": 1,
    "explanation": "Containment isolates affected systems to limit spread and buys time for eradication and recovery.",
    "source": "NIST Cybersecurity Framework 2.0 (nist.gov): SP 800-61 incident handling",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-111",
@@ -153,7 +163,8 @@
    "answer": 2,
    "explanation": "Risk-based patching starts with exploited vulnerabilities and exposed assets.",
    "source": "CISA guidance (cisa.gov): Known Exploited Vulnerabilities catalog",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-112",
@@ -167,7 +178,8 @@
    "answer": 2,
    "explanation": "A honeypot is a decoy system that reveals attacker behavior when touched.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): deception technologies",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-113",
@@ -181,7 +193,8 @@
    "answer": 2,
    "explanation": "Framing restrictions stop the page being embedded in a malicious overlay.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): secure application deployment",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-114",
@@ -195,7 +208,8 @@
    "answer": 1,
    "explanation": "Default credentials appear in vendor manuals and attacker wordlists.",
    "source": "NIST Cybersecurity Framework 2.0 (nist.gov): Protect function, configuration management",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-115",
@@ -209,7 +223,8 @@
    "answer": 2,
    "explanation": "Tiered, dedicated admin accounts keep powerful credentials off everyday workstations.",
    "source": "NIST Cybersecurity Framework 2.0 (nist.gov): identity management",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-116",
@@ -223,7 +238,8 @@
    "answer": 2,
    "explanation": "Encryption at rest keeps data unreadable without the key when the device is lost.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): data protection",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "df-117",
@@ -237,7 +253,8 @@
    "answer": 3,
    "explanation": "Baselines define approved settings; deviations from them are visible and fixable.",
    "source": "NIST Cybersecurity Framework 2.0 (nist.gov): configuration management",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-118",
@@ -251,7 +268,8 @@
    "answer": 3,
    "explanation": "MTTR measures the time from detection to containment or resolution.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): security metrics",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "df-119",
@@ -265,7 +283,8 @@
    "answer": 3,
    "explanation": "Training reduces phishing success and improves reporting of suspicious activity.",
    "source": "CISA guidance (cisa.gov): phishing guidance; NIST Cybersecurity Framework 2.0 (nist.gov): awareness and training",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "df-120",
@@ -279,7 +298,8 @@
    "answer": 1,
    "explanation": "Scanners identify known issues at scale; penetration tests manually prove exploitability and impact.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): vulnerability management",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

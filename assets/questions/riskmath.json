@@ -1,1167 +1,1250 @@
 {
-  "category": "riskmath",
-  "questions": [
-    {
-      "id": "rm-101",
-      "q": "An asset is worth $100,000 and a threat would destroy 30% of it. What is the single loss expectancy (SLE)?",
-      "choices": [
-        "$60000",
-        "$30000",
-        "$100000",
-        "$3000"
-      ],
-      "answer": 1,
-      "explanation": "SLE = asset value x exposure factor = 100,000 x 0.3 = 30000 dollars.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-102",
-      "q": "An asset is worth $50,000 and a threat would destroy 20% of it. What is the single loss expectancy (SLE)?",
-      "choices": [
-        "$10000",
-        "$20000",
-        "$1000",
-        "$50000"
-      ],
-      "answer": 0,
-      "explanation": "SLE = asset value x exposure factor = 50,000 x 0.2 = 10000 dollars.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-103",
-      "q": "An asset is worth $80,000 and a threat would destroy 25% of it. What is the single loss expectancy (SLE)?",
-      "choices": [
-        "$2000",
-        "$20000",
-        "$80000",
-        "$40000"
-      ],
-      "answer": 1,
-      "explanation": "SLE = asset value x exposure factor = 80,000 x 0.25 = 20000 dollars.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-104",
-      "q": "An asset is worth $120,000 and a threat would destroy 10% of it. What is the single loss expectancy (SLE)?",
-      "choices": [
-        "$1200",
-        "$12000",
-        "$24000",
-        "$120000"
-      ],
-      "answer": 1,
-      "explanation": "SLE = asset value x exposure factor = 120,000 x 0.1 = 12000 dollars.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-105",
-      "q": "An asset is worth $250,000 and a threat would destroy 40% of it. What is the single loss expectancy (SLE)?",
-      "choices": [
-        "$250000",
-        "$200000",
-        "$100000",
-        "$10000"
-      ],
-      "answer": 2,
-      "explanation": "SLE = asset value x exposure factor = 250,000 x 0.4 = 100000 dollars.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-106",
-      "q": "An asset is worth $40,000 and a threat would destroy 75% of it. What is the single loss expectancy (SLE)?",
-      "choices": [
-        "$3000",
-        "$40000",
-        "$30000",
-        "$60000"
-      ],
-      "answer": 2,
-      "explanation": "SLE = asset value x exposure factor = 40,000 x 0.75 = 30000 dollars.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-107",
-      "q": "A risk has an SLE of $20,000 and happens 2 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-      "choices": [
-        "$20000",
-        "$80000",
-        "$20002",
-        "$40000"
-      ],
-      "answer": 3,
-      "explanation": "ALE = SLE x ARO = 20,000 x 2 = 40000 dollars per year.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-108",
-      "q": "A risk has an SLE of $15,000 and happens 0.1 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-      "choices": [
-        "$3000",
-        "$1500",
-        "$15000",
-        "$15000.1"
-      ],
-      "answer": 1,
-      "explanation": "ALE = SLE x ARO = 15,000 x 0.1 = 1500 dollars per year.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-109",
-      "q": "A risk has an SLE of $50,000 and happens 0.25 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-      "choices": [
-        "$50000.25",
-        "$50000",
-        "$25000",
-        "$12500"
-      ],
-      "answer": 3,
-      "explanation": "ALE = SLE x ARO = 50,000 x 0.25 = 12500 dollars per year.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-110",
-      "q": "A risk has an SLE of $8,000 and happens 3 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-      "choices": [
-        "$8000",
-        "$48000",
-        "$24000",
-        "$8003"
-      ],
-      "answer": 2,
-      "explanation": "ALE = SLE x ARO = 8,000 x 3 = 24000 dollars per year.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-111",
-      "q": "A risk has an SLE of $100,000 and happens 0.05 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-      "choices": [
-        "$100000",
-        "$10000",
-        "$100000.05",
-        "$5000"
-      ],
-      "answer": 3,
-      "explanation": "ALE = SLE x ARO = 100,000 x 0.05 = 5000 dollars per year.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-112",
-      "q": "A risk has an SLE of $12,000 and happens 4 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-      "choices": [
-        "$96000",
-        "$12004",
-        "$48000",
-        "$12000"
-      ],
-      "answer": 2,
-      "explanation": "ALE = SLE x ARO = 12,000 x 4 = 48000 dollars per year.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-113",
-      "q": "A risk has an SLE of $40,000 and happens 0.2 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-      "choices": [
-        "$40000",
-        "$40000.2",
-        "$8000",
-        "$16000"
-      ],
-      "answer": 2,
-      "explanation": "ALE = SLE x ARO = 40,000 x 0.2 = 8000 dollars per year.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-114",
-      "q": "A control costs $8,000 per year and removes an ALE of $20,000. Is it cost effective on money alone?",
-      "choices": [
-        "It cannot be compared",
-        "Yes, the control costs less than the loss it prevents",
-        "Only if the SLE is zero",
-        "No, the control costs less than the loss it prevents"
-      ],
-      "answer": 1,
-      "explanation": "Compare yearly cost (8,000) with the ALE removed (20,000); the control is cost effective when it costs less.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-115",
-      "q": "A control costs $20,000 per year and removes an ALE of $15,000. Is it cost effective on money alone?",
-      "choices": [
-        "Only if the SLE is zero",
-        "No, the control costs more than the loss it prevents",
-        "Yes, the control costs more than the loss it prevents",
-        "It cannot be compared"
-      ],
-      "answer": 1,
-      "explanation": "Compare yearly cost (20,000) with the ALE removed (15,000); the control is cost effective when it costs less.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-116",
-      "q": "A control costs $30,000 per year and removes an ALE of $50,000. Is it cost effective on money alone?",
-      "choices": [
-        "No, the control costs less than the loss it prevents",
-        "Only if the SLE is zero",
-        "It cannot be compared",
-        "Yes, the control costs less than the loss it prevents"
-      ],
-      "answer": 3,
-      "explanation": "Compare yearly cost (30,000) with the ALE removed (50,000); the control is cost effective when it costs less.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-117",
-      "q": "A control costs $12,000 per year and removes an ALE of $9,000. Is it cost effective on money alone?",
-      "choices": [
-        "It cannot be compared",
-        "Yes, the control costs more than the loss it prevents",
-        "No, the control costs more than the loss it prevents",
-        "Only if the SLE is zero"
-      ],
-      "answer": 2,
-      "explanation": "Compare yearly cost (12,000) with the ALE removed (9,000); the control is cost effective when it costs less.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-118",
-      "q": "A control costs $10,000 per year and removes an ALE of $40,000. Is it cost effective on money alone?",
-      "choices": [
-        "No, the control costs less than the loss it prevents",
-        "It cannot be compared",
-        "Yes, the control costs less than the loss it prevents",
-        "Only if the SLE is zero"
-      ],
-      "answer": 2,
-      "explanation": "Compare yearly cost (10,000) with the ALE removed (40,000); the control is cost effective when it costs less.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-119",
-      "q": "A control costs $9,000 per year and removes an ALE of $6,000. Is it cost effective on money alone?",
-      "choices": [
-        "Yes, the control costs more than the loss it prevents",
-        "It cannot be compared",
-        "Only if the SLE is zero",
-        "No, the control costs more than the loss it prevents"
-      ],
-      "answer": 3,
-      "explanation": "Compare yearly cost (9,000) with the ALE removed (6,000); the control is cost effective when it costs less.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-120",
-      "q": "ALE before a control is $50,000. After the control it is $10,000. What is the annual loss reduction?",
-      "choices": [
-        "$40000",
-        "$60000",
-        "$50000",
-        "$10000"
-      ],
-      "answer": 0,
-      "explanation": "Reduction = before - after = 50,000 - 10,000 = 40,000 dollars per year.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-121",
-      "q": "ALE before a control is $30,000. After the control it is $12,000. What is the annual loss reduction?",
-      "choices": [
-        "$18000",
-        "$42000",
-        "$30000",
-        "$12000"
-      ],
-      "answer": 0,
-      "explanation": "Reduction = before - after = 30,000 - 12,000 = 18,000 dollars per year.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-122",
-      "q": "ALE before a control is $80,000. After the control it is $20,000. What is the annual loss reduction?",
-      "choices": [
-        "$80000",
-        "$100000",
-        "$20000",
-        "$60000"
-      ],
-      "answer": 3,
-      "explanation": "Reduction = before - after = 80,000 - 20,000 = 60,000 dollars per year.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-123",
-      "q": "ALE before a control is $25,000. After the control it is $5,000. What is the annual loss reduction?",
-      "choices": [
-        "$30000",
-        "$5000",
-        "$20000",
-        "$25000"
-      ],
-      "answer": 2,
-      "explanation": "Reduction = before - after = 25,000 - 5,000 = 20,000 dollars per year.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-124",
-      "q": "A system ran 8760 hours in a year and failed 4 time(s). What is its MTBF in hours?",
-      "choices": [
-        "35040 hours",
-        "1095 hours",
-        "2194 hours",
-        "2190 hours"
-      ],
-      "answer": 3,
-      "explanation": "MTBF = operating time / number of failures = 8760 / 4 = 2190 hours.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-125",
-      "q": "A system ran 8760 hours in a year and failed 2 time(s). What is its MTBF in hours?",
-      "choices": [
-        "17520 hours",
-        "2190 hours",
-        "4382 hours",
-        "4380 hours"
-      ],
-      "answer": 3,
-      "explanation": "MTBF = operating time / number of failures = 8760 / 2 = 4380 hours.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-126",
-      "q": "A system ran 8760 hours in a year and failed 10 time(s). What is its MTBF in hours?",
-      "choices": [
-        "87600 hours",
-        "876 hours",
-        "886 hours",
-        "438 hours"
-      ],
-      "answer": 1,
-      "explanation": "MTBF = operating time / number of failures = 8760 / 10 = 876 hours.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-127",
-      "q": "A system ran 8760 hours in a year and failed 8 time(s). What is its MTBF in hours?",
-      "choices": [
-        "70080 hours",
-        "1095 hours",
-        "1103 hours",
-        "547.5 hours"
-      ],
-      "answer": 1,
-      "explanation": "MTBF = operating time / number of failures = 8760 / 8 = 1095 hours.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-128",
-      "q": "A server has an MTBF of 900 hours and an MTTR of 100 hours. What is its availability, rounded to a whole percent?",
-      "choices": [
-        "80%",
-        "10%",
-        "90%",
-        "85%"
-      ],
-      "answer": 2,
-      "explanation": "Availability = MTBF / (MTBF + MTTR) = 900 / 1000 = about 90%.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-129",
-      "q": "A server has an MTBF of 950 hours and an MTTR of 50 hours. What is its availability, rounded to a whole percent?",
-      "choices": [
-        "95%",
-        "90%",
-        "5%",
-        "85%"
-      ],
-      "answer": 0,
-      "explanation": "Availability = MTBF / (MTBF + MTTR) = 950 / 1000 = about 95%.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-130",
-      "q": "A server has an MTBF of 480 hours and an MTTR of 20 hours. What is its availability, rounded to a whole percent?",
-      "choices": [
-        "86%",
-        "96%",
-        "91%",
-        "4%"
-      ],
-      "answer": 1,
-      "explanation": "Availability = MTBF / (MTBF + MTTR) = 480 / 500 = about 96%.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-131",
-      "q": "A server has an MTBF of 1900 hours and an MTTR of 100 hours. What is its availability, rounded to a whole percent?",
-      "choices": [
-        "90%",
-        "95%",
-        "5%",
-        "85%"
-      ],
-      "answer": 1,
-      "explanation": "Availability = MTBF / (MTBF + MTTR) = 1900 / 2000 = about 95%.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-132",
-      "q": "A server has an MTBF of 99 hours and an MTTR of 1 hours. What is its availability, rounded to a whole percent?",
-      "choices": [
-        "99%",
-        "89%",
-        "1%",
-        "94%"
-      ],
-      "answer": 0,
-      "explanation": "Availability = MTBF / (MTBF + MTTR) = 99 / 100 = about 99%.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-133",
-      "q": "A server has an MTBF of 990 hours and an MTTR of 10 hours. What is its availability, rounded to a whole percent?",
-      "choices": [
-        "99%",
-        "94%",
-        "1%",
-        "89%"
-      ],
-      "answer": 0,
-      "explanation": "Availability = MTBF / (MTBF + MTTR) = 990 / 1000 = about 99%.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-134",
-      "q": "How many possible keys exist in a 4-bit keyspace?",
-      "choices": [
-        "2^2",
-        "2^4",
-        "4^2",
-        "2 x 4"
-      ],
-      "answer": 1,
-      "explanation": "Each added bit doubles the possibilities, so 4 bits give 2 raised to the power 4.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-135",
-      "q": "How many possible keys exist in a 8-bit keyspace?",
-      "choices": [
-        "2^4",
-        "2^8",
-        "2 x 8",
-        "8^2"
-      ],
-      "answer": 1,
-      "explanation": "Each added bit doubles the possibilities, so 8 bits give 2 raised to the power 8.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-136",
-      "q": "How many possible keys exist in a 10-bit keyspace?",
-      "choices": [
-        "2^5",
-        "2 x 10",
-        "2^10",
-        "10^2"
-      ],
-      "answer": 2,
-      "explanation": "Each added bit doubles the possibilities, so 10 bits give 2 raised to the power 10.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-137",
-      "q": "How many possible keys exist in a 16-bit keyspace?",
-      "choices": [
-        "2 x 16",
-        "2^16",
-        "2^8",
-        "16^2"
-      ],
-      "answer": 1,
-      "explanation": "Each added bit doubles the possibilities, so 16 bits give 2 raised to the power 16.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-138",
-      "q": "How many possible keys exist in a 20-bit keyspace?",
-      "choices": [
-        "20^2",
-        "2 x 20",
-        "2^10",
-        "2^20"
-      ],
-      "answer": 3,
-      "explanation": "Each added bit doubles the possibilities, so 20 bits give 2 raised to the power 20.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-139",
-      "q": "How many possible keys exist in a 24-bit keyspace?",
-      "choices": [
-        "2 x 24",
-        "2^24",
-        "24^2",
-        "2^12"
-      ],
-      "answer": 1,
-      "explanation": "Each added bit doubles the possibilities, so 24 bits give 2 raised to the power 24.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-140",
-      "q": "How many possible keys exist in a 32-bit keyspace?",
-      "choices": [
-        "2 x 32",
-        "2^32",
-        "2^16",
-        "32^2"
-      ],
-      "answer": 1,
-      "explanation": "Each added bit doubles the possibilities, so 32 bits give 2 raised to the power 32.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-141",
-      "q": "How many possible keys exist in a 40-bit keyspace?",
-      "choices": [
-        "40^2",
-        "2^40",
-        "2 x 40",
-        "2^20"
-      ],
-      "answer": 1,
-      "explanation": "Each added bit doubles the possibilities, so 40 bits give 2 raised to the power 40.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-142",
-      "q": "How many possible keys exist in a 56-bit keyspace?",
-      "choices": [
-        "2^56",
-        "2 x 56",
-        "56^2",
-        "2^28"
-      ],
-      "answer": 0,
-      "explanation": "Each added bit doubles the possibilities, so 56 bits give 2 raised to the power 56.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-143",
-      "q": "How many possible keys exist in a 64-bit keyspace?",
-      "choices": [
-        "2^32",
-        "2^64",
-        "64^2",
-        "2 x 64"
-      ],
-      "answer": 1,
-      "explanation": "Each added bit doubles the possibilities, so 64 bits give 2 raised to the power 64.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-144",
-      "q": "How many possible keys exist in a 128-bit keyspace?",
-      "choices": [
-        "2^64",
-        "2^128",
-        "2 x 128",
-        "128^2"
-      ],
-      "answer": 1,
-      "explanation": "Each added bit doubles the possibilities, so 128 bits give 2 raised to the power 128.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-145",
-      "q": "If a key is lengthened by 1 bit, the number of possible keys changes by what factor?",
-      "choices": [
-        "8 times",
-        "2 times",
-        "4 times",
-        "1.5 times"
-      ],
-      "answer": 1,
-      "explanation": "Each added bit doubles the keyspace.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-146",
-      "q": "How many possible passwords exist with 8 characters drawn from 26 options (lowercase letters)?",
-      "choices": [
-        "26 x 8 (208)",
-        "26^8 (208,827,064,576)",
-        "8^26 (302,231,454,903,657,293,676,544)",
-        "26^7 (8,031,810,176)"
-      ],
-      "answer": 1,
-      "explanation": "Combinations = options raised to the length: 26^8 = 208,827,064,576.",
-      "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-147",
-      "q": "How many possible passwords exist with 8 characters drawn from 10 options (digits)?",
-      "choices": [
-        "10^7 (10,000,000)",
-        "10 x 8 (80)",
-        "8^10 (1,073,741,824)",
-        "10^8 (100,000,000)"
-      ],
-      "answer": 3,
-      "explanation": "Combinations = options raised to the length: 10^8 = 100,000,000.",
-      "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-148",
-      "q": "How many possible passwords exist with 6 characters drawn from 10 options (digits)?",
-      "choices": [
-        "10^6 (1,000,000)",
-        "10^5 (100,000)",
-        "6^10 (60,466,176)",
-        "10 x 6 (60)"
-      ],
-      "answer": 0,
-      "explanation": "Combinations = options raised to the length: 10^6 = 1,000,000.",
-      "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-149",
-      "q": "How many possible passwords exist with 4 characters drawn from 10 options (digits)?",
-      "choices": [
-        "10^3 (1,000)",
-        "10^4 (10,000)",
-        "10 x 4 (40)",
-        "4^10 (1,048,576)"
-      ],
-      "answer": 1,
-      "explanation": "Combinations = options raised to the length: 10^4 = 10,000.",
-      "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-150",
-      "q": "How many possible passwords exist with 5 characters drawn from 26 options (lowercase letters)?",
-      "choices": [
-        "26^4 (456,976)",
-        "26^5 (11,881,376)",
-        "26 x 5 (130)",
-        "5^26 (1,490,116,119,384,765,625)"
-      ],
-      "answer": 1,
-      "explanation": "Combinations = options raised to the length: 26^5 = 11,881,376.",
-      "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-151",
-      "q": "How many possible passwords exist with 6 characters drawn from 26 options (lowercase letters)?",
-      "choices": [
-        "26^5 (11,881,376)",
-        "26 x 6 (156)",
-        "6^26 (170,581,728,179,578,208,256)",
-        "26^6 (308,915,776)"
-      ],
-      "answer": 3,
-      "explanation": "Combinations = options raised to the length: 26^6 = 308,915,776.",
-      "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-152",
-      "q": "How many possible passwords exist with 8 characters drawn from 52 options (upper and lowercase letters)?",
-      "choices": [
-        "52^8 (53,459,728,531,456)",
-        "8^52 (91,343,852,333,181,432,387,730,302,044,767,688,728,495,783,936)",
-        "52 x 8 (416)",
-        "52^7 (1,028,071,702,528)"
-      ],
-      "answer": 0,
-      "explanation": "Combinations = options raised to the length: 52^8 = 53,459,728,531,456.",
-      "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-153",
-      "q": "An attacker guesses 1,000 passwords per second. How many seconds to try 10,000 guesses?",
-      "choices": [
-        "1000 seconds",
-        "10 seconds",
-        "100 seconds",
-        "5 seconds"
-      ],
-      "answer": 1,
-      "explanation": "Seconds = guesses / rate = 10,000 / 1,000 = 10.",
-      "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-154",
-      "q": "An attacker guesses 10,000 passwords per second. How many seconds to try 50,000 guesses?",
-      "choices": [
-        "2.5 seconds",
-        "10000 seconds",
-        "50 seconds",
-        "5 seconds"
-      ],
-      "answer": 3,
-      "explanation": "Seconds = guesses / rate = 50,000 / 10,000 = 5.",
-      "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-155",
-      "q": "An attacker guesses 100,000 passwords per second. How many seconds to try 1,000,000 guesses?",
-      "choices": [
-        "100 seconds",
-        "100000 seconds",
-        "10 seconds",
-        "5 seconds"
-      ],
-      "answer": 2,
-      "explanation": "Seconds = guesses / rate = 1,000,000 / 100,000 = 10.",
-      "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-156",
-      "q": "An attacker guesses 2,000 passwords per second. How many seconds to try 8,000 guesses?",
-      "choices": [
-        "4 seconds",
-        "40 seconds",
-        "2 seconds",
-        "2000 seconds"
-      ],
-      "answer": 0,
-      "explanation": "Seconds = guesses / rate = 8,000 / 2,000 = 4.",
-      "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-157",
-      "q": "An attacker guesses 600 passwords per second. How many seconds to try 1,200 guesses?",
-      "choices": [
-        "20 seconds",
-        "600 seconds",
-        "1 seconds",
-        "2 seconds"
-      ],
-      "answer": 3,
-      "explanation": "Seconds = guesses / rate = 1,200 / 600 = 2.",
-      "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-158",
-      "q": "An attacker guesses 50,000 passwords per second. How many seconds to try 1,250,000 guesses?",
-      "choices": [
-        "25 seconds",
-        "50000 seconds",
-        "250 seconds",
-        "12.5 seconds"
-      ],
-      "answer": 0,
-      "explanation": "Seconds = guesses / rate = 1,250,000 / 50,000 = 25.",
-      "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-159",
-      "q": "A scan checked 200 hosts and found 10 missing a patch. What percent of hosts are unpatched?",
-      "choices": [
-        "10%",
-        "0.5%",
-        "190%",
-        "5%"
-      ],
-      "answer": 3,
-      "explanation": "Percent unpatched = 10 / 200 x 100 = 5%.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-160",
-      "q": "A scan checked 500 hosts and found 25 missing a patch. What percent of hosts are unpatched?",
-      "choices": [
-        "5%",
-        "475%",
-        "0.5%",
-        "25%"
-      ],
-      "answer": 0,
-      "explanation": "Percent unpatched = 25 / 500 x 100 = 5%.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-161",
-      "q": "A scan checked 1000 hosts and found 40 missing a patch. What percent of hosts are unpatched?",
-      "choices": [
-        "0.4%",
-        "4%",
-        "40%",
-        "960%"
-      ],
-      "answer": 1,
-      "explanation": "Percent unpatched = 40 / 1000 x 100 = 4%.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-162",
-      "q": "A scan checked 250 hosts and found 5 missing a patch. What percent of hosts are unpatched?",
-      "choices": [
-        "5%",
-        "245%",
-        "2%",
-        "0.2%"
-      ],
-      "answer": 2,
-      "explanation": "Percent unpatched = 5 / 250 x 100 = 2%.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-163",
-      "q": "A scan checked 400 hosts and found 20 missing a patch. What percent of hosts are unpatched?",
-      "choices": [
-        "5%",
-        "0.5%",
-        "380%",
-        "20%"
-      ],
-      "answer": 0,
-      "explanation": "Percent unpatched = 20 / 400 x 100 = 5%.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-164",
-      "q": "A scan checked 800 hosts and found 16 missing a patch. What percent of hosts are unpatched?",
-      "choices": [
-        "784%",
-        "0.2%",
-        "2%",
-        "16%"
-      ],
-      "answer": 2,
-      "explanation": "Percent unpatched = 16 / 800 x 100 = 2%.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-165",
-      "q": "An outage starts at 9:00 and the RTO is 4 hours. By what time must service be restored?",
-      "choices": [
-        "12:00",
-        "14:00",
-        "17:00",
-        "13:00"
-      ],
-      "answer": 3,
-      "explanation": "RTO is the maximum acceptable downtime: 9:00 + 4 hours = 13:00.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-166",
-      "q": "An outage starts at 13:00 and the RTO is 2 hours. By what time must service be restored?",
-      "choices": [
-        "16:00",
-        "17:00",
-        "14:00",
-        "15:00"
-      ],
-      "answer": 3,
-      "explanation": "RTO is the maximum acceptable downtime: 13:00 + 2 hours = 15:00.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-167",
-      "q": "An outage starts at 6:00 and the RTO is 8 hours. By what time must service be restored?",
-      "choices": [
-        "15:00",
-        "14:00",
-        "13:00",
-        "22:00"
-      ],
-      "answer": 1,
-      "explanation": "RTO is the maximum acceptable downtime: 6:00 + 8 hours = 14:00.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-168",
-      "q": "An outage starts at 12:00 and the RTO is 6 hours. By what time must service be restored?",
-      "choices": [
-        "24:00",
-        "19:00",
-        "17:00",
-        "18:00"
-      ],
-      "answer": 3,
-      "explanation": "RTO is the maximum acceptable downtime: 12:00 + 6 hours = 18:00.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-169",
-      "q": "An outage starts at 15:00 and the RTO is 3 hours. By what time must service be restored?",
-      "choices": [
-        "17:00",
-        "18:00",
-        "21:00",
-        "19:00"
-      ],
-      "answer": 1,
-      "explanation": "RTO is the maximum acceptable downtime: 15:00 + 3 hours = 18:00.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-170",
-      "q": "Backups run every 4 hours. In the worst case, how many hours of data can be lost?",
-      "choices": [
-        "2 hours",
-        "8 hours",
-        "5 hours",
-        "4 hours"
-      ],
-      "answer": 3,
-      "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 4 hours.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-171",
-      "q": "Backups run every 12 hours. In the worst case, how many hours of data can be lost?",
-      "choices": [
-        "12 hours",
-        "6 hours",
-        "13 hours",
-        "24 hours"
-      ],
-      "answer": 0,
-      "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 12 hours.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-172",
-      "q": "Backups run every 2 hours. In the worst case, how many hours of data can be lost?",
-      "choices": [
-        "3 hours",
-        "4 hours",
-        "1 hours",
-        "2 hours"
-      ],
-      "answer": 3,
-      "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 2 hours.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-173",
-      "q": "Backups run every 6 hours. In the worst case, how many hours of data can be lost?",
-      "choices": [
-        "7 hours",
-        "12 hours",
-        "3 hours",
-        "6 hours"
-      ],
-      "answer": 3,
-      "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 6 hours.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-174",
-      "q": "Backups run every 24 hours. In the worst case, how many hours of data can be lost?",
-      "choices": [
-        "25 hours",
-        "12 hours",
-        "48 hours",
-        "24 hours"
-      ],
-      "answer": 3,
-      "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 24 hours.",
-      "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-175",
-      "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 5 users shares a unique key?",
-      "choices": [
-        "25",
-        "20",
-        "5",
-        "10"
-      ],
-      "answer": 3,
-      "explanation": "Pairs = n x (n - 1) / 2 = 5 x 4 / 2 = 10 keys.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-176",
-      "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 4 users shares a unique key?",
-      "choices": [
-        "6",
-        "12",
-        "4",
-        "16"
-      ],
-      "answer": 0,
-      "explanation": "Pairs = n x (n - 1) / 2 = 4 x 3 / 2 = 6 keys.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-177",
-      "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 6 users shares a unique key?",
-      "choices": [
-        "36",
-        "6",
-        "15",
-        "30"
-      ],
-      "answer": 2,
-      "explanation": "Pairs = n x (n - 1) / 2 = 6 x 5 / 2 = 15 keys.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-178",
-      "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 10 users shares a unique key?",
-      "choices": [
-        "45",
-        "100",
-        "90",
-        "10"
-      ],
-      "answer": 0,
-      "explanation": "Pairs = n x (n - 1) / 2 = 10 x 9 / 2 = 45 keys.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-179",
-      "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 8 users shares a unique key?",
-      "choices": [
-        "8",
-        "28",
-        "64",
-        "56"
-      ],
-      "answer": 1,
-      "explanation": "Pairs = n x (n - 1) / 2 = 8 x 7 / 2 = 28 keys.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-180",
-      "q": "With public-key cryptography, how many key pairs are needed for 4 users to each have their own?",
-      "choices": [
-        "6",
-        "16",
-        "4",
-        "8"
-      ],
-      "answer": 2,
-      "explanation": "Each user needs one key pair, so 4 users need 4 pairs.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-181",
-      "q": "With public-key cryptography, how many key pairs are needed for 6 users to each have their own?",
-      "choices": [
-        "12",
-        "15",
-        "36",
-        "6"
-      ],
-      "answer": 3,
-      "explanation": "Each user needs one key pair, so 6 users need 6 pairs.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-182",
-      "q": "With public-key cryptography, how many key pairs are needed for 8 users to each have their own?",
-      "choices": [
-        "8",
-        "64",
-        "28",
-        "16"
-      ],
-      "answer": 0,
-      "explanation": "Each user needs one key pair, so 8 users need 8 pairs.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-      "sh": "ok"
-    },
-    {
-      "id": "rm-183",
-      "q": "With public-key cryptography, how many key pairs are needed for 10 users to each have their own?",
-      "choices": [
-        "45",
-        "20",
-        "100",
-        "10"
-      ],
-      "answer": 3,
-      "explanation": "Each user needs one key pair, so 10 users need 10 pairs.",
-      "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-      "sh": "ok"
-    }
-  ]
+ "category": "riskmath",
+ "questions": [
+  {
+   "id": "rm-101",
+   "q": "An asset is worth $100,000 and a threat would destroy 30% of it. What is the single loss expectancy (SLE)?",
+   "choices": [
+    "$60000",
+    "$30000",
+    "$100000",
+    "$3000"
+   ],
+   "answer": 1,
+   "explanation": "SLE = asset value x exposure factor = 100,000 x 0.3 = 30000 dollars.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-102",
+   "q": "An asset is worth $50,000 and a threat would destroy 20% of it. What is the single loss expectancy (SLE)?",
+   "choices": [
+    "$10000",
+    "$20000",
+    "$1000",
+    "$50000"
+   ],
+   "answer": 0,
+   "explanation": "SLE = asset value x exposure factor = 50,000 x 0.2 = 10000 dollars.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-103",
+   "q": "An asset is worth $80,000 and a threat would destroy 25% of it. What is the single loss expectancy (SLE)?",
+   "choices": [
+    "$2000",
+    "$20000",
+    "$80000",
+    "$40000"
+   ],
+   "answer": 1,
+   "explanation": "SLE = asset value x exposure factor = 80,000 x 0.25 = 20000 dollars.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-104",
+   "q": "An asset is worth $120,000 and a threat would destroy 10% of it. What is the single loss expectancy (SLE)?",
+   "choices": [
+    "$1200",
+    "$12000",
+    "$24000",
+    "$120000"
+   ],
+   "answer": 1,
+   "explanation": "SLE = asset value x exposure factor = 120,000 x 0.1 = 12000 dollars.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-105",
+   "q": "An asset is worth $250,000 and a threat would destroy 40% of it. What is the single loss expectancy (SLE)?",
+   "choices": [
+    "$250000",
+    "$200000",
+    "$100000",
+    "$10000"
+   ],
+   "answer": 2,
+   "explanation": "SLE = asset value x exposure factor = 250,000 x 0.4 = 100000 dollars.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-106",
+   "q": "An asset is worth $40,000 and a threat would destroy 75% of it. What is the single loss expectancy (SLE)?",
+   "choices": [
+    "$3000",
+    "$40000",
+    "$30000",
+    "$60000"
+   ],
+   "answer": 2,
+   "explanation": "SLE = asset value x exposure factor = 40,000 x 0.75 = 30000 dollars.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-107",
+   "q": "A risk has an SLE of $20,000 and happens 2 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$20000",
+    "$80000",
+    "$20002",
+    "$40000"
+   ],
+   "answer": 3,
+   "explanation": "ALE = SLE x ARO = 20,000 x 2 = 40000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-108",
+   "q": "A risk has an SLE of $15,000 and happens 0.1 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$3000",
+    "$1500",
+    "$15000",
+    "$15000.1"
+   ],
+   "answer": 1,
+   "explanation": "ALE = SLE x ARO = 15,000 x 0.1 = 1500 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-109",
+   "q": "A risk has an SLE of $50,000 and happens 0.25 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$50000.25",
+    "$50000",
+    "$25000",
+    "$12500"
+   ],
+   "answer": 3,
+   "explanation": "ALE = SLE x ARO = 50,000 x 0.25 = 12500 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-110",
+   "q": "A risk has an SLE of $8,000 and happens 3 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$8000",
+    "$48000",
+    "$24000",
+    "$8003"
+   ],
+   "answer": 2,
+   "explanation": "ALE = SLE x ARO = 8,000 x 3 = 24000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-111",
+   "q": "A risk has an SLE of $100,000 and happens 0.05 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$100000",
+    "$10000",
+    "$100000.05",
+    "$5000"
+   ],
+   "answer": 3,
+   "explanation": "ALE = SLE x ARO = 100,000 x 0.05 = 5000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-112",
+   "q": "A risk has an SLE of $12,000 and happens 4 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$96000",
+    "$12004",
+    "$48000",
+    "$12000"
+   ],
+   "answer": 2,
+   "explanation": "ALE = SLE x ARO = 12,000 x 4 = 48000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-113",
+   "q": "A risk has an SLE of $40,000 and happens 0.2 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$40000",
+    "$40000.2",
+    "$8000",
+    "$16000"
+   ],
+   "answer": 2,
+   "explanation": "ALE = SLE x ARO = 40,000 x 0.2 = 8000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-114",
+   "q": "A control costs $8,000 per year and removes an ALE of $20,000. Is it cost effective on money alone?",
+   "choices": [
+    "It cannot be compared",
+    "Yes, the control costs less than the loss it prevents",
+    "Only if the SLE is zero",
+    "No, the control costs less than the loss it prevents"
+   ],
+   "answer": 1,
+   "explanation": "Compare yearly cost (8,000) with the ALE removed (20,000); the control is cost effective when it costs less.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-115",
+   "q": "A control costs $20,000 per year and removes an ALE of $15,000. Is it cost effective on money alone?",
+   "choices": [
+    "Only if the SLE is zero",
+    "No, the control costs more than the loss it prevents",
+    "Yes, the control costs more than the loss it prevents",
+    "It cannot be compared"
+   ],
+   "answer": 1,
+   "explanation": "Compare yearly cost (20,000) with the ALE removed (15,000); the control is cost effective when it costs less.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-116",
+   "q": "A control costs $30,000 per year and removes an ALE of $50,000. Is it cost effective on money alone?",
+   "choices": [
+    "No, the control costs less than the loss it prevents",
+    "Only if the SLE is zero",
+    "It cannot be compared",
+    "Yes, the control costs less than the loss it prevents"
+   ],
+   "answer": 3,
+   "explanation": "Compare yearly cost (30,000) with the ALE removed (50,000); the control is cost effective when it costs less.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-117",
+   "q": "A control costs $12,000 per year and removes an ALE of $9,000. Is it cost effective on money alone?",
+   "choices": [
+    "It cannot be compared",
+    "Yes, the control costs more than the loss it prevents",
+    "No, the control costs more than the loss it prevents",
+    "Only if the SLE is zero"
+   ],
+   "answer": 2,
+   "explanation": "Compare yearly cost (12,000) with the ALE removed (9,000); the control is cost effective when it costs less.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-118",
+   "q": "A control costs $10,000 per year and removes an ALE of $40,000. Is it cost effective on money alone?",
+   "choices": [
+    "No, the control costs less than the loss it prevents",
+    "It cannot be compared",
+    "Yes, the control costs less than the loss it prevents",
+    "Only if the SLE is zero"
+   ],
+   "answer": 2,
+   "explanation": "Compare yearly cost (10,000) with the ALE removed (40,000); the control is cost effective when it costs less.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-119",
+   "q": "A control costs $9,000 per year and removes an ALE of $6,000. Is it cost effective on money alone?",
+   "choices": [
+    "Yes, the control costs more than the loss it prevents",
+    "It cannot be compared",
+    "Only if the SLE is zero",
+    "No, the control costs more than the loss it prevents"
+   ],
+   "answer": 3,
+   "explanation": "Compare yearly cost (9,000) with the ALE removed (6,000); the control is cost effective when it costs less.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-120",
+   "q": "ALE before a control is $50,000. After the control it is $10,000. What is the annual loss reduction?",
+   "choices": [
+    "$40000",
+    "$60000",
+    "$50000",
+    "$10000"
+   ],
+   "answer": 0,
+   "explanation": "Reduction = before - after = 50,000 - 10,000 = 40,000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-121",
+   "q": "ALE before a control is $30,000. After the control it is $12,000. What is the annual loss reduction?",
+   "choices": [
+    "$18000",
+    "$42000",
+    "$30000",
+    "$12000"
+   ],
+   "answer": 0,
+   "explanation": "Reduction = before - after = 30,000 - 12,000 = 18,000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-122",
+   "q": "ALE before a control is $80,000. After the control it is $20,000. What is the annual loss reduction?",
+   "choices": [
+    "$80000",
+    "$100000",
+    "$20000",
+    "$60000"
+   ],
+   "answer": 3,
+   "explanation": "Reduction = before - after = 80,000 - 20,000 = 60,000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-123",
+   "q": "ALE before a control is $25,000. After the control it is $5,000. What is the annual loss reduction?",
+   "choices": [
+    "$30000",
+    "$5000",
+    "$20000",
+    "$25000"
+   ],
+   "answer": 2,
+   "explanation": "Reduction = before - after = 25,000 - 5,000 = 20,000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-124",
+   "q": "A system ran 8760 hours in a year and failed 4 time(s). What is its MTBF in hours?",
+   "choices": [
+    "35040 hours",
+    "1095 hours",
+    "2194 hours",
+    "2190 hours"
+   ],
+   "answer": 3,
+   "explanation": "MTBF = operating time / number of failures = 8760 / 4 = 2190 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-125",
+   "q": "A system ran 8760 hours in a year and failed 2 time(s). What is its MTBF in hours?",
+   "choices": [
+    "17520 hours",
+    "2190 hours",
+    "4382 hours",
+    "4380 hours"
+   ],
+   "answer": 3,
+   "explanation": "MTBF = operating time / number of failures = 8760 / 2 = 4380 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-126",
+   "q": "A system ran 8760 hours in a year and failed 10 time(s). What is its MTBF in hours?",
+   "choices": [
+    "87600 hours",
+    "876 hours",
+    "886 hours",
+    "438 hours"
+   ],
+   "answer": 1,
+   "explanation": "MTBF = operating time / number of failures = 8760 / 10 = 876 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-127",
+   "q": "A system ran 8760 hours in a year and failed 8 time(s). What is its MTBF in hours?",
+   "choices": [
+    "70080 hours",
+    "1095 hours",
+    "1103 hours",
+    "547.5 hours"
+   ],
+   "answer": 1,
+   "explanation": "MTBF = operating time / number of failures = 8760 / 8 = 1095 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-128",
+   "q": "A server has an MTBF of 900 hours and an MTTR of 100 hours. What is its availability, rounded to a whole percent?",
+   "choices": [
+    "80%",
+    "10%",
+    "90%",
+    "85%"
+   ],
+   "answer": 2,
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 900 / 1000 = about 90%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-129",
+   "q": "A server has an MTBF of 950 hours and an MTTR of 50 hours. What is its availability, rounded to a whole percent?",
+   "choices": [
+    "95%",
+    "90%",
+    "5%",
+    "85%"
+   ],
+   "answer": 0,
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 950 / 1000 = about 95%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-130",
+   "q": "A server has an MTBF of 480 hours and an MTTR of 20 hours. What is its availability, rounded to a whole percent?",
+   "choices": [
+    "86%",
+    "96%",
+    "91%",
+    "4%"
+   ],
+   "answer": 1,
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 480 / 500 = about 96%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-131",
+   "q": "A server has an MTBF of 1900 hours and an MTTR of 100 hours. What is its availability, rounded to a whole percent?",
+   "choices": [
+    "90%",
+    "95%",
+    "5%",
+    "85%"
+   ],
+   "answer": 1,
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 1900 / 2000 = about 95%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-132",
+   "q": "A server has an MTBF of 99 hours and an MTTR of 1 hours. What is its availability, rounded to a whole percent?",
+   "choices": [
+    "99%",
+    "89%",
+    "1%",
+    "94%"
+   ],
+   "answer": 0,
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 99 / 100 = about 99%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-133",
+   "q": "A server has an MTBF of 990 hours and an MTTR of 10 hours. What is its availability, rounded to a whole percent?",
+   "choices": [
+    "99%",
+    "94%",
+    "1%",
+    "89%"
+   ],
+   "answer": 0,
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 990 / 1000 = about 99%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-134",
+   "q": "How many possible keys exist in a 4-bit keyspace?",
+   "choices": [
+    "2^2",
+    "2^4",
+    "4^2",
+    "2 x 4"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 4 bits give 2 raised to the power 4.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-135",
+   "q": "How many possible keys exist in a 8-bit keyspace?",
+   "choices": [
+    "2^4",
+    "2^8",
+    "2 x 8",
+    "8^2"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 8 bits give 2 raised to the power 8.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-136",
+   "q": "How many possible keys exist in a 10-bit keyspace?",
+   "choices": [
+    "2^5",
+    "2 x 10",
+    "2^10",
+    "10^2"
+   ],
+   "answer": 2,
+   "explanation": "Each added bit doubles the possibilities, so 10 bits give 2 raised to the power 10.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-137",
+   "q": "How many possible keys exist in a 16-bit keyspace?",
+   "choices": [
+    "2 x 16",
+    "2^16",
+    "2^8",
+    "16^2"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 16 bits give 2 raised to the power 16.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-138",
+   "q": "How many possible keys exist in a 20-bit keyspace?",
+   "choices": [
+    "20^2",
+    "2 x 20",
+    "2^10",
+    "2^20"
+   ],
+   "answer": 3,
+   "explanation": "Each added bit doubles the possibilities, so 20 bits give 2 raised to the power 20.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-139",
+   "q": "How many possible keys exist in a 24-bit keyspace?",
+   "choices": [
+    "2 x 24",
+    "2^24",
+    "24^2",
+    "2^12"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 24 bits give 2 raised to the power 24.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-140",
+   "q": "How many possible keys exist in a 32-bit keyspace?",
+   "choices": [
+    "2 x 32",
+    "2^32",
+    "2^16",
+    "32^2"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 32 bits give 2 raised to the power 32.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-141",
+   "q": "How many possible keys exist in a 40-bit keyspace?",
+   "choices": [
+    "40^2",
+    "2^40",
+    "2 x 40",
+    "2^20"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 40 bits give 2 raised to the power 40.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-142",
+   "q": "How many possible keys exist in a 56-bit keyspace?",
+   "choices": [
+    "2^56",
+    "2 x 56",
+    "56^2",
+    "2^28"
+   ],
+   "answer": 0,
+   "explanation": "Each added bit doubles the possibilities, so 56 bits give 2 raised to the power 56.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-143",
+   "q": "How many possible keys exist in a 64-bit keyspace?",
+   "choices": [
+    "2^32",
+    "2^64",
+    "64^2",
+    "2 x 64"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 64 bits give 2 raised to the power 64.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-144",
+   "q": "How many possible keys exist in a 128-bit keyspace?",
+   "choices": [
+    "2^64",
+    "2^128",
+    "2 x 128",
+    "128^2"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 128 bits give 2 raised to the power 128.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-145",
+   "q": "If a key is lengthened by 1 bit, the number of possible keys changes by what factor?",
+   "choices": [
+    "8 times",
+    "2 times",
+    "4 times",
+    "1.5 times"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the keyspace.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-146",
+   "q": "How many possible passwords exist with 8 characters drawn from 26 options (lowercase letters)?",
+   "choices": [
+    "26 x 8 (208)",
+    "26^8 (208,827,064,576)",
+    "8^26 (302,231,454,903,657,293,676,544)",
+    "26^7 (8,031,810,176)"
+   ],
+   "answer": 1,
+   "explanation": "Combinations = options raised to the length: 26^8 = 208,827,064,576.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-147",
+   "q": "How many possible passwords exist with 8 characters drawn from 10 options (digits)?",
+   "choices": [
+    "10^7 (10,000,000)",
+    "10 x 8 (80)",
+    "8^10 (1,073,741,824)",
+    "10^8 (100,000,000)"
+   ],
+   "answer": 3,
+   "explanation": "Combinations = options raised to the length: 10^8 = 100,000,000.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-148",
+   "q": "How many possible passwords exist with 6 characters drawn from 10 options (digits)?",
+   "choices": [
+    "10^6 (1,000,000)",
+    "10^5 (100,000)",
+    "6^10 (60,466,176)",
+    "10 x 6 (60)"
+   ],
+   "answer": 0,
+   "explanation": "Combinations = options raised to the length: 10^6 = 1,000,000.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-149",
+   "q": "How many possible passwords exist with 4 characters drawn from 10 options (digits)?",
+   "choices": [
+    "10^3 (1,000)",
+    "10^4 (10,000)",
+    "10 x 4 (40)",
+    "4^10 (1,048,576)"
+   ],
+   "answer": 1,
+   "explanation": "Combinations = options raised to the length: 10^4 = 10,000.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-150",
+   "q": "How many possible passwords exist with 5 characters drawn from 26 options (lowercase letters)?",
+   "choices": [
+    "26^4 (456,976)",
+    "26^5 (11,881,376)",
+    "26 x 5 (130)",
+    "5^26 (1,490,116,119,384,765,625)"
+   ],
+   "answer": 1,
+   "explanation": "Combinations = options raised to the length: 26^5 = 11,881,376.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-151",
+   "q": "How many possible passwords exist with 6 characters drawn from 26 options (lowercase letters)?",
+   "choices": [
+    "26^5 (11,881,376)",
+    "26 x 6 (156)",
+    "6^26 (170,581,728,179,578,208,256)",
+    "26^6 (308,915,776)"
+   ],
+   "answer": 3,
+   "explanation": "Combinations = options raised to the length: 26^6 = 308,915,776.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-152",
+   "q": "How many possible passwords exist with 8 characters drawn from 52 options (upper and lowercase letters)?",
+   "choices": [
+    "52^8 (53,459,728,531,456)",
+    "8^52 (91,343,852,333,181,432,387,730,302,044,767,688,728,495,783,936)",
+    "52 x 8 (416)",
+    "52^7 (1,028,071,702,528)"
+   ],
+   "answer": 0,
+   "explanation": "Combinations = options raised to the length: 52^8 = 53,459,728,531,456.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-153",
+   "q": "An attacker guesses 1,000 passwords per second. How many seconds to try 10,000 guesses?",
+   "choices": [
+    "1000 seconds",
+    "10 seconds",
+    "100 seconds",
+    "5 seconds"
+   ],
+   "answer": 1,
+   "explanation": "Seconds = guesses / rate = 10,000 / 1,000 = 10.",
+   "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "rm-154",
+   "q": "An attacker guesses 10,000 passwords per second. How many seconds to try 50,000 guesses?",
+   "choices": [
+    "2.5 seconds",
+    "10000 seconds",
+    "50 seconds",
+    "5 seconds"
+   ],
+   "answer": 3,
+   "explanation": "Seconds = guesses / rate = 50,000 / 10,000 = 5.",
+   "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "rm-155",
+   "q": "An attacker guesses 100,000 passwords per second. How many seconds to try 1,000,000 guesses?",
+   "choices": [
+    "100 seconds",
+    "100000 seconds",
+    "10 seconds",
+    "5 seconds"
+   ],
+   "answer": 2,
+   "explanation": "Seconds = guesses / rate = 1,000,000 / 100,000 = 10.",
+   "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "rm-156",
+   "q": "An attacker guesses 2,000 passwords per second. How many seconds to try 8,000 guesses?",
+   "choices": [
+    "4 seconds",
+    "40 seconds",
+    "2 seconds",
+    "2000 seconds"
+   ],
+   "answer": 0,
+   "explanation": "Seconds = guesses / rate = 8,000 / 2,000 = 4.",
+   "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "rm-157",
+   "q": "An attacker guesses 600 passwords per second. How many seconds to try 1,200 guesses?",
+   "choices": [
+    "20 seconds",
+    "600 seconds",
+    "1 seconds",
+    "2 seconds"
+   ],
+   "answer": 3,
+   "explanation": "Seconds = guesses / rate = 1,200 / 600 = 2.",
+   "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "rm-158",
+   "q": "An attacker guesses 50,000 passwords per second. How many seconds to try 1,250,000 guesses?",
+   "choices": [
+    "25 seconds",
+    "50000 seconds",
+    "250 seconds",
+    "12.5 seconds"
+   ],
+   "answer": 0,
+   "explanation": "Seconds = guesses / rate = 1,250,000 / 50,000 = 25.",
+   "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "rm-159",
+   "q": "A scan checked 200 hosts and found 10 missing a patch. What percent of hosts are unpatched?",
+   "choices": [
+    "10%",
+    "0.5%",
+    "190%",
+    "5%"
+   ],
+   "answer": 3,
+   "explanation": "Percent unpatched = 10 / 200 x 100 = 5%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "rm-160",
+   "q": "A scan checked 500 hosts and found 25 missing a patch. What percent of hosts are unpatched?",
+   "choices": [
+    "5%",
+    "475%",
+    "0.5%",
+    "25%"
+   ],
+   "answer": 0,
+   "explanation": "Percent unpatched = 25 / 500 x 100 = 5%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "rm-161",
+   "q": "A scan checked 1000 hosts and found 40 missing a patch. What percent of hosts are unpatched?",
+   "choices": [
+    "0.4%",
+    "4%",
+    "40%",
+    "960%"
+   ],
+   "answer": 1,
+   "explanation": "Percent unpatched = 40 / 1000 x 100 = 4%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "rm-162",
+   "q": "A scan checked 250 hosts and found 5 missing a patch. What percent of hosts are unpatched?",
+   "choices": [
+    "5%",
+    "245%",
+    "2%",
+    "0.2%"
+   ],
+   "answer": 2,
+   "explanation": "Percent unpatched = 5 / 250 x 100 = 2%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "rm-163",
+   "q": "A scan checked 400 hosts and found 20 missing a patch. What percent of hosts are unpatched?",
+   "choices": [
+    "5%",
+    "0.5%",
+    "380%",
+    "20%"
+   ],
+   "answer": 0,
+   "explanation": "Percent unpatched = 20 / 400 x 100 = 5%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "rm-164",
+   "q": "A scan checked 800 hosts and found 16 missing a patch. What percent of hosts are unpatched?",
+   "choices": [
+    "784%",
+    "0.2%",
+    "2%",
+    "16%"
+   ],
+   "answer": 2,
+   "explanation": "Percent unpatched = 16 / 800 x 100 = 2%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "rm-165",
+   "q": "An outage starts at 9:00 and the RTO is 4 hours. By what time must service be restored?",
+   "choices": [
+    "12:00",
+    "14:00",
+    "17:00",
+    "13:00"
+   ],
+   "answer": 3,
+   "explanation": "RTO is the maximum acceptable downtime: 9:00 + 4 hours = 13:00.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-166",
+   "q": "An outage starts at 13:00 and the RTO is 2 hours. By what time must service be restored?",
+   "choices": [
+    "16:00",
+    "17:00",
+    "14:00",
+    "15:00"
+   ],
+   "answer": 3,
+   "explanation": "RTO is the maximum acceptable downtime: 13:00 + 2 hours = 15:00.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-167",
+   "q": "An outage starts at 6:00 and the RTO is 8 hours. By what time must service be restored?",
+   "choices": [
+    "15:00",
+    "14:00",
+    "13:00",
+    "22:00"
+   ],
+   "answer": 1,
+   "explanation": "RTO is the maximum acceptable downtime: 6:00 + 8 hours = 14:00.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-168",
+   "q": "An outage starts at 12:00 and the RTO is 6 hours. By what time must service be restored?",
+   "choices": [
+    "24:00",
+    "19:00",
+    "17:00",
+    "18:00"
+   ],
+   "answer": 3,
+   "explanation": "RTO is the maximum acceptable downtime: 12:00 + 6 hours = 18:00.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-169",
+   "q": "An outage starts at 15:00 and the RTO is 3 hours. By what time must service be restored?",
+   "choices": [
+    "17:00",
+    "18:00",
+    "21:00",
+    "19:00"
+   ],
+   "answer": 1,
+   "explanation": "RTO is the maximum acceptable downtime: 15:00 + 3 hours = 18:00.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-170",
+   "q": "Backups run every 4 hours. In the worst case, how many hours of data can be lost?",
+   "choices": [
+    "2 hours",
+    "8 hours",
+    "5 hours",
+    "4 hours"
+   ],
+   "answer": 3,
+   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 4 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-171",
+   "q": "Backups run every 12 hours. In the worst case, how many hours of data can be lost?",
+   "choices": [
+    "12 hours",
+    "6 hours",
+    "13 hours",
+    "24 hours"
+   ],
+   "answer": 0,
+   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 12 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-172",
+   "q": "Backups run every 2 hours. In the worst case, how many hours of data can be lost?",
+   "choices": [
+    "3 hours",
+    "4 hours",
+    "1 hours",
+    "2 hours"
+   ],
+   "answer": 3,
+   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 2 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-173",
+   "q": "Backups run every 6 hours. In the worst case, how many hours of data can be lost?",
+   "choices": [
+    "7 hours",
+    "12 hours",
+    "3 hours",
+    "6 hours"
+   ],
+   "answer": 3,
+   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 6 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-174",
+   "q": "Backups run every 24 hours. In the worst case, how many hours of data can be lost?",
+   "choices": [
+    "25 hours",
+    "12 hours",
+    "48 hours",
+    "24 hours"
+   ],
+   "answer": 3,
+   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 24 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-175",
+   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 5 users shares a unique key?",
+   "choices": [
+    "25",
+    "20",
+    "5",
+    "10"
+   ],
+   "answer": 3,
+   "explanation": "Pairs = n x (n - 1) / 2 = 5 x 4 / 2 = 10 keys.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-176",
+   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 4 users shares a unique key?",
+   "choices": [
+    "6",
+    "12",
+    "4",
+    "16"
+   ],
+   "answer": 0,
+   "explanation": "Pairs = n x (n - 1) / 2 = 4 x 3 / 2 = 6 keys.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-177",
+   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 6 users shares a unique key?",
+   "choices": [
+    "36",
+    "6",
+    "15",
+    "30"
+   ],
+   "answer": 2,
+   "explanation": "Pairs = n x (n - 1) / 2 = 6 x 5 / 2 = 15 keys.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-178",
+   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 10 users shares a unique key?",
+   "choices": [
+    "45",
+    "100",
+    "90",
+    "10"
+   ],
+   "answer": 0,
+   "explanation": "Pairs = n x (n - 1) / 2 = 10 x 9 / 2 = 45 keys.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-179",
+   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 8 users shares a unique key?",
+   "choices": [
+    "8",
+    "28",
+    "64",
+    "56"
+   ],
+   "answer": 1,
+   "explanation": "Pairs = n x (n - 1) / 2 = 8 x 7 / 2 = 28 keys.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-180",
+   "q": "With public-key cryptography, how many key pairs are needed for 4 users to each have their own?",
+   "choices": [
+    "6",
+    "16",
+    "4",
+    "8"
+   ],
+   "answer": 2,
+   "explanation": "Each user needs one key pair, so 4 users need 4 pairs.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-181",
+   "q": "With public-key cryptography, how many key pairs are needed for 6 users to each have their own?",
+   "choices": [
+    "12",
+    "15",
+    "36",
+    "6"
+   ],
+   "answer": 3,
+   "explanation": "Each user needs one key pair, so 6 users need 6 pairs.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-182",
+   "q": "With public-key cryptography, how many key pairs are needed for 8 users to each have their own?",
+   "choices": [
+    "8",
+    "64",
+    "28",
+    "16"
+   ],
+   "answer": 0,
+   "explanation": "Each user needs one key pair, so 8 users need 8 pairs.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-183",
+   "q": "With public-key cryptography, how many key pairs are needed for 10 users to each have their own?",
+   "choices": [
+    "45",
+    "20",
+    "100",
+    "10"
+   ],
+   "answer": 3,
+   "explanation": "Each user needs one key pair, so 10 users need 10 pairs.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  }
+ ]
 }

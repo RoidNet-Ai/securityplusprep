@@ -144,7 +144,7 @@ void main() {
 
     final repo = _repo;
     final general = (await tester.runAsync(() => repo.questionsFor('secplus')))!;
-    final hazmat = (await tester.runAsync(() => repo.questionsFor('aplus')))!;
+    final hazmat = (await tester.runAsync(() => repo.questionsFor('pbq')))!;
 
     Future<void> shot(String name) => expectLater(
           find.byType(MaterialApp),
@@ -193,12 +193,12 @@ void main() {
           tester,
           QuizPage(
               config: QuizConfig(
-                  title: 'HazMat (H)',
+                  title: 'PBQ Scenarios',
                   questions: hq,
                   mode: QuizMode.practice,
-                  categoryId: 'aplus')),
+                  categoryId: 'pbq')),
           prefs);
-      await answered(hq, 'aplus', true);
+      await answered(hq, 'pbq', true);
       await shot('07_dark_quiz');
       await _pumpScreen(tester, const HomePage(), prefs);
       await shot('08_dark_home');

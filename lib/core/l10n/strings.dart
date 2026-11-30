@@ -248,7 +248,6 @@ class Strings {
       'suffixNew': 'new',
       'suffixMissed': 'missed',
       'cat_secplus': 'Security+ SY0-701',
-      'cat_aplus': 'A+ Core 1 & 2',
       'cat_ports': 'Ports & Protocols',
       'cat_pbq': 'PBQ Scenarios',
       'questionsEnglishNote': 'Questions are in English, like the real test. Explanations are translated.',
@@ -268,12 +267,6 @@ New: a short study guide for each area - find it under Settings > Study guides.'
 How to study: work through one domain at a time in Practice mode, read every explanation - including for the choices you got right - and bookmark anything that names a concept you cannot define yet. Finish each domain with an Exam run of that category and aim for 80% or better twice in a row.
 
 Watch for: the difference between detection and prevention controls, symmetric vs asymmetric encryption use cases, and the incident-response phases in order. These are the most commonly confused topics.''',
-      'guide_aplus_title': '''A+ Core 1 & 2''',
-      'guide_aplus_body': '''Core 1 (220-1101) is hardware, networking and mobile devices; Core 2 (220-1102) is operating systems, security, software troubleshooting and procedures.
-
-How to study: answer scenario questions by asking 'what is the cheapest, safest first step?' - the exam rewards diagnosis before replacement. Learn cable, connector and port facts cold; they are pure recall and easy points.
-
-Watch for: RAID level trade-offs, the troubleshooting methodology order, and which Windows tool fixes which symptom.''',
       'guide_ports_title': '''Ports & Protocols''',
       'guide_ports_body': '''Port questions are pure memory work, which makes them the fastest points on the exam.
 
@@ -486,7 +479,6 @@ Watch for: scenarios where two answers are partially right; the exam wants the F
       'suffixNew': 'nuevas',
       'suffixMissed': 'falladas',
       'cat_secplus': 'Security+ SY0-701',
-      'cat_aplus': 'A+ Core 1 y 2',
       'cat_ports': 'Puertos y protocolos',
       'cat_pbq': 'Escenarios PBQ',
       'questionsEnglishNote': 'Las preguntas están en inglés, como el examen real. Las explicaciones están traducidas.',
@@ -506,12 +498,6 @@ Nuevo: una guia de estudio breve por area, en Ajustes > Guias de estudio.''',
 Como estudiar: trabaja un dominio cada vez en modo Practica, lee cada explicacion - incluso en las que aciertes - y marca lo que nombre conceptos que aun no sabes definir. Cierra cada dominio con un Examen de esa categoria y busca 80% o mas dos veces seguidas.
 
 Atencion a: la diferencia entre controles de deteccion y de prevencion, los casos de uso de cifrado simetrico frente a asimetrico, y las fases de respuesta a incidentes en orden.''',
-      'guide_aplus_title': '''A+ Core 1 y 2''',
-      'guide_aplus_body': '''Core 1 (220-1101) trata hardware, redes y dispositivos moviles; Core 2 (220-1102) trata sistemas operativos, seguridad, resolucion de problemas de software y procedimientos.
-
-Como estudiar: ante cada escenario preguntate '¿cual es el primer paso mas barato y seguro?' - el examen premia diagnosticar antes de reemplazar. Aprende de memoria cables, conectores y puertos: son recuerdo puro y puntos faciles.
-
-Atencion a: las diferencias entre niveles RAID, el orden de la metodologia de resolucion de problemas y que herramienta de Windows corrige cada sintoma.''',
       'guide_ports_title': '''Puertos y protocolos''',
       'guide_ports_body': '''Las preguntas de puertos son memoria pura, lo que las convierte en los puntos mas rapidos del examen.
 
@@ -724,7 +710,6 @@ Atencion a: escenarios donde dos respuestas son parcialmente correctas; el exame
       'suffixNew': 'جديدة',
       'suffixMissed': 'خاطئة',
       'cat_secplus': 'Security+ SY0-701',
-      'cat_aplus': 'A+ Core 1 و2',
       'cat_ports': 'المنافذ والبروتوكولات',
       'cat_pbq': 'سيناريوهات PBQ',
       'questionsEnglishNote': 'الأسئلة بالإنجليزية، مثل الاختبار الحقيقي. الشروح مترجمة.',
@@ -744,12 +729,6 @@ Atencion a: escenarios donde dos respuestas son parcialmente correctas; el exame
 طريقة الدراسة: اعمل على مجال واحد في كل مرة في وضع التدريب، واقرأ كل شرح حتى في الاسئلة التي تجيب عنها صحيحا، واحفظ ما يذكر مفاهيم لا تستطيع تعريفها بعد. اختم كل مجال بجولة امتحان لتلك الفئة واستهدف 80% او اكثر مرتين متتاليتين.
 
 انتبه الى: الفرق بين ضوابط الكشف وضوابط المنع، وحالات استخدام التشفير المتماثل مقابل غير المتماثل، ومراحل الاستجابة للحوادث بالترتيب.''',
-      'guide_aplus_title': '''A+ Core 1 و 2''',
-      'guide_aplus_body': '''يتناول Core 1 (220-1101) العتاد والشبكات والاجهزة المحمولة؛ ويتناول Core 2 (220-1102) انظمة التشغيل والامان واستكشاف اخطاء البرمجيات والاجراءات.
-
-طريقة الدراسة: في كل سيناريو اسال نفسك: ما الخطوة الاولى الارخص والامان؟ فالامتحان يكافئ التشخيص قبل الاستبدال. احفظ حقائق الكابلات والموصلات والمنافذ عن ظهر قلب؛ فهي استذكار محض ونقاط سهلة.
-
-انتبه الى: مفاضلات مستويات RAID، وترتيب منهجية استكشاف الاخطاء، واي اداة في ويندوز تعالج اي عرض.''',
       'guide_ports_title': '''المنافذ والبروتوكولات''',
       'guide_ports_body': '''اسئلة المنافذ عمل حفظ محض، ما يجعلها اسرع نقاط الامتحان.
 
