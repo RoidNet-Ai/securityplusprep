@@ -25,6 +25,7 @@ void main() {
       var fTotal = 0;
       var fLongest = 0;
       for (final q in qs) {
+        if (q['type'] != null && q['type'] != 'mcq') continue;
         final choices = (q['choices'] as List).cast<String>();
         final a = q['answer'] as int;
         // Strictly longest: a tie gives no exploitable signal, so only a

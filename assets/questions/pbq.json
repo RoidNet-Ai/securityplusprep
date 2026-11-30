@@ -1725,6 +1725,127 @@
    "explanation": "Playbooks codify response steps and tabletop exercises validate them before a real incident.",
    "source": "CompTIA Security+ SY0-701 objective 4.8",
    "sh": "ok"
+  },
+  {
+   "id": "sq-101",
+   "type": "sequence",
+   "q": "Put the incident response activities in the order listed by the Security+ V8 objectives.",
+   "choices": [
+    "Preparation",
+    "Detection",
+    "Containment",
+    "Recovery",
+    "Lessons learned"
+   ],
+   "explanation": "The V8 Security Operations domain lists incident response activities as preparation, detection, containment, recovery and lessons learned.",
+   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "dom": "d4"
+  },
+  {
+   "id": "sq-102",
+   "type": "sequence",
+   "q": "Put the vulnerability handling steps in the order listed by the Security+ V8 objectives.",
+   "choices": [
+    "Identify",
+    "Prioritize",
+    "Remediate",
+    "Validate"
+   ],
+   "explanation": "The V8 Security Operations domain lists: identify, prioritize, remediate and validate vulnerabilities.",
+   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "dom": "d4"
+  },
+  {
+   "id": "sq-103",
+   "type": "sequence",
+   "q": "The V8 objectives list a change management flow that keeps environments secure. Put it in order.",
+   "choices": [
+    "Planning",
+    "Testing",
+    "Approvals",
+    "Documentation"
+   ],
+   "explanation": "Under General Security Concepts, change management is listed as planning, testing, approvals and documentation.",
+   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-101",
+   "type": "match",
+   "q": "Match each risk term to its meaning.",
+   "pairs": [
+    [
+     "SLE",
+     "Expected loss from a single event"
+    ],
+    [
+     "ALE",
+     "Expected loss over a year"
+    ],
+    [
+     "ARO",
+     "Expected times per year an event happens"
+    ],
+    [
+     "RTO",
+     "Target time to restore service after an outage"
+    ]
+   ],
+   "explanation": "Risk and recovery terms from the V8 Program Management and Architecture domains: SLE, ALE, ARO and RTO.",
+   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-102",
+   "type": "match",
+   "q": "Match each incident response activity to what it does.",
+   "pairs": [
+    [
+     "Preparation",
+     "Get people, tools and plans ready before an incident"
+    ],
+    [
+     "Detection",
+     "Identify that an incident may be happening"
+    ],
+    [
+     "Containment",
+     "Limit the spread and damage of the incident"
+    ],
+    [
+     "Recovery",
+     "Restore systems to normal operations"
+    ]
+   ],
+   "explanation": "The V8 Security Operations domain lists these incident response activities in this order.",
+   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-103",
+   "type": "match",
+   "q": "Match each cryptographic solution to what it provides.",
+   "pairs": [
+    [
+     "Encryption",
+     "Only key holders can read the data"
+    ],
+    [
+     "Hashing",
+     "A one-way fingerprint of the data"
+    ],
+    [
+     "Digital signature",
+     "Proof of who signed and that content is unchanged"
+    ],
+    [
+     "Certificate",
+     "Binds a public key to an identity"
+    ]
+   ],
+   "explanation": "The V8 General Security Concepts domain lists encryption, certificates, hashing, digital signatures and key management as cryptographic solutions.",
+   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "dom": "d1"
   }
  ]
 }

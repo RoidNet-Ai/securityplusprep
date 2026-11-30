@@ -28,8 +28,15 @@ void main() {
       final ids = qs.map((q) => q.id).toSet();
       expect(ids.length, qs.length, reason: '$id has duplicate ids');
       for (final q in qs) {
-        expect(q.choices.length, 4, reason: q.id);
-        expect(q.answerIndex, inInclusiveRange(0, 3), reason: q.id);
+        if (q.type == 'mcq') expect(q.choices.length, 4, reason: q.id);
+        if (q.type == 'match') {
+          expect(q.pairs.length, greaterThanOrEqualTo(3), reason: q.id);
+        } else if (q.type == 'sequence') {
+          expect(q.choices.length, greaterThanOrEqualTo(3), reason: q.id);
+        } else {
+          expect(q.answerIndex, inInclusiveRange(0, q.choices.length - 1),
+              reason: q.id);
+        }
         expect(q.explanation, isNotEmpty, reason: q.id);
         expect(q.source, isNotEmpty, reason: q.id);
       }

@@ -25,9 +25,14 @@ class QuizPage extends ConsumerStatefulWidget {
 
 class _QuizPageState extends ConsumerState<QuizPage> {
   int _index = 0;
-  final Map<int, int> _answers = {};
+  final Map<int, List<int>> _answers = {};
   int? _picked;
   bool _checked = false;
+  // Sequence items: original indices in current display order.
+  List<int> _seqOrder = [];
+  // Match items: left row -> chosen right original index; right display order.
+  final Map<int, int?> _matchSel = {};
+  List<int> _rightsOrder = [];
   late final Stopwatch _watch;
   Timer? _timer;
   int? _secondsLeft;
@@ -41,6 +46,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
             extra: const PaywallArgs(source: PaywallSource.limit));
       }
     });
+    _initItem(config.questions[_index]);
     _watch = Stopwatch()..start();
     final limit = widget.config.timeLimitSec;
     if (limit != null) {
@@ -65,20 +71,57 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     if (config.mode == QuizMode.practice && _checked) return;
     setState(() {
       _picked = i;
-      if (config.mode == QuizMode.exam) _answers[_index] = i;
+      if (config.mode == QuizMode.exam) _answers[_index] = [i];
     });
   }
 
+  void _initItem(Question q) {
+    _picked = config.mode == QuizMode.exam &&
+            (_answers[_index]?.length == 1) &&
+            q.type == 'mcq'
+        ? _answers[_index]![0]
+        : null;
+    _checked = false;
+    if (q.type == 'sequence') {
+      _seqOrder = List<int>.from(
+          _answers[_index] ?? List.generate(q.choices.length, (i) => i));
+      if (_answers[_index] == null) _seqOrder.shuffle();
+    } else if (q.type == 'match') {
+      _matchSel.clear();
+      for (var i = 0; i < q.pairs.length; i++) {
+        _matchSel[i] = _answers[_index] != null ? _answers[_index]![i] : null;
+      }
+      _rightsOrder = List.generate(q.pairs.length, (i) => i)..shuffle();
+    }
+  }
+
+  List<int> _currentSelection(Question q) {
+    if (q.type == 'sequence') return List.of(_seqOrder);
+    if (q.type == 'match') {
+      return [for (var i = 0; i < q.pairs.length; i++) _matchSel[i] ?? -1];
+    }
+    return _picked == null ? const [] : [_picked!];
+  }
+
+  bool _selectionComplete(Question q) {
+    if (q.type == 'sequence') return _seqOrder.length == q.choices.length;
+    if (q.type == 'match') {
+      return _matchSel.values.every((v) => v != null);
+    }
+    return _picked != null;
+  }
+
   Future<void> _check() async {
-    if (_picked == null) return;
     final q = config.questions[_index];
+    if (!_selectionComplete(q)) return;
+    final sel = _currentSelection(q);
     setState(() {
       _checked = true;
-      _answers[_index] = _picked!;
+      _answers[_index] = sel;
     });
     await ref
         .read(progressProvider.notifier)
-        .recordAnswer(q.id, _picked == q.answerIndex);
+        .recordAnswer(q.id, q.isCorrect(sel));
   }
 
   /// Free tier: weak-area drills are Pro, and one full mock exam per day.
@@ -96,8 +139,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     }
     setState(() {
       _index++;
-      _picked = config.mode == QuizMode.exam ? _answers[_index] : null;
-      _checked = false;
+      _initItem(config.questions[_index]);
     });
   }
 
@@ -113,7 +155,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
       final notifier = ref.read(progressProvider.notifier);
       for (final e in _answers.entries) {
         final q = config.questions[e.key];
-        await notifier.recordAnswer(q.id, e.value == q.answerIndex);
+        await notifier.recordAnswer(q.id, q.isCorrect(e.value));
       }
       await notifier.recordExam(ExamResult(
         categoryId: config.categoryId,
@@ -231,20 +273,56 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                           style: Theme.of(context).textTheme.bodySmall),
                     ),
                   const SizedBox(height: 16),
-                  for (var i = 0; i < q.choices.length; i++)
-                    _ChoiceTile(
-                      text: q.choices[i],
-                      index: i,
-                      picked: _picked == i,
-                      checked: _checked,
-                      isCorrect: i == q.answerIndex,
+                  if (q.type == 'sequence')
+                    _SequenceEditor(
+                      question: q,
+                      order: _seqOrder,
                       showResult: !isExam && _checked,
-                      onTap: () => _pick(i),
-                    ),
+                      onReorder: (oldI, newI) {
+                        if (!isExam && _checked) return;
+                        setState(() {
+                          final item = _seqOrder.removeAt(oldI);
+                          _seqOrder.insert(newI, item);
+                          if (isExam) _answers[_index] = List.of(_seqOrder);
+                        });
+                      },
+                    )
+                  else if (q.type == 'match')
+                    _MatchEditor(
+                      question: q,
+                      selection: _matchSel,
+                      rightsOrder: _rightsOrder,
+                      showResult: !isExam && _checked,
+                      onPick: (left, right) {
+                        if (!isExam && _checked) return;
+                        setState(() {
+                          // A right value can only be used once.
+                          for (final e in _matchSel.entries) {
+                            if (e.value == right) _matchSel[e.key] = null;
+                          }
+                          _matchSel[left] = right;
+                          if (isExam) {
+                            _answers[_index] = _currentSelection(q);
+                          }
+                        });
+                      },
+                    )
+                  else
+                    for (var i = 0; i < q.choices.length; i++)
+                      _ChoiceTile(
+                        text: q.choices[i],
+                        index: i,
+                        picked: _picked == i,
+                        checked: _checked,
+                        isCorrect: i == q.answerIndex,
+                        showResult: !isExam && _checked,
+                        onTap: () => _pick(i),
+                      ),
                   if (!isExam && _checked) ...[
                     const SizedBox(height: 16),
                     _ExplanationCard(
-                        correct: _picked == q.answerIndex, question: q),
+                        correct: q.isCorrect(_currentSelection(q)),
+                        question: q),
                   ],
                 ],
               ),
@@ -256,7 +334,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                   width: double.infinity,
                   child: isExam
                       ? FilledButton(
-                          onPressed: _picked == null ? null : _next,
+                          onPressed: _selectionComplete(q) ? _next : null,
                           child: Text(_index == config.questions.length - 1
                               ? context.tr('finishQuiz')
                               : context.tr('nextQuestion')),
@@ -270,7 +348,8 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                                       : context.tr('nextQuestion')),
                             )
                           : FilledButton(
-                              onPressed: _picked == null ? null : _check,
+                              onPressed:
+                                  _selectionComplete(q) ? _check : null,
                               child: Text(context.tr('checkAnswer')),
                             ),
                 ),
@@ -403,6 +482,147 @@ class _ExplanationCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Drag-to-order editor for sequence items. [order] holds the original
+/// choice indices in current display order; the item is correct when the
+/// authored order is restored.
+class _SequenceEditor extends StatelessWidget {
+  const _SequenceEditor({
+    required this.question,
+    required this.order,
+    required this.showResult,
+    required this.onReorder,
+  });
+
+  final Question question;
+  final List<int> order;
+  final bool showResult;
+  final void Function(int oldIndex, int newIndex) onReorder;
+
+  @override
+  Widget build(BuildContext context) {
+    return ReorderableListView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      buildDefaultDragHandles: true,
+      itemCount: order.length,
+      onReorderItem: onReorder,
+      itemBuilder: (context, i) {
+        final orig = order[i];
+        final correctSpot = orig == i;
+        Color? border;
+        IconData? icon;
+        if (showResult) {
+          border = correctSpot
+              ? AppColors.correct(context)
+              : AppColors.wrong(context);
+          icon = correctSpot ? Icons.check_circle : Icons.cancel;
+        }
+        return Container(
+          key: ValueKey('seq_$orig'),
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: border ?? Theme.of(context).colorScheme.outlineVariant,
+              width: border != null ? 1.6 : 1,
+            ),
+          ),
+          child: Row(
+            children: [
+              Text('${i + 1}.',
+                  style: Theme.of(context).textTheme.labelLarge),
+              const SizedBox(width: 10),
+              Expanded(
+                  child: Text(question.choices[orig],
+                      textDirection: TextDirection.ltr)),
+              if (icon != null)
+                Icon(icon,
+                    size: 20,
+                    color: correctSpot
+                        ? AppColors.correct(context)
+                        : AppColors.wrong(context)),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Pair-matching editor: every left row gets a dropdown of right values.
+/// Each right value can be used once. Correct when every left row holds
+/// its authored right value.
+class _MatchEditor extends StatelessWidget {
+  const _MatchEditor({
+    required this.question,
+    required this.selection,
+    required this.rightsOrder,
+    required this.showResult,
+    required this.onPick,
+  });
+
+  final Question question;
+  final Map<int, int?> selection;
+  final List<int> rightsOrder;
+  final bool showResult;
+  final void Function(int left, int right) onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        for (var left = 0; left < question.pairs.length; left++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: showResult
+                      ? (selection[left] == left
+                          ? AppColors.correct(context)
+                          : AppColors.wrong(context))
+                      : Theme.of(context).colorScheme.outlineVariant,
+                  width: showResult ? 1.6 : 1,
+                ),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                      child: Text(question.pairs[left][0],
+                          textDirection: TextDirection.ltr)),
+                  const SizedBox(width: 10),
+                  DropdownButton<int>(
+                    value: selection[left],
+                    hint: Text(context.tr('matchPick')),
+                    underline: const SizedBox.shrink(),
+                    items: [
+                      for (final r in rightsOrder)
+                        DropdownMenuItem<int>(
+                          value: r,
+                          child: Text(question.pairs[r][1],
+                              textDirection: TextDirection.ltr),
+                        ),
+                    ],
+                    onChanged: showResult
+                        ? null
+                        : (v) {
+                            if (v != null) onPick(left, v);
+                          },
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

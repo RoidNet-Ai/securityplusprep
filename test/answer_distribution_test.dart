@@ -22,6 +22,7 @@ void main() {
       final qs = (d['questions'] as List).cast<Map<String, dynamic>>();
       final dist = <int, int>{};
       for (final q in qs) {
+        if (q['type'] != null && q['type'] != 'mcq') continue;
         final a = q['answer'] as int;
         dist[a] = (dist[a] ?? 0) + 1;
         globalDist[a] = (globalDist[a] ?? 0) + 1;

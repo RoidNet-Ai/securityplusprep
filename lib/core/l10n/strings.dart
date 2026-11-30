@@ -99,6 +99,7 @@ class Strings {
       // Quiz
       'questionOf': 'Question {current} of {total}',
       'checkAnswer': 'Check',
+      'matchPick': 'Choose',
       'nextQuestion': 'Next',
       'finishQuiz': 'Finish',
       'correctAnswer': 'Correct',
@@ -351,6 +352,7 @@ Watch for: scenarios where two answers are partially right; the exam wants the F
       'practiceMissed': 'Falladas antes',
       'questionOf': 'Pregunta {current} de {total}',
       'checkAnswer': 'Comprobar',
+      'matchPick': 'Elige',
       'nextQuestion': 'Siguiente',
       'finishQuiz': 'Terminar',
       'correctAnswer': 'Correcto',
@@ -582,6 +584,7 @@ Atencion a: escenarios donde dos respuestas son parcialmente correctas; el exame
       'practiceMissed': 'التي أخطأت فيها سابقاً',
       'questionOf': 'السؤال {current} من {total}',
       'checkAnswer': 'تحقق',
+      'matchPick': 'اختر',
       'nextQuestion': 'التالي',
       'finishQuiz': 'إنهاء',
       'correctAnswer': 'صحيح',

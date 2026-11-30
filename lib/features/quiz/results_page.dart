@@ -84,12 +84,13 @@ class ResultsPage extends ConsumerWidget {
                       Text(outcome.config.questions[i].question,
                           style: Theme.of(context).textTheme.titleSmall),
                       const SizedBox(height: 8),
+                      if (outcome.config.questions[i].type == 'mcq')
+                        Text(
+                          '✗ ${outcome.config.questions[i].choices[(outcome.answers[i] ?? const [0]).first]}',
+                          style: TextStyle(color: AppColors.wrong(context)),
+                        ),
                       Text(
-                        '✗ ${outcome.config.questions[i].choices[outcome.answers[i] ?? 0]}',
-                        style: TextStyle(color: AppColors.wrong(context)),
-                      ),
-                      Text(
-                        '✓ ${outcome.config.questions[i].choices[outcome.config.questions[i].answerIndex]}',
+                        '✓ ${outcome.config.questions[i].correctAnswerText}',
                         style: TextStyle(color: AppColors.correct(context)),
                       ),
                       const SizedBox(height: 6),

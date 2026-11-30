@@ -34,22 +34,24 @@ class QuizOutcome {
 
   final QuizConfig config;
 
-  /// question index -> chosen choice index
-  final Map<int, int> answers;
+  /// question index -> selection: [choiceIndex] for mcq, the displayed
+  /// order of original indices for sequence, and per-left-row chosen right
+  /// indices for match.
+  final Map<int, List<int>> answers;
   final int secondsUsed;
 
   int get correctCount {
     var n = 0;
-    answers.forEach((i, choice) {
-      if (config.questions[i].answerIndex == choice) n++;
+    answers.forEach((i, sel) {
+      if (config.questions[i].isCorrect(sel)) n++;
     });
     return n;
   }
 
   List<int> get missedIndexes {
     final out = <int>[];
-    answers.forEach((i, choice) {
-      if (config.questions[i].answerIndex != choice) out.add(i);
+    answers.forEach((i, sel) {
+      if (!config.questions[i].isCorrect(sel)) out.add(i);
     });
     return out;
   }
