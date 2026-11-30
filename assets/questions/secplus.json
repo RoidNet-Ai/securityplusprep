@@ -13,7 +13,8 @@
    "answer": 0,
    "explanation": "Full disk encryption (FDE) with a TPM-bound key protects data at rest even when the drive is moved to another system. File permissions and boot passwords are bypassed once the drive is read externally.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (data protection)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-002",
@@ -27,7 +28,8 @@
    "answer": 0,
    "explanation": "A FIDO2 hardware key is a possession factor: something you have. It can also hold a biometric or PIN, but the key itself is possession.",
    "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-003",
@@ -41,7 +43,8 @@
    "answer": 0,
    "explanation": "Whaling is spear phishing aimed at senior executives or impersonating them. Smishing is SMS phishing, vishing is voice phishing, and typosquatting registers look-alike domains.",
    "source": "CompTIA Security+ SY0-701 objective 2.2 (social engineering)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-004",
@@ -55,7 +58,8 @@
    "answer": 1,
    "explanation": "AES is the modern standard symmetric cipher. DES, 3DES and RC4 are deprecated because of small keys or known weaknesses.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (cryptographic algorithms)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-005",
@@ -69,7 +73,8 @@
    "answer": 2,
    "explanation": "A SIEM aggregates logs from many sources, correlates events and raises alerts so analysts can detect and investigate incidents.",
    "source": "CompTIA Security+ SY0-701 objective 4.3 (security monitoring)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-006",
@@ -83,7 +88,8 @@
    "answer": 2,
    "explanation": "A distributed denial-of-service (DDoS) attack uses many bots to overwhelm a target. ARP and DNS poisoning redirect or corrupt name/address resolution instead of flooding.",
    "source": "CompTIA Security+ SY0-701 objective 2.4 (network attacks)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-007",
@@ -97,7 +103,8 @@
    "answer": 0,
    "explanation": "Unsalted fast hashes are vulnerable to rainbow tables and GPU cracking; identical passwords share one hash. Passwords should use salted, slow functions such as bcrypt, scrypt, Argon2 or PBKDF2.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (hashing and password storage)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-008",
@@ -111,7 +118,8 @@
    "answer": 3,
    "explanation": "RAID 5 stripes data with distributed parity and tolerates one disk failure. RAID 0 has no redundancy; RAID 1 mirrors two disks; RAID 10 mirrors stripes and can survive one disk per mirror pair.",
    "source": "CompTIA Security+ SY0-701 objective 3.4 (resilience)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-009",
@@ -125,7 +133,8 @@
    "answer": 2,
    "explanation": "Hashing detects changes to data, which supports integrity. Confidentiality needs encryption; non-repudiation additionally needs a private-key signature.",
    "source": "CompTIA Security+ SY0-701 objective 1.2 (security concepts)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-010",
@@ -139,7 +148,8 @@
    "answer": 3,
    "explanation": "An acceptable use policy (AUP) states what employees may and may not do with company IT resources.",
    "source": "CompTIA Security+ SY0-701 objective 5.1 (policies)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "sp-011",
@@ -153,7 +163,8 @@
    "answer": 2,
    "explanation": "A zero-day is exploited before the vendor knows about it or ships a fix, so defenders have zero days of warning.",
    "source": "CompTIA Security+ SY0-701 objective 2.3 (vulnerability types)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-012",
@@ -167,7 +178,8 @@
    "answer": 3,
    "explanation": "Training is an administrative control: it directs people's behavior. Firewalls are technical, fences are physical, and a compensating control substitutes for a primary one.",
    "source": "CompTIA Security+ SY0-701 objective 1.1 (control categories)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-013",
@@ -181,7 +193,8 @@
    "answer": 3,
    "explanation": "DNS tunneling encodes data in DNS queries/responses to smuggle it past controls. DNSSEC signs records; round robin and split horizon are legitimate resolution patterns.",
    "source": "CompTIA Security+ SY0-701 objective 2.4 (data exfiltration techniques)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-014",
@@ -195,7 +208,8 @@
    "answer": 3,
    "explanation": "WPA3 is the current standard with SAE replacing the PSK handshake and forward secrecy. WEP, WPA and TKIP are deprecated for known weaknesses.",
    "source": "CompTIA Security+ SY0-701 objective 3.3 (wireless security)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-015",
@@ -209,7 +223,8 @@
    "answer": 2,
    "explanation": "A jump server is a hardened intermediary through which administrators reach systems in a protected segment, concentrating logging and access control.",
    "source": "CompTIA Security+ SY0-701 objective 3.2 (secure network design)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-016",
@@ -223,7 +238,8 @@
    "answer": 1,
    "explanation": "The typical order is preparation, identification, containment, eradication, recovery, then lessons learned. Eradication removes the root cause after the spread is contained.",
    "source": "CompTIA Security+ SY0-701 objective 4.8 (incident response process)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-017",
@@ -237,7 +253,8 @@
    "answer": 3,
    "explanation": "Revocation through the certificate revocation list (CRL) or OCSP tells clients the certificate is no longer trustworthy before its expiry date.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (PKI and revocation)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-018",
@@ -251,7 +268,8 @@
    "answer": 2,
    "explanation": "Kerberos authenticates with tickets issued by a KDC (AS and TGS). RADIUS and TACACS+ are AAA protocols for network access, and EAP is an authentication framework.",
    "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication protocols)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-019",
@@ -265,7 +283,8 @@
    "answer": 3,
    "explanation": "Least privilege grants the minimum rights required for a role, limiting damage from misuse or compromise.",
    "source": "CompTIA Security+ SY0-701 objective 5.3 (access control concepts)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-020",
@@ -279,7 +298,8 @@
    "answer": 2,
    "explanation": "Incremental backups capture changes since the last backup (full or incremental). Differential captures changes since the last full backup.",
    "source": "CompTIA Security+ SY0-701 objective 3.4 (backup types)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-021",
@@ -293,7 +313,8 @@
    "answer": 3,
    "explanation": "An intrusion prevention system is deployed inline and can drop malicious traffic; an intrusion detection system monitors out-of-band and only raises alerts.",
    "source": "CompTIA Security+ SY0-701 objective 3.2 (IDS/IPS)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-022",
@@ -307,7 +328,8 @@
    "answer": 0,
    "explanation": "Typosquatting (URL hijacking) registers misspelled domains to catch mistyped traffic, often for phishing or malware.",
    "source": "CompTIA Security+ SY0-701 objective 2.2 (social engineering)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-023",
@@ -321,7 +343,8 @@
    "answer": 3,
    "explanation": "In IaaS the provider runs facilities, hardware and virtualization while the customer manages the OS, runtime and apps. PaaS hides the OS; SaaS hides everything below the application.",
    "source": "CompTIA Security+ SY0-701 objective 3.6 (cloud service models)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-024",
@@ -335,7 +358,8 @@
    "answer": 3,
    "explanation": "MFA combines factors from at least two different categories: knowledge, possession, inherence, location or behavior. A password plus a security question is still one category (knowledge).",
    "source": "CompTIA Security+ SY0-701 objective 4.6 (MFA)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-025",
@@ -349,7 +373,8 @@
    "answer": 0,
    "explanation": "DMARC builds on SPF and DKIM and publishes a policy (none, quarantine, reject) plus reporting for failed alignment.",
    "source": "CompTIA Security+ SY0-701 objective 3.3 (email security)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-026",
@@ -363,7 +388,8 @@
    "answer": 1,
    "explanation": "Mobile device management with a work container/profile separates corporate data so it can be wiped selectively without erasing personal content.",
    "source": "CompTIA Security+ SY0-701 objective 3.5 (mobile device management)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-027",
@@ -377,7 +403,8 @@
    "answer": 2,
    "explanation": "A mantrap (access control vestibule) uses two interlocked doors to control entry one person at a time and stop tailgating.",
    "source": "CompTIA Security+ SY0-701 objective 1.1 (physical controls)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-028",
@@ -391,7 +418,8 @@
    "answer": 1,
    "explanation": "A unique random salt per password defeats rainbow tables and forces attackers to crack each hash individually.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (salting and key stretching)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-029",
@@ -405,7 +433,8 @@
    "answer": 2,
    "explanation": "The cycle is identify/scan, analyze and prioritize, remediate or mitigate, then validate. Acceptance is a governance decision, not the default for every finding.",
    "source": "CompTIA Security+ SY0-701 objective 4.1 (vulnerability management)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-030",
@@ -419,7 +448,8 @@
    "answer": 3,
    "explanation": "Ransomware encrypts victim data and extorts payment. Spyware steals information, rootkits hide deep access, adware shows unwanted ads.",
    "source": "CompTIA Security+ SY0-701 objective 2.4 (malware types)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-031",
@@ -433,7 +463,8 @@
    "answer": 3,
    "explanation": "The CA vouches for identity by signing certificates that bind a public key to a subject, forming the trust anchor of PKI.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (PKI trust model)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-032",
@@ -447,7 +478,8 @@
    "answer": 3,
    "explanation": "Zero trust removes implicit trust and verifies every request; microsegmentation enforces fine-grained per-workload paths, limiting lateral movement.",
    "source": "CompTIA Security+ SY0-701 objective 3.2 (zero trust and segmentation)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-033",
@@ -461,7 +493,8 @@
    "answer": 1,
    "explanation": "A tabletop is a discussion-based simulation where the team walks through an incident scenario to validate roles, decisions and the response plan.",
    "source": "CompTIA Security+ SY0-701 objective 4.8 (exercises and testing)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-034",
@@ -475,7 +508,8 @@
    "answer": 3,
    "explanation": "SQL injection puts crafted SQL into unvalidated input so the database executes it. Parameterized queries and least-privilege DB accounts prevent it.",
    "source": "CompTIA Security+ SY0-701 objective 2.3 (application attacks)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-035",
@@ -489,7 +523,8 @@
    "answer": 3,
    "explanation": "XSS injects attacker scripts into pages viewed by other users, running with the site's origin in their browsers. Output encoding and CSP mitigate it.",
    "source": "CompTIA Security+ SY0-701 objective 2.3 (application attacks)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-036",
@@ -503,7 +538,8 @@
    "answer": 2,
    "explanation": "Recovery time objective (RTO) is how quickly service must be restored. Recovery point objective (RPO) is how much data loss is tolerable.",
    "source": "CompTIA Security+ SY0-701 objective 3.4 (continuity metrics)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-037",
@@ -517,7 +553,8 @@
    "answer": 3,
    "explanation": "Static application security testing analyzes source or bytecode without executing it, catching issues early in development.",
    "source": "CompTIA Security+ SY0-701 objective 4.1 (application testing)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-038",
@@ -531,7 +568,8 @@
    "answer": 3,
    "explanation": "Masking substitutes obfuscated values (for example fake card numbers) so developers and testers can work without seeing real sensitive data.",
    "source": "CompTIA Security+ SY0-701 objective 5.4 (data protection techniques)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-039",
@@ -545,7 +583,8 @@
    "answer": 3,
    "explanation": "A classification policy defines sensitivity levels and the handling each level requires, driving labeling and controls.",
    "source": "CompTIA Security+ SY0-701 objective 5.1 (data governance)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "sp-040",
@@ -559,7 +598,8 @@
    "answer": 0,
    "explanation": "SSL-stripping keeps the victim on plain HTTP. HSTS tells browsers to only use HTTPS for the domain, defeating the downgrade after first contact (or via preload).",
    "source": "CompTIA Security+ SY0-701 objective 2.4 (on-path attacks)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-041",
@@ -573,7 +613,8 @@
    "answer": 0,
    "explanation": "Server-side validation plus parameterized (prepared) statements stops input from becoming code. Client-side checks are convenience only.",
    "source": "CompTIA Security+ SY0-701 objective 2.3 (secure coding)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-042",
@@ -587,7 +628,8 @@
    "answer": 2,
    "explanation": "A honeypot is a decoy with no legitimate users; any interaction is suspicious, giving early warning and threat intelligence.",
    "source": "CompTIA Security+ SY0-701 objective 4.3 (deception technology)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-043",
@@ -601,7 +643,8 @@
    "answer": 0,
    "explanation": "SIM swapping and signaling weaknesses let attackers receive the victim's SMS codes. Phishing-resistant methods (TOTP apps, FIDO2 keys) avoid the phone network.",
    "source": "CompTIA Security+ SY0-701 objective 4.6 (MFA weaknesses)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-044",
@@ -615,7 +658,8 @@
    "answer": 1,
    "explanation": "A warm site has hardware and links in place but not live data; restoration takes hours to days. Hot sites run near-real-time replicas; cold sites are empty space.",
    "source": "CompTIA Security+ SY0-701 objective 3.4 (recovery sites)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-045",
@@ -629,7 +673,8 @@
    "answer": 1,
    "explanation": "RBAC grants permissions to roles matching job functions; users inherit rights from their assigned roles, simplifying least privilege.",
    "source": "CompTIA Security+ SY0-701 objective 5.3 (access control models)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-046",
@@ -643,7 +688,8 @@
    "answer": 2,
    "explanation": "A distributed denial-of-service uses a botnet of many hosts. ARP poisoning is local spoofing; an evil twin is a rogue AP.",
    "source": "CompTIA Security+ SY0-701 objective 2.4 (attack types)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-047",
@@ -657,7 +703,8 @@
    "answer": 1,
    "explanation": "Non-repudiation, typically via digital signatures, binds an action to a signer with integrity evidence so it cannot be credibly denied.",
    "source": "CompTIA Security+ SY0-701 objective 1.2 (security concepts)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-048",
@@ -671,7 +718,8 @@
    "answer": 3,
    "explanation": "ECDSA is the elliptic-curve digital signature algorithm. MD5 is a broken hash; RC4 and DES are obsolete symmetric ciphers.",
    "source": "NIST FIPS 186-5; SY0-701 objective 1.4 (cryptography)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-049",
@@ -685,7 +733,8 @@
    "answer": 3,
    "explanation": "One account tried against many systems in a short window is spraying or lateral probing; the SIEM correlation is designed to catch exactly that.",
    "source": "CompTIA Security+ SY0-701 objective 4.9 (indicators, SIEM)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-050",
@@ -699,7 +748,8 @@
    "answer": 2,
    "explanation": "Policies, procedures and training are administrative controls. Firewalls are technical; locks and guards are physical.",
    "source": "CompTIA Security+ SY0-701 objective 1.1 (control categories)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-051",
@@ -713,7 +763,8 @@
    "answer": 1,
    "explanation": "A per-password random salt makes precomputed rainbow tables useless and gives identical passwords distinct hashes. Hashing stays one-way.",
    "source": "OWASP password storage cheat sheet; SY0-701 objective 1.4",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-052",
@@ -727,7 +778,8 @@
    "answer": 3,
    "explanation": "An evil twin mimics the legitimate SSID to lure clients. Deauth floods knock clients off but are a helper technique, not the impersonation itself.",
    "source": "CompTIA Security+ SY0-701 objective 2.4 (wireless attacks)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-053",
@@ -741,7 +793,8 @@
    "answer": 1,
    "explanation": "A CA publishes the CRL with serials of certificates revoked early so relying parties can reject them.",
    "source": "RFC 5280; SY0-701 objective 1.4 (PKI)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-054",
@@ -755,7 +808,8 @@
    "answer": 3,
    "explanation": "Zero trust authenticates and authorizes every request regardless of network location; being 'inside' grants no implicit trust.",
    "source": "NIST SP 800-207; SY0-701 objective 1.2",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-055",
@@ -769,7 +823,8 @@
    "answer": 2,
    "explanation": "EDR records process/behavior telemetry, detects suspicious activity patterns and can isolate hosts; legacy AV is mainly signature-based.",
    "source": "CompTIA Security+ SY0-701 objective 4.5 (endpoint security)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-056",
@@ -783,7 +838,8 @@
    "answer": 2,
    "explanation": "Differential copies everything changed since the last full; restore needs full + latest differential. Incremental needs every increment since full.",
    "source": "CompTIA Security+ SY0-701 objective 4.3 (backup types)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-057",
@@ -797,7 +853,8 @@
    "answer": 2,
    "explanation": "Unsanitized input concatenated into SQL enables injection. CSRF rides on user sessions; traversal targets file paths.",
    "source": "OWASP Top 10; SY0-701 objective 2.3 (application vulnerabilities)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-058",
@@ -811,7 +868,8 @@
    "answer": 1,
    "explanation": "RTO is the target restoration time set during business impact analysis and used in disaster recovery planning.",
    "source": "CompTIA Security+ SY0-701 objective 4.3 (BCP/DR)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "sp-059",
@@ -825,7 +883,8 @@
    "answer": 3,
    "explanation": "A bastion concentrates administrative access on one hardened, logged host so internal systems accept admin connections only from it.",
    "source": "CompTIA Security+ SY0-701 objective 3.2 (secure architecture)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-060",
@@ -839,7 +898,8 @@
    "answer": 1,
    "explanation": "A physical token is a possession factor; biometrics are inherence, PINs knowledge, geolocation is location.",
    "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-061",
@@ -853,7 +913,8 @@
    "answer": 0,
    "explanation": "Tokenization swaps PANs for random tokens whose mapping lives in a secure vault, shrinking PCI scope. Hashing cards is not reversible for use.",
    "source": "PCI DSS guidance; SY0-701 objective 3.3 (data protection)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-062",
@@ -867,7 +928,8 @@
    "answer": 0,
    "explanation": "NIST IR lifecycle: preparation; detection & analysis; containment, eradication & recovery; post-incident activity (lessons learned).",
    "source": "NIST SP 800-61; SY0-701 objective 4.8",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-063",
@@ -881,7 +943,8 @@
    "answer": 3,
    "explanation": "Adaptive authentication evaluates contextual signals (device posture, location, behavior) to adjust requirements dynamically.",
    "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication concepts)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-064",
@@ -895,7 +958,8 @@
    "answer": 3,
    "explanation": "With customer-managed keys, destroying keys renders ciphertext unrecoverable, which is practical crypto-shredding on shared cloud media.",
    "source": "NIST SP 800-88; SY0-701 objectives 1.4/3.3",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-065",
@@ -909,7 +973,8 @@
    "answer": 1,
    "explanation": "Shadow IT bypasses governance: no risk assessment, patching, monitoring or data controls, creating blind spots for the security team.",
    "source": "CompTIA Security+ SY0-701 objective 5.1 (governance risks)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "sp-066",
@@ -922,7 +987,8 @@
    ],
    "answer": 1,
    "explanation": "Pass-the-hash reuses stolen password hashes; reducing local admin reuse, unique local passwords (LAPS) and tiered admin accounts break reuse paths.",
-   "source": "CompTIA SY0-701 objective 3.3; Microsoft LAPS documentation"
+   "source": "CompTIA SY0-701 objective 3.3; Microsoft LAPS documentation",
+   "dom": "d4"
   },
   {
    "id": "sp-067",
@@ -935,7 +1001,8 @@
    ],
    "answer": 0,
    "explanation": "A web application firewall inspects HTTP traffic for application-layer attacks like SQLi and XSS; network-layer spoofing needs other controls.",
-   "source": "CompTIA SY0-701 objective 3.2; OWASP WAF guidance"
+   "source": "CompTIA SY0-701 objective 3.2; OWASP WAF guidance",
+   "dom": "d2"
   },
   {
    "id": "sp-068",
@@ -948,7 +1015,8 @@
    ],
    "answer": 1,
    "explanation": "RPO is how much data you can afford to lose, expressed as time since the last good backup; RTO is how fast you must recover.",
-   "source": "CompTIA SY0-701 objective 4.2; NIST SP 800-34"
+   "source": "CompTIA SY0-701 objective 4.2; NIST SP 800-34",
+   "dom": "d3"
   },
   {
    "id": "sp-069",
@@ -961,7 +1029,8 @@
    ],
    "answer": 2,
    "explanation": "Possession factor: the user proves they hold the physical key. Biometrics are inherence; passwords are knowledge.",
-   "source": "CompTIA SY0-701 objective 2.4; NIST SP 800-63B"
+   "source": "CompTIA SY0-701 objective 2.4; NIST SP 800-63B",
+   "dom": "d4"
   },
   {
    "id": "sp-070",
@@ -974,7 +1043,8 @@
    ],
    "answer": 1,
    "explanation": "Honeypots are decoy systems with no production value, so any interaction is suspicious and reveals attacker tactics.",
-   "source": "CompTIA SY0-701 objective 4.4; NIST deception guidance"
+   "source": "CompTIA SY0-701 objective 4.4; NIST deception guidance",
+   "dom": "d4"
   },
   {
    "id": "sp-071",
@@ -987,7 +1057,8 @@
    ],
    "answer": 1,
    "explanation": "DNSSEC adds cryptographic signatures to DNS records, letting resolvers detect forged answers; it authenticates, not encrypts.",
-   "source": "CompTIA SY0-701 objective 1.4; RFC 4033"
+   "source": "CompTIA SY0-701 objective 1.4; RFC 4033",
+   "dom": "d3"
   },
   {
    "id": "sp-072",
@@ -1000,7 +1071,8 @@
    ],
    "answer": 0,
    "explanation": "SSL stripping intercepts the initial HTTP connection and prevents the upgrade to HTTPS; HSTS is the standard mitigation.",
-   "source": "CompTIA SY0-701 objective 1.4; OWASP transport layer guidance"
+   "source": "CompTIA SY0-701 objective 1.4; OWASP transport layer guidance",
+   "dom": "d2"
   },
   {
    "id": "sp-073",
@@ -1013,7 +1085,8 @@
    ],
    "answer": 1,
    "explanation": "Digital signatures and logging give non-repudiation: evidence tying an action to an identity that cannot later be denied.",
-   "source": "CompTIA SY0-701 objective 1.4"
+   "source": "CompTIA SY0-701 objective 1.4",
+   "dom": "d1"
   },
   {
    "id": "sp-074",
@@ -1026,7 +1099,8 @@
    ],
    "answer": 0,
    "explanation": "An evil twin is a rogue AP impersonating a trusted SSID; victims connect and surrender credentials or traffic.",
-   "source": "CompTIA SY0-701 objective 1.2"
+   "source": "CompTIA SY0-701 objective 1.2",
+   "dom": "d2"
   },
   {
    "id": "sp-075",
@@ -1039,7 +1113,8 @@
    ],
    "answer": 1,
    "explanation": "Baselines define the standard hardened configuration every system starts from, enabling consistent hardening and deviation detection.",
-   "source": "CompTIA SY0-701 objective 3.2; CIS Benchmarks"
+   "source": "CompTIA SY0-701 objective 3.2; CIS Benchmarks",
+   "dom": "d4"
   },
   {
    "id": "sp-076",
@@ -1052,7 +1127,8 @@
    ],
    "answer": 1,
    "explanation": "DMARC builds on SPF and DKIM, publishing a policy (none/quarantine/reject) for failed messages plus reporting.",
-   "source": "CompTIA SY0-701 objective 1.4; RFC 7489"
+   "source": "CompTIA SY0-701 objective 1.4; RFC 7489",
+   "dom": "d4"
   },
   {
    "id": "sp-077",
@@ -1065,7 +1141,8 @@
    ],
    "answer": 1,
    "explanation": "CVSS provides a common 0-10 severity scoring framework from exploitability and impact characteristics, aiding prioritization.",
-   "source": "CompTIA SY0-701 objective 4.3; FIRST CVSS specification"
+   "source": "CompTIA SY0-701 objective 4.3; FIRST CVSS specification",
+   "dom": "d4"
   },
   {
    "id": "sp-078",
@@ -1078,7 +1155,8 @@
    ],
    "answer": 1,
    "explanation": "Service accounts commonly hold elevated rights with static passwords and no MFA, making their theft high-value and low-noise.",
-   "source": "CompTIA SY0-701 objective 3.3"
+   "source": "CompTIA SY0-701 objective 3.3",
+   "dom": "d2"
   },
   {
    "id": "sp-079",
@@ -1091,7 +1169,8 @@
    ],
    "answer": 1,
    "explanation": "A SIEM centralizes logs from many sources and correlates events to surface incidents and support forensics.",
-   "source": "CompTIA SY0-701 objective 4.9; NIST SP 800-92"
+   "source": "CompTIA SY0-701 objective 4.9; NIST SP 800-92",
+   "dom": "d4"
   },
   {
    "id": "sp-080",
@@ -1104,7 +1183,8 @@
    ],
    "answer": 2,
    "explanation": "DAST tests the running application from the outside with malicious inputs; SAST examines source code without executing it.",
-   "source": "CompTIA SY0-701 objective 1.3; OWASP testing guide"
+   "source": "CompTIA SY0-701 objective 1.3; OWASP testing guide",
+   "dom": "d4"
   },
   {
    "id": "sp-081",
@@ -1118,7 +1198,8 @@
    "answer": 0,
    "explanation": "Hashing is one-way: the database holds digests, not passwords, so a breach does not expose the originals directly. Salting and slow algorithms (bcrypt, Argon2) resist cracking.",
    "source": "CompTIA Security+ SY0-701 objectives - cryptography",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-082",
@@ -1132,7 +1213,8 @@
    "answer": 0,
    "explanation": "A salt makes every digest unique even for identical passwords, so precomputed rainbow tables become useless; each hash must be cracked individually.",
    "source": "CompTIA Security+ SY0-701 objectives - cryptography",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-083",
@@ -1146,7 +1228,8 @@
    "answer": 0,
    "explanation": "Authentication factors: knowledge (password), possession (token, phone) and inherence (biometrics). MFA combines factors from different categories, not two of the same kind.",
    "source": "CompTIA Security+ SY0-701 objectives - identity and access management",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-084",
@@ -1160,7 +1243,8 @@
    "answer": 0,
    "explanation": "Zero trust removes implicit trust from network position: identity, device health and context are evaluated continuously for every request, with least-privilege access.",
    "source": "CompTIA Security+ SY0-701 objectives - security architecture",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-085",
@@ -1174,7 +1258,8 @@
    "answer": 0,
    "explanation": "Containment comes first: isolating infected hosts stops lateral spread. Payment is discouraged, and restoration only follows containment and eradication of the root cause.",
    "source": "CompTIA Security+ SY0-701 objectives - incident response",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-086",
@@ -1188,7 +1273,8 @@
    "answer": 0,
    "explanation": "Vulnerability scanners enumerate known weaknesses and missing patches; penetration testers chain and exploit weaknesses manually to demonstrate real business impact.",
    "source": "CompTIA Security+ SY0-701 objectives - vulnerability management",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-087",
@@ -1202,7 +1288,8 @@
    "answer": 0,
    "explanation": "RTO is the target time to restore service after disruption; RPO is the maximum tolerable data-loss window, which drives backup and replication frequency.",
    "source": "CompTIA Security+ SY0-701 objectives - resilience and recovery",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-088",
@@ -1216,7 +1303,8 @@
    "answer": 0,
    "explanation": "Hot sites run live replicas (immediate, costly); warm sites have equipment but need loading and configuration (hours-days); cold sites provide only the facility.",
    "source": "CompTIA Security+ SY0-701 objectives - resilience and recovery",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-089",
@@ -1230,7 +1318,8 @@
    "answer": 0,
    "explanation": "DLP inspects content in motion, at rest and in use, blocking or alerting on policy violations such as card numbers or source code leaving the organisation.",
    "source": "CompTIA Security+ SY0-701 objectives - data protection",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-090",
@@ -1244,7 +1333,8 @@
    "answer": 0,
    "explanation": "Tokenisation substitutes a non-sensitive token for the real value; only the vault holds the mapping, so a database breach exposes no usable card data. Hashing cannot be reversed for later use.",
    "source": "CompTIA Security+ SY0-701 objectives - data protection",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-091",
@@ -1258,7 +1348,8 @@
    "answer": 0,
    "explanation": "HSMs keep private keys inside tamper-resistant hardware and perform signing/decryption internally, so keys never leave the device - used by CAs, payment systems and PKI.",
    "source": "CompTIA Security+ SY0-701 objectives - cryptography",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-092",
@@ -1272,7 +1363,8 @@
    "answer": 0,
    "explanation": "EDR (endpoint detection and response) collects telemetry, detects suspicious behaviour rather than known signatures, and supports investigation and remote containment.",
    "source": "CompTIA Security+ SY0-701 objectives - endpoint security",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-093",
@@ -1286,7 +1378,8 @@
    "answer": 0,
    "explanation": "SAML carries signed assertions about identity and attributes, enabling single sign-on across organisations; OAuth 2.0 and OpenID Connect serve related delegation and login roles.",
    "source": "CompTIA Security+ SY0-701 objectives - identity federation",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-094",
@@ -1300,7 +1393,8 @@
    "answer": 0,
    "explanation": "Honeypots have no production traffic, so any interaction is suspicious; they gather intelligence on attacker methods and can feed indicators into detection systems.",
    "source": "CompTIA Security+ SY0-701 objectives - deception and detection",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-095",
@@ -1314,7 +1408,8 @@
    "answer": 0,
    "explanation": "Layered controls (firewall, segmentation, EDR, MFA, patching, training) mean an attacker who defeats one layer meets another; no single control is trusted alone.",
    "source": "CompTIA Security+ SY0-701 objectives - security architecture",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-096",
@@ -1328,7 +1423,8 @@
    "answer": 0,
    "explanation": "AES (symmetric) encrypts bulk data efficiently but needs a shared key; RSA/ECC (asymmetric) enable secure exchange and signatures at higher cost, so real systems hybridise both.",
    "source": "CompTIA Security+ SY0-701 objectives - cryptography",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-097",
@@ -1342,7 +1438,8 @@
    "answer": 0,
    "explanation": "Least privilege limits damage from compromise or error: rights match the role, admin accounts are separate from daily accounts, and access is reviewed regularly.",
    "source": "CompTIA Security+ SY0-701 objectives - access control",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-098",
@@ -1356,7 +1453,8 @@
    "answer": 0,
    "explanation": "Rather than contacting victims directly, the attacker compromises a site the group trusts and waits for them to visit; drive-by downloads then exploit their browsers.",
    "source": "CompTIA Security+ SY0-701 objectives - threat types",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-099",
@@ -1370,7 +1468,8 @@
    "answer": 0,
    "explanation": "Secure boot uses keys anchored in firmware (often with a TPM) to verify each boot component's signature, stopping bootkits and rootkits from loading before the OS.",
    "source": "CompTIA Security+ SY0-701 objectives - hardware security",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-100",
@@ -1384,7 +1483,8 @@
    "answer": 0,
    "explanation": "Shadow IT (unsanctioned apps and cloud services) holds data beyond governance: no patching, logging, DLP or backup, and unknown breach exposure. Discovery and sanctioned alternatives are the remedy.",
    "source": "CompTIA Security+ SY0-701 objectives - governance and risk",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "sp-101",
@@ -1397,7 +1497,8 @@
    ],
    "answer": 0,
    "explanation": "An on-path attacker sits between the parties, relaying and potentially modifying messages in both directions.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
   },
   {
    "id": "sp-102",
@@ -1410,7 +1511,8 @@
    ],
    "answer": 0,
    "explanation": "Re-scanning after remediation validates that the vulnerable versions are gone; paperwork and exercises do not test the hosts.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d4"
   },
   {
    "id": "sp-103",
@@ -1423,7 +1525,8 @@
    ],
    "answer": 0,
    "explanation": "One shared secret key vs. a mathematically linked public/private pair is the defining distinction.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
   },
   {
    "id": "sp-104",
@@ -1436,7 +1539,8 @@
    ],
    "answer": 0,
    "explanation": "The password is knowledge. The registered phone that receives the approval is possession. No biometric or location check is involved.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors); NIST SP 800-63B"
+   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors); NIST SP 800-63B",
+   "dom": "d4"
   },
   {
    "id": "sp-105",
@@ -1449,7 +1553,8 @@
    ],
    "answer": 1,
    "explanation": "Contain first: isolate the host to stop C2 and lateral movement; eradication (reimage) follows after scoping.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
   },
   {
    "id": "sp-107",
@@ -1462,7 +1567,8 @@
    ],
    "answer": 0,
    "explanation": "Policies are mandatory high-level requirements; guidelines are advisory and procedures are step-by-step instructions.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d5"
   },
   {
    "id": "sp-108",
@@ -1475,7 +1581,8 @@
    ],
    "answer": 0,
    "explanation": "A unique random salt per password forces attackers to crack each hash individually instead of using precomputed tables.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
   },
   {
    "id": "sp-109",
@@ -1488,7 +1595,8 @@
    ],
    "answer": 0,
    "explanation": "An evil twin copies the legitimate SSID so clients connect to the attacker, who can then phish or sniff.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
   },
   {
    "id": "sp-110",
@@ -1501,7 +1609,8 @@
    ],
    "answer": 0,
    "explanation": "EDR records endpoint activity, detects behavior patterns, and lets analysts contain and investigate hosts remotely.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d4"
   },
   {
    "id": "sp-111",
@@ -1514,7 +1623,8 @@
    ],
    "answer": 0,
    "explanation": "RAID 0 stripes without redundancy: any single disk failure already destroys the array, so two certainly do.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
   },
   {
    "id": "sp-112",
@@ -1527,7 +1637,8 @@
    ],
    "answer": 0,
    "explanation": "Forcing admin access through an audited choke point hardens and monitors the path into sensitive zones.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
   },
   {
    "id": "sp-113",
@@ -1540,7 +1651,8 @@
    ],
    "answer": 0,
    "explanation": "SIEM aggregates logs centrally and correlates them to surface incidents; blocking is IPS, scanning is a vuln scanner.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d4"
   },
   {
    "id": "sp-115",
@@ -1553,7 +1665,8 @@
    ],
    "answer": 0,
    "explanation": "In IaaS the provider manages hardware and virtualization; the customer patches and configures the guest OS.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
   },
   {
    "id": "sp-116",
@@ -1566,7 +1679,8 @@
    ],
    "answer": 0,
    "explanation": "The CA's signature on a certificate lets relying parties trust that a public key belongs to the named entity.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
   },
   {
    "id": "sp-117",
@@ -1579,7 +1693,8 @@
    ],
    "answer": 0,
    "explanation": "Incremental copies changes since the last backup of any type; differential copies changes since the last FULL.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
   },
   {
    "id": "sp-118",
@@ -1592,7 +1707,8 @@
    ],
    "answer": 0,
    "explanation": "Forged ARP replies rewrite victims' ARP caches so gateway traffic flows through the attacker (enables on-path).",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
   },
   {
    "id": "sp-119",
@@ -1605,7 +1721,8 @@
    ],
    "answer": 0,
    "explanation": "Reducing the attack surface means disabling unneeded services, ports and entry points available to attackers.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
   },
   {
    "id": "sp-121",
@@ -1618,7 +1735,8 @@
    ],
    "answer": 0,
    "explanation": "Cryptographic linking of blocks plus distributed consensus makes tampering with past records evident and impractical.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
   },
   {
    "id": "sp-122",
@@ -1631,7 +1749,8 @@
    ],
    "answer": 0,
    "explanation": "Spear phishing researches and personalizes the lure for one target; whaling is spear phishing aimed at executives.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
   },
   {
    "id": "sp-123",
@@ -1644,7 +1763,8 @@
    ],
    "answer": 0,
    "explanation": "Tokens are surrogates: systems store the token, and only the vault can detokenize back to the real value.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
   },
   {
    "id": "sp-124",
@@ -1657,7 +1777,8 @@
    ],
    "answer": 0,
    "explanation": "The post-incident phase documents what happened, what worked, and feeds improvements back into the plan.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d4"
   },
   {
    "id": "sp-125",
@@ -1670,7 +1791,8 @@
    ],
    "answer": 0,
    "explanation": "Port security ties switch ports to known MAC addresses and shuts down or restricts ports on violations.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d4"
   },
   {
    "id": "sp-126",
@@ -1683,7 +1805,8 @@
    ],
    "answer": 0,
    "explanation": "Integrity mechanisms (hashes, HMACs, signatures) let the receiver detect any modification of the message.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
   },
   {
    "id": "sp-127",
@@ -1696,7 +1819,8 @@
    ],
    "answer": 0,
    "explanation": "Zero days are unknown to the vendor when exploited; only mitigations and detection help until a patch ships.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
   },
   {
    "id": "sp-128",
@@ -1709,7 +1833,8 @@
    ],
    "answer": 0,
    "explanation": "WPA2-Enterprise uses 802.1X/EAP with a RADIUS backend, giving each user individual credentials or certificates.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d4"
   },
   {
    "id": "sp-129",
@@ -1722,7 +1847,8 @@
    ],
    "answer": 0,
    "explanation": "CIA = Confidentiality, Integrity, Availability. Confidentiality keeps data limited to authorized viewers.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
   },
   {
    "id": "sp-130",
@@ -1735,7 +1861,8 @@
    ],
    "answer": 0,
    "explanation": "Service accounts should run services only; interactive logon rights turn a stolen service credential into full user access.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d4"
   },
   {
    "id": "sp-131",
@@ -1748,7 +1875,8 @@
    ],
    "answer": 0,
    "explanation": "Hot sites cost more but cut recovery time to minutes/hours; cold sites are cheap space with long recovery times.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
   },
   {
    "id": "sp-132",
@@ -1761,7 +1889,8 @@
    ],
    "answer": 0,
    "explanation": "BYOD uses personal devices; MDM containerization isolates corporate data so it can be wiped selectively.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d4"
   },
   {
    "id": "sp-133",
@@ -1774,7 +1903,8 @@
    ],
    "answer": 0,
    "explanation": "Any touch of a honeypot is suspicious by definition, giving early, low-false-positive detection and intelligence.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d4"
   },
   {
    "id": "sp-134",
@@ -1787,7 +1917,8 @@
    ],
    "answer": 0,
    "explanation": "Keys stored with the data protect nothing; separation, dual control and access logging keep off-site backups safe.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
   },
   {
    "id": "sp-135",
@@ -1800,7 +1931,8 @@
    ],
    "answer": 0,
    "explanation": "Credential stuffing exploits password reuse: breach dumps from one site are tried against many others.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
   },
   {
    "id": "sp-136",
@@ -1813,7 +1945,8 @@
    ],
    "answer": 0,
    "explanation": "Chain building ends at a self-signed root in the trust store; each link's signature must verify with the issuer's key.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
   },
   {
    "id": "sp-137",
@@ -1826,7 +1959,8 @@
    ],
    "answer": 0,
    "explanation": "The WPS PIN's split validation reduces it to ~11,000 guesses; recovering it yields the network passphrase.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
   },
   {
    "id": "sp-138",
@@ -1839,7 +1973,8 @@
    ],
    "answer": 0,
    "explanation": "Retention policies set lifetimes per data class; keeping data too long raises breach impact, deleting too early breaks compliance.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d5"
   },
   {
    "id": "sp-139",
@@ -1852,7 +1987,8 @@
    ],
    "answer": 0,
    "explanation": "PFS uses ephemeral Diffie-Hellman (ECDHE) so each session's keys are independent of the server's private key.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
   },
   {
    "id": "sp-140",
@@ -1865,7 +2001,8 @@
    ],
    "answer": 0,
    "explanation": "Detection needs sensors that raise alerts when nobody should be present; logs and fences deter or record but do not alert.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
   },
   {
    "id": "sp-141",
@@ -1878,7 +2015,8 @@
    ],
    "answer": 0,
    "explanation": "The SLA carries measurable service commitments such as uptime and response time; MOUs and MSAs frame the broader relationship.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d5"
   },
   {
    "id": "sp-142",
@@ -1891,7 +2029,8 @@
    ],
    "answer": 0,
    "explanation": "Incremental backups capture changes since the last backup and clear the archive bit; differentials keep it set until the next full.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
   },
   {
    "id": "sp-143",
@@ -1904,7 +2043,8 @@
    ],
    "answer": 0,
    "explanation": "Logins from geographically distant locations too quickly for physical travel indicate credential compromise.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
   },
   {
    "id": "sp-144",
@@ -1918,7 +2058,8 @@
    "answer": 1,
    "explanation": "CSRF abuses the browser's automatic attachment of session cookies, so the forged request runs with the victim's authenticated session. XSS runs attacker script in the page itself; CSRF only rides the session.",
    "source": "CompTIA Security+ SY0-701 objective 2.4 (request forgery)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-145",
@@ -1932,7 +2073,8 @@
    "answer": 2,
    "explanation": "This is time-of-check to time-of-use (TOCTOU): state changes between validation and use. Defenses include atomic operations, file descriptors instead of paths, and locking.",
    "source": "CompTIA Security+ SY0-701 objective 2.3 (race conditions / TOCTOU)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-146",
@@ -1946,7 +2088,8 @@
    "answer": 3,
    "explanation": "A buffer overflow writes past the allocated region; overwritten return addresses let an attacker redirect execution. Modern mitigations include ASLR, DEP/NX and stack canaries.",
    "source": "CompTIA Security+ SY0-701 objective 2.3 (buffer overflow)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-147",
@@ -1960,7 +2103,8 @@
    "answer": 0,
    "explanation": "Directory (path) traversal escapes the intended web root with ../ sequences. Fix by canonicalizing paths, rejecting traversal sequences and confining the process to its document root.",
    "source": "CompTIA Security+ SY0-701 objective 2.4 (directory traversal)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-148",
@@ -1974,7 +2118,8 @@
    "answer": 1,
    "explanation": "SSRF makes the server issue attacker-chosen requests, reaching internal addresses the attacker cannot touch directly. Allow-list destinations and block link-local/metadata ranges.",
    "source": "CompTIA Security+ SY0-701 objective 2.4 (request forgery)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-149",
@@ -1988,7 +2133,8 @@
    "answer": 2,
    "explanation": "A malicious update to a trusted dependency is a supply chain attack: trust in the vendor or package delivers the payload. Pin versions, verify signatures and scan dependencies.",
    "source": "CompTIA Security+ SY0-701 objective 2.3 (supply chain, malicious update)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-150",
@@ -2002,7 +2148,8 @@
    "answer": 3,
    "explanation": "Shor's algorithm on a cryptographically relevant quantum computer would break RSA and ECC; symmetric algorithms only need larger keys (Grover). 'Harvest now, decrypt later' makes early migration urgent.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (cryptographic algorithms)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-151",
@@ -2016,7 +2163,8 @@
    "answer": 1,
    "explanation": "Key stretching (bcrypt, PBKDF2, Argon2) deliberately slows each guess. Salting defeats rainbow tables but does not slow single-password guessing; the two controls are complementary.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (hashing, salting, key stretching)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-152",
@@ -2030,7 +2178,8 @@
    "answer": 2,
    "explanation": "A wildcard SAN entry covers one level of subdomains, and SAN certificates can mix the apex name with the wildcard in a single certificate. Self-signed and EV describe trust/validation, not name coverage.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (certificate types: wildcard, SAN)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-153",
@@ -2044,7 +2193,8 @@
    "answer": 0,
    "explanation": "With stapling the server periodically fetches a signed OCSP response and delivers it in the handshake, improving privacy and removing the latency and failure modes of client-side OCSP checks.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (CRL, OCSP, stapling)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-154",
@@ -2058,7 +2208,8 @@
    "answer": 1,
    "explanation": "A secure enclave / TEE is an isolated execution area inside the main processor that protects sensitive code and keys from a compromised OS. An HSM is a separate dedicated appliance; a TPM provides sealed storage and attestation.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (secure enclave, TPM, HSM)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-155",
@@ -2072,7 +2223,8 @@
    "answer": 2,
    "explanation": "Steganography conceals the existence of data inside an innocuous carrier such as an image or audio file. Tokenization and masking replace or redact visible data rather than hiding a payload in a carrier.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (obfuscation: steganography)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-156",
@@ -2086,7 +2238,8 @@
    "answer": 0,
    "explanation": "Data sovereignty means data is subject to the laws of the country where it is stored or processed. Geolocation controls and regional cloud deployments are common ways to enforce it.",
    "source": "CompTIA Security+ SY0-701 objective 3.3 (data sovereignty, geolocation)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "sp-157",
@@ -2100,7 +2253,8 @@
    "answer": 2,
    "explanation": "Data in use must be processed in cleartext unless techniques like homomorphic encryption or secure enclaves are used. Data at rest and in transit are covered by storage and transport encryption.",
    "source": "CompTIA Security+ SY0-701 objective 3.3 (data states)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-158",
@@ -2114,7 +2268,8 @@
    "answer": 3,
    "explanation": "SOAR (security orchestration, automation and response) executes playbooks that chain enrichment, containment and ticketing. A SIEM detects and correlates; SOAR acts on the detections automatically.",
    "source": "CompTIA Security+ SY0-701 objective 4.4 (SOAR, playbooks)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-159",
@@ -2128,7 +2283,8 @@
    "answer": 0,
    "explanation": "Playbooks describe the overall response strategy for an incident category, while runbooks give detailed, repeatable steps for individual tasks inside that response. Both can be manual or automated.",
    "source": "CompTIA Security+ SY0-701 objective 4.4 (playbooks and runbooks)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-160",
@@ -2142,7 +2298,8 @@
    "answer": 1,
    "explanation": "Open-source intelligence (OSINT) is collected from public sources. It is cheap and broad but needs vetting, unlike closed commercial feeds or an organization's own telemetry.",
    "source": "CompTIA Security+ SY0-701 objective 4.3 (threat intelligence: OSINT)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-161",
@@ -2156,7 +2313,8 @@
    "answer": 3,
    "explanation": "An IoC is a forensic artifact, such as a file hash, domain or registry key, that indicates a probable intrusion. TTPs instead describe how adversaries behave, and KRIs are business risk metrics.",
    "source": "CompTIA Security+ SY0-701 objective 4.8 (indicators of compromise)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-162",
@@ -2170,7 +2328,8 @@
    "answer": 0,
    "explanation": "The order of volatility collects the most perishable evidence first: registers and memory, then temporary files and disk state, then logs and archives. Powering off first would destroy RAM evidence.",
    "source": "CompTIA Security+ SY0-701 objective 4.8 (order of volatility)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-163",
@@ -2184,7 +2343,8 @@
    "answer": 1,
    "explanation": "Chain of custody records every transfer and handler of evidence from collection to court, demonstrating integrity and provenance. Gaps let opposing counsel challenge the evidence's admissibility.",
    "source": "CompTIA Security+ SY0-701 objective 4.8 (chain of custody)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-164",
@@ -2198,7 +2358,8 @@
    "answer": 2,
    "explanation": "A legal (litigation) hold overrides normal retention and disposal so potentially relevant data is preserved once litigation is reasonably anticipated. Destroying data under a hold risks sanctions.",
    "source": "CompTIA Security+ SY0-701 objective 4.8 (legal hold)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "sp-165",
@@ -2212,7 +2373,8 @@
    "answer": 2,
    "explanation": "ALE = SLE x ARO = $50,000 x 2 = $100,000 per year. Comparing ALE with the annual cost of a safeguard shows whether the control is economically justified.",
    "source": "CompTIA Security+ SY0-701 objective 5.2 (quantitative risk: SLE, ARO, ALE)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "sp-166",
@@ -2226,7 +2388,8 @@
    "answer": 1,
    "explanation": "Residual risk remains after controls; inherent risk is the exposure before any controls. Management formally accepts residual risk that falls within the organization's risk appetite.",
    "source": "CompTIA Security+ SY0-701 objective 5.2 (inherent and residual risk)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "sp-167",
@@ -2240,7 +2403,8 @@
    "answer": 1,
    "explanation": "Spraying tries one or a few common passwords across many accounts, staying under per-account lockout thresholds. Credential stuffing instead replays known breached username/password pairs.",
    "source": "CompTIA Security+ SY0-701 objective 2.4 (password attacks: spraying)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-168",
@@ -2254,7 +2418,8 @@
    "answer": 1,
    "explanation": "Amplification attacks abuse UDP services whose answers far exceed the query size, reflecting magnified traffic at the spoofed victim. Egress filtering (BCP 38) and resolver hardening mitigate it.",
    "source": "CompTIA Security+ SY0-701 objective 2.4 (amplified/reflected DDoS)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-169",
@@ -2268,7 +2433,8 @@
    "answer": 1,
    "explanation": "SASE converges SD-WAN with cloud security functions (SWG, CASB, FWaaS, ZTNA) delivered as a service at the edge.",
    "source": "CompTIA Security+ SY0-701 objective 3.2",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-170",
@@ -2282,7 +2448,8 @@
    "answer": 1,
    "explanation": "Protective DNS filters name resolution, preventing clients from reaching malicious or unwanted domains.",
    "source": "CompTIA Security+ SY0-701 objective 3.2",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-171",
@@ -2296,7 +2463,8 @@
    "answer": 1,
    "explanation": "OOB management uses a separate path (console servers, cellular) so devices can be managed when the main network fails or is hostile.",
    "source": "CompTIA Security+ SY0-701 objective 3.2",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-172",
@@ -2310,7 +2478,8 @@
    "answer": 1,
    "explanation": "A DMZ isolates public-facing servers so a compromise there does not expose the internal network directly.",
    "source": "CompTIA Security+ SY0-701 objective 3.2",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "sp-173",
@@ -2324,7 +2493,8 @@
    "answer": 1,
    "explanation": "802.1X authenticates the device or user (typically via RADIUS/EAP) before the switch port grants network access.",
    "source": "CompTIA Security+ SY0-701 objective 4.1",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-174",
@@ -2338,7 +2508,8 @@
    "answer": 1,
    "explanation": "S/MIME and OpenPGP encrypt email content end to end; TLS only protects the transport between servers.",
    "source": "CompTIA Security+ SY0-701 objective 1.4",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-175",
@@ -2352,7 +2523,8 @@
    "answer": 1,
    "explanation": "Homomorphic encryption permits processing (e.g., sums) directly on ciphertext, keeping data encrypted in use.",
    "source": "CompTIA Security+ SY0-701 objective 1.4",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-176",
@@ -2366,7 +2538,8 @@
    "answer": 1,
    "explanation": "Obfuscated code disguises its logic so analysts and signature scanners cannot easily recognize it.",
    "source": "CompTIA Security+ SY0-701 objective 1.2",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-177",
@@ -2380,7 +2553,8 @@
    "answer": 1,
    "explanation": "Environment separation prevents untested changes and weak test controls from impacting production data and availability.",
    "source": "CompTIA Security+ SY0-701 objective 3.1",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-178",
@@ -2394,7 +2568,8 @@
    "answer": 1,
    "explanation": "Change management requires documented approval, testing and rollback plans so changes do not introduce outages or vulnerabilities.",
    "source": "CompTIA Security+ SY0-701 objective 5.5",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d1"
   },
   {
    "id": "sp-179",
@@ -2408,7 +2583,8 @@
    "answer": 1,
    "explanation": "Owners (often business managers) decide classification and access; custodians (often IT) carry out the technical protection.",
    "source": "CompTIA Security+ SY0-701 objective 5.1",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "sp-180",
@@ -2422,7 +2598,8 @@
    "answer": 1,
    "explanation": "PHI is a regulated subset of personal data about health; PII covers any information that can identify an individual.",
    "source": "CompTIA Security+ SY0-701 objective 5.5",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "sp-181",
@@ -2436,7 +2613,8 @@
    "answer": 1,
    "explanation": "Geofencing applies controls when a device enters or leaves a defined area, such as disabling camera use on site.",
    "source": "CompTIA Security+ SY0-701 objective 4.1",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-182",
@@ -2450,7 +2628,8 @@
    "answer": 1,
    "explanation": "Sideloaded apps skip official store review, so MDM policies typically block sideloading on managed devices.",
    "source": "CompTIA Security+ SY0-701 objective 4.1",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-183",
@@ -2464,7 +2643,8 @@
    "answer": 1,
    "explanation": "Vaulting gives controlled checkout, automatic rotation and full audit trails for privileged and service credentials.",
    "source": "CompTIA Security+ SY0-701 objective 4.5",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-184",
@@ -2478,7 +2658,8 @@
    "answer": 1,
    "explanation": "JIT grants privileged access on request for a bounded window, shrinking the standing-privilege attack surface.",
    "source": "CompTIA Security+ SY0-701 objective 4.5",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-185",
@@ -2492,7 +2673,8 @@
    "answer": 1,
    "explanation": "Insurance shifts (transfers) part of the financial impact of a risk to a third party.",
    "source": "CompTIA Security+ SY0-701 objective 5.2",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "sp-186",
@@ -2506,7 +2688,8 @@
    "answer": 1,
    "explanation": "The BIA ranks business functions and quantifies downtime/data-loss impact, driving RTO/RPO and continuity plans.",
    "source": "CompTIA Security+ SY0-701 objective 5.4",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d5"
   },
   {
    "id": "sp-187",
@@ -2520,7 +2703,8 @@
    "answer": 1,
    "explanation": "Passive recon uses public sources (OSINT, DNS records) without contacting the target; active recon (scans, probes) does.",
    "source": "CompTIA Security+ SY0-701 objective 1.1",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-188",
@@ -2534,7 +2718,8 @@
    "answer": 1,
    "explanation": "Including timestamps and one-time nonces makes captured exchanges unusable when replayed later.",
    "source": "CompTIA Security+ SY0-701 objective 1.4",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-189",
@@ -2548,7 +2733,8 @@
    "answer": 1,
    "explanation": "Downgrade attacks push both ends to weaker protocol versions; disabling legacy versions (TLS 1.0/1.1) prevents them.",
    "source": "CompTIA Security+ SY0-701 objective 1.4",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-190",
@@ -2562,7 +2748,8 @@
    "answer": 1,
    "explanation": "Fileless malware lives in memory and abuses built-in tools (PowerShell, WMI), evading signature antivirus.",
    "source": "CompTIA Security+ SY0-701 objective 1.2",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-191",
@@ -2576,7 +2763,8 @@
    "answer": 1,
    "explanation": "LotL attacks abuse trusted admin tools, blending into normal activity and bypassing allowlist assumptions.",
    "source": "CompTIA Security+ SY0-701 objective 1.2",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "sp-192",
@@ -2590,7 +2778,8 @@
    "answer": 1,
    "explanation": "UEBA builds behavioral baselines and flags deviations such as impossible travel or unusual data access.",
    "source": "CompTIA Security+ SY0-701 objective 4.4",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "sp-193",
@@ -2604,7 +2793,8 @@
    "answer": 1,
    "explanation": "MTTD measures how fast incidents are detected; MTTR how fast they are contained/repaired. Lower is better.",
    "source": "CompTIA Security+ SY0-701 objective 4.4",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }
