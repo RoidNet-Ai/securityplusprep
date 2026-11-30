@@ -13,7 +13,8 @@
    "answer": 2,
    "explanation": "SSH listens on TCP 22. Telnet (23) is its insecure predecessor; FTP uses 21 for control.",
    "source": "IANA service name registry; CompTIA A+ 220-1101 objective 2.1",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-002",
@@ -27,7 +28,8 @@
    "answer": 1,
    "explanation": "Server-to-server mail transfer uses SMTP on TCP 25 (submission from clients uses 587). POP3/IMAP are for reading mail.",
    "source": "RFC 5321; IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-003",
@@ -41,7 +43,8 @@
    "answer": 2,
    "explanation": "DNS primarily uses UDP 53; TCP 53 handles zone transfers (AXFR) and oversized responses including DNSSEC.",
    "source": "RFC 1035; IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-004",
@@ -55,7 +58,8 @@
    "answer": 0,
    "explanation": "SSH (TCP 22) encrypts the session. Telnet and HTTP send credentials in clear text; SNMP is for monitoring, not shell access.",
    "source": "CompTIA A+ 220-1101 objective 2.1",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-005",
@@ -69,7 +73,8 @@
    "answer": 0,
    "explanation": "DHCPv4 servers listen on UDP 67 and clients on UDP 68. DHCPv6 uses UDP 546/547.",
    "source": "RFC 2131; IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-006",
@@ -83,7 +88,8 @@
    "answer": 3,
    "explanation": "Remote Desktop Protocol listens on TCP/UDP 3389. VNC typically uses 5900; SMB uses 445; MS SQL uses 1433.",
    "source": "IANA registry; CompTIA A+ 220-1101 objective 2.1",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-007",
@@ -97,7 +103,8 @@
    "answer": 2,
    "explanation": "Network Time Protocol uses UDP 123. Accurate time matters for Kerberos, certificates and log correlation.",
    "source": "RFC 5905; IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-008",
@@ -111,7 +118,8 @@
    "answer": 1,
    "explanation": "LDAPS wraps LDAP in TLS on TCP 636. Port 389 is plain LDAP (or StartTLS), 88 is Kerberos, 3268 is the AD global catalog.",
    "source": "IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-009",
@@ -125,7 +133,8 @@
    "answer": 3,
    "explanation": "Address Resolution Protocol maps IPv4 addresses to link-layer MAC addresses; IPv6 uses NDP (ICMPv6) instead.",
    "source": "RFC 826",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-010",
@@ -139,7 +148,8 @@
    "answer": 3,
    "explanation": "SMB runs directly over TCP 445 (older NetBIOS session service used 139). AFP used 548, NFS commonly 2049.",
    "source": "IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-011",
@@ -153,7 +163,8 @@
    "answer": 3,
    "explanation": "ICMP carries diagnostics: ping echo, traceroute time-exceeded messages and unreachable errors. It has no ports.",
    "source": "RFC 792",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-012",
@@ -167,7 +178,8 @@
    "answer": 1,
    "explanation": "Telnet (TCP 23) sends everything including passwords in clear text and should be blocked and replaced with SSH.",
    "source": "CompTIA Security+ SY0-701 objective 3.3",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "pt-013",
@@ -181,7 +193,8 @@
    "answer": 0,
    "explanation": "HTTPS (HTTP over TLS) uses TCP 443. 465 is mail submission over TLS; 990 is implicit FTPS control.",
    "source": "RFC 9110; IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-014",
@@ -195,7 +208,8 @@
    "answer": 1,
    "explanation": "IMAP keeps mail on the server and syncs state across clients: TCP 143 plain/StartTLS, 993 over TLS. POP3 downloads to one device.",
    "source": "RFC 3501; IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-015",
@@ -209,7 +223,8 @@
    "answer": 3,
    "explanation": "Kerberos KDC listens on TCP/UDP 88. Port 464 handles password changes; 389 is LDAP; 135 is the RPC endpoint mapper.",
    "source": "RFC 4120; IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-016",
@@ -223,7 +238,8 @@
    "answer": 1,
    "explanation": "RTP carries the actual audio/video streams, usually over dynamic UDP. SIP (5060/5061) is signaling that sets the call up.",
    "source": "RFC 3550",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-017",
@@ -237,7 +253,8 @@
    "answer": 2,
    "explanation": "SFTP and SCP both ride over SSH (TCP 22). TFTP is insecure and connectionless; FTP is clear text.",
    "source": "CompTIA Security+ SY0-701 objective 3.3",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-018",
@@ -251,7 +268,8 @@
    "answer": 2,
    "explanation": "MS SQL uses TCP 1433. Oracle commonly 1521, MySQL/MariaDB 3306, PostgreSQL 5432.",
    "source": "IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-019",
@@ -265,7 +283,8 @@
    "answer": 3,
    "explanation": "SNMP managers poll agents on UDP 161 and receive traps on 162. Syslog (514) only collects messages; NetFlow exports flow data; LLDP is link-layer discovery.",
    "source": "RFC 3411-3418; IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-020",
@@ -279,7 +298,8 @@
    "answer": 0,
    "explanation": "IANA splits ports into well-known (0-1023), registered (1024-49151) and dynamic/private (49152-65535) used for ephemeral source ports.",
    "source": "RFC 6335",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-021",
@@ -293,7 +313,8 @@
    "answer": 2,
    "explanation": "Agents send unsolicited trap messages to the manager on UDP 162; polls go to agents on 161.",
    "source": "IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-022",
@@ -307,7 +328,8 @@
    "answer": 1,
    "explanation": "BGP peers over TCP 179. RIP uses UDP 520; OSPF uses IP protocol 89; RADIUS auth uses UDP 1812.",
    "source": "RFC 4271; IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-023",
@@ -321,7 +343,8 @@
    "answer": 1,
    "explanation": "The message submission port is TCP 587 with StartTLS (and authentication). Port 25 is for server-to-server relay; 465 is the older implicit-TLS variant.",
    "source": "RFC 6409",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-024",
@@ -335,7 +358,8 @@
    "answer": 2,
    "explanation": "TACACS+ uses TCP 49 and encrypts the full payload. RADIUS uses UDP 1812/1813 (legacy 1645/1646) and encrypts only the password.",
    "source": "RFC 8907; IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-025",
@@ -349,7 +373,8 @@
    "answer": 3,
    "explanation": "DNS resolves names to addresses. DHCP assigns configuration, NAT rewrites addresses in transit, ARP maps IP to MAC locally.",
    "source": "RFC 1034",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-026",
@@ -363,7 +388,8 @@
    "answer": 1,
    "explanation": "Classic syslog sends to UDP 514 (TCP 514 and TLS 6514 exist too). LPD printing used 515.",
    "source": "RFC 5424; IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-027",
@@ -377,7 +403,8 @@
    "answer": 0,
    "explanation": "RADIUS authentication/authorization uses UDP 1812 and accounting UDP 1813; 1645/1646 are the deprecated legacy ports.",
    "source": "RFC 2865/2866",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-028",
@@ -391,7 +418,8 @@
    "answer": 0,
    "explanation": "DHCP hands out leases with address, mask, gateway, DNS and more. Without it, clients self-assign APIPA link-local addresses.",
    "source": "RFC 2131",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-029",
@@ -405,7 +433,8 @@
    "answer": 0,
    "explanation": "DoH rides HTTPS on TCP 443, blending with web traffic. DNS over TLS (DoT) uses the dedicated TCP 853.",
    "source": "RFC 8484",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-030",
@@ -419,7 +448,8 @@
    "answer": 3,
    "explanation": "Spanning Tree Protocol blocks redundant paths to prevent L2 loops, then unblocks them on failure (RSTP/MSTP converge faster).",
    "source": "IEEE 802.1D",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-031",
@@ -433,7 +463,8 @@
    "answer": 3,
    "explanation": "DNS standard queries use UDP 53 for speed, falling back to TCP 53 for large responses and zone transfers. The distractors map to DHCP (67/68), HTTP (80) and POP3 (110), so knowing the pairings matters.",
    "source": "IANA service name registry; Network+ / Security+ SY0-701 objective 1.4",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-032",
@@ -447,7 +478,8 @@
    "answer": 3,
    "explanation": "IMAPS is TCP 993. 995 is POP3S, 143 plaintext IMAP, 587 is SMTP submission.",
    "source": "IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-033",
@@ -461,7 +493,8 @@
    "answer": 2,
    "explanation": "Remote Desktop Protocol uses TCP/UDP 3389. 22 is SSH, 389 LDAP, 445 SMB.",
    "source": "IANA service name registry; Microsoft documentation",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-034",
@@ -475,7 +508,8 @@
    "answer": 1,
    "explanation": "SFTP rides inside SSH on port 22. TFTP (69) is insecure and FTP (21) is plaintext; FTPS is TLS-wrapped FTP, a different protocol.",
    "source": "IANA service name registry; RFC 4253/draft SFTP",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-035",
@@ -489,7 +523,8 @@
    "answer": 2,
    "explanation": "LDAPS is TCP 636. 389 is plaintext LDAP/StartTLS, 3268 global catalog, 88 Kerberos.",
    "source": "IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-036",
@@ -503,7 +538,8 @@
    "answer": 1,
    "explanation": "SNMP traps arrive at the manager on UDP 162; agents are polled on 161. 514 is syslog, 123 NTP.",
    "source": "IANA service name registry; RFC 3416",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-037",
@@ -517,7 +553,8 @@
    "answer": 0,
    "explanation": "HTTPS is HTTP over TLS on TCP 443. 80 is plaintext HTTP; SSH and IPsec are not what secures web TLS sessions.",
    "source": "IANA service name registry; RFC 8446",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-038",
@@ -531,7 +568,8 @@
    "answer": 1,
    "explanation": "Kerberos KDC uses TCP/UDP 88. 464 is kpasswd, 749 kadmin, 1812 RADIUS.",
    "source": "IANA service name registry; RFC 4120",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-039",
@@ -545,7 +583,8 @@
    "answer": 0,
    "explanation": "SIP signaling is UDP/TCP 5060 (5061 for TLS). 1720 is H.323, 2000 SCCP, 554 RTSP.",
    "source": "IANA service name registry; RFC 3261",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-040",
@@ -559,7 +598,8 @@
    "answer": 2,
    "explanation": "SQL Server default instance listens on TCP 1433; 1434 UDP is the browser service. 1521 Oracle, 5432 PostgreSQL.",
    "source": "Microsoft documentation; IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-041",
@@ -572,7 +612,8 @@
    ],
    "answer": 0,
    "explanation": "LDAP uses TCP/UDP 389 by default; 636 is LDAPS (TLS) and 3268 is the global catalog.",
-   "source": "IANA service name registry; RFC 4511"
+   "source": "IANA service name registry; RFC 4511",
+   "dom": "d3"
   },
   {
    "id": "pt-042",
@@ -585,7 +626,8 @@
    ],
    "answer": 0,
    "explanation": "PostgreSQL defaults to TCP 5432; MySQL 3306, MSSQL 1433, MongoDB 27017.",
-   "source": "IANA service name registry; PostgreSQL documentation"
+   "source": "IANA service name registry; PostgreSQL documentation",
+   "dom": "d3"
   },
   {
    "id": "pt-043",
@@ -598,7 +640,8 @@
    ],
    "answer": 0,
    "explanation": "IKE negotiates IPsec security associations on UDP 500; NAT-T adds UDP 4500. 1701 is L2TP, 1194 OpenVPN, 5060 SIP.",
-   "source": "IANA service name registry; RFC 7296"
+   "source": "IANA service name registry; RFC 7296",
+   "dom": "d3"
   },
   {
    "id": "pt-044",
@@ -611,7 +654,8 @@
    ],
    "answer": 0,
    "explanation": "MySQL defaults to TCP 3306; 5432 PostgreSQL, 1433 MSSQL, 1521 Oracle.",
-   "source": "IANA service name registry; MySQL documentation"
+   "source": "IANA service name registry; MySQL documentation",
+   "dom": "d3"
   },
   {
    "id": "pt-045",
@@ -624,7 +668,8 @@
    ],
    "answer": 0,
    "explanation": "POP3S uses TCP 995; plain POP3 is 110, IMAPS 993, submission 587.",
-   "source": "IANA service name registry; RFC 8314"
+   "source": "IANA service name registry; RFC 8314",
+   "dom": "d3"
   },
   {
    "id": "pt-046",
@@ -637,7 +682,8 @@
    ],
    "answer": 0,
    "explanation": "TFTP uses UDP 69; FTP uses TCP 21 (control) and 20 (data), and FTPS uses 989/990.",
-   "source": "IANA service name registry; RFC 1350"
+   "source": "IANA service name registry; RFC 1350",
+   "dom": "d3"
   },
   {
    "id": "pt-047",
@@ -650,7 +696,8 @@
    ],
    "answer": 0,
    "explanation": "VNC listens on TCP 5900 (display :0); RDP is 3389 and Telnet 23.",
-   "source": "IANA service name registry; RFC 6143"
+   "source": "IANA service name registry; RFC 6143",
+   "dom": "d3"
   },
   {
    "id": "pt-048",
@@ -663,7 +710,8 @@
    ],
    "answer": 0,
    "explanation": "The Active Directory global catalog uses TCP 3268 (3269 over TLS); plain LDAP is 389, LDAPS 636.",
-   "source": "IANA service name registry; Microsoft documentation"
+   "source": "IANA service name registry; Microsoft documentation",
+   "dom": "d3"
   },
   {
    "id": "pt-049",
@@ -676,7 +724,8 @@
    ],
    "answer": 0,
    "explanation": "OpenVPN defaults to UDP 1194; 1723 is PPTP, 500/4500 are IKE/NAT-T for IPsec.",
-   "source": "IANA service name registry; OpenVPN documentation"
+   "source": "IANA service name registry; OpenVPN documentation",
+   "dom": "d3"
   },
   {
    "id": "pt-050",
@@ -689,7 +738,8 @@
    ],
    "answer": 0,
    "explanation": "PPTP uses TCP 1723 for control plus GRE; L2TP is UDP 1701, IKE 500, OpenVPN 1194.",
-   "source": "IANA service name registry; RFC 2637"
+   "source": "IANA service name registry; RFC 2637",
+   "dom": "d3"
   },
   {
    "id": "pt-051",
@@ -703,7 +753,8 @@
    "answer": 0,
    "explanation": "Kerberos listens on port 88 (both TCP and UDP). It issues tickets from the KDC and underpins domain authentication in Active Directory environments.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-052",
@@ -717,7 +768,8 @@
    "answer": 0,
    "explanation": "LDAPS uses TCP 636 and encrypts the session with TLS; plain LDAP on 389 sends credentials in cleartext and should be avoided or upgraded with StartTLS.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-053",
@@ -731,7 +783,8 @@
    "answer": 0,
    "explanation": "RDP listens on TCP/UDP 3389. It is a frequent attack target, so exposure should be limited with network controls, MFA and patching.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "pt-054",
@@ -745,7 +798,8 @@
    "answer": 0,
    "explanation": "SNMP agents listen on UDP 161 for queries and send traps to the manager on UDP 162. SNMPv3 adds authentication and encryption and should be preferred.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-055",
@@ -759,7 +813,8 @@
    "answer": 0,
    "explanation": "DHCP servers listen on UDP 67 and clients use UDP 68. Rogue DHCP servers are a common network attack, countered by DHCP snooping on switches.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-056",
@@ -773,7 +828,8 @@
    "answer": 0,
    "explanation": "SFTP rides inside SSH on port 22 with full encryption. It is unrelated to FTP; FTPS instead wraps FTP in TLS, and TFTP offers no security at all.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-057",
@@ -787,7 +843,8 @@
    "answer": 0,
    "explanation": "Server-to-server SMTP relay uses TCP 25; mail clients submit on 587 (submission, STARTTLS) or legacy 465 (implicit TLS). POP3 is 110 and IMAP is 143.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-058",
@@ -801,7 +858,8 @@
    "answer": 0,
    "explanation": "IKE/IKEv2 uses UDP 500 (and 4500 for NAT traversal); ESP and AH are IP protocol numbers 50 and 51, not ports, which matters when writing firewall rules.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-059",
@@ -815,7 +873,8 @@
    "answer": 0,
    "explanation": "Syslog traditionally uses UDP 514; reliable or encrypted transport uses TCP 514 or TLS on 6514. Centralized logging supports detection and forensic investigation.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d4"
   },
   {
    "id": "pt-060",
@@ -829,7 +888,8 @@
    "answer": 0,
    "explanation": "Modern SMB runs directly over TCP 445. WannaCry exploited the SMBv1 EternalBlue vulnerability, which is why SMBv1 is disabled and 445 is blocked at perimeters.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "pt-061",
@@ -842,7 +902,8 @@
    ],
    "answer": 0,
    "explanation": "RDP listens on TCP 3389 (UDP 3389 for the transport-optimized variant). It is a top brute-force and BlueKeep-style target, so internet-facing 3389 should be closed or placed behind a gateway or VPN.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-062",
@@ -855,7 +916,8 @@
    ],
    "answer": 0,
    "explanation": "The DHCP server listens on UDP 67; the client side uses UDP 68.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-063",
@@ -868,7 +930,8 @@
    ],
    "answer": 0,
    "explanation": "POP3 over implicit TLS listens on TCP 995, the secure counterpart of cleartext 110. IMAP over TLS uses 993; remembering the 110/995 and 143/993 pairs separates the two retrieval protocols.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-064",
@@ -881,7 +944,8 @@
    ],
    "answer": 0,
    "explanation": "IMAP4 over TLS (IMAPS) listens on TCP 993, the encrypted counterpart of cleartext 143. IMAP keeps mail on the server and syncs folders, unlike POP3's download-and-delete model.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-065",
@@ -894,7 +958,8 @@
    ],
    "answer": 0,
    "explanation": "NetBIOS name resolution runs on UDP 137; datagrams use 138 and sessions use TCP 139.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-066",
@@ -907,7 +972,8 @@
    ],
    "answer": 0,
    "explanation": "Modern SMB (2.x/3.x) runs directly over TCP 445, no NetBIOS needed; 445's exposure drove worms like WannaCry. Legacy NetBIOS used 137-139 and should stay disabled and blocked at boundaries.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-067",
@@ -920,7 +986,8 @@
    ],
    "answer": 0,
    "explanation": "SNMP managers query agents on UDP 161; traps arrive on UDP 162.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-068",
@@ -933,7 +1000,8 @@
    ],
    "answer": 0,
    "explanation": "SNMP agents send unsolicited trap alerts to the manager's UDP 162 listener, while polls go to the agent's UDP 161. SNMPv3 adds authentication and encryption, so prefer it over v1/v2c community strings.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-069",
@@ -946,7 +1014,8 @@
    ],
    "answer": 0,
    "explanation": "LDAP listens on 389 (TCP and UDP) and can upgrade with STARTTLS; LDAPS uses 636 with implicit TLS. Prefer 636 or STARTTLS so directory credentials never cross the network in cleartext.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-070",
@@ -959,7 +1028,8 @@
    ],
    "answer": 0,
    "explanation": "LDAPS listens on TCP 636; the Global Catalog over TLS uses 3269.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-071",
@@ -972,7 +1042,8 @@
    ],
    "answer": 0,
    "explanation": "Kerberos authentication (AS and TGS exchanges) uses TCP and UDP 88 against the KDC. Because it underpins Active Directory logons, 88 must stay open to domain controllers but protected from tampering.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-072",
@@ -985,7 +1056,8 @@
    ],
    "answer": 0,
    "explanation": "TFTP uses UDP 69 with no authentication, commonly for network-boot images.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-073",
@@ -998,7 +1070,8 @@
    ],
    "answer": 0,
    "explanation": "SQL Server's default instance listens on TCP 1433; the browser service uses UDP 1434.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-074",
@@ -1011,7 +1084,8 @@
    ],
    "answer": 0,
    "explanation": "MySQL and MariaDB listen on TCP 3306 by default. Exposing it to the network invites brute force and exploit attempts, so bind it to localhost or restrict it to application hosts.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-075",
@@ -1024,7 +1098,8 @@
    ],
    "answer": 0,
    "explanation": "PostgreSQL listens on TCP 5432 by default. Like any database port it should be reachable only from application servers, with pg_hba.conf limiting which hosts and users may connect.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-076",
@@ -1037,7 +1112,8 @@
    ],
    "answer": 0,
    "explanation": "Rsync's native daemon protocol listens on TCP 873; run over SSH instead for encryption. An open anonymous rsync module is a classic data-leak finding on internet scans.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-077",
@@ -1050,7 +1126,8 @@
    ],
    "answer": 0,
    "explanation": "NTP synchronizes clocks over UDP 123, which matters for Kerberos, logs and certificate validity. Open NTP servers have been abused for amplification DDoS, so restrict which clients may query.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-078",
@@ -1063,7 +1140,8 @@
    ],
    "answer": 0,
    "explanation": "VNC display :0 listens on TCP 5900; the browser-based variant uses 5800.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-079",
@@ -1076,7 +1154,8 @@
    ],
    "answer": 0,
    "explanation": "Apple Filing Protocol listens on TCP 548 for legacy macOS file sharing. Modern macOS defaults to SMB, so AFP should be disabled unless old clients still need it.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-080",
@@ -1089,7 +1168,8 @@
    ],
    "answer": 0,
    "explanation": "IPP listens on TCP 631; the legacy LPD line-printer protocol uses 515.",
-   "source": "Professor Messer Network+"
+   "source": "Professor Messer Network+",
+   "dom": "d3"
   },
   {
    "id": "pt-081",
@@ -1103,7 +1183,8 @@
    "answer": 1,
    "explanation": "FTP's control channel listens on TCP 21; data transfers use a separate channel (port 20 in active mode). SSH-based alternatives SFTP/SCP ride port 22.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (FTP 20-21)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-082",
@@ -1117,7 +1198,8 @@
    "answer": 0,
    "explanation": "Active-mode FTP data originates from the server's TCP 20 to a client-chosen port, which is why active FTP struggles through NAT and firewalls; passive mode keeps both flows client-initiated.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (FTP data 20)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-083",
@@ -1131,7 +1213,8 @@
    "answer": 2,
    "explanation": "HTTP defaults to TCP 80; 8080 and 8443 are common alternates and 443 is HTTPS. Cleartext 80 should redirect to TLS wherever possible.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (HTTP 80)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-084",
@@ -1145,7 +1228,8 @@
    "answer": 2,
    "explanation": "POP3 listens on TCP 110 in cleartext and 995 with TLS. IMAP's pair is 143/993. POP3 downloads and typically removes mail from the server.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (POP3 110/995)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-085",
@@ -1159,7 +1243,8 @@
    "answer": 0,
    "explanation": "IMAP4 uses TCP 143 (optionally upgraded with STARTTLS) and 993 for implicit TLS. Port 587 is mail submission, not mailbox access.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (IMAP 143/993)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-086",
@@ -1173,7 +1258,8 @@
    "answer": 0,
    "explanation": "TCP 465 is the legacy implicit-TLS SMTP submission port, revived by RFC 8314; 587 with STARTTLS is the modern standard submission port, and 25 is server-to-server relay.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (SMTPS 465)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-087",
@@ -1187,7 +1273,8 @@
    "answer": 2,
    "explanation": "RFC 5425 assigns TCP 6514 to syslog over TLS, protecting log integrity and confidentiality in transit. UDP 514 is the traditional unencrypted transport.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (syslog TLS 6514)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-088",
@@ -1201,7 +1288,8 @@
    "answer": 1,
    "explanation": "NAT traversal moves IKE and ESP into UDP 4500 because NAT devices cannot track protocol-50 ESP flows. UDP 500 is plain IKE without NAT-T.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (IPsec NAT-T 4500)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-089",
@@ -1215,7 +1303,8 @@
    "answer": 1,
    "explanation": "ESP is IP protocol 50; AH is 51, GRE is 47 and OSPF is 89. These are protocol numbers, so stateless 'port-only' filters need explicit rules for them.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (ESP protocol 50)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-090",
@@ -1229,7 +1318,8 @@
    "answer": 1,
    "explanation": "L2TP listens on UDP 1701 and is almost always paired with IPsec for encryption (L2TP/IPsec). TCP 1723 is PPTP, which is deprecated and insecure.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (L2TP 1701)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-091",
@@ -1243,7 +1333,8 @@
    "answer": 1,
    "explanation": "WireGuard defaults to UDP 51820 with modern cryptography (ChaCha20, Curve25519). OpenVPN traditionally uses 1194, and 4500 is IPsec NAT-T.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (WireGuard 51820)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-092",
@@ -1257,7 +1348,8 @@
    "answer": 1,
    "explanation": "RIP (v1/v2) exchanges routes over UDP 520. BGP uses TCP 179, HSRP uses UDP 1985, and OSPF rides directly on IP protocol 89 with no port.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (RIP 520)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-093",
@@ -1271,7 +1363,8 @@
    "answer": 0,
    "explanation": "HSRP routers exchange hellos on UDP 1985 to elect the active default gateway. Its open-standard cousin VRRP uses IP protocol 112, not a UDP port.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (HSRP 1985)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-094",
@@ -1285,7 +1378,8 @@
    "answer": 3,
    "explanation": "Oracle's TNS listener defaults to TCP 1521. 1433 is Microsoft SQL Server, 3306 is MySQL/MariaDB and 5432 is PostgreSQL.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (Oracle 1521)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-095",
@@ -1299,7 +1393,8 @@
    "answer": 0,
    "explanation": "The RPC endpoint mapper listens on TCP 135 and hands out dynamic ports for services such as WMI. It should be blocked at network boundaries and between user segments.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (MS-RPC 135)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "pt-096",
@@ -1313,7 +1408,8 @@
    "answer": 0,
    "explanation": "WinRM uses TCP 5985 for HTTP and 5986 for HTTPS. PowerShell remoting runs over WinRM, so these ports deserve the same hardening and monitoring as RDP's 3389.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (WinRM 5985/5986)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-097",
@@ -1327,7 +1423,8 @@
    "answer": 2,
    "explanation": "WinRM's TLS listener is TCP 5986, preferred over 5985 for anything beyond a lab. 443 and 8443 are generic HTTPS alternates, not the WinRM default.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (WinRM 5985/5986)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-098",
@@ -1341,7 +1438,8 @@
    "answer": 1,
    "explanation": "The SQL Browser answers on UDP 1434 with the dynamic port of each named instance; attackers use it for discovery, which is why it featured in the SQL Slammer worm.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (SQL Browser 1434)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-099",
@@ -1355,7 +1453,8 @@
    "answer": 2,
    "explanation": "NetBIOS sessions ran on TCP 139 (with 137/138 for name and datagram services over UDP). Modern SMB talks directly on TCP 445, and the NetBIOS ports should stay closed.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (NetBIOS 137-139)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-100",
@@ -1369,7 +1468,8 @@
    "answer": 0,
    "explanation": "Multicast DNS uses UDP 5353 for link-local name resolution without a DNS server. Windows' similar LLMNR uses 5355; both are spoofable and often disabled in hardened networks.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (mDNS 5353)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-101",
@@ -1383,7 +1483,8 @@
    "answer": 2,
    "explanation": "LLMNR answers name queries on UDP 5355 and will hand an attacker a crackable authentication hash via tools like Responder; hardened environments disable it and mDNS.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (LLMNR 5355)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "pt-102",
@@ -1397,7 +1498,8 @@
    "answer": 1,
    "explanation": "Standard queries use UDP 53, but zone transfers (AXFR) run over TCP 53 because they are large and must be reliable. Restrict AXFR to authorized secondaries.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (DNS TCP 53)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-103",
@@ -1411,7 +1513,8 @@
    "answer": 3,
    "explanation": "DHCPv6 flips the IPv4 pairing: servers listen on UDP 547 and clients on 546. IPv4 DHCP uses 67 (server) and 68 (client).",
    "source": "CompTIA Security+ SY0-701 / A+ port list (DHCPv6 546/547)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-104",
@@ -1425,7 +1528,8 @@
    "answer": 2,
    "explanation": "The global catalog listens on 3268 (cleartext) and 3269 (SSL/TLS), complementing LDAP's 389 and LDAPS's 636 for full directory queries.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (global catalog 3268/3269)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-105",
@@ -1439,7 +1543,8 @@
    "answer": 1,
    "explanation": "The kpasswd service runs on TCP/UDP 464 while authentication (AS/TGS exchanges) uses 88. Both belong to a Kerberos realm's exposed surface on domain controllers.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (Kerberos 88, kpasswd 464)",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-106",
@@ -1453,7 +1558,8 @@
    "answer": 1,
    "explanation": "Passive FTP has the server open a random high port and wait for the client's data connection, unlike active mode's port 20 callback.",
    "source": "IANA service name registry; RFC 959",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-107",
@@ -1467,7 +1573,8 @@
    "answer": 1,
    "explanation": "SIP over TLS (SIPS) listens on TCP 5061; 5060 is cleartext signaling.",
    "source": "IANA service name registry; RFC 3261",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-108",
@@ -1481,7 +1588,8 @@
    "answer": 0,
    "explanation": "H.323 call signaling uses TCP 1720.",
    "source": "IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-109",
@@ -1495,7 +1603,8 @@
    "answer": 1,
    "explanation": "iSCSI target portals listen on TCP 3260.",
    "source": "IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-110",
@@ -1509,7 +1618,8 @@
    "answer": 1,
    "explanation": "NFSv4 runs over TCP 2049; earlier versions also used portmapper 111.",
    "source": "IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-111",
@@ -1523,7 +1633,8 @@
    "answer": 2,
    "explanation": "SOCKS proxies conventionally use TCP 1080.",
    "source": "IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-112",
@@ -1537,7 +1648,8 @@
    "answer": 0,
    "explanation": "HTTP caching proxies commonly listen on TCP 3128 (Squid) or 8080.",
    "source": "IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-113",
@@ -1551,7 +1663,8 @@
    "answer": 0,
    "explanation": "Open memcached on UDP 11211 was abused for record amplification attacks; it must never be internet-exposed.",
    "source": "IANA service name registry; US-CERT alert TA18-201A",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "pt-114",
@@ -1565,7 +1678,8 @@
    "answer": 0,
    "explanation": "Redis listens on TCP 6379 and ships without authentication by default in older versions.",
    "source": "IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-115",
@@ -1579,7 +1693,8 @@
    "answer": 0,
    "explanation": "MongoDB listens on TCP 27017; unsecured exposed instances are a common breach source.",
    "source": "IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-116",
@@ -1593,7 +1708,8 @@
    "answer": 0,
    "explanation": "Elasticsearch exposes its REST API on TCP 9200 (9300 is node-to-node transport).",
    "source": "IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-117",
@@ -1607,7 +1723,8 @@
    "answer": 0,
    "explanation": "Docker's unauthenticated plain-HTTP API uses TCP 2375; 2376 is the TLS-protected port.",
    "source": "Docker documentation; IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "pt-118",
@@ -1621,7 +1738,8 @@
    "answer": 0,
    "explanation": "The Kubernetes API server listens on TCP 6443 for authenticated HTTPS requests.",
    "source": "Kubernetes documentation",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-119",
@@ -1635,7 +1753,8 @@
    "answer": 0,
    "explanation": "etcd serves client requests on TCP 2379 (2380 is peer traffic).",
    "source": "etcd documentation; IANA registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-120",
@@ -1649,7 +1768,8 @@
    "answer": 0,
    "explanation": "IPMI RMCP runs on UDP 623; exposed BMCs allow full server takeover and need isolation.",
    "source": "IANA service name registry; CISA guidance",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "pt-121",
@@ -1663,7 +1783,8 @@
    "answer": 0,
    "explanation": "SSDP listens on UDP 1900; internet-exposed UPnP devices reflect and amplify traffic.",
    "source": "IANA service name registry; US-CERT alert TA14-017A",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d2"
   },
   {
    "id": "pt-122",
@@ -1677,7 +1798,8 @@
    "answer": 0,
    "explanation": "Modbus/TCP listens on TCP 502 and has no built-in authentication.",
    "source": "IANA service name registry; CISA ICS guidance",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-123",
@@ -1691,7 +1813,8 @@
    "answer": 0,
    "explanation": "BACnet/IP uses UDP 47808; exposed building controllers are a known OT risk.",
    "source": "IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-124",
@@ -1705,7 +1828,8 @@
    "answer": 0,
    "explanation": "DNP3 uses TCP/UDP 20000 in electric-utility SCADA networks.",
    "source": "IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-125",
@@ -1719,7 +1843,8 @@
    "answer": 0,
    "explanation": "S7comm uses TCP 102 (ISO-TSAP); the Stuxnet incident targeted S7 systems.",
    "source": "IANA service name registry",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-126",
@@ -1733,7 +1858,8 @@
    "answer": 1,
    "explanation": "AH is IP protocol 51; ESP is 50 and encrypts.",
    "source": "IANA protocol numbers registry; RFC 4302",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-127",
@@ -1747,7 +1873,8 @@
    "answer": 0,
    "explanation": "GRE is IP protocol 47; PPTP control runs on TCP 1723 while tunneled data rides GRE.",
    "source": "IANA protocol numbers registry; RFC 2784",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-128",
@@ -1761,7 +1888,8 @@
    "answer": 0,
    "explanation": "OSPF runs directly over IP as protocol 89.",
    "source": "IANA protocol numbers registry; RFC 2328",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-129",
@@ -1775,7 +1903,8 @@
    "answer": 0,
    "explanation": "VRRP is IP protocol 112, used for first-hop gateway redundancy.",
    "source": "IANA protocol numbers registry; RFC 5798",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   },
   {
    "id": "pt-130",
@@ -1789,7 +1918,8 @@
    "answer": 0,
    "explanation": "DoT encrypts DNS inside TLS on port 853; DoH instead shares 443 with HTTPS.",
    "source": "IANA service name registry; RFC 7858",
-   "sh": "ok"
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }
