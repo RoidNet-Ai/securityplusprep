@@ -850,7 +850,7 @@
     "An overheating monitor",
     "A full hard drive"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Beep codes are BIOS/UEFI power-on self-test error signals; the pattern identifies the failing component, often RAM or GPU.",
    "source": "CompTIA A+ 220-1101 objective 3.5; vendor POST documentation"
   },
@@ -889,7 +889,7 @@
     "Task Manager",
     "msconfig"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "System Restore rolls system files, drivers and registry back to a restore point; personal documents are untouched.",
    "source": "CompTIA A+ 220-1102 objective 1.5; Microsoft documentation"
   },
@@ -902,7 +902,7 @@
     "Increasing CPU speed",
     "Charging the battery"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Preboot Execution Environment lets a machine load an OS image from a network server, used for mass deployment.",
    "source": "CompTIA A+ 220-1101 objective 3.4"
   },
@@ -941,7 +941,7 @@
     "ping -t",
     "tracert"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "ipconfig /renew requests a fresh lease from the DHCP server; /flushdns clears the resolver cache.",
    "source": "CompTIA A+ 220-1102 objective 1.8; Microsoft documentation"
   },
@@ -954,7 +954,7 @@
     "Ethernet signal delay; slows networks",
     "Enhanced screen display; improves video"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Electrostatic discharge can silently damage components; wrist straps, mats and proper handling are the controls.",
    "source": "CompTIA A+ 220-1101 objective 5.1"
   },

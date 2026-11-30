@@ -583,7 +583,7 @@
     "1433",
     "27017"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "PostgreSQL defaults to TCP 5432; MySQL 3306, MSSQL 1433, MongoDB 27017.",
    "source": "IANA service name registry; PostgreSQL documentation"
   },
@@ -596,7 +596,7 @@
     "1194",
     "5060"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "IKE negotiates IPsec security associations on UDP 500; NAT-T adds UDP 4500. 1701 is L2TP, 1194 OpenVPN, 5060 SIP.",
    "source": "IANA service name registry; RFC 7296"
   },
@@ -609,7 +609,7 @@
     "1433",
     "1521"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "MySQL defaults to TCP 3306; 5432 PostgreSQL, 1433 MSSQL, 1521 Oracle.",
    "source": "IANA service name registry; MySQL documentation"
   },
@@ -635,7 +635,7 @@
     "20",
     "989"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "TFTP uses UDP 69; FTP uses TCP 21 (control) and 20 (data), and FTPS uses 989/990.",
    "source": "IANA service name registry; RFC 1350"
   },
@@ -648,7 +648,7 @@
     "5800",
     "23"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "VNC listens on TCP 5900 (display :0); RDP is 3389 and Telnet 23.",
    "source": "IANA service name registry; RFC 6143"
   },
@@ -661,7 +661,7 @@
     "636",
     "88"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "The Active Directory global catalog uses TCP 3268 (3269 over TLS); plain LDAP is 389, LDAPS 636.",
    "source": "IANA service name registry; Microsoft documentation"
   },
@@ -687,7 +687,7 @@
     "500",
     "1194"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "PPTP uses TCP 1723 for control plus GRE; L2TP is UDP 1701, IKE 500, OpenVPN 1194.",
    "source": "IANA service name registry; RFC 2637"
   },

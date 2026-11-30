@@ -920,7 +920,7 @@
     "Disabling NTP",
     "Enabling NetBIOS"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Pass-the-hash reuses stolen password hashes; reducing local admin reuse, unique local passwords (LAPS) and tiered admin accounts break reuse paths.",
    "source": "CompTIA SY0-701 objective 3.3; Microsoft LAPS documentation"
   },
@@ -933,7 +933,7 @@
     "DNS cache poisoning",
     "Rogue DHCP servers"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "A web application firewall inspects HTTP traffic for application-layer attacks like SQLi and XSS; network-layer spoofing needs other controls.",
    "source": "CompTIA SY0-701 objective 3.2; OWASP WAF guidance"
   },
@@ -946,7 +946,7 @@
     "The cost of backups",
     "The number of backup tapes"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "RPO is how much data you can afford to lose, expressed as time since the last good backup; RTO is how fast you must recover.",
    "source": "CompTIA SY0-701 objective 4.2; NIST SP 800-34"
   },
@@ -959,7 +959,7 @@
     "Something you have",
     "Somewhere you are"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Possession factor: the user proves they hold the physical key. Biometrics are inherence; passwords are knowledge.",
    "source": "CompTIA SY0-701 objective 2.4; NIST SP 800-63B"
   },
@@ -972,7 +972,7 @@
     "To block all inbound mail",
     "To cache web pages"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Honeypots are decoy systems with no production value, so any interaction is suspicious and reveals attacker tactics.",
    "source": "CompTIA SY0-701 objective 4.4; NIST deception guidance"
   },
@@ -998,7 +998,7 @@
     "Smurf attack",
     "Xmas scan"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "SSL stripping intercepts the initial HTTP connection and prevents the upgrade to HTTPS; HSTS is the standard mitigation.",
    "source": "CompTIA SY0-701 objective 1.4; OWASP transport layer guidance"
   },
@@ -1011,7 +1011,7 @@
     "Faster encryption",
     "Anonymous communication"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Digital signatures and logging give non-repudiation: evidence tying an action to an identity that cannot later be denied.",
    "source": "CompTIA SY0-701 objective 1.4"
   },
@@ -1050,7 +1050,7 @@
     "POP3",
     "SNMP"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "DMARC builds on SPF and DKIM, publishing a policy (none/quarantine/reject) for failed messages plus reporting.",
    "source": "CompTIA SY0-701 objective 1.4; RFC 7489"
   },
@@ -1063,7 +1063,7 @@
     "The vendor name",
     "The patch download size"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "CVSS provides a common 0-10 severity scoring framework from exploitability and impact characteristics, aiding prioritization.",
    "source": "CompTIA SY0-701 objective 4.3; FIRST CVSS specification"
   },
@@ -1076,7 +1076,7 @@
     "They use quantum crypto",
     "They cannot authenticate"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Service accounts commonly hold elevated rights with static passwords and no MFA, making their theft high-value and low-noise.",
    "source": "CompTIA SY0-701 objective 3.3"
   },
@@ -1425,7 +1425,19 @@
    "explanation": "One shared secret key vs. a mathematically linked public/private pair is the defining distinction.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs"
   },
-  {"id": "sp-104", "q": "A user signs in with a password and then approves a prompt on a phone registered to the account. Which two factor categories are used?", "choices": ["Something you know and something you have", "Something you know and something you are", "Something you have and something you are", "Something you know and somewhere you are"], "answer": 0, "explanation": "The password is knowledge. The registered phone that receives the approval is possession. No biometric or location check is involved.", "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors); NIST SP 800-63B"},
+  {
+   "id": "sp-104",
+   "q": "A user signs in with a password and then approves a prompt on a phone registered to the account. Which two factor categories are used?",
+   "choices": [
+    "Something you know and something you have",
+    "Something you know and something you are",
+    "Something you have and something you are",
+    "Something you know and somewhere you are"
+   ],
+   "answer": 0,
+   "explanation": "The password is knowledge. The registered phone that receives the approval is possession. No biometric or location check is involved.",
+   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors); NIST SP 800-63B"
+  },
   {
    "id": "sp-105",
    "q": "An analyst finds a workstation beaconing to a known botnet domain every 60 seconds. What is the FIRST containment step?",

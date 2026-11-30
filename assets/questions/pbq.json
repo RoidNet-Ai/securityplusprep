@@ -570,7 +570,7 @@
     "A single large disk",
     "Two disks in RAID 0"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Redundant RAID levels tolerate disk failure; a hot spare automatically replaces the failed member and rebuild starts without intervention.",
    "source": "CompTIA SY0-701 objective 4.2"
   },
@@ -596,7 +596,7 @@
     "Port mirroring",
     "Link aggregation"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Storm control caps broadcast/multicast traffic per port, containing broadcast storms to the offending segment.",
    "source": "CompTIA SY0-701 objective 2.2; Cisco storm control documentation"
   },
@@ -609,7 +609,7 @@
     "Sharing one VPN password",
     "Disabling encryption"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "MDM containerization creates a managed work profile: corporate data stays encrypted and wipeable inside the container, personal data untouched.",
    "source": "CompTIA SY0-701 objective 3.1"
   },
@@ -622,7 +622,7 @@
     "Windows Update",
     "NTP synchronisation"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Domain generation algorithms produce pseudo-random domains for C2; odd-hours queries to many random domains are classic beaconing.",
    "source": "CompTIA SY0-701 objective 4.4; threat detection guidance"
   },
@@ -661,7 +661,7 @@
     "A larger MX priority",
     "An AAAA record"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "With DMARC p=reject and aligned SPF/DKIM, receiving servers reject spoofed mail claiming your domain.",
    "source": "CompTIA SY0-701 objective 1.4; RFC 7489"
   },
