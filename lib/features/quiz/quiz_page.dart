@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -76,6 +77,9 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   }
 
   void _initItem(Question q) {
+    final rnd = config.shuffleSeed == null
+        ? Random()
+        : Random(config.shuffleSeed! + _index);
     _picked = config.mode == QuizMode.exam &&
             (_answers[_index]?.length == 1) &&
             q.type == 'mcq'
@@ -85,13 +89,13 @@ class _QuizPageState extends ConsumerState<QuizPage> {
     if (q.type == 'sequence') {
       _seqOrder = List<int>.from(
           _answers[_index] ?? List.generate(q.choices.length, (i) => i));
-      if (_answers[_index] == null) _seqOrder.shuffle();
+      if (_answers[_index] == null) _seqOrder.shuffle(rnd);
     } else if (q.type == 'match') {
       _matchSel.clear();
       for (var i = 0; i < q.pairs.length; i++) {
         _matchSel[i] = _answers[_index] != null ? _answers[_index]![i] : null;
       }
-      _rightsOrder = List.generate(q.pairs.length, (i) => i)..shuffle();
+      _rightsOrder = List.generate(q.pairs.length, (i) => i)..shuffle(rnd);
     }
   }
 

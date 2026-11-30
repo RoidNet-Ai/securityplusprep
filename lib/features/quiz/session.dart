@@ -11,6 +11,7 @@ class QuizConfig {
     this.categoryId = '',
     this.timeLimitSec,
     this.proOnly = false,
+    this.shuffleSeed,
   });
 
   final String title;
@@ -23,6 +24,9 @@ class QuizConfig {
 
   /// Weak-area drills: free users see the paywall instead.
   final bool proOnly;
+
+  /// Fixed seed for sequence/match display shuffles (tests, demos).
+  final int? shuffleSeed;
 }
 
 class QuizOutcome {
