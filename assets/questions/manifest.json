@@ -41,6 +41,13 @@
       "subtitle": "Risk, keyspace and availability drills",
       "icon": "calculate",
       "endorsement": false
+    },
+    {
+      "id": "aisec",
+      "title": "AI Security Risks",
+      "subtitle": "Prompt injection, data exposure, AI governance",
+      "icon": "security",
+      "endorsement": false
     }
   ]
 }
