@@ -1,0 +1,762 @@
+{
+ "category": "d5",
+ "questions": [
+  {
+   "id": "sp-010",
+   "q": "Which document defines the rules employees must follow when using company devices and data?",
+   "choices": [
+    "Service level agreement",
+    "Memorandum of understanding",
+    "Business continuity plan",
+    "Acceptable use policy"
+   ],
+   "answer": 3,
+   "explanation": "An acceptable use policy (AUP) states what employees may and may not do with company IT resources.",
+   "source": "CompTIA Security+ SY0-701 objective 5.1 (policies)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-039",
+   "q": "Which governance document classifies data by sensitivity such as public, internal, confidential?",
+   "choices": [
+    "Change management plan",
+    "Acceptable use policy (AUP)",
+    "Asset inventory",
+    "Data classification policy"
+   ],
+   "answer": 3,
+   "explanation": "A classification policy defines sensitivity levels and the handling each level requires, driving labeling and controls.",
+   "source": "CompTIA Security+ SY0-701 objective 5.1 (data governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-058",
+   "q": "Which document defines the expected time to restore a service after an outage, agreed between IT and the business?",
+   "choices": [
+    "Memorandum of understanding",
+    "Recovery time objective in the BIA/DR plan",
+    "Service level agreement with the vendor (SLA)",
+    "Acceptable use policy"
+   ],
+   "answer": 1,
+   "explanation": "RTO is the target restoration time set during business impact analysis and used in disaster recovery planning.",
+   "source": "CompTIA Security+ SY0-701 objective 4.3 (BCP/DR)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-065",
+   "q": "What is the primary risk of shadow IT?",
+   "choices": [
+    "Faster procurement",
+    "Unmanaged systems handling data without security review or monitoring",
+    "Too many approved tools",
+    "Employees spending too much time on personal devices during working hours, reducing productivity"
+   ],
+   "answer": 1,
+   "explanation": "Shadow IT bypasses governance: no risk assessment, patching, monitoring or data controls, creating blind spots for the security team.",
+   "source": "CompTIA Security+ SY0-701 objective 5.1 (governance risks)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-100",
+   "q": "The main security concern with shadow IT is that...",
+   "choices": [
+    "Unapproved systems and cloud services operate outside the organisation's visibility, policies and controls",
+    "Employees work overtime on unapproved projects without authorisation",
+    "Employees working overtime on unapproved projects without any management authorisation or formal budget approval at all",
+    "Personal devices are faster than the approved corporate hardware"
+   ],
+   "answer": 0,
+   "explanation": "Shadow IT (unsanctioned apps and cloud services) holds data beyond governance: no patching, logging, DLP or backup, and unknown breach exposure. Discovery and sanctioned alternatives are the remedy.",
+   "source": "CompTIA Security+ SY0-701 objectives - governance and risk",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-107",
+   "q": "Which document lists an organization's mandatory security requirements that employees must follow?",
+   "choices": [
+    "A security policy",
+    "A security guideline",
+    "A security procedure",
+    "A security baseline report"
+   ],
+   "answer": 0,
+   "explanation": "Policies are mandatory high-level requirements; guidelines are advisory and procedures are step-by-step instructions.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-138",
+   "q": "Which policy governs how long records are kept and when they are destroyed?",
+   "choices": [
+    "A data retention policy, aligned with legal hold, regulatory minimums and business requirements for each type",
+    "An acceptable use policy, which tells the employees which of the systems they may access for personal tasks at work",
+    "An incident response policy, which defines the escalation path when records are found to be exfiltrated",
+    "A change management policy, which controls how schema changes to record-holding databases get approved"
+   ],
+   "answer": 0,
+   "explanation": "Retention policies set lifetimes per data class; keeping data too long raises breach impact, deleting too early breaks compliance.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-141",
+   "q": "Which document defines the expected level of service between a provider and a customer, including uptime commitments?",
+   "choices": [
+    "A service level agreement (SLA)",
+    "A memorandum of understanding (MOU)",
+    "A business partnership agreement (BPA)",
+    "A master service agreement (MSA)"
+   ],
+   "answer": 0,
+   "explanation": "The SLA carries measurable service commitments such as uptime and response time; MOUs and MSAs frame the broader relationship.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-156",
+   "q": "A regulator requires that citizens' personal data be stored and processed only within the country's borders. Which concept does this requirement describe?",
+   "choices": [
+    "Data sovereignty",
+    "Data masking",
+    "Data retention",
+    "Data normalization"
+   ],
+   "answer": 0,
+   "explanation": "Data sovereignty means data is subject to the laws of the country where it is stored or processed. Geolocation controls and regional cloud deployments are common ways to enforce it.",
+   "source": "CompTIA Security+ SY0-701 objective 3.3 (data sovereignty, geolocation)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-164",
+   "q": "Legal counsel instructs IT to suspend all routine deletion of a former employee's mailbox during a lawsuit. What is this instruction called?",
+   "choices": [
+    "An e-discovery request",
+    "A data retention exception",
+    "A legal hold",
+    "A right-to-audit clause"
+   ],
+   "answer": 2,
+   "explanation": "A legal (litigation) hold overrides normal retention and disposal so potentially relevant data is preserved once litigation is reasonably anticipated. Destroying data under a hold risks sanctions.",
+   "source": "CompTIA Security+ SY0-701 objective 4.8 (legal hold)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-165",
+   "q": "A threat is expected to occur twice a year and costs $50,000 each time. What is the annualized loss expectancy?",
+   "choices": [
+    "$25,000",
+    "$50,000",
+    "$100,000",
+    "$200,000"
+   ],
+   "answer": 2,
+   "explanation": "ALE = SLE x ARO = $50,000 x 2 = $100,000 per year. Comparing ALE with the annual cost of a safeguard shows whether the control is economically justified.",
+   "source": "CompTIA Security+ SY0-701 objective 5.2 (quantitative risk: SLE, ARO, ALE)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-166",
+   "q": "After a company applies every planned control to a risk, some exposure remains and management signs off on it. What is this leftover exposure called?",
+   "choices": [
+    "Inherent risk",
+    "Residual risk",
+    "Control risk",
+    "Risk appetite"
+   ],
+   "answer": 1,
+   "explanation": "Residual risk remains after controls; inherent risk is the exposure before any controls. Management formally accepts residual risk that falls within the organization's risk appetite.",
+   "source": "CompTIA Security+ SY0-701 objective 5.2 (inherent and residual risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-179",
+   "q": "In data governance, what distinguishes the data owner from the data custodian?",
+   "choices": [
+    "They are the same role",
+    "The owner classifies and authorizes access; the custodian implements and maintains the controls",
+    "The custodian sets policy; the owner runs backups",
+    "The owner is always external"
+   ],
+   "answer": 1,
+   "explanation": "Owners (often business managers) decide classification and access; custodians (often IT) carry out the technical protection.",
+   "source": "CompTIA Security+ SY0-701 objective 5.1",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-180",
+   "q": "How does PHI differ from PII?",
+   "choices": [
+    "PHI is always public",
+    "PHI is health-related personal data subject to rules like HIPAA; PII is any data identifying a person",
+    "PII only covers email addresses",
+    "There is no difference"
+   ],
+   "answer": 1,
+   "explanation": "PHI is a regulated subset of personal data about health; PII covers any information that can identify an individual.",
+   "source": "CompTIA Security+ SY0-701 objective 5.5",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-185",
+   "q": "Buying cyber insurance is an example of which risk response?",
+   "choices": [
+    "Mitigation",
+    "Transference",
+    "Acceptance",
+    "Avoidance"
+   ],
+   "answer": 1,
+   "explanation": "Insurance shifts (transfers) part of the financial impact of a risk to a third party.",
+   "source": "CompTIA Security+ SY0-701 objective 5.2",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-186",
+   "q": "What does a business impact analysis (BIA) identify?",
+   "choices": [
+    "Employee satisfaction",
+    "Critical processes, their dependencies and the impact of disruption over time",
+    "Network topology",
+    "Software license counts"
+   ],
+   "answer": 1,
+   "explanation": "The BIA ranks business functions and quantifies downtime/data-loss impact, driving RTO/RPO and continuity plans.",
+   "source": "CompTIA Security+ SY0-701 objective 5.4",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "pb-017",
+   "q": "Scenario: marketing wants third-party analytics on the payment page. Security review flags script-skimming risk (Magecart-style). Best mitigation?",
+   "choices": [
+    "Allow it but monitor monthly",
+    "Load all vendor scripts synchronously in the page head so marketing dashboards stay accurate and complete at all times",
+    "Rename the payment page URL",
+    "Keep third-party scripts off the payment flow; where unavoidable, use SRI, CSP and a separate payment iframe"
+   ],
+   "answer": 3,
+   "explanation": "Remove third-party JS from card flows; subresource integrity pins script hashes, CSP limits sources, and isolating payment fields in a PCI provider's iframe shrinks scope.",
+   "source": "CompTIA Security+ SY0-701 objective 2.3 (web supply chain)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "pb-039",
+   "q": "Scenario: a new SaaS vendor will process customer PII. Before signing, which document best confirms their security posture?",
+   "choices": [
+    "Their pricing page",
+    "Their marketing brochure",
+    "A signed NDA and the vendor's own published security whitepaper",
+    "A recent SOC 2 Type II report or equivalent independent audit"
+   ],
+   "answer": 3,
+   "explanation": "SOC 2 Type II is an independent audit of controls over time, the standard third-party assurance artifact for vendor risk review.",
+   "source": "CompTIA Security+ SY0-701 objective 5.1 (third-party risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "pb-067",
+   "q": "A security policy requires that no single administrator can both create a user account and grant it privileges. Which principle does this enforce?",
+   "choices": [
+    "Separation of duties",
+    "Least privilege",
+    "Job rotation",
+    "Mandatory vacation periods for all staff"
+   ],
+   "answer": 0,
+   "explanation": "Separation of duties splits a sensitive workflow between two people so no one can complete it alone.",
+   "source": "CompTIA PBQ-style practice",
+   "dom": "d5"
+  },
+  {
+   "id": "pb-083",
+   "q": "Scenario: before an external penetration test, the tester asks for a signed document listing target ranges, forbidden techniques and emergency contacts. Which document is this?",
+   "choices": [
+    "A service level agreement",
+    "The rules of engagement",
+    "A master service agreement",
+    "A non-disclosure agreement"
+   ],
+   "answer": 1,
+   "explanation": "The rules of engagement define scope, timing, permitted techniques and contacts for a penetration test. An NDA protects information but does not authorize or bound the testing itself.",
+   "source": "CompTIA Security+ SY0-701 objective 5.5 (penetration testing: rules of engagement)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "pb-087",
+   "q": "Scenario: a vendor needs weekly remote access to one production server for maintenance. Security wants controlled, recorded access. What design fits best?",
+   "choices": [
+    "Open RDP from the internet restricted to the vendor's IP",
+    "Share the local admin password by encrypted email",
+    "Install the vendor's own remote-access tool as requested",
+    "Route the vendor through a jump host with MFA, least privilege and session recording"
+   ],
+   "answer": 3,
+   "explanation": "A jump host brokers the session: vendor authenticates with MFA, reaches only the target server, and the session is recorded for audit. Direct RDP exposure and vendor tools bypass your control plane.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (jump server, secure administration)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-101",
+   "type": "match",
+   "q": "Match each risk term to its meaning.",
+   "pairs": [
+    [
+     "SLE",
+     "Expected loss from a single event"
+    ],
+    [
+     "ALE",
+     "Expected loss over a year"
+    ],
+    [
+     "ARO",
+     "Expected times per year an event happens"
+    ],
+    [
+     "RTO",
+     "Target time to restore service after an outage"
+    ]
+   ],
+   "explanation": "Risk and recovery terms from the V8 Program Management and Architecture domains: SLE, ALE, ARO and RTO.",
+   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "dom": "d5"
+  },
+  {
+   "id": "df-119",
+   "q": "Why are security awareness trainings run for staff?",
+   "choices": [
+    "It boosts wifi speed",
+    "Regulations forbid technical controls in every single case without any exception or tuning",
+    "It replaces patching",
+    "Most breaches involve a human element like phishing or credential misuse"
+   ],
+   "answer": 3,
+   "explanation": "Training reduces phishing success and improves reporting of suspicious activity.",
+   "source": "CISA guidance (cisa.gov): phishing guidance; NIST Cybersecurity Framework 2.0 (nist.gov): awareness and training",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-101",
+   "q": "An asset is worth $100,000 and a threat would destroy 30% of it. What is the single loss expectancy (SLE)?",
+   "choices": [
+    "$60000",
+    "$30000",
+    "$100000",
+    "$3000"
+   ],
+   "answer": 1,
+   "explanation": "SLE = asset value x exposure factor = 100,000 x 0.3 = 30000 dollars.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-102",
+   "q": "An asset is worth $50,000 and a threat would destroy 20% of it. What is the single loss expectancy (SLE)?",
+   "choices": [
+    "$10000",
+    "$20000",
+    "$1000",
+    "$50000"
+   ],
+   "answer": 0,
+   "explanation": "SLE = asset value x exposure factor = 50,000 x 0.2 = 10000 dollars.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-103",
+   "q": "An asset is worth $80,000 and a threat would destroy 25% of it. What is the single loss expectancy (SLE)?",
+   "choices": [
+    "$2000",
+    "$20000",
+    "$80000",
+    "$40000"
+   ],
+   "answer": 1,
+   "explanation": "SLE = asset value x exposure factor = 80,000 x 0.25 = 20000 dollars.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-104",
+   "q": "An asset is worth $120,000 and a threat would destroy 10% of it. What is the single loss expectancy (SLE)?",
+   "choices": [
+    "$1200",
+    "$12000",
+    "$24000",
+    "$120000"
+   ],
+   "answer": 1,
+   "explanation": "SLE = asset value x exposure factor = 120,000 x 0.1 = 12000 dollars.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-105",
+   "q": "An asset is worth $250,000 and a threat would destroy 40% of it. What is the single loss expectancy (SLE)?",
+   "choices": [
+    "$250000",
+    "$200000",
+    "$100000",
+    "$10000"
+   ],
+   "answer": 2,
+   "explanation": "SLE = asset value x exposure factor = 250,000 x 0.4 = 100000 dollars.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-106",
+   "q": "An asset is worth $40,000 and a threat would destroy 75% of it. What is the single loss expectancy (SLE)?",
+   "choices": [
+    "$3000",
+    "$40000",
+    "$30000",
+    "$60000"
+   ],
+   "answer": 2,
+   "explanation": "SLE = asset value x exposure factor = 40,000 x 0.75 = 30000 dollars.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-107",
+   "q": "A risk has an SLE of $20,000 and happens 2 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$20000",
+    "$80000",
+    "$20002",
+    "$40000"
+   ],
+   "answer": 3,
+   "explanation": "ALE = SLE x ARO = 20,000 x 2 = 40000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-108",
+   "q": "A risk has an SLE of $15,000 and happens 0.1 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$3000",
+    "$1500",
+    "$15000",
+    "$15000.1"
+   ],
+   "answer": 1,
+   "explanation": "ALE = SLE x ARO = 15,000 x 0.1 = 1500 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-109",
+   "q": "A risk has an SLE of $50,000 and happens 0.25 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$50000.25",
+    "$50000",
+    "$25000",
+    "$12500"
+   ],
+   "answer": 3,
+   "explanation": "ALE = SLE x ARO = 50,000 x 0.25 = 12500 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-110",
+   "q": "A risk has an SLE of $8,000 and happens 3 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$8000",
+    "$48000",
+    "$24000",
+    "$8003"
+   ],
+   "answer": 2,
+   "explanation": "ALE = SLE x ARO = 8,000 x 3 = 24000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-111",
+   "q": "A risk has an SLE of $100,000 and happens 0.05 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$100000",
+    "$10000",
+    "$100000.05",
+    "$5000"
+   ],
+   "answer": 3,
+   "explanation": "ALE = SLE x ARO = 100,000 x 0.05 = 5000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-112",
+   "q": "A risk has an SLE of $12,000 and happens 4 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$96000",
+    "$12004",
+    "$48000",
+    "$12000"
+   ],
+   "answer": 2,
+   "explanation": "ALE = SLE x ARO = 12,000 x 4 = 48000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-113",
+   "q": "A risk has an SLE of $40,000 and happens 0.2 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$40000",
+    "$40000.2",
+    "$8000",
+    "$16000"
+   ],
+   "answer": 2,
+   "explanation": "ALE = SLE x ARO = 40,000 x 0.2 = 8000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-114",
+   "q": "A control costs $8,000 per year and removes an ALE of $20,000. Is it cost effective on money alone?",
+   "choices": [
+    "It cannot be compared",
+    "Yes, the control costs less than the loss it prevents",
+    "Only if the SLE is zero",
+    "No, the control costs less than the loss it prevents"
+   ],
+   "answer": 1,
+   "explanation": "Compare yearly cost (8,000) with the ALE removed (20,000); the control is cost effective when it costs less.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-115",
+   "q": "A control costs $20,000 per year and removes an ALE of $15,000. Is it cost effective on money alone?",
+   "choices": [
+    "Only if the SLE is zero",
+    "No, the control costs more than the loss it prevents",
+    "Yes, the control costs more than the loss it prevents",
+    "It cannot be compared"
+   ],
+   "answer": 1,
+   "explanation": "Compare yearly cost (20,000) with the ALE removed (15,000); the control is cost effective when it costs less.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-116",
+   "q": "A control costs $30,000 per year and removes an ALE of $50,000. Is it cost effective on money alone?",
+   "choices": [
+    "No, the control costs less than the loss it prevents",
+    "Only if the SLE is zero",
+    "It cannot be compared",
+    "Yes, the control costs less than the loss it prevents"
+   ],
+   "answer": 3,
+   "explanation": "Compare yearly cost (30,000) with the ALE removed (50,000); the control is cost effective when it costs less.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-117",
+   "q": "A control costs $12,000 per year and removes an ALE of $9,000. Is it cost effective on money alone?",
+   "choices": [
+    "It cannot be compared",
+    "Yes, the control costs more than the loss it prevents",
+    "No, the control costs more than the loss it prevents",
+    "Only if the SLE is zero"
+   ],
+   "answer": 2,
+   "explanation": "Compare yearly cost (12,000) with the ALE removed (9,000); the control is cost effective when it costs less.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-118",
+   "q": "A control costs $10,000 per year and removes an ALE of $40,000. Is it cost effective on money alone?",
+   "choices": [
+    "No, the control costs less than the loss it prevents",
+    "It cannot be compared",
+    "Yes, the control costs less than the loss it prevents",
+    "Only if the SLE is zero"
+   ],
+   "answer": 2,
+   "explanation": "Compare yearly cost (10,000) with the ALE removed (40,000); the control is cost effective when it costs less.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-119",
+   "q": "A control costs $9,000 per year and removes an ALE of $6,000. Is it cost effective on money alone?",
+   "choices": [
+    "Yes, the control costs more than the loss it prevents",
+    "It cannot be compared",
+    "Only if the SLE is zero",
+    "No, the control costs more than the loss it prevents"
+   ],
+   "answer": 3,
+   "explanation": "Compare yearly cost (9,000) with the ALE removed (6,000); the control is cost effective when it costs less.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-120",
+   "q": "ALE before a control is $50,000. After the control it is $10,000. What is the annual loss reduction?",
+   "choices": [
+    "$40000",
+    "$60000",
+    "$50000",
+    "$10000"
+   ],
+   "answer": 0,
+   "explanation": "Reduction = before - after = 50,000 - 10,000 = 40,000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-121",
+   "q": "ALE before a control is $30,000. After the control it is $12,000. What is the annual loss reduction?",
+   "choices": [
+    "$18000",
+    "$42000",
+    "$30000",
+    "$12000"
+   ],
+   "answer": 0,
+   "explanation": "Reduction = before - after = 30,000 - 12,000 = 18,000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-122",
+   "q": "ALE before a control is $80,000. After the control it is $20,000. What is the annual loss reduction?",
+   "choices": [
+    "$80000",
+    "$100000",
+    "$20000",
+    "$60000"
+   ],
+   "answer": 3,
+   "explanation": "Reduction = before - after = 80,000 - 20,000 = 60,000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-123",
+   "q": "ALE before a control is $25,000. After the control it is $5,000. What is the annual loss reduction?",
+   "choices": [
+    "$30000",
+    "$5000",
+    "$20000",
+    "$25000"
+   ],
+   "answer": 2,
+   "explanation": "Reduction = before - after = 25,000 - 5,000 = 20,000 dollars per year.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "ai-108",
+   "q": "A vendor offers a hosted AI model. Which third-party review item matters most for data protection?",
+   "choices": [
+    "Whether customer inputs are retained or used to train the vendor's model",
+    "The vendor's office location only",
+    "The colour of the vendor's logo applied to the network perimeter only, which does not touch how the model is attacked",
+    "The number of users on social media"
+   ],
+   "answer": 0,
+   "explanation": "Retention and training use of inputs decide how exposed your data becomes. Original question, not an exam item.",
+   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "ai-111",
+   "q": "Which policy element best governs employee use of AI tools?",
+   "choices": [
+    "A dress code",
+    "A visitor sign-in sheet",
+    "A parking policy",
+    "An acceptable use policy naming approved tools and banned data types"
+   ],
+   "answer": 3,
+   "explanation": "Acceptable use rules define approved tools and what data may be shared. Original question, not an exam item.",
+   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "ai-113",
+   "q": "A team wants to confirm an AI feature resists malicious prompts before launch. What fits best?",
+   "choices": [
+    "Skipping testing to save time",
+    "Turning off input validation",
+    "Adversarial testing, sometimes called red teaming, of the prompts and tools",
+    "Waiting for customers to report problems"
+   ],
+   "answer": 2,
+   "explanation": "Adversarial testing probes for weaknesses before release. Original question, not an exam item.",
+   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "ai-115",
+   "q": "Which data protection step applies when a company uses personal data to train a model?",
+   "choices": [
+    "Remove all access controls on it",
+    "Check privacy and compliance requirements, minimise data and document consent or legal basis",
+    "Publish the training set",
+    "Collect as much data as possible with no review"
+   ],
+   "answer": 1,
+   "explanation": "Privacy rules and data minimisation apply to training data too. Original question, not an exam item.",
+   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "sh": "ok",
+   "dom": "d5"
+  }
+ ]
+}

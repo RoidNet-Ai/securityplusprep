@@ -137,14 +137,14 @@ void main() {
         'targetClass': 'A',
         'endorsements': <String>[],
         'disclaimerAccepted': true,
-        'lastCategory': 'secplus',
+        'lastCategory': 'd1',
       }),
     });
     final prefs = (await tester.runAsync(SharedPreferences.getInstance))!;
 
     final repo = _repo;
-    final general = (await tester.runAsync(() => repo.questionsFor('secplus')))!;
-    final hazmat = (await tester.runAsync(() => repo.questionsFor('pbq')))!;
+    final general = (await tester.runAsync(() => repo.questionsFor('d1')))!;
+    final hazmat = (await tester.runAsync(() => repo.questionsFor('d4')))!;
 
     Future<void> shot(String name) => expectLater(
           find.byType(MaterialApp),
@@ -172,13 +172,13 @@ void main() {
 
       final qs = general.take(5).toList();
       final quiz = QuizConfig(
-        title: 'General Knowledge',
+        title: 'General Security Concepts',
         questions: qs,
         mode: QuizMode.practice,
-        categoryId: 'secplus',
+        categoryId: 'd1',
       );
       await _pumpScreen(tester, QuizPage(config: quiz), prefs);
-      await answered(qs, 'secplus', false);
+      await answered(qs, 'd1', false);
       await shot('02_quiz');
       await _pumpScreen(tester, const ExamPage(), prefs);
       await shot('04_exam');
@@ -193,12 +193,12 @@ void main() {
           tester,
           QuizPage(
               config: QuizConfig(
-                  title: 'PBQ Scenarios',
+                  title: 'Security Operations',
                   questions: hq,
                   mode: QuizMode.practice,
-                  categoryId: 'pbq')),
+                  categoryId: 'd4')),
           prefs);
-      await answered(hq, 'pbq', true);
+      await answered(hq, 'd4', true);
       await shot('07_dark_quiz');
       await _pumpScreen(tester, const HomePage(), prefs);
       await shot('08_dark_home');
@@ -218,7 +218,7 @@ void main() {
           tester,
           QuizPage(
               config: QuizConfig(
-                  title: 'General Knowledge',
+                  title: 'General Security Concepts',
                   questions: dq,
                   mode: QuizMode.practice,
                   categoryId: 'daily')),

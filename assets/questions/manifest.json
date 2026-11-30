@@ -1,45 +1,38 @@
 {
   "categories": [
     {
-      "id": "secplus",
-      "title": "Security+ SY0-701",
-      "subtitle": "All five domains",
+      "id": "d1",
+      "title": "General Security Concepts",
+      "subtitle": "16% of the exam",
       "icon": "shield",
       "endorsement": false
     },
     {
-      "id": "ports",
-      "title": "Ports & Protocols",
-      "subtitle": "Well-known port drills",
-      "icon": "lan",
+      "id": "d2",
+      "title": "Threats, Vulnerabilities, and Attacks",
+      "subtitle": "24% of the exam",
+      "icon": "bug_report",
       "endorsement": false
     },
     {
-      "id": "pbq",
-      "title": "PBQ Scenarios",
-      "subtitle": "Performance-based style",
-      "icon": "quiz",
+      "id": "d3",
+      "title": "Security Architecture",
+      "subtitle": "19% of the exam",
+      "icon": "architecture",
       "endorsement": false
     },
     {
-      "id": "defensive",
-      "title": "Defensive Security",
-      "subtitle": "Blue team: hardening, monitoring, IR",
-      "icon": "security",
+      "id": "d4",
+      "title": "Security Operations",
+      "subtitle": "27% of the exam",
+      "icon": "settings_suggest",
       "endorsement": false
     },
     {
-      "id": "riskmath",
-      "title": "Security Math",
-      "subtitle": "Risk, keyspace and availability drills",
-      "icon": "calculate",
-      "endorsement": false
-    },
-    {
-      "id": "aisec",
-      "title": "AI Security Risks",
-      "subtitle": "Prompt injection, data exposure, AI governance",
-      "icon": "security",
+      "id": "d5",
+      "title": "Security Program Management and Oversight",
+      "subtitle": "14% of the exam",
+      "icon": "policy",
       "endorsement": false
     }
   ]

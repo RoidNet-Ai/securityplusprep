@@ -7,7 +7,7 @@ class AppConfig {
   static const String packageName = 'com.roidnet.securityplusprep';
   static const String packageSuffix = 'securityplusprep';
   static const String appName = 'Security+ Prep';
-  static const String storeTitle = 'Security+ & A+ Exam Prep 2027';
+  static const String storeTitle = 'Security+ Exam Prep 2027';
   static const String developerName = 'RoidNet';
 
   // Monetization: AdMob banner on Home and Practice.
@@ -26,7 +26,7 @@ class AppConfig {
       'https://play.google.com/store/apps/details?id=$packageName&utm_source=$packageSuffix';
 
   // Exam rules
-  static const double passScore = 0.83; // 750/900 scaled, like the real SY0-701
+  static const double passScore = 0.83; // 750/900 scaled, like the real SY0-801
   static const int examTimePerQuestionSec = 60;
 
   // Daily goal options (questions/day)

@@ -32,7 +32,7 @@ class WhatsNewPage extends ConsumerWidget {
 class StudyGuidesPage extends ConsumerWidget {
   const StudyGuidesPage({super.key});
 
-  static const _categories = ['secplus', 'ports', 'pbq'];
+  static const _categories = ['d1', 'd2', 'd3', 'd4', 'd5'];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

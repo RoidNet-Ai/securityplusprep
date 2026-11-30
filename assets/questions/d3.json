@@ -1,6 +1,477 @@
 {
- "category": "ports",
+ "category": "d3",
  "questions": [
+  {
+   "id": "sp-008",
+   "q": "Which RAID level provides striping with parity and survives a single disk failure?",
+   "choices": [
+    "RAID 10",
+    "RAID 0",
+    "RAID 1",
+    "RAID 5"
+   ],
+   "answer": 3,
+   "explanation": "RAID 5 stripes data with distributed parity and tolerates one disk failure. RAID 0 has no redundancy; RAID 1 mirrors two disks; RAID 10 mirrors stripes and can survive one disk per mirror pair.",
+   "source": "CompTIA Security+ SY0-701 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-014",
+   "q": "Which wireless security protocol should a new enterprise deployment choose today?",
+   "choices": [
+    "WPA2 with TKIP",
+    "WEP",
+    "WPA",
+    "WPA3"
+   ],
+   "answer": 3,
+   "explanation": "WPA3 is the current standard with SAE replacing the PSK handshake and forward secrecy. WEP, WPA and TKIP are deprecated for known weaknesses.",
+   "source": "CompTIA Security+ SY0-701 objective 3.3 (wireless security)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-015",
+   "q": "What is the purpose of a jump server (jump box) in a network design?",
+   "choices": [
+    "Inspect TLS traffic",
+    "Cache DNS responses",
+    "Provide a single hardened access point into a restricted management zone",
+    "Load-balance administrative sessions across several servers for resilience"
+   ],
+   "answer": 2,
+   "explanation": "A jump server is a hardened intermediary through which administrators reach systems in a protected segment, concentrating logging and access control.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (secure network design)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-020",
+   "q": "Which backup strategy copies only data changed since the last backup of any kind?",
+   "choices": [
+    "Differential backup",
+    "Full backup",
+    "Incremental backup",
+    "Snapshot of the full volume"
+   ],
+   "answer": 2,
+   "explanation": "Incremental backups capture changes since the last backup (full or incremental). Differential captures changes since the last full backup.",
+   "source": "CompTIA Security+ SY0-701 objective 3.4 (backup types)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-023",
+   "q": "Which cloud service model gives the customer control over the operating system and above, but not the hypervisor or hardware?",
+   "choices": [
+    "DaaS",
+    "SaaS",
+    "PaaS",
+    "IaaS"
+   ],
+   "answer": 3,
+   "explanation": "In IaaS the provider runs facilities, hardware and virtualization while the customer manages the OS, runtime and apps. PaaS hides the OS; SaaS hides everything below the application.",
+   "source": "CompTIA Security+ SY0-701 objective 3.6 (cloud service models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-032",
+   "q": "Which network segmentation approach isolates workloads so each gets only explicitly allowed communication paths, assuming breach?",
+   "choices": [
+    "Flat network with one VLAN",
+    "A single flat VLAN for all servers with strong ACLs at the edge",
+    "Single perimeter firewall",
+    "Zero trust with microsegmentation"
+   ],
+   "answer": 3,
+   "explanation": "Zero trust removes implicit trust and verifies every request; microsegmentation enforces fine-grained per-workload paths, limiting lateral movement.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (zero trust and segmentation)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-036",
+   "q": "Which metric means the maximum tolerable length of time a business process can be down after a disruption?",
+   "choices": [
+    "RPO",
+    "ALE",
+    "RTO",
+    "MTBF"
+   ],
+   "answer": 2,
+   "explanation": "Recovery time objective (RTO) is how quickly service must be restored. Recovery point objective (RPO) is how much data loss is tolerable.",
+   "source": "CompTIA Security+ SY0-701 objective 3.4 (continuity metrics)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-038",
+   "q": "What does data masking do?",
+   "choices": [
+    "Compresses backups",
+    "Encrypts the whole disk",
+    "Encrypts data so only authorized applications can read it in production environments at runtime",
+    "Replaces sensitive values with realistic but fictional ones in non-production environments"
+   ],
+   "answer": 3,
+   "explanation": "Masking substitutes obfuscated values (for example fake card numbers) so developers and testers can work without seeing real sensitive data.",
+   "source": "CompTIA Security+ SY0-701 objective 5.4 (data protection techniques)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-044",
+   "q": "Which disaster recovery site has equipment and connectivity ready but needs current data restored before it can run?",
+   "choices": [
+    "Active-active site",
+    "Warm site",
+    "Cold site",
+    "Hot site"
+   ],
+   "answer": 1,
+   "explanation": "A warm site has hardware and links in place but not live data; restoration takes hours to days. Hot sites run near-real-time replicas; cold sites are empty space.",
+   "source": "CompTIA Security+ SY0-701 objective 3.4 (recovery sites)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-054",
+   "q": "Which zero-trust principle replaces the idea of a trusted internal network?",
+   "choices": [
+    "VPN access implies full access",
+    "Trust all RFC1918 traffic",
+    "Trust internal traffic but log every packet fully forever",
+    "Never trust, always verify each request explicitly"
+   ],
+   "answer": 3,
+   "explanation": "Zero trust authenticates and authorizes every request regardless of network location; being 'inside' grants no implicit trust.",
+   "source": "NIST SP 800-207; SY0-701 objective 1.2",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-056",
+   "q": "Which backup strategy keeps only changes since the last full backup, needing the full plus one incremental set to restore?",
+   "choices": [
+    "RAID 1",
+    "Grandfather-father-son rotation",
+    "Differential backup",
+    "Snapshot only"
+   ],
+   "answer": 2,
+   "explanation": "Differential copies everything changed since the last full; restore needs full + latest differential. Incremental needs every increment since full.",
+   "source": "CompTIA Security+ SY0-701 objective 4.3 (backup types)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-059",
+   "q": "What is the purpose of a jump box (bastion host) in a secure network design?",
+   "choices": [
+    "Accelerate web traffic",
+    "Store backups offsite",
+    "Spread admin access across many entry points so no single outage ever blocks administrators",
+    "Provide a single hardened, monitored entry point for admin access to internal systems"
+   ],
+   "answer": 3,
+   "explanation": "A bastion concentrates administrative access on one hardened, logged host so internal systems accept admin connections only from it.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (secure architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-061",
+   "q": "What does tokenization do in a payment system?",
+   "choices": [
+    "Replaces card numbers with non-sensitive surrogates mapped in a vault",
+    "Hashes the card for storage",
+    "Masks logs only",
+    "Hashes card numbers so they cannot be reversed by anyone, including the merchant's own systems"
+   ],
+   "answer": 0,
+   "explanation": "Tokenization swaps PANs for random tokens whose mapping lives in a secure vault, shrinking PCI scope. Hashing cards is not reversible for use.",
+   "source": "PCI DSS guidance; SY0-701 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-064",
+   "q": "Which technique lets a cloud customer prove data deletion when hardware is shared?",
+   "choices": [
+    "Degaussing the provider's disks",
+    "Physical shredding",
+    "Degaussing the physical drives in the provider's facility",
+    "Cryptographic erasure by destroying the encryption keys"
+   ],
+   "answer": 3,
+   "explanation": "With customer-managed keys, destroying keys renders ciphertext unrecoverable, which is practical crypto-shredding on shared cloud media.",
+   "source": "NIST SP 800-88; SY0-701 objectives 1.4/3.3",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-068",
+   "q": "What does the 'recovery point objective' (RPO) define?",
+   "choices": [
+    "How quickly systems must be restored",
+    "The maximum acceptable amount of data loss measured in time",
+    "The cost of backups",
+    "The number of backup tapes"
+   ],
+   "answer": 1,
+   "explanation": "RPO is how much data you can afford to lose, expressed as time since the last good backup; RTO is how fast you must recover.",
+   "source": "CompTIA SY0-701 objective 4.2; NIST SP 800-34",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-071",
+   "q": "DNSSEC protects DNS by...",
+   "choices": [
+    "Encrypting DNS queries between the client and resolver with TLS or HTTPS",
+    "Digitally signing DNS records so resolvers can validate authenticity",
+    "Hiding domain names",
+    "Blocking all UDP"
+   ],
+   "answer": 1,
+   "explanation": "DNSSEC adds cryptographic signatures to DNS records, letting resolvers detect forged answers; it authenticates, not encrypts.",
+   "source": "CompTIA SY0-701 objective 1.4; RFC 4033",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-084",
+   "q": "A zero-trust architecture is best summarised by the principle...",
+   "choices": [
+    "Never trust, always verify - every request is authenticated and authorised regardless of network location",
+    "Trust but verify - internal users are trusted implicitly once they have passed the corporate perimeter firewall",
+    "Trust nothing outside, everything inside - the LAN is a safe zone by definition",
+    "Verify once, then trust - a valid login grants access for the whole session"
+   ],
+   "answer": 0,
+   "explanation": "Zero trust removes implicit trust from network position: identity, device health and context are evaluated continuously for every request, with least-privilege access.",
+   "source": "CompTIA Security+ SY0-701 objectives - security architecture",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-087",
+   "q": "RTO and RPO in disaster recovery planning refer respectively to...",
+   "choices": [
+    "How quickly a service must be restored, and how much data loss is tolerable measured in time",
+    "How much a recovery operation costs overall, and how long the backup tapes must be retained in the archive",
+    "How often backups run, and how long the restore takes to complete",
+    "Which team recovers first, and which system has the highest priority"
+   ],
+   "answer": 0,
+   "explanation": "RTO is the target time to restore service after disruption; RPO is the maximum tolerable data-loss window, which drives backup and replication frequency.",
+   "source": "CompTIA Security+ SY0-701 objectives - resilience and recovery",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-088",
+   "q": "A warm site for disaster recovery is characterised by...",
+   "choices": [
+    "Hardware and connectivity in place but needing data restoration and configuration before use",
+    "A fully equipped duplicate site that is running live and ready to take over all operations instantly",
+    "An empty facility with power and space but no equipment installed",
+    "A cloud backup folder that users can download when needed"
+   ],
+   "answer": 0,
+   "explanation": "Hot sites run live replicas (immediate, costly); warm sites have equipment but need loading and configuration (hours-days); cold sites provide only the facility.",
+   "source": "CompTIA Security+ SY0-701 objectives - resilience and recovery",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-089",
+   "q": "Data loss prevention (DLP) tools are designed to...",
+   "choices": [
+    "Detect and block sensitive data leaving the organisation via email, endpoints or the network",
+    "Encrypt all data at rest on file servers so it cannot be stolen",
+    "Back up sensitive data continuously to prevent accidental deletion",
+    "Encrypt all data at rest on file servers and laptops so that it cannot be read if the hardware is stolen"
+   ],
+   "answer": 0,
+   "explanation": "DLP inspects content in motion, at rest and in use, blocking or alerting on policy violations such as card numbers or source code leaving the organisation.",
+   "source": "CompTIA Security+ SY0-701 objectives - data protection",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-090",
+   "q": "Tokenisation protects stored card numbers by...",
+   "choices": [
+    "Replacing the real number with a random token whose mapping lives in a separate secure vault",
+    "Encrypting the number with a symmetric key that is stored in a column alongside the protected data",
+    "Hashing the number so it can be compared but never recovered",
+    "Masking all but the last four digits in the database itself"
+   ],
+   "answer": 0,
+   "explanation": "Tokenisation substitutes a non-sensitive token for the real value; only the vault holds the mapping, so a database breach exposes no usable card data. Hashing cannot be reversed for later use.",
+   "source": "CompTIA Security+ SY0-701 objectives - data protection",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-111",
+   "q": "In which RAID level would the failure of two disks always result in total data loss?",
+   "choices": [
+    "RAID 0",
+    "RAID 1",
+    "RAID 5",
+    "RAID 6"
+   ],
+   "answer": 0,
+   "explanation": "RAID 0 stripes without redundancy: any single disk failure already destroys the array, so two certainly do.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-112",
+   "q": "What is the main purpose of a jump box (jump host) in a secure network design?",
+   "choices": [
+    "A hardened, monitored intermediary through which administrators must pass to reach sensitive segments",
+    "A load balancer that distributes administrative sessions evenly across a pool of management servers",
+    "A dedicated patching server that pushes updates to all endpoints in the restricted network segments",
+    "A backup domain controller kept offline until the primary authentication infrastructure suffers a failure"
+   ],
+   "answer": 0,
+   "explanation": "Forcing admin access through an audited choke point hardens and monitors the path into sensitive zones.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-115",
+   "q": "Which cloud service model gives the customer responsibility for the operating system but not the hypervisor?",
+   "choices": [
+    "IaaS",
+    "PaaS",
+    "SaaS",
+    "DaaS"
+   ],
+   "answer": 0,
+   "explanation": "In IaaS the provider manages hardware and virtualization; the customer patches and configures the guest OS.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-117",
+   "q": "Which backup type copies only the data that changed since the last backup of ANY kind?",
+   "choices": [
+    "Incremental",
+    "Differential",
+    "Full",
+    "Snapshot-only image"
+   ],
+   "answer": 0,
+   "explanation": "Incremental copies changes since the last backup of any type; differential copies changes since the last FULL.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-123",
+   "q": "What does tokenization do with sensitive data such as card numbers?",
+   "choices": [
+    "It replaces the sensitive value with a non-sensitive token that maps back only inside a secure vault",
+    "It encrypts the value with a symmetric key that is stored alongside the data for easy decryption",
+    "It hashes the value with a salt so the original can never be recovered by anyone, including the merchant",
+    "It splits the value into shares stored across multiple databases so no single breach exposes the whole"
+   ],
+   "answer": 0,
+   "explanation": "Tokens are surrogates: systems store the token, and only the vault can detokenize back to the real value.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-131",
+   "q": "What is the difference between a hot site and a cold site for disaster recovery?",
+   "choices": [
+    "A hot site is fully equipped and synced for rapid failover, while a cold site is empty space requiring full build-out",
+    "A hot site stores only backup tapes off-site, while a cold site runs a live replica of every production system",
+    "A hot site is located in the same city for fast staff access, while a cold site is always in another country",
+    "A hot site hosts only the most critical application tier, while a cold site hosts everything else except for the database"
+   ],
+   "answer": 0,
+   "explanation": "Hot sites cost more but cut recovery time to minutes/hours; cold sites are cheap space with long recovery times.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-142",
+   "q": "Which backup type copies only the data changed since the last backup of any kind and clears the archive bit?",
+   "choices": [
+    "Incremental backup",
+    "Differential backup",
+    "Full backup",
+    "Snapshot backup"
+   ],
+   "answer": 0,
+   "explanation": "Incremental backups capture changes since the last backup and clear the archive bit; differentials keep it set until the next full.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-157",
+   "q": "Which data state is hardest to protect with conventional encryption because the data must be decrypted for an application to compute on it?",
+   "choices": [
+    "Data at rest on disk",
+    "Data in transit over TLS",
+    "Data in use in memory",
+    "Data in backup archives"
+   ],
+   "answer": 2,
+   "explanation": "Data in use must be processed in cleartext unless techniques like homomorphic encryption or secure enclaves are used. Data at rest and in transit are covered by storage and transport encryption.",
+   "source": "CompTIA Security+ SY0-701 objective 3.3 (data states)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-169",
+   "q": "What does SASE (Secure Access Service Edge) combine?",
+   "choices": [
+    "Antivirus and firewall appliances",
+    "SD-WAN networking with cloud-delivered security services like SWG, CASB and ZTNA",
+    "SIEM and SOAR platforms",
+    "VPN concentrators only"
+   ],
+   "answer": 1,
+   "explanation": "SASE converges SD-WAN with cloud security functions (SWG, CASB, FWaaS, ZTNA) delivered as a service at the edge.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-171",
+   "q": "Why is out-of-band (OOB) management used for critical infrastructure?",
+   "choices": [
+    "It is faster than in-band",
+    "Management stays reachable and isolated even when the production network is down or compromised",
+    "It removes the need for credentials",
+    "It is required by law"
+   ],
+   "answer": 1,
+   "explanation": "OOB management uses a separate path (console servers, cellular) so devices can be managed when the main network fails or is hostile.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "sp-172",
+   "q": "What is a screened subnet (DMZ)?",
+   "choices": [
+    "The internal LAN",
+    "A buffer network between the internet and the internal LAN hosting public-facing services",
+    "A wireless guest network",
+    "An encrypted tunnel"
+   ],
+   "answer": 1,
+   "explanation": "A DMZ isolates public-facing servers so a compromise there does not expose the internal network directly.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "sh": "ok",
+   "dom": "d3"
+  },
   {
    "id": "pt-001",
    "q": "Which port does SSH use by default?",
@@ -165,21 +636,6 @@
    "source": "RFC 792",
    "sh": "ok",
    "dom": "d3"
-  },
-  {
-   "id": "pt-012",
-   "q": "Which port should you block at the perimeter to stop legacy clear-text remote shell access?",
-   "choices": [
-    "443",
-    "23",
-    "3389",
-    "22"
-   ],
-   "answer": 1,
-   "explanation": "Telnet (TCP 23) sends everything including passwords in clear text and should be blocked and replaced with SSH.",
-   "source": "CompTIA Security+ SY0-701 objective 3.3",
-   "sh": "ok",
-   "dom": "d4"
   },
   {
    "id": "pt-013",
@@ -772,21 +1228,6 @@
    "dom": "d3"
   },
   {
-   "id": "pt-053",
-   "q": "A network scan shows TCP 3389 open on a Windows server. Which service is listening?",
-   "choices": [
-    "Remote Desktop Protocol, which provides graphical remote administration sessions",
-    "Secure Shell, which provides encrypted command-line remote access",
-    "Secure Shell, which provides encrypted command-line remote access to Unix and Linux servers",
-    "Simple Network Management Protocol, used for monitoring device status"
-   ],
-   "answer": 0,
-   "explanation": "RDP listens on TCP/UDP 3389. It is a frequent attack target, so exposure should be limited with network controls, MFA and patching.",
-   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
    "id": "pt-054",
    "q": "SNMP managers receive unsolicited alert messages (traps) from devices on which port?",
    "choices": [
@@ -860,36 +1301,6 @@
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
    "sh": "ok",
    "dom": "d3"
-  },
-  {
-   "id": "pt-059",
-   "q": "A SIEM collector receives device logs using the traditional syslog protocol on...",
-   "choices": [
-    "UDP 514 by default, with TCP 514 or 6514 used when reliability or TLS is required",
-    "UDP 123, the well-known port used by the Network Time Protocol service on hosts and network devices",
-    "TCP 389, the well-known port of the directory services protocol",
-    "UDP 69, the well-known port of the Trivial File Transfer Protocol"
-   ],
-   "answer": 0,
-   "explanation": "Syslog traditionally uses UDP 514; reliable or encrypted transport uses TCP 514 or TLS on 6514. Centralized logging supports detection and forensic investigation.",
-   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
-   "id": "pt-060",
-   "q": "Which service uses TCP 445 and is frequently abused by worms such as WannaCry?",
-   "choices": [
-    "SMB directly over TCP, used for Windows file sharing and named pipes",
-    "NetBIOS over UDP 137-139, the legacy name service for Windows",
-    "WinRM over TCP 5985, providing remote PowerShell management of Windows hosts",
-    "WinRM over TCP 5985, providing remote PowerShell management"
-   ],
-   "answer": 0,
-   "explanation": "Modern SMB runs directly over TCP 445. WannaCry exploited the SMBv1 EternalBlue vulnerability, which is why SMBv1 is disabled and 445 is blocked at perimeters.",
-   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
-   "sh": "ok",
-   "dom": "d2"
   },
   {
    "id": "pt-061",
@@ -1382,21 +1793,6 @@
    "dom": "d3"
   },
   {
-   "id": "pt-095",
-   "q": "Which TCP port does Microsoft's RPC endpoint mapper use, a common target for lateral movement?",
-   "choices": [
-    "135",
-    "139",
-    "445",
-    "3389"
-   ],
-   "answer": 0,
-   "explanation": "The RPC endpoint mapper listens on TCP 135 and hands out dynamic ports for services such as WMI. It should be blocked at network boundaries and between user segments.",
-   "source": "CompTIA Security+ SY0-701 / A+ port list (MS-RPC 135)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "pt-096",
    "q": "Windows Remote Management (WinRM) over plain HTTP listens on which TCP port?",
    "choices": [
@@ -1470,21 +1866,6 @@
    "source": "CompTIA Security+ SY0-701 / A+ port list (mDNS 5353)",
    "sh": "ok",
    "dom": "d3"
-  },
-  {
-   "id": "pt-101",
-   "q": "Which UDP port does Windows' LLMNR name-resolution protocol use, a frequent target of credential-relay attacks?",
-   "choices": [
-    "53",
-    "5353",
-    "5355",
-    "5357"
-   ],
-   "answer": 2,
-   "explanation": "LLMNR answers name queries on UDP 5355 and will hand an attacker a crackable authentication hash via tools like Responder; hardened environments disable it and mDNS.",
-   "source": "CompTIA Security+ SY0-701 / A+ port list (LLMNR 5355)",
-   "sh": "ok",
-   "dom": "d2"
   },
   {
    "id": "pt-102",
@@ -1652,21 +2033,6 @@
    "dom": "d3"
   },
   {
-   "id": "pt-113",
-   "q": "Which UDP port, when exposed to the internet, allowed memcached servers to be abused for massive DDoS amplification?",
-   "choices": [
-    "11211",
-    "6379",
-    "9200",
-    "27017"
-   ],
-   "answer": 0,
-   "explanation": "Open memcached on UDP 11211 was abused for record amplification attacks; it must never be internet-exposed.",
-   "source": "IANA service name registry; US-CERT alert TA18-201A",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "pt-114",
    "q": "Which TCP port does the Redis in-memory data store use by default?",
    "choices": [
@@ -1712,21 +2078,6 @@
    "dom": "d3"
   },
   {
-   "id": "pt-117",
-   "q": "An exposed Docker daemon API without TLS listens on which TCP port, a frequent container-takeover vector?",
-   "choices": [
-    "2375",
-    "2376",
-    "6443",
-    "10250"
-   ],
-   "answer": 0,
-   "explanation": "Docker's unauthenticated plain-HTTP API uses TCP 2375; 2376 is the TLS-protected port.",
-   "source": "Docker documentation; IANA registry",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "pt-118",
    "q": "Which TCP port does the Kubernetes API server use for secure HTTPS access?",
    "choices": [
@@ -1755,36 +2106,6 @@
    "source": "etcd documentation; IANA registry",
    "sh": "ok",
    "dom": "d3"
-  },
-  {
-   "id": "pt-120",
-   "q": "Which UDP port does the IPMI/BMC Remote Management Control Protocol use, a known bare-metal attack surface?",
-   "choices": [
-    "623",
-    "161",
-    "514",
-    "69"
-   ],
-   "answer": 0,
-   "explanation": "IPMI RMCP runs on UDP 623; exposed BMCs allow full server takeover and need isolation.",
-   "source": "IANA service name registry; CISA guidance",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pt-121",
-   "q": "Which UDP port does SSDP (UPnP discovery) use, often abused for DDoS amplification?",
-   "choices": [
-    "1900",
-    "5353",
-    "5355",
-    "137"
-   ],
-   "answer": 0,
-   "explanation": "SSDP listens on UDP 1900; internet-exposed UPnP devices reflect and amplify traffic.",
-   "source": "IANA service name registry; US-CERT alert TA14-017A",
-   "sh": "ok",
-   "dom": "d2"
   },
   {
    "id": "pt-122",
@@ -1918,6 +2239,585 @@
    "answer": 0,
    "explanation": "DoT encrypts DNS inside TLS on port 853; DoH instead shares 443 with HTTPS.",
    "source": "IANA service name registry; RFC 7858",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-001",
+   "q": "Scenario: an e-commerce site must stay up during a regional cloud outage. You can change one architectural element today. Which change best improves availability?",
+   "choices": [
+    "Enable verbose logging",
+    "Deploy the app across multiple availability zones behind a load balancer with health checks",
+    "Deploy a single very large instance in the biggest region with a generous headroom margin for growth",
+    "Add more local SSD to the web server"
+   ],
+   "answer": 1,
+   "explanation": "Multi-AZ deployment behind health-checked load balancing removes the single point of failure. Bigger single servers and logs do not survive a zone loss.",
+   "source": "CompTIA Security+ SY0-701 objective 3.4 (resilience design)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-010",
+   "q": "Scenario: your company onboards 50 remote workers. Management wants access to internal apps without a flat VPN into the whole LAN. Which architecture fits?",
+   "choices": [
+    "ZTNA: per-app, identity- and device-aware brokered access",
+    "Open RDP to the internet with MFA",
+    "Split-tunnel VPN for everyone with longer session timeouts",
+    "Site-to-site VPN to every home"
+   ],
+   "answer": 0,
+   "explanation": "Zero trust network access brokers access to specific applications based on identity and device posture instead of granting network-wide reach.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (ZTNA)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-013",
+   "q": "Scenario: your CA must issue a certificate for a service that answers on many hostnames under one domain (api.example.com, cdn.example.com). Which certificate type is most cost-effective?",
+   "choices": [
+    "A wildcard certificate for *.example.com",
+    "An EV certificate per host",
+    "An extended validation certificate for every subdomain individually",
+    "A self-signed cert per host"
+   ],
+   "answer": 0,
+   "explanation": "A wildcard covers all first-level subdomains with one certificate. Note it does not cover the bare domain or second-level names, and a stolen wildcard key has wide impact.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (certificate types)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-014",
+   "q": "Scenario: a database holds EU customer data. Legal says it must not leave the EU region. Which concept applies?",
+   "choices": [
+    "Data sovereignty/residency",
+    "Tokenization",
+    "Data loss prevention tooling",
+    "Data masking"
+   ],
+   "answer": 0,
+   "explanation": "Data residency/sovereignty requirements dictate where data may be stored and processed; pin the region and restrict replication.",
+   "source": "CompTIA Security+ SY0-701 objective 5.5 (data sovereignty)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-024",
+   "q": "Scenario: two data centers must fail over within 5 minutes with at most 1 minute of data loss for the payment DB. Which design meets it?",
+   "choices": [
+    "Nightly backups shipped to the second site with a documented same-day restore procedure",
+    "Cold standby server",
+    "Weekly tape shipped by courier",
+    "Synchronous or near-sync replication with automated failover and tested runbooks"
+   ],
+   "answer": 3,
+   "explanation": "RTO 5 min / RPO 1 min requires continuous replication and automatic failover, rehearsed regularly. Backups and cold standbys cannot meet the window.",
+   "source": "CompTIA Security+ SY0-701 objective 3.4 (RTO/RPO design)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-026",
+   "q": "Scenario: staff must reach internal apps from home. Policy forbids exposing the apps publicly. Which solution best fits?",
+   "choices": [
+    "Port-forward RDP on the edge firewall to each worker's registered home IP address",
+    "A public proxy with a secret URL",
+    "A VPN concentrator with MFA so remote users tunnel into the internal network",
+    "Port-forwarding each app on the firewall"
+   ],
+   "answer": 2,
+   "explanation": "A VPN with MFA gives authenticated, encrypted remote access without public exposure. Port forwards and obscurity expose services directly.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (secure remote access)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-031",
+   "q": "Scenario: two sites must fail over automatically with at most seconds of data loss for the database. Which design fits best?",
+   "choices": [
+    "A cold site with documentation",
+    "Synchronous replication to a standby site with automated promotion",
+    "Weekly rsync of database files",
+    "Weekly tape backups couriered to the standby site in a fireproof case"
+   ],
+   "answer": 1,
+   "explanation": "Synchronous replication keeps the standby current (near-zero RPO) and automated promotion gives fast failover. Tapes and weekly copies lose hours to days of data.",
+   "source": "CompTIA Security+ SY0-701 objective 4.3 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-040",
+   "q": "Scenario: Wi-Fi for guests must be isolated from the corporate LAN on the same access points. Which features achieve this?",
+   "choices": [
+    "MAC address filtering only",
+    "WPA3 with a shared passphrase given to guests verbally at reception",
+    "WEP on the corporate SSID",
+    "A separate guest SSID mapped to a guest VLAN with client isolation"
+   ],
+   "answer": 3,
+   "explanation": "A distinct SSID into a VLAN with client isolation segments guests from corporate resources. Hidden SSIDs, WEP and MAC filters are not real segmentation.",
+   "source": "CompTIA Security+ SY0-701 objective 3.2 (network segmentation)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-041",
+   "q": "Scenario: a file server must keep serving shares if one disk fails, and rebuild automatically when a hot spare is present. Which configuration achieves this?",
+   "choices": [
+    "RAID 0 with no spare",
+    "RAID 5 or RAID 6 with a configured hot spare",
+    "A single large disk",
+    "Two disks in RAID 0"
+   ],
+   "answer": 1,
+   "explanation": "Redundant RAID levels tolerate disk failure; a hot spare automatically replaces the failed member and rebuild starts without intervention.",
+   "source": "CompTIA SY0-701 objective 4.2",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-042",
+   "q": "Scenario: developers need production-like data for testing but privacy rules forbid using real customer records. What is the BEST solution?",
+   "choices": [
+    "A read-only copy of the production database for maximum realism",
+    "Use data masking/synthetic data in the test environment",
+    "Email the data to the test team",
+    "Disable logging"
+   ],
+   "answer": 1,
+   "explanation": "Masked or synthetic data preserves format and volume without exposing real personal data, satisfying privacy requirements.",
+   "source": "CompTIA SY0-701 objective 5.5; GDPR anonymization guidance",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-046",
+   "q": "Scenario: two offices must share files over the internet as if on one LAN, with all traffic encrypted. Which solution fits BEST?",
+   "choices": [
+    "Open FTP",
+    "A site-to-site IPsec VPN between the offices' gateways",
+    "Public SMB shares",
+    "A shared SFTP account on a public cloud VM instance in one office"
+   ],
+   "answer": 1,
+   "explanation": "Site-to-site IPsec tunnels encrypt all traffic between gateways transparently, joining the sites securely over untrusted networks.",
+   "source": "CompTIA SY0-701 objective 3.2; RFC 4301",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-057",
+   "q": "A company wants servers in different security zones to share one physical switch. The correct technology is...",
+   "choices": [
+    "VLANs with ACLs between them, logically segmenting the zones on shared hardware",
+    "A single flat subnet, which keeps routing simple and avoids configuration errors",
+    "Port mirroring, which copies all traffic to a monitoring port for review",
+    "MAC filtering, which permanently binds each switch port to one address"
+   ],
+   "answer": 0,
+   "explanation": "VLANs segment broadcast domains on shared switches; inter-VLAN traffic passes through a firewall or layer-3 ACLs so zones stay isolated by policy.",
+   "source": "CompTIA Security+ SY0-701 - network segmentation scenarios",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-061",
+   "q": "A security engineer must ensure that a stolen database backup cannot be read. The backup system supports AES-128, AES-256, DES, and 3DES. Which should be selected?",
+   "choices": [
+    "AES-256",
+    "AES-128",
+    "3DES",
+    "DES"
+   ],
+   "answer": 0,
+   "explanation": "AES-256 is the strongest listed option and the standard for data at rest; DES and 3DES are deprecated.",
+   "source": "CompTIA PBQ-style practice",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-063",
+   "q": "A company wants wireless authentication where every user has unique credentials tied to Active Directory. Which combination should be configured?",
+   "choices": [
+    "WPA2-Enterprise with 802.1X and RADIUS",
+    "WPA2-Personal with a complex shared passphrase",
+    "WPA3-Personal with simultaneous authentication of equals",
+    "Open network with a captive portal login page"
+   ],
+   "answer": 0,
+   "explanation": "WPA2-Enterprise with 802.1X/RADIUS authenticates each user individually against the directory.",
+   "source": "CompTIA PBQ-style practice",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-070",
+   "q": "An organization wants employees to reach internal web apps from home without a full VPN client. Which technology fits BEST?",
+   "choices": [
+    "A TLS reverse proxy or application gateway publishing only the approved internal applications",
+    "An always-on site-to-site IPsec tunnel from every employee's home router to the data center",
+    "Direct RDP exposure of an internal jump box to the internet protected by a strong password policy",
+    "A split-tunnel VPN client configured so that only web traffic bypasses the encrypted tunnel path"
+   ],
+   "answer": 0,
+   "explanation": "A reverse proxy/app gateway publishes specific internal apps over TLS without giving network-level VPN access.",
+   "source": "CompTIA PBQ-style practice",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-089",
+   "q": "Scenario: a power plant's control network must never exchange traffic with the business LAN, yet engineers want email on the plant floor. What architecture is appropriate?",
+   "choices": [
+    "A single firewall rule denying most traffic",
+    "An air-gapped control network with no path to the LAN",
+    "One VLAN for IT and one for OT on the same switch",
+    "A jump server reachable from both networks"
+   ],
+   "answer": 1,
+   "explanation": "An air gap physically separates the ICS network, removing the attack path entirely. VLANs and single firewalls still share infrastructure and have failed to segmentation errors; a jump host creates the bridge you are trying to avoid.",
+   "source": "CompTIA Security+ SY0-701 objective 3.1 (physical isolation, air gap, ICS/SCADA)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "pb-093",
+   "q": "Scenario: a bank wants cloud storage encryption where the provider's staff cannot decrypt data even under subpoena, and keys rotate on the bank's schedule. Which model fits?",
+   "choices": [
+    "Provider-managed encryption keys (default)",
+    "TLS 1.3 in transit only",
+    "Client-side hashing of all files",
+    "Customer-managed keys (BYOK/HYOK) in an external key manager"
+   ],
+   "answer": 3,
+   "explanation": "With customer-managed or customer-held keys the provider never controls key material, so it cannot decrypt on its own; rotation and revocation stay with the customer. Provider-managed keys fail the subpoena requirement.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (key management)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "df-105",
+   "q": "Which backup property matters most for ransomware recovery?",
+   "choices": [
+    "A single daily copy",
+    "Backups on the same live volume in every single case without any exception or tuning",
+    "Tested, offline or immutable copies",
+    "Backups only of user documents"
+   ],
+   "answer": 2,
+   "explanation": "Ransomware encrypts reachable backups too; offline or immutable copies that are restore-tested survive.",
+   "source": "CISA guidance (cisa.gov): ransomware guidance",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "df-108",
+   "q": "Network segmentation primarily helps defenders by",
+   "choices": [
+    "reducing cabling costs",
+    "limiting how far an intruder can move between systems",
+    "removing the need for patching in every single case without any exception or tuning",
+    "speeding up browsing"
+   ],
+   "answer": 1,
+   "explanation": "Segments with filtered traffic contain a compromise instead of letting it spread flatly.",
+   "source": "NIST Cybersecurity Framework 2.0 (nist.gov): Protect function",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-124",
+   "q": "A system ran 8760 hours in a year and failed 4 time(s). What is its MTBF in hours?",
+   "choices": [
+    "35040 hours",
+    "1095 hours",
+    "2194 hours",
+    "2190 hours"
+   ],
+   "answer": 3,
+   "explanation": "MTBF = operating time / number of failures = 8760 / 4 = 2190 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-125",
+   "q": "A system ran 8760 hours in a year and failed 2 time(s). What is its MTBF in hours?",
+   "choices": [
+    "17520 hours",
+    "2190 hours",
+    "4382 hours",
+    "4380 hours"
+   ],
+   "answer": 3,
+   "explanation": "MTBF = operating time / number of failures = 8760 / 2 = 4380 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-126",
+   "q": "A system ran 8760 hours in a year and failed 10 time(s). What is its MTBF in hours?",
+   "choices": [
+    "87600 hours",
+    "876 hours",
+    "886 hours",
+    "438 hours"
+   ],
+   "answer": 1,
+   "explanation": "MTBF = operating time / number of failures = 8760 / 10 = 876 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-127",
+   "q": "A system ran 8760 hours in a year and failed 8 time(s). What is its MTBF in hours?",
+   "choices": [
+    "70080 hours",
+    "1095 hours",
+    "1103 hours",
+    "547.5 hours"
+   ],
+   "answer": 1,
+   "explanation": "MTBF = operating time / number of failures = 8760 / 8 = 1095 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-128",
+   "q": "A server has an MTBF of 900 hours and an MTTR of 100 hours. What is its availability, rounded to a whole percent?",
+   "choices": [
+    "80%",
+    "10%",
+    "90%",
+    "85%"
+   ],
+   "answer": 2,
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 900 / 1000 = about 90%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-129",
+   "q": "A server has an MTBF of 950 hours and an MTTR of 50 hours. What is its availability, rounded to a whole percent?",
+   "choices": [
+    "95%",
+    "90%",
+    "5%",
+    "85%"
+   ],
+   "answer": 0,
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 950 / 1000 = about 95%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-130",
+   "q": "A server has an MTBF of 480 hours and an MTTR of 20 hours. What is its availability, rounded to a whole percent?",
+   "choices": [
+    "86%",
+    "96%",
+    "91%",
+    "4%"
+   ],
+   "answer": 1,
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 480 / 500 = about 96%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-131",
+   "q": "A server has an MTBF of 1900 hours and an MTTR of 100 hours. What is its availability, rounded to a whole percent?",
+   "choices": [
+    "90%",
+    "95%",
+    "5%",
+    "85%"
+   ],
+   "answer": 1,
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 1900 / 2000 = about 95%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-132",
+   "q": "A server has an MTBF of 99 hours and an MTTR of 1 hours. What is its availability, rounded to a whole percent?",
+   "choices": [
+    "99%",
+    "89%",
+    "1%",
+    "94%"
+   ],
+   "answer": 0,
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 99 / 100 = about 99%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-133",
+   "q": "A server has an MTBF of 990 hours and an MTTR of 10 hours. What is its availability, rounded to a whole percent?",
+   "choices": [
+    "99%",
+    "94%",
+    "1%",
+    "89%"
+   ],
+   "answer": 0,
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 990 / 1000 = about 99%.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-165",
+   "q": "An outage starts at 9:00 and the RTO is 4 hours. By what time must service be restored?",
+   "choices": [
+    "12:00",
+    "14:00",
+    "17:00",
+    "13:00"
+   ],
+   "answer": 3,
+   "explanation": "RTO is the maximum acceptable downtime: 9:00 + 4 hours = 13:00.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-166",
+   "q": "An outage starts at 13:00 and the RTO is 2 hours. By what time must service be restored?",
+   "choices": [
+    "16:00",
+    "17:00",
+    "14:00",
+    "15:00"
+   ],
+   "answer": 3,
+   "explanation": "RTO is the maximum acceptable downtime: 13:00 + 2 hours = 15:00.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-167",
+   "q": "An outage starts at 6:00 and the RTO is 8 hours. By what time must service be restored?",
+   "choices": [
+    "15:00",
+    "14:00",
+    "13:00",
+    "22:00"
+   ],
+   "answer": 1,
+   "explanation": "RTO is the maximum acceptable downtime: 6:00 + 8 hours = 14:00.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-168",
+   "q": "An outage starts at 12:00 and the RTO is 6 hours. By what time must service be restored?",
+   "choices": [
+    "24:00",
+    "19:00",
+    "17:00",
+    "18:00"
+   ],
+   "answer": 3,
+   "explanation": "RTO is the maximum acceptable downtime: 12:00 + 6 hours = 18:00.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-169",
+   "q": "An outage starts at 15:00 and the RTO is 3 hours. By what time must service be restored?",
+   "choices": [
+    "17:00",
+    "18:00",
+    "21:00",
+    "19:00"
+   ],
+   "answer": 1,
+   "explanation": "RTO is the maximum acceptable downtime: 15:00 + 3 hours = 18:00.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-170",
+   "q": "Backups run every 4 hours. In the worst case, how many hours of data can be lost?",
+   "choices": [
+    "2 hours",
+    "8 hours",
+    "5 hours",
+    "4 hours"
+   ],
+   "answer": 3,
+   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 4 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-171",
+   "q": "Backups run every 12 hours. In the worst case, how many hours of data can be lost?",
+   "choices": [
+    "12 hours",
+    "6 hours",
+    "13 hours",
+    "24 hours"
+   ],
+   "answer": 0,
+   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 12 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-172",
+   "q": "Backups run every 2 hours. In the worst case, how many hours of data can be lost?",
+   "choices": [
+    "3 hours",
+    "4 hours",
+    "1 hours",
+    "2 hours"
+   ],
+   "answer": 3,
+   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 2 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-173",
+   "q": "Backups run every 6 hours. In the worst case, how many hours of data can be lost?",
+   "choices": [
+    "7 hours",
+    "12 hours",
+    "3 hours",
+    "6 hours"
+   ],
+   "answer": 3,
+   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 6 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "rm-174",
+   "q": "Backups run every 24 hours. In the worst case, how many hours of data can be lost?",
+   "choices": [
+    "25 hours",
+    "12 hours",
+    "48 hours",
+    "24 hours"
+   ],
+   "answer": 3,
+   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 24 hours.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
    "sh": "ok",
    "dom": "d3"
   }

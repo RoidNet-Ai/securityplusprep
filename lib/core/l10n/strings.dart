@@ -33,18 +33,11 @@ class Strings {
       'onboardingTitle': 'What are you preparing for?',
       'onboardingSubtitle':
           'Pick your exam track and focus areas. We will order your study plan around them.',
-      'onboardingClass': 'Exam track',
-      'classA': 'Security+',
-      'classADesc': 'SY0-701: cybersecurity fundamentals',
-      'classB': 'A+',
-      'classBDesc': '220-1101 & 220-1102: IT support core',
-      'classC': 'Both',
-      'classCDesc': 'Full question bank, all tracks',
       'onboardingEndorsements': 'Focus areas',
       'onboardingDone': 'Build my plan',
 
       // Home
-      'homeGreeting': 'Ready to pass Security+ or A+?',
+      'homeGreeting': 'Ready to practise for Security+?',
       'homeReadiness': 'Readiness',
       'homeOfBank': '{done} of {total} questions answered',
       'homeContinue': 'Continue',
@@ -88,8 +81,8 @@ class Strings {
       'smartDiagnostic': 'Diagnostic test',
       'smartDiagnosticSub': '30 mixed questions, timed, no feedback until the end',
       'smartEmpty': 'Nothing here yet. Answer some questions first.',
-      'homePassChance': 'Pass chance estimate',
-      'homePassChanceNeed': 'Answer 20 questions to see your pass chance',
+      'homePassChance': 'Practice progress estimate',
+      'homePassChanceNeed': 'Answer 20 questions to see the estimate',
       'homePassChanceNote': 'Based on your accuracy and how much of the bank you covered. An estimate, not a prediction.',
       'practiceStart': 'Start practice',
       'practiceAll': 'All questions',
@@ -184,7 +177,7 @@ class Strings {
       // Disclaimer
       'disclaimerTitle': 'About & disclaimer',
       'disclaimerBody':
-          'Security+ Prep contains practice questions written by RoidNet and aligned to the public CompTIA exam objectives (SY0-701, 220-1101, 220-1102). They are NOT official exam questions, and no one outside CompTIA knows the exact questions on your test.\n\nExam objectives change between versions. Always confirm details with the official CompTIA exam objectives before relying on them.\n\nEvery question shows its objective reference so you can verify it yourself.\n\nSecurity+ Prep is an independent app. It is not affiliated with, sponsored by, or endorsed by CompTIA, Inc. CompTIA, Security+ and A+ are trademarks of CompTIA, Inc.',
+          'Security+ Prep contains practice questions written by RoidNet and aligned to the public CompTIA Security+ V8 (SY0-801) exam objectives. They are NOT official exam questions, and no one outside CompTIA knows the exact questions on your test.\n\nExam objectives change between versions. Always confirm details with the official CompTIA exam objectives before relying on them.\n\nEvery question shows its objective reference so you can verify it yourself.\n\nSecurity+ Prep is an independent app. It is not affiliated with, sponsored by, or endorsed by CompTIA, Inc. CompTIA and Security+ are trademarks of CompTIA, Inc.',
       'disclaimerAccept': 'I understand',
 
       // Misc
@@ -198,11 +191,11 @@ class Strings {
       'back': 'Back',
       'continue': 'Continue',
       'retry': 'Try again',
-      'welcomeTitle': 'Pass Security+ or A+ on your next attempt',
+      'welcomeTitle': 'Get ready for the Security+ exam',
       'welcomeSub': 'Practice that follows your progress, with every answer explained and sourced.',
       'welcomeB1': 'Original questions aligned to the public CompTIA exam objectives',
       'welcomeB2': 'Timed mock exams with the real passing score',
-      'welcomeB3': 'See your pass chance and weak topics',
+      'welcomeB3': 'See your progress and weak topics',
       'settingsLanguage': 'Language',
       'langSystem': 'Device language',
       'translatedNote': 'The app and the explanations are translated. Questions and answer choices stay in English, like the real test.',
@@ -248,38 +241,53 @@ class Strings {
       'examSuffix': 'exam',
       'suffixNew': 'new',
       'suffixMissed': 'missed',
-      'cat_secplus': 'Security+ SY0-701',
-      'cat_ports': 'Ports & Protocols',
-      'cat_pbq': 'PBQ Scenarios',
+      'cat_d1': 'General Security Concepts',
+      'cat_d2': 'Threats & Attacks',
+      'cat_d3': 'Security Architecture',
+      'cat_d4': 'Security Operations',
+      'cat_d5': 'Program Management',
+      'guide_d1_title': '''General Security Concepts (16%)''',
+      'guide_d1_body': '''This domain is the exam's foundation: security control types, change management and cryptographic solutions.
+
+How to study: learn to name the control type (technical, managerial, operational, physical; preventive, detective, corrective) for any example. For crypto, know what each tool proves: hashing gives integrity, signatures give non-repudiation, certificates bind keys to identities.
+
+Watch for: salting vs key stretching, symmetric vs asymmetric trade-offs, and why change management approvals come before deployment.''',
+      'guide_d2_title': '''Threats, Vulnerabilities, and Attacks (24%)''',
+      'guide_d2_body': '''The largest domain after operations: threat actors, attack vectors, indicators of malicious activity, vulnerabilities and AI risks.
+
+How to study: for every attack name, learn one line of 'how it works' and one line of 'how you would spot it'. Phishing variants, injection attacks, credential attacks and malware types are recall-heavy; indicators (beaconing, impossible travel, odd DNS) reward pattern recognition.
+
+Watch for: the difference between vulnerability classes (SQLi, XSS, SSRF, path traversal) and between threat actors' motivations.''',
+      'guide_d3_title': '''Security Architecture (19%)''',
+      'guide_d3_body': '''Design-side security: architecture models, secure infrastructure, data protection, resilience and recovery. Most port and protocol questions live here.
+
+How to study: ports are pure memory - drill them daily in short sets. For design questions, ask what the scenario protects (confidentiality, availability, integrity) and pick the simplest control that does it.
+
+Watch for: RAID levels, backup types and site tiers (hot/warm/cold) - they differ only in cost versus recovery speed.''',
+      'guide_d4_title': '''Security Operations (27%)''',
+      'guide_d4_body': '''The biggest domain: hardening, monitoring, vulnerability management, identity and access, automation, incident response and investigations.
+
+How to study: learn the incident response order cold (preparation, detection, containment, recovery, lessons learned) and practise reading log scenarios: what fired, what it means, what to do first. IAM questions reward the least-privilege answer.
+
+Watch for: SIEM/EDR/SOAR roles, evidence handling (order of volatility, chain of custody) and vulnerability handling order: identify, prioritize, remediate, validate.''',
+      'guide_d5_title': '''Program Management and Oversight (14%)''',
+      'guide_d5_body': '''The business side: governance, risk, compliance, third-party risk, audits and security awareness.
+
+How to study: know which document does what - policies set rules, standards set requirements, procedures set steps. For risk, practise the math (SLE, ALE, ARO) until it is automatic, and learn the risk responses: accept, avoid, transfer, mitigate.
+
+Watch for: third-party questions (vendor reviews, agreements) and privacy concepts (PII vs PHI, data owner vs custodian).''',
+
       'questionsEnglishNote': 'Questions are in English, like the real test. Explanations are translated.',
       'settingsWhatsNew': '''What's new''',
       'whatsNewTitle': '''What's new''',
-      'whatsNewBody': '''This release grows the question bank to 600 original practice questions across all four areas: Security+ SY0-701, A+ Core 1/2, ports & protocols and PBQ-style scenarios.
+      'whatsNewBody': '''The bank is now organised by the five official Security+ V8 exam domains: General Security Concepts; Threats, Vulnerabilities, and Attacks; Security Architecture; Security Operations; and Security Program Management and Oversight.
 
-Every question carries its own explanation and a source reference to the published exam objective it aligns with.
+New item types in practice: put incident response steps in order, and match terms to their meanings.
 
-New: a short study guide for each area - find it under Settings > Study guides.''',
+Every question still carries its own explanation and source reference. A short study guide for each domain is under Settings > Study guides.''',
       'settingsGuides': '''Study guides''',
       'guidesTitle': '''Study guides''',
       'guidesSub': '''A short orientation for each question area before you start drilling.''',
-      'guide_secplus_title': '''Security+ SY0-701''',
-      'guide_secplus_body': '''The SY0-701 exam covers five domains: general security concepts; threats, vulnerabilities and mitigations; security architecture; security operations; and program management.
-
-How to study: work through one domain at a time in Practice mode, read every explanation - including for the choices you got right - and bookmark anything that names a concept you cannot define yet. Finish each domain with an Exam run of that category and aim for 80% or better twice in a row.
-
-Watch for: the difference between detection and prevention controls, symmetric vs asymmetric encryption use cases, and the incident-response phases in order. These are the most commonly confused topics.''',
-      'guide_ports_title': '''Ports & Protocols''',
-      'guide_ports_body': '''Port questions are pure memory work, which makes them the fastest points on the exam.
-
-How to study: drill in short daily sessions rather than long ones - spaced repetition beats marathon cramming for recall. Group ports by service family (mail, file transfer, remote access, databases) so related numbers reinforce each other.
-
-Watch for: the pairs people mix up - 20/21 FTP, 67/68 DHCP, 161/162 SNMP, 389/636 LDAP vs LDAPS - and protocols that use UDP where you might expect TCP, like DNS queries and DHCP.''',
-      'guide_pbq_title': '''PBQ Scenarios''',
-      'guide_pbq_body': '''Performance-based questions drop you into a scenario: an incident, a log excerpt, a broken config. They test judgment, not recall.
-
-How to study: for each scenario, name the threat or failure out loud before looking at the choices, then eliminate answers that fix the wrong problem. Read the explanation even when you answer correctly - the reasoning chain is the skill being trained.
-
-Watch for: scenarios where two answers are partially right; the exam wants the FIRST or BEST step, which is usually contain, preserve evidence or verify, not eradicate.''',
     },
     'es': {
       'appName': 'Security+ Prep',
@@ -292,16 +300,9 @@ Watch for: scenarios where two answers are partially right; the exam wants the F
       'pressBackAgain': 'Presiona atrás otra vez para salir',
       'onboardingTitle': '¿Para qué te preparas?',
       'onboardingSubtitle': 'Elige tu examen y tus áreas de enfoque. Ordenaremos tu plan de estudio en torno a ellas.',
-      'onboardingClass': 'Examen',
-      'classA': 'Security+',
-      'classADesc': 'SY0-701: fundamentos de ciberseguridad',
-      'classB': 'A+',
-      'classBDesc': '220-1101 y 220-1102: base de soporte de TI',
-      'classC': 'Ambos',
-      'classCDesc': 'Banco de preguntas completo, todos los exámenes',
       'onboardingEndorsements': 'Áreas de enfoque',
       'onboardingDone': 'Crear mi plan',
-      'homeGreeting': '¿Listo para aprobar Security+ o A+?',
+      'homeGreeting': '¿Listo para practicar para Security+?',
       'homeReadiness': 'Preparación',
       'homeOfBank': '{done} de {total} preguntas respondidas',
       'homeContinue': 'Continuar',
@@ -343,8 +344,8 @@ Watch for: scenarios where two answers are partially right; the exam wants the F
       'smartDiagnostic': 'Prueba diagnóstica',
       'smartDiagnosticSub': '30 preguntas mezcladas, con tiempo, sin respuestas hasta el final',
       'smartEmpty': 'Todavía no hay nada aquí. Responde algunas preguntas primero.',
-      'homePassChance': 'Probabilidad estimada de aprobar',
-      'homePassChanceNeed': 'Responde 20 preguntas para ver tu probabilidad de aprobar',
+      'homePassChance': 'Estimación de tu progreso',
+      'homePassChanceNeed': 'Responde 20 preguntas para ver la estimación',
       'homePassChanceNote': 'Se basa en tu precisión y en cuánto del banco has cubierto. Es una estimación, no una predicción.',
       'practiceStart': 'Empezar práctica',
       'practiceAll': 'Todas las preguntas',
@@ -420,7 +421,7 @@ Watch for: scenarios where two answers are partially right; the exam wants the F
       'website': 'Sitio web',
       'version': 'Versión {v}',
       'disclaimerTitle': 'Acerca de y aviso legal',
-      'disclaimerBody': 'Security+ Prep contiene preguntas de práctica escritas por RoidNet y alineadas con los objetivos públicos del examen de CompTIA (SY0-701, 220-1101, 220-1102). NO son preguntas oficiales del examen, y nadie fuera de CompTIA conoce las preguntas exactas de tu prueba.\n\nLos objetivos del examen cambian entre versiones. Confirma siempre los detalles con los objetivos oficiales de CompTIA antes de confiar en ellos.\n\nCada pregunta muestra su referencia al objetivo para que puedas verificarla.\n\nSecurity+ Prep es una app independiente. No está afiliada, patrocinada ni respaldada por CompTIA, Inc. CompTIA, Security+ y A+ son marcas registradas de CompTIA, Inc.',
+      'disclaimerBody': 'Security+ Prep contiene preguntas de práctica escritas por RoidNet y alineadas con los objetivos públicos del examen de CompTIA (SY0-801, V8). NO son preguntas oficiales del examen, y nadie fuera de CompTIA conoce las preguntas exactas de tu prueba.\n\nLos objetivos del examen cambian entre versiones. Confirma siempre los detalles con los objetivos oficiales de CompTIA antes de confiar en ellos.\n\nCada pregunta muestra su referencia al objetivo para que puedas verificarla.\n\nSecurity+ Prep es una app independiente. No está afiliada, patrocinada ni respaldada por CompTIA, Inc. CompTIA y Security+ son marcas registradas de CompTIA, Inc.',
       'disclaimerAccept': 'Entiendo',
       'ok': 'OK',
       'done': 'Listo',
@@ -430,11 +431,11 @@ Watch for: scenarios where two answers are partially right; the exam wants the F
       'back': 'Atrás',
       'continue': 'Continuar',
       'retry': 'Reintentar',
-      'welcomeTitle': 'Aprueba Security+ o A+ en tu próximo intento',
+      'welcomeTitle': 'Prepárate para el examen Security+',
       'welcomeSub': 'Práctica que sigue tu progreso, con cada respuesta explicada y con su fuente.',
       'welcomeB1': 'Preguntas originales alineadas con los objetivos públicos de CompTIA',
       'welcomeB2': 'Exámenes de práctica con tiempo y el puntaje real para aprobar',
-      'welcomeB3': 'Mira tu probabilidad de aprobar y tus temas débiles',
+      'welcomeB3': 'Mira tu progreso y tus temas débiles',
       'settingsLanguage': 'Idioma',
       'langSystem': 'Idioma del dispositivo',
       'translatedNote': 'La app y las explicaciones están traducidas. Las preguntas y las opciones siguen en inglés, como el examen real.',
@@ -480,38 +481,53 @@ Watch for: scenarios where two answers are partially right; the exam wants the F
       'examSuffix': 'examen',
       'suffixNew': 'nuevas',
       'suffixMissed': 'falladas',
-      'cat_secplus': 'Security+ SY0-701',
-      'cat_ports': 'Puertos y protocolos',
-      'cat_pbq': 'Escenarios PBQ',
+      'cat_d1': 'Conceptos generales',
+      'cat_d2': 'Amenazas y ataques',
+      'cat_d3': 'Arquitectura de seguridad',
+      'cat_d4': 'Operaciones de seguridad',
+      'cat_d5': 'Gestion de programas',
+      'guide_d1_title': '''Conceptos generales de seguridad (16%)''',
+      'guide_d1_body': '''Este dominio es la base del examen: tipos de controles de seguridad, gestion de cambios y soluciones criptograficas.
+
+Como estudiar: aprende a nombrar el tipo de control (tecnico, administrativo, operativo, fisico; preventivo, detectivo, correctivo) para cualquier ejemplo. En criptografia, sabe que prueba cada herramienta: el hashing da integridad, las firmas dan no repudio, los certificados vinculan claves con identidades.
+
+Atencion a: salting contra key stretching, simetrico contra asimetrico, y por que las aprobaciones de cambios van antes del despliegue.''',
+      'guide_d2_title': '''Amenazas, vulnerabilidades y ataques (24%)''',
+      'guide_d2_body': '''El dominio mas grande tras operaciones: actores de amenaza, vectores de ataque, indicadores de actividad maliciosa, vulnerabilidades y riesgos de IA.
+
+Como estudiar: para cada ataque, aprende una linea de 'como funciona' y una de 'como detectarlo'. Las variantes de phishing, inyecciones, ataques de credenciales y malware son memoria pura; los indicadores (beaconing, viaje imposible, DNS raro) premian reconocer patrones.
+
+Atencion a: la diferencia entre clases de vulnerabilidad (SQLi, XSS, SSRF, path traversal) y entre motivaciones de actores.''',
+      'guide_d3_title': '''Arquitectura de seguridad (19%)''',
+      'guide_d3_body': '''Seguridad del lado del diseno: modelos de arquitectura, infraestructura segura, proteccion de datos, resiliencia y recuperacion. Aqui viven casi todas las preguntas de puertos y protocolos.
+
+Como estudiar: los puertos son memoria pura - practica a diario en tandas cortas. En preguntas de diseno, pregunta que protege el escenario (confidencialidad, disponibilidad, integridad) y elige el control mas simple que lo logre.
+
+Atencion a: niveles RAID, tipos de copia y niveles de sitio (hot/warm/cold): solo difieren en coste contra velocidad de recuperacion.''',
+      'guide_d4_title': '''Operaciones de seguridad (27%)''',
+      'guide_d4_body': '''El dominio mas grande: hardening, monitorizacion, gestion de vulnerabilidades, identidad y acceso, automatizacion, respuesta a incidentes e investigaciones.
+
+Como estudiar: aprende de memoria el orden de respuesta a incidentes (preparacion, deteccion, contencion, recuperacion, lecciones aprendidas) y practica leer escenarios de logs: que salto, que significa, que hacer primero. En IAM suele ganar la respuesta de minimo privilegio.
+
+Atencion a: roles de SIEM/EDR/SOAR, manejo de evidencia (orden de volatilidad, cadena de custodia) y el orden de vulnerabilidades: identificar, priorizar, remediar, validar.''',
+      'guide_d5_title': '''Gestion de programas y supervision (14%)''',
+      'guide_d5_body': '''El lado del negocio: gobernanza, riesgo, cumplimiento, riesgo de terceros, auditorias y concienciacion.
+
+Como estudiar: sabe que hace cada documento - las politicas ponen reglas, los estandares requisitos, los procedimientos pasos. En riesgo, practica la matematica (SLE, ALE, ARO) hasta automatizarla, y aprende las respuestas al riesgo: aceptar, evitar, transferir, mitigar.
+
+Atencion a: preguntas de terceros (revisiones de proveedores, acuerdos) y conceptos de privacidad (PII contra PHI, propietario contra custodio de datos).''',
+
       'questionsEnglishNote': 'Las preguntas están en inglés, como el examen real. Las explicaciones están traducidas.',
       'settingsWhatsNew': '''Novedades''',
       'whatsNewTitle': '''Novedades''',
-      'whatsNewBody': '''Esta version amplia el banco a 600 preguntas de practica originales en las cuatro areas: Security+ SY0-701, A+ Core 1/2, puertos y protocolos y escenarios tipo PBQ.
+      'whatsNewBody': '''El banco ahora sigue los cinco dominios oficiales del examen Security+ V8: Conceptos generales de seguridad; Amenazas, vulnerabilidades y ataques; Arquitectura de seguridad; Operaciones de seguridad; y Gestion de programas y supervision.
 
-Cada pregunta incluye su explicacion y una referencia al objetivo oficial del examen con el que se alinea.
+Nuevos tipos de pregunta en practica: ordena los pasos de respuesta a incidentes y relaciona terminos con sus significados.
 
-Nuevo: una guia de estudio breve por area, en Ajustes > Guias de estudio.''',
+Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una guia de estudio por dominio en Ajustes > Guias de estudio.''',
       'settingsGuides': '''Guias de estudio''',
       'guidesTitle': '''Guias de estudio''',
       'guidesSub': '''Una orientacion breve para cada area de preguntas antes de empezar a practicar.''',
-      'guide_secplus_title': '''Security+ SY0-701''',
-      'guide_secplus_body': '''El examen SY0-701 cubre cinco dominios: conceptos generales de seguridad; amenazas, vulnerabilidades y mitigaciones; arquitectura de seguridad; operaciones de seguridad; y gestion de programas.
-
-Como estudiar: trabaja un dominio cada vez en modo Practica, lee cada explicacion - incluso en las que aciertes - y marca lo que nombre conceptos que aun no sabes definir. Cierra cada dominio con un Examen de esa categoria y busca 80% o mas dos veces seguidas.
-
-Atencion a: la diferencia entre controles de deteccion y de prevencion, los casos de uso de cifrado simetrico frente a asimetrico, y las fases de respuesta a incidentes en orden.''',
-      'guide_ports_title': '''Puertos y protocolos''',
-      'guide_ports_body': '''Las preguntas de puertos son memoria pura, lo que las convierte en los puntos mas rapidos del examen.
-
-Como estudiar: practica en sesiones cortas diarias en vez de maratones - la repeticion espaciada vence al atracon para recordar. Agrupa los puertos por familia de servicio (correo, transferencia de archivos, acceso remoto, bases de datos) para que los numeros se refuercen entre si.
-
-Atencion a: las parejas que todos confunden - 20/21 FTP, 67/68 DHCP, 161/162 SNMP, 389/636 LDAP frente a LDAPS - y los protocolos que usan UDP donde esperarias TCP, como las consultas DNS y DHCP.''',
-      'guide_pbq_title': '''Escenarios PBQ''',
-      'guide_pbq_body': '''Las preguntas de rendimiento te situan en un escenario: un incidente, un registro, una configuracion rota. Miden juicio, no memoria.
-
-Como estudiar: en cada escenario, nombra la amenaza o el fallo en voz alta antes de mirar las opciones y descarta las que arreglan el problema equivocado. Lee la explicacion incluso cuando aciertes: la cadena de razonamiento es la habilidad que entrenas.
-
-Atencion a: escenarios donde dos respuestas son parcialmente correctas; el examen pide el PRIMER o MEJOR paso, que suele ser contener, preservar evidencia o verificar, no erradicar.''',
     },
     'ar': {
       'appName': 'تحضير Security+',
@@ -524,16 +540,9 @@ Atencion a: escenarios donde dos respuestas son parcialmente correctas; el exame
       'pressBackAgain': 'اضغط رجوع مرة أخرى للخروج',
       'onboardingTitle': 'لماذا تستعد؟',
       'onboardingSubtitle': 'اختر مسار الاختبار ومجالات التركيز، وسنرتب خطة دراستك حولها.',
-      'onboardingClass': 'مسار الاختبار',
-      'classA': 'Security+',
-      'classADesc': 'SY0-701: أساسيات الأمن السيبراني',
-      'classB': 'A+',
-      'classBDesc': '220-1101 و220-1102: أساس دعم تقنية المعلومات',
-      'classC': 'كلاهما',
-      'classCDesc': 'بنك الأسئلة الكامل لكل المسارات',
       'onboardingEndorsements': 'مجالات التركيز',
       'onboardingDone': 'أنشئ خطتي',
-      'homeGreeting': 'جاهز لاجتياز Security+‎ أو A+‎؟',
+      'homeGreeting': 'جاهز للتدرب على اختبار Security+‎؟',
       'homeReadiness': 'الجاهزية',
       'homeOfBank': 'أجبت عن {done} من {total} سؤالاً',
       'homeContinue': 'متابعة',
@@ -575,8 +584,8 @@ Atencion a: escenarios donde dos respuestas son parcialmente correctas; el exame
       'smartDiagnostic': 'اختبار تشخيصي',
       'smartDiagnosticSub': '30 سؤالاً متنوعاً بوقت محدد ودون عرض الإجابات حتى النهاية',
       'smartEmpty': 'لا شيء هنا بعد. أجب عن بعض الأسئلة أولاً.',
-      'homePassChance': 'تقدير فرصة النجاح',
-      'homePassChanceNeed': 'أجب عن 20 سؤالاً لترى فرصة نجاحك',
+      'homePassChance': 'تقدير تقدمك في التدريب',
+      'homePassChanceNeed': 'أجب عن 20 سؤالاً لترى التقدير',
       'homePassChanceNote': 'يعتمد على دقتك ومقدار ما غطيته من بنك الأسئلة. تقدير وليس توقعاً.',
       'practiceStart': 'ابدأ التدريب',
       'practiceAll': 'كل الأسئلة',
@@ -652,7 +661,7 @@ Atencion a: escenarios donde dos respuestas son parcialmente correctas; el exame
       'website': 'الموقع',
       'version': 'الإصدار {v}',
       'disclaimerTitle': 'حول التطبيق وإخلاء المسؤولية',
-      'disclaimerBody': 'يحتوي هذا التطبيق على أسئلة تدريبية كتبتها RoidNet ومنسجمة مع أهداف اختبارات CompTIA العامة (SY0-701 و220-1101 و220-1102). وهي ليست أسئلة الاختبار الرسمية، ولا يعرف أحد خارج CompTIA الأسئلة الفعلية لاختبارك.\n\nتتغير أهداف الاختبار بين الإصدارات. راجع دائماً أهداف CompTIA الرسمية قبل الاعتماد على أي تفاصيل.\n\nيعرض كل سؤال مرجع الهدف الذي يقيسه لتتحقق منه بنفسك.\n\nهذا التطبيق مستقل. وهو غير تابع لشركة CompTIA, Inc. ولا ترعاه أو تعتمده. CompTIA وSecurity+‎ وA+‎ علامات تجارية لشركة CompTIA, Inc.',
+      'disclaimerBody': 'يحتوي هذا التطبيق على أسئلة تدريبية كتبتها RoidNet ومنسجمة مع أهداف اختبارات CompTIA العامة (SY0-801، V8). وهي ليست أسئلة الاختبار الرسمية، ولا يعرف أحد خارج CompTIA الأسئلة الفعلية لاختبارك.\n\nتتغير أهداف الاختبار بين الإصدارات. راجع دائماً أهداف CompTIA الرسمية قبل الاعتماد على أي تفاصيل.\n\nيعرض كل سؤال مرجع الهدف الذي يقيسه لتتحقق منه بنفسك.\n\nهذا التطبيق مستقل. وهو غير تابع لشركة CompTIA, Inc. ولا ترعاه أو تعتمده. CompTIA وSecurity+‎ علامات تجارية لشركة CompTIA, Inc.',
       'disclaimerAccept': 'فهمت',
       'ok': 'حسناً',
       'done': 'تم',
@@ -662,11 +671,11 @@ Atencion a: escenarios donde dos respuestas son parcialmente correctas; el exame
       'back': 'رجوع',
       'continue': 'متابعة',
       'retry': 'إعادة المحاولة',
-      'welcomeTitle': 'اجتز Security+‎ أو A+‎ في محاولتك القادمة',
+      'welcomeTitle': 'استعد لاختبار Security+‎',
       'welcomeSub': 'تدريب يتبع تقدمك، مع شرح لكل إجابة ومصدرها.',
       'welcomeB1': 'أسئلة أصلية متوافقة مع أهداف امتحان CompTIA العامة',
       'welcomeB2': 'اختبارات تجريبية بوقت محدد ودرجة النجاح الحقيقية',
-      'welcomeB3': 'اعرف فرصة نجاحك ومواضيعك الضعيفة',
+      'welcomeB3': 'تابع تقدمك ومواضيعك الضعيفة',
       'settingsLanguage': 'اللغة',
       'langSystem': 'لغة الجهاز',
       'translatedNote': 'التطبيق والشروح مترجمان. تبقى الأسئلة وخيارات الإجابة بالإنجليزية، مثل الاختبار الحقيقي.',
@@ -712,38 +721,53 @@ Atencion a: escenarios donde dos respuestas son parcialmente correctas; el exame
       'examSuffix': 'اختبار',
       'suffixNew': 'جديدة',
       'suffixMissed': 'خاطئة',
-      'cat_secplus': 'Security+ SY0-701',
-      'cat_ports': 'المنافذ والبروتوكولات',
-      'cat_pbq': 'سيناريوهات PBQ',
+      'cat_d1': 'المفاهيم الامنية العامة',
+      'cat_d2': 'التهديدات والهجمات',
+      'cat_d3': 'البنية الامنية',
+      'cat_d4': 'العمليات الامنية',
+      'cat_d5': 'ادارة البرامج',
+      'guide_d1_title': '''المفاهيم الامنية العامة (16%)''',
+      'guide_d1_body': '''هذا المجال اساس الامتحان: انواع الضوابط الامنية وادارة التغيير والحلول التشفيرية.
+
+طريقة الدراسة: تعلم تسمية نوع الضابط (تقني او اداري او تشغيلي او مادي؛ وقائي او كاشف او تصحيحي) لاي مثال. في التشفير، اعرف ما يثبته كل اداة: التجزئة تعطي السلامة، والتوقيعات تعطي عدم الانكار، والشهادات تربط المفاتيح بالهويات.
+
+انتبه الى: الفرق بين التمليح (salting) واطالة المفتاح، والمتماثل مقابل غير المتماثل، ولماذا تسبق موافقات التغيير النشر.''',
+      'guide_d2_title': '''التهديدات والثغرات والهجمات (24%)''',
+      'guide_d2_body': '''اكبر مجال بعد العمليات: جهات التهديد ونواقل الهجوم ومؤشرات النشاط الخبيث والثغرات ومخاطر الذكاء الاصطناعي.
+
+طريقة الدراسة: لكل هجوم احفظ سطراً عن كيفية عمله وسطراً عن كيفية اكتشافه. انواع التصيد والحقن وهجمات بيانات الاعتماد والبرمجيات الخبيثة حفظ محض؛ اما المؤشرات (النداء المتكرر، السفر المستحيل، DNS الغريب) فتكافئ تمييز الانماط.
+
+انتبه الى: الفرق بين اصناف الثغرات (SQLi وXSS وSSRF واجتياز المسار) وبين دوافع جهات التهديد.''',
+      'guide_d3_title': '''البنية الامنية (19%)''',
+      'guide_d3_body': '''الامان من جهة التصميم: نماذج البنية والبنية التحتية الامنة وحماية البيانات والمرونة والتعافي. معظم اسئلة المنافذ والبروتوكولات هنا.
+
+طريقة الدراسة: المنافذ حفظ محض، فدربها يومياً في جولات قصيرة. في اسئلة التصميم اسال ما الذي يحميه السيناريو (السرية ام التوفر ام السلامة) واختر ابسط ضابط يحققه.
+
+انتبه الى: مستويات RAID وانواع النسخ الاحتياطي ومستويات المواقع (الساخن والدافئ والبارد): تختلف فقط في الكلفة مقابل سرعة التعافي.''',
+      'guide_d4_title': '''العمليات الامنية (27%)''',
+      'guide_d4_body': '''اكبر مجال: التحصين والمراقبة وادارة الثغرات والهوية والوصول والتشغيل الالي والاستجابة للحوادث والتحقيقات.
+
+طريقة الدراسة: احفظ ترتيب الاستجابة للحوادث عن ظهر قلب (التحضير ثم الكشف ثم الاحتواء ثم التعافي ثم الدروس المستفادة) وتدرب على قراءة سيناريوهات السجلات: ما الذي انطلق وماذا يعني وما اول خطوة. في اسئلة الهوية تفوز غالباً اجابة الامتياز الادنى.
+
+انتبه الى: ادوار SIEM وEDR وSOAR، والتعامل مع الادلة (ترتيب التطاير وسلسلة الحفظ)، وترتيب معالجة الثغرات: تحديد ثم اولوية ثم معالجة ثم تحقق.''',
+      'guide_d5_title': '''ادارة البرامج والاشراف (14%)''',
+      'guide_d5_body': '''جانب الاعمال: الحوكمة والمخاطر والامتثال ومخاطر الاطراف الثالثة والتدقيق والتوعية الامنية.
+
+طريقة الدراسة: اعرف وظيفة كل وثيقة: السياسات تضع القواعد والمعايير تضع المتطلبات والاجراءات تضع الخطوات. في المخاطر، تدرب على الحساب (SLE وALE وARO) حتى يصبح الياً، واحفظ الاستجابات للمخاطر: القبول والتجنب والنقل والتخفيف.
+
+انتبه الى: اسئلة الاطراف الثالثة (مراجعات الموردين والاتفاقيات) ومفاهيم الخصوصية (PII مقابل PHI ومالك البيانات مقابل امينها).''',
+
       'questionsEnglishNote': 'الأسئلة بالإنجليزية، مثل الاختبار الحقيقي. الشروح مترجمة.',
       'settingsWhatsNew': '''ما الجديد''',
       'whatsNewTitle': '''ما الجديد''',
-      'whatsNewBody': '''يوسع هذا الاصدار بنك الاسئلة الى 600 سؤال تدريبي اصلي عبر المجالات الاربعة: Security+ SY0-701 و A+ Core 1/2 والمنافذ والبروتوكولات وسيناريوهات PBQ.
+      'whatsNewBody': '''اصبح بنك الاسئلة منظماً بحسب المجالات الخمسة الرسمية لامتحان Security+ V8: المفاهيم الامنية العامة؛ التهديدات والثغرات والهجمات؛ البنية الامنية؛ العمليات الامنية؛ وادارة البرامج والاشراف.
 
-كل سؤال يحمل شرحه الخاص ومرجعا الى هدف الامتحان الرسمي الذي يتوافق معه.
+انواع جديدة من الاسئلة في التدريب: رتب خطوات الاستجابة للحوادث، وطابق المصطلحات مع معانيها.
 
-جديد: دليل دراسة قصير لكل مجال، تجده في الاعدادات ثم ادلة الدراسة.''',
+كل سؤال ما زال يحمل شرحه ومرجعه المصدري. تجد دليل دراسة قصيراً لكل مجال في الاعدادات ضمن ادلة الدراسة.''',
       'settingsGuides': '''ادلة الدراسة''',
       'guidesTitle': '''ادلة الدراسة''',
       'guidesSub': '''توجيه قصير لكل مجال من مجالات الاسئلة قبل بدء التدريب.''',
-      'guide_secplus_title': '''Security+ SY0-701''',
-      'guide_secplus_body': '''يغطي امتحان SY0-701 خمسة مجالات: المفاهيم الامنية العامة؛ التهديدات والثغرات والتخفيفات؛ البنية الامنية؛ العمليات الامنية؛ وادارة البرامج.
-
-طريقة الدراسة: اعمل على مجال واحد في كل مرة في وضع التدريب، واقرأ كل شرح حتى في الاسئلة التي تجيب عنها صحيحا، واحفظ ما يذكر مفاهيم لا تستطيع تعريفها بعد. اختم كل مجال بجولة امتحان لتلك الفئة واستهدف 80% او اكثر مرتين متتاليتين.
-
-انتبه الى: الفرق بين ضوابط الكشف وضوابط المنع، وحالات استخدام التشفير المتماثل مقابل غير المتماثل، ومراحل الاستجابة للحوادث بالترتيب.''',
-      'guide_ports_title': '''المنافذ والبروتوكولات''',
-      'guide_ports_body': '''اسئلة المنافذ عمل حفظ محض، ما يجعلها اسرع نقاط الامتحان.
-
-طريقة الدراسة: تدرب في جلسات يومية قصيرة بدل جلسات ماراتونية؛ فالتكرار المتباعد يتفوق على الحشو في الاستذكار. جمّع المنافذ حسب عائلة الخدمة (البريد، نقل الملفات، الوصول عن بعد، قواعد البيانات) لتتعزز الارقام بعضها ببعض.
-
-انتبه الى: الازواج التي يخلط بينها الجميع مثل 20/21 لـ FTP و 67/68 لـ DHCP و 161/162 لـ SNMP و 389/636 لـ LDAP مقابل LDAPS، والبروتوكولات التي تستخدم UDP حيث تتوقع TCP مثل استعلامات DNS و DHCP.''',
-      'guide_pbq_title': '''سيناريوهات PBQ''',
-      'guide_pbq_body': '''تضعك اسئلة الاداء في سيناريو: حادث، مقتطف سجل، اعداد معطل. فهي تقيس الحكم لا الحفظ.
-
-طريقة الدراسة: في كل سيناريو سمِّ التهديد او العطل بصوت عال قبل النظر الى الخيارات، ثم استبعد الاجابات التي تعالج المشكلة الخطا. اقرأ الشرح حتى عندما تجيب صحيحا؛ فسلسلة الاستدلال هي المهارة التي تتدرب عليها.
-
-انتبه الى: سيناريوهات يكون فيها جوابان صحيحين جزئيا؛ الامتحان يريد الخطوة الاولى او الافضل، وهي غالبا الاحتواء او حفظ الادلة او التحقق، لا الاستئصال.''',
     },
   };
 }

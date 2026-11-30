@@ -19,18 +19,17 @@ class OnboardingPage extends ConsumerStatefulWidget {
 
 class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   int _step = 0;
-  String _klass = 'A';
+  final String _klass = 'A';
   final Set<String> _endorsements = {};
   String _window = 'month';
   int _goal = AppConfig.defaultDailyGoal;
 
   static const _options = <String, String>{
-    'threats': 'Threats & vulnerabilities',
-    'architecture': 'Security architecture',
-    'operations': 'Security operations',
-    'governance': 'Governance & risk',
-    'hardware': 'A+ hardware & OS',
-    'networking': 'Networking & ports',
+    'd1': 'General concepts',
+    'd2': 'Threats & attacks',
+    'd3': 'Architecture',
+    'd4': 'Operations',
+    'd5': 'Program management',
   };
 
   static const _steps = 4;
@@ -155,29 +154,6 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         const SizedBox(height: 8),
         Text(context.tr('onboardingSubtitle'),
             style: theme.textTheme.bodyMedium),
-        const SizedBox(height: 20),
-        Text(context.tr('onboardingClass'), style: theme.textTheme.titleMedium),
-        const SizedBox(height: 8),
-        RadioGroup<String>(
-          groupValue: _klass,
-          onChanged: (v) => setState(() => _klass = v ?? 'A'),
-          child: Column(
-            children: [
-              for (final (code, title, desc) in [
-                ('A', context.tr('classA'), context.tr('classADesc')),
-                ('B', context.tr('classB'), context.tr('classBDesc')),
-                ('C', context.tr('classC'), context.tr('classCDesc')),
-              ])
-                Card(
-                  child: RadioListTile<String>(
-                    value: code,
-                    title: Text(title),
-                    subtitle: Text(desc),
-                  ),
-                ),
-            ],
-          ),
-        ),
         const SizedBox(height: 20),
         Text(context.tr('onboardingEndorsements'),
             style: theme.textTheme.titleMedium),

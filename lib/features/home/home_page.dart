@@ -18,6 +18,11 @@ class HomePage extends ConsumerWidget {
 
   static const Map<String, IconData> _icons = {
     'school': Icons.school,
+    'shield': Icons.shield_outlined,
+    'bug_report': Icons.bug_report_outlined,
+    'architecture': Icons.account_tree_outlined,
+    'settings_suggest': Icons.settings_suggest_outlined,
+    'policy': Icons.policy_outlined,
     'air': Icons.air,
     'link': Icons.link,
     'checklist': Icons.checklist,

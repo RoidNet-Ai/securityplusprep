@@ -1,0 +1,1069 @@
+{
+ "category": "d1",
+ "questions": [
+  {
+   "id": "sp-001",
+   "q": "A company wants to ensure that a stolen laptop's data cannot be read even if the drive is removed and attached to another machine. Which control best meets this goal?",
+   "choices": [
+    "Full disk encryption with a TPM-bound key",
+    "NTFS file permissions",
+    "A BIOS boot password",
+    "A strong BIOS boot password and cable lock"
+   ],
+   "answer": 0,
+   "explanation": "Full disk encryption (FDE) with a TPM-bound key protects data at rest even when the drive is moved to another system. File permissions and boot passwords are bypassed once the drive is read externally.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (data protection)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-004",
+   "q": "Which symmetric algorithm is currently recommended for new deployments and is used by default in TLS 1.3 cipher suites?",
+   "choices": [
+    "DES",
+    "AES",
+    "RC4",
+    "3DES"
+   ],
+   "answer": 1,
+   "explanation": "AES is the modern standard symmetric cipher. DES, 3DES and RC4 are deprecated because of small keys or known weaknesses.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (cryptographic algorithms)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-009",
+   "q": "In the CIA triad, which property does a hashing control like SHA-256 primarily support?",
+   "choices": [
+    "Confidentiality",
+    "Non-repudiation",
+    "Integrity",
+    "Availability"
+   ],
+   "answer": 2,
+   "explanation": "Hashing detects changes to data, which supports integrity. Confidentiality needs encryption; non-repudiation additionally needs a private-key signature.",
+   "source": "CompTIA Security+ SY0-701 objective 1.2 (security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-012",
+   "q": "Which control category does a security awareness training program belong to?",
+   "choices": [
+    "Technical (logical) access control",
+    "Physical",
+    "Technical",
+    "Administrative (managerial)"
+   ],
+   "answer": 3,
+   "explanation": "Training is an administrative control: it directs people's behavior. Firewalls are technical, fences are physical, and a compensating control substitutes for a primary one.",
+   "source": "CompTIA Security+ SY0-701 objective 1.1 (control categories)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-017",
+   "q": "A certificate's private key is suspected stolen. What should the CA do so clients stop trusting it before expiry?",
+   "choices": [
+    "Move it to a new SAN entry",
+    "Reissue the certificate with a longer validity period",
+    "Lower the key length",
+    "Add it to the CRL or serve it via OCSP as revoked"
+   ],
+   "answer": 3,
+   "explanation": "Revocation through the certificate revocation list (CRL) or OCSP tells clients the certificate is no longer trustworthy before its expiry date.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (PKI and revocation)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-027",
+   "q": "Which physical security control is a small lobby that requires one door to close and authenticate before the second opens?",
+   "choices": [
+    "Air gap",
+    "Bollard",
+    "Access control vestibule (mantrap)",
+    "A CCTV-monitored parking barrier gate"
+   ],
+   "answer": 2,
+   "explanation": "A mantrap (access control vestibule) uses two interlocked doors to control entry one person at a time and stop tailgating.",
+   "source": "CompTIA Security+ SY0-701 objective 1.1 (physical controls)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-028",
+   "q": "What is the main purpose of salting a password before hashing?",
+   "choices": [
+    "Encrypt the password",
+    "Ensure identical passwords produce different hashes and defeat precomputed tables",
+    "Speed up verification",
+    "Make the hash output longer so brute-force attacks take more memory and time on the attacker's hardware"
+   ],
+   "answer": 1,
+   "explanation": "A unique random salt per password defeats rainbow tables and forces attackers to crack each hash individually.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (salting and key stretching)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-031",
+   "q": "In PKI, what does the certificate authority (CA) do?",
+   "choices": [
+    "Assigns IP addresses",
+    "Verifies website content is free of malware before signing anything for customers",
+    "Stores user passwords",
+    "Issues and signs digital certificates that bind public keys to identities"
+   ],
+   "answer": 3,
+   "explanation": "The CA vouches for identity by signing certificates that bind a public key to a subject, forming the trust anchor of PKI.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (PKI trust model)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-047",
+   "q": "What does the principle of non-repudiation primarily provide?",
+   "choices": [
+    "Redundancy across sites",
+    "Proof of origin and integrity that a sender cannot later deny",
+    "Anonymous communication",
+    "Encryption of messages so only the intended recipient can read them"
+   ],
+   "answer": 1,
+   "explanation": "Non-repudiation, typically via digital signatures, binds an action to a signer with integrity evidence so it cannot be credibly denied.",
+   "source": "CompTIA Security+ SY0-701 objective 1.2 (security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-048",
+   "q": "Which algorithm is a modern asymmetric signature scheme based on elliptic curves?",
+   "choices": [
+    "AES-256-GCM",
+    "MD5",
+    "DES",
+    "ECDSA"
+   ],
+   "answer": 3,
+   "explanation": "ECDSA is the elliptic-curve digital signature algorithm. MD5 is a broken hash; RC4 and DES are obsolete symmetric ciphers.",
+   "source": "NIST FIPS 186-5; SY0-701 objective 1.4 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-050",
+   "q": "Which control type is a security awareness training program?",
+   "choices": [
+    "Technical control",
+    "Technical (logical) preventive control",
+    "Administrative (managerial) control",
+    "Physical control"
+   ],
+   "answer": 2,
+   "explanation": "Policies, procedures and training are administrative controls. Firewalls are technical; locks and guards are physical.",
+   "source": "CompTIA Security+ SY0-701 objective 1.1 (control categories)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-051",
+   "q": "What is the main purpose of salting passwords before hashing?",
+   "choices": [
+    "Speed up brute force",
+    "Make identical passwords produce different hashes and defeat rainbow tables",
+    "Compress the database",
+    "Make the hash output longer so precomputed lookup tables need more disk space"
+   ],
+   "answer": 1,
+   "explanation": "A per-password random salt makes precomputed rainbow tables useless and gives identical passwords distinct hashes. Hashing stays one-way.",
+   "source": "OWASP password storage cheat sheet; SY0-701 objective 1.4",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-053",
+   "q": "In PKI, what does a certificate revocation list (CRL) contain?",
+   "choices": [
+    "Public keys of all certificates currently in force in the domain",
+    "Serial numbers of certificates revoked before expiry",
+    "All expired passwords",
+    "Encrypted private keys"
+   ],
+   "answer": 1,
+   "explanation": "A CA publishes the CRL with serials of certificates revoked early so relying parties can reject them.",
+   "source": "RFC 5280; SY0-701 objective 1.4 (PKI)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-073",
+   "q": "What does 'non-repudiation' provide?",
+   "choices": [
+    "Deniability for senders",
+    "Proof of origin and delivery that a party cannot credibly deny",
+    "Faster encryption",
+    "Anonymous communication"
+   ],
+   "answer": 1,
+   "explanation": "Digital signatures and logging give non-repudiation: evidence tying an action to an identity that cannot later be denied.",
+   "source": "CompTIA SY0-701 objective 1.4",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-081",
+   "q": "Hashing a password before storing it primarily protects...",
+   "choices": [
+    "Confidentiality of the stored credential, because the original password cannot be reversed from the digest",
+    "Integrity of the password database, by detecting any unauthorised modification of the stored file contents by an attacker",
+    "Availability of the authentication service, by speeding up the login process",
+    "Authenticity of the user, by proving they possess a hardware token"
+   ],
+   "answer": 0,
+   "explanation": "Hashing is one-way: the database holds digests, not passwords, so a breach does not expose the originals directly. Salting and slow algorithms (bcrypt, Argon2) resist cracking.",
+   "source": "CompTIA Security+ SY0-701 objectives - cryptography",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-082",
+   "q": "Adding a unique random 'salt' to each password before hashing defeats...",
+   "choices": [
+    "Rainbow table attacks, because precomputed digests no longer match the salted hashes",
+    "Brute-force login attempts made directly against the online authentication service exposed to the internet",
+    "Phishing attacks that trick users into revealing their passwords",
+    "Replay attacks that capture and resend authentication traffic"
+   ],
+   "answer": 0,
+   "explanation": "A salt makes every digest unique even for identical passwords, so precomputed rainbow tables become useless; each hash must be cracked individually.",
+   "source": "CompTIA Security+ SY0-701 objectives - cryptography",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-091",
+   "q": "A hardware security module (HSM) provides...",
+   "choices": [
+    "Tamper-resistant hardware for generating, storing and using cryptographic keys securely",
+    "A software library that speeds up hashing operations on the server",
+    "A software library that speeds up hashing and signing operations on the server by caching results",
+    "A backup device that stores copies of certificates on removable media"
+   ],
+   "answer": 0,
+   "explanation": "HSMs keep private keys inside tamper-resistant hardware and perform signing/decryption internally, so keys never leave the device - used by CAs, payment systems and PKI.",
+   "source": "CompTIA Security+ SY0-701 objectives - cryptography",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-095",
+   "q": "Defense in depth means...",
+   "choices": [
+    "Layering multiple independent controls so a single failure does not compromise the whole system",
+    "Concentrating the entire security budget on the strongest possible perimeter firewall appliance available",
+    "Rotating encryption keys frequently to limit the value of stolen keys",
+    "Hiding system details so attackers cannot plan their intrusion"
+   ],
+   "answer": 0,
+   "explanation": "Layered controls (firewall, segmentation, EDR, MFA, patching, training) mean an attacker who defeats one layer meets another; no single control is trusted alone.",
+   "source": "CompTIA Security+ SY0-701 objectives - security architecture",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-096",
+   "q": "Which statement correctly distinguishes symmetric from asymmetric encryption?",
+   "choices": [
+    "Symmetric uses one shared key and is fast for bulk data; asymmetric uses a key pair and solves key distribution",
+    "Symmetric uses a public and private key pair for each session; asymmetric reuses one shared key for both directions of traffic",
+    "Asymmetric is always faster, so it is used to encrypt large files and disks",
+    "Symmetric cannot be used over the internet, while asymmetric cannot be used offline"
+   ],
+   "answer": 0,
+   "explanation": "AES (symmetric) encrypts bulk data efficiently but needs a shared key; RSA/ECC (asymmetric) enable secure exchange and signatures at higher cost, so real systems hybridise both.",
+   "source": "CompTIA Security+ SY0-701 objectives - cryptography",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-103",
+   "q": "What is the primary difference between symmetric and asymmetric encryption?",
+   "choices": [
+    "Symmetric encryption uses one shared key for both operations, while asymmetric uses a public and private key pair",
+    "Symmetric encryption works only on data at rest, while asymmetric encryption works only on data in transit over networks",
+    "Symmetric encryption is always slower than asymmetric encryption because of its longer key schedules",
+    "Symmetric encryption provides non-repudiation, while asymmetric encryption provides only confidentiality"
+   ],
+   "answer": 0,
+   "explanation": "One shared secret key vs. a mathematically linked public/private pair is the defining distinction.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-108",
+   "q": "What is the purpose of salting passwords before hashing them?",
+   "choices": [
+    "It makes each hash unique even for identical passwords, defeating precomputed rainbow table attacks",
+    "It encrypts the hash so that attackers stealing the database cannot read any of the stored values",
+    "It slows down the hashing function so that online brute-force login attempts become impractical to run",
+    "It pads short passwords to a minimum length so that the hash output meets compliance requirements"
+   ],
+   "answer": 0,
+   "explanation": "A unique random salt per password forces attackers to crack each hash individually instead of using precomputed tables.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-116",
+   "q": "What is the function of a certificate authority (CA) in PKI?",
+   "choices": [
+    "It issues and digitally signs certificates that bind a public key to a verified identity, forming trust",
+    "It stores every user's private key in escrow so that encrypted data can be recovered after key loss",
+    "It generates the symmetric session keys that two parties use for the bulk of their encrypted traffic each session",
+    "It revokes expired domain names so that attackers cannot register them for phishing infrastructure"
+   ],
+   "answer": 0,
+   "explanation": "The CA's signature on a certificate lets relying parties trust that a public key belongs to the named entity.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-121",
+   "q": "What is the key property of a blockchain that supports its use for integrity verification?",
+   "choices": [
+    "Appending records requires consensus and cryptographic linking, so altering history is detectable and infeasible",
+    "Each block is encrypted with a fresh symmetric key, so reading any historical record is impossible for attackers",
+    "Its peer-to-peer structure removes any central point of failure, so the ledger stays available under any attack",
+    "Its smart contracts automatically enforce compliance rules without any human administrator being involved"
+   ],
+   "answer": 0,
+   "explanation": "Cryptographic linking of blocks plus distributed consensus makes tampering with past records evident and impractical.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-126",
+   "q": "Which cryptographic concept assures a recipient that a message was not altered in transit?",
+   "choices": [
+    "Integrity, typically provided by a hash or HMAC computed over the message and verified on receipt",
+    "Confidentiality, typically provided by encrypting the message with the recipient's public key material",
+    "Non-repudiation, typically provided by a digital signature that only the claimed sender could produce",
+    "Obfuscation, typically provided by encoding the message so its structure is not obvious to an observer"
+   ],
+   "answer": 0,
+   "explanation": "Integrity mechanisms (hashes, HMACs, signatures) let the receiver detect any modification of the message.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-129",
+   "q": "What does the 'C' in the CIA triad stand for, and what does it mean?",
+   "choices": [
+    "Confidentiality - only authorized parties can access the information, enforced by encryption and access control",
+    "Consistency - all copies of the data remain identical across every system that stores or processes it",
+    "Control - administrators can always override user actions on any system when a security event occurs",
+    "Compliance - all handling of the information follows the laws and the regulations that apply to the business units"
+   ],
+   "answer": 0,
+   "explanation": "CIA = Confidentiality, Integrity, Availability. Confidentiality keeps data limited to authorized viewers.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-134",
+   "q": "Which key management practice best protects encrypted backups stored off-site?",
+   "choices": [
+    "Storing the decryption keys separately from the backup media, under split control with documented access",
+    "Storing a copy of the decryption key taped to the backup drive so it can always be found when needed",
+    "Using the same encryption key for every backup so that key rotation can never strand older archives",
+    "Letting the backup software vendor hold the keys in escrow so recovery support is always only one call away"
+   ],
+   "answer": 0,
+   "explanation": "Keys stored with the data protect nothing; separation, dual control and access logging keep off-site backups safe.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-136",
+   "q": "Which mechanism allows a browser to verify that a web server's certificate chains to a trusted root?",
+   "choices": [
+    "The browser validates each signature up the chain to a root CA present in its trusted certificate store",
+    "The browser asks its own vendor's servers in real time whether the presented certificate is considered safe",
+    "The browser compares the certificate's fingerprint against a value published in the site's DNS records only",
+    "The browser checks that the certificate was issued within the last twelve months and rejects older ones"
+   ],
+   "answer": 0,
+   "explanation": "Chain building ends at a self-signed root in the trust store; each link's signature must verify with the issuer's key.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-139",
+   "q": "What does perfect forward secrecy (PFS) provide in TLS?",
+   "choices": [
+    "Session keys derived ephemerally, so stealing the server's long-term private key cannot decrypt past sessions",
+    "Certificates that expire daily, so a stolen certificate is useless to an attacker after only twenty-four hours",
+    "Automatic renegotiation of the cipher suite every few minutes, so captured traffic uses many different keys",
+    "A requirement that both client and server present certificates, so impersonation of either side fails"
+   ],
+   "answer": 0,
+   "explanation": "PFS uses ephemeral Diffie-Hellman (ECDHE) so each session's keys are independent of the server's private key.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-140",
+   "q": "Which physical control BEST detects unauthorized entry into a data center after hours?",
+   "choices": [
+    "Intrusion detection with door contacts and motion sensors tied to an alarm and camera verification workflow",
+    "A sign-in sheet at the front desk where all visitors write their name, company and time of entry and exit",
+    "A taller perimeter fence with anti-climb mesh and warning signage placed at regular intervals around the site",
+    "An access badge system that logs every successful badge swipe at each door throughout the entire facility"
+   ],
+   "answer": 0,
+   "explanation": "Detection needs sensors that raise alerts when nobody should be present; logs and fences deter or record but do not alert.",
+   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-150",
+   "q": "Why are organizations beginning to plan migrations to post-quantum cryptography?",
+   "choices": [
+    "Quantum computers already broke AES-256 in practice",
+    "Symmetric ciphers will stop working entirely within two years",
+    "Quantum key distribution is now mandated for all TLS endpoints",
+    "Future large quantum computers could break RSA and elliptic-curve cryptography"
+   ],
+   "answer": 3,
+   "explanation": "Shor's algorithm on a cryptographically relevant quantum computer would break RSA and ECC; symmetric algorithms only need larger keys (Grover). 'Harvest now, decrypt later' makes early migration urgent.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (cryptographic algorithms)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-151",
+   "q": "Which technique makes offline cracking of stolen password hashes expensive by running the hash function through many thousands of iterations?",
+   "choices": [
+    "Salting",
+    "Key stretching",
+    "Perfect forward secrecy",
+    "Certificate stapling"
+   ],
+   "answer": 1,
+   "explanation": "Key stretching (bcrypt, PBKDF2, Argon2) deliberately slows each guess. Salting defeats rainbow tables but does not slow single-password guessing; the two controls are complementary.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (hashing, salting, key stretching)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-152",
+   "q": "Which certificate type secures both example.com and *.example.com with one certificate?",
+   "choices": [
+    "A self-signed root certificate",
+    "A code-signing certificate",
+    "A subject alternative name (SAN) certificate combined with wildcard",
+    "An extended validation certificate"
+   ],
+   "answer": 2,
+   "explanation": "A wildcard SAN entry covers one level of subdomains, and SAN certificates can mix the apex name with the wildcard in a single certificate. Self-signed and EV describe trust/validation, not name coverage.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (certificate types: wildcard, SAN)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-153",
+   "q": "What problem does OCSP stapling solve in TLS certificate validation?",
+   "choices": [
+    "It lets the server attach a time-stamped CA-signed revocation status, sparing clients a live OCSP lookup",
+    "It prevents certificate authorities from ever revoking a compromised intermediate",
+    "It pins the server's public key inside the browser permanently",
+    "It encrypts the OCSP responder's database at rest"
+   ],
+   "answer": 0,
+   "explanation": "With stapling the server periodically fetches a signed OCSP response and delivers it in the handshake, improving privacy and removing the latency and failure modes of client-side OCSP checks.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (CRL, OCSP, stapling)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-174",
+   "q": "Which two standards provide end-to-end email message encryption?",
+   "choices": [
+    "SMTP and POP3",
+    "S/MIME and OpenPGP",
+    "TLS and SSH",
+    "DKIM and SPF"
+   ],
+   "answer": 1,
+   "explanation": "S/MIME and OpenPGP encrypt email content end to end; TLS only protects the transport between servers.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-175",
+   "q": "What does homomorphic encryption allow?",
+   "choices": [
+    "Faster hashing",
+    "Computation on encrypted data without decrypting it first",
+    "Quantum-proof key exchange",
+    "Compression of ciphertext"
+   ],
+   "answer": 1,
+   "explanation": "Homomorphic encryption permits processing (e.g., sums) directly on ciphertext, keeping data encrypted in use.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sp-178",
+   "q": "What is the purpose of a formal change management process?",
+   "choices": [
+    "To slow down all work",
+    "To ensure changes are reviewed, approved, tested and can be rolled back",
+    "To assign blame after outages",
+    "To track staff hours"
+   ],
+   "answer": 1,
+   "explanation": "Change management requires documented approval, testing and rollback plans so changes do not introduce outages or vulnerabilities.",
+   "source": "CompTIA Security+ SY0-701 objective 5.5",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "pb-018",
+   "q": "Scenario: you must choose between storing passwords with SHA-256 + salt or bcrypt(cost 12). Which and why?",
+   "choices": [
+    "SHA-256 with a single global salt, since a stronger hash always beats a slow one",
+    "Either: a salt makes them equal",
+    "bcrypt: it is deliberately slow with tunable cost, resisting offline cracking",
+    "SHA-256: faster verification"
+   ],
+   "answer": 2,
+   "explanation": "Fast hashes let attackers test billions of guesses per second on a leaked database. bcrypt/scrypt/Argon2/PBKDF2 are memory- or time-hard and tunable.",
+   "source": "CompTIA Security+ SY0-701 objective 1.4 (password hashing)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "pb-027",
+   "q": "Scenario: an auditor asks for proof that firewall rule changes are reviewed and approved before deployment. Which process artifact best provides this?",
+   "choices": [
+    "The DHCP lease table",
+    "The firewall vendor's configuration backup archives",
+    "Change management tickets with recorded approvals",
+    "A list of admin passwords"
+   ],
+   "answer": 2,
+   "explanation": "Change management records show who requested, approved and implemented each rule change, which is exactly the audit trail requested.",
+   "source": "CompTIA Security+ SY0-701 objective 5.1/5.5 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "pb-112",
+   "q": "A firewall admin adds a temporary 'any-any' rule to fix an outage. Six months later it is still there. What process failed?",
+   "choices": [
+    "Change management: temporary rules need expiry, review and removal",
+    "Nothing failed",
+    "The rule needs a better name",
+    "The firewall needs more RAM"
+   ],
+   "answer": 0,
+   "explanation": "Unreviewed temporary rules become permanent holes; change management must track expiry and removal.",
+   "source": "CompTIA Security+ SY0-701 objective 5.5",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "pb-113",
+   "q": "The server room door is regularly found propped open during hot days. Which risk does this primarily create?",
+   "choices": [
+    "Higher cooling costs only",
+    "Unauthorized physical access and tailgating into critical infrastructure",
+    "Slower network speeds",
+    "Static electricity"
+   ],
+   "answer": 1,
+   "explanation": "Physical access bypasses most logical controls; door props defeat access control entirely.",
+   "source": "CompTIA Security+ SY0-701 objective 3.4",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "sq-103",
+   "type": "sequence",
+   "q": "The V8 objectives list a change management flow that keeps environments secure. Put it in order.",
+   "choices": [
+    "Planning",
+    "Testing",
+    "Approvals",
+    "Documentation"
+   ],
+   "explanation": "Under General Security Concepts, change management is listed as planning, testing, approvals and documentation.",
+   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-103",
+   "type": "match",
+   "q": "Match each cryptographic solution to what it provides.",
+   "pairs": [
+    [
+     "Encryption",
+     "Only key holders can read the data"
+    ],
+    [
+     "Hashing",
+     "A one-way fingerprint of the data"
+    ],
+    [
+     "Digital signature",
+     "Proof of who signed and that content is unchanged"
+    ],
+    [
+     "Certificate",
+     "Binds a public key to an identity"
+    ]
+   ],
+   "explanation": "The V8 General Security Concepts domain lists encryption, certificates, hashing, digital signatures and key management as cryptographic solutions.",
+   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "dom": "d1"
+  },
+  {
+   "id": "df-116",
+   "q": "Full-disk encryption on endpoints protects against which threat?",
+   "choices": [
+    "SQL injection",
+    "Denial of service in every single case without any exception or tuning",
+    "Data exposure when a device is lost or stolen",
+    "Phishing emails"
+   ],
+   "answer": 2,
+   "explanation": "Encryption at rest keeps data unreadable without the key when the device is lost.",
+   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): data protection",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-134",
+   "q": "How many possible keys exist in a 4-bit keyspace?",
+   "choices": [
+    "2^2",
+    "2^4",
+    "4^2",
+    "2 x 4"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 4 bits give 2 raised to the power 4.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-135",
+   "q": "How many possible keys exist in a 8-bit keyspace?",
+   "choices": [
+    "2^4",
+    "2^8",
+    "2 x 8",
+    "8^2"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 8 bits give 2 raised to the power 8.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-136",
+   "q": "How many possible keys exist in a 10-bit keyspace?",
+   "choices": [
+    "2^5",
+    "2 x 10",
+    "2^10",
+    "10^2"
+   ],
+   "answer": 2,
+   "explanation": "Each added bit doubles the possibilities, so 10 bits give 2 raised to the power 10.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-137",
+   "q": "How many possible keys exist in a 16-bit keyspace?",
+   "choices": [
+    "2 x 16",
+    "2^16",
+    "2^8",
+    "16^2"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 16 bits give 2 raised to the power 16.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-138",
+   "q": "How many possible keys exist in a 20-bit keyspace?",
+   "choices": [
+    "20^2",
+    "2 x 20",
+    "2^10",
+    "2^20"
+   ],
+   "answer": 3,
+   "explanation": "Each added bit doubles the possibilities, so 20 bits give 2 raised to the power 20.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-139",
+   "q": "How many possible keys exist in a 24-bit keyspace?",
+   "choices": [
+    "2 x 24",
+    "2^24",
+    "24^2",
+    "2^12"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 24 bits give 2 raised to the power 24.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-140",
+   "q": "How many possible keys exist in a 32-bit keyspace?",
+   "choices": [
+    "2 x 32",
+    "2^32",
+    "2^16",
+    "32^2"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 32 bits give 2 raised to the power 32.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-141",
+   "q": "How many possible keys exist in a 40-bit keyspace?",
+   "choices": [
+    "40^2",
+    "2^40",
+    "2 x 40",
+    "2^20"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 40 bits give 2 raised to the power 40.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-142",
+   "q": "How many possible keys exist in a 56-bit keyspace?",
+   "choices": [
+    "2^56",
+    "2 x 56",
+    "56^2",
+    "2^28"
+   ],
+   "answer": 0,
+   "explanation": "Each added bit doubles the possibilities, so 56 bits give 2 raised to the power 56.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-143",
+   "q": "How many possible keys exist in a 64-bit keyspace?",
+   "choices": [
+    "2^32",
+    "2^64",
+    "64^2",
+    "2 x 64"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 64 bits give 2 raised to the power 64.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-144",
+   "q": "How many possible keys exist in a 128-bit keyspace?",
+   "choices": [
+    "2^64",
+    "2^128",
+    "2 x 128",
+    "128^2"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the possibilities, so 128 bits give 2 raised to the power 128.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-145",
+   "q": "If a key is lengthened by 1 bit, the number of possible keys changes by what factor?",
+   "choices": [
+    "8 times",
+    "2 times",
+    "4 times",
+    "1.5 times"
+   ],
+   "answer": 1,
+   "explanation": "Each added bit doubles the keyspace.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-146",
+   "q": "How many possible passwords exist with 8 characters drawn from 26 options (lowercase letters)?",
+   "choices": [
+    "26 x 8 (208)",
+    "26^8 (208,827,064,576)",
+    "8^26 (302,231,454,903,657,293,676,544)",
+    "26^7 (8,031,810,176)"
+   ],
+   "answer": 1,
+   "explanation": "Combinations = options raised to the length: 26^8 = 208,827,064,576.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-147",
+   "q": "How many possible passwords exist with 8 characters drawn from 10 options (digits)?",
+   "choices": [
+    "10^7 (10,000,000)",
+    "10 x 8 (80)",
+    "8^10 (1,073,741,824)",
+    "10^8 (100,000,000)"
+   ],
+   "answer": 3,
+   "explanation": "Combinations = options raised to the length: 10^8 = 100,000,000.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-148",
+   "q": "How many possible passwords exist with 6 characters drawn from 10 options (digits)?",
+   "choices": [
+    "10^6 (1,000,000)",
+    "10^5 (100,000)",
+    "6^10 (60,466,176)",
+    "10 x 6 (60)"
+   ],
+   "answer": 0,
+   "explanation": "Combinations = options raised to the length: 10^6 = 1,000,000.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-149",
+   "q": "How many possible passwords exist with 4 characters drawn from 10 options (digits)?",
+   "choices": [
+    "10^3 (1,000)",
+    "10^4 (10,000)",
+    "10 x 4 (40)",
+    "4^10 (1,048,576)"
+   ],
+   "answer": 1,
+   "explanation": "Combinations = options raised to the length: 10^4 = 10,000.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-150",
+   "q": "How many possible passwords exist with 5 characters drawn from 26 options (lowercase letters)?",
+   "choices": [
+    "26^4 (456,976)",
+    "26^5 (11,881,376)",
+    "26 x 5 (130)",
+    "5^26 (1,490,116,119,384,765,625)"
+   ],
+   "answer": 1,
+   "explanation": "Combinations = options raised to the length: 26^5 = 11,881,376.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-151",
+   "q": "How many possible passwords exist with 6 characters drawn from 26 options (lowercase letters)?",
+   "choices": [
+    "26^5 (11,881,376)",
+    "26 x 6 (156)",
+    "6^26 (170,581,728,179,578,208,256)",
+    "26^6 (308,915,776)"
+   ],
+   "answer": 3,
+   "explanation": "Combinations = options raised to the length: 26^6 = 308,915,776.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-152",
+   "q": "How many possible passwords exist with 8 characters drawn from 52 options (upper and lowercase letters)?",
+   "choices": [
+    "52^8 (53,459,728,531,456)",
+    "8^52 (91,343,852,333,181,432,387,730,302,044,767,688,728,495,783,936)",
+    "52 x 8 (416)",
+    "52^7 (1,028,071,702,528)"
+   ],
+   "answer": 0,
+   "explanation": "Combinations = options raised to the length: 52^8 = 53,459,728,531,456.",
+   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-175",
+   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 5 users shares a unique key?",
+   "choices": [
+    "25",
+    "20",
+    "5",
+    "10"
+   ],
+   "answer": 3,
+   "explanation": "Pairs = n x (n - 1) / 2 = 5 x 4 / 2 = 10 keys.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-176",
+   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 4 users shares a unique key?",
+   "choices": [
+    "6",
+    "12",
+    "4",
+    "16"
+   ],
+   "answer": 0,
+   "explanation": "Pairs = n x (n - 1) / 2 = 4 x 3 / 2 = 6 keys.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-177",
+   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 6 users shares a unique key?",
+   "choices": [
+    "36",
+    "6",
+    "15",
+    "30"
+   ],
+   "answer": 2,
+   "explanation": "Pairs = n x (n - 1) / 2 = 6 x 5 / 2 = 15 keys.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-178",
+   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 10 users shares a unique key?",
+   "choices": [
+    "45",
+    "100",
+    "90",
+    "10"
+   ],
+   "answer": 0,
+   "explanation": "Pairs = n x (n - 1) / 2 = 10 x 9 / 2 = 45 keys.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-179",
+   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 8 users shares a unique key?",
+   "choices": [
+    "8",
+    "28",
+    "64",
+    "56"
+   ],
+   "answer": 1,
+   "explanation": "Pairs = n x (n - 1) / 2 = 8 x 7 / 2 = 28 keys.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-180",
+   "q": "With public-key cryptography, how many key pairs are needed for 4 users to each have their own?",
+   "choices": [
+    "6",
+    "16",
+    "4",
+    "8"
+   ],
+   "answer": 2,
+   "explanation": "Each user needs one key pair, so 4 users need 4 pairs.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-181",
+   "q": "With public-key cryptography, how many key pairs are needed for 6 users to each have their own?",
+   "choices": [
+    "12",
+    "15",
+    "36",
+    "6"
+   ],
+   "answer": 3,
+   "explanation": "Each user needs one key pair, so 6 users need 6 pairs.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-182",
+   "q": "With public-key cryptography, how many key pairs are needed for 8 users to each have their own?",
+   "choices": [
+    "8",
+    "64",
+    "28",
+    "16"
+   ],
+   "answer": 0,
+   "explanation": "Each user needs one key pair, so 8 users need 8 pairs.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "rm-183",
+   "q": "With public-key cryptography, how many key pairs are needed for 10 users to each have their own?",
+   "choices": [
+    "45",
+    "20",
+    "100",
+    "10"
+   ],
+   "answer": 3,
+   "explanation": "Each user needs one key pair, so 10 users need 10 pairs.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  }
+ ]
+}
