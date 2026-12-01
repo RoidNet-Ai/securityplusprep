@@ -205,7 +205,7 @@ void main() {
 
       _bright = Brightness.light;
       await _pumpScreen(tester, const SearchPage(), prefs);
-      await tester.enterText(find.byType(TextField), 'brake');
+      await tester.enterText(find.byType(TextField), 'encryption');
       await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 400)));
       await tester.pumpAndSettle();

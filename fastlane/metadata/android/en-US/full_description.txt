@@ -1,4 +1,4 @@
-CompTIA Security+ SY0-701 and A+ 220-1101/1102 exam prep: 600 original questions with explanations.
+CompTIA Security+ SY0-701 and A+ 220-1101/1102 exam prep: 573 original questions with explanations.
 
 - Practice by category: Security+, A+, ports drills and PBQ-style scenarios
 - Timed exam mode
