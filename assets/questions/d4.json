@@ -1282,7 +1282,7 @@
     "Screen savers",
     "Disk quotas"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Allow listing permits only explicitly approved executables to run, directly blocking unauthorized software on critical systems.",
    "source": "CompTIA SY0-701 objective 3.2; NIST SP 800-167",
    "dom": "d4"
