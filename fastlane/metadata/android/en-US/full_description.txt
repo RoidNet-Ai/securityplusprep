@@ -4,7 +4,7 @@ CompTIA Security+ SY0-801 V8 exam prep: 573 original questions with explanations
 - Timed exam mode
 - Missed-question review queue, bookmarks, search and per-category stats
 - English; all study content works offline
-- Contains banner ads and optional in-app purchases
+- Contains banner ads
 
 Study material only.
 
