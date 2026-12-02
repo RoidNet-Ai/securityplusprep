@@ -272,21 +272,6 @@
    "dom": "d4"
   },
   {
-   "id": "sp-060",
-   "q": "Which authentication factor category does a hardware security key like a FIDO2 token represent?",
-   "choices": [
-    "Something you know",
-    "Something you have",
-    "Something you are",
-    "Somewhere you are"
-   ],
-   "answer": 1,
-   "explanation": "A physical token is a possession factor; biometrics are inherence, PINs knowledge, geolocation is location.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors)",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
    "id": "sp-062",
    "q": "Which incident response phase includes eradication and recovery?",
    "choices": [
@@ -328,20 +313,6 @@
    "answer": 1,
    "explanation": "Pass-the-hash reuses stolen password hashes; reducing local admin reuse, unique local passwords (LAPS) and tiered admin accounts break reuse paths.",
    "source": "CompTIA SY0-701 objective 3.3; Microsoft LAPS documentation",
-   "dom": "d4"
-  },
-  {
-   "id": "sp-069",
-   "q": "Which authentication factor category does a hardware security key belong to?",
-   "choices": [
-    "Something you know",
-    "Something you are",
-    "Something you have",
-    "Somewhere you are"
-   ],
-   "answer": 2,
-   "explanation": "Possession factor: the user proves they hold the physical key. Biometrics are inherence; passwords are knowledge.",
-   "source": "CompTIA SY0-701 objective 2.4; NIST SP 800-63B",
    "dom": "d4"
   },
   {
@@ -519,21 +490,6 @@
    "dom": "d4"
   },
   {
-   "id": "sp-097",
-   "q": "The principle of least privilege requires that...",
-   "choices": [
-    "Users and processes receive only the minimum permissions needed for their tasks, and no more",
-    "Administrator accounts are used for daily work so that staff are not interrupted by privilege-escalation prompts",
-    "All employees share one standard permission set to keep management simple",
-    "Permissions are reviewed only after a security incident has occurred"
-   ],
-   "answer": 0,
-   "explanation": "Least privilege limits damage from compromise or error: rights match the role, admin accounts are separate from daily accounts, and access is reviewed regularly.",
-   "source": "CompTIA Security+ SY0-701 objectives - access control",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
    "id": "sp-099",
    "q": "Secure boot protects a device by...",
    "choices": [
@@ -671,20 +627,6 @@
    ],
    "answer": 0,
    "explanation": "BYOD uses personal devices; MDM containerization isolates corporate data so it can be wiped selectively.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d4"
-  },
-  {
-   "id": "sp-133",
-   "q": "What does a honeypot provide to defenders?",
-   "choices": [
-    "A decoy system with no production value whose interaction reveals attacker presence, tools and methods",
-    "A sacrificial mail server that accepts spam so the real mail gateways face less filtering load each day",
-    "An isolated sandbox where end users can safely open suspicious attachments from their daily email",
-    "A mirrored copy of the production database used to test patches before they are applied to live systems"
-   ],
-   "answer": 0,
-   "explanation": "Any touch of a honeypot is suspicious by definition, giving early, low-false-positive detection and intelligence.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d4"
   },

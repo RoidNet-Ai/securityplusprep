@@ -167,21 +167,6 @@
    "dom": "d3"
   },
   {
-   "id": "sp-059",
-   "q": "What is the purpose of a jump box (bastion host) in a secure network design?",
-   "choices": [
-    "Accelerate web traffic",
-    "Store backups offsite",
-    "Spread admin access across many entry points so no single outage ever blocks administrators",
-    "Provide a single hardened, monitored entry point for admin access to internal systems"
-   ],
-   "answer": 3,
-   "explanation": "A bastion concentrates administrative access on one hardened, logged host so internal systems accept admin connections only from it.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (secure architecture)",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
    "id": "sp-061",
    "q": "What does tokenization do in a payment system?",
    "choices": [
@@ -329,48 +314,6 @@
    "dom": "d3"
   },
   {
-   "id": "sp-112",
-   "q": "What is the main purpose of a jump box (jump host) in a secure network design?",
-   "choices": [
-    "A hardened, monitored intermediary through which administrators must pass to reach sensitive segments",
-    "A load balancer that distributes administrative sessions evenly across a pool of management servers",
-    "A dedicated patching server that pushes updates to all endpoints in the restricted network segments",
-    "A backup domain controller kept offline until the primary authentication infrastructure suffers a failure"
-   ],
-   "answer": 0,
-   "explanation": "Forcing admin access through an audited choke point hardens and monitors the path into sensitive zones.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d3"
-  },
-  {
-   "id": "sp-115",
-   "q": "Which cloud service model gives the customer responsibility for the operating system but not the hypervisor?",
-   "choices": [
-    "IaaS",
-    "PaaS",
-    "SaaS",
-    "DaaS"
-   ],
-   "answer": 0,
-   "explanation": "In IaaS the provider manages hardware and virtualization; the customer patches and configures the guest OS.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d3"
-  },
-  {
-   "id": "sp-117",
-   "q": "Which backup type copies only the data that changed since the last backup of ANY kind?",
-   "choices": [
-    "Incremental",
-    "Differential",
-    "Full",
-    "Snapshot-only image"
-   ],
-   "answer": 0,
-   "explanation": "Incremental copies changes since the last backup of any type; differential copies changes since the last FULL.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d3"
-  },
-  {
    "id": "sp-123",
    "q": "What does tokenization do with sensitive data such as card numbers?",
    "choices": [
@@ -395,20 +338,6 @@
    ],
    "answer": 0,
    "explanation": "Hot sites cost more but cut recovery time to minutes/hours; cold sites are cheap space with long recovery times.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d3"
-  },
-  {
-   "id": "sp-142",
-   "q": "Which backup type copies only the data changed since the last backup of any kind and clears the archive bit?",
-   "choices": [
-    "Incremental backup",
-    "Differential backup",
-    "Full backup",
-    "Snapshot backup"
-   ],
-   "answer": 0,
-   "explanation": "Incremental backups capture changes since the last backup and clear the archive bit; differentials keep it set until the next full.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d3"
   },
@@ -1043,21 +972,6 @@
    "dom": "d3"
   },
   {
-   "id": "pt-040",
-   "q": "Which port does Microsoft SQL Server listen on by default?",
-   "choices": [
-    "5432",
-    "1521",
-    "1433",
-    "1434"
-   ],
-   "answer": 2,
-   "explanation": "SQL Server default instance listens on TCP 1433; 1434 UDP is the browser service. 1521 Oracle, 5432 PostgreSQL.",
-   "source": "Microsoft documentation; IANA service name registry",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
    "id": "pt-041",
    "q": "Which port does LDAP use by default?",
    "choices": [
@@ -1443,20 +1357,6 @@
    "dom": "d3"
   },
   {
-   "id": "pt-071",
-   "q": "Which port does the Kerberos authentication service use?",
-   "choices": [
-    "88",
-    "389",
-    "464",
-    "750"
-   ],
-   "answer": 0,
-   "explanation": "Kerberos authentication (AS and TGS exchanges) uses TCP and UDP 88 against the KDC. Because it underpins Active Directory logons, 88 must stay open to domain controllers but protected from tampering.",
-   "source": "Professor Messer Network+",
-   "dom": "d3"
-  },
-  {
    "id": "pt-072",
    "q": "Which UDP port does the Trivial File Transfer Protocol use?",
    "choices": [
@@ -1467,20 +1367,6 @@
    ],
    "answer": 0,
    "explanation": "TFTP uses UDP 69 with no authentication, commonly for network-boot images.",
-   "source": "Professor Messer Network+",
-   "dom": "d3"
-  },
-  {
-   "id": "pt-073",
-   "q": "Which TCP port does the Microsoft SQL Server database engine listen on by default?",
-   "choices": [
-    "1433",
-    "1434",
-    "3306",
-    "1521"
-   ],
-   "answer": 0,
-   "explanation": "SQL Server's default instance listens on TCP 1433; the browser service uses UDP 1434.",
    "source": "Professor Messer Network+",
    "dom": "d3"
   },

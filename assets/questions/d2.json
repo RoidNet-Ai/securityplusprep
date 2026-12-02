@@ -152,21 +152,6 @@
    "dom": "d2"
   },
   {
-   "id": "sp-046",
-   "q": "Which attack floods a target with traffic from many distributed compromised hosts?",
-   "choices": [
-    "Evil twin",
-    "ARP poisoning",
-    "DDoS",
-    "Bluejacking"
-   ],
-   "answer": 2,
-   "explanation": "A distributed denial-of-service uses a botnet of many hosts. ARP poisoning is local spoofing; an evil twin is a rogue AP.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (attack types)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "sp-052",
    "q": "Which wireless attack uses a rogue access point copying a legitimate SSID?",
    "choices": [
@@ -292,20 +277,6 @@
    ],
    "answer": 1,
    "explanation": "Contain first: isolate the host to stop C2 and lateral movement; eradication (reimage) follows after scoping.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-109",
-   "q": "Which wireless attack uses a rogue access point that mimics a legitimate one to harvest credentials?",
-   "choices": [
-    "Evil twin",
-    "Deauthentication flood",
-    "Bluejacking",
-    "IV collision attack"
-   ],
-   "answer": 0,
-   "explanation": "An evil twin copies the legitimate SSID so clients connect to the attacker, who can then phish or sniff.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d2"
   },

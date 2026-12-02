@@ -152,36 +152,6 @@
    "dom": "d1"
   },
   {
-   "id": "sp-050",
-   "q": "Which control type is a security awareness training program?",
-   "choices": [
-    "Technical control",
-    "Technical (logical) preventive control",
-    "Administrative (managerial) control",
-    "Physical control"
-   ],
-   "answer": 2,
-   "explanation": "Policies, procedures and training are administrative controls. Firewalls are technical; locks and guards are physical.",
-   "source": "CompTIA Security+ SY0-701 objective 1.1 (control categories)",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "sp-051",
-   "q": "What is the main purpose of salting passwords before hashing?",
-   "choices": [
-    "Speed up brute force",
-    "Make identical passwords produce different hashes and defeat rainbow tables",
-    "Compress the database",
-    "Make the hash output longer so precomputed lookup tables need more disk space"
-   ],
-   "answer": 1,
-   "explanation": "A per-password random salt makes precomputed rainbow tables useless and gives identical passwords distinct hashes. Hashing stays one-way.",
-   "source": "OWASP password storage cheat sheet; SY0-701 objective 1.4",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
    "id": "sp-053",
    "q": "In PKI, what does a certificate revocation list (CRL) contain?",
    "choices": [
@@ -296,20 +266,6 @@
    ],
    "answer": 0,
    "explanation": "One shared secret key vs. a mathematically linked public/private pair is the defining distinction.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d1"
-  },
-  {
-   "id": "sp-108",
-   "q": "What is the purpose of salting passwords before hashing them?",
-   "choices": [
-    "It makes each hash unique even for identical passwords, defeating precomputed rainbow table attacks",
-    "It encrypts the hash so that attackers stealing the database cannot read any of the stored values",
-    "It slows down the hashing function so that online brute-force login attempts become impractical to run",
-    "It pads short passwords to a minimum length so that the hash output meets compliance requirements"
-   ],
-   "answer": 0,
-   "explanation": "A unique random salt per password forces attackers to crack each hash individually instead of using precomputed tables.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
   },
