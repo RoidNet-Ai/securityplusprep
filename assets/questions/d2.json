@@ -6027,6 +6027,546 @@
    "source": "SY0-801 objective 2.5 (mitigation techniques)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0311",
+   "q": "Which threat actor motivation is most typical of organized crime groups?",
+   "choices": [
+    "Political change",
+    "Curiosity",
+    "Revenge only",
+    "Financial gain"
+   ],
+   "answer": 3,
+   "explanation": "Criminal groups run ransomware, fraud, and data theft as businesses, and they invest in tools, support, and money laundering to profit.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0312",
+   "q": "Which threat actor is an employee misusing authorized access, intentionally or by mistake?",
+   "choices": [
+    "Insider threat",
+    "Hacktivist",
+    "Nation-state",
+    "Script kiddie"
+   ],
+   "answer": 0,
+   "explanation": "Insiders already have trust and access, so controls include least privilege, monitoring, separation of duties, and prompt offboarding.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0313",
+   "q": "Which attribute describes the amount of resources and funding available to an attacker?",
+   "choices": [
+    "Number of emails",
+    "Level of sophistication and capability",
+    "Color of malware",
+    "Size of the logo"
+   ],
+   "answer": 1,
+   "explanation": "Capability ranges from unskilled actors with off the shelf tools to well funded actors with custom exploits and long term planning.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0314",
+   "q": "Which term describes an attack surface exposed to the internet such as web apps and VPN gateways?",
+   "choices": [
+    "Air gapped enclave",
+    "Offline archive",
+    "External attack surface",
+    "Internal trusted zone"
+   ],
+   "answer": 2,
+   "explanation": "Exposed assets are scanned constantly by attackers, so inventorying and patching them is a priority.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0315",
+   "q": "Which attack vector uses removable drives left in a car park for employees to find?",
+   "choices": [
+    "Tailgating",
+    "Pharming",
+    "Vishing",
+    "Baiting"
+   ],
+   "answer": 3,
+   "explanation": "Baiting uses curiosity to get victims to plug in infected media. Blocking USB storage and training reduce the risk.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0316",
+   "q": "Which attack vector arrives through an unsecured Bluetooth connection?",
+   "choices": [
+    "Wireless proximity attack",
+    "Supply chain attack",
+    "Email attachment",
+    "Browser plugin"
+   ],
+   "answer": 0,
+   "explanation": "Bluetooth attacks need close range, so disabling unused radios and patching stacks are core mitigations.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0317",
+   "q": "Which attack vector involves compromising a vendor to reach its customers?",
+   "choices": [
+    "Dumpster diving",
+    "Supply chain",
+    "Direct brute force",
+    "Shoulder surfing"
+   ],
+   "answer": 1,
+   "explanation": "The attacker abuses trust between a supplier and customers, which makes it hard for customers to detect.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0318",
+   "q": "Which vulnerability type exists when a system uses default administrator credentials?",
+   "choices": [
+    "Buffer overflow",
+    "Race condition",
+    "Misconfiguration",
+    "Zero day"
+   ],
+   "answer": 2,
+   "explanation": "Defaults are public knowledge, so changing them at install time is a basic hardening step.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0319",
+   "q": "Which vulnerability is known to attackers but not yet to the vendor, so no patch exists?",
+   "choices": [
+    "Legacy flaw",
+    "Misconfiguration",
+    "Known CVE",
+    "Zero-day"
+   ],
+   "answer": 3,
+   "explanation": "A zero day has had zero days of patch availability. Defense relies on layered controls, detection, and quick response.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0320",
+   "q": "Which weakness makes it risky to run unsupported operating systems?",
+   "choices": [
+    "No security updates",
+    "Faster performance",
+    "Lower cost",
+    "Smaller files"
+   ],
+   "answer": 0,
+   "explanation": "Without patches, newly found flaws stay open permanently, so isolation or replacement is required.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0321",
+   "q": "Which weakness describes using hard coded passwords in an application?",
+   "choices": [
+    "Defense in depth",
+    "Insecure credential storage",
+    "Strong encryption",
+    "Rate limiting"
+   ],
+   "answer": 1,
+   "explanation": "Hard coded secrets can be extracted from the code or binary and reused across installations, which makes compromise broad.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0322",
+   "q": "Which type of vulnerability exists when a user can access another user's records by changing an ID in a URL?",
+   "choices": [
+    "Buffer overflow",
+    "Rootkit",
+    "Insecure direct object reference",
+    "Cross site scripting"
+   ],
+   "answer": 2,
+   "explanation": "Broken access control happens when the server does not check ownership. Authorization must be validated on each request.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0323",
+   "q": "Which indicator suggests data exfiltration via an unusual outbound transfer volume at night?",
+   "choices": [
+    "Normal daytime email",
+    "Regular patch downloads",
+    "A new monitor connection",
+    "Large uploads to an unknown external host"
+   ],
+   "answer": 3,
+   "explanation": "Unusual volume, timing, or destination can reveal theft, so egress monitoring and baselines help detect it.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0324",
+   "q": "Which indicator suggests an account takeover?",
+   "choices": [
+    "Impossible travel logins from distant locations",
+    "Normal login from the office",
+    "Password change by the user",
+    "Scheduled backup"
+   ],
+   "answer": 0,
+   "explanation": "Two logons from far apart locations in a short time indicate that credentials are being used by someone else.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0325",
+   "q": "Which indicator suggests malware beaconing to a command server?",
+   "choices": [
+    "A print job",
+    "Regular small outbound connections at fixed intervals",
+    "One browser visit",
+    "A software update"
+   ],
+   "answer": 1,
+   "explanation": "Beacons phone home on a timer, so periodic traffic patterns in flow or DNS logs stand out against human activity.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0326",
+   "q": "Which indicator suggests a brute force attack against a service?",
+   "choices": [
+    "A scheduled report",
+    "A new printer",
+    "Many failed logons from one source in minutes",
+    "One successful logon"
+   ],
+   "answer": 2,
+   "explanation": "High numbers of rapid failures are the clearest sign. Lockouts, rate limiting, and alerts respond to it.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0327",
+   "q": "Which indicator suggests ransomware activity on a file server?",
+   "choices": [
+    "Slight disk growth",
+    "Regular backups",
+    "New wallpaper",
+    "Rapid file renaming and changed extensions"
+   ],
+   "answer": 3,
+   "explanation": "Mass modification of files within minutes is a strong sign, so monitoring file activity can trigger isolation quickly.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0328",
+   "q": "Which behavior suggests an insider preparing data theft?",
+   "choices": [
+    "Copying large volumes to personal storage before resigning",
+    "Reading email",
+    "Attending training",
+    "Updating a password"
+   ],
+   "answer": 0,
+   "explanation": "Unusual downloads around resignation or discipline are classic insider indicators, and they are reviewed by security and HR.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0329",
+   "q": "Which attack type changes the visible sender of a message to look like someone trusted?",
+   "choices": [
+    "Defragmenting",
+    "Spoofing",
+    "Sniffing",
+    "Fuzzing"
+   ],
+   "answer": 1,
+   "explanation": "Spoofing falsifies identity data such as email address, caller ID, or IP address. Authentication records and verification help detect it.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0330",
+   "q": "Which attack involves impersonating a help desk to reset a user's password?",
+   "choices": [
+    "Wardriving",
+    "Bluejacking",
+    "Pretexting",
+    "Tailgating"
+   ],
+   "answer": 2,
+   "explanation": "Pretexting uses a fabricated scenario to gain trust and information. Identity verification steps at the help desk are the key control.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0331",
+   "q": "Which technique uses information about a target gathered from social media to make a convincing message?",
+   "choices": [
+    "Packet capture",
+    "Port mirroring",
+    "Disk imaging",
+    "Open source intelligence for spear phishing"
+   ],
+   "answer": 3,
+   "explanation": "Public details like job titles and projects make lures more believable, so limiting public exposure helps.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0332",
+   "q": "Which attack redirects users to a fake site by tampering with name resolution rather than sending a link?",
+   "choices": [
+    "Pharming",
+    "Phishing",
+    "Smishing",
+    "Vishing"
+   ],
+   "answer": 0,
+   "explanation": "Pharming corrupts DNS or host files so correct addresses lead to attacker servers, so DNSSEC and certificate checks help.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0333",
+   "q": "Which malware technique is used to avoid detection by changing its code with each infection?",
+   "choices": [
+    "Salting",
+    "Polymorphism",
+    "Encryption of logs",
+    "Compression"
+   ],
+   "answer": 1,
+   "explanation": "Polymorphic malware alters its signature, so behavior based detection is needed to catch it.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0334",
+   "q": "Which attack uses legitimate system tools such as PowerShell to avoid triggering antivirus?",
+   "choices": [
+    "Brute force",
+    "Bluesnarfing",
+    "Living off the land",
+    "Zero day exploit"
+   ],
+   "answer": 2,
+   "explanation": "Attackers use built in tools so there is no malicious binary to detect, which makes behavior monitoring important.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0335",
+   "q": "Which attack takes advantage of a user's trust in an existing session by hijacking a session token?",
+   "choices": [
+    "Dictionary attack",
+    "SQL injection",
+    "Replay of backups",
+    "Session hijacking"
+   ],
+   "answer": 3,
+   "explanation": "Stolen tokens let attackers act as the user without a password, so secure cookies and short lifetimes limit this.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0336",
+   "q": "Which attack uses a larger number of requests to an application to exhaust its resources and stop legitimate use?",
+   "choices": [
+    "Application layer denial of service",
+    "Evil twin",
+    "Tailgating",
+    "Cryptojacking"
+   ],
+   "answer": 0,
+   "explanation": "Application layer floods send valid looking requests that are expensive to handle, so rate limits and caching help.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0337",
+   "q": "Which malware steals computing power to mine currency?",
+   "choices": [
+    "Logic bomb",
+    "Cryptojacking",
+    "Ransomware",
+    "Wiper"
+   ],
+   "answer": 1,
+   "explanation": "Cryptojacking uses victims' CPU and electricity quietly, and slow performance and high CPU use are common signs.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0338",
+   "q": "Which weakness describes data left in memory that can be read after a program ends?",
+   "choices": [
+    "Load shedding",
+    "Jitter",
+    "Memory residue",
+    "Cache poisoning"
+   ],
+   "answer": 2,
+   "explanation": "Sensitive data remaining in memory can be harvested, so applications clear secrets and systems protect memory.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0339",
+   "q": "Which error type can cause a use after free vulnerability?",
+   "choices": [
+    "Weak firewall rule",
+    "Expired certificate",
+    "Slow link",
+    "Improper memory management"
+   ],
+   "answer": 3,
+   "explanation": "Using memory after release can let attackers control execution. Memory safe languages and mitigations reduce these bugs.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0340",
+   "q": "Which web attack tricks users into clicking something different from what they see?",
+   "choices": [
+    "Clickjacking",
+    "SQL injection",
+    "Cache poisoning",
+    "ARP spoofing"
+   ],
+   "answer": 0,
+   "explanation": "Attackers overlay hidden frames. Frame busting headers such as X-Frame-Options or frame ancestors prevent embedding.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0341",
+   "q": "Which attack manipulates an application's XML parser to read local files?",
+   "choices": [
+    "Port scanning",
+    "XML external entity injection",
+    "Cross site request forgery",
+    "Race condition"
+   ],
+   "answer": 1,
+   "explanation": "XXE abuses entity features in XML, so disabling external entities is the standard fix.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0342",
+   "q": "Which flaw lets attackers upload and run server side code through a file upload form?",
+   "choices": [
+    "Parameter binding",
+    "Rate limiting",
+    "Unrestricted file upload",
+    "Strong validation"
+   ],
+   "answer": 2,
+   "explanation": "Checking file type, size, and storage location, and never executing uploads, are the key protections.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0343",
+   "q": "Which vulnerability involves an application failing to protect sensitive data in transit?",
+   "choices": [
+    "Strong hashing",
+    "Short sessions",
+    "Role checks",
+    "Missing TLS"
+   ],
+   "answer": 3,
+   "explanation": "Sending data in clear text lets on-path attackers read it, so TLS with valid certificates is required.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0344",
+   "q": "Which attack manipulates a redirect parameter to send users to a malicious site?",
+   "choices": [
+    "Open redirect",
+    "Directory traversal",
+    "Buffer overflow",
+    "Race condition"
+   ],
+   "answer": 0,
+   "explanation": "Unvalidated redirects make phishing links appear to come from a trusted domain. Allow lists of destinations prevent this.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0345",
+   "q": "Which attack abuses weak API authorization by calling endpoints directly?",
+   "choices": [
+    "Wardriving",
+    "API abuse",
+    "Disk imaging",
+    "Cold boot"
+   ],
+   "answer": 1,
+   "explanation": "APIs expose logic directly, so authentication, authorization, rate limiting, and schema validation are needed on every endpoint.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0346",
+   "q": "Which attack steals data from memory by chilling the chips to retain content after power loss?",
+   "choices": [
+    "Evil maid",
+    "Rowhammer",
+    "Cold boot attack",
+    "Replay"
+   ],
+   "answer": 2,
+   "explanation": "Memory can keep data briefly after power off. Full disk encryption with strong pre boot protection reduces the value.",
+   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }
