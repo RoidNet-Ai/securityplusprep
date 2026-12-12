@@ -12,7 +12,7 @@
    ],
    "answer": 0,
    "explanation": "A FIDO2 hardware key is a possession factor: something you have. It can also hold a biometric or PIN, but the key itself is possession.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -27,7 +27,7 @@
    ],
    "answer": 1,
    "explanation": "A SIEM aggregates logs from many sources, correlates events and raises alerts so analysts can detect and investigate incidents.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (security monitoring)",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -42,7 +42,7 @@
    ],
    "answer": 2,
    "explanation": "The typical order is preparation, identification, containment, eradication, recovery, then lessons learned. Eradication removes the root cause after the spread is contained.",
-   "source": "CompTIA Security+ SY0-701 objective 4.8 (incident response process)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -57,7 +57,7 @@
    ],
    "answer": 3,
    "explanation": "Kerberos authenticates with tickets issued by a KDC (AS and TGS). RADIUS and TACACS+ are AAA protocols for network access, and EAP is an authentication framework.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication protocols)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -72,7 +72,7 @@
    ],
    "answer": 0,
    "explanation": "Least privilege grants the minimum rights required for a role, limiting damage from misuse or compromise.",
-   "source": "CompTIA Security+ SY0-701 objective 5.3 (access control concepts)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -87,7 +87,7 @@
    ],
    "answer": 1,
    "explanation": "An intrusion prevention system is deployed inline and can drop malicious traffic; an intrusion detection system monitors out-of-band and only raises alerts.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (IDS/IPS)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -102,7 +102,7 @@
    ],
    "answer": 2,
    "explanation": "MFA combines factors from at least two different categories: knowledge, possession, inherence, location or behavior. A password plus a security question is still one category (knowledge).",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (MFA)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -117,7 +117,7 @@
    ],
    "answer": 3,
    "explanation": "DMARC builds on SPF and DKIM and publishes a policy (none, quarantine, reject) plus reporting for failed alignment.",
-   "source": "CompTIA Security+ SY0-701 objective 3.3 (email security)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -132,7 +132,7 @@
    ],
    "answer": 0,
    "explanation": "Mobile device management with a work container/profile separates corporate data so it can be wiped selectively without erasing personal content.",
-   "source": "CompTIA Security+ SY0-701 objective 3.5 (mobile device management)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -147,7 +147,7 @@
    ],
    "answer": 1,
    "explanation": "The cycle is identify/scan, analyze and prioritize, remediate or mitigate, then validate. Acceptance is a governance decision, not the default for every finding.",
-   "source": "CompTIA Security+ SY0-701 objective 4.1 (vulnerability management)",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -162,7 +162,7 @@
    ],
    "answer": 2,
    "explanation": "A tabletop is a discussion-based simulation where the team walks through an incident scenario to validate roles, decisions and the response plan.",
-   "source": "CompTIA Security+ SY0-701 objective 4.8 (exercises and testing)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -177,7 +177,7 @@
    ],
    "answer": 3,
    "explanation": "Static application security testing analyzes source or bytecode without executing it, catching issues early in development.",
-   "source": "CompTIA Security+ SY0-701 objective 4.1 (application testing)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -192,7 +192,7 @@
    ],
    "answer": 0,
    "explanation": "Server-side validation plus parameterized (prepared) statements stops input from becoming code. Client-side checks are convenience only.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (secure coding)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -207,7 +207,7 @@
    ],
    "answer": 1,
    "explanation": "A honeypot is a decoy with no legitimate users; any interaction is suspicious, giving early warning and threat intelligence.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (deception technology)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -222,7 +222,7 @@
    ],
    "answer": 2,
    "explanation": "SIM swapping and signaling weaknesses let attackers receive the victim's SMS codes. Phishing-resistant methods (TOTP apps, FIDO2 keys) avoid the phone network.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (MFA weaknesses)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -237,7 +237,7 @@
    ],
    "answer": 3,
    "explanation": "RBAC grants permissions to roles matching job functions; users inherit rights from their assigned roles, simplifying least privilege.",
-   "source": "CompTIA Security+ SY0-701 objective 5.3 (access control models)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -252,7 +252,7 @@
    ],
    "answer": 0,
    "explanation": "One account tried against many systems in a short window is spraying or lateral probing; the SIEM correlation is designed to catch exactly that.",
-   "source": "CompTIA Security+ SY0-701 objective 4.9 (indicators, SIEM)",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -267,7 +267,7 @@
    ],
    "answer": 1,
    "explanation": "EDR records process/behavior telemetry, detects suspicious activity patterns and can isolate hosts; legacy AV is mainly signature-based.",
-   "source": "CompTIA Security+ SY0-701 objective 4.5 (endpoint security)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -282,7 +282,7 @@
    ],
    "answer": 2,
    "explanation": "NIST IR lifecycle: preparation; detection & analysis; containment, eradication & recovery; post-incident activity (lessons learned).",
-   "source": "NIST SP 800-61; SY0-701 objective 4.8",
+   "source": "SY0-801 objective 4.7 (incident response); NIST SP 800-61",
    "sh": "ok",
    "dom": "d4"
   },
@@ -297,7 +297,7 @@
    ],
    "answer": 3,
    "explanation": "Adaptive authentication evaluates contextual signals (device posture, location, behavior) to adjust requirements dynamically.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication concepts)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -312,7 +312,7 @@
    ],
    "answer": 0,
    "explanation": "Pass-the-hash reuses stolen password hashes; reducing local admin reuse, unique local passwords (LAPS) and tiered admin accounts break reuse paths.",
-   "source": "CompTIA SY0-701 objective 3.3; Microsoft LAPS documentation",
+   "source": "SY0-801 domain 4 (Security Operations); Microsoft LAPS documentation",
    "dom": "d4"
   },
   {
@@ -326,7 +326,7 @@
    ],
    "answer": 1,
    "explanation": "Honeypots are decoy systems with no production value, so any interaction is suspicious and reveals attacker tactics.",
-   "source": "CompTIA SY0-701 objective 4.4; NIST deception guidance",
+   "source": "SY0-801 objective 4.1 (mitigating controls); NIST deception guidance",
    "dom": "d4"
   },
   {
@@ -340,7 +340,7 @@
    ],
    "answer": 2,
    "explanation": "Baselines define the standard hardened configuration every system starts from, enabling consistent hardening and deviation detection.",
-   "source": "CompTIA SY0-701 objective 3.2; CIS Benchmarks",
+   "source": "SY0-801 domain 4 (Security Operations); CIS Benchmarks",
    "dom": "d4"
   },
   {
@@ -354,7 +354,7 @@
    ],
    "answer": 3,
    "explanation": "DMARC builds on SPF and DKIM, publishing a policy (none/quarantine/reject) for failed messages plus reporting.",
-   "source": "CompTIA SY0-701 objective 1.4; RFC 7489",
+   "source": "SY0-801 objective 4.1 (mitigating controls); RFC 7489",
    "dom": "d4"
   },
   {
@@ -368,7 +368,7 @@
    ],
    "answer": 0,
    "explanation": "CVSS provides a common 0-10 severity scoring framework from exploitability and impact characteristics, aiding prioritization.",
-   "source": "CompTIA SY0-701 objective 4.3; FIRST CVSS specification",
+   "source": "SY0-801 domain 4 (Security Operations); FIRST CVSS specification",
    "dom": "d4"
   },
   {
@@ -382,7 +382,7 @@
    ],
    "answer": 1,
    "explanation": "A SIEM centralizes logs from many sources and correlates events to surface incidents and support forensics.",
-   "source": "CompTIA SY0-701 objective 4.9; NIST SP 800-92",
+   "source": "SY0-801 domain 4 (Security Operations); NIST SP 800-92",
    "dom": "d4"
   },
   {
@@ -396,7 +396,7 @@
    ],
    "answer": 2,
    "explanation": "DAST tests the running application from the outside with malicious inputs; SAST examines source code without executing it.",
-   "source": "CompTIA SY0-701 objective 1.3; OWASP testing guide",
+   "source": "SY0-801 objective 4.1 (mitigating controls); OWASP testing guide",
    "dom": "d4"
   },
   {
@@ -410,7 +410,7 @@
    ],
    "answer": 3,
    "explanation": "Authentication factors: knowledge (password), possession (token, phone) and inherence (biometrics). MFA combines factors from different categories, not two of the same kind.",
-   "source": "CompTIA Security+ SY0-701 objectives - identity and access management",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -425,7 +425,7 @@
    ],
    "answer": 0,
    "explanation": "Containment comes first: isolating infected hosts stops lateral spread. Payment is discouraged, and restoration only follows containment and eradication of the root cause.",
-   "source": "CompTIA Security+ SY0-701 objectives - incident response",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -440,7 +440,7 @@
    ],
    "answer": 1,
    "explanation": "Vulnerability scanners enumerate known weaknesses and missing patches; penetration testers chain and exploit weaknesses manually to demonstrate real business impact.",
-   "source": "CompTIA Security+ SY0-701 objectives - vulnerability management",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -455,7 +455,7 @@
    ],
    "answer": 2,
    "explanation": "EDR (endpoint detection and response) collects telemetry, detects suspicious behaviour rather than known signatures, and supports investigation and remote containment.",
-   "source": "CompTIA Security+ SY0-701 objectives - endpoint security",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -470,7 +470,7 @@
    ],
    "answer": 3,
    "explanation": "SAML carries signed assertions about identity and attributes, enabling single sign-on across organisations; OAuth 2.0 and OpenID Connect serve related delegation and login roles.",
-   "source": "CompTIA Security+ SY0-701 objectives - identity federation",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -485,7 +485,7 @@
    ],
    "answer": 0,
    "explanation": "Honeypots have no production traffic, so any interaction is suspicious; they gather intelligence on attacker methods and can feed indicators into detection systems.",
-   "source": "CompTIA Security+ SY0-701 objectives - deception and detection",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -500,7 +500,7 @@
    ],
    "answer": 1,
    "explanation": "Secure boot uses keys anchored in firmware (often with a TPM) to verify each boot component's signature, stopping bootkits and rootkits from loading before the OS.",
-   "source": "CompTIA Security+ SY0-701 objectives - hardware security",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -515,7 +515,7 @@
    ],
    "answer": 2,
    "explanation": "Re-scanning after remediation validates that the vulnerable versions are gone; paperwork and exercises do not test the hosts.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 4.3 (vulnerability management); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d4"
   },
   {
@@ -529,7 +529,7 @@
    ],
    "answer": 3,
    "explanation": "The password is knowledge. The registered phone that receives the approval is possession. No biometric or location check is involved.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (authentication factors); NIST SP 800-63B",
+   "source": "SY0-801 domain 4 (Security Operations); NIST SP 800-63B",
    "dom": "d4"
   },
   {
@@ -543,7 +543,7 @@
    ],
    "answer": 0,
    "explanation": "EDR records endpoint activity, detects behavior patterns, and lets analysts contain and investigate hosts remotely.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 4.1 (mitigating controls); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d4"
   },
   {
@@ -557,7 +557,7 @@
    ],
    "answer": 1,
    "explanation": "SIEM aggregates logs centrally and correlates them to surface incidents; blocking is IPS, scanning is a vuln scanner.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d4"
   },
   {
@@ -571,7 +571,7 @@
    ],
    "answer": 2,
    "explanation": "The post-incident phase documents what happened, what worked, and feeds improvements back into the plan.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 4.7 (incident response); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d4"
   },
   {
@@ -585,7 +585,7 @@
    ],
    "answer": 3,
    "explanation": "Port security ties switch ports to known MAC addresses and shuts down or restricts ports on violations.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 4.5 (identity and access management); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d4"
   },
   {
@@ -599,7 +599,7 @@
    ],
    "answer": 0,
    "explanation": "WPA2-Enterprise uses 802.1X/EAP with a RADIUS backend, giving each user individual credentials or certificates.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 domain 4 (Security Operations); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d4"
   },
   {
@@ -613,7 +613,7 @@
    ],
    "answer": 1,
    "explanation": "Service accounts should run services only; interactive logon rights turn a stolen service credential into full user access.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 4.5 (identity and access management); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d4"
   },
   {
@@ -627,7 +627,7 @@
    ],
    "answer": 2,
    "explanation": "BYOD uses personal devices; MDM containerization isolates corporate data so it can be wiped selectively.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 domain 4 (Security Operations); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d4"
   },
   {
@@ -641,7 +641,7 @@
    ],
    "answer": 3,
    "explanation": "A secure enclave / TEE is an isolated execution area inside the main processor that protects sensitive code and keys from a compromised OS. An HSM is a separate dedicated appliance; a TPM provides sealed storage and attestation.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (secure enclave, TPM, HSM)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -656,7 +656,7 @@
    ],
    "answer": 0,
    "explanation": "SOAR (security orchestration, automation and response) executes playbooks that chain enrichment, containment and ticketing. A SIEM detects and correlates; SOAR acts on the detections automatically.",
-   "source": "CompTIA Security+ SY0-701 objective 4.4 (SOAR, playbooks)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -671,7 +671,7 @@
    ],
    "answer": 1,
    "explanation": "Playbooks describe the overall response strategy for an incident category, while runbooks give detailed, repeatable steps for individual tasks inside that response. Both can be manual or automated.",
-   "source": "CompTIA Security+ SY0-701 objective 4.4 (playbooks and runbooks)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -686,7 +686,7 @@
    ],
    "answer": 2,
    "explanation": "The order of volatility collects the most perishable evidence first: registers and memory, then temporary files and disk state, then logs and archives. Powering off first would destroy RAM evidence.",
-   "source": "CompTIA Security+ SY0-701 objective 4.8 (order of volatility)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -701,7 +701,7 @@
    ],
    "answer": 3,
    "explanation": "Chain of custody records every transfer and handler of evidence from collection to court, demonstrating integrity and provenance. Gaps let opposing counsel challenge the evidence's admissibility.",
-   "source": "CompTIA Security+ SY0-701 objective 4.8 (chain of custody)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -716,7 +716,7 @@
    ],
    "answer": 0,
    "explanation": "Protective DNS filters name resolution, preventing clients from reaching malicious or unwanted domains.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -731,7 +731,7 @@
    ],
    "answer": 1,
    "explanation": "802.1X authenticates the device or user (typically via RADIUS/EAP) before the switch port grants network access.",
-   "source": "CompTIA Security+ SY0-701 objective 4.1",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -746,7 +746,7 @@
    ],
    "answer": 2,
    "explanation": "Environment separation prevents untested changes and weak test controls from impacting production data and availability.",
-   "source": "CompTIA Security+ SY0-701 objective 3.1",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -761,7 +761,7 @@
    ],
    "answer": 3,
    "explanation": "Geofencing applies controls when a device enters or leaves a defined area, such as disabling camera use on site.",
-   "source": "CompTIA Security+ SY0-701 objective 4.1",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -776,7 +776,7 @@
    ],
    "answer": 0,
    "explanation": "Vaulting gives controlled checkout, automatic rotation and full audit trails for privileged and service credentials.",
-   "source": "CompTIA Security+ SY0-701 objective 4.5",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -791,7 +791,7 @@
    ],
    "answer": 1,
    "explanation": "JIT grants privileged access on request for a bounded window, shrinking the standing-privilege attack surface.",
-   "source": "CompTIA Security+ SY0-701 objective 4.5",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -806,7 +806,7 @@
    ],
    "answer": 2,
    "explanation": "Including timestamps and one-time nonces makes captured exchanges unusable when replayed later.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -821,7 +821,7 @@
    ],
    "answer": 3,
    "explanation": "UEBA builds behavioral baselines and flags deviations such as impossible travel or unusual data access.",
-   "source": "CompTIA Security+ SY0-701 objective 4.4",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -836,7 +836,7 @@
    ],
    "answer": 0,
    "explanation": "MTTD measures how fast incidents are detected; MTTR how fast they are contained/repaired. Lower is better.",
-   "source": "CompTIA Security+ SY0-701 objective 4.4",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -851,7 +851,7 @@
    ],
    "answer": 1,
    "explanation": "Telnet (TCP 23) sends everything including passwords in clear text and should be blocked and replaced with SSH.",
-   "source": "CompTIA Security+ SY0-701 objective 3.3",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -866,7 +866,7 @@
    ],
    "answer": 2,
    "explanation": "RDP listens on TCP/UDP 3389. It is a frequent attack target, so exposure should be limited with network controls, MFA and patching.",
-   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -881,7 +881,7 @@
    ],
    "answer": 3,
    "explanation": "Syslog traditionally uses UDP 514; reliable or encrypted transport uses TCP 514 or TLS on 6514. Centralized logging supports detection and forensic investigation.",
-   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -896,7 +896,7 @@
    ],
    "answer": 0,
    "explanation": "Isolate first to stop command-and-control and lateral movement, then investigate and eradicate. Blocking the IP alone leaves the implant resident; reimaging before scoping may lose evidence.",
-   "source": "CompTIA Security+ SY0-701 objective 4.8 (containment)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -911,7 +911,7 @@
    ],
    "answer": 1,
    "explanation": "Anything in a shipped binary is public. Secrets belong on the server; clients get short-lived scoped tokens, and already-shipped keys must be rotated.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (secrets management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -926,7 +926,7 @@
    ],
    "answer": 2,
    "explanation": "Individual accounts with RBAC give fast, appropriate access, and audit logs provide attribution. Shared accounts destroy non-repudiation.",
-   "source": "CompTIA Security+ SY0-701 objectives 5.1 and 5.3",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -941,7 +941,7 @@
    ],
    "answer": 3,
    "explanation": "Credential stuffing reuses leaked passwords. Detect anomalous logins, enforce MFA so a password alone fails, and reset exposed credentials.",
-   "source": "CompTIA Security+ SY0-701 objectives 2.2 and 4.6",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -956,7 +956,7 @@
    ],
    "answer": 0,
    "explanation": "Default-deny with explicit allows minimizes attack surface; anything not needed is blocked.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (firewall rules)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -971,7 +971,7 @@
    ],
    "answer": 1,
    "explanation": "Restore Sunday's full plus each incremental through Thursday 01:00; only work after the last incremental is lost. The RPO is one day.",
-   "source": "CompTIA Security+ SY0-701 objective 3.4 (backup restoration)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -986,7 +986,7 @@
    ],
    "answer": 2,
    "explanation": "A documented offboarding workflow plus IAM logs showing disabled accounts gives auditable evidence of timely deprovisioning.",
-   "source": "CompTIA Security+ SY0-701 objective 5.1 (personnel policies)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1001,7 +1001,7 @@
    ],
    "answer": 3,
    "explanation": "Segmenting IoT onto an isolated VLAN with no internal reach contains a compromised or chatty device while keeping it usable.",
-   "source": "CompTIA Security+ SY0-701 objectives 3.2 and 3.5 (IoT segmentation)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1016,7 +1016,7 @@
    ],
    "answer": 0,
    "explanation": "Verify real content, never execute uploads, keep them outside executable paths, and scan for malware. Extensions and renames are cosmetic.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (file upload attacks)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1031,7 +1031,7 @@
    ],
    "answer": 1,
    "explanation": "Layered access: reachability only through the hardened access path, source restrictions, and phishing-resistant key auth. Port changes are obscurity, not security.",
-   "source": "CompTIA Security+ SY0-701 objectives 3.2 and 4.6",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1046,7 +1046,7 @@
    ],
    "answer": 2,
    "explanation": "Automated certificate lifecycle management (ACME such as Let's Encrypt) plus monitoring eliminates expired-cert outages; manual tracking does not scale.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (certificate lifecycle)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1061,7 +1061,7 @@
    ],
    "answer": 3,
    "explanation": "When patching is impossible, compensating controls shrink exposure: segmentation, virtual patching, strict access and detection, documented as a risk decision.",
-   "source": "CompTIA Security+ SY0-701 objectives 1.1 and 4.1 (compensating controls)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1076,7 +1076,7 @@
    ],
    "answer": 0,
    "explanation": "Contain (make private) then scope with object-access logs; if personal data was exposed, legal/notification duties (e.g., GDPR 72-hour clock) apply.",
-   "source": "CompTIA Security+ SY0-701 objectives 4.8 and 5.5 (data breach response)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1091,7 +1091,7 @@
    ],
    "answer": 1,
    "explanation": "Alert fatigue is fixed by tuning and prioritization, not volume. Enrichment and SOAR automation cut triage time per true positive.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (alert tuning)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1106,7 +1106,7 @@
    ],
    "answer": 2,
    "explanation": "DLP flags record exfiltration while endpoint device control blocks USB storage writes; encryption and physical controls do not stop an authorized reader copying files.",
-   "source": "CompTIA Security+ SY0-701 objective 4.2 (data protection controls)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1121,7 +1121,7 @@
    ],
    "answer": 3,
    "explanation": "Mark-of-the-web macro blocking kills the technical vector; training reduces the human vector. The distractors weaken security.",
-   "source": "CompTIA Security+ SY0-701 objectives 2.4/5.4 (phishing, awareness)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1136,7 +1136,7 @@
    ],
    "answer": 0,
    "explanation": "HttpOnly cookies are unreadable from JavaScript, so injected script cannot exfiltrate them. Length or renaming does not stop script access to localStorage.",
-   "source": "OWASP session management cheat sheet; SY0-701 objective 3.2",
+   "source": "SY0-801 objective 4.5 (identity and access management); OWASP session management cheat sheet",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1151,7 +1151,7 @@
    ],
    "answer": 1,
    "explanation": "Exposed credentials must be considered compromised: revoke and rotate first, scrub history, then prevent recurrence with managed secrets.",
-   "source": "CompTIA Security+ SY0-701 objectives 3.2/5.4 (secrets management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1166,7 +1166,7 @@
    ],
    "answer": 2,
    "explanation": "Group-based RBAC with lifecycle automation grants least privilege and guarantees removal at end date. Shared accounts destroy accountability.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (identity lifecycle)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1181,7 +1181,7 @@
    ],
    "answer": 3,
    "explanation": "Regular-interval outbound connections suggest C2 beaconing; isolating the host stops exfiltration while preserving evidence for triage.",
-   "source": "CompTIA Security+ SY0-701 objective 4.4 (incident response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1196,7 +1196,7 @@
    ],
    "answer": 0,
    "explanation": "Least privilege grants only what the role requires. Convenience is not a business need, and broad standing access inflates blast radius.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (access control concepts)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1211,7 +1211,7 @@
    ],
    "answer": 1,
    "explanation": "Service accounts should not log in interactively, especially off-hours from unusual locations; treat as compromised and investigate.",
-   "source": "CompTIA Security+ SY0-701 objective 4.9 (log analysis, indicators)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1226,7 +1226,7 @@
    ],
    "answer": 2,
    "explanation": "Managed sharing gives authentication, expiry and audit logging. Personal email, public FTP and unencrypted media lack control and traceability.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (secure data exchange)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1241,7 +1241,7 @@
    ],
    "answer": 3,
    "explanation": "Recovery point is the last good backup; nightly backups mean up to ~24 hours of changes lost. Immutability protects backups, not live data.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (backup concepts, RPO)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1256,7 +1256,7 @@
    ],
    "answer": 0,
    "explanation": "Storm control caps broadcast/multicast traffic per port, containing broadcast storms to the offending segment.",
-   "source": "CompTIA SY0-701 objective 2.2; Cisco storm control documentation",
+   "source": "SY0-801 domain 4 (Security Operations); Cisco storm control documentation",
    "dom": "d4"
   },
   {
@@ -1270,7 +1270,7 @@
    ],
    "answer": 1,
    "explanation": "MDM containerization creates a managed work profile: corporate data stays encrypted and wipeable inside the container, personal data untouched.",
-   "source": "CompTIA SY0-701 objective 3.1",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "dom": "d4"
   },
   {
@@ -1284,7 +1284,7 @@
    ],
    "answer": 2,
    "explanation": "Allow listing permits only explicitly approved executables to run, directly blocking unauthorized software on critical systems.",
-   "source": "CompTIA SY0-701 objective 3.2; NIST SP 800-167",
+   "source": "SY0-801 objective 4.1 (mitigating controls); NIST SP 800-167",
    "dom": "d4"
   },
   {
@@ -1298,7 +1298,7 @@
    ],
    "answer": 3,
    "explanation": "Segmentation and tight access rules contain an unpatchable legacy system; monitoring detects compromise of the high-risk asset.",
-   "source": "CompTIA SY0-701 objective 3.2; compensating controls guidance",
+   "source": "SY0-801 objective 4.1 (mitigating controls); compensating controls guidance",
    "dom": "d4"
   },
   {
@@ -1312,7 +1312,7 @@
    ],
    "answer": 0,
    "explanation": "Abnormal repeated external DNS queries from many hosts suggest DNS tunneling for exfiltration or participation in amplification abuse.",
-   "source": "CompTIA SY0-701 objective 4.4; DNS security guidance",
+   "source": "SY0-801 domain 4 (Security Operations); DNS security guidance",
    "dom": "d4"
   },
   {
@@ -1326,7 +1326,7 @@
    ],
    "answer": 1,
    "explanation": "Least exposure means permitting only the required port (443) and ending with an explicit deny; allowing 80 or all ports widens the attack surface unnecessarily.",
-   "source": "CompTIA Security+ SY0-701 - firewall rule scenarios",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1341,7 +1341,7 @@
    ],
    "answer": 2,
    "explanation": "The IR lifecycle runs preparation, detection/analysis, containment, eradication, recovery, lessons learned; eradication removes the threat before systems are restored.",
-   "source": "CompTIA Security+ SY0-701 - incident response",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1356,7 +1356,7 @@
    ],
    "answer": 3,
    "explanation": "A cryptographic hash (e.g. SHA-256) changes completely if a single bit differs, so matching the vendor digest proves integrity; size and headers are easy to fake.",
-   "source": "CompTIA Security+ SY0-701 - cryptography scenarios",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1371,7 +1371,7 @@
    ],
    "answer": 0,
    "explanation": "Missing intermediate certificates break the chain of trust even when the server certificate itself is valid; installing the full chain on the server resolves the warning.",
-   "source": "CompTIA Security+ SY0-701 - PKI scenarios",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1386,7 +1386,7 @@
    ],
    "answer": 1,
    "explanation": "Daily full backups restore in one step (fastest recovery, most storage); incremental restores require the full plus every incremental, and differential the full plus the latest differential.",
-   "source": "CompTIA Security+ SY0-701 - backup and availability scenarios",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1401,7 +1401,7 @@
    ],
    "answer": 2,
    "explanation": "Two logins from locations too far apart for physical travel flag likely credential theft; conditional access and MFA reduce the risk of such account takeovers.",
-   "source": "CompTIA Security+ SY0-701 - monitoring scenarios",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1416,7 +1416,7 @@
    ],
    "answer": 3,
    "explanation": "A WAF inspects HTTP requests for injection, XSS and similar layer-7 attacks; network firewalls cannot parse application payloads, though fixing the code remains the real solution.",
-   "source": "CompTIA Security+ SY0-701 - application security scenarios",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1431,7 +1431,7 @@
    ],
    "answer": 0,
    "explanation": "Least-permissive egress filtering permits only the needed web ports and denies the rest by default.",
-   "source": "CompTIA PBQ-style practice",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "dom": "d4"
   },
   {
@@ -1445,7 +1445,7 @@
    ],
    "answer": 1,
    "explanation": "Hardening means reducing the attack surface: minimal services, patched software, no default accounts, tight firewall.",
-   "source": "CompTIA PBQ-style practice",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "dom": "d4"
   },
   {
@@ -1459,7 +1459,7 @@
    ],
    "answer": 2,
    "explanation": "Parameterized queries plus allowlist validation prevent injection; scanning and TLS do not stop the payload.",
-   "source": "CompTIA PBQ-style practice",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "dom": "d4"
   },
   {
@@ -1473,7 +1473,7 @@
    ],
    "answer": 3,
    "explanation": "IdP audit logs tie account deactivation timestamps to HR termination records, directly proving the control.",
-   "source": "CompTIA PBQ-style practice",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "dom": "d4"
   },
   {
@@ -1487,7 +1487,7 @@
    ],
    "answer": 0,
    "explanation": "The 3-2-1 rule's offline/immutable copy keeps backups out of reach of network-spreading ransomware.",
-   "source": "CompTIA PBQ-style practice",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "dom": "d4"
   },
   {
@@ -1501,7 +1501,7 @@
    ],
    "answer": 1,
    "explanation": "TLS inspection appliances re-sign traffic with an internal CA; endpoints must trust that CA to avoid warnings.",
-   "source": "CompTIA PBQ-style practice",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "dom": "d4"
   },
   {
@@ -1515,7 +1515,7 @@
    ],
    "answer": 2,
    "explanation": "FIDO2 keys bind authentication to the site's origin, so a phishing page cannot replay the credential.",
-   "source": "CompTIA PBQ-style practice",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "dom": "d4"
   },
   {
@@ -1529,7 +1529,7 @@
    ],
    "answer": 3,
    "explanation": "Matching acquisition and verification hashes mathematically prove the image is bit-for-bit unchanged.",
-   "source": "CompTIA PBQ-style practice",
+   "source": "SY0-801 objective 4.2 (asset management)",
    "dom": "d4"
   },
   {
@@ -1543,7 +1543,7 @@
    ],
    "answer": 0,
    "explanation": "802.1X forces a device to authenticate (usually against RADIUS) before the switch opens the port, so unknown devices land in a guest or quarantine VLAN. MAC filtering alone is trivially spoofed.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (port security, 802.1X)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1558,7 +1558,7 @@
    ],
    "answer": 1,
    "explanation": "OAuth scopes should follow least privilege: an app that sends campaigns needs send-only or a single shared mailbox, not tenant-wide mail.readwrite. Over-scoped grants are a common breach path.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (authorization, least privilege)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1573,7 +1573,7 @@
    ],
    "answer": 2,
    "explanation": "A CASB sits between users and cloud services, discovering unsanctioned apps and enforcing policy on sanctioned ones. IPS and scanners watch threats and flaws, not SaaS adoption.",
-   "source": "CompTIA Security+ SY0-701 objective 3.1 (cloud security, shadow IT visibility)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1588,7 +1588,7 @@
    ],
    "answer": 3,
    "explanation": "Without credentials a scanner infers versions from banners, which vendors backport without changing. Credentialed scans query the patch inventory directly and are far more accurate.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (credentialed vs non-credentialed scans)",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1603,7 +1603,7 @@
    ],
    "answer": 0,
    "explanation": "Immutable (object-lock/WORM) or physically offline copies cannot be encrypted or deleted by ransomware that owns the production network. More frequent jobs to the same reachable share fail the same way.",
-   "source": "CompTIA Security+ SY0-701 objective 3.4 (backup types, resilience)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1618,7 +1618,7 @@
    ],
    "answer": 1,
    "explanation": "A secrets manager (vault) issues short-lived credentials at run time and audits access, so nothing long-lived sits in code. Base64 is encoding, not protection, and private repos still leak.",
-   "source": "CompTIA Security+ SY0-701 objective 3.1 (IaC, secrets management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1633,7 +1633,7 @@
    ],
    "answer": 2,
    "explanation": "Just-in-time privileged access grants an elevated account only for an approved window and task, then revokes it, eliminating shared standing credentials. Rotation of a shared password keeps the sharing problem.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6 (PAM: ephemeral credentials, vaulting)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1648,7 +1648,7 @@
    ],
    "answer": 3,
    "explanation": "On self-encrypting drives, destroying the key makes all ciphertext unrecoverable instantly. Degaussing does not affect flash, and multi-pass overwrite rules were designed for magnetic media.",
-   "source": "CompTIA Security+ SY0-701 objective 4.1 (asset disposal: sanitization)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1663,7 +1663,7 @@
    ],
    "answer": 0,
    "explanation": "DHCP snooping trusts only designated uplink ports to send DHCP offers and drops them from user ports, killing rogue servers. Spanning Tree and tagging do not filter DHCP messages.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (network hardening: DHCP snooping)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1678,7 +1678,7 @@
    ],
    "answer": 1,
    "explanation": "Canary tokens are honey credentials or files that no legitimate user should touch, so any use is a high-fidelity intrusion alert. Sinkholes and tarpits act on network traffic, not planted artifacts.",
-   "source": "CompTIA Security+ SY0-701 objective 4.1 (deception: honeypots/honey credentials)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1693,7 +1693,7 @@
    ],
    "answer": 2,
    "explanation": "Copier drives hold full document images; menu deletes do not erase them. Wipe to a sanitization standard or remove/destroy the drive, and obtain the destruction certificate for the audit trail.",
-   "source": "CompTIA Security+ SY0-701 objective 4.1 (asset disposal: destruction, certification)",
+   "source": "SY0-801 objective 4.2 (asset management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1708,7 +1708,7 @@
    ],
    "answer": 3,
    "explanation": "MDM jailbreak/root attestation detects a compromised OS and blocks the device from corporate apps and data until remediated. PIN length hardens the lock screen but not a broken OS.",
-   "source": "CompTIA Security+ SY0-701 objective 4.1 (MDM, jailbreaking detection)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1723,7 +1723,7 @@
    ],
    "answer": 0,
    "explanation": "Disabling the legacy protocol and patching removes the exploit path used by worms like WannaCry/NotPetya.",
-   "source": "CompTIA Security+ SY0-701 objective 4.5",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1738,7 +1738,7 @@
    ],
    "answer": 1,
    "explanation": "Disabling unneeded services reduces the attack surface; PrintNightmare-class flaws only matter where the spooler runs.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1753,7 +1753,7 @@
    ],
    "answer": 2,
    "explanation": "Exposed management interfaces must be taken off the public internet and placed behind authentication and network controls immediately.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1768,7 +1768,7 @@
    ],
    "answer": 3,
    "explanation": "Resetting the credential and enabling MFA closes the immediate hole; log review checks whether it was already used.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1783,7 +1783,7 @@
    ],
    "answer": 0,
    "explanation": "Default credentials are trivially abused, and IoT devices belong on a segment isolated from corporate systems.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1798,7 +1798,7 @@
    ],
    "answer": 1,
    "explanation": "Databases must never be internet-facing; access should traverse authenticated private connectivity.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1813,7 +1813,7 @@
    ],
    "answer": 2,
    "explanation": "JIT elevation grants admin only for the task and window approved, with an audit trail.",
-   "source": "CompTIA Security+ SY0-701 objective 4.5",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1828,7 +1828,7 @@
    ],
    "answer": 3,
    "explanation": "Pinning is a deliberate security control; inspection proxies must bypass destinations whose apps pin certificates.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1843,7 +1843,7 @@
    ],
    "answer": 0,
    "explanation": "Insider exfiltration requires evidence preservation, containment and HR/legal involvement, not ad-hoc confrontation.",
-   "source": "CompTIA Security+ SY0-701 objective 4.8",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1858,7 +1858,7 @@
    ],
    "answer": 1,
    "explanation": "Unknown USB devices may be malicious (rubber ducky, malware); they are evidence and must not be attached to any system.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1873,7 +1873,7 @@
    ],
    "answer": 2,
    "explanation": "Non-root execution, dropped capabilities and limited mounts contain a container breakout's blast radius.",
-   "source": "CompTIA Security+ SY0-701 objective 3.1",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1888,7 +1888,7 @@
    ],
    "answer": 3,
    "explanation": "Immutable or air-gapped copies survive even fully compromised admin credentials.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1903,7 +1903,7 @@
    ],
    "answer": 0,
    "explanation": "RDP must not face the internet; gateway/VPN access with MFA and network-level authentication is the standard.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1918,7 +1918,7 @@
    ],
    "answer": 1,
    "explanation": "USB device control and DLP block or flag mass copies; offboarding revokes access at departure.",
-   "source": "CompTIA Security+ SY0-701 objective 4.8",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1933,7 +1933,7 @@
    ],
    "answer": 2,
    "explanation": "Playbooks codify response steps and tabletop exercises validate them before a real incident.",
-   "source": "CompTIA Security+ SY0-701 objective 4.8",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -1949,7 +1949,7 @@
     "Lessons learned"
    ],
    "explanation": "The V8 Security Operations domain lists incident response activities as preparation, detection, containment, recovery and lessons learned.",
-   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "dom": "d4"
   },
   {
@@ -1963,7 +1963,7 @@
     "Validate"
    ],
    "explanation": "The V8 Security Operations domain lists: identify, prioritize, remediate and validate vulnerabilities.",
-   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "dom": "d4"
   },
   {
@@ -1989,7 +1989,7 @@
     ]
    ],
    "explanation": "The V8 Security Operations domain lists these incident response activities in this order.",
-   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "dom": "d4"
   },
   {
@@ -2003,7 +2003,7 @@
    ],
    "answer": 3,
    "explanation": "Least privilege limits every account to the minimum rights required, shrinking the attack surface.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): access control models",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2018,7 +2018,7 @@
    ],
    "answer": 0,
    "explanation": "File integrity monitoring hashes critical files and alerts when they change.",
-   "source": "NIST Cybersecurity Framework 2.0 (nist.gov): Detect function",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts); NIST Cybersecurity Framework 2.0 (nist.gov): Detect function",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2033,7 +2033,7 @@
    ],
    "answer": 1,
    "explanation": "SSH login attempts are recorded in the authentication log or the systemd journal.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): logging and monitoring",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2048,7 +2048,7 @@
    ],
    "answer": 2,
    "explanation": "A SIEM aggregates logs from many sources, correlates events and raises alerts.",
-   "source": "NIST Cybersecurity Framework 2.0 (nist.gov): Detect function; CompTIA Security+ SY0-701 objectives (comptia.org): SIEM use cases",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring); NIST Cybersecurity Framework 2.0 (nist.gov): Detect function",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2063,7 +2063,7 @@
    ],
    "answer": 3,
    "explanation": "Endpoint detection and response records endpoint telemetry and supports containment actions.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): endpoint protection",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2078,7 +2078,7 @@
    ],
    "answer": 0,
    "explanation": "MFA requires a second factor, so a stolen password alone is not enough to sign in.",
-   "source": "CISA guidance (cisa.gov): MFA guidance",
+   "source": "SY0-801 domain 4 (Security Operations); CISA guidance (cisa.gov): MFA guidance",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2093,7 +2093,7 @@
    ],
    "answer": 1,
    "explanation": "Preparation (policies, tooling, playbooks, training) comes before any incident is detected.",
-   "source": "NIST Cybersecurity Framework 2.0 (nist.gov): incident response; SP 800-61",
+   "source": "SY0-801 objective 4.7 (incident response); NIST Cybersecurity Framework 2.0 (nist.gov): incident response; SP 800-61",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2108,7 +2108,7 @@
    ],
    "answer": 2,
    "explanation": "Containment isolates affected systems to limit spread and buys time for eradication and recovery.",
-   "source": "NIST Cybersecurity Framework 2.0 (nist.gov): SP 800-61 incident handling",
+   "source": "SY0-801 objective 4.7 (incident response); NIST Cybersecurity Framework 2.0 (nist.gov): SP 800-61 incident handling",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2123,7 +2123,7 @@
    ],
    "answer": 3,
    "explanation": "Risk-based patching starts with exploited vulnerabilities and exposed assets.",
-   "source": "CISA guidance (cisa.gov): Known Exploited Vulnerabilities catalog",
+   "source": "SY0-801 objective 4.3 (vulnerability management); CISA guidance (cisa.gov): Known Exploited Vulnerabilities catalog",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2138,7 +2138,7 @@
    ],
    "answer": 0,
    "explanation": "A honeypot is a decoy system that reveals attacker behavior when touched.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): deception technologies",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2153,7 +2153,7 @@
    ],
    "answer": 1,
    "explanation": "Framing restrictions stop the page being embedded in a malicious overlay.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): secure application deployment",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2168,7 +2168,7 @@
    ],
    "answer": 2,
    "explanation": "Default credentials appear in vendor manuals and attacker wordlists.",
-   "source": "NIST Cybersecurity Framework 2.0 (nist.gov): Protect function, configuration management",
+   "source": "SY0-801 domain 4 (Security Operations); NIST Cybersecurity Framework 2.0 (nist.gov): Protect function, configuration management",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2183,7 +2183,7 @@
    ],
    "answer": 3,
    "explanation": "Tiered, dedicated admin accounts keep powerful credentials off everyday workstations.",
-   "source": "NIST Cybersecurity Framework 2.0 (nist.gov): identity management",
+   "source": "SY0-801 domain 4 (Security Operations); NIST Cybersecurity Framework 2.0 (nist.gov): identity management",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2198,7 +2198,7 @@
    ],
    "answer": 0,
    "explanation": "Baselines define approved settings; deviations from them are visible and fixable.",
-   "source": "NIST Cybersecurity Framework 2.0 (nist.gov): configuration management",
+   "source": "SY0-801 domain 4 (Security Operations); NIST Cybersecurity Framework 2.0 (nist.gov): configuration management",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2213,7 +2213,7 @@
    ],
    "answer": 1,
    "explanation": "MTTR measures the time from detection to containment or resolution.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): security metrics",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2228,7 +2228,7 @@
    ],
    "answer": 2,
    "explanation": "Scanners identify known issues at scale; penetration tests manually prove exploitability and impact.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): vulnerability management",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2243,7 +2243,7 @@
    ],
    "answer": 3,
    "explanation": "Percent unpatched = 10 / 200 x 100 = 5%.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 domain 4 (Security Operations); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2258,7 +2258,7 @@
    ],
    "answer": 0,
    "explanation": "Percent unpatched = 25 / 500 x 100 = 5%.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 domain 4 (Security Operations); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2273,7 +2273,7 @@
    ],
    "answer": 1,
    "explanation": "Percent unpatched = 40 / 1000 x 100 = 4%.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 domain 4 (Security Operations); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2288,7 +2288,7 @@
    ],
    "answer": 2,
    "explanation": "Percent unpatched = 5 / 250 x 100 = 2%.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 domain 4 (Security Operations); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2303,7 +2303,7 @@
    ],
    "answer": 3,
    "explanation": "Percent unpatched = 20 / 400 x 100 = 5%.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 domain 4 (Security Operations); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2318,7 +2318,7 @@
    ],
    "answer": 0,
    "explanation": "Percent unpatched = 16 / 800 x 100 = 2%.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 domain 4 (Security Operations); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2333,7 +2333,7 @@
    ],
    "answer": 1,
    "explanation": "Filtering or redacting sensitive data before it enters prompts limits exposure. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 domain 4 (Security Operations); original wording",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2348,7 +2348,7 @@
    ],
    "answer": 2,
    "explanation": "Least privilege and human approval bound what a tricked agent can do. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 4.5 (identity and access management); original wording",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2363,7 +2363,7 @@
    ],
    "answer": 3,
    "explanation": "Generated code can be insecure or reference packages that do not exist, so it needs normal review and testing. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 domain 4 (Security Operations); original wording",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2378,7 +2378,7 @@
    ],
    "answer": 0,
    "explanation": "Prompt, response and tool-call logs with identity support investigation. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts); original wording",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2393,7 +2393,7 @@
    ],
    "answer": 1,
    "explanation": "Monitoring and alerting surface drift and abuse. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 domain 4 (Security Operations); original wording",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2408,7 +2408,7 @@
    ],
    "answer": 2,
    "explanation": "Scoping the exposure, revoking access and notifying as required are core response steps. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 4.7 (incident response); original wording",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2423,7 +2423,7 @@
    ],
    "answer": 3,
    "explanation": "Endpoint detection and response records process behaviour and enables investigation and containment, which signature antivirus cannot do alone.",
-   "source": "SY0-801 objective 4.1 (endpoint security)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2438,7 +2438,7 @@
    ],
    "answer": 0,
    "explanation": "Hardening reduces the attack surface by removing or disabling everything the server does not need to do its job.",
-   "source": "SY0-801 objective 4.1 (hardening)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2453,7 +2453,7 @@
    ],
    "answer": 1,
    "explanation": "Mobile device management enforces encryption, patching and remote wipe, and can block non-compliant devices.",
-   "source": "SY0-801 objective 4.1 (mobile security)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2468,7 +2468,7 @@
    ],
    "answer": 2,
    "explanation": "A managed container lets the organisation wipe corporate data without touching personal content.",
-   "source": "SY0-801 objective 4.1 (mobile security)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2498,7 +2498,7 @@
    ],
    "answer": 0,
    "explanation": "End-of-life software accumulates unpatched flaws, so it must be isolated and scheduled for replacement.",
-   "source": "SY0-801 objective 4.2 (asset lifecycle)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2513,7 +2513,7 @@
    ],
    "answer": 1,
    "explanation": "Without an owner, findings stay unresolved because nobody is answerable for the decision to fix or accept them.",
-   "source": "SY0-801 objective 4.2 (asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2528,7 +2528,7 @@
    ],
    "answer": 2,
    "explanation": "Scanning and passive monitoring find devices that were never entered in the inventory, which is the first step to controlling them.",
-   "source": "SY0-801 objective 4.2 (asset discovery)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2543,7 +2543,7 @@
    ],
    "answer": 3,
    "explanation": "Credentials let the scanner read installed packages and configuration, which produces far fewer false results than external probing.",
-   "source": "SY0-801 objective 4.3 (vulnerability scanning)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2558,7 +2558,7 @@
    ],
    "answer": 0,
    "explanation": "CVSS rates severity. EPSS estimates exploitation probability, and both inform prioritisation alongside exposure.",
-   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2573,7 +2573,7 @@
    ],
    "answer": 1,
    "explanation": "Isolation, virtual patching or extra monitoring reduces risk until the real fix is possible, and the decision is documented.",
-   "source": "SY0-801 objective 4.3 (mitigation)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2588,7 +2588,7 @@
    ],
    "answer": 2,
    "explanation": "A penetration test chains findings into realistic attack paths, which a scanner cannot do, and needs a defined scope and rules of engagement.",
-   "source": "SY0-801 objective 4.3 (testing)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2603,7 +2603,7 @@
    ],
    "answer": 3,
    "explanation": "Static analysis inspects code for patterns such as unsanitised input, while dynamic testing runs the application.",
-   "source": "SY0-801 objective 4.3 (testing)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2618,7 +2618,7 @@
    ],
    "answer": 0,
    "explanation": "Fuzzing generates unexpected input at scale, which exposes parsing and bounds errors that manual review misses.",
-   "source": "SY0-801 objective 4.3 (testing)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2633,7 +2633,7 @@
    ],
    "answer": 1,
    "explanation": "A software bill of materials lets you answer quickly when a dependency is found vulnerable.",
-   "source": "SY0-801 objective 4.2 (asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2648,7 +2648,7 @@
    ],
    "answer": 2,
    "explanation": "Threat modelling identifies trust boundaries and attack paths early, when design changes are cheap.",
-   "source": "SY0-801 objective 4.3 (risk analysis)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2663,7 +2663,7 @@
    ],
    "answer": 3,
    "explanation": "A SIEM normalises and correlates log sources so related events become one actionable alert.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2678,7 +2678,7 @@
    ],
    "answer": 0,
    "explanation": "SOAR runs playbooks that enrich alerts and take actions such as isolating a host or blocking an address.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2693,7 +2693,7 @@
    ],
    "answer": 1,
    "explanation": "Analysts start ignoring categories of alert, so real incidents hide in the noise. Tuning and prioritisation are the fix.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2708,7 +2708,7 @@
    ],
    "answer": 2,
    "explanation": "Without a documented normal, deviations cannot be recognised, which is why baselining precedes anomaly alerting.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2723,7 +2723,7 @@
    ],
    "answer": 3,
    "explanation": "Authentication logs are the primary evidence for account misuse and are usually the first place an investigation looks.",
-   "source": "SY0-801 objective 4.8 (data sources)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2738,7 +2738,7 @@
    ],
    "answer": 0,
    "explanation": "DNS logs expose beaconing and tunnelling even when traffic is encrypted, because the lookup itself is visible.",
-   "source": "SY0-801 objective 4.8 (data sources)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2753,7 +2753,7 @@
    ],
    "answer": 1,
    "explanation": "Order of volatility puts memory and running state first, because they disappear on shutdown while disks persist.",
-   "source": "SY0-801 objective 4.7 (incident response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2813,7 +2813,7 @@
    ],
    "answer": 1,
    "explanation": "A token is a possession factor. Passwords are knowledge, biometrics are inherence and location is context.",
-   "source": "SY0-801 objective 4.5 (identity)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2828,7 +2828,7 @@
    ],
    "answer": 2,
    "explanation": "RADIUS centralises authentication, authorisation and accounting for VPN, Wi-Fi and switch access.",
-   "source": "SY0-801 objective 4.5 (identity)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2843,7 +2843,7 @@
    ],
    "answer": 3,
    "explanation": "SAML is the federation standard for browser single sign-on. OAuth is for delegated authorisation, not authentication.",
-   "source": "SY0-801 objective 4.5 (identity)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2858,7 +2858,7 @@
    ],
    "answer": 0,
    "explanation": "JIT access removes standing privilege, so there is no persistent admin credential for an attacker to steal.",
-   "source": "SY0-801 objective 4.5 (privileged access)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2873,7 +2873,7 @@
    ],
    "answer": 1,
    "explanation": "PAM vaults and brokers privileged credentials, so elevation is explicit, time-bound and recorded.",
-   "source": "SY0-801 objective 4.5 (privileged access)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2888,7 +2888,7 @@
    ],
    "answer": 2,
    "explanation": "Attribute-based access control evaluates attributes and context, which is more flexible than static roles.",
-   "source": "SY0-801 objective 4.5 (authorisation)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2903,7 +2903,7 @@
    ],
    "answer": 3,
    "explanation": "Revoking sessions and refresh tokens closes the gap where an issued token outlives the account disablement.",
-   "source": "SY0-801 objective 4.5 (identity lifecycle)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2918,7 +2918,7 @@
    ],
    "answer": 0,
    "explanation": "Short-lived, disposable runners with narrow permissions leave nothing persistent for an attacker to abuse.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2933,7 +2933,7 @@
    ],
    "answer": 1,
    "explanation": "Signing and branch protection make unauthorised code changes visible and block them before deployment.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2948,7 +2948,7 @@
    ],
    "answer": 2,
    "explanation": "Pre-approved automated actions such as isolating a host cut the time between detection and containment.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2963,7 +2963,7 @@
    ],
    "answer": 3,
    "explanation": "Automation multiplies whatever it does, so guardrails, dry runs and approval for destructive actions are essential.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2978,7 +2978,7 @@
    ],
    "answer": 0,
    "explanation": "Models can misjudge context, so a person remains accountable for containment and communication decisions.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -2993,7 +2993,7 @@
    ],
    "answer": 1,
    "explanation": "Egress records reveal the destination and volume of outbound traffic, which is how beaconing and exfiltration are spotted.",
-   "source": "SY0-801 objective 4.8 (data sources)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3008,7 +3008,7 @@
    ],
    "answer": 2,
    "explanation": "Consistent time and tamper-resistant central storage let events from different systems be correlated and trusted.",
-   "source": "SY0-801 objective 4.8 (data sources)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3023,7 +3023,7 @@
    ],
    "answer": 3,
    "explanation": "A privileged access workstation runs only approved tools, which removes the browsing and email paths most malware uses.",
-   "source": "SY0-801 objective 4.5 (privileged access)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3038,7 +3038,7 @@
    ],
    "answer": 0,
    "explanation": "Service accounts often hold broad access and are rarely rotated, which makes them a prime target unless governed.",
-   "source": "SY0-801 objective 4.5 (identity lifecycle)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3053,7 +3053,7 @@
    ],
    "answer": 1,
    "explanation": "Unique passwords stop a single compromised hash from unlocking every workstation in the estate.",
-   "source": "SY0-801 objective 4.5 (privileged access)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3083,7 +3083,7 @@
    ],
    "answer": 3,
    "explanation": "Notification duties are legal obligations with deadlines, so legal and compliance must be in the response structure from the start.",
-   "source": "SY0-801 objective 4.7 (incident response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3098,7 +3098,7 @@
    ],
    "answer": 0,
    "explanation": "One channel and one voice prevent contradictory statements, which is a legal and reputational risk in itself.",
-   "source": "SY0-801 objective 4.7 (incident response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3143,7 +3143,7 @@
    ],
    "answer": 3,
    "explanation": "Isolated, reproducible builds with controlled signing keys keep a compromised endpoint out of the release path.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3158,7 +3158,7 @@
    ],
    "answer": 0,
    "explanation": "Passive monitoring sees new MAC and IP pairs, which reveals rogue devices that never announced themselves.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3173,7 +3173,7 @@
    ],
    "answer": 1,
    "explanation": "When patching is impossible, isolating the device and limiting what it can reach becomes the primary control.",
-   "source": "SY0-801 objective 4.2 (asset lifecycle)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3188,7 +3188,7 @@
    ],
    "answer": 2,
    "explanation": "Key destruction makes the data unrecoverable, and verification produces the record that disposal was completed.",
-   "source": "SY0-801 objective 4.2 (asset disposal)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3203,7 +3203,7 @@
    ],
    "answer": 3,
    "explanation": "Dwell time measures detection effectiveness, which is why it is tracked separately from repair time.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3218,7 +3218,7 @@
    ],
    "answer": 0,
    "explanation": "Correlating authentication events across hosts reveals patterns such as one account touching many systems in minutes.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3233,7 +3233,7 @@
    ],
    "answer": 1,
    "explanation": "A honeytoken has no legitimate use, so access indicates an intruder already inside the environment.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3248,7 +3248,7 @@
    ],
    "answer": 2,
    "explanation": "Isolation stops encryption from reaching network shares while evidence is collected and the scope is established.",
-   "source": "SY0-801 objective 4.7 (incident response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3263,7 +3263,7 @@
    ],
    "answer": 3,
    "explanation": "Attackers target backups and can linger in them, so restore points need validation before they re-enter production.",
-   "source": "SY0-801 objective 4.7 (incident response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3278,7 +3278,7 @@
    ],
    "answer": 0,
    "explanation": "A common time base lets events from endpoints, network and identity be ordered into a single narrative.",
-   "source": "SY0-801 objective 4.8 (data sources)",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3308,7 +3308,7 @@
    ],
    "answer": 2,
    "explanation": "Analysis validates the alert, establishes scope and decides the response level before containment actions are taken.",
-   "source": "SY0-801 objective 4.7 (incident response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3353,7 +3353,7 @@
    ],
    "answer": 1,
    "explanation": "Playbooks give responders concrete steps, owners and decision points for a scenario such as ransomware.",
-   "source": "SY0-801 objective 4.7 (incident response)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3368,7 +3368,7 @@
    ],
    "answer": 2,
    "explanation": "A matrix defines who is called, when and by whom, which removes delay at the worst moment.",
-   "source": "SY0-801 objective 4.7 (incident response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3383,7 +3383,7 @@
    ],
    "answer": 3,
    "explanation": "Copying and documenting preserves the original for legal use and makes the analysis reproducible.",
-   "source": "SY0-801 objective 4.7 (incident response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3398,7 +3398,7 @@
    ],
    "answer": 0,
    "explanation": "The log captures scope, timeline and actions, which supports both response and later reporting obligations.",
-   "source": "SY0-801 objective 4.7 (incident response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3413,7 +3413,7 @@
    ],
    "answer": 1,
    "explanation": "Successful authentication from an unexpected place points to credential misuse, not a code fault.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3428,7 +3428,7 @@
    ],
    "answer": 2,
    "explanation": "Adding conditions such as asset criticality or expected process lineage keeps coverage while cutting noise.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3443,7 +3443,7 @@
    ],
    "answer": 3,
    "explanation": "Mapping to a known technique shows what behaviour the rule covers and what gap remains if it is disabled.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3458,7 +3458,7 @@
    ],
    "answer": 0,
    "explanation": "Intrusions are often discovered months later, so retention windows must match detection and legal timelines.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3473,7 +3473,7 @@
    ],
    "answer": 1,
    "explanation": "Adding an account to an admin group is a common persistence step, so the event needs its own alert.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3488,7 +3488,7 @@
    ],
    "answer": 2,
    "explanation": "Behavioural telemetry is what allows an analyst to reconstruct an attack on a host.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3503,7 +3503,7 @@
    ],
    "answer": 3,
    "explanation": "Continuous detection shortens the period an intruder operates unnoticed, which limits damage.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3518,7 +3518,7 @@
    ],
    "answer": 0,
    "explanation": "Context binding makes a stolen token useless elsewhere, which is a standard token theft mitigation.",
-   "source": "SY0-801 objective 4.5 (identity)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3533,7 +3533,7 @@
    ],
    "answer": 1,
    "explanation": "FIDO2 binds the assertion to the origin, so a lookalike site cannot relay it.",
-   "source": "SY0-801 objective 4.5 (identity)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3548,7 +3548,7 @@
    ],
    "answer": 2,
    "explanation": "Passwordless methods use cryptographic credentials bound to a device, which removes password reuse and phishing of secrets.",
-   "source": "SY0-801 objective 4.5 (identity)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3563,7 +3563,7 @@
    ],
    "answer": 3,
    "explanation": "Scoping claims to applications means a compromised identity provider account cannot reach everything.",
-   "source": "SY0-801 objective 4.5 (identity)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3578,7 +3578,7 @@
    ],
    "answer": 0,
    "explanation": "Stolen tickets are usable until they expire, so shorter lifetimes limit the value of a theft.",
-   "source": "SY0-801 objective 4.5 (identity)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3593,7 +3593,7 @@
    ],
    "answer": 1,
    "explanation": "Conditional access evaluates context and can deny or require stronger proof for risky sign-ins.",
-   "source": "SY0-801 objective 4.5 (identity)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3608,7 +3608,7 @@
    ],
    "answer": 2,
    "explanation": "The emergency account must work when normal paths fail, so its use is vaulted, monitored and reviewed afterwards.",
-   "source": "SY0-801 objective 4.5 (identity)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3623,7 +3623,7 @@
    ],
    "answer": 3,
    "explanation": "RBAC ties access to job function, which makes reviews and provisioning predictable.",
-   "source": "SY0-801 objective 4.5 (authorisation)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3638,7 +3638,7 @@
    ],
    "answer": 0,
    "explanation": "A rogue identity provider is a durable backdoor, so configuration changes must alert immediately.",
-   "source": "SY0-801 objective 4.5 (identity)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3653,7 +3653,7 @@
    ],
    "answer": 1,
    "explanation": "Time-bound, logged elevation reduces standing access and creates an audit trail of who elevated when.",
-   "source": "SY0-801 objective 4.5 (privileged access)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3683,7 +3683,7 @@
    ],
    "answer": 3,
    "explanation": "Unauthenticated scanning measures external exposure, which complements but does not replace internal inventory checks.",
-   "source": "SY0-801 objective 4.3 (vulnerability scanning)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3698,7 +3698,7 @@
    ],
    "answer": 0,
    "explanation": "A compensating control only reduces risk if it demonstrably blocks the path, so it must be tested like any other control.",
-   "source": "SY0-801 objective 4.3 (mitigation)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3713,7 +3713,7 @@
    ],
    "answer": 1,
    "explanation": "Clear scope and safe harbour encourage useful reports, and a triage process ensures they are acted on.",
-   "source": "SY0-801 objective 4.3 (testing)",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3728,7 +3728,7 @@
    ],
    "answer": 2,
    "explanation": "Scope and rules prevent outages and legal exposure, and define what counts as a finding.",
-   "source": "SY0-801 objective 4.3 (testing)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3743,7 +3743,7 @@
    ],
    "answer": 3,
    "explanation": "Most code is third-party, so scanning manifests and lock files catches known vulnerable components.",
-   "source": "SY0-801 objective 4.3 (testing)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3758,7 +3758,7 @@
    ],
    "answer": 0,
    "explanation": "Signature verification ties the deployed artefact to the trusted build, which blocks substitution.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3773,7 +3773,7 @@
    ],
    "answer": 1,
    "explanation": "Guardrails such as policy checks and blast-radius limits let automation run safely at speed.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3788,7 +3788,7 @@
    ],
    "answer": 2,
    "explanation": "A monitored exception for emergency accounts prevents a self-inflicted outage while keeping the action auditable.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3803,7 +3803,7 @@
    ],
    "answer": 3,
    "explanation": "Scanning templates catches public buckets and open security groups before they exist.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3818,7 +3818,7 @@
    ],
    "answer": 0,
    "explanation": "Versioning and testing make changes reviewable and reversible, which matters when the playbook can isolate hosts.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3833,7 +3833,7 @@
    ],
    "answer": 1,
    "explanation": "Context speeds triage, but a person still decides whether the alert is a real incident.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3848,7 +3848,7 @@
    ],
    "answer": 2,
    "explanation": "SaaS audit logs record in-application actions such as file shares and permission changes.",
-   "source": "SY0-801 objective 4.8 (data sources)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3863,7 +3863,7 @@
    ],
    "answer": 3,
    "explanation": "Capture gives ground truth about network traffic, which corroborates or contradicts other sources.",
-   "source": "SY0-801 objective 4.8 (data sources)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3878,7 +3878,7 @@
    ],
    "answer": 0,
    "explanation": "Consistent time is what allows events from different sources to be ordered reliably.",
-   "source": "SY0-801 objective 4.8 (data sources)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3893,7 +3893,7 @@
    ],
    "answer": 1,
    "explanation": "Control-plane logs show who created, changed or deleted resources, which is essential in cloud investigations.",
-   "source": "SY0-801 objective 4.8 (data sources)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3908,7 +3908,7 @@
    ],
    "answer": 2,
    "explanation": "Historical flow and DNS data answers exposure questions quickly during scoping.",
-   "source": "SY0-801 objective 4.8 (data sources)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3923,7 +3923,7 @@
    ],
    "answer": 3,
    "explanation": "Memory holds running processes, credentials and injected code that never touches the filesystem.",
-   "source": "SY0-801 objective 4.8 (data sources)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3938,7 +3938,7 @@
    ],
    "answer": 0,
    "explanation": "Separating visibility from action means a compromised analyst account cannot disable controls or delete data.",
-   "source": "SY0-801 objective 4.5 (privileged access)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3953,7 +3953,7 @@
    ],
    "answer": 1,
    "explanation": "Contextual severity directs limited analyst attention to what actually matters to the business.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3968,7 +3968,7 @@
    ],
    "answer": 2,
    "explanation": "Narrow automation roles limit what a hijacked pipeline or playbook can change.",
-   "source": "SY0-801 objective 4.6 (automation)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3983,7 +3983,7 @@
    ],
    "answer": 3,
    "explanation": "Classification determines who is involved and how fast, so it must be agreed before an incident.",
-   "source": "SY0-801 objective 4.7 (incident response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -3998,7 +3998,7 @@
    ],
    "answer": 0,
    "explanation": "Reconnecting an unpatched host returns the attacker's entry point, so validation precedes reconnection.",
-   "source": "SY0-801 objective 4.7 (incident response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4013,7 +4013,7 @@
    ],
    "answer": 1,
    "explanation": "Hypothesis-driven hunting tests whether a specific attack behaviour exists in the environment.",
-   "source": "SY0-801 objective 4.4 (monitoring)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4043,7 +4043,7 @@
    ],
    "answer": 3,
    "explanation": "A flaw on a system that holds regulated data or runs production ranks above the same flaw on a test box.",
-   "source": "SY0-801 objective 4.2 (asset management)",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4058,7 +4058,7 @@
    ],
    "answer": 0,
    "explanation": "Measured boot detects tampering with boot components before the operating system loads.",
-   "source": "SY0-801 objective 4.1 (endpoint security)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4073,7 +4073,7 @@
    ],
    "answer": 1,
    "explanation": "Defence in depth means a host still filters traffic even if a network rule is wrong or bypassed.",
-   "source": "SY0-801 objective 4.1 (endpoint security)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4088,7 +4088,7 @@
    ],
    "answer": 2,
    "explanation": "Controlling removable media blocks a common exfiltration and malware path while allowing approved exceptions.",
-   "source": "SY0-801 objective 4.1 (endpoint security)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4103,7 +4103,7 @@
    ],
    "answer": 3,
    "explanation": "Full-disk encryption covers the whole volume at rest, while file-level encryption protects specific files even when the system runs.",
-   "source": "SY0-801 objective 4.1 (endpoint security)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4118,7 +4118,7 @@
    ],
    "answer": 0,
    "explanation": "Attestation checks patch level, encryption and agent presence, which keeps unhealthy devices off sensitive networks.",
-   "source": "SY0-801 objective 4.1 (endpoint security)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4133,7 +4133,7 @@
    ],
    "answer": 1,
    "explanation": "MAM manages the app and its data, which is a better fit for BYOD than full device management.",
-   "source": "SY0-801 objective 4.1 (mobile security)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4148,7 +4148,7 @@
    ],
    "answer": 2,
    "explanation": "Rooting removes platform protections, so compliance policy should refuse access from such devices.",
-   "source": "SY0-801 objective 4.1 (mobile security)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4163,7 +4163,7 @@
    ],
    "answer": 3,
    "explanation": "Active scans can disturb industrial protocols, so passive capture is used to see assets and behaviour safely.",
-   "source": "SY0-801 objective 4.1 (OT security)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4178,7 +4178,7 @@
    ],
    "answer": 0,
    "explanation": "Scanning produces per-host evidence of the actual state, which is what proves the baseline is enforced.",
-   "source": "SY0-801 objective 4.1 (hardening)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4208,7 +4208,7 @@
    ],
    "answer": 2,
    "explanation": "SOAR orchestrates tools and automates playbooks, which reduces response time and analyst workload for routine alerts.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4253,7 +4253,7 @@
    ],
    "answer": 1,
    "explanation": "Flow records show who talked to whom and how much, which is useful for spotting exfiltration or scans without storing full packet content.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4268,7 +4268,7 @@
    ],
    "answer": 2,
    "explanation": "Noisy detections bury real incidents. Tuning thresholds and suppressing known good activity reduces the load on analysts.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4283,7 +4283,7 @@
    ],
    "answer": 3,
    "explanation": "A false positive is an alert on benign activity. It wastes time and, if frequent, trains people to ignore alerts.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4313,7 +4313,7 @@
    ],
    "answer": 1,
    "explanation": "Endpoint detection and response gives visibility into host behavior and lets responders contain a machine remotely.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4328,7 +4328,7 @@
    ],
    "answer": 2,
    "explanation": "Extended detection and response combines multiple telemetry sources to detect attacks that cross layers, with a unified investigation view.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4343,7 +4343,7 @@
    ],
    "answer": 3,
    "explanation": "DLP identifies and blocks or alerts on sensitive content in motion, at rest, and in use, based on patterns and classification labels.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4358,7 +4358,7 @@
    ],
    "answer": 0,
    "explanation": "A honeypot looks valuable but has no real data. Any interaction is suspicious, and observed behavior helps defenders learn tactics.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4373,7 +4373,7 @@
    ],
    "answer": 1,
    "explanation": "A honeyfile is bait with no legitimate use. Access suggests an intruder or malicious insider and triggers an alert.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4388,7 +4388,7 @@
    ],
    "answer": 2,
    "explanation": "Behavior or anomaly based detection can catch new attacks without signatures, though it needs a good baseline and generates false positives.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4403,7 +4403,7 @@
    ],
    "answer": 3,
    "explanation": "Signatures are fast and accurate for known threats but cannot spot new attacks that lack a matching pattern.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4418,7 +4418,7 @@
    ],
    "answer": 0,
    "explanation": "An IPS is placed inline and blocks traffic that matches rules. An IDS usually watches a copy of traffic and only alerts.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4433,7 +4433,7 @@
    ],
    "answer": 1,
    "explanation": "The Windows Security log records authentication events such as logons, failures, and privilege use, which is key to detecting brute force.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4448,7 +4448,7 @@
    ],
    "answer": 2,
    "explanation": "Event 4625 is an account failed to log on. 4624 is a successful logon, 4720 is a created user account, and 1102 means the audit log was cleared.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4463,7 +4463,7 @@
    ],
    "answer": 3,
    "explanation": "Clearing security logs removes evidence, so unexpected clears are a strong indicator of compromise and need immediate review.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4478,7 +4478,7 @@
    ],
    "answer": 0,
    "explanation": "A credentialed scan sees local configuration and software, giving more accurate results with fewer false positives than an outside only view.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4493,7 +4493,7 @@
    ],
    "answer": 1,
    "explanation": "The Common Vulnerability Scoring System rates severity. CVE identifies a specific flaw and CWE names a weakness category.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4508,7 +4508,7 @@
    ],
    "answer": 2,
    "explanation": "A Common Vulnerabilities and Exposures ID gives one shared name to a flaw so tools and reports refer to the same issue.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4523,7 +4523,7 @@
    ],
    "answer": 3,
    "explanation": "A catalog of known exploited vulnerabilities helps prioritize patching beyond raw severity, because active exploitation raises real risk.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4538,7 +4538,7 @@
    ],
    "answer": 0,
    "explanation": "Prioritization blends severity with exploitability, asset criticality, and exposure. A medium flaw being exploited on an internet facing system can outrank a high one that is unreachable.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4553,7 +4553,7 @@
    ],
    "answer": 1,
    "explanation": "Compensating controls reduce exposure until a fix can be installed, and the exception should be documented with a review date.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4568,7 +4568,7 @@
    ],
    "answer": 2,
    "explanation": "A follow up scan confirms the issue is gone. Without validation a finding can be marked closed while the system is still exposed.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4583,7 +4583,7 @@
    ],
    "answer": 3,
    "explanation": "An SBOM lets teams quickly find which products contain a vulnerable library when a new flaw such as a widely used logging bug is disclosed.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4598,7 +4598,7 @@
    ],
    "answer": 0,
    "explanation": "Preparation builds the plan, team, tools, and training so that detection and response can begin properly when an incident happens.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4613,7 +4613,7 @@
    ],
    "answer": 1,
    "explanation": "Containment limits damage, for example by isolating a host, and should keep evidence intact for later analysis.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4628,7 +4628,7 @@
    ],
    "answer": 2,
    "explanation": "Eradication cleans the environment of malicious artifacts and fixes the root cause, such as patching or removing a rogue account.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4643,7 +4643,7 @@
    ],
    "answer": 3,
    "explanation": "Recovery restores services from clean sources, validates function, and watches for signs the attacker has returned.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4658,7 +4658,7 @@
    ],
    "answer": 0,
    "explanation": "A lessons learned meeting turns the incident into improvements in controls, detection, and procedures, and ideally happens soon after.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4673,7 +4673,7 @@
    ],
    "answer": 1,
    "explanation": "The order of volatility says to collect the most volatile data first, such as RAM and running processes, then disk and then archives.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4688,7 +4688,7 @@
    ],
    "answer": 2,
    "explanation": "Chain of custody shows evidence was controlled and unaltered, which is needed for it to be accepted in legal proceedings.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4703,7 +4703,7 @@
    ],
    "answer": 3,
    "explanation": "Forensic images capture everything, including deleted data, and analysts work on the copy so the original stays unchanged.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4718,7 +4718,7 @@
    ],
    "answer": 0,
    "explanation": "Matching hash values show the copy is identical, which supports integrity of the evidence.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4733,7 +4733,7 @@
    ],
    "answer": 1,
    "explanation": "Powering off can lose keys and volatile data. Capturing live state first preserves what would otherwise be gone.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4748,7 +4748,7 @@
    ],
    "answer": 2,
    "explanation": "A legal hold suspends normal deletion for potentially relevant data until the matter is resolved.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4763,7 +4763,7 @@
    ],
    "answer": 3,
    "explanation": "The blue team defends and detects. Red simulates attackers, and white often sets rules and referees the exercise.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4778,7 +4778,7 @@
    ],
    "answer": 0,
    "explanation": "A red team emulates attackers to measure whether detection and response work, going beyond finding individual vulnerabilities.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4793,7 +4793,7 @@
    ],
    "answer": 1,
    "explanation": "ATT&CK is a knowledge base of attacker behavior organized by tactic. Teams map detections and tests to its techniques.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4808,7 +4808,7 @@
    ],
    "answer": 2,
    "explanation": "The Kill Chain describes the stages of an attack so defenders can disrupt the chain at any step.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4823,7 +4823,7 @@
    ],
    "answer": 3,
    "explanation": "The Diamond Model structures analysis around four features and their relationships to help link activity to a campaign.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4838,7 +4838,7 @@
    ],
    "answer": 0,
    "explanation": "Threat hunting is a proactive, hypothesis driven search for attackers who evaded automated detection.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4853,7 +4853,7 @@
    ],
    "answer": 1,
    "explanation": "Indicator sharing standards let organizations exchange machine readable threat data and load it into SIEM and firewalls.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4868,7 +4868,7 @@
    ],
    "answer": 2,
    "explanation": "Biometrics are inherent characteristics. Passwords are something you know, and tokens are something you have.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4883,7 +4883,7 @@
    ],
    "answer": 3,
    "explanation": "Multifactor needs different factor categories. A password and a PIN are both knowledge factors, so that is still single factor.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4898,7 +4898,7 @@
    ],
    "answer": 0,
    "explanation": "Time based one time passwords are generated by an authenticator app from a shared secret and the current time, often every thirty seconds.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4913,7 +4913,7 @@
    ],
    "answer": 1,
    "explanation": "HOTP uses a counter value, so codes remain valid until used and may fall out of sync if generated but not submitted.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4928,7 +4928,7 @@
    ],
    "answer": 2,
    "explanation": "FIDO2 binds credentials to the genuine site, so a fake site cannot capture a usable response, unlike codes that can be typed into a phishing page.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4943,7 +4943,7 @@
    ],
    "answer": 3,
    "explanation": "Attackers spam approval prompts hoping the user taps allow. Number matching and rate limits reduce the risk.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4958,7 +4958,7 @@
    ],
    "answer": 0,
    "explanation": "RADIUS lets access points and VPN servers check credentials with a central server and log sessions.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4973,7 +4973,7 @@
    ],
    "answer": 1,
    "explanation": "TACACS+ encrypts the whole payload and allows granular command authorization for administrators on network devices.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -4988,7 +4988,7 @@
    ],
    "answer": 2,
    "explanation": "LDAP reads and writes directory objects. LDAPS or StartTLS should protect the connection.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5003,7 +5003,7 @@
    ],
    "answer": 3,
    "explanation": "Kerberos uses a key distribution center that issues tickets, so passwords are not sent across the network on each request.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5018,7 +5018,7 @@
    ],
    "answer": 0,
    "explanation": "Silver tickets forge service tickets with a service account hash. Golden tickets forge ticket granting tickets with the krbtgt hash.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5033,7 +5033,7 @@
    ],
    "answer": 1,
    "explanation": "SAML exchanges authentication assertions between an identity provider and service providers, which enables single sign on across organizations.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5048,7 +5048,7 @@
    ],
    "answer": 2,
    "explanation": "OAuth issues access tokens that grant limited scope. OpenID Connect adds authentication on top of it.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5063,7 +5063,7 @@
    ],
    "answer": 3,
    "explanation": "OIDC returns an ID token that confirms who signed in, which is widely used for modern web and mobile sign in.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5078,7 +5078,7 @@
    ],
    "answer": 0,
    "explanation": "In DAC owners assign permissions, as in typical file sharing. It is flexible but can lead to uneven protection.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5093,7 +5093,7 @@
    ],
    "answer": 1,
    "explanation": "MAC enforces centrally defined classifications that users cannot change, and is common in government and military settings.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5108,7 +5108,7 @@
    ],
    "answer": 2,
    "explanation": "RBAC maps users to roles with permissions, which makes administration simpler when people change jobs.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5123,7 +5123,7 @@
    ],
    "answer": 3,
    "explanation": "ABAC uses policies over subject, resource, and environment attributes, so it supports fine grained and context aware decisions.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5138,7 +5138,7 @@
    ],
    "answer": 0,
    "explanation": "Rule based access control enforces conditions that apply to everyone, such as a time restriction or an allow list.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5153,7 +5153,7 @@
    ],
    "answer": 1,
    "explanation": "Authentication proves who you are. Authorization decides what you can do, and accounting records what you did.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5168,7 +5168,7 @@
    ],
    "answer": 2,
    "explanation": "After identity is proven, authorization checks permissions or policy to allow or deny specific actions.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5183,7 +5183,7 @@
    ],
    "answer": 3,
    "explanation": "SSO reduces password fatigue and centralizes control, though a compromised session or credential can expose many applications.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5198,7 +5198,7 @@
    ],
    "answer": 0,
    "explanation": "JIT access reduces the time an attacker can abuse admin privileges, and activity during the window can be recorded.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5213,7 +5213,7 @@
    ],
    "answer": 1,
    "explanation": "PAM vaults credentials, brokers access, and monitors sessions, so admins do not know the real passwords.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5228,7 +5228,7 @@
    ],
    "answer": 2,
    "explanation": "Service accounts need least privilege, strong secrets, and monitoring, and they should be blocked from interactive logon.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5243,7 +5243,7 @@
    ],
    "answer": 3,
    "explanation": "Shared accounts hide who did what, which breaks audit trails and non-repudiation.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5258,7 +5258,7 @@
    ],
    "answer": 0,
    "explanation": "Lockout limits online guessing, but it can be abused for denial of service against users.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5273,7 +5273,7 @@
    ],
    "answer": 1,
    "explanation": "History stores previous hashes so that users cannot cycle back to an older password.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5288,7 +5288,7 @@
    ],
    "answer": 2,
    "explanation": "Current guidance favors longer passphrases, checking against breached lists, and changing only on evidence of compromise.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5303,7 +5303,7 @@
    ],
    "answer": 3,
    "explanation": "A manager generates and stores unique passwords behind one strong secret and MFA, which limits damage from reuse.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5318,7 +5318,7 @@
    ],
    "answer": 0,
    "explanation": "Smart cards store private keys on a chip and usually need a PIN, giving two factors in one login.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5333,7 +5333,7 @@
    ],
    "answer": 1,
    "explanation": "False rejection rate measures legitimate users denied. False acceptance means an impostor gets in, which is the more dangerous error.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5348,7 +5348,7 @@
    ],
    "answer": 2,
    "explanation": "The crossover error rate, or equal error rate, is used to compare biometric systems. A lower value means better accuracy.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5363,7 +5363,7 @@
    ],
    "answer": 3,
    "explanation": "Automated provisioning ties access to joiner, mover, and leaver events, which reduces orphaned accounts and leftover permissions.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5378,7 +5378,7 @@
    ],
    "answer": 0,
    "explanation": "Privilege creep happens when access is added but not removed. Periodic reviews and role changes handling prevent it.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5393,7 +5393,7 @@
    ],
    "answer": 1,
    "explanation": "Escalation can be vertical, gaining admin rights, or horizontal, accessing another user's data at the same level.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5408,7 +5408,7 @@
    ],
    "answer": 2,
    "explanation": "Federation lets users from one organization access another's resources with their own credentials, using standards such as SAML or OIDC.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5423,7 +5423,7 @@
    ],
    "answer": 3,
    "explanation": "Conditional access evaluates signals like device state, location, and risk, and can require MFA or block access.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5438,7 +5438,7 @@
    ],
    "answer": 0,
    "explanation": "Timeouts reduce the chance that someone uses an unattended session and shrink the window for stolen session tokens.",
-   "source": "SY0-801 objective 4.6 (identity and access management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5453,7 +5453,7 @@
    ],
    "answer": 1,
    "explanation": "You cannot protect what you do not know exists, so inventory of hardware, software, and data is the base of every other control.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.2 (asset management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5468,7 +5468,7 @@
    ],
    "answer": 2,
    "explanation": "Tags tied to inventory records make audits and loss detection faster and reduce errors in tracking.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.2 (asset management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5483,7 +5483,7 @@
    ],
    "answer": 3,
    "explanation": "Decommissioning includes sanitization, record updates, and certificate of destruction, so data does not leave with the device.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.2 (asset management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5498,7 +5498,7 @@
    ],
    "answer": 0,
    "explanation": "A certificate records the media, method, and date of destruction, which supports compliance and audit.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.2 (asset management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5513,7 +5513,7 @@
    ],
    "answer": 1,
    "explanation": "Bring your own device offers flexibility but needs controls such as MDM and clear policies on data ownership.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5528,7 +5528,7 @@
    ],
    "answer": 2,
    "explanation": "Corporate owned, personally enabled devices give the company control over configuration while allowing limited personal use.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5543,7 +5543,7 @@
    ],
    "answer": 3,
    "explanation": "MDM provides inventory, policy enforcement, locate, lock, and wipe actions for enrolled devices.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5558,7 +5558,7 @@
    ],
    "answer": 0,
    "explanation": "Sideloaded apps bypass store review, and so are a common source of malware unless blocked by policy.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5573,7 +5573,7 @@
    ],
    "answer": 1,
    "explanation": "A site survey maps coverage and interference and helps position access points and detect unauthorized devices.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5588,7 +5588,7 @@
    ],
    "answer": 2,
    "explanation": "Rogue devices create backdoors around the perimeter. Wireless scans and switch port controls help find and block them.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5603,7 +5603,7 @@
    ],
    "answer": 3,
    "explanation": "Allow lists block unknown programs, which controls both malware and unlicensed or risky software.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5618,7 +5618,7 @@
    ],
    "answer": 0,
    "explanation": "Central logs stop attackers from erasing local evidence and let analysts search across systems.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5633,7 +5633,7 @@
    ],
    "answer": 1,
    "explanation": "Logs held on a separate protected system are much harder for an attacker to alter or delete.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5648,7 +5648,7 @@
    ],
    "answer": 2,
    "explanation": "Web access logs help find scanning, injection attempts, and abnormal behavior, such as many requests with error codes.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5663,7 +5663,7 @@
    ],
    "answer": 3,
    "explanation": "DNS logs show requested domain names, which can expose malware beaconing or data exfiltration over DNS.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5678,7 +5678,7 @@
    ],
    "answer": 0,
    "explanation": "Scans probe many ports or hosts in a short time, which creates a distinctive pattern of denied connections.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5693,7 +5693,7 @@
    ],
    "answer": 1,
    "explanation": "Admin activity is high risk, so unusual times, commands, or targets are reviewed and investigated.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5708,7 +5708,7 @@
    ],
    "answer": 2,
    "explanation": "Automation executes containment within seconds when criteria are met, while analysts review and decide follow up steps.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5723,7 +5723,7 @@
    ],
    "answer": 3,
    "explanation": "Automated configuration reduces human error and drift, and it records exactly what was applied.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5738,7 +5738,7 @@
    ],
    "answer": 0,
    "explanation": "Automation accounts should have least privilege and separate identities, so a compromise or mistake does not affect everything.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5753,7 +5753,7 @@
    ],
    "answer": 1,
    "explanation": "Human review is kept for high impact actions so mistakes in automation do not cause outages or data loss.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5768,7 +5768,7 @@
    ],
    "answer": 2,
    "explanation": "Integrated tickets assign owners, track status, and create metrics for audit and improvement.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5783,7 +5783,7 @@
    ],
    "answer": 3,
    "explanation": "Knowing the components lets teams find and patch affected systems quickly when a new flaw is announced.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5798,7 +5798,7 @@
    ],
    "answer": 0,
    "explanation": "Scanners can disrupt old or industrial systems, so teams tune checks and schedule them to limit risk.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5813,7 +5813,7 @@
    ],
    "answer": 1,
    "explanation": "Findings need owners, deadlines, and validation. Severity and exposure determine the target timeframe.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5828,7 +5828,7 @@
    ],
    "answer": 2,
    "explanation": "Actionable reports include evidence and clear steps so engineers can reproduce and fix issues.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5843,7 +5843,7 @@
    ],
    "answer": 3,
    "explanation": "A true positive means detection and reality agree that malicious activity occurred, and it warrants response.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5858,7 +5858,7 @@
    ],
    "answer": 0,
    "explanation": "Dwell time is a key detection metric. Shorter dwell time limits damage and cost of a breach.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5873,7 +5873,7 @@
    ],
    "answer": 1,
    "explanation": "Rewriting lets the gateway evaluate a link when the user clicks, which catches sites that turn malicious after delivery.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5888,7 +5888,7 @@
    ],
    "answer": 2,
    "explanation": "Email DLP detects patterns such as account numbers and can block, encrypt, or require approval before sending.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5903,7 +5903,7 @@
    ],
    "answer": 3,
    "explanation": "S/MIME uses certificates for signing and encryption, which provides authenticity and confidentiality of message content.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5918,7 +5918,7 @@
    ],
    "answer": 0,
    "explanation": "STARTTLS upgrades a plain connection to encrypted if both sides support it, which protects mail in transit between servers.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5933,7 +5933,7 @@
    ],
    "answer": 1,
    "explanation": "Treat it as possible compromise. Revoke sessions, reset passwords, check mailbox rules, and scan the endpoint for follow up activity.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5948,7 +5948,7 @@
    ],
    "answer": 2,
    "explanation": "Attackers often create forwarding rules to keep access to mail after a password reset, so rules must be reviewed.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5963,7 +5963,7 @@
    ],
    "answer": 3,
    "explanation": "Legacy protocols send credentials without modern checks, so blocking them closes a bypass path around multifactor.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5978,7 +5978,7 @@
    ],
    "answer": 0,
    "explanation": "Standard role templates apply least privilege consistently and reduce errors made by copying another user's rights.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5993,7 +5993,7 @@
    ],
    "answer": 1,
    "explanation": "Checking all systems, including SaaS and shared accounts, avoids orphaned accounts that could be abused.",
-   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6008,7 +6008,7 @@
    ],
    "answer": 2,
    "explanation": "Packet captures hold payloads and headers, so analysts can reconstruct sessions. Flow data and syslog do not keep the full contents of the traffic.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6023,7 +6023,7 @@
    ],
    "answer": 3,
    "explanation": "Seeing listening ports and established connections helps responders spot unexpected remote sessions or backdoors on a host.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6038,7 +6038,7 @@
    ],
    "answer": 0,
    "explanation": "Ping tests reachability using ICMP echo. Traceroute shows the path, and nslookup queries DNS records.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6053,7 +6053,7 @@
    ],
    "answer": 1,
    "explanation": "Traceroute shows each router along the path and where delays or drops occur, which helps locate network faults or odd routing.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6068,7 +6068,7 @@
    ],
    "answer": 2,
    "explanation": "DNS query tools help verify records and spot poisoned answers or unexpected changes to domain data.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6083,7 +6083,7 @@
    ],
    "answer": 3,
    "explanation": "Nmap discovers hosts, open ports, and service versions, and is widely used by both administrators and attackers during reconnaissance.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6098,7 +6098,7 @@
    ],
    "answer": 0,
    "explanation": "The strings tool pulls readable text from files, which can reveal URLs, commands, and messages that give clues about malware behavior.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6113,7 +6113,7 @@
    ],
    "answer": 1,
    "explanation": "Hashing a file lets analysts check reputation databases and confirm the file has not changed since collection.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6128,7 +6128,7 @@
    ],
    "answer": 2,
    "explanation": "Imaging tools make an exact copy including unallocated space, and a write blocker prevents any change to the original drive.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6143,7 +6143,7 @@
    ],
    "answer": 3,
    "explanation": "A write blocker allows reading but not changing the source drive, which preserves integrity of evidence.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6158,7 +6158,7 @@
    ],
    "answer": 0,
    "explanation": "A snapshot saves disk and memory state, so investigators can examine the system at that moment, without losing volatile data.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6173,7 +6173,7 @@
    ],
    "answer": 1,
    "explanation": "Identification determines whether an event is a real incident and its scope, so the right response and priority can be applied.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6188,7 +6188,7 @@
    ],
    "answer": 2,
    "explanation": "Regulated data exposure triggers notification duties and legal exposure, so executives and counsel must be told as soon as it is confirmed.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6203,7 +6203,7 @@
    ],
    "answer": 3,
    "explanation": "Priority reflects impact on business operations and data sensitivity, with the number of systems affected also important.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6218,7 +6218,7 @@
    ],
    "answer": 0,
    "explanation": "Once a system is wiped, the evidence and root cause are lost, so it should be collected first if investigation is needed.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6233,7 +6233,7 @@
    ],
    "answer": 1,
    "explanation": "If attackers control email or chat, they can monitor the response, so responders use separate channels to plan containment.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6248,7 +6248,7 @@
    ],
    "answer": 2,
    "explanation": "Inventory data identifies affected products and versions, which shortens the time to scope exposure and begin patching.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6263,7 +6263,7 @@
    ],
    "answer": 3,
    "explanation": "Network isolation stops lateral movement and command traffic while preserving memory and running processes for analysis.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6278,7 +6278,7 @@
    ],
    "answer": 0,
    "explanation": "Authentication and sudo logs record privileged commands and logon events, which help build timelines of administrative activity.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6293,7 +6293,7 @@
    ],
    "answer": 1,
    "explanation": "Centralization with synchronized time allows analysts to link events across systems and follow the attacker's path.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6308,7 +6308,7 @@
    ],
    "answer": 2,
    "explanation": "IOCs are observable evidence of malicious activity and can be shared and searched for across systems to find other victims.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6323,7 +6323,7 @@
    ],
    "answer": 3,
    "explanation": "TTPs describe how adversaries operate. They are more durable than IOCs, because attackers change tools and addresses more often than habits.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6338,7 +6338,7 @@
    ],
    "answer": 0,
    "explanation": "Running the sample in isolation shows behavior such as network calls and registry changes that static review may miss.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6353,7 +6353,7 @@
    ],
    "answer": 1,
    "explanation": "Static analysis inspects strings, headers, and disassembly. It is safe from execution but can be defeated by packing and obfuscation.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6368,7 +6368,7 @@
    ],
    "answer": 2,
    "explanation": "Contacting law enforcement has legal and reputational effects, so it is decided by leadership with counsel rather than by technical staff alone.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6383,7 +6383,7 @@
    ],
    "answer": 3,
    "explanation": "Carving finds file signatures in unallocated space, so deleted content may be recovered even without file system records.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6398,7 +6398,7 @@
    ],
    "answer": 0,
    "explanation": "Prefetch and similar artifacts show execution history, which helps analysts build a timeline of what ran on a system and when.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6413,7 +6413,7 @@
    ],
    "answer": 1,
    "explanation": "Courts need proof that the evidence was handled properly and not changed, which is shown by custody records and matching hashes.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6428,7 +6428,7 @@
    ],
    "answer": 2,
    "explanation": "Teams review decisions, timeline, and gaps, then update controls, playbooks, and training so the same failure is less likely to recur.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6443,7 +6443,7 @@
    ],
    "answer": 3,
    "explanation": "After restoration, systems are validated, hardened, and watched closely for signs that the attacker is still present or returns.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6458,7 +6458,7 @@
    ],
    "answer": 0,
    "explanation": "Quickly detecting persistence methods and odd logins cuts the time the attacker has to move or steal data.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6473,7 +6473,7 @@
    ],
    "answer": 1,
    "explanation": "Resetting passwords alone is not enough, since stolen sessions and tokens can continue to work until revoked.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6488,7 +6488,7 @@
    ],
    "answer": 2,
    "explanation": "Clean immutable backups let organizations restore without relying on attackers, and testing proves that recovery meets time targets.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -6503,7 +6503,7 @@
    ],
    "answer": 3,
    "explanation": "Updating playbooks incorporates what worked and failed, so future responders have better procedures and tooling.",
-   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
   }

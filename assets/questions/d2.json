@@ -12,7 +12,7 @@
    ],
    "answer": 0,
    "explanation": "Whaling is spear phishing aimed at senior executives or impersonating them. Smishing is SMS phishing, vishing is voice phishing, and typosquatting registers look-alike domains.",
-   "source": "CompTIA Security+ SY0-701 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -27,7 +27,7 @@
    ],
    "answer": 1,
    "explanation": "A distributed denial-of-service (DDoS) attack uses many bots to overwhelm a target. ARP and DNS poisoning redirect or corrupt name/address resolution instead of flooding.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (network attacks)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -42,7 +42,7 @@
    ],
    "answer": 2,
    "explanation": "Unsalted fast hashes are vulnerable to rainbow tables and GPU cracking; identical passwords share one hash. Passwords should use salted, slow functions such as bcrypt, scrypt, Argon2 or PBKDF2.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (hashing and password storage)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -57,7 +57,7 @@
    ],
    "answer": 3,
    "explanation": "A zero-day is exploited before the vendor knows about it or ships a fix, so defenders have zero days of warning.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (vulnerability types)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -72,7 +72,7 @@
    ],
    "answer": 0,
    "explanation": "DNS tunneling encodes data in DNS queries/responses to smuggle it past controls. DNSSEC signs records; round robin and split horizon are legitimate resolution patterns.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (data exfiltration techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -87,7 +87,7 @@
    ],
    "answer": 1,
    "explanation": "Typosquatting (URL hijacking) registers misspelled domains to catch mistyped traffic, often for phishing or malware.",
-   "source": "CompTIA Security+ SY0-701 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -102,7 +102,7 @@
    ],
    "answer": 2,
    "explanation": "Ransomware encrypts victim data and extorts payment. Spyware steals information, rootkits hide deep access, adware shows unwanted ads.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (malware types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -117,7 +117,7 @@
    ],
    "answer": 3,
    "explanation": "SQL injection puts crafted SQL into unvalidated input so the database executes it. Parameterized queries and least-privilege DB accounts prevent it.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (application attacks)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -132,7 +132,7 @@
    ],
    "answer": 0,
    "explanation": "XSS injects attacker scripts into pages viewed by other users, running with the site's origin in their browsers. Output encoding and CSP mitigate it.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (application attacks)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -147,7 +147,7 @@
    ],
    "answer": 1,
    "explanation": "SSL-stripping keeps the victim on plain HTTP. HSTS tells browsers to only use HTTPS for the domain, defeating the downgrade after first contact (or via preload).",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (on-path attacks)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -162,7 +162,7 @@
    ],
    "answer": 2,
    "explanation": "An evil twin mimics the legitimate SSID to lure clients. Deauth floods knock clients off but are a helper technique, not the impersonation itself.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (wireless attacks)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -177,7 +177,7 @@
    ],
    "answer": 3,
    "explanation": "Unsanitized input concatenated into SQL enables injection. CSRF rides on user sessions; traversal targets file paths.",
-   "source": "OWASP Top 10; SY0-701 objective 2.3 (application vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); OWASP Top 10",
    "sh": "ok",
    "dom": "d2"
   },
@@ -192,7 +192,7 @@
    ],
    "answer": 0,
    "explanation": "A web application firewall inspects HTTP traffic for application-layer attacks like SQLi and XSS; network-layer spoofing needs other controls.",
-   "source": "CompTIA SY0-701 objective 3.2; OWASP WAF guidance",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); OWASP WAF guidance",
    "dom": "d2"
   },
   {
@@ -206,7 +206,7 @@
    ],
    "answer": 1,
    "explanation": "SSL stripping intercepts the initial HTTP connection and prevents the upgrade to HTTPS; HSTS is the standard mitigation.",
-   "source": "CompTIA SY0-701 objective 1.4; OWASP transport layer guidance",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); OWASP transport layer guidance",
    "dom": "d2"
   },
   {
@@ -220,7 +220,7 @@
    ],
    "answer": 2,
    "explanation": "An evil twin is a rogue AP impersonating a trusted SSID; victims connect and surrender credentials or traffic.",
-   "source": "CompTIA SY0-701 objective 1.2",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "dom": "d2"
   },
   {
@@ -234,7 +234,7 @@
    ],
    "answer": 3,
    "explanation": "Service accounts commonly hold elevated rights with static passwords and no MFA, making their theft high-value and low-noise.",
-   "source": "CompTIA SY0-701 objective 3.3",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "dom": "d2"
   },
   {
@@ -248,7 +248,7 @@
    ],
    "answer": 0,
    "explanation": "Rather than contacting victims directly, the attacker compromises a site the group trusts and waits for them to visit; drive-by downloads then exploit their browsers.",
-   "source": "CompTIA Security+ SY0-701 objectives - threat types",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -263,7 +263,7 @@
    ],
    "answer": 1,
    "explanation": "An on-path attacker sits between the parties, relaying and potentially modifying messages in both directions.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d2"
   },
   {
@@ -277,7 +277,7 @@
    ],
    "answer": 2,
    "explanation": "Contain first: isolate the host to stop C2 and lateral movement; eradication (reimage) follows after scoping.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d2"
   },
   {
@@ -291,7 +291,7 @@
    ],
    "answer": 3,
    "explanation": "Forged ARP replies rewrite victims' ARP caches so gateway traffic flows through the attacker (enables on-path).",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d2"
   },
   {
@@ -305,7 +305,7 @@
    ],
    "answer": 0,
    "explanation": "Reducing the attack surface means disabling unneeded services, ports and entry points available to attackers.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d2"
   },
   {
@@ -319,7 +319,7 @@
    ],
    "answer": 1,
    "explanation": "Spear phishing researches and personalizes the lure for one target; whaling is spear phishing aimed at executives.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d2"
   },
   {
@@ -333,7 +333,7 @@
    ],
    "answer": 2,
    "explanation": "Zero days are unknown to the vendor when exploited; only mitigations and detection help until a patch ships.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d2"
   },
   {
@@ -347,7 +347,7 @@
    ],
    "answer": 3,
    "explanation": "Credential stuffing exploits password reuse: breach dumps from one site are tried against many others.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d2"
   },
   {
@@ -361,7 +361,7 @@
    ],
    "answer": 0,
    "explanation": "The WPS PIN's split validation reduces it to ~11,000 guesses; recovering it yields the network passphrase.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d2"
   },
   {
@@ -375,7 +375,7 @@
    ],
    "answer": 1,
    "explanation": "Logins from geographically distant locations too quickly for physical travel indicate credential compromise.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d2"
   },
   {
@@ -389,7 +389,7 @@
    ],
    "answer": 2,
    "explanation": "CSRF abuses the browser's automatic attachment of session cookies, so the forged request runs with the victim's authenticated session. XSS runs attacker script in the page itself; CSRF only rides the session.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (request forgery)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -404,7 +404,7 @@
    ],
    "answer": 3,
    "explanation": "This is time-of-check to time-of-use (TOCTOU): state changes between validation and use. Defenses include atomic operations, file descriptors instead of paths, and locking.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (race conditions / TOCTOU)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -419,7 +419,7 @@
    ],
    "answer": 0,
    "explanation": "A buffer overflow writes past the allocated region; overwritten return addresses let an attacker redirect execution. Modern mitigations include ASLR, DEP/NX and stack canaries.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (buffer overflow)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -434,7 +434,7 @@
    ],
    "answer": 1,
    "explanation": "Directory (path) traversal escapes the intended web root with ../ sequences. Fix by canonicalizing paths, rejecting traversal sequences and confining the process to its document root.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (directory traversal)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -449,7 +449,7 @@
    ],
    "answer": 2,
    "explanation": "SSRF makes the server issue attacker-chosen requests, reaching internal addresses the attacker cannot touch directly. Allow-list destinations and block link-local/metadata ranges.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (request forgery)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -464,7 +464,7 @@
    ],
    "answer": 3,
    "explanation": "A malicious update to a trusted dependency is a supply chain attack: trust in the vendor or package delivers the payload. Pin versions, verify signatures and scan dependencies.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (supply chain, malicious update)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -479,7 +479,7 @@
    ],
    "answer": 0,
    "explanation": "Steganography conceals the existence of data inside an innocuous carrier such as an image or audio file. Tokenization and masking replace or redact visible data rather than hiding a payload in a carrier.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (obfuscation: steganography)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -494,7 +494,7 @@
    ],
    "answer": 1,
    "explanation": "Open-source intelligence (OSINT) is collected from public sources. It is cheap and broad but needs vetting, unlike closed commercial feeds or an organization's own telemetry.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (threat intelligence: OSINT)",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -509,7 +509,7 @@
    ],
    "answer": 2,
    "explanation": "An IoC is a forensic artifact, such as a file hash, domain or registry key, that indicates a probable intrusion. TTPs instead describe how adversaries behave, and KRIs are business risk metrics.",
-   "source": "CompTIA Security+ SY0-701 objective 4.8 (indicators of compromise)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -524,7 +524,7 @@
    ],
    "answer": 3,
    "explanation": "Spraying tries one or a few common passwords across many accounts, staying under per-account lockout thresholds. Credential stuffing instead replays known breached username/password pairs.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (password attacks: spraying)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -539,7 +539,7 @@
    ],
    "answer": 0,
    "explanation": "Amplification attacks abuse UDP services whose answers far exceed the query size, reflecting magnified traffic at the spoofed victim. Egress filtering (BCP 38) and resolver hardening mitigate it.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (amplified/reflected DDoS)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -554,7 +554,7 @@
    ],
    "answer": 1,
    "explanation": "Obfuscated code disguises its logic so analysts and signature scanners cannot easily recognize it.",
-   "source": "CompTIA Security+ SY0-701 objective 1.2",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -569,7 +569,7 @@
    ],
    "answer": 2,
    "explanation": "Sideloaded apps skip official store review, so MDM policies typically block sideloading on managed devices.",
-   "source": "CompTIA Security+ SY0-701 objective 4.1",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -584,7 +584,7 @@
    ],
    "answer": 3,
    "explanation": "Passive recon uses public sources (OSINT, DNS records) without contacting the target; active recon (scans, probes) does.",
-   "source": "CompTIA Security+ SY0-701 objective 1.1",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -599,7 +599,7 @@
    ],
    "answer": 0,
    "explanation": "Downgrade attacks push both ends to weaker protocol versions; disabling legacy versions (TLS 1.0/1.1) prevents them.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -614,7 +614,7 @@
    ],
    "answer": 1,
    "explanation": "Fileless malware lives in memory and abuses built-in tools (PowerShell, WMI), evading signature antivirus.",
-   "source": "CompTIA Security+ SY0-701 objective 1.2",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -629,7 +629,7 @@
    ],
    "answer": 2,
    "explanation": "LotL attacks abuse trusted admin tools, blending into normal activity and bypassing allowlist assumptions.",
-   "source": "CompTIA Security+ SY0-701 objective 1.2",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -644,7 +644,7 @@
    ],
    "answer": 3,
    "explanation": "Modern SMB runs directly over TCP 445. WannaCry exploited the SMBv1 EternalBlue vulnerability, which is why SMBv1 is disabled and 445 is blocked at perimeters.",
-   "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -659,7 +659,7 @@
    ],
    "answer": 0,
    "explanation": "The RPC endpoint mapper listens on TCP 135 and hands out dynamic ports for services such as WMI. It should be blocked at network boundaries and between user segments.",
-   "source": "CompTIA Security+ SY0-701 / A+ port list (MS-RPC 135)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -674,7 +674,7 @@
    ],
    "answer": 1,
    "explanation": "LLMNR answers name queries on UDP 5355 and will hand an attacker a crackable authentication hash via tools like Responder; hardened environments disable it and mDNS.",
-   "source": "CompTIA Security+ SY0-701 / A+ port list (LLMNR 5355)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -689,7 +689,7 @@
    ],
    "answer": 2,
    "explanation": "Open memcached on UDP 11211 was abused for record amplification attacks; it must never be internet-exposed.",
-   "source": "IANA service name registry; US-CERT alert TA18-201A",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); IANA service name registry; US-CERT alert TA18-201A",
    "sh": "ok",
    "dom": "d2"
   },
@@ -704,7 +704,7 @@
    ],
    "answer": 3,
    "explanation": "Docker's unauthenticated plain-HTTP API uses TCP 2375; 2376 is the TLS-protected port.",
-   "source": "Docker documentation; IANA registry",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources); Docker documentation; IANA registry",
    "sh": "ok",
    "dom": "d2"
   },
@@ -719,7 +719,7 @@
    ],
    "answer": 0,
    "explanation": "IPMI RMCP runs on UDP 623; exposed BMCs allow full server takeover and need isolation.",
-   "source": "IANA service name registry; CISA guidance",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces); IANA service name registry; CISA guidance",
    "sh": "ok",
    "dom": "d2"
   },
@@ -734,7 +734,7 @@
    ],
    "answer": 1,
    "explanation": "SSDP listens on UDP 1900; internet-exposed UPnP devices reflect and amplify traffic.",
-   "source": "IANA service name registry; US-CERT alert TA14-017A",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); IANA service name registry; US-CERT alert TA14-017A",
    "sh": "ok",
    "dom": "d2"
   },
@@ -749,7 +749,7 @@
    ],
    "answer": 2,
    "explanation": "FIDO2 keys bind authentication to the real origin, so a look-alike domain cannot replay the credential. Filtering blocks the page and training reduces clicks.",
-   "source": "CompTIA Security+ SY0-701 objectives 2.2 and 4.6",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -764,7 +764,7 @@
    ],
    "answer": 3,
    "explanation": "A quote breaking the query into an error is a classic injection signal. Parameterized statements stop input from changing the query structure.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (SQL injection)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -779,7 +779,7 @@
    ],
    "answer": 0,
    "explanation": "Technical device control stops the drive from mounting; disabling autorun prevents automatic execution; training addresses the baiting behavior.",
-   "source": "CompTIA Security+ SY0-701 objectives 2.2 and 3.5",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -794,7 +794,7 @@
    ],
    "answer": 1,
    "explanation": "Dependency confusion and malicious releases are stopped by lockfiles, vetted internal registries/proxies, scanning and change review, not timing or privileges.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (supply chain / dependency attacks)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -809,7 +809,7 @@
    ],
    "answer": 2,
    "explanation": "Domain generation algorithms produce pseudo-random domains for C2; odd-hours queries to many random domains are classic beaconing.",
-   "source": "CompTIA SY0-701 objective 4.4; threat detection guidance",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); threat detection guidance",
    "dom": "d2"
   },
   {
@@ -823,7 +823,7 @@
    ],
    "answer": 3,
    "explanation": "With DMARC p=reject and aligned SPF/DKIM, receiving servers reject spoofed mail claiming your domain.",
-   "source": "CompTIA SY0-701 objective 1.4; RFC 7489",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); RFC 7489",
    "dom": "d2"
   },
   {
@@ -837,7 +837,7 @@
    ],
    "answer": 0,
    "explanation": "Rapid repeated failures from one source are the signature of password guessing; account lockout, throttling and blocking the source IP are standard countermeasures.",
-   "source": "CompTIA Security+ SY0-701 - log analysis scenarios",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -852,7 +852,7 @@
    ],
    "answer": 1,
    "explanation": "The targeted content, executive recipient and look-alike sender domain mark it as spear phishing/whaling; verification out of band and reporting are the correct responses.",
-   "source": "CompTIA Security+ SY0-701 - social engineering scenarios",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -867,7 +867,7 @@
    ],
    "answer": 2,
    "explanation": "Steady periodic beaconing at fixed intervals and sizes is the classic signature of C2 callback traffic.",
-   "source": "CompTIA PBQ-style practice",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "dom": "d2"
   },
   {
@@ -881,7 +881,7 @@
    ],
    "answer": 3,
    "explanation": "Rate limiting / auto-blocking stops the brute-force source; port changes only obscure and encryption does not help.",
-   "source": "CompTIA PBQ-style practice",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "dom": "d2"
   },
   {
@@ -895,7 +895,7 @@
    ],
    "answer": 0,
    "explanation": "NTLM relay forwards the captured response to a second server, gaining the victim's access without cracking.",
-   "source": "CompTIA PBQ-style practice",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "dom": "d2"
   },
   {
@@ -909,7 +909,7 @@
    ],
    "answer": 1,
    "explanation": "An evil twin must be found and shut down first; the physical source is on or near your premises. Jamming is illegal in many jurisdictions, and password changes help only after the capture point is gone.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (wireless attacks: evil twin)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -924,7 +924,7 @@
    ],
    "answer": 2,
    "explanation": "Fileless malware lives in memory and abused built-in tools, so signatures miss it. Behavioral analytics, script block logging and AMSI-style inspection catch the execution patterns instead.",
-   "source": "CompTIA Security+ SY0-701 objective 4.5 (EDR, user behavior analytics)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -939,7 +939,7 @@
    ],
    "answer": 3,
    "explanation": "A data loss prevention rule inspecting outbound content can block or alert on sensitive files heading to unsanctioned destinations. Policy reminders do not enforce, and USB blocking misses network channels.",
-   "source": "CompTIA Security+ SY0-701 objective 4.5 (DLP)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -954,7 +954,7 @@
    ],
    "answer": 0,
    "explanation": "Dynamic ARP inspection validates ARP replies against the IP-to-MAC bindings learned by DHCP snooping and drops forged ones. Storm control and CAM sizes address different failure modes.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (network hardening: dynamic ARP inspection)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -969,7 +969,7 @@
    ],
    "answer": 1,
    "explanation": "Contactless smart cards that perform a cryptographic challenge cannot be copied by replaying a static ID; adding a PIN gives a second factor. Longer IDs and photos do not stop electronic cloning.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (RFID cloning) and 1.1 (physical controls)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -984,7 +984,7 @@
    ],
    "answer": 2,
    "explanation": "Transition mode accepts WPA2 associations, so an attacker can downgrade a client and attack the four-way handshake offline. Pure WPA3 with SAE and protected management frames closes that path.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (downgrade attacks) and 4.1 (WPA3)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -999,7 +999,7 @@
    ],
    "answer": 3,
    "explanation": "Rate limiting and progressive delays raise the attacker's cost per guess and kill spray velocity while real users rarely hit thresholds. URL obscurity and TLS versions do not slow guessing.",
-   "source": "CompTIA Security+ SY0-701 objective 2.5 (hardening: monitoring, access control)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1014,7 +1014,7 @@
    ],
    "answer": 0,
    "explanation": "DMARC at p=reject tells receivers to refuse mail that fails aligned SPF/DKIM checks, closing exact-domain spoofing. TLS encrypts transport between servers but says nothing about sender authenticity.",
-   "source": "CompTIA Security+ SY0-701 objective 2.2 (email security: DMARC)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1029,7 +1029,7 @@
    ],
    "answer": 1,
    "explanation": "Short-lived tokens plus re-authentication and binding to device or network context shrink the replay window and break stolen-cookie reuse. HttpOnly stops script theft but not replay, and encoding is not protection.",
-   "source": "CompTIA Security+ SY0-701 objective 2.4 (credential replay) and 4.6 (session management)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1044,7 +1044,7 @@
    ],
    "answer": 2,
    "explanation": "MFA fatigue succeeds when a tap approves a login; number matching and FIDO2 resist this social engineering.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1059,7 +1059,7 @@
    ],
    "answer": 3,
    "explanation": "Legitimate RMM tools are frequently abused; allowlisting and monitoring catch unapproved use.",
-   "source": "CompTIA Security+ SY0-701 objective 4.9",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1074,7 +1074,7 @@
    ],
    "answer": 0,
    "explanation": "Deepfake audio defeats voice recognition; out-of-band verification through a known number or in person stops it.",
-   "source": "CompTIA Security+ SY0-701 objective 2.2",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1089,7 +1089,7 @@
    ],
    "answer": 1,
    "explanation": "SIM swapping defeats SMS codes; app-based and hardware-key factors do not depend on the phone number.",
-   "source": "CompTIA Security+ SY0-701 objective 4.6",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1104,7 +1104,7 @@
    ],
    "answer": 2,
    "explanation": "Dangling DNS enables subdomain takeover; decommissioning must retire DNS entries with the resource.",
-   "source": "CompTIA Security+ SY0-701 objective 3.1",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1119,7 +1119,7 @@
    ],
    "answer": 3,
    "explanation": "Kerberoasting succeeds on crackable SPN passwords; long random secrets or gMSA-managed rotation make cracking infeasible.",
-   "source": "CompTIA Security+ SY0-701 objective 4.5",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1134,7 +1134,7 @@
    ],
    "answer": 0,
    "explanation": "Disabling these legacy broadcast name-resolution protocols removes the poisoning vector.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1149,7 +1149,7 @@
    ],
    "answer": 1,
    "explanation": "CT logs are public; internal names on public certificates leak infrastructure details to anyone watching.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1164,7 +1164,7 @@
    ],
    "answer": 2,
    "explanation": "Seconds = guesses / rate = 10,000 / 1,000 = 10.",
-   "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1179,7 +1179,7 @@
    ],
    "answer": 3,
    "explanation": "Seconds = guesses / rate = 50,000 / 10,000 = 5.",
-   "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1194,7 +1194,7 @@
    ],
    "answer": 0,
    "explanation": "Seconds = guesses / rate = 1,000,000 / 100,000 = 10.",
-   "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1209,7 +1209,7 @@
    ],
    "answer": 1,
    "explanation": "Seconds = guesses / rate = 8,000 / 2,000 = 4.",
-   "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1224,7 +1224,7 @@
    ],
    "answer": 2,
    "explanation": "Seconds = guesses / rate = 1,200 / 600 = 2.",
-   "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1239,7 +1239,7 @@
    ],
    "answer": 3,
    "explanation": "Seconds = guesses / rate = 1,250,000 / 50,000 = 25.",
-   "source": "Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1254,7 +1254,7 @@
    ],
    "answer": 0,
    "explanation": "Hidden instructions in content the model reads are treated as commands, which is prompt injection. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities); original wording",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1269,7 +1269,7 @@
    ],
    "answer": 1,
    "explanation": "Corrupting training data to change model behaviour is data poisoning. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities); original wording",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1284,7 +1284,7 @@
    ],
    "answer": 2,
    "explanation": "Unapproved AI tools used with sensitive data create shadow AI and data-leak risk. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities); original wording",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1299,7 +1299,7 @@
    ],
    "answer": 3,
    "explanation": "Plausible but false output is called hallucination, so important output needs human verification. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities); original wording",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1314,7 +1314,7 @@
    ],
    "answer": 0,
    "explanation": "Repeated querying to recover training data is inversion or extraction. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); original wording",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1329,7 +1329,7 @@
    ],
    "answer": 1,
    "explanation": "Synthetic voice or video used to impersonate someone is deepfake social engineering. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities); original wording",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1344,7 +1344,7 @@
    ],
    "answer": 2,
    "explanation": "Verifying provenance and integrity of models and dependencies reduces supply chain risk. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); original wording",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1359,7 +1359,7 @@
    ],
    "answer": 3,
    "explanation": "Over-privileged access widens the impact of any compromise. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities); original wording",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1374,7 +1374,7 @@
    ],
    "answer": 0,
    "explanation": "No single filter catches every variation, so use defence in depth. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities); original wording",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1389,7 +1389,7 @@
    ],
    "answer": 1,
    "explanation": "Hacktivists act on ideology and seek publicity for a cause. Nation-state actors are usually quieter and motivated by espionage or disruption.",
-   "source": "SY0-801 objective 2.1 (threat actors)",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1404,7 +1404,7 @@
    ],
    "answer": 2,
    "explanation": "Nation-state groups fund long campaigns, develop their own tooling and tolerate slow operations that a criminal group would not.",
-   "source": "SY0-801 objective 2.1 (threat actors)",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1419,7 +1419,7 @@
    ],
    "answer": 3,
    "explanation": "Criminal groups monetise access through ransomware, card fraud and data sale. Ideology and curiosity belong to other actor types.",
-   "source": "SY0-801 objective 2.1 (motivations)",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1434,7 +1434,7 @@
    ],
    "answer": 0,
    "explanation": "The person has legitimate access and abuses it, which defines an insider threat regardless of their employment type.",
-   "source": "SY0-801 objective 2.1 (threat actors)",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1449,7 +1449,7 @@
    ],
    "answer": 1,
    "explanation": "Using existing tools without original development is the hallmark of an unskilled or script-kiddie attacker. The impact can still be severe.",
-   "source": "SY0-801 objective 2.1 (threat actors)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1464,7 +1464,7 @@
    ],
    "answer": 2,
    "explanation": "Capability reflects resources, skill and custom tooling. A well-funded actor can buy zero-days; an unskilled one relies on public exploits.",
-   "source": "SY0-801 objective 2.1 (threat actor attributes)",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1479,7 +1479,7 @@
    ],
    "answer": 3,
    "explanation": "Unsanctioned technology chosen outside IT oversight is shadow IT. It creates data exposure the organisation cannot see or control.",
-   "source": "SY0-801 objective 2.2 (attack surface)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1494,7 +1494,7 @@
    ],
    "answer": 0,
    "explanation": "BEC impersonates a trusted party in a specific business process to redirect money. The tailored detail is what separates it from bulk phishing.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1509,7 +1509,7 @@
    ],
    "answer": 1,
    "explanation": "Voice calls are vishing, and requesting the one-time code is a real-time MFA relay attack. Legitimate helpdesk staff never ask for that code.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1524,7 +1524,7 @@
    ],
    "answer": 2,
    "explanation": "SMS-based phishing is smishing. The lookalike domain is the payload delivery, but the vector is the text message.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1539,7 +1539,7 @@
    ],
    "answer": 3,
    "explanation": "A watering hole targets a site the victim group is known to frequent, so the attack arrives through normal browsing.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1554,7 +1554,7 @@
    ],
    "answer": 0,
    "explanation": "Typosquatting registers misspellings of a trusted domain to catch mistyped or copied links. The other techniques redirect traffic without a lookalike name.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1569,7 +1569,7 @@
    ],
    "answer": 1,
    "explanation": "Following someone through a door is tailgating, a physical social-engineering technique defeated by mantraps and staff challenge.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1584,7 +1584,7 @@
    ],
    "answer": 2,
    "explanation": "Leaving enticing media for a victim to plug in is baiting. It relies on curiosity rather than a convincing story delivered to the person.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1599,7 +1599,7 @@
    ],
    "answer": 3,
    "explanation": "A signed update from a trusted supplier passes integrity checks and often runs with high privilege, which is why supply chain compromise is so effective.",
-   "source": "SY0-801 objective 2.2 (supply chain)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1614,7 +1614,7 @@
    ],
    "answer": 0,
    "explanation": "One compromised provider account can reach every customer it serves, which is the defining risk of supply chain dependence.",
-   "source": "SY0-801 objective 2.2 (supply chain)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1629,7 +1629,7 @@
    ],
    "answer": 1,
    "explanation": "Every reachable service is an entry point. An unused one receives less attention and is more likely to be unpatched.",
-   "source": "SY0-801 objective 2.2 (attack surface)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1644,7 +1644,7 @@
    ],
    "answer": 2,
    "explanation": "Vendor defaults are documented publicly, so an exposed device with unchanged credentials is effectively unauthenticated.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1659,7 +1659,7 @@
    ],
    "answer": 3,
    "explanation": "Defenders have no vendor fix and no known signature at first, so detection depends on behaviour-based controls and segmentation.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1674,7 +1674,7 @@
    ],
    "answer": 0,
    "explanation": "Unsanitised input becomes executable SQL. Parameterised queries remove the injection path entirely.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1689,7 +1689,7 @@
    ],
    "answer": 1,
    "explanation": "Persisted script runs in every visitor's browser with the site's origin, which is stored XSS. Reflected XSS is not stored server-side.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1704,7 +1704,7 @@
    ],
    "answer": 2,
    "explanation": "The server trusted a value supplied by the client. Price and authorisation decisions must be made and validated server-side.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1719,7 +1719,7 @@
    ],
    "answer": 3,
    "explanation": "With a valid session token the attacker inherits the logged-in state. Short session lifetimes and binding tokens to context reduce the window.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1734,7 +1734,7 @@
    ],
    "answer": 0,
    "explanation": "Escalation can be vertical, to a higher role, or horizontal, to another user's data. Both break the intended access model.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1749,7 +1749,7 @@
    ],
    "answer": 1,
    "explanation": "Many sources exhausting capacity is DDoS. Rate limiting, upstream scrubbing and autoscaling are the usual mitigations.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1764,7 +1764,7 @@
    ],
    "answer": 2,
    "explanation": "Spraying tries a few common passwords across many accounts to avoid lockout thresholds. Brute force concentrates on one account.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1779,7 +1779,7 @@
    ],
    "answer": 3,
    "explanation": "Stuffing replays real username and password pairs stolen elsewhere, so a high success rate with varied passwords points to it.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1794,7 +1794,7 @@
    ],
    "answer": 0,
    "explanation": "The travel time is physically impossible, so either the credentials are compromised or a proxy is in use. Either way it warrants review.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1809,7 +1809,7 @@
    ],
    "answer": 1,
    "explanation": "Command-and-control channels check in on a schedule, so periodic connections to the same external host at consistent intervals stand out.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1824,7 +1824,7 @@
    ],
    "answer": 2,
    "explanation": "Tunnelling hides data in query and response records, which is why unusually long or frequent lookups to one domain are suspicious.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1839,7 +1839,7 @@
    ],
    "answer": 3,
    "explanation": "Disabling protection then removing evidence is a classic post-compromise pattern. It should trigger an immediate investigation.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1854,7 +1854,7 @@
    ],
    "answer": 0,
    "explanation": "Unsolicited MFA prompts mean someone already has valid credentials and is trying to satisfy the second factor, which follows credential phishing.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1869,7 +1869,7 @@
    ],
    "answer": 1,
    "explanation": "Attackers create privileged accounts to keep access after the initial vector closes, so an unrecorded admin account is a serious finding.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1884,7 +1884,7 @@
    ],
    "answer": 2,
    "explanation": "Cryptomining and data staging both consume CPU and bandwidth. A baseline comparison is what makes the spike meaningful.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1899,7 +1899,7 @@
    ],
    "answer": 3,
    "explanation": "Nothing is written to disk, so signature scanning has little to match. Detection depends on behaviour, script-block logging and telemetry.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1914,7 +1914,7 @@
    ],
    "answer": 0,
    "explanation": "Enumeration maps what exists before exploitation. Detecting many 404 responses from one client is a common early warning.",
-   "source": "SY0-801 objective 2.2 (attack surface)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1929,7 +1929,7 @@
    ],
    "answer": 1,
    "explanation": "ARP poisoning places the attacker between hosts so traffic can be read or altered. Dynamic ARP inspection and segmentation counter it.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1944,7 +1944,7 @@
    ],
    "answer": 2,
    "explanation": "The attacker relays traffic so they can read or modify it. TLS with proper certificate validation is the main defence.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1959,7 +1959,7 @@
    ],
    "answer": 3,
    "explanation": "The lookalike domain borrows trust, and the invoice pretext redirects payment. Both must be recognised to block the payment.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1974,7 +1974,7 @@
    ],
    "answer": 0,
    "explanation": "Unmanaged devices can copy mail and attachments into personal cloud accounts the organisation cannot monitor or wipe selectively.",
-   "source": "SY0-801 objective 2.2 (attack surface)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -1989,7 +1989,7 @@
    ],
    "answer": 1,
    "explanation": "Leaked valid credentials are usable immediately, so rotation plus a review of whether they were already used addresses the real risk.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2004,7 +2004,7 @@
    ],
    "answer": 2,
    "explanation": "Extensions with broad page permissions can read authenticated pages and tokens, which is a direct data theft path.",
-   "source": "SY0-801 objective 2.2 (attack surface)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2019,7 +2019,7 @@
    ],
    "answer": 3,
    "explanation": "Attackers blend activity into predictable maintenance periods so anomalies look routine. Task and cron changes should be baselined.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2034,7 +2034,7 @@
    ],
    "answer": 0,
    "explanation": "Verification steps, such as a callback to a known number, break the impersonation. Password complexity does nothing against a caller who never needs to guess.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2049,7 +2049,7 @@
    ],
    "answer": 1,
    "explanation": "Porting the number to a SIM the attacker controls delivers the victim's text messages, which defeats SMS-based MFA.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2064,7 +2064,7 @@
    ],
    "answer": 2,
    "explanation": "Concurrency lets an attacker slip an action between a check and its use, such as redeeming a coupon twice. Locking and atomic operations fix it.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2079,7 +2079,7 @@
    ],
    "answer": 3,
    "explanation": "Unchecked writes can overwrite adjacent memory and redirect execution. Compiler protections and safe libraries reduce the impact.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2094,7 +2094,7 @@
    ],
    "answer": 0,
    "explanation": "Dependency confusion and malicious packages execute inside CI, where secrets and signing keys live. Pinning versions and verifying sources reduces the risk.",
-   "source": "SY0-801 objective 2.2 (supply chain)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2109,7 +2109,7 @@
    ],
    "answer": 1,
    "explanation": "Impersonated authority plus time pressure is the classic combination that suppresses verification. A callback policy defeats it.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2124,7 +2124,7 @@
    ],
    "answer": 2,
    "explanation": "Automation does not sleep, so round-the-clock uniform activity from an unfamiliar address is a strong signal for a stolen service credential.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2139,7 +2139,7 @@
    ],
    "answer": 3,
    "explanation": "Living off approved tools avoids new binaries, so allowlisting and behaviour rules matter more than file signatures.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2154,7 +2154,7 @@
    ],
    "answer": 0,
    "explanation": "Relevance to real work, such as a genuine project or invoice, is what makes a message believable. Volume and timing matter far less.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2169,7 +2169,7 @@
    ],
    "answer": 1,
    "explanation": "An internal host spraying authentication attempts is the signature of an intruder moving sideways, so isolate it and investigate.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2184,7 +2184,7 @@
    ],
    "answer": 2,
    "explanation": "Unsanitised path input such as ../../ escapes the web root. Canonicalising paths and validating against an allowlist fixes it.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2199,7 +2199,7 @@
    ],
    "answer": 3,
    "explanation": "Without vendor fixes, every new vulnerability stays open, so the system must be isolated and given compensating controls until replaced.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2214,7 +2214,7 @@
    ],
    "answer": 0,
    "explanation": "Prompt bombing relies on annoyance and error. Number matching and rate limiting on prompts are the standard countermeasures.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2229,7 +2229,7 @@
    ],
    "answer": 1,
    "explanation": "Worms self-propagate by exploiting reachable hosts. A trojan needs a user to run it, and a rootkit only hides an existing intrusion.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2244,7 +2244,7 @@
    ],
    "answer": 2,
    "explanation": "A rootkit intercepts system calls so its files and processes are invisible to ordinary tools, which is why out-of-band scanning is needed.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2259,7 +2259,7 @@
    ],
    "answer": 3,
    "explanation": "A trojan disguises itself as wanted software. Unlike a worm it does not self-replicate; the user installs it themselves.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2274,7 +2274,7 @@
    ],
    "answer": 0,
    "explanation": "Ransomware denies access to data and sells it back. Reliable offline backups and tested restores are the primary defence.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2289,7 +2289,7 @@
    ],
    "answer": 1,
    "explanation": "A logic bomb waits for a condition such as a date or the removal of an employee record, then executes its payload.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2304,7 +2304,7 @@
    ],
    "answer": 2,
    "explanation": "Keyloggers capture input, often for banking or corporate credentials. Some are hardware devices attached between keyboard and host.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2319,7 +2319,7 @@
    ],
    "answer": 3,
    "explanation": "Polymorphic code changes its own appearance while keeping the same behaviour, so hash-based detection fails and behaviour detection is required.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2334,7 +2334,7 @@
    ],
    "answer": 0,
    "explanation": "Droppers and loaders install the second stage, which keeps the first stage small and harder to detect by signature.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2349,7 +2349,7 @@
    ],
    "answer": 1,
    "explanation": "Mining consumes CPU and GPU quota, so the first sign is often a billing spike rather than a functional failure.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2364,7 +2364,7 @@
    ],
    "answer": 2,
    "explanation": "Signatures match known bad content, which is fast and precise but blind to new variants. Behaviour and anomaly detection cover that gap.",
-   "source": "SY0-801 objective 2.3 (detection)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2379,7 +2379,7 @@
    ],
    "answer": 3,
    "explanation": "The attacker uses tools that already exist, so only process lineage and command-line behaviour distinguish malicious use.",
-   "source": "SY0-801 objective 2.3 (detection)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2394,7 +2394,7 @@
    ],
    "answer": 0,
    "explanation": "IoCs include hashes, domains, IP addresses and registry artefacts. They are useful for hunting but age quickly as attackers change infrastructure.",
-   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2409,7 +2409,7 @@
    ],
    "answer": 1,
    "explanation": "TTPs describe behaviour and outlive infrastructure changes, which makes them more durable intelligence than hashes or IPs.",
-   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2424,7 +2424,7 @@
    ],
    "answer": 2,
    "explanation": "CVSS scores intrinsic severity. Exploitation likelihood comes from other signals such as EPSS, threat intelligence and exposure.",
-   "source": "SY0-801 objective 2.4 (risk)",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2439,7 +2439,7 @@
    ],
    "answer": 3,
    "explanation": "Risk is likelihood times impact, and reachability drives likelihood. A high score behind three layers of control can wait behind an exposed medium one.",
-   "source": "SY0-801 objective 2.4 (risk)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2454,7 +2454,7 @@
    ],
    "answer": 0,
    "explanation": "SSRF abuses the server's network position to reach internal services such as metadata endpoints. Allowlisting destinations is the main mitigation.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2469,7 +2469,7 @@
    ],
    "answer": 1,
    "explanation": "The server authorised the request but not the object. Every object access must check that the caller owns or may see that record.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2484,7 +2484,7 @@
    ],
    "answer": 2,
    "explanation": "The victim clicks a disguised control on the attacker's page. Frame-ancestors and X-Frame-Options prevent the framing.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2499,7 +2499,7 @@
    ],
    "answer": 3,
    "explanation": "Deserialisation can instantiate arbitrary classes and run their code. Prefer signed or schema-validated payloads over native serialisation.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2514,7 +2514,7 @@
    ],
    "answer": 0,
    "explanation": "The code was not broken; the configuration exposed data. Continuous configuration scanning is the control that catches it.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2529,7 +2529,7 @@
    ],
    "answer": 1,
    "explanation": "End-of-life means no fixes, so the platform accumulates permanent vulnerabilities and must be isolated and replaced.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2544,7 +2544,7 @@
    ],
    "answer": 2,
    "explanation": "Escaping the guest gives access to the host and every other guest on it, which is why hypervisor patching and hardening matter.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2559,7 +2559,7 @@
    ],
    "answer": 3,
    "explanation": "Outside the store there is no review or revocation, so malware and over-broad permissions reach the device directly.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2574,7 +2574,7 @@
    ],
    "answer": 0,
    "explanation": "If both sides allow old versions, the attacker can push the handshake to a weak suite. Enforcing a minimum version prevents it.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2589,7 +2589,7 @@
    ],
    "answer": 1,
    "explanation": "Pinning stops silent substitution, and signature checks prove the artefact is the one the maintainer published.",
-   "source": "SY0-801 objective 2.2 (supply chain)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2604,7 +2604,7 @@
    ],
    "answer": 2,
    "explanation": "A public backup bucket exposes the data and lets an attacker destroy the recovery path before launching ransomware.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2619,7 +2619,7 @@
    ],
    "answer": 3,
    "explanation": "Without identity verification, an attacker who knows a ticket number can request changes. Verification procedures are the control.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2634,7 +2634,7 @@
    ],
    "answer": 0,
    "explanation": "Content the model processes can contain instructions that hijack its behaviour, especially when it has access to tools or private data.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2649,7 +2649,7 @@
    ],
    "answer": 1,
    "explanation": "Poisoning corrupts behaviour at the source and can persist across retraining, so training data provenance and review matter.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2664,7 +2664,7 @@
    ],
    "answer": 2,
    "explanation": "The data leaves the organisation's control and may be retained or used for training. Approved tools and data handling rules are the control.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2679,7 +2679,7 @@
    ],
    "answer": 3,
    "explanation": "A model can leak information about its training set, which is why personal data should not be used for training without controls.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2694,7 +2694,7 @@
    ],
    "answer": 0,
    "explanation": "An agent with a stolen or hijacked instruction can only do what its permissions allow, so scope and approval gates are the real control.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2709,7 +2709,7 @@
    ],
    "answer": 1,
    "explanation": "Hallucinated detail, such as a wrong command or citation, becomes an incident when it is applied without verification.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2724,7 +2724,7 @@
    ],
    "answer": 2,
    "explanation": "Shadow AI mirrors shadow IT: data flows to services the organisation has not assessed, contracted with or logged.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2739,7 +2739,7 @@
    ],
    "answer": 3,
    "explanation": "Synthetic media defeats voice and face recognition, so payment approvals need a second channel such as a callback.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2754,7 +2754,7 @@
    ],
    "answer": 0,
    "explanation": "Adversarial examples are crafted to look normal to the model, so a person must own consequential outcomes.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2769,7 +2769,7 @@
    ],
    "answer": 1,
    "explanation": "You cannot secure or govern what you have not recorded. The inventory is the basis for review, logging and incident response.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2784,7 +2784,7 @@
    ],
    "answer": 2,
    "explanation": "The note appears at the end of the encryption run, so by then persistence and exfiltration may already have happened.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2799,7 +2799,7 @@
    ],
    "answer": 3,
    "explanation": "Volume, destination and timing together separate exfiltration from expected traffic. Any one alone is weak evidence.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2814,7 +2814,7 @@
    ],
    "answer": 0,
    "explanation": "The bot herder commands infected hosts for DDoS, spam, credential stuffing and proxying, which spreads the source of attacks.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2829,7 +2829,7 @@
    ],
    "answer": 1,
    "explanation": "The browser attaches the session cookie automatically. Anti-CSRF tokens and SameSite cookies break the forged request.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2844,7 +2844,7 @@
    ],
    "answer": 2,
    "explanation": "The attacker replays a captured hash instead of cracking it. Credential Guard, tiering and avoiding local admin reuse limit it.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2859,7 +2859,7 @@
    ],
    "answer": 3,
    "explanation": "The service looks up the executable in several locations, so a writable directory earlier in the search order wins.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2874,7 +2874,7 @@
    ],
    "answer": 0,
    "explanation": "Poisoned records send victims to the attacker's server while the name looks correct, which enables credential theft.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2889,7 +2889,7 @@
    ],
    "answer": 1,
    "explanation": "The attacker sets a known identifier before login and inherits the authenticated session. Rotating the identifier at login prevents it.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2904,7 +2904,7 @@
    ],
    "answer": 2,
    "explanation": "Vendor advisories are authoritative for their own products and include affected versions and fixes, which makes them actionable.",
-   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2919,7 +2919,7 @@
    ],
    "answer": 3,
    "explanation": "Sector sharing gives early warning of campaigns before they reach you, at the cost of needing to filter for relevance.",
-   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2934,7 +2934,7 @@
    ],
    "answer": 0,
    "explanation": "Access limits what an insider can reach, and monitoring makes misuse visible. Neither is sufficient alone.",
-   "source": "SY0-801 objective 2.1 (insider threat)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2949,7 +2949,7 @@
    ],
    "answer": 1,
    "explanation": "SPF, DKIM and DMARC plus user reporting catch spoofing, and account compromise makes a real internal address hostile.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2964,7 +2964,7 @@
    ],
    "answer": 2,
    "explanation": "Collecting and compressing files before sending them out is a recognisable staging pattern that file-integrity and EDR tools can flag.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2979,7 +2979,7 @@
    ],
    "answer": 3,
    "explanation": "Pre-selecting a site the target group visits raises the hit rate and lowers suspicion, at the cost of more reconnaissance.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -2994,7 +2994,7 @@
    ],
    "answer": 0,
    "explanation": "Without nonces or timestamps a captured exchange stays valid. Protocol design, not user training, is the fix.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3009,7 +3009,7 @@
    ],
    "answer": 1,
    "explanation": "A compromised baseboard management controller or UEFI can persist below the OS and defeat reinstallation.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3024,7 +3024,7 @@
    ],
    "answer": 2,
    "explanation": "Forwarding the victim to the genuine site hides the theft, which is why the URL and MFA prompts are the real signals.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3039,7 +3039,7 @@
    ],
    "answer": 3,
    "explanation": "OAuth scopes are the boundary. Broad scopes mean a compromised integration can read mail, files and contacts without further access.",
-   "source": "SY0-801 objective 2.2 (supply chain)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3054,7 +3054,7 @@
    ],
    "answer": 0,
    "explanation": "Invitations bypass email filters and create urgency, and the login prompt harvests credentials. Verify the domain before signing in.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3069,7 +3069,7 @@
    ],
    "answer": 1,
    "explanation": "Adware monetises attention rather than stealing data, though it often arrives bundled with more harmful software.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3084,7 +3084,7 @@
    ],
    "answer": 2,
    "explanation": "Spyware gathers information about the user without consent, and keyloggers are a specialised form of it.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3099,7 +3099,7 @@
    ],
    "answer": 3,
    "explanation": "A remote access trojan provides a command channel, which is how intruders keep hands-on access after the first foothold.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3114,7 +3114,7 @@
    ],
    "answer": 0,
    "explanation": "Wipers masquerade as ransomware but the data is unrecoverable, so backups are the only defence.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3129,7 +3129,7 @@
    ],
    "answer": 1,
    "explanation": "A backdoor authenticates independently of the user password, so credential rotation alone does not remove it.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3144,7 +3144,7 @@
    ],
    "answer": 2,
    "explanation": "Ransomware as a service splits development from intrusion, which is why many unrelated intrusions share identical encryptors.",
-   "source": "SY0-801 objective 2.1 (threat actors)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3159,7 +3159,7 @@
    ],
    "answer": 3,
    "explanation": "Packed or armoured binaries defeat static inspection, so the payload only appears in memory when executed.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3174,7 +3174,7 @@
    ],
    "answer": 0,
    "explanation": "The evil twin uses the same SSID so devices connect to it, which enables on-path capture of credentials.",
-   "source": "SY0-801 objective 2.2 (wireless attacks)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3189,7 +3189,7 @@
    ],
    "answer": 1,
    "explanation": "Forced disconnection plus a stronger rogue signal moves clients to the attacker, which is why WPA3 protected management frames matter.",
-   "source": "SY0-801 objective 2.2 (wireless attacks)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3204,7 +3204,7 @@
    ],
    "answer": 2,
    "explanation": "Bluesnarfing exfiltrates contacts and messages over an open Bluetooth pairing. Bluejacking only sends unsolicited messages.",
-   "source": "SY0-801 objective 2.2 (wireless attacks)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3219,7 +3219,7 @@
    ],
    "answer": 3,
    "explanation": "Unencrypted low-frequency badges can be copied with a reader, so shielded badges and mutual authentication are used.",
-   "source": "SY0-801 objective 2.2 (physical attacks)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3234,7 +3234,7 @@
    ],
    "answer": 0,
    "explanation": "A false route announcement can attract traffic for address ranges the attacker does not own, which affects many networks at once.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3249,7 +3249,7 @@
    ],
    "answer": 1,
    "explanation": "Flooding the switch's MAC table can force it into hub-like behaviour and expose traffic, which port security counters.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3264,7 +3264,7 @@
    ],
    "answer": 2,
    "explanation": "Double tagging or switch spoofing crosses segmentation boundaries, so unused ports are disabled and native VLANs are changed.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3279,7 +3279,7 @@
    ],
    "answer": 3,
    "explanation": "External entity injection can read local files or reach internal services, so parsers should disable external entities.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3294,7 +3294,7 @@
    ],
    "answer": 0,
    "explanation": "Unsanitised input reaching a shell allows arbitrary commands with the application's privileges.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3309,7 +3309,7 @@
    ],
    "answer": 1,
    "explanation": "One poisoned entry is served to many users, which is why cache keys must include every header that varies the response.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3324,7 +3324,7 @@
    ],
    "answer": 2,
    "explanation": "An attacker claims the released resource and serves content under your trusted name, so records must be cleaned up with the resource.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3339,7 +3339,7 @@
    ],
    "answer": 3,
    "explanation": "The build resolves the public package instead of the internal one, which runs attacker code in the pipeline.",
-   "source": "SY0-801 objective 2.2 (supply chain)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3354,7 +3354,7 @@
    ],
    "answer": 0,
    "explanation": "Forging a ticket-granting ticket requires the krbtgt hash, which is why that account is protected and rotated after compromise.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3369,7 +3369,7 @@
    ],
    "answer": 1,
    "explanation": "Service tickets are encrypted with the service account key, so a weak service password falls to offline cracking.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3384,7 +3384,7 @@
    ],
    "answer": 2,
    "explanation": "The user approves real scopes for an attacker-controlled app, so no password is stolen and the grant survives a password reset.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3399,7 +3399,7 @@
    ],
    "answer": 3,
    "explanation": "Containers share the host kernel, so a kernel flaw or excessive privileges can break isolation.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3414,7 +3414,7 @@
    ],
    "answer": 0,
    "explanation": "Image layers are readable by anyone who pulls the image, so secrets must come from a runtime secret store.",
-   "source": "SY0-801 objective 1.3 (secrets management)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3429,7 +3429,7 @@
    ],
    "answer": 1,
    "explanation": "Salting per user defeats precomputation, which is why unsalted password hashes are a serious weakness.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3444,7 +3444,7 @@
    ],
    "answer": 2,
    "explanation": "Finding two inputs with the same digest undermines integrity guarantees, which is why digest length matters.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3459,7 +3459,7 @@
    ],
    "answer": 3,
    "explanation": "A hybrid attack covers common password patterns efficiently, which is why length matters more than complexity rules.",
-   "source": "SY0-801 objective 2.3 (credential attacks)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3474,7 +3474,7 @@
    ],
    "answer": 0,
    "explanation": "The hash is enough for NTLM authentication, so credential theft can succeed without cracking anything.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3489,7 +3489,7 @@
    ],
    "answer": 1,
    "explanation": "OSINT includes advisories, forums, social media and public records, and it needs validation before use.",
-   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3504,7 +3504,7 @@
    ],
    "answer": 2,
    "explanation": "STIX describes the indicator and TAXII transports it, which lets tools exchange intelligence without custom parsers.",
-   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3519,7 +3519,7 @@
    ],
    "answer": 3,
    "explanation": "A honeypot has no business purpose, so any interaction is suspicious and gives early warning plus attacker behaviour data.",
-   "source": "SY0-801 objective 2.3 (detection)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3534,7 +3534,7 @@
    ],
    "answer": 0,
    "explanation": "Isolated execution reveals network calls and file changes, and modern malware detects sandboxes, so results are indicative.",
-   "source": "SY0-801 objective 2.3 (detection)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3549,7 +3549,7 @@
    ],
    "answer": 1,
    "explanation": "Hunting starts from a hypothesis about attacker behaviour rather than a signature, so it finds quiet intrusions.",
-   "source": "SY0-801 objective 2.3 (detection)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3564,7 +3564,7 @@
    ],
    "answer": 2,
    "explanation": "A canary is a unique value or beacon that reports when it is opened or used, which pinpoints the source of a leak.",
-   "source": "SY0-801 objective 2.3 (detection)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3579,7 +3579,7 @@
    ],
    "answer": 3,
    "explanation": "SPF lists authorised sending hosts. DKIM signs messages and DMARC ties the two to a policy for failures.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3594,7 +3594,7 @@
    ],
    "answer": 0,
    "explanation": "DKIM signs selected headers and the body, so a modified message fails verification at the receiver.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3609,7 +3609,7 @@
    ],
    "answer": 1,
    "explanation": "DMARC defines monitoring, quarantine or reject, and it also sends aggregate reports to the domain owner.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3624,7 +3624,7 @@
    ],
    "answer": 2,
    "explanation": "Telephony denial of service targets voice circuits, which matters for emergency and call-centre operations.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3639,7 +3639,7 @@
    ],
    "answer": 3,
    "explanation": "Adding a cron entry gives persistence that survives reboots, so scheduled jobs need baselining.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3654,7 +3654,7 @@
    ],
    "answer": 0,
    "explanation": "New or modified services are a standard persistence mechanism, which is why service creation is a monitored event.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3669,7 +3669,7 @@
    ],
    "answer": 1,
    "explanation": "A forged Host header can poison password reset links and caches, so the server must validate it against known names.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3684,7 +3684,7 @@
    ],
    "answer": 2,
    "explanation": "Tokens must be single-use and short-lived, otherwise a leaked link stays valid forever.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3699,7 +3699,7 @@
    ],
    "answer": 3,
    "explanation": "Public history keeps the key forever, so rotation is the only real fix, plus scanning to catch the next leak.",
-   "source": "SY0-801 objective 1.3 (secrets management)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3714,7 +3714,7 @@
    ],
    "answer": 0,
    "explanation": "Hallucination is plausible but wrong output, which is why consequential uses need verification against authoritative sources.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3729,7 +3729,7 @@
    ],
    "answer": 1,
    "explanation": "The payload arrives through content rather than the user, so any model that reads untrusted documents can be steered.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3744,7 +3744,7 @@
    ],
    "answer": 2,
    "explanation": "Enough queries can approximate a model, which matters when the model itself is the valuable asset.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3759,7 +3759,7 @@
    ],
    "answer": 3,
    "explanation": "Human approval before high-impact actions contains a manipulated agent, whatever the cause of the manipulation.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3774,7 +3774,7 @@
    ],
    "answer": 0,
    "explanation": "A model can memorise and later reveal training data, so personal data needs minimisation or exclusion.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3789,7 +3789,7 @@
    ],
    "answer": 1,
    "explanation": "Naming approved tools gives staff a safe path and gives security a defined data flow to protect and log.",
-   "source": "SY0-801 objective 2.5 (AI risks)",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3804,7 +3804,7 @@
    ],
    "answer": 2,
    "explanation": "Access volume and scope relative to the role is the signal, which is why user behaviour analytics baselines each user.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3819,7 +3819,7 @@
    ],
    "answer": 3,
    "explanation": "Server-side request forgery makes the server fetch internal resources, which is dangerous on cloud metadata endpoints.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3834,7 +3834,7 @@
    ],
    "answer": 0,
    "explanation": "Metadata and pixel data can both carry hidden content that survives normal file inspection.",
-   "source": "SY0-801 objective 1.3 (obfuscation)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3849,7 +3849,7 @@
    ],
    "answer": 1,
    "explanation": "Once one host is compromised, its trust relationships give access to neighbours, which segmentation limits.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3864,7 +3864,7 @@
    ],
    "answer": 2,
    "explanation": "Kernel modules that are not in the approved baseline are a direct sign of kernel-level tampering.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3879,7 +3879,7 @@
    ],
    "answer": 3,
    "explanation": "Without authentication any client can publish or consume, so queues need access policies and TLS.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3894,7 +3894,7 @@
    ],
    "answer": 0,
    "explanation": "The profile is a credential path that survives employment, which is why offboarding must revoke certificates and profiles, not just accounts.",
-   "source": "SY0-801 objective 2.1 (insider threat)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3909,7 +3909,7 @@
    ],
    "answer": 1,
    "explanation": "Valid credentials defeat authentication checks, so detection must come from behaviour that departs from the account's normal pattern.",
-   "source": "SY0-801 objective 2.3 (detection)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3924,7 +3924,7 @@
    ],
    "answer": 2,
    "explanation": "Hashes, IPs and domains are cheap to change, which is why behavioural TTPs give longer-lived detection.",
-   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3939,7 +3939,7 @@
    ],
    "answer": 3,
    "explanation": "Traffic appears to go to a reputable host, which defeats domain-based blocking and looks normal in logs.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3954,7 +3954,7 @@
    ],
    "answer": 0,
    "explanation": "SPF only checks that the sending host is authorised for the domain it uses, and the attacker's own lookalike domain passes for itself.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3969,7 +3969,7 @@
    ],
    "answer": 1,
    "explanation": "The code inherits the vendor's trust and signature, so blocklists and allowlists both pass it.",
-   "source": "SY0-801 objective 2.2 (supply chain)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3984,7 +3984,7 @@
    ],
    "answer": 2,
    "explanation": "A valid token is already authenticated, so the attacker never needs the password or the second factor.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -3999,7 +3999,7 @@
    ],
    "answer": 3,
    "explanation": "Published defaults are the fastest route into exposed devices, which is why they must be changed at install.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4014,7 +4014,7 @@
    ],
    "answer": 0,
    "explanation": "The service has permission the attacker lacks, so a crafted request makes it perform the action.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4029,7 +4029,7 @@
    ],
    "answer": 1,
    "explanation": "Small amounts across many accounts stay under thresholds, which is why aggregate anomaly checks matter.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4044,7 +4044,7 @@
    ],
    "answer": 2,
    "explanation": "A skimmer reads the magnetic stripe or chip data, often with a hidden camera for the PIN.",
-   "source": "SY0-801 objective 2.2 (physical attacks)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4059,7 +4059,7 @@
    ],
    "answer": 3,
    "explanation": "Splitting amounts below reporting limits is a recognised laundering pattern that monitoring rules detect.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4074,7 +4074,7 @@
    ],
    "answer": 0,
    "explanation": "Output encoding and a content security policy are the main defences against script injection.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4089,7 +4089,7 @@
    ],
    "answer": 1,
    "explanation": "The browser sends the session cookie automatically, so anti-CSRF tokens are needed to prove intent.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4104,7 +4104,7 @@
    ],
    "answer": 2,
    "explanation": "The object identifier is trusted without an ownership check, so another record can be read or changed.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4119,7 +4119,7 @@
    ],
    "answer": 3,
    "explanation": "Weak randomness lets an attacker derive a valid token, so tokens must be long and cryptographically random.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4134,7 +4134,7 @@
    ],
    "answer": 0,
    "explanation": "Approved applications doing the work avoids new binaries, which is why macro and script controls matter.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4149,7 +4149,7 @@
    ],
    "answer": 1,
    "explanation": "WMI is a legitimate administrative interface, so its misuse blends into normal system activity.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4164,7 +4164,7 @@
    ],
    "answer": 2,
    "explanation": "Traffic on an allowed port such as 443 passes filtering, which is why deep inspection and egress control are used.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4179,7 +4179,7 @@
    ],
    "answer": 3,
    "explanation": "Compromising the build inserts code into every artefact it produces, which reaches all downstream customers.",
-   "source": "SY0-801 objective 2.2 (supply chain)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4194,7 +4194,7 @@
    ],
    "answer": 0,
    "explanation": "Distributed low-volume failures across accounts map which identities exist before a password attack.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4209,7 +4209,7 @@
    ],
    "answer": 1,
    "explanation": "Bulk reads are the signature of collection, and they often precede exfiltration.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4224,7 +4224,7 @@
    ],
    "answer": 2,
    "explanation": "Traffic to a reputable storage provider may not be blocked, which is why volume and destination anomalies matter.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4239,7 +4239,7 @@
    ],
    "answer": 3,
    "explanation": "Bootkits persist below the OS, so secure boot and firmware verification are the countermeasures.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4254,7 +4254,7 @@
    ],
    "answer": 0,
    "explanation": "Triggers delay action to avoid detection and maximise damage, which is why behaviour analytics beats schedules.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4269,7 +4269,7 @@
    ],
    "answer": 1,
    "explanation": "A signed but vulnerable driver bypasses driver signature enforcement, which is why driver blocklists exist.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4284,7 +4284,7 @@
    ],
    "answer": 2,
    "explanation": "The endpoint is reachable from the instance, so a server-side request can return temporary credentials.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4299,7 +4299,7 @@
    ],
    "answer": 3,
    "explanation": "Without a policy that rejects unauthenticated mail, spoofed messages reach recipients looking legitimate.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4314,7 +4314,7 @@
    ],
    "answer": 0,
    "explanation": "Residential proxies make attacks appear to come from ordinary users, which defeats IP reputation.",
-   "source": "SY0-801 objective 2.3 (malware)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4329,7 +4329,7 @@
    ],
    "answer": 1,
    "explanation": "A duplicate or unknown SSID can lure clients, so wireless monitoring should map all access points.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4344,7 +4344,7 @@
    ],
    "answer": 2,
    "explanation": "The host treats it as an input device and accepts typed commands, which bypasses file-based controls.",
-   "source": "SY0-801 objective 2.2 (physical attacks)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4359,7 +4359,7 @@
    ],
    "answer": 3,
    "explanation": "The tool is already approved and installed, so detection must focus on who initiates sessions and from where.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4374,7 +4374,7 @@
    ],
    "answer": 0,
    "explanation": "Ranking a malicious page for common queries intercepts users before they reach a legitimate destination.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4389,7 +4389,7 @@
    ],
    "answer": 1,
    "explanation": "Commits and branches are often overlooked by controls, which makes repository access a real exfiltration path.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4404,7 +4404,7 @@
    ],
    "answer": 2,
    "explanation": "An extension with page access can rewrite content and steal tokens, which users rarely notice.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4419,7 +4419,7 @@
    ],
    "answer": 3,
    "explanation": "Internet-facing appliances are scanned constantly, so they need rapid patching and monitoring.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4434,7 +4434,7 @@
    ],
    "answer": 0,
    "explanation": "A stolen automation token often has broad write access and is rarely monitored like a human account.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4449,7 +4449,7 @@
    ],
    "answer": 1,
    "explanation": "New network behaviour after a dependency update is the classic sign that a package was compromised.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4464,7 +4464,7 @@
    ],
    "answer": 2,
    "explanation": "A wildcard origin lets any site read authenticated responses, which exposes data to third-party pages.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4479,7 +4479,7 @@
    ],
    "answer": 3,
    "explanation": "Accepting executable content into a served directory gives the attacker remote command execution.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4494,7 +4494,7 @@
    ],
    "answer": 0,
    "explanation": "Mismatched parsing between front end and back end lets an attacker poison another user's request.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4509,7 +4509,7 @@
    ],
    "answer": 1,
    "explanation": "Chaining classes already on the classpath executes arbitrary code without uploading a payload.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4524,7 +4524,7 @@
    ],
    "answer": 2,
    "explanation": "Missing logs from a single system while others continue is a strong sign of deliberate tampering.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4539,7 +4539,7 @@
    ],
    "answer": 3,
    "explanation": "An attacker who controls the update channel distributes code to every installed device.",
-   "source": "SY0-801 objective 2.2 (supply chain)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4554,7 +4554,7 @@
    ],
    "answer": 0,
    "explanation": "The grant is real, so access survives password changes and looks like normal API traffic.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4569,7 +4569,7 @@
    ],
    "answer": 1,
    "explanation": "Enumeration produces many not-found responses, which is why web logs are monitored for that pattern.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4584,7 +4584,7 @@
    ],
    "answer": 2,
    "explanation": "Two concurrent requests can bypass a uniqueness check, which creates accounts the system did not intend.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4599,7 +4599,7 @@
    ],
    "answer": 3,
    "explanation": "The malware polls a public page, which avoids a direct command channel to the attacker's own infrastructure.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4614,7 +4614,7 @@
    ],
    "answer": 0,
    "explanation": "Embedded devices are rarely patched, so they make convenient footholds unless segmented.",
-   "source": "SY0-801 objective 2.2 (attack surface)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4629,7 +4629,7 @@
    ],
    "answer": 1,
    "explanation": "Credentials leaked elsewhere remain valid until rotated, which is why breach monitoring and rotation matter.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4644,7 +4644,7 @@
    ],
    "answer": 2,
    "explanation": "Old base images carry known CVEs, so images need scanning and rebuilding on a schedule.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4659,7 +4659,7 @@
    ],
    "answer": 3,
    "explanation": "Weak identity checks in recovery bypass the password entirely, which is why recovery needs the same rigour as login.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4674,7 +4674,7 @@
    ],
    "answer": 0,
    "explanation": "Incomplete handshakes consume connection state, which is the signature of a SYN flood.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4689,7 +4689,7 @@
    ],
    "answer": 1,
    "explanation": "Hosted links bypass attachment scanning, so URL reputation and sandboxing are needed.",
-   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4704,7 +4704,7 @@
    ],
    "answer": 2,
    "explanation": "Invitations reach users through a trusted app and often include a credential-harvesting link.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4719,7 +4719,7 @@
    ],
    "answer": 3,
    "explanation": "Mining shows up as steady compute consumption that does not match the workload's normal profile.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4734,7 +4734,7 @@
    ],
    "answer": 0,
    "explanation": "If a reset also removes enrolled factors, the attacker can enrol their own and satisfy MFA legitimately.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4749,7 +4749,7 @@
    ],
    "answer": 1,
    "explanation": "Public listings expose object names, which attackers use to locate backups and exports.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4764,7 +4764,7 @@
    ],
    "answer": 2,
    "explanation": "Approved resolvers are visible to monitoring, so bypass resolvers remove that visibility and need blocking.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4779,7 +4779,7 @@
    ],
    "answer": 3,
    "explanation": "Approved tools such as remote management suites are already allowed through the firewall.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4794,7 +4794,7 @@
    ],
    "answer": 0,
    "explanation": "One crafted request affects every later visitor until the entry expires.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4809,7 +4809,7 @@
    ],
    "answer": 1,
    "explanation": "Workstations rarely accept inbound sessions, so proxy traffic from one is anomalous.",
-   "source": "SY0-801 objective 2.3 (indicators)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4824,7 +4824,7 @@
    ],
    "answer": 2,
    "explanation": "Attackers pose as support staff to obtain a session, which is why vendor access needs verification and recording.",
-   "source": "SY0-801 objective 2.2 (social engineering)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4839,7 +4839,7 @@
    ],
    "answer": 3,
    "explanation": "Defaults that allow broad read access expose data without any exploit, which configuration scanning catches.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4854,7 +4854,7 @@
    ],
    "answer": 0,
    "explanation": "Ransomware locks data with encryption and extorts payment. Offline immutable backups and tested restores are the strongest defense.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4869,7 +4869,7 @@
    ],
    "answer": 1,
    "explanation": "Worms spread by exploiting vulnerabilities on their own, which is why they can saturate networks quickly.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4884,7 +4884,7 @@
    ],
    "answer": 2,
    "explanation": "A trojan relies on deception to get installed, and often opens a backdoor or installs other tools once run.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4899,7 +4899,7 @@
    ],
    "answer": 3,
    "explanation": "A logic bomb executes when a trigger such as a date or account deletion occurs, and is often planted by insiders.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4914,7 +4914,7 @@
    ],
    "answer": 0,
    "explanation": "Rootkits conceal files, processes, and connections, so detection often needs offline scans or integrity checks from trusted media.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4929,7 +4929,7 @@
    ],
    "answer": 1,
    "explanation": "Keyloggers can be software or hardware and are countered by MFA, endpoint protection, and inspection of physical ports.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4944,7 +4944,7 @@
    ],
    "answer": 2,
    "explanation": "Botnets are used for DDoS, spam, and credential stuffing, and are controlled through command and control servers.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4959,7 +4959,7 @@
    ],
    "answer": 3,
    "explanation": "Wipers overwrite or destroy data and are used for sabotage, sometimes disguised as ransomware.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4974,7 +4974,7 @@
    ],
    "answer": 0,
    "explanation": "A DDoS overwhelms capacity using many sources, so defenses include scrubbing services, rate limiting, and content delivery networks.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -4989,7 +4989,7 @@
    ],
    "answer": 1,
    "explanation": "Attackers send small requests to open services with the victim's address forged, and the larger replies hit the victim.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5004,7 +5004,7 @@
    ],
    "answer": 2,
    "explanation": "Spraying stays under lockout thresholds by trying one common password across many accounts. MFA and monitoring failed logons help.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5019,7 +5019,7 @@
    ],
    "answer": 3,
    "explanation": "People reuse passwords, so credentials from one breach are tried on other sites. Unique passwords and MFA reduce the risk.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5034,7 +5034,7 @@
    ],
    "answer": 0,
    "explanation": "Rainbow tables trade storage for speed and are defeated by unique salts and slow hashing such as bcrypt or Argon2.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5049,7 +5049,7 @@
    ],
    "answer": 1,
    "explanation": "In pass the hash the attacker authenticates with the stolen hash, so protections include credential guard, limiting admin logon, and unique local admin passwords.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5064,7 +5064,7 @@
    ],
    "answer": 2,
    "explanation": "Replay uses a captured valid exchange. Nonces, timestamps, and session tokens make old messages useless.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5079,7 +5079,7 @@
    ],
    "answer": 3,
    "explanation": "An on-path attack, also called man in the middle, is countered by encryption with authentication such as TLS and certificate validation.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5094,7 +5094,7 @@
    ],
    "answer": 0,
    "explanation": "ARP has no authentication, so a fake mapping can redirect traffic. Dynamic ARP inspection on switches blocks it.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5109,7 +5109,7 @@
    ],
    "answer": 1,
    "explanation": "DNS poisoning inserts false records into a resolver. DNSSEC signs records so that forged answers are rejected.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5124,7 +5124,7 @@
    ],
    "answer": 2,
    "explanation": "An evil twin uses the same network name with a stronger signal to lure clients. Certificate validation and VPNs reduce risk.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5139,7 +5139,7 @@
    ],
    "answer": 3,
    "explanation": "Bluesnarfing takes information such as contacts from a device. Bluejacking only sends unsolicited messages.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5154,7 +5154,7 @@
    ],
    "answer": 0,
    "explanation": "SQL injection abuses unsanitized input. Parameterized queries and input validation are the primary fixes.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5169,7 +5169,7 @@
    ],
    "answer": 1,
    "explanation": "XSS runs attacker script in the victim's browser context. Output encoding and content security policies reduce it.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5184,7 +5184,7 @@
    ],
    "answer": 2,
    "explanation": "CSRF abuses an existing session, and anti forgery tokens or same site cookies prevent the forged request from being accepted.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5199,7 +5199,7 @@
    ],
    "answer": 3,
    "explanation": "Path traversal escapes the intended folder. Validating paths and running with least privilege stops reads of system files.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5214,7 +5214,7 @@
    ],
    "answer": 0,
    "explanation": "Overflows overwrite adjacent memory and can allow code execution. Bounds checking, ASLR, and safe languages reduce the risk.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5229,7 +5229,7 @@
    ],
    "answer": 1,
    "explanation": "A time of check to time of use gap lets an attacker change a resource between validation and use, so atomic operations are needed.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5244,7 +5244,7 @@
    ],
    "answer": 2,
    "explanation": "SSRF abuses a server's trust to reach internal services such as cloud metadata. Allow lists and network egress limits mitigate it.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5259,7 +5259,7 @@
    ],
    "answer": 3,
    "explanation": "Vishing is voice phishing, often impersonating banks or support. Callback verification through known numbers helps.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5274,7 +5274,7 @@
    ],
    "answer": 0,
    "explanation": "Smishing uses SMS. Users should not click links in unexpected texts and should verify through official channels.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5289,7 +5289,7 @@
    ],
    "answer": 1,
    "explanation": "Whaling targets high value individuals, where a successful compromise can authorize large payments or access.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5304,7 +5304,7 @@
    ],
    "answer": 2,
    "explanation": "BEC relies on trust and urgency, so out of band verification of payment changes is the best control.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5319,7 +5319,7 @@
    ],
    "answer": 3,
    "explanation": "Typosquatting catches users who mistype addresses. Defenders register lookalike domains and monitor for them.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5334,7 +5334,7 @@
    ],
    "answer": 0,
    "explanation": "Attackers compromise sites their targets visit, so keeping browsers patched and isolating browsing reduce the risk.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5349,7 +5349,7 @@
    ],
    "answer": 1,
    "explanation": "Tailgating defeats access control. Mantraps, badge checks, and staff awareness are the common defenses.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5364,7 +5364,7 @@
    ],
    "answer": 2,
    "explanation": "Shredding documents and securely wiping media stop attackers from recovering information from trash.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5379,7 +5379,7 @@
    ],
    "answer": 3,
    "explanation": "Skimmers copy card data at ATMs and gas pumps. Tamper evident seals and inspections help detect them.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5394,7 +5394,7 @@
    ],
    "answer": 0,
    "explanation": "Social engineering targets people, using authority, urgency, familiarity, scarcity, and consensus, so training and process checks matter.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5409,7 +5409,7 @@
    ],
    "answer": 1,
    "explanation": "Hacktivists attack to promote a cause, often using defacement, leaks, or DDoS.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5424,7 +5424,7 @@
    ],
    "answer": 2,
    "explanation": "Nation state actors fund long term campaigns, often called advanced persistent threats, with custom tools.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5439,7 +5439,7 @@
    ],
    "answer": 3,
    "explanation": "Unskilled attackers run available tools, so they are less sophisticated but still dangerous against unpatched systems.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5454,7 +5454,7 @@
    ],
    "answer": 0,
    "explanation": "Shadow IT bypasses review and controls, creating data exposure and compliance gaps. CASBs and discovery tools help find it.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5469,7 +5469,7 @@
    ],
    "answer": 1,
    "explanation": "Attackers who breach a vendor's build or update system reach all of its customers, so code signing and monitoring of suppliers matter.",
-   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5484,7 +5484,7 @@
    ],
    "answer": 2,
    "explanation": "Each running service is a possible entry point, so disabling what is not needed reduces exposure and the patching burden.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5499,7 +5499,7 @@
    ],
    "answer": 3,
    "explanation": "Golden images with secure settings make builds consistent and quickly show drift from the approved configuration.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5514,7 +5514,7 @@
    ],
    "answer": 0,
    "explanation": "Monitoring for drift highlights changes that could signal compromise or mistakes, and lets teams restore the baseline.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5529,7 +5529,7 @@
    ],
    "answer": 1,
    "explanation": "If a system cannot be patched, isolating it with strict firewall rules reduces the chance an attacker can reach or pivot from it.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5544,7 +5544,7 @@
    ],
    "answer": 2,
    "explanation": "Virtual patching blocks the exploit pattern at a WAF or IPS, buying time until the code fix can be tested and deployed.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5559,7 +5559,7 @@
    ],
    "answer": 3,
    "explanation": "Allow listing permits only approved programs, so unknown malware cannot execute even if it reaches the machine.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5574,7 +5574,7 @@
    ],
    "answer": 0,
    "explanation": "MDM can verify device integrity and deny or wipe access if the device breaks security rules.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5589,7 +5589,7 @@
    ],
    "answer": 1,
    "explanation": "SPF publishes allowed sending hosts in DNS, so receivers can detect spoofed senders that use the domain from other servers.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5604,7 +5604,7 @@
    ],
    "answer": 2,
    "explanation": "DKIM signs headers and body with a private key, and receivers verify with the public key published in DNS.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5619,7 +5619,7 @@
    ],
    "answer": 3,
    "explanation": "DMARC ties SPF and DKIM to the visible From domain and lets owners choose none, quarantine, or reject, with reporting.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5634,7 +5634,7 @@
    ],
    "answer": 0,
    "explanation": "Detonating attachments in a sandbox shows behavior and catches malware that signature scanning might miss.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5649,7 +5649,7 @@
    ],
    "answer": 1,
    "explanation": "DNS filtering stops connections to bad domains early, even before traffic reaches the endpoint or proxy.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5664,7 +5664,7 @@
    ],
    "answer": 2,
    "explanation": "Port security can restrict the number or identity of devices on a port, and shut it down when violations occur.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5679,7 +5679,7 @@
    ],
    "answer": 3,
    "explanation": "Snooping marks trusted ports and drops DHCP offers from untrusted ports, which stops attackers from handing out bad addresses.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5694,7 +5694,7 @@
    ],
    "answer": 0,
    "explanation": "STP blocks redundant paths to prevent loops that cause broadcast storms, and BPDU guard protects against rogue switches.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5709,7 +5709,7 @@
    ],
    "answer": 1,
    "explanation": "WPS PIN has design flaws that allow brute force. Turning it off removes that path.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5724,7 +5724,7 @@
    ],
    "answer": 2,
    "explanation": "WPA3 uses simultaneous authentication of equals to resist offline guessing, and it improves protection over WPA2 pre shared keys.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5739,7 +5739,7 @@
    ],
    "answer": 3,
    "explanation": "Enterprise mode authenticates each user or device with its own identity, so access can be revoked individually.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5754,7 +5754,7 @@
    ],
    "answer": 0,
    "explanation": "802.1X is port based access control that works with RADIUS and EAP to admit only authenticated devices.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5769,7 +5769,7 @@
    ],
    "answer": 1,
    "explanation": "NAC enforces posture checks and can place noncompliant devices in a remediation VLAN.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5784,7 +5784,7 @@
    ],
    "answer": 2,
    "explanation": "Address space layout randomization changes where code loads, so exploits that need fixed addresses fail or become unreliable.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5799,7 +5799,7 @@
    ],
    "answer": 3,
    "explanation": "DEP prevents code from running in areas meant for data, which blocks many buffer overflow exploits.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5814,7 +5814,7 @@
    ],
    "answer": 0,
    "explanation": "Validation reduces injection and overflow risks. It should be done on the server because client side checks are easy to bypass.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5829,7 +5829,7 @@
    ],
    "answer": 1,
    "explanation": "Prepared statements ensure that input is treated only as data, which defeats SQL injection in a reliable way.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5844,7 +5844,7 @@
    ],
    "answer": 2,
    "explanation": "CSP restricts which scripts, styles, and other resources may load, reducing the impact of injected script.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5859,7 +5859,7 @@
    ],
    "answer": 3,
    "explanation": "Secrets managers store and rotate credentials centrally, and scanning tools can catch committed secrets before release.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5874,7 +5874,7 @@
    ],
    "answer": 0,
    "explanation": "DevSecOps automates static, dynamic, and dependency checks so that issues are found early when they are cheaper to fix.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5889,7 +5889,7 @@
    ],
    "answer": 1,
    "explanation": "SCA identifies open source components and flags those with known flaws or licensing issues, often using an SBOM.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5904,7 +5904,7 @@
    ],
    "answer": 2,
    "explanation": "A digital signature on code proves publisher identity and integrity, and platforms may refuse unsigned code.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5919,7 +5919,7 @@
    ],
    "answer": 3,
    "explanation": "Verbose messages expose internals. Detailed logs should be kept server side for staff only.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5934,7 +5934,7 @@
    ],
    "answer": 0,
    "explanation": "Untested backups may be corrupt or incomplete, so regular restore tests prove they work and measure recovery time.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5949,7 +5949,7 @@
    ],
    "answer": 1,
    "explanation": "Staging tests and phased rollouts catch problems early while still applying fixes quickly, with a rollback plan ready.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5964,7 +5964,7 @@
    ],
    "answer": 2,
    "explanation": "End of life products are unpatched and should be replaced, isolated, or covered by compensating controls.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5979,7 +5979,7 @@
    ],
    "answer": 3,
    "explanation": "Blocking or restricting USB storage prevents data theft and malware introduction via removable drives.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5994,7 +5994,7 @@
    ],
    "answer": 0,
    "explanation": "Privacy filters narrow the viewing angle. They address shoulder surfing in public or shared spaces.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6009,7 +6009,7 @@
    ],
    "answer": 1,
    "explanation": "Short token lifetimes and rotation reduce the window of misuse, and revocation can end access fast after a theft.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6024,7 +6024,7 @@
    ],
    "answer": 2,
    "explanation": "Without a fix, teams reduce exposure by isolating, blocking exploit patterns, and increasing monitoring for signs of compromise.",
-   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6039,7 +6039,7 @@
    ],
    "answer": 3,
    "explanation": "Criminal groups run ransomware, fraud, and data theft as businesses, and they invest in tools, support, and money laundering to profit.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6054,7 +6054,7 @@
    ],
    "answer": 0,
    "explanation": "Insiders already have trust and access, so controls include least privilege, monitoring, separation of duties, and prompt offboarding.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6069,7 +6069,7 @@
    ],
    "answer": 1,
    "explanation": "Capability ranges from unskilled actors with off the shelf tools to well funded actors with custom exploits and long term planning.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6084,7 +6084,7 @@
    ],
    "answer": 2,
    "explanation": "Exposed assets are scanned constantly by attackers, so inventorying and patching them is a priority.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6099,7 +6099,7 @@
    ],
    "answer": 3,
    "explanation": "Baiting uses curiosity to get victims to plug in infected media. Blocking USB storage and training reduce the risk.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6114,7 +6114,7 @@
    ],
    "answer": 0,
    "explanation": "Bluetooth attacks need close range, so disabling unused radios and patching stacks are core mitigations.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6129,7 +6129,7 @@
    ],
    "answer": 1,
    "explanation": "The attacker abuses trust between a supplier and customers, which makes it hard for customers to detect.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6144,7 +6144,7 @@
    ],
    "answer": 2,
    "explanation": "Defaults are public knowledge, so changing them at install time is a basic hardening step.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6159,7 +6159,7 @@
    ],
    "answer": 3,
    "explanation": "A zero day has had zero days of patch availability. Defense relies on layered controls, detection, and quick response.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6174,7 +6174,7 @@
    ],
    "answer": 0,
    "explanation": "Without patches, newly found flaws stay open permanently, so isolation or replacement is required.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6189,7 +6189,7 @@
    ],
    "answer": 1,
    "explanation": "Hard coded secrets can be extracted from the code or binary and reused across installations, which makes compromise broad.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6204,7 +6204,7 @@
    ],
    "answer": 2,
    "explanation": "Broken access control happens when the server does not check ownership. Authorization must be validated on each request.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6219,7 +6219,7 @@
    ],
    "answer": 3,
    "explanation": "Unusual volume, timing, or destination can reveal theft, so egress monitoring and baselines help detect it.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6234,7 +6234,7 @@
    ],
    "answer": 0,
    "explanation": "Two logons from far apart locations in a short time indicate that credentials are being used by someone else.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6249,7 +6249,7 @@
    ],
    "answer": 1,
    "explanation": "Beacons phone home on a timer, so periodic traffic patterns in flow or DNS logs stand out against human activity.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6264,7 +6264,7 @@
    ],
    "answer": 2,
    "explanation": "High numbers of rapid failures are the clearest sign. Lockouts, rate limiting, and alerts respond to it.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6279,7 +6279,7 @@
    ],
    "answer": 3,
    "explanation": "Mass modification of files within minutes is a strong sign, so monitoring file activity can trigger isolation quickly.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6294,7 +6294,7 @@
    ],
    "answer": 0,
    "explanation": "Unusual downloads around resignation or discipline are classic insider indicators, and they are reviewed by security and HR.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6309,7 +6309,7 @@
    ],
    "answer": 1,
    "explanation": "Spoofing falsifies identity data such as email address, caller ID, or IP address. Authentication records and verification help detect it.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6324,7 +6324,7 @@
    ],
    "answer": 2,
    "explanation": "Pretexting uses a fabricated scenario to gain trust and information. Identity verification steps at the help desk are the key control.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6339,7 +6339,7 @@
    ],
    "answer": 3,
    "explanation": "Public details like job titles and projects make lures more believable, so limiting public exposure helps.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6354,7 +6354,7 @@
    ],
    "answer": 0,
    "explanation": "Pharming corrupts DNS or host files so correct addresses lead to attacker servers, so DNSSEC and certificate checks help.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6369,7 +6369,7 @@
    ],
    "answer": 1,
    "explanation": "Polymorphic malware alters its signature, so behavior based detection is needed to catch it.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6384,7 +6384,7 @@
    ],
    "answer": 2,
    "explanation": "Attackers use built in tools so there is no malicious binary to detect, which makes behavior monitoring important.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6399,7 +6399,7 @@
    ],
    "answer": 3,
    "explanation": "Stolen tokens let attackers act as the user without a password, so secure cookies and short lifetimes limit this.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6414,7 +6414,7 @@
    ],
    "answer": 0,
    "explanation": "Application layer floods send valid looking requests that are expensive to handle, so rate limits and caching help.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6429,7 +6429,7 @@
    ],
    "answer": 1,
    "explanation": "Cryptojacking uses victims' CPU and electricity quietly, and slow performance and high CPU use are common signs.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6444,7 +6444,7 @@
    ],
    "answer": 2,
    "explanation": "Sensitive data remaining in memory can be harvested, so applications clear secrets and systems protect memory.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6459,7 +6459,7 @@
    ],
    "answer": 3,
    "explanation": "Using memory after release can let attackers control execution. Memory safe languages and mitigations reduce these bugs.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6474,7 +6474,7 @@
    ],
    "answer": 0,
    "explanation": "Attackers overlay hidden frames. Frame busting headers such as X-Frame-Options or frame ancestors prevent embedding.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6489,7 +6489,7 @@
    ],
    "answer": 1,
    "explanation": "XXE abuses entity features in XML, so disabling external entities is the standard fix.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6504,7 +6504,7 @@
    ],
    "answer": 2,
    "explanation": "Checking file type, size, and storage location, and never executing uploads, are the key protections.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6519,7 +6519,7 @@
    ],
    "answer": 3,
    "explanation": "Sending data in clear text lets on-path attackers read it, so TLS with valid certificates is required.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6534,7 +6534,7 @@
    ],
    "answer": 0,
    "explanation": "Unvalidated redirects make phishing links appear to come from a trusted domain. Allow lists of destinations prevent this.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6549,7 +6549,7 @@
    ],
    "answer": 1,
    "explanation": "APIs expose logic directly, so authentication, authorization, rate limiting, and schema validation are needed on every endpoint.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6564,7 +6564,7 @@
    ],
    "answer": 2,
    "explanation": "Memory can keep data briefly after power off. Full disk encryption with strong pre boot protection reduces the value.",
-   "source": "SY0-801 objective 2.1 (threat actors and attack surfaces)",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   }

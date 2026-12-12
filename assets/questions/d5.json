@@ -12,7 +12,7 @@
    ],
    "answer": 0,
    "explanation": "An acceptable use policy (AUP) states what employees may and may not do with company IT resources.",
-   "source": "CompTIA Security+ SY0-701 objective 5.1 (policies)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -27,7 +27,7 @@
    ],
    "answer": 1,
    "explanation": "A classification policy defines sensitivity levels and the handling each level requires, driving labeling and controls.",
-   "source": "CompTIA Security+ SY0-701 objective 5.1 (data governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -42,7 +42,7 @@
    ],
    "answer": 2,
    "explanation": "RTO is the target restoration time set during business impact analysis and used in disaster recovery planning.",
-   "source": "CompTIA Security+ SY0-701 objective 4.3 (BCP/DR)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -57,7 +57,7 @@
    ],
    "answer": 3,
    "explanation": "Shadow IT bypasses governance: no risk assessment, patching, monitoring or data controls, creating blind spots for the security team.",
-   "source": "CompTIA Security+ SY0-701 objective 5.1 (governance risks)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -72,7 +72,7 @@
    ],
    "answer": 0,
    "explanation": "Shadow IT (unsanctioned apps and cloud services) holds data beyond governance: no patching, logging, DLP or backup, and unknown breach exposure. Discovery and sanctioned alternatives are the remedy.",
-   "source": "CompTIA Security+ SY0-701 objectives - governance and risk",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -87,7 +87,7 @@
    ],
    "answer": 1,
    "explanation": "Policies are mandatory high-level requirements; guidelines are advisory and procedures are step-by-step instructions.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d5"
   },
   {
@@ -101,7 +101,7 @@
    ],
    "answer": 2,
    "explanation": "Retention policies set lifetimes per data class; keeping data too long raises breach impact, deleting too early breaks compliance.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d5"
   },
   {
@@ -115,7 +115,7 @@
    ],
    "answer": 3,
    "explanation": "The SLA carries measurable service commitments such as uptime and response time; MOUs and MSAs frame the broader relationship.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 5.3 (third-party risk); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d5"
   },
   {
@@ -129,7 +129,7 @@
    ],
    "answer": 0,
    "explanation": "Data sovereignty means data is subject to the laws of the country where it is stored or processed. Geolocation controls and regional cloud deployments are common ways to enforce it.",
-   "source": "CompTIA Security+ SY0-701 objective 3.3 (data sovereignty, geolocation)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -144,7 +144,7 @@
    ],
    "answer": 1,
    "explanation": "A legal (litigation) hold overrides normal retention and disposal so potentially relevant data is preserved once litigation is reasonably anticipated. Destroying data under a hold risks sanctions.",
-   "source": "CompTIA Security+ SY0-701 objective 4.8 (legal hold)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -159,7 +159,7 @@
    ],
    "answer": 2,
    "explanation": "ALE = SLE x ARO = $50,000 x 2 = $100,000 per year. Comparing ALE with the annual cost of a safeguard shows whether the control is economically justified.",
-   "source": "CompTIA Security+ SY0-701 objective 5.2 (quantitative risk: SLE, ARO, ALE)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -174,7 +174,7 @@
    ],
    "answer": 3,
    "explanation": "Residual risk remains after controls; inherent risk is the exposure before any controls. Management formally accepts residual risk that falls within the organization's risk appetite.",
-   "source": "CompTIA Security+ SY0-701 objective 5.2 (inherent and residual risk)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -189,7 +189,7 @@
    ],
    "answer": 0,
    "explanation": "Owners (often business managers) decide classification and access; custodians (often IT) carry out the technical protection.",
-   "source": "CompTIA Security+ SY0-701 objective 5.1",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -204,7 +204,7 @@
    ],
    "answer": 1,
    "explanation": "PHI is a regulated subset of personal data about health; PII covers any information that can identify an individual.",
-   "source": "CompTIA Security+ SY0-701 objective 5.5",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -219,7 +219,7 @@
    ],
    "answer": 2,
    "explanation": "Insurance shifts (transfers) part of the financial impact of a risk to a third party.",
-   "source": "CompTIA Security+ SY0-701 objective 5.2",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -234,7 +234,7 @@
    ],
    "answer": 3,
    "explanation": "The BIA ranks business functions and quantifies downtime/data-loss impact, driving RTO/RPO and continuity plans.",
-   "source": "CompTIA Security+ SY0-701 objective 5.4",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -249,7 +249,7 @@
    ],
    "answer": 0,
    "explanation": "Remove third-party JS from card flows; subresource integrity pins script hashes, CSP limits sources, and isolating payment fields in a PCI provider's iframe shrinks scope.",
-   "source": "CompTIA Security+ SY0-701 objective 2.3 (web supply chain)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -264,7 +264,7 @@
    ],
    "answer": 1,
    "explanation": "SOC 2 Type II is an independent audit of controls over time, the standard third-party assurance artifact for vendor risk review.",
-   "source": "CompTIA Security+ SY0-701 objective 5.1 (third-party risk)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -279,7 +279,7 @@
    ],
    "answer": 2,
    "explanation": "Separation of duties splits a sensitive workflow between two people so no one can complete it alone.",
-   "source": "CompTIA PBQ-style practice",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "dom": "d5"
   },
   {
@@ -293,7 +293,7 @@
    ],
    "answer": 3,
    "explanation": "The rules of engagement define scope, timing, permitted techniques and contacts for a penetration test. An NDA protects information but does not authorize or bound the testing itself.",
-   "source": "CompTIA Security+ SY0-701 objective 5.5 (penetration testing: rules of engagement)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -308,7 +308,7 @@
    ],
    "answer": 0,
    "explanation": "A jump host brokers the session: vendor authenticates with MFA, reaches only the target server, and the session is recorded for audit. Direct RDP exposure and vendor tools bypass your control plane.",
-   "source": "CompTIA Security+ SY0-701 objective 3.2 (jump server, secure administration)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -335,7 +335,7 @@
     ]
    ],
    "explanation": "Risk and recovery terms from the V8 Program Management and Architecture domains: SLE, ALE, ARO and RTO.",
-   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "dom": "d5"
   },
   {
@@ -349,7 +349,7 @@
    ],
    "answer": 1,
    "explanation": "Training reduces phishing success and improves reporting of suspicious activity.",
-   "source": "CISA guidance (cisa.gov): phishing guidance; NIST Cybersecurity Framework 2.0 (nist.gov): awareness and training",
+   "source": "SY0-801 objective 5.6 (security awareness); CISA guidance (cisa.gov): phishing guidance; NIST Cybersecurity Framework 2.0 (nist.gov): awareness and training",
    "sh": "ok",
    "dom": "d5"
   },
@@ -364,7 +364,7 @@
    ],
    "answer": 2,
    "explanation": "SLE = asset value x exposure factor = 100,000 x 0.3 = 30000 dollars.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -379,7 +379,7 @@
    ],
    "answer": 3,
    "explanation": "SLE = asset value x exposure factor = 50,000 x 0.2 = 10000 dollars.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -394,7 +394,7 @@
    ],
    "answer": 0,
    "explanation": "SLE = asset value x exposure factor = 80,000 x 0.25 = 20000 dollars.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -409,7 +409,7 @@
    ],
    "answer": 1,
    "explanation": "SLE = asset value x exposure factor = 120,000 x 0.1 = 12000 dollars.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -424,7 +424,7 @@
    ],
    "answer": 2,
    "explanation": "SLE = asset value x exposure factor = 250,000 x 0.4 = 100000 dollars.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -439,7 +439,7 @@
    ],
    "answer": 3,
    "explanation": "SLE = asset value x exposure factor = 40,000 x 0.75 = 30000 dollars.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -454,7 +454,7 @@
    ],
    "answer": 0,
    "explanation": "ALE = SLE x ARO = 20,000 x 2 = 40000 dollars per year.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -469,7 +469,7 @@
    ],
    "answer": 1,
    "explanation": "ALE = SLE x ARO = 15,000 x 0.1 = 1500 dollars per year.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -484,7 +484,7 @@
    ],
    "answer": 2,
    "explanation": "ALE = SLE x ARO = 50,000 x 0.25 = 12500 dollars per year.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -499,7 +499,7 @@
    ],
    "answer": 3,
    "explanation": "ALE = SLE x ARO = 8,000 x 3 = 24000 dollars per year.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -514,7 +514,7 @@
    ],
    "answer": 0,
    "explanation": "ALE = SLE x ARO = 100,000 x 0.05 = 5000 dollars per year.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -529,7 +529,7 @@
    ],
    "answer": 1,
    "explanation": "ALE = SLE x ARO = 12,000 x 4 = 48000 dollars per year.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -544,7 +544,7 @@
    ],
    "answer": 2,
    "explanation": "ALE = SLE x ARO = 40,000 x 0.2 = 8000 dollars per year.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -559,7 +559,7 @@
    ],
    "answer": 3,
    "explanation": "Compare yearly cost (8,000) with the ALE removed (20,000); the control is cost effective when it costs less.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -574,7 +574,7 @@
    ],
    "answer": 0,
    "explanation": "Compare yearly cost (20,000) with the ALE removed (15,000); the control is cost effective when it costs less.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -589,7 +589,7 @@
    ],
    "answer": 1,
    "explanation": "Compare yearly cost (30,000) with the ALE removed (50,000); the control is cost effective when it costs less.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -604,7 +604,7 @@
    ],
    "answer": 2,
    "explanation": "Compare yearly cost (12,000) with the ALE removed (9,000); the control is cost effective when it costs less.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -619,7 +619,7 @@
    ],
    "answer": 3,
    "explanation": "Compare yearly cost (10,000) with the ALE removed (40,000); the control is cost effective when it costs less.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -634,7 +634,7 @@
    ],
    "answer": 0,
    "explanation": "Compare yearly cost (9,000) with the ALE removed (6,000); the control is cost effective when it costs less.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -649,7 +649,7 @@
    ],
    "answer": 1,
    "explanation": "Reduction = before - after = 50,000 - 10,000 = 40,000 dollars per year.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -664,7 +664,7 @@
    ],
    "answer": 2,
    "explanation": "Reduction = before - after = 30,000 - 12,000 = 18,000 dollars per year.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -679,7 +679,7 @@
    ],
    "answer": 3,
    "explanation": "Reduction = before - after = 80,000 - 20,000 = 60,000 dollars per year.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -694,7 +694,7 @@
    ],
    "answer": 0,
    "explanation": "Reduction = before - after = 25,000 - 5,000 = 20,000 dollars per year.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
   },
@@ -709,7 +709,7 @@
    ],
    "answer": 1,
    "explanation": "Retention and training use of inputs decide how exposed your data becomes. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 5.3 (third-party risk); original wording",
    "sh": "ok",
    "dom": "d5"
   },
@@ -724,7 +724,7 @@
    ],
    "answer": 2,
    "explanation": "Acceptable use rules define approved tools and what data may be shared. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts); original wording",
    "sh": "ok",
    "dom": "d5"
   },
@@ -739,7 +739,7 @@
    ],
    "answer": 3,
    "explanation": "Adversarial testing probes for weaknesses before release. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 5.5 (audit and assessment); original wording",
    "sh": "ok",
    "dom": "d5"
   },
@@ -754,7 +754,7 @@
    ],
    "answer": 0,
    "explanation": "Privacy rules and data minimisation apply to training data too. Original question, not an exam item.",
-   "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
+   "source": "SY0-801 objective 5.4 (security compliance); original wording",
    "sh": "ok",
    "dom": "d5"
   },
@@ -769,7 +769,7 @@
    ],
    "answer": 1,
    "explanation": "Policy is the high-level statement of intent. Standards, baselines and procedures implement it at increasing detail.",
-   "source": "SY0-801 objective 5.1 (governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -784,7 +784,7 @@
    ],
    "answer": 2,
    "explanation": "Procedures tell staff exactly how to perform a task, which makes outcomes consistent and auditable.",
-   "source": "SY0-801 objective 5.1 (governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -799,7 +799,7 @@
    ],
    "answer": 3,
    "explanation": "Risk acceptance belongs to the business owner at a level with authority to commit resources and answer for the outcome.",
-   "source": "SY0-801 objective 5.1 (governance)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -814,7 +814,7 @@
    ],
    "answer": 0,
    "explanation": "A steering committee brings together owners from each function so priorities and risk decisions are shared.",
-   "source": "SY0-801 objective 5.1 (governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -829,7 +829,7 @@
    ],
    "answer": 1,
    "explanation": "Due care is acting on known risk with reasonable controls, while due diligence is the ongoing investigation that informs it.",
-   "source": "SY0-801 objective 5.2 (risk)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -844,7 +844,7 @@
    ],
    "answer": 2,
    "explanation": "The register is the working record of risk, and every entry needs an owner, a rating and a chosen treatment.",
-   "source": "SY0-801 objective 5.2 (risk)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -859,7 +859,7 @@
    ],
    "answer": 3,
    "explanation": "Insurance transfers financial impact, though accountability for the risk stays with the organisation.",
-   "source": "SY0-801 objective 5.2 (risk)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -874,7 +874,7 @@
    ],
    "answer": 0,
    "explanation": "Avoidance removes the risk by not doing the activity, which is sometimes the cheapest option.",
-   "source": "SY0-801 objective 5.2 (risk)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -889,7 +889,7 @@
    ],
    "answer": 1,
    "explanation": "Acceptance is legitimate when the cost of control exceeds the impact, but it must be documented and owned.",
-   "source": "SY0-801 objective 5.2 (risk)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -904,7 +904,7 @@
    ],
    "answer": 2,
    "explanation": "Quantitative analysis uses figures such as asset value and annual rate of occurrence to produce a monetary estimate.",
-   "source": "SY0-801 objective 5.2 (risk)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -919,7 +919,7 @@
    ],
    "answer": 3,
    "explanation": "Single loss expectancy times annualised rate of occurrence produces the annualised loss expectancy.",
-   "source": "SY0-801 objective 5.2 (risk)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -934,7 +934,7 @@
    ],
    "answer": 0,
    "explanation": "Qualitative analysis uses scales such as high, medium and low, which is faster when precise figures are unavailable.",
-   "source": "SY0-801 objective 5.2 (risk)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -949,7 +949,7 @@
    ],
    "answer": 1,
    "explanation": "A BIA establishes which processes matter most and what they depend on, which drives recovery priorities.",
-   "source": "SY0-801 objective 5.2 (risk)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -964,7 +964,7 @@
    ],
    "answer": 2,
    "explanation": "Appetite is the tolerance leadership sets, and it is the reference for deciding whether a risk needs treatment.",
-   "source": "SY0-801 objective 5.2 (risk)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -994,7 +994,7 @@
    ],
    "answer": 0,
    "explanation": "A SOC 2 report covers security, availability and confidentiality controls, and the scope and period must be checked.",
-   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1069,7 +1069,7 @@
    ],
    "answer": 1,
    "explanation": "GDPR sets lawful basis, rights and transfer rules for EU personal data, with significant penalties.",
-   "source": "SY0-801 objective 5.4 (compliance)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1084,7 +1084,7 @@
    ],
    "answer": 2,
    "explanation": "PCI DSS sets technical and operational requirements for cardholder data environments.",
-   "source": "SY0-801 objective 5.4 (compliance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1099,7 +1099,7 @@
    ],
    "answer": 3,
    "explanation": "HIPAA sets privacy and security rules for health information and requires safeguards and breach notification.",
-   "source": "SY0-801 objective 5.4 (compliance)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1114,7 +1114,7 @@
    ],
    "answer": 0,
    "explanation": "Designing minimisation, retention and access controls into the system is cheaper and more effective than retrofitting.",
-   "source": "SY0-801 objective 5.4 (privacy)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1129,7 +1129,7 @@
    ],
    "answer": 1,
    "explanation": "Access requests require an organisation to locate and provide the data within a legal deadline.",
-   "source": "SY0-801 objective 5.4 (privacy)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1144,7 +1144,7 @@
    ],
    "answer": 2,
    "explanation": "A DPIA identifies privacy risks and mitigations before processing begins, which regulators expect for high-risk activities.",
-   "source": "SY0-801 objective 5.4 (privacy)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1159,7 +1159,7 @@
    ],
    "answer": 3,
    "explanation": "Cross-border transfers need a lawful mechanism such as standard contractual clauses, plus a transfer risk assessment.",
-   "source": "SY0-801 objective 5.4 (privacy)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1174,7 +1174,7 @@
    ],
    "answer": 0,
    "explanation": "Internal audit provides early assurance and is usually independent of the teams being audited.",
-   "source": "SY0-801 objective 5.5 (audits)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1189,7 +1189,7 @@
    ],
    "answer": 1,
    "explanation": "Audits test conformity against a standard and produce findings, while assessments are broader reviews that inform decisions.",
-   "source": "SY0-801 objective 5.5 (audits)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1204,7 +1204,7 @@
    ],
    "answer": 2,
    "explanation": "Certification follows external assessment against a standard and has a scope and a validity period to check.",
-   "source": "SY0-801 objective 5.5 (audits)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1219,7 +1219,7 @@
    ],
    "answer": 3,
    "explanation": "Auditors need evidence that the control operated, which means records showing who reviewed what and when.",
-   "source": "SY0-801 objective 5.5 (audits)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1234,7 +1234,7 @@
    ],
    "answer": 0,
    "explanation": "A register makes outstanding findings visible and assigns accountability, which is what auditors recheck.",
-   "source": "SY0-801 objective 5.5 (audits)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1249,7 +1249,7 @@
    ],
    "answer": 1,
    "explanation": "Simulations give immediate, relevant feedback and measure improvement, unlike one-off awareness material.",
-   "source": "SY0-801 objective 5.6 (awareness)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1264,7 +1264,7 @@
    ],
    "answer": 2,
    "explanation": "Role-based content addresses the risks each group actually creates, which makes the training useful rather than routine.",
-   "source": "SY0-801 objective 5.6 (awareness)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1279,7 +1279,7 @@
    ],
    "answer": 3,
    "explanation": "Report rate and click rate trends show behaviour change, which is the outcome the programme exists for.",
-   "source": "SY0-801 objective 5.6 (awareness)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1294,7 +1294,7 @@
    ],
    "answer": 0,
    "explanation": "Without visible sponsorship, exceptions multiply and controls are treated as optional by the rest of the business.",
-   "source": "SY0-801 objective 5.1 (governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1309,7 +1309,7 @@
    ],
    "answer": 1,
    "explanation": "Technology and regulations change, so policies need a review cycle and a named owner responsible for updates.",
-   "source": "SY0-801 objective 5.1 (governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1324,7 +1324,7 @@
    ],
    "answer": 2,
    "explanation": "Time-bound, approved exceptions keep risk visible and force a decision when the exception expires.",
-   "source": "SY0-801 objective 5.1 (governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1339,7 +1339,7 @@
    ],
    "answer": 3,
    "explanation": "Testing samples the control in operation, which is different from assuming it works because it is documented.",
-   "source": "SY0-801 objective 5.5 (audits)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1369,7 +1369,7 @@
    ],
    "answer": 1,
    "explanation": "Residual risk is what leadership formally accepts, and it should be documented in the register.",
-   "source": "SY0-801 objective 5.2 (risk)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1384,7 +1384,7 @@
    ],
    "answer": 2,
    "explanation": "Purpose limitation and minimisation reduce both compliance exposure and the impact of any breach.",
-   "source": "SY0-801 objective 5.4 (privacy)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1399,7 +1399,7 @@
    ],
    "answer": 3,
    "explanation": "Leadership needs trend and risk information, such as dwell time or patch compliance, not raw operational detail.",
-   "source": "SY0-801 objective 5.1 (governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1414,7 +1414,7 @@
    ],
    "answer": 0,
    "explanation": "The record shows the decision was informed and authorised, which protects the organisation if the risk materialises.",
-   "source": "SY0-801 objective 5.2 (risk)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1429,7 +1429,7 @@
    ],
    "answer": 1,
    "explanation": "A short notification deadline in the contract gives the organisation time to meet its own regulatory duties.",
-   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1444,7 +1444,7 @@
    ],
    "answer": 2,
    "explanation": "Controls, ownership and subcontractors change, so reassessment at an agreed cadence keeps the risk picture current.",
-   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1459,7 +1459,7 @@
    ],
    "answer": 3,
    "explanation": "The agreement sets purpose, security obligations and sub-processor rules, which is a legal requirement in many regimes.",
-   "source": "SY0-801 objective 5.4 (compliance)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1474,7 +1474,7 @@
    ],
    "answer": 0,
    "explanation": "New starters face phishing and data handling risk in their first days, so training belongs in the onboarding path.",
-   "source": "SY0-801 objective 5.6 (awareness)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1489,7 +1489,7 @@
    ],
    "answer": 1,
    "explanation": "Executive exercises expose gaps in authority, escalation and external communication, which technical drills do not cover.",
-   "source": "SY0-801 objective 5.5 (assessments)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1504,7 +1504,7 @@
    ],
    "answer": 2,
    "explanation": "Effectiveness is about operation over time, so samples across the period are what auditors accept.",
-   "source": "SY0-801 objective 5.5 (audits)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1519,7 +1519,7 @@
    ],
    "answer": 3,
    "explanation": "Once litigation is reasonably anticipated, relevant records must be preserved, which overrides normal retention schedules.",
-   "source": "SY0-801 objective 5.4 (compliance)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1534,7 +1534,7 @@
    ],
    "answer": 0,
    "explanation": "Someone must track changes and map them to controls, otherwise obligations are discovered only when an auditor arrives.",
-   "source": "SY0-801 objective 5.4 (compliance)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1549,7 +1549,7 @@
    ],
    "answer": 1,
    "explanation": "Contractors often have the same access and face the same social engineering, so the same baseline applies.",
-   "source": "SY0-801 objective 5.6 (awareness)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1564,7 +1564,7 @@
    ],
    "answer": 2,
    "explanation": "A consistent method for scoring likelihood and impact makes decisions comparable and defensible over time.",
-   "source": "SY0-801 objective 5.2 (risk)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1579,7 +1579,7 @@
    ],
    "answer": 3,
    "explanation": "The charter establishes who the security function reports to and what it is empowered to require, which prevents later disputes.",
-   "source": "SY0-801 objective 5.1 (governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1594,7 +1594,7 @@
    ],
    "answer": 0,
    "explanation": "Reducing identifiability limits the impact of a breach and the compliance burden of handling personal data.",
-   "source": "SY0-801 objective 5.4 (privacy)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1609,7 +1609,7 @@
    ],
    "answer": 1,
    "explanation": "A clean report on a narrow scope says nothing about systems outside it, which is a common misunderstanding.",
-   "source": "SY0-801 objective 5.5 (audits)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1624,7 +1624,7 @@
    ],
    "answer": 2,
    "explanation": "Early reporting shortens dwell time, and it only happens when people are not punished for honest mistakes.",
-   "source": "SY0-801 objective 5.6 (awareness)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1639,7 +1639,7 @@
    ],
    "answer": 3,
    "explanation": "Requirements written after selection become change requests with cost and delay, so they belong in the tender.",
-   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1849,7 +1849,7 @@
    ],
    "answer": 1,
    "explanation": "RPO tells you how far back the last good copy may be. It drives backup frequency, while RTO drives how fast service must return.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1864,7 +1864,7 @@
    ],
    "answer": 2,
    "explanation": "RTO is the planned time to restore service. It guides choices such as hot, warm, or cold sites and failover design.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1879,7 +1879,7 @@
    ],
    "answer": 3,
    "explanation": "MTBF measures reliability of repairable components, while MTTR measures how long a fix takes once something fails.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1894,7 +1894,7 @@
    ],
    "answer": 0,
    "explanation": "MTD is the outer limit for a function. The RTO must be set shorter than MTD so recovery finishes in time.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1909,7 +1909,7 @@
    ],
    "answer": 1,
    "explanation": "A gap analysis measures the current state against a framework or target and lists the differences that need remediation.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1939,7 +1939,7 @@
    ],
    "answer": 3,
    "explanation": "Ad hoc assessments are triggered by events. Recurring ones follow a calendar, and continuous ones rely on automated monitoring.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1954,7 +1954,7 @@
    ],
    "answer": 0,
    "explanation": "Exceptions create accepted risk, so they need authority from someone able to accept it. They should include compensating controls and an expiry date.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1969,7 +1969,7 @@
    ],
    "answer": 1,
    "explanation": "Exceptions are temporary and risk-reviewed. Compensating controls reduce the added exposure and the expiry forces a recheck.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1984,7 +1984,7 @@
    ],
    "answer": 2,
    "explanation": "Due diligence reviews the vendor security posture, financial health, and compliance evidence before the business commits.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -1999,7 +1999,7 @@
    ],
    "answer": 3,
    "explanation": "An SLA defines measurable service levels and often penalties or credits when they are missed.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2014,7 +2014,7 @@
    ],
    "answer": 0,
    "explanation": "An NDA creates a legal duty not to disclose specified information. It is often signed before sharing details during evaluation.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2029,7 +2029,7 @@
    ],
    "answer": 1,
    "explanation": "An SOW describes the scope of one engagement. It usually sits under a master service agreement that holds the general terms.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2044,7 +2044,7 @@
    ],
    "answer": 2,
    "explanation": "A right to audit clause gives the customer permission to review controls or request evidence, which supports ongoing third party oversight.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2059,7 +2059,7 @@
    ],
    "answer": 3,
    "explanation": "SOC 2 reports evaluate controls against trust services criteria. Type II covers an observation period rather than a single date.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2074,7 +2074,7 @@
    ],
    "answer": 0,
    "explanation": "Third party risk continues after signature, so periodic reassessment, performance review, and alert monitoring are needed through the relationship.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2089,7 +2089,7 @@
    ],
    "answer": 1,
    "explanation": "The General Data Protection Regulation sets rules for collecting and processing EU residents' personal data, including breach notification and data subject rights.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2104,7 +2104,7 @@
    ],
    "answer": 2,
    "explanation": "HIPAA covers health information held by providers, plans, and their business associates, with privacy and security rules plus breach notification.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2119,7 +2119,7 @@
    ],
    "answer": 3,
    "explanation": "SOX requires internal controls over financial reporting for public companies, which includes IT controls that support those reports.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2134,7 +2134,7 @@
    ],
    "answer": 0,
    "explanation": "PCI DSS sets technical and operational requirements for protecting cardholder data and is enforced through contracts rather than statute.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2149,7 +2149,7 @@
    ],
    "answer": 1,
    "explanation": "The data owner is accountable for the data and sets classification and access rules. The custodian implements those rules technically.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2164,7 +2164,7 @@
    ],
    "answer": 2,
    "explanation": "Custodians operate controls as directed by the owner. They do not decide classification, they carry out the decision.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2179,7 +2179,7 @@
    ],
    "answer": 3,
    "explanation": "The data subject is the identifiable person the data describes, and many privacy laws give that person rights such as access and deletion.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2194,7 +2194,7 @@
    ],
    "answer": 0,
    "explanation": "The controller decides why and how data is processed. A processor handles it on the controller's behalf and under its instructions.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2209,7 +2209,7 @@
    ],
    "answer": 1,
    "explanation": "Breach notification laws set deadlines, such as 72 hours to a regulator under GDPR, so the response plan must include a notification path.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2224,7 +2224,7 @@
    ],
    "answer": 2,
    "explanation": "A retention policy ties record types to keep periods driven by law and business need, then to approved destruction methods.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2239,7 +2239,7 @@
    ],
    "answer": 3,
    "explanation": "Simulations measure real behavior and let the program target follow-up training to those who need it, rather than only testing knowledge.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2254,7 +2254,7 @@
    ],
    "answer": 0,
    "explanation": "A tabletop is a discussion based exercise. It finds gaps in roles and communication cheaply before a real incident does.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2269,7 +2269,7 @@
    ],
    "answer": 1,
    "explanation": "Audits compare actual practice to a standard or policy. Internal audits are done by the organization and external audits by independent parties.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2284,7 +2284,7 @@
    ],
    "answer": 2,
    "explanation": "External audits are done by independent assessors so the result carries credibility with regulators and customers.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2299,7 +2299,7 @@
    ],
    "answer": 3,
    "explanation": "An AUP sets user behavior rules and is typically acknowledged at hire. It is the basis for disciplinary action.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2314,7 +2314,7 @@
    ],
    "answer": 0,
    "explanation": "Change management reduces outages and risk by requiring requests, review, testing, rollback plans, and approval before changes go live.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2329,7 +2329,7 @@
    ],
    "answer": 1,
    "explanation": "The NIST CSF groups outcomes by function. Version 2.0 adds a Govern function, so recent materials list six functions.",
-   "source": "SY0-801 objective 5.2 (risk management)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2344,7 +2344,7 @@
    ],
    "answer": 2,
    "explanation": "A policy states what management requires and why. Standards, procedures, and guidelines then explain the details of meeting it.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2359,7 +2359,7 @@
    ],
    "answer": 3,
    "explanation": "Procedures describe how to perform a task, such as onboarding a user, in ordered steps so that results are consistent.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2374,7 +2374,7 @@
    ],
    "answer": 0,
    "explanation": "Standards turn policy into specific required settings or methods. Guidelines are recommendations and are not mandatory.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2389,7 +2389,7 @@
    ],
    "answer": 1,
    "explanation": "Guidelines suggest good practice and leave room for judgment, unlike standards, which are required.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2404,7 +2404,7 @@
    ],
    "answer": 2,
    "explanation": "A CAB assesses impact, risk, and scheduling of proposed changes, which avoids conflicts and uncontrolled outages.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2419,7 +2419,7 @@
    ],
    "answer": 3,
    "explanation": "The CISO leads the security program, reports on risk to executives, and aligns security with business goals.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2434,7 +2434,7 @@
    ],
    "answer": 0,
    "explanation": "Steering committees include business and technology leaders, so security decisions reflect business priorities and funding.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2449,7 +2449,7 @@
    ],
    "answer": 1,
    "explanation": "Centralized models give consistency and clear accountability. Decentralized ones allow local flexibility but risk inconsistent controls.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2464,7 +2464,7 @@
    ],
    "answer": 2,
    "explanation": "Laws and regulations are binding, while frameworks and guidelines are voluntary unless a contract or law makes them required.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2479,7 +2479,7 @@
    ],
    "answer": 3,
    "explanation": "Least privilege limits damage from mistakes or compromise by granting the minimum rights needed, and reviewing them regularly.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2494,7 +2494,7 @@
    ],
    "answer": 0,
    "explanation": "Dividing steps, such as requesting and approving payments, makes fraud require collusion.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2509,7 +2509,7 @@
    ],
    "answer": 1,
    "explanation": "Rotation lets a new person see the previous work, which can reveal irregularities, and also builds cross training.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2524,7 +2524,7 @@
    ],
    "answer": 2,
    "explanation": "Fraud schemes often need constant attention, so a forced absence can bring problems to the surface.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2539,7 +2539,7 @@
    ],
    "answer": 3,
    "explanation": "Dual control means both people must participate, which prevents one person from acting alone on a critical action.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2554,7 +2554,7 @@
    ],
    "answer": 0,
    "explanation": "Prompt offboarding disables accounts, collects devices and badges, and reminds the person of continuing confidentiality duties.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2569,7 +2569,7 @@
    ],
    "answer": 1,
    "explanation": "A clean desk policy reduces casual exposure of sensitive materials to visitors or cleaning staff.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2584,7 +2584,7 @@
    ],
    "answer": 2,
    "explanation": "BYOD policies set security requirements such as MDM enrollment, encryption, and what data the company can wipe.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2599,7 +2599,7 @@
    ],
    "answer": 3,
    "explanation": "MDM enforces settings and can lock or wipe devices, and it can separate corporate and personal data through containers.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2614,7 +2614,7 @@
    ],
    "answer": 0,
    "explanation": "Government labels such as confidential, secret, and top secret rise with damage if disclosed. Commercial labels differ but follow the same principle.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2629,7 +2629,7 @@
    ],
    "answer": 1,
    "explanation": "Classification drives access control, encryption, sharing rules, and retention for each type of data.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2644,7 +2644,7 @@
    ],
    "answer": 2,
    "explanation": "Collecting less reduces exposure and compliance burden, and it supports purpose limitation under laws such as GDPR.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2659,7 +2659,7 @@
    ],
    "answer": 3,
    "explanation": "Data stored in a country is subject to that country's laws, which affects cloud region choice.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2674,7 +2674,7 @@
    ],
    "answer": 0,
    "explanation": "Tokenization removes the real value from a system, so card data in an application database is not actual card data.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2689,7 +2689,7 @@
    ],
    "answer": 1,
    "explanation": "Masking obscures portions of data for display or testing while leaving it usable in format.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2704,7 +2704,7 @@
    ],
    "answer": 2,
    "explanation": "Sanitization ensures that discarded media cannot be read. The method depends on the media type and sensitivity.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2719,7 +2719,7 @@
    ],
    "answer": 3,
    "explanation": "Degaussing erases magnetic hard drives and tapes but does not work on solid state drives, which need cryptographic erase or physical destruction.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2734,7 +2734,7 @@
    ],
    "answer": 0,
    "explanation": "If data was encrypted with a strong key, destroying the key renders the data unreadable, which is quick for large cloud or SSD storage.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2749,7 +2749,7 @@
    ],
    "answer": 1,
    "explanation": "Written authorization and scope protect both sides by specifying targets, timing, methods, and escalation contacts.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2764,7 +2764,7 @@
    ],
    "answer": 2,
    "explanation": "An unknown environment, or black box, test simulates an outsider. Known environment tests give full details, which find more issues in less time.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2779,7 +2779,7 @@
    ],
    "answer": 3,
    "explanation": "Known environment tests share details to maximize coverage, simulating an insider or focusing on depth.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2794,7 +2794,7 @@
    ],
    "answer": 0,
    "explanation": "Passive methods such as public records and search engines leave no traces on the target, which makes them hard to detect.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2809,7 +2809,7 @@
    ],
    "answer": 1,
    "explanation": "Exploitation proves that the vulnerability is real and shows the impact, and it should remain inside the authorized scope.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2824,7 +2824,7 @@
    ],
    "answer": 2,
    "explanation": "Persistence mechanisms let access survive reboots or password changes, and testers must remove them at the end of the engagement.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2839,7 +2839,7 @@
    ],
    "answer": 3,
    "explanation": "Bounty programs invite vetted reporting of vulnerabilities, with defined scope, rules, and rewards.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2854,7 +2854,7 @@
    ],
    "answer": 0,
    "explanation": "Static analysis finds flaws such as injection patterns early. Dynamic analysis tests a running application.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2869,7 +2869,7 @@
    ],
    "answer": 1,
    "explanation": "Fuzzing finds unexpected failures, many of them exploitable, and is often used to test parsers and protocols.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2884,7 +2884,7 @@
    ],
    "answer": 2,
    "explanation": "People forget, so regular training and recognition of good reporting behavior keep awareness high.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2899,7 +2899,7 @@
    ],
    "answer": 3,
    "explanation": "Reporting lets security block the campaign and check whether others received it. A simple reporting button makes this easy.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2914,7 +2914,7 @@
    ],
    "answer": 0,
    "explanation": "A rising report rate shows awareness is improving, and it is a better indicator than click rate alone.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2929,7 +2929,7 @@
    ],
    "answer": 1,
    "explanation": "The plan names responders, escalation steps, communication paths, and procedures so that the team acts quickly and consistently.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2944,7 +2944,7 @@
    ],
    "answer": 2,
    "explanation": "Auditors rely on evidence such as logs, screenshots, and configuration exports, so it must be kept organized and current.",
-   "source": "SY0-801 objective 5.1 (security governance)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2959,7 +2959,7 @@
    ],
    "answer": 3,
    "explanation": "A business associate agreement binds the vendor to safeguard protected health information and report breaches, as the law requires.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2974,7 +2974,7 @@
    ],
    "answer": 0,
    "explanation": "Controllers must notify the authority without undue delay and within 72 hours where feasible, unless the breach is unlikely to risk individuals.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -2989,7 +2989,7 @@
    ],
    "answer": 1,
    "explanation": "The right to erasure, often called the right to be forgotten, lets individuals request deletion when certain grounds apply, with some legal exceptions.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3004,7 +3004,7 @@
    ],
    "answer": 2,
    "explanation": "Portability lets individuals receive their data in a structured, commonly used format and transfer it to another controller.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3019,7 +3019,7 @@
    ],
    "answer": 3,
    "explanation": "Merchants that handle payment cards must comply with PCI DSS, validated through self assessment questionnaires or an assessor depending on volume.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3034,7 +3034,7 @@
    ],
    "answer": 0,
    "explanation": "SOX section 404 requires management to assess internal control over financial reporting, and IT general controls are part of that assessment.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3049,7 +3049,7 @@
    ],
    "answer": 1,
    "explanation": "GLBA requires financial institutions to describe information sharing practices and protect customer information through a safeguards program.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3064,7 +3064,7 @@
    ],
    "answer": 2,
    "explanation": "FERPA gives parents and eligible students rights to their education records and limits disclosure without consent.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3079,7 +3079,7 @@
    ],
    "answer": 3,
    "explanation": "The Children's Online Privacy Protection Act requires verifiable parental consent before collecting personal information from children under thirteen.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3094,7 +3094,7 @@
    ],
    "answer": 0,
    "explanation": "ISO 27001 specifies requirements for an information security management system and organizations can be certified by an accredited body.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3109,7 +3109,7 @@
    ],
    "answer": 1,
    "explanation": "Type II tests operating effectiveness over a period, which is stronger evidence than Type I, which reviews design at one point in time.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3124,7 +3124,7 @@
    ],
    "answer": 2,
    "explanation": "Residency rules require data to be stored or processed in particular places, so cloud region choices must follow the legal requirements.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3139,7 +3139,7 @@
    ],
    "answer": 3,
    "explanation": "DLP policies detect sensitive content leaving by email and can block, quarantine, or warn, and they log the event for review.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3154,7 +3154,7 @@
    ],
    "answer": 0,
    "explanation": "Periodic reviews by managers confirm each person's access is still needed, and remove excess permissions that accumulate over time.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3169,7 +3169,7 @@
    ],
    "answer": 1,
    "explanation": "A corrective action plan lists findings, owners, actions, and due dates, and the follow up audit verifies closure.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3184,7 +3184,7 @@
    ],
    "answer": 2,
    "explanation": "A full interruption test actually stops production and switches to the recovery site. It gives the most realistic proof but carries real risk.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3199,7 +3199,7 @@
    ],
    "answer": 3,
    "explanation": "A walkthrough reviews the plan steps and roles, which is low cost and good for finding obvious gaps.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3214,7 +3214,7 @@
    ],
    "answer": 0,
    "explanation": "A parallel test starts recovery systems without cutting over, so the plan is proven without interrupting normal operations.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3229,7 +3229,7 @@
    ],
    "answer": 1,
    "explanation": "Programs should show behavior change, and metrics guide targeted improvements rather than only recording attendance.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3244,7 +3244,7 @@
    ],
    "answer": 2,
    "explanation": "Outsourcing the work does not outsource accountability. The collecting organization must oversee the vendor and respond to the breach.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3259,7 +3259,7 @@
    ],
    "answer": 3,
    "explanation": "Subcontractors extend the chain of access to data, so contracts should require flow down of security terms and notice of changes.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3274,7 +3274,7 @@
    ],
    "answer": 0,
    "explanation": "Escrow protects the customer's ability to maintain software if the vendor goes out of business, with defined release conditions.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3289,7 +3289,7 @@
    ],
    "answer": 1,
    "explanation": "Termination rights let the customer exit after a material breach, and should include secure data return or destruction.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3304,7 +3304,7 @@
    ],
    "answer": 2,
    "explanation": "The NIST Cybersecurity Framework is voluntary and outcome focused, and it is widely used for communicating risk and maturity.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3319,7 +3319,7 @@
    ],
    "answer": 3,
    "explanation": "SP 800-53 lists control families such as access control and audit, and organizations select and tailor controls based on risk.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3334,7 +3334,7 @@
    ],
    "answer": 0,
    "explanation": "SP 800-61 describes the incident response lifecycle and recommendations for handling incidents.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3349,7 +3349,7 @@
    ],
    "answer": 1,
    "explanation": "SP 800-171 sets requirements for contractors that handle controlled unclassified information for the government.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3364,7 +3364,7 @@
    ],
    "answer": 2,
    "explanation": "FedRAMP standardizes assessment and authorization of cloud services for federal agencies so each agency does not repeat the work.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3379,7 +3379,7 @@
    ],
    "answer": 3,
    "explanation": "CIS Controls give a prioritized set of practical safeguards, with implementation groups for different sized organizations.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3394,7 +3394,7 @@
    ],
    "answer": 0,
    "explanation": "ITIL offers practices for delivering IT services, including change, incident, and problem management.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3409,7 +3409,7 @@
    ],
    "answer": 1,
    "explanation": "The OWASP Top 10 raises awareness of common web flaws such as broken access control and injection, and helps shape secure development.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3424,7 +3424,7 @@
    ],
    "answer": 2,
    "explanation": "Internal audits are done by staff independent of the area reviewed, and help prepare for external assessments.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3439,7 +3439,7 @@
    ],
    "answer": 3,
    "explanation": "Attestation reports give assurance to customers and partners, and they are issued after independent examination.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3454,7 +3454,7 @@
    ],
    "answer": 0,
    "explanation": "Risks above tolerance require approval from those with authority over the business impact, and the approval should be recorded.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3469,7 +3469,7 @@
    ],
    "answer": 1,
    "explanation": "A matrix multiplies or plots likelihood and impact to rank risks, so teams can prioritize which to treat first.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3484,7 +3484,7 @@
    ],
    "answer": 2,
    "explanation": "KRIs are metrics that signal rising risk. Overdue critical patches show the organization is falling behind on a core control.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3499,7 +3499,7 @@
    ],
    "answer": 3,
    "explanation": "MTTD and MTTR measure how quickly the team notices and handles incidents, which is a core outcome for security operations.",
-   "source": "SY0-801 objective 5.4 (compliance and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3514,7 +3514,7 @@
    ],
    "answer": 0,
    "explanation": "SLE is 2,000 dollars because the exposure factor is 100 percent. ALE is SLE times ARO, so 2,000 times 2 is 4,000 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3529,7 +3529,7 @@
    ],
    "answer": 1,
    "explanation": "SLE equals asset value times exposure factor, so 500,000 times 0.4 is 200,000 dollars for one breach.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3544,7 +3544,7 @@
    ],
    "answer": 2,
    "explanation": "ARO is 0.2 for one event in five years. 60,000 times 0.2 is 12,000 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3559,7 +3559,7 @@
    ],
    "answer": 3,
    "explanation": "The reduction in ALE is 20,000 dollars. Subtracting the 15,000 dollar cost leaves 5,000 dollars of annual benefit, so the control is worth buying.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3574,7 +3574,7 @@
    ],
    "answer": 0,
    "explanation": "The control costs three times the risk it removes. Accepting the risk or finding a cheaper control is more rational.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3589,7 +3589,7 @@
    ],
    "answer": 1,
    "explanation": "A control is worthwhile when the loss it prevents outweighs what it costs, also considering non financial impact.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3604,7 +3604,7 @@
    ],
    "answer": 2,
    "explanation": "Qualitative approaches are faster and need less data, though they are subjective and cannot easily show financial return.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3619,7 +3619,7 @@
    ],
    "answer": 3,
    "explanation": "After assessment, the organization chooses to mitigate, transfer, avoid, or accept the risk and then monitors the outcome.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3634,7 +3634,7 @@
    ],
    "answer": 0,
    "explanation": "Mitigation applies controls to lower likelihood or impact of a risk that remains in the business activity.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3649,7 +3649,7 @@
    ],
    "answer": 1,
    "explanation": "Acceptance is a conscious decision to live with a risk when the cost of treatment outweighs its benefit, ideally with documented approval.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3664,7 +3664,7 @@
    ],
    "answer": 2,
    "explanation": "Moving the activity and some liability to a third party transfers risk, but responsibility for oversight stays with the firm.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3679,7 +3679,7 @@
    ],
    "answer": 3,
    "explanation": "By not holding the data, the company removes the exposure entirely, which is avoidance, and reduces its compliance scope.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3694,7 +3694,7 @@
    ],
    "answer": 0,
    "explanation": "Residual risk must be within tolerance and approved by risk owners. Higher residual risk needs further treatment or formal acceptance.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3709,7 +3709,7 @@
    ],
    "answer": 1,
    "explanation": "A BIA maps processes to their dependencies, such as people and systems, and shows which failures cause the most harm.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3724,7 +3724,7 @@
    ],
    "answer": 2,
    "explanation": "Putting a loss figure on downtime lets leaders compare processes and set recovery priorities and budgets.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3739,7 +3739,7 @@
    ],
    "answer": 3,
    "explanation": "Recovery sequence follows BIA priorities and dependencies, so that systems like authentication and networks come back before the apps that need them.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3754,7 +3754,7 @@
    ],
    "answer": 0,
    "explanation": "Restoration time exceeds the RTO, so either the recovery method must be faster, or leaders must formally accept the gap.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3769,7 +3769,7 @@
    ],
    "answer": 1,
    "explanation": "An RPO of 15 minutes needs near continuous protection, such as replication or log shipping, because nightly backups lose up to a day.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3784,7 +3784,7 @@
    ],
    "answer": 2,
    "explanation": "Recovery has to finish before the business reaches its maximum tolerable downtime, so planners keep RTO inside that limit.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3799,7 +3799,7 @@
    ],
    "answer": 3,
    "explanation": "Pen tests attempt exploitation to prove impact, while vulnerability scans only identify potential weaknesses.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3814,7 +3814,7 @@
    ],
    "answer": 0,
    "explanation": "Leadership needs context and priorities for decisions, not technical data dumps, so reports link risks to business impact.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3829,7 +3829,7 @@
    ],
    "answer": 1,
    "explanation": "Exposure and exploit availability affect how likely an attack is. Asset value, data volume, and fines affect the impact.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3844,7 +3844,7 @@
    ],
    "answer": 2,
    "explanation": "Laws change, so organizations monitor them, map requirements to controls, and update policies and training.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3859,7 +3859,7 @@
    ],
    "answer": 3,
    "explanation": "ARO expresses frequency, such as 0.5 for an event expected once every two years, and feeds the ALE calculation.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3874,7 +3874,7 @@
    ],
    "answer": 0,
    "explanation": "Deadlines make treatments accountable. Overdue items should be escalated to the risk owner and committee.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3889,7 +3889,7 @@
    ],
    "answer": 1,
    "explanation": "Thresholds define when a risk indicator needs action, which lets teams respond before a risk exceeds tolerance.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3904,7 +3904,7 @@
    ],
    "answer": 2,
    "explanation": "Continuous monitoring provides current risk visibility, instead of a snapshot that may be outdated within weeks.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3919,7 +3919,7 @@
    ],
    "answer": 3,
    "explanation": "Planning for key person loss reduces operational risk, and documented procedures and cross training support it.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3934,7 +3934,7 @@
    ],
    "answer": 0,
    "explanation": "An MOU records shared intent and roles. It is usually less binding than a contract and does not specify detailed terms.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3949,7 +3949,7 @@
    ],
    "answer": 1,
    "explanation": "An MSA sets general terms once, and individual statements of work describe specific projects under it.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3964,7 +3964,7 @@
    ],
    "answer": 2,
    "explanation": "An ISA documents technical and security requirements for connecting systems between organizations, including responsibilities and incident notification.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3979,7 +3979,7 @@
    ],
    "answer": 3,
    "explanation": "Questionnaires collect consistent information about vendor practices, and answers should be backed by evidence such as audit reports.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3994,7 +3994,7 @@
    ],
    "answer": 0,
    "explanation": "Reviewing the target's controls, incidents, and compliance prevents inheriting hidden risk and informs integration plans.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4009,7 +4009,7 @@
    ],
    "answer": 1,
    "explanation": "Reliance on one supplier creates a point of failure, so contracts and alternate sources help ensure continuity.",
-   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4024,7 +4024,7 @@
    ],
    "answer": 2,
    "explanation": "Business email compromise depends on trust, so a callback to a known number, not the number in the email, breaks the attack.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4039,7 +4039,7 @@
    ],
    "answer": 3,
    "explanation": "People who report early limit damage, and a blame free approach encourages reporting.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4054,7 +4054,7 @@
    ],
    "answer": 0,
    "explanation": "Early training sets expectations, covers policies like acceptable use, and gets acknowledgements signed on day one.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4069,7 +4069,7 @@
    ],
    "answer": 1,
    "explanation": "Privileged users face different risks, so training covers secure configuration, logging, and protecting admin credentials.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4084,7 +4084,7 @@
    ],
    "answer": 2,
    "explanation": "Easy reporting increases the number of reports and gives security quick visibility into campaigns targeting the company.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4099,7 +4099,7 @@
    ],
    "answer": 3,
    "explanation": "Controlled visitor processes keep unauthorized people from walking in with confidence or fake credentials.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4114,7 +4114,7 @@
    ],
    "answer": 0,
    "explanation": "Open networks allow snooping and on-path attacks, so VPNs and TLS are required for remote work on untrusted networks.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4129,7 +4129,7 @@
    ],
    "answer": 1,
    "explanation": "Clean devices contain only what is needed, so border inspection or theft exposes less information.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4144,7 +4144,7 @@
    ],
    "answer": 2,
    "explanation": "These policies set rules on sharing company details and warn about oversharing that helps social engineers.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4159,7 +4159,7 @@
    ],
    "answer": 3,
    "explanation": "Unique credentials limit damage from breaches, and a manager makes it practical to have many long ones.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4174,7 +4174,7 @@
    ],
    "answer": 0,
    "explanation": "Unknown media may contain malware, so it should be reported and examined in an isolated environment by trained staff.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4189,7 +4189,7 @@
    ],
    "answer": 1,
    "explanation": "Pressure, odd sender domains, and unexpected requests are common signs, but even polished messages can be malicious.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4204,7 +4204,7 @@
    ],
    "answer": 2,
    "explanation": "Images can reveal sensitive details that help attackers, such as names, systems, and passwords.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4219,7 +4219,7 @@
    ],
    "answer": 3,
    "explanation": "Many insider incidents are accidents, such as misdirected emails. Training and technical controls reduce them.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4234,7 +4234,7 @@
    ],
    "answer": 0,
    "explanation": "Behavior metrics over time show if click rates fall and report rates rise, which is the real measure of success.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4249,7 +4249,7 @@
    ],
    "answer": 1,
    "explanation": "Fast reporting lets responders reset credentials, revoke sessions, and look for related activity before damage spreads.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4264,7 +4264,7 @@
    ],
    "answer": 2,
    "explanation": "Clear roles reduce delay and confusion, and contact lists must be current and available when systems are down.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4279,7 +4279,7 @@
    ],
    "answer": 3,
    "explanation": "Controlled communication prevents leaks, protects evidence and legal position, and keeps messages consistent.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4294,7 +4294,7 @@
    ],
    "answer": 0,
    "explanation": "Only authorized spokespeople should make public statements, to keep messages accurate and legally reviewed.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4309,7 +4309,7 @@
    ],
    "answer": 1,
    "explanation": "Legal advises on notification duties, privilege, and wording. Missing a legal obligation can lead to major penalties.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4324,7 +4324,7 @@
    ],
    "answer": 2,
    "explanation": "A timeline supports the investigation, post incident review, and any legal or regulatory process.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4339,7 +4339,7 @@
    ],
    "answer": 3,
    "explanation": "BCP covers keeping the business running by planning for people, facilities, suppliers, and processes during disruptions.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4354,7 +4354,7 @@
    ],
    "answer": 0,
    "explanation": "A DR plan covers technology recovery steps, priorities, and responsibilities, and supports the broader continuity plan.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4369,7 +4369,7 @@
    ],
    "answer": 1,
    "explanation": "Drills build muscle memory and show gaps in the plan, such as blocked exits or unclear assembly points.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4384,7 +4384,7 @@
    ],
    "answer": 2,
    "explanation": "If the company network is down, staff need personal or out of band ways to be reached.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4399,7 +4399,7 @@
    ],
    "answer": 3,
    "explanation": "Alternate work arrangements keep critical roles functioning, with secure remote access planned and tested in advance.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4414,7 +4414,7 @@
    ],
    "answer": 0,
    "explanation": "Mapping dependencies shows where a supplier failure could stop operations and which alternatives are needed.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4429,7 +4429,7 @@
    ],
    "answer": 1,
    "explanation": "Written runbooks and shared knowledge keep the team effective when someone leaves or is absent.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4444,7 +4444,7 @@
    ],
    "answer": 2,
    "explanation": "Testing the process proves media is readable and that logistics meet the recovery time target.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4459,7 +4459,7 @@
    ],
    "answer": 3,
    "explanation": "Outcomes such as faster detection and fewer repeat findings show real improvement, not spending or document volume.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4474,7 +4474,7 @@
    ],
    "answer": 0,
    "explanation": "A committee with business and security leaders gives consistent decisions and documented accountability.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4489,7 +4489,7 @@
    ],
    "answer": 1,
    "explanation": "Policies are reviewed on a cycle, and when laws or systems change, with approvals and version history kept.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4504,7 +4504,7 @@
    ],
    "answer": 2,
    "explanation": "Recording acknowledgement shows that staff were informed, which supports enforcement and compliance evidence.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4519,7 +4519,7 @@
    ],
    "answer": 3,
    "explanation": "Clear and consistently applied consequences make policies credible and defensible in disputes.",
-   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4654,7 +4654,7 @@
    ],
    "answer": 0,
    "explanation": "Continuous monitoring provides frequent assurance and reduces audit effort, since evidence is collected throughout the year.",
-   "source": "SY0-801 objective 5.5 (audit and assessment)",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -4669,7 +4669,7 @@
    ],
    "answer": 1,
    "explanation": "A SOC 2 report is an independent auditor's view of controls tied to security criteria, which customers use in vendor due diligence.",
-   "source": "SY0-801 objective 5.5 (audit and assessment)",
+   "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
   }

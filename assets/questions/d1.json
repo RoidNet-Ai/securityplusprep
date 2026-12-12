@@ -12,7 +12,7 @@
    ],
    "answer": 0,
    "explanation": "Full disk encryption (FDE) with a TPM-bound key protects data at rest even when the drive is moved to another system. File permissions and boot passwords are bypassed once the drive is read externally.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (data protection)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -27,7 +27,7 @@
    ],
    "answer": 1,
    "explanation": "AES is the modern standard symmetric cipher. DES, 3DES and RC4 are deprecated because of small keys or known weaknesses.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (cryptographic algorithms)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -42,7 +42,7 @@
    ],
    "answer": 2,
    "explanation": "Hashing detects changes to data, which supports integrity. Confidentiality needs encryption; non-repudiation additionally needs a private-key signature.",
-   "source": "CompTIA Security+ SY0-701 objective 1.2 (security concepts)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -57,7 +57,7 @@
    ],
    "answer": 3,
    "explanation": "Training is an administrative control: it directs people's behavior. Firewalls are technical, fences are physical, and a compensating control substitutes for a primary one.",
-   "source": "CompTIA Security+ SY0-701 objective 1.1 (control categories)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -72,7 +72,7 @@
    ],
    "answer": 0,
    "explanation": "Revocation through the certificate revocation list (CRL) or OCSP tells clients the certificate is no longer trustworthy before its expiry date.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (PKI and revocation)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -87,7 +87,7 @@
    ],
    "answer": 1,
    "explanation": "A mantrap (access control vestibule) uses two interlocked doors to control entry one person at a time and stop tailgating.",
-   "source": "CompTIA Security+ SY0-701 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -102,7 +102,7 @@
    ],
    "answer": 2,
    "explanation": "A unique random salt per password defeats rainbow tables and forces attackers to crack each hash individually.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (salting and key stretching)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -117,7 +117,7 @@
    ],
    "answer": 3,
    "explanation": "The CA vouches for identity by signing certificates that bind a public key to a subject, forming the trust anchor of PKI.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (PKI trust model)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -132,7 +132,7 @@
    ],
    "answer": 0,
    "explanation": "Non-repudiation, typically via digital signatures, binds an action to a signer with integrity evidence so it cannot be credibly denied.",
-   "source": "CompTIA Security+ SY0-701 objective 1.2 (security concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -147,7 +147,7 @@
    ],
    "answer": 1,
    "explanation": "ECDSA is the elliptic-curve digital signature algorithm. MD5 is a broken hash; RC4 and DES are obsolete symmetric ciphers.",
-   "source": "NIST FIPS 186-5; SY0-701 objective 1.4 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST FIPS 186-5",
    "sh": "ok",
    "dom": "d1"
   },
@@ -162,7 +162,7 @@
    ],
    "answer": 2,
    "explanation": "A CA publishes the CRL with serials of certificates revoked early so relying parties can reject them.",
-   "source": "RFC 5280; SY0-701 objective 1.4 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions); RFC 5280",
    "sh": "ok",
    "dom": "d1"
   },
@@ -177,7 +177,7 @@
    ],
    "answer": 3,
    "explanation": "Digital signatures and logging give non-repudiation: evidence tying an action to an identity that cannot later be denied.",
-   "source": "CompTIA SY0-701 objective 1.4",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "dom": "d1"
   },
   {
@@ -191,7 +191,7 @@
    ],
    "answer": 0,
    "explanation": "Hashing is one-way: the database holds digests, not passwords, so a breach does not expose the originals directly. Salting and slow algorithms (bcrypt, Argon2) resist cracking.",
-   "source": "CompTIA Security+ SY0-701 objectives - cryptography",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -206,7 +206,7 @@
    ],
    "answer": 1,
    "explanation": "A salt makes every digest unique even for identical passwords, so precomputed rainbow tables become useless; each hash must be cracked individually.",
-   "source": "CompTIA Security+ SY0-701 objectives - cryptography",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -221,7 +221,7 @@
    ],
    "answer": 2,
    "explanation": "HSMs keep private keys inside tamper-resistant hardware and perform signing/decryption internally, so keys never leave the device - used by CAs, payment systems and PKI.",
-   "source": "CompTIA Security+ SY0-701 objectives - cryptography",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -236,7 +236,7 @@
    ],
    "answer": 3,
    "explanation": "Layered controls (firewall, segmentation, EDR, MFA, patching, training) mean an attacker who defeats one layer meets another; no single control is trusted alone.",
-   "source": "CompTIA Security+ SY0-701 objectives - security architecture",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -251,7 +251,7 @@
    ],
    "answer": 0,
    "explanation": "AES (symmetric) encrypts bulk data efficiently but needs a shared key; RSA/ECC (asymmetric) enable secure exchange and signatures at higher cost, so real systems hybridise both.",
-   "source": "CompTIA Security+ SY0-701 objectives - cryptography",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -266,7 +266,7 @@
    ],
    "answer": 1,
    "explanation": "One shared secret key vs. a mathematically linked public/private pair is the defining distinction.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
   },
   {
@@ -280,7 +280,7 @@
    ],
    "answer": 2,
    "explanation": "The CA's signature on a certificate lets relying parties trust that a public key belongs to the named entity.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
   },
   {
@@ -294,7 +294,7 @@
    ],
    "answer": 3,
    "explanation": "Cryptographic linking of blocks plus distributed consensus makes tampering with past records evident and impractical.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
   },
   {
@@ -308,7 +308,7 @@
    ],
    "answer": 0,
    "explanation": "Integrity mechanisms (hashes, HMACs, signatures) let the receiver detect any modification of the message.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
   },
   {
@@ -322,7 +322,7 @@
    ],
    "answer": 1,
    "explanation": "CIA = Confidentiality, Integrity, Availability. Confidentiality keeps data limited to authorized viewers.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
   },
   {
@@ -336,7 +336,7 @@
    ],
    "answer": 2,
    "explanation": "Keys stored with the data protect nothing; separation, dual control and access logging keep off-site backups safe.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
   },
   {
@@ -350,7 +350,7 @@
    ],
    "answer": 3,
    "explanation": "Chain building ends at a self-signed root in the trust store; each link's signature must verify with the issuer's key.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
   },
   {
@@ -364,7 +364,7 @@
    ],
    "answer": 0,
    "explanation": "PFS uses ephemeral Diffie-Hellman (ECDHE) so each session's keys are independent of the server's private key.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
   },
   {
@@ -378,7 +378,7 @@
    ],
    "answer": 1,
    "explanation": "Detection needs sensors that raise alerts when nobody should be present; logs and fences deter or record but do not alert.",
-   "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "source": "SY0-801 objective 1.1 (security concepts and controls); NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
   },
   {
@@ -392,7 +392,7 @@
    ],
    "answer": 2,
    "explanation": "Shor's algorithm on a cryptographically relevant quantum computer would break RSA and ECC; symmetric algorithms only need larger keys (Grover). 'Harvest now, decrypt later' makes early migration urgent.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (cryptographic algorithms)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -407,7 +407,7 @@
    ],
    "answer": 3,
    "explanation": "Key stretching (bcrypt, PBKDF2, Argon2) deliberately slows each guess. Salting defeats rainbow tables but does not slow single-password guessing; the two controls are complementary.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (hashing, salting, key stretching)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -422,7 +422,7 @@
    ],
    "answer": 0,
    "explanation": "A wildcard SAN entry covers one level of subdomains, and SAN certificates can mix the apex name with the wildcard in a single certificate. Self-signed and EV describe trust/validation, not name coverage.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (certificate types: wildcard, SAN)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -437,7 +437,7 @@
    ],
    "answer": 1,
    "explanation": "With stapling the server periodically fetches a signed OCSP response and delivers it in the handshake, improving privacy and removing the latency and failure modes of client-side OCSP checks.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (CRL, OCSP, stapling)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -452,7 +452,7 @@
    ],
    "answer": 2,
    "explanation": "S/MIME and OpenPGP encrypt email content end to end; TLS only protects the transport between servers.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -467,7 +467,7 @@
    ],
    "answer": 3,
    "explanation": "Homomorphic encryption permits processing (e.g., sums) directly on ciphertext, keeping data encrypted in use.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -482,7 +482,7 @@
    ],
    "answer": 0,
    "explanation": "Change management requires documented approval, testing and rollback plans so changes do not introduce outages or vulnerabilities.",
-   "source": "CompTIA Security+ SY0-701 objective 5.5",
+   "source": "SY0-801 objective 1.2 (change management)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -497,7 +497,7 @@
    ],
    "answer": 1,
    "explanation": "Fast hashes let attackers test billions of guesses per second on a leaked database. bcrypt/scrypt/Argon2/PBKDF2 are memory- or time-hard and tunable.",
-   "source": "CompTIA Security+ SY0-701 objective 1.4 (password hashing)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -512,7 +512,7 @@
    ],
    "answer": 2,
    "explanation": "Change management records show who requested, approved and implemented each rule change, which is exactly the audit trail requested.",
-   "source": "CompTIA Security+ SY0-701 objective 5.1/5.5 (change management)",
+   "source": "SY0-801 objective 1.2 (change management)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -527,7 +527,7 @@
    ],
    "answer": 3,
    "explanation": "Unreviewed temporary rules become permanent holes; change management must track expiry and removal.",
-   "source": "CompTIA Security+ SY0-701 objective 5.5",
+   "source": "SY0-801 objective 1.2 (change management)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -542,7 +542,7 @@
    ],
    "answer": 0,
    "explanation": "Physical access bypasses most logical controls; door props defeat access control entirely.",
-   "source": "CompTIA Security+ SY0-701 objective 3.4",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -557,7 +557,7 @@
     "Documentation"
    ],
    "explanation": "Under General Security Concepts, change management is listed as planning, testing, approvals and documentation.",
-   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "dom": "d1"
   },
   {
@@ -583,7 +583,7 @@
     ]
    ],
    "explanation": "The V8 General Security Concepts domain lists encryption, certificates, hashing, digital signatures and key management as cryptographic solutions.",
-   "source": "CompTIA Security+ V8 (SY0-801) exam objectives page (https://www.comptia.org/en-us/certifications/security/v8/, read Nov 30 2026)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "dom": "d1"
   },
   {
@@ -597,7 +597,7 @@
    ],
    "answer": 1,
    "explanation": "Encryption at rest keeps data unreadable without the key when the device is lost.",
-   "source": "CompTIA Security+ SY0-701 objectives (comptia.org): data protection",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -612,7 +612,7 @@
    ],
    "answer": 2,
    "explanation": "Each added bit doubles the possibilities, so 4 bits give 2 raised to the power 4.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -627,7 +627,7 @@
    ],
    "answer": 3,
    "explanation": "Each added bit doubles the possibilities, so 8 bits give 2 raised to the power 8.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -642,7 +642,7 @@
    ],
    "answer": 0,
    "explanation": "Each added bit doubles the possibilities, so 10 bits give 2 raised to the power 10.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -657,7 +657,7 @@
    ],
    "answer": 1,
    "explanation": "Each added bit doubles the possibilities, so 16 bits give 2 raised to the power 16.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -672,7 +672,7 @@
    ],
    "answer": 2,
    "explanation": "Each added bit doubles the possibilities, so 20 bits give 2 raised to the power 20.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -687,7 +687,7 @@
    ],
    "answer": 3,
    "explanation": "Each added bit doubles the possibilities, so 24 bits give 2 raised to the power 24.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -702,7 +702,7 @@
    ],
    "answer": 0,
    "explanation": "Each added bit doubles the possibilities, so 32 bits give 2 raised to the power 32.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -717,7 +717,7 @@
    ],
    "answer": 1,
    "explanation": "Each added bit doubles the possibilities, so 40 bits give 2 raised to the power 40.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -732,7 +732,7 @@
    ],
    "answer": 2,
    "explanation": "Each added bit doubles the possibilities, so 56 bits give 2 raised to the power 56.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -747,7 +747,7 @@
    ],
    "answer": 3,
    "explanation": "Each added bit doubles the possibilities, so 64 bits give 2 raised to the power 64.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -762,7 +762,7 @@
    ],
    "answer": 0,
    "explanation": "Each added bit doubles the possibilities, so 128 bits give 2 raised to the power 128.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -777,7 +777,7 @@
    ],
    "answer": 1,
    "explanation": "Each added bit doubles the keyspace.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -792,7 +792,7 @@
    ],
    "answer": 2,
    "explanation": "Combinations = options raised to the length: 26^8 = 208,827,064,576.",
-   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -807,7 +807,7 @@
    ],
    "answer": 3,
    "explanation": "Combinations = options raised to the length: 10^8 = 100,000,000.",
-   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -822,7 +822,7 @@
    ],
    "answer": 0,
    "explanation": "Combinations = options raised to the length: 10^6 = 1,000,000.",
-   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -837,7 +837,7 @@
    ],
    "answer": 1,
    "explanation": "Combinations = options raised to the length: 10^4 = 10,000.",
-   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -852,7 +852,7 @@
    ],
    "answer": 2,
    "explanation": "Combinations = options raised to the length: 26^5 = 11,881,376.",
-   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -867,7 +867,7 @@
    ],
    "answer": 3,
    "explanation": "Combinations = options raised to the length: 26^6 = 308,915,776.",
-   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -882,7 +882,7 @@
    ],
    "answer": 0,
    "explanation": "Combinations = options raised to the length: 52^8 = 53,459,728,531,456.",
-   "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -897,7 +897,7 @@
    ],
    "answer": 1,
    "explanation": "Pairs = n x (n - 1) / 2 = 5 x 4 / 2 = 10 keys.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -912,7 +912,7 @@
    ],
    "answer": 2,
    "explanation": "Pairs = n x (n - 1) / 2 = 4 x 3 / 2 = 6 keys.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -927,7 +927,7 @@
    ],
    "answer": 3,
    "explanation": "Pairs = n x (n - 1) / 2 = 6 x 5 / 2 = 15 keys.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -942,7 +942,7 @@
    ],
    "answer": 0,
    "explanation": "Pairs = n x (n - 1) / 2 = 10 x 9 / 2 = 45 keys.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -957,7 +957,7 @@
    ],
    "answer": 1,
    "explanation": "Pairs = n x (n - 1) / 2 = 8 x 7 / 2 = 28 keys.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -972,7 +972,7 @@
    ],
    "answer": 2,
    "explanation": "Each user needs one key pair, so 4 users need 4 pairs.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -987,7 +987,7 @@
    ],
    "answer": 3,
    "explanation": "Each user needs one key pair, so 6 users need 6 pairs.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1002,7 +1002,7 @@
    ],
    "answer": 0,
    "explanation": "Each user needs one key pair, so 8 users need 8 pairs.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1017,7 +1017,7 @@
    ],
    "answer": 1,
    "explanation": "Each user needs one key pair, so 10 users need 10 pairs.",
-   "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1032,7 +1032,7 @@
    ],
    "answer": 2,
    "explanation": "A badge reader that only admits authorised staff prevents entry, so it is preventive. The logging it also produces is detective, but the control's primary purpose is to stop unauthorised access.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1047,7 +1047,7 @@
    ],
    "answer": 3,
    "explanation": "The signs discourage would-be intruders, which is a deterrent control. The cameras behind them are detective; the signs by themselves only discourage.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1062,7 +1062,7 @@
    ],
    "answer": 0,
    "explanation": "Managerial (administrative) controls are policy, procedure and governance documents that direct behaviour. Firewalls, locks and SIEM rules are technical controls.",
-   "source": "SY0-801 objective 1.1 (control categories)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1077,7 +1077,7 @@
    ],
    "answer": 1,
    "explanation": "Restoring from backup returns systems to a known good state after an incident, which is corrective. Detection already happened; prevention failed.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1092,7 +1092,7 @@
    ],
    "answer": 2,
    "explanation": "When the primary control cannot be applied to a system, an alternative that provides comparable protection is a compensating control. Here the jump host adds MFA and session logging around the legacy app.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1107,7 +1107,7 @@
    ],
    "answer": 3,
    "explanation": "Zero Trust removes implicit trust based on network location and verifies each request explicitly using identity, device state and context. Network location alone never grants access.",
-   "source": "SY0-801 objective 1.1 (Zero Trust)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1122,7 +1122,7 @@
    ],
    "answer": 0,
    "explanation": "Microsegmentation limits east-west traffic to exactly what each workload needs, which is a core Zero Trust technique for containing lateral movement.",
-   "source": "SY0-801 objective 1.1 (Zero Trust)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1137,7 +1137,7 @@
    ],
    "answer": 1,
    "explanation": "Operational controls are the day-to-day procedures carried out by people, such as shift reviews of alerts. Approving risk and writing standards are managerial; firewall configuration is technical.",
-   "source": "SY0-801 objective 1.1 (control categories)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1152,7 +1152,7 @@
    ],
    "answer": 2,
    "explanation": "A sensor that reports an event detects activity in progress. Locks prevent, banners deter and generators correct.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1167,7 +1167,7 @@
    ],
    "answer": 3,
    "explanation": "Directive controls tell people what they must do, and a written password standard is the classic example. It guides behaviour instead of enforcing it technically.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1182,7 +1182,7 @@
    ],
    "answer": 0,
    "explanation": "The identity provider log records the actual disablement action and its timestamp, which is the evidence an auditor asks for. A handbook only states the expectation.",
-   "source": "SY0-801 objective 1.1 (control validation)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1227,7 +1227,7 @@
    ],
    "answer": 3,
    "explanation": "Emergency changes still need a documented, authorised path: a named approver, a rollback plan, and review afterwards. Skipping the process entirely leaves no record of what changed.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1272,7 +1272,7 @@
    ],
    "answer": 2,
    "explanation": "A baseline is the approved reference configuration. Comparing a system to it exposes drift such as an extra open port or a removed security agent.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1287,7 +1287,7 @@
    ],
    "answer": 3,
    "explanation": "Requiring a second person to review and approve the change prevents one individual from introducing unreviewed code, which is separation of duties.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1332,7 +1332,7 @@
    ],
    "answer": 2,
    "explanation": "The person who writes the change should not be the person who approves it. The documenter, tester and auditor can be other people without breaking that specific conflict.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1362,7 +1362,7 @@
    ],
    "answer": 0,
    "explanation": "Least privilege caps the blast radius: a compromised service account can only perform the actions it was granted. Auditing and logging are still required.",
-   "source": "SY0-801 objective 1.1 (security principles)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1377,7 +1377,7 @@
    ],
    "answer": 1,
    "explanation": "Defence in depth assumes any single control can fail, so it stacks independent preventive, detective and corrective layers around the same asset.",
-   "source": "SY0-801 objective 1.1 (security principles)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1392,7 +1392,7 @@
    ],
    "answer": 2,
    "explanation": "Implicit deny blocks anything not explicitly permitted, which is the safest default for access control lists and firewall policy.",
-   "source": "SY0-801 objective 1.1 (security principles)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1407,7 +1407,7 @@
    ],
    "answer": 3,
    "explanation": "Full disk encryption protects stored data when the media is lost or stolen. Data in use needs other controls such as secure enclaves or memory encryption.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1422,7 +1422,7 @@
    ],
    "answer": 0,
    "explanation": "Tokenization swaps sensitive data for a non-sensitive token whose mapping lives in a protected vault. Unlike hashing, the original can be recovered by the token service.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1437,7 +1437,7 @@
    ],
    "answer": 1,
    "explanation": "A hash detects any change to the data, which is integrity. It hides nothing and on its own cannot prove who created the data.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1452,7 +1452,7 @@
    ],
    "answer": 2,
    "explanation": "A per-user salt makes identical passwords hash differently, so an attacker cannot reuse a precomputed table. Salting does not encrypt and does not allow recovery.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1467,7 +1467,7 @@
    ],
    "answer": 3,
    "explanation": "Signing with the sender's private key and verifying with the public key proves origin and integrity, which supports non-repudiation. It does not encrypt the content.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1482,7 +1482,7 @@
    ],
    "answer": 0,
    "explanation": "The shared secret has to reach both sides safely. Asymmetric cryptography or a key agreement protocol such as Diffie-Hellman solves that distribution problem.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1497,7 +1497,7 @@
    ],
    "answer": 1,
    "explanation": "Asymmetric operations are computationally expensive, so they are used to authenticate and agree a session key; the session key then encrypts the bulk traffic quickly.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1512,7 +1512,7 @@
    ],
    "answer": 2,
    "explanation": "The TPM seals the key so it is released only when the boot measurements match, which also defends against offline tampering. Recovery keys are a separate mechanism.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1527,7 +1527,7 @@
    ],
    "answer": 3,
    "explanation": "A hardware security module performs key operations inside tamper-resistant hardware, which suits certificate authorities and high-volume signing. A TPM is device-bound and less capable.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1542,7 +1542,7 @@
    ],
    "answer": 0,
    "explanation": "Escrow restores access when the only copy of a key is lost, but it concentrates power: whoever holds escrowed keys can decrypt the data if they abuse that access.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1557,7 +1557,7 @@
    ],
    "answer": 1,
    "explanation": "Rotation bounds the exposure window: an attacker who obtains one key can only decrypt the data protected during that key's lifetime.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1572,7 +1572,7 @@
    ],
    "answer": 2,
    "explanation": "Chain validation confirms the CA vouched for the identity in the certificate. It says nothing about patch level or application security.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1587,7 +1587,7 @@
    ],
    "answer": 3,
    "explanation": "Pinning makes the client accept only the expected key or issuer, which blocks man-in-the-middle attacks using a fraudulently issued certificate.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1602,7 +1602,7 @@
    ],
    "answer": 0,
    "explanation": "OCSP asks the responder about one certificate, while a CRL downloads the full revocation list. CSR is a signing request and SAN lists subject alternative names.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1617,7 +1617,7 @@
    ],
    "answer": 1,
    "explanation": "The same private key protects every matching hostname, so theft from the weakest host enables impersonation of all of them.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1632,7 +1632,7 @@
    ],
    "answer": 2,
    "explanation": "A self-signed certificate cannot be validated, and training users to click through warnings destroys the value of the warning. An internal CA with a distributed root fixes it properly.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1647,7 +1647,7 @@
    ],
    "answer": 3,
    "explanation": "Append-only chains with shared verification suit tamper-evident records. They are public by design and are a poor fit for secrets such as passwords.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1662,7 +1662,7 @@
    ],
    "answer": 0,
    "explanation": "Steganography conceals the existence of a message inside another carrier file. Obfuscation makes code hard to read but does not hide that it exists.",
-   "source": "SY0-801 objective 1.3 (obfuscation)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1677,7 +1677,7 @@
    ],
    "answer": 1,
    "explanation": "Obfuscation hides intent but the code still runs, so a determined analyst can deobfuscate it. It should never be the only protection for a secret.",
-   "source": "SY0-801 objective 1.3 (obfuscation)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1692,7 +1692,7 @@
    ],
    "answer": 2,
    "explanation": "With ephemeral key agreement, each session has its own key, so compromise of the server's long-term key does not expose recorded traffic.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1707,7 +1707,7 @@
    ],
    "answer": 3,
    "explanation": "Chosen-prefix collisions against SHA-1 are practical, so an attacker can produce two documents with the same hash. Migration to SHA-256 or stronger is required.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1722,7 +1722,7 @@
    ],
    "answer": 0,
    "explanation": "Training is a managerial control because it shapes behaviour through policy and instruction. It is not a device, a barrier or a repair action.",
-   "source": "SY0-801 objective 1.1 (control categories)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1737,7 +1737,7 @@
    ],
    "answer": 1,
    "explanation": "Bollards are physical preventive controls that stop a vehicle from reaching the building. They do nothing for logical attacks.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1752,7 +1752,7 @@
    ],
    "answer": 2,
    "explanation": "Prevention lowers the chance of success; detection shortens the time an attacker operates unnoticed. Good architectures need both.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1767,7 +1767,7 @@
    ],
    "answer": 3,
    "explanation": "Audit evidence must show the review actually happened, with who did it and when. A diagram or contract proves intent, not execution.",
-   "source": "SY0-801 objective 1.1 (control validation)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1782,7 +1782,7 @@
    ],
    "answer": 0,
    "explanation": "A sandbox isolates the test from production so failures or malicious payloads cannot reach live systems or data.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1797,7 +1797,7 @@
    ],
    "answer": 1,
    "explanation": "Exposing a service to the internet changes the attack surface, so it needs threat review, justification and compensating controls.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1812,7 +1812,7 @@
    ],
    "answer": 2,
    "explanation": "Verification checks the intended outcome, and monitoring confirms nothing else broke. Closing a ticket records process, not outcome.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1827,7 +1827,7 @@
    ],
    "answer": 3,
    "explanation": "Policy is management intent, standards are the mandatory specifics that satisfy it, and procedures are the step-by-step instructions staff follow.",
-   "source": "SY0-801 objective 1.1 (governance)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1842,7 +1842,7 @@
    ],
    "answer": 0,
    "explanation": "Accepting risk is legitimate only when it is recorded, owned, and paired with compensating controls such as network isolation and extra monitoring, plus a plan to exit.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1857,7 +1857,7 @@
    ],
    "answer": 1,
    "explanation": "A hardware root of trust measures the boot chain and refuses to unseal secrets if measurements change, which resists bootkits and firmware tampering.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1872,7 +1872,7 @@
    ],
    "answer": 2,
    "explanation": "Encryption protects confidentiality only while keys stay secret and access is restricted. Weak key handling or over-broad access defeats it.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1887,7 +1887,7 @@
    ],
    "answer": 3,
    "explanation": "Classification drives handling rules: who can access each level, what encryption and retention apply, and how it may be shared.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1902,7 +1902,7 @@
    ],
    "answer": 0,
    "explanation": "Masking replaces sensitive fields with realistic but false values, so tests still work while real identities stay out of the test estate. A nightly copy spreads the exposure.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1917,7 +1917,7 @@
    ],
    "answer": 1,
    "explanation": "The Luhn check validates card-number structure, so the rule targets PANs leaving the organisation. It does not inspect executables or URLs.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1932,7 +1932,7 @@
    ],
    "answer": 2,
    "explanation": "When data is encrypted at rest, destroying the key renders the remaining ciphertext useless. It is fast and works for cloud volumes you cannot physically destroy.",
-   "source": "SY0-801 objective 1.3 (secure disposal)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1947,7 +1947,7 @@
    ],
    "answer": 3,
    "explanation": "Degaussing erases magnetic media. Flash stores charge in cells, so the drive must be cryptographically erased, overwritten or physically destroyed instead.",
-   "source": "SY0-801 objective 1.3 (secure disposal)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1962,7 +1962,7 @@
    ],
    "answer": 0,
    "explanation": "The owner, usually a business manager, decides classification and who may access the data. The custodian implements the controls the owner requires.",
-   "source": "SY0-801 objective 1.3 (data roles)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1977,7 +1977,7 @@
    ],
    "answer": 1,
    "explanation": "Collecting the minimum needed is minimisation, and deleting it when no longer needed applies a retention limit. Both reduce the impact of a breach.",
-   "source": "SY0-801 objective 1.3 (privacy)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -1992,7 +1992,7 @@
    ],
    "answer": 2,
    "explanation": "Pseudonymised records keep a mapping that allows re-identification, so they remain personal data. True anonymisation removes the link permanently.",
-   "source": "SY0-801 objective 1.3 (privacy)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2007,7 +2007,7 @@
    ],
    "answer": 3,
    "explanation": "The policy engine evaluates the signals and returns a decision; the enforcement point applies it to the traffic. Confusing the two is a common exam trap.",
-   "source": "SY0-801 objective 1.1 (Zero Trust)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2022,7 +2022,7 @@
    ],
    "answer": 0,
    "explanation": "Device health tells the policy engine whether the endpoint is trustworthy right now. Job title and preferences are static and prove nothing about current risk.",
-   "source": "SY0-801 objective 1.1 (Zero Trust)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2037,7 +2037,7 @@
    ],
    "answer": 1,
    "explanation": "A mantrap holds a person between two doors until the first closes, which stops unauthorised people following staff through.",
-   "source": "SY0-801 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2052,7 +2052,7 @@
    ],
    "answer": 2,
    "explanation": "Clean agents extinguish fire without water or powder residue that would destroy electronics. Water-based systems cause more damage than the fire itself.",
-   "source": "SY0-801 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2067,7 +2067,7 @@
    ],
    "answer": 3,
    "explanation": "Fail-safe releases the lock on power loss so people can leave. Fail-secure keeps the door locked, which suits a vault but traps occupants in a fire.",
-   "source": "SY0-801 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2082,7 +2082,7 @@
    ],
    "answer": 0,
    "explanation": "The seal makes unauthorised physical access visible after the fact. It detects rather than prevents, and it does not encrypt anything.",
-   "source": "SY0-801 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2097,7 +2097,7 @@
    ],
    "answer": 1,
    "explanation": "A configuration management database records assets, versions and dependencies, which makes impact analysis and drift detection possible.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2112,7 +2112,7 @@
    ],
    "answer": 2,
    "explanation": "Drift means the actual state no longer matches the approved state. It may be benign or an attack, but it always needs an owner to explain it.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2127,7 +2127,7 @@
    ],
    "answer": 3,
    "explanation": "Rebuilding from a vetted image removes configuration drift and unrecorded manual changes, and rollback is simply a redeploy of the previous image.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2157,7 +2157,7 @@
    ],
    "answer": 1,
    "explanation": "Code ships once and is enabled later, so the enabled behaviour may never have been security reviewed. Flag changes need the same approval discipline as deployments.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2172,7 +2172,7 @@
    ],
    "answer": 2,
    "explanation": "Mobile binaries can be unpacked, so an embedded secret is effectively public. Secrets belong in a backend that the app calls, or in a keystore with server-side validation.",
-   "source": "SY0-801 objective 1.3 (secrets management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2187,7 +2187,7 @@
    ],
    "answer": 3,
    "explanation": "Each object gets its own data key; the KEK in the KMS wraps those data keys. Rotating the KEK then does not require re-encrypting every object.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2202,7 +2202,7 @@
    ],
    "answer": 0,
    "explanation": "The signature is checked against the binary, so any modification breaks verification and the install is blocked. This is code signing protecting integrity.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2217,7 +2217,7 @@
    ],
    "answer": 1,
    "explanation": "Signing a fixed-length hash is fast and standard. Encrypting a large file with a private key is not how signatures work.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2232,7 +2232,7 @@
    ],
    "answer": 2,
    "explanation": "Ordinary TLS authenticates the server only. With mTLS the client also proves its identity with a certificate, which stops an attacker posing as an internal service.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2247,7 +2247,7 @@
    ],
    "answer": 3,
    "explanation": "Unique keys make revocation precise: removing a leaver's key does not disturb anyone else. Shared keys force you to rotate for everyone and hide who did what.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2262,7 +2262,7 @@
    ],
    "answer": 0,
    "explanation": "HMAC mixes a shared secret into the hash, so an attacker without the key cannot produce a valid digest for altered data.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2277,7 +2277,7 @@
    ],
    "answer": 1,
    "explanation": "ECB encrypts each block independently, so patterns survive encryption and can leak structure. AEAD modes such as GCM also add integrity.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2292,7 +2292,7 @@
    ],
    "answer": 2,
    "explanation": "Reusing a nonce regenerates the same keystream, and XORing two ciphertexts then exposes the difference between the plaintexts.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2307,7 +2307,7 @@
    ],
    "answer": 3,
    "explanation": "TLS 1.0 and 1.1 rely on deprecated primitives and are prohibited by current standards. Enforce 1.2 as a minimum and prefer 1.3.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2322,7 +2322,7 @@
    ],
    "answer": 0,
    "explanation": "Agility means the design isolates cryptography so a deprecated algorithm or a new threat, such as quantum attack, can be replaced without redesigning the system.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2337,7 +2337,7 @@
    ],
    "answer": 1,
    "explanation": "Secure enclaves isolate computations from the host operating system, which addresses the in-use state. Disk encryption and TLS cover other states.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2352,7 +2352,7 @@
    ],
    "answer": 2,
    "explanation": "Remanence is residual data that survives a delete or format. Sanitisation standards exist because overwriting or destroying media is the only reliable answer.",
-   "source": "SY0-801 objective 1.3 (secure disposal)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2367,7 +2367,7 @@
    ],
    "answer": 3,
    "explanation": "Write-once storage keeps the record intact even if an intruder gains admin rights, which is why it matters for investigations and compliance.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2382,7 +2382,7 @@
    ],
    "answer": 0,
    "explanation": "A backup holds the same regulated data as production, often with weaker monitoring. Unprotected backups are a favourite target for ransomware theft.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2397,7 +2397,7 @@
    ],
    "answer": 1,
    "explanation": "Physical access is revoked in the access control system, in the same offboarding run as logical accounts. Other steps do not affect that door.",
-   "source": "SY0-801 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2412,7 +2412,7 @@
    ],
    "answer": 2,
    "explanation": "Accountability requires an identified approver and a timestamped record linked to the change. The technical details alone prove nothing about authorisation.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2427,7 +2427,7 @@
    ],
    "answer": 3,
    "explanation": "Custodians, typically IT or operations, run backups, access provisioning and encryption per the owner's requirements. Policy decisions stay with the owner.",
-   "source": "SY0-801 objective 1.3 (data roles)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2442,7 +2442,7 @@
    ],
    "answer": 0,
    "explanation": "Residency is enforced by choosing regions, restricting replication and documenting processing locations in contracts. Technical encryption does not change where data is stored.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2457,7 +2457,7 @@
    ],
    "answer": 1,
    "explanation": "Validation on the server side stops injection and malformed data entering the application. Client-side checks alone are cosmetic because they can be bypassed.",
-   "source": "SY0-801 objective 1.1 (security principles)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2472,7 +2472,7 @@
    ],
    "answer": 2,
    "explanation": "Day-to-day work with a standard account limits exposure to phishing and malware. Elevation happens only for the task that needs it.",
-   "source": "SY0-801 objective 1.1 (security principles)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2487,7 +2487,7 @@
    ],
    "answer": 3,
    "explanation": "The analysis compares the current state with the framework's requirements so remediation can be planned and prioritised.",
-   "source": "SY0-801 objective 1.1 (governance)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2502,7 +2502,7 @@
    ],
    "answer": 0,
    "explanation": "The stored hash no longer matches when the file changes, so tampering is exposed. Phishing and scans happen outside the file contents.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2517,7 +2517,7 @@
    ],
    "answer": 1,
    "explanation": "Anyone holding the CA key can mint trusted certificates for any domain, which is why CA keys live in HSMs under strict controls.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2532,7 +2532,7 @@
    ],
    "answer": 2,
    "explanation": "Recomputing the hash and comparing it proves the file was not altered in transit. It does not prove the publisher is trustworthy by itself.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2547,7 +2547,7 @@
    ],
    "answer": 3,
    "explanation": "A managed secret store issues short-lived, audited credentials at run time, so nothing sensitive lives in source control or logs.",
-   "source": "SY0-801 objective 1.3 (secrets management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2562,7 +2562,7 @@
    ],
    "answer": 0,
    "explanation": "A ceremony records who generated which key, when, and under what controls, so the organisation can prove the key material was never exposed.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2577,7 +2577,7 @@
    ],
    "answer": 1,
    "explanation": "A guard is a person controlling a physical space, so the control is physical. A written patrol policy would be managerial.",
-   "source": "SY0-801 objective 1.1 (control categories)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2592,7 +2592,7 @@
    ],
    "answer": 2,
    "explanation": "Directive controls, such as policies, signage and standards, set expected behaviour. Enforcement and detection come from other control types.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2607,7 +2607,7 @@
    ],
    "answer": 3,
    "explanation": "Splitting a transaction across people means one person cannot authorise, execute and record the same action, which is what conceals fraud.",
-   "source": "SY0-801 objective 1.1 (security principles)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2622,7 +2622,7 @@
    ],
    "answer": 0,
    "explanation": "Fail closed denies access when a decision cannot be made, which is the safe default for authentication. Fail open would let everyone in during an outage.",
-   "source": "SY0-801 objective 1.1 (security principles)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2652,7 +2652,7 @@
    ],
    "answer": 2,
    "explanation": "Exceptions must be written, owned, time-bound and reviewed, otherwise the standard effectively no longer exists.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2667,7 +2667,7 @@
    ],
    "answer": 3,
    "explanation": "Hybrid models keep sensitive keys on-premises while using cloud services for less sensitive material, usually for regulatory reasons.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2682,7 +2682,7 @@
    ],
    "answer": 0,
    "explanation": "The CSR carries the public key and requested identity, and the signature proves the requester holds the private key. The private key itself never leaves the subject.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2697,7 +2697,7 @@
    ],
    "answer": 1,
    "explanation": "Ten thousand combinations is trivial to brute force, so tokens combine the PIN with a device lockout and a second factor.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2712,7 +2712,7 @@
    ],
    "answer": 2,
    "explanation": "Scoped permissions cap the damage a stolen credential can cause, which is least privilege applied to cloud identity.",
-   "source": "SY0-801 objective 1.1 (security principles)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2727,7 +2727,7 @@
    ],
    "answer": 3,
    "explanation": "A compensating control substitutes for an unavailable safeguard, ideally until the real control can be implemented. It should be documented and reviewed.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2742,7 +2742,7 @@
    ],
    "answer": 0,
    "explanation": "RSA uses a public and a private key. AES is symmetric, SHA-256 is a hash and HMAC is a keyed hash.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2757,7 +2757,7 @@
    ],
    "answer": 1,
    "explanation": "SHA-256 produces a fixed-length digest. The others are ciphers for confidentiality.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2772,7 +2772,7 @@
    ],
    "answer": 2,
    "explanation": "Verification uses the public key, so anyone can check. Only the holder of the private key can create the signature.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2787,7 +2787,7 @@
    ],
    "answer": 3,
    "explanation": "Encrypting with the recipient's public key means only their private key can decrypt it. The sender's private key is for signing.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2802,7 +2802,7 @@
    ],
    "answer": 0,
    "explanation": "Preimage resistance means it is infeasible to find an input that produces a given digest, which protects stored passwords.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2817,7 +2817,7 @@
    ],
    "answer": 1,
    "explanation": "Recomputing the digest at the destination and comparing it proves the copy is identical to the source.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2832,7 +2832,7 @@
    ],
    "answer": 2,
    "explanation": "Keys need the same protection as the data they protect: encryption at rest, strict permissions and audit of use.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2847,7 +2847,7 @@
    ],
    "answer": 3,
    "explanation": "Each certificate is signed by the next until a trusted root is reached, so a client can validate the whole path.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2862,7 +2862,7 @@
    ],
    "answer": 0,
    "explanation": "The subject and SAN entries state the names the certificate is valid for. A mismatch produces a browser warning.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2877,7 +2877,7 @@
    ],
    "answer": 1,
    "explanation": "Revocation is for compromise or misuse. Renewal extends validity, and export does not change trust.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2892,7 +2892,7 @@
    ],
    "answer": 2,
    "explanation": "The root key stays offline while intermediates issue certificates, which limits exposure if an intermediate is compromised.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2907,7 +2907,7 @@
    ],
    "answer": 3,
    "explanation": "DLP inspects and blocks sensitive data leaving approved channels, which is an enforced technical control.",
-   "source": "SY0-801 objective 1.1 (control categories)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2922,7 +2922,7 @@
    ],
    "answer": 0,
    "explanation": "A hash cannot be reversed to the input, while encryption can be undone by the holder of the key.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2937,7 +2937,7 @@
    ],
    "answer": 1,
    "explanation": "Random keys are not guessable or dictionary-attackable. Passphrases are for human authentication, where derivation functions slow guessing.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2952,7 +2952,7 @@
    ],
    "answer": 2,
    "explanation": "Ephemeral, narrowly scoped credentials limit what a stolen token can do and expire on their own.",
-   "source": "SY0-801 objective 1.3 (secrets management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2967,7 +2967,7 @@
    ],
    "answer": 3,
    "explanation": "With the key destroyed, the remaining ciphertext is unrecoverable. Deletion only removes the directory entry.",
-   "source": "SY0-801 objective 1.3 (secure disposal)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2982,7 +2982,7 @@
    ],
    "answer": 0,
    "explanation": "A KVM concentrates console access, which can be authenticated and logged instead of leaving physical access at each rack.",
-   "source": "SY0-801 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -2997,7 +2997,7 @@
    ],
    "answer": 1,
    "explanation": "Cameras are detective controls that support investigation, so placement and retention matter, and they never replace prevention.",
-   "source": "SY0-801 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3042,7 +3042,7 @@
    ],
    "answer": 0,
    "explanation": "Requirements define expected behaviour and constraints, which later become the basis for testing and acceptance.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3072,7 +3072,7 @@
    ],
    "answer": 2,
    "explanation": "A signature verified with a trusted key proves origin and integrity, while a checksum on the same compromised page proves nothing.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3087,7 +3087,7 @@
    ],
    "answer": 3,
    "explanation": "A KMS centralises lifecycle and audit, but the permissions around it still decide who can use a key.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3102,7 +3102,7 @@
    ],
    "answer": 0,
    "explanation": "Encryption protects confidentiality, and AEAD modes add integrity. It does nothing to keep a service reachable.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3117,7 +3117,7 @@
    ],
    "answer": 1,
    "explanation": "Reuse turns one breached site into many compromised accounts. Unique secrets confine the damage.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3132,7 +3132,7 @@
    ],
    "answer": 2,
    "explanation": "A strict server-side policy removes the weaker options an attacker would try to negotiate.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3147,7 +3147,7 @@
    ],
    "answer": 3,
    "explanation": "Without individual accountability, investigations and audits cannot establish who did what.",
-   "source": "SY0-801 objective 1.1 (security principles)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3162,7 +3162,7 @@
    ],
    "answer": 0,
    "explanation": "The reader blocks unauthorised entry and records attempts, so it serves both purposes.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3177,7 +3177,7 @@
    ],
    "answer": 1,
    "explanation": "Rebuilding removes the intruder and restores a trusted state, which is corrective. The other actions are preventive or directive.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3192,7 +3192,7 @@
    ],
    "answer": 2,
    "explanation": "An incident is often triggered by a change, so the record of what changed and when narrows the investigation quickly.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3207,7 +3207,7 @@
    ],
    "answer": 3,
    "explanation": "A second document cannot carry the same signature without breaking the hash, so substitution is detectable.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3222,7 +3222,7 @@
    ],
    "answer": 0,
    "explanation": "An attacker who obtains the media also obtains the key, so key and data must be separated with different controls.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3237,7 +3237,7 @@
    ],
    "answer": 1,
    "explanation": "Tunnelling carries one protocol inside another, which is why covert channels often ride on DNS or HTTPS.",
-   "source": "SY0-801 objective 1.3 (obfuscation)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3252,7 +3252,7 @@
    ],
    "answer": 2,
    "explanation": "Non-exportable keys in hardware mean a server compromise does not hand over the key material.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3267,7 +3267,7 @@
    ],
    "answer": 3,
    "explanation": "Without a trusted issuer, clients cannot confirm identity, so users are trained to ignore warnings, which is the real harm.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3282,7 +3282,7 @@
    ],
    "answer": 0,
    "explanation": "A value used once per exchange makes replays detectable, which is why nonce reuse weakens stream ciphers.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3297,7 +3297,7 @@
    ],
    "answer": 1,
    "explanation": "Encryption protects the data at rest and remote wipe removes access if the device reconnects.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3312,7 +3312,7 @@
    ],
    "answer": 2,
    "explanation": "Every control needs a named owner who answers for its operation and evidence, otherwise it decays silently.",
-   "source": "SY0-801 objective 1.1 (governance)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3327,7 +3327,7 @@
    ],
    "answer": 3,
    "explanation": "Baselines define the approved state and drift detection shows where reality diverges, which feeds change management.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3342,7 +3342,7 @@
    ],
    "answer": 0,
    "explanation": "The register is the working record of risk decisions, and each entry needs an owner and a treatment choice.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3357,7 +3357,7 @@
    ],
    "answer": 1,
    "explanation": "Third-party access lives in many places: accounts, API keys, certificates and VPN profiles. Only a checklist finds them all.",
-   "source": "SY0-801 objective 1.1 (governance)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3372,7 +3372,7 @@
    ],
    "answer": 2,
    "explanation": "Only the signer can produce the signature, so they cannot credibly deny it later, provided key custody is proven.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3387,7 +3387,7 @@
    ],
    "answer": 3,
    "explanation": "The key checks the origin it is talking to, so a lookalike site cannot obtain a valid assertion.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3402,7 +3402,7 @@
    ],
    "answer": 0,
    "explanation": "Data disposal must be verified before the hardware leaves your control, and the certificate of destruction is the evidence.",
-   "source": "SY0-801 objective 1.3 (secure disposal)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3417,7 +3417,7 @@
    ],
    "answer": 1,
    "explanation": "Reviews catch accumulated permissions and orphaned accounts, which is a core control against excessive access.",
-   "source": "SY0-801 objective 1.1 (governance)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3432,7 +3432,7 @@
    ],
    "answer": 2,
    "explanation": "Scoped grants limit injection damage, since a stolen application credential cannot drop tables it never needed to touch.",
-   "source": "SY0-801 objective 1.1 (security principles)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3447,7 +3447,7 @@
    ],
    "answer": 3,
    "explanation": "Undocumented drift means changes bypassed the process, which removes the audit trail and the safety checks.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3462,7 +3462,7 @@
    ],
    "answer": 0,
    "explanation": "A baseline is the enforced minimum, and compliance scanning reports endpoints that fall below it.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3477,7 +3477,7 @@
    ],
    "answer": 1,
    "explanation": "Separation means theft of the media does not yield the key, and recovery still requires an authorised request.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3492,7 +3492,7 @@
    ],
    "answer": 2,
    "explanation": "Clients reject expired certificates, so expiry monitoring is a routine operational control that prevents outages.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3507,7 +3507,7 @@
    ],
    "answer": 3,
    "explanation": "A documented procedure is a managerial control. Its execution may use technical tools, but the artifact itself is administrative.",
-   "source": "SY0-801 objective 1.1 (control categories)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3522,7 +3522,7 @@
    ],
    "answer": 0,
    "explanation": "A label with no corresponding handling rule changes nothing, so classification and controls must be linked.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3537,7 +3537,7 @@
    ],
    "answer": 1,
    "explanation": "The agreement produces a shared secret that never crosses the network, and ephemeral variants add forward secrecy.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3552,7 +3552,7 @@
    ],
    "answer": 2,
    "explanation": "The exception records the accepted risk, and the compensating control states what protects the gap in the meantime.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3567,7 +3567,7 @@
    ],
    "answer": 3,
    "explanation": "Attached results show what was tested and the outcome, which is what an auditor or reviewer needs.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3582,7 +3582,7 @@
    ],
    "answer": 0,
    "explanation": "Trust starts from a root in the client's store, so a chain to an unknown root fails validation.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3597,7 +3597,7 @@
    ],
    "answer": 1,
    "explanation": "Rotation limits future exposure, but historical ciphertext still needs its old key or a re-encryption plan.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3612,7 +3612,7 @@
    ],
    "answer": 2,
    "explanation": "DLP inspects content and attachments on egress, which is where the exfiltration attempt becomes visible and blockable.",
-   "source": "SY0-801 objective 1.1 (control categories)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3627,7 +3627,7 @@
    ],
    "answer": 3,
    "explanation": "The framework functions are identify, protect, detect, respond and recover, and recovery restores capabilities.",
-   "source": "SY0-801 objective 1.1 (frameworks)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3642,7 +3642,7 @@
    ],
    "answer": 0,
    "explanation": "Identify establishes what exists, what matters and what risk applies before controls are chosen.",
-   "source": "SY0-801 objective 1.1 (frameworks)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3657,7 +3657,7 @@
    ],
    "answer": 1,
    "explanation": "Key usage and extended key usage restrict the certificate to purposes such as server authentication.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3672,7 +3672,7 @@
    ],
    "answer": 2,
    "explanation": "If the requested hostname is not in the subject or SAN list, the client rejects the certificate.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3687,7 +3687,7 @@
    ],
    "answer": 3,
    "explanation": "A collision breaks the uniqueness that signatures depend on, which is why weak hash functions are retired.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3702,7 +3702,7 @@
    ],
    "answer": 0,
    "explanation": "An offline root in hardware limits exposure and is brought online only to sign intermediates.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3717,7 +3717,7 @@
    ],
    "answer": 1,
    "explanation": "A unique watermark identifies the source of a leak, which discourages sharing and supports attribution.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3732,7 +3732,7 @@
    ],
    "answer": 2,
    "explanation": "Information rights management enforces permissions inside the file wherever it travels.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3747,7 +3747,7 @@
    ],
    "answer": 3,
    "explanation": "Network DLP sits at egress and inspects traffic, while endpoint and cloud DLP cover other channels.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3762,7 +3762,7 @@
    ],
    "answer": 0,
    "explanation": "Only an agent on the device can see local copies to removable media.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3777,7 +3777,7 @@
    ],
    "answer": 1,
    "explanation": "A privacy filter narrows the viewing angle, which addresses shoulder surfing in public spaces.",
-   "source": "SY0-801 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3792,7 +3792,7 @@
    ],
    "answer": 2,
    "explanation": "Motion detection alerts on presence when nobody should be there, which is detective rather than preventive.",
-   "source": "SY0-801 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3807,7 +3807,7 @@
    ],
    "answer": 3,
    "explanation": "Environmental monitoring gives time to act before hardware shuts down or is damaged.",
-   "source": "SY0-801 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3822,7 +3822,7 @@
    ],
    "answer": 0,
    "explanation": "Bollards are a physical preventive control against vehicle-borne attack.",
-   "source": "SY0-801 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3837,7 +3837,7 @@
    ],
    "answer": 1,
    "explanation": "A certificate from the disposal vendor documents what was destroyed and when, which is audit evidence.",
-   "source": "SY0-801 objective 1.3 (secure disposal)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3852,7 +3852,7 @@
    ],
    "answer": 2,
    "explanation": "Slow key-derivation functions with per-user salts make offline cracking expensive.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3867,7 +3867,7 @@
    ],
    "answer": 3,
    "explanation": "Freshness checks make an old request unusable, which defeats simple capture and resend.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3882,7 +3882,7 @@
    ],
    "answer": 0,
    "explanation": "The proxy terminates and re-establishes TLS, so clients must trust the proxy's CA to avoid warnings.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3897,7 +3897,7 @@
    ],
    "answer": 1,
    "explanation": "Splitting administration from use means an attacker needs two roles to abuse a key.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3927,7 +3927,7 @@
    ],
    "answer": 3,
    "explanation": "Emergency paths allow speed but still require an approver, a record and a later review.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3957,7 +3957,7 @@
    ],
    "answer": 1,
    "explanation": "Failure rate ties change management quality to outcomes, which guides process improvement.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3972,7 +3972,7 @@
    ],
    "answer": 2,
    "explanation": "Account boundaries limit blast radius and make cost and permissions separable.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -3987,7 +3987,7 @@
    ],
    "answer": 3,
    "explanation": "Reproducibility lets you rebuild and compare, which exposes tampering in the pipeline.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4002,7 +4002,7 @@
    ],
    "answer": 0,
    "explanation": "A compensating control only helps if its scope, owner and review are recorded.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4017,7 +4017,7 @@
    ],
    "answer": 1,
    "explanation": "Staged rollout and signature checks catch a compromised update before it reaches the whole estate.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4032,7 +4032,7 @@
    ],
    "answer": 2,
    "explanation": "Every enabled feature is potential attack surface, so removing what is not needed reduces risk.",
-   "source": "SY0-801 objective 1.1 (security principles)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4047,7 +4047,7 @@
    ],
    "answer": 3,
    "explanation": "A metric with a target shows whether the control is working and when it needs attention.",
-   "source": "SY0-801 objective 1.1 (governance)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4062,7 +4062,7 @@
    ],
    "answer": 0,
    "explanation": "Even with managed HSMs, the customer defines which principals may use a key.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4077,7 +4077,7 @@
    ],
    "answer": 1,
    "explanation": "Revocation removes trust immediately, while expiry could be months away.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4092,7 +4092,7 @@
    ],
    "answer": 2,
    "explanation": "A hash shows modification, while a signature also binds the change to a key holder.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4107,7 +4107,7 @@
    ],
    "answer": 3,
    "explanation": "Test systems are less controlled, so real data there multiplies exposure.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4122,7 +4122,7 @@
    ],
    "answer": 0,
    "explanation": "Matching a badge entry with a login on the same system strengthens or refutes an insider theory.",
-   "source": "SY0-801 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4137,7 +4137,7 @@
    ],
    "answer": 1,
    "explanation": "Suppression limits damage after a fire starts, which is corrective rather than preventive.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4152,7 +4152,7 @@
    ],
    "answer": 2,
    "explanation": "Documents print only when the user authenticates at the device, so they do not sit unattended.",
-   "source": "SY0-801 objective 1.1 (physical controls)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4167,7 +4167,7 @@
    ],
    "answer": 3,
    "explanation": "Executives are targeted with tailored attacks, so their training must address that specific risk.",
-   "source": "SY0-801 objective 1.1 (governance)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4182,7 +4182,7 @@
    ],
    "answer": 0,
    "explanation": "Resources created outside process are unpatched and unmonitored, so reconciliation finds them.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4197,7 +4197,7 @@
    ],
    "answer": 1,
    "explanation": "Image baselines cover user, capabilities and mounts, which are the usual sources of container weakness.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4212,7 +4212,7 @@
    ],
    "answer": 2,
    "explanation": "You cannot replace what you have not found, so an inventory of algorithms and keys comes first.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4227,7 +4227,7 @@
    ],
    "answer": 3,
    "explanation": "Whoever holds escrowed keys can decrypt protected data, so access must be split and audited.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4242,7 +4242,7 @@
    ],
    "answer": 0,
    "explanation": "Expand-and-contract migrations let the old code keep working, so rollback stays possible.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4257,7 +4257,7 @@
    ],
    "answer": 1,
    "explanation": "The register makes accepted risk visible so it can be reviewed and closed.",
-   "source": "SY0-801 objective 1.1 (governance)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4272,7 +4272,7 @@
    ],
    "answer": 2,
    "explanation": "Separating administrative work from browsing removes the path most credential theft uses.",
-   "source": "SY0-801 objective 1.1 (security principles)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4287,7 +4287,7 @@
    ],
    "answer": 3,
    "explanation": "If an attacker can edit the baseline, tampering looks normal, so it belongs in central storage.",
-   "source": "SY0-801 objective 1.3 (cryptography)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4302,7 +4302,7 @@
    ],
    "answer": 0,
    "explanation": "Release signing is the highest-value key in the pipeline, so it needs hardware custody and explicit approval.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4317,7 +4317,7 @@
    ],
    "answer": 1,
    "explanation": "Monitoring the logs reveals unexpected issuance for your domain, which is an early warning of impersonation.",
-   "source": "SY0-801 objective 1.3 (PKI)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4332,7 +4332,7 @@
    ],
    "answer": 2,
    "explanation": "Push protection blocks the commit before the secret becomes public history.",
-   "source": "SY0-801 objective 1.3 (secrets management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4347,7 +4347,7 @@
    ],
    "answer": 3,
    "explanation": "Substitutes carry the same obligation to prove they work, otherwise they are only paperwork.",
-   "source": "SY0-801 objective 1.1 (control types)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4362,7 +4362,7 @@
    ],
    "answer": 0,
    "explanation": "Requirements that cannot be measured or audited cannot be enforced, which makes the policy decorative.",
-   "source": "SY0-801 objective 1.1 (governance)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4377,7 +4377,7 @@
    ],
    "answer": 1,
    "explanation": "Retention duties apply to copies too, so backup schedules need to match legal deletion requirements.",
-   "source": "SY0-801 objective 1.3 (data protection)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4392,7 +4392,7 @@
    ],
    "answer": 2,
    "explanation": "Consistency shows the control operates routinely rather than only when observed.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4407,7 +4407,7 @@
    ],
    "answer": 3,
    "explanation": "A lost key makes the backup useless, so key custody must survive the failure it protects against.",
-   "source": "SY0-801 objective 1.3 (key management)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4422,7 +4422,7 @@
    ],
    "answer": 0,
    "explanation": "Firmware and management controllers run below the OS, so they need their own patching schedule.",
-   "source": "SY0-801 objective 1.2 (change management)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4437,7 +4437,7 @@
    ],
    "answer": 1,
    "explanation": "Control selection balances risk reduction against cost, which is the core of risk treatment.",
-   "source": "SY0-801 objective 1.1 (governance)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4452,7 +4452,7 @@
    ],
    "answer": 2,
    "explanation": "Integrations are often the weakest path, so they must meet the same authentication and monitoring standards.",
-   "source": "SY0-801 objective 1.1 (governance)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4467,7 +4467,7 @@
    ],
    "answer": 3,
    "explanation": "Symmetric algorithms such as AES are fast and suited to bulk data, but the shared key must be exchanged and protected securely.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4482,7 +4482,7 @@
    ],
    "answer": 0,
    "explanation": "AES replaced DES, which has a small key and is no longer secure. RC4 is a stream cipher with known weaknesses.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4497,7 +4497,7 @@
    ],
    "answer": 1,
    "explanation": "Asymmetric cryptography lets anyone encrypt with a public key while only the private key holder can decrypt, which solves key distribution.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4512,7 +4512,7 @@
    ],
    "answer": 2,
    "explanation": "Only the signer holds the private key, and anyone can verify the signature with the matching public key, which proves origin and integrity.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4527,7 +4527,7 @@
    ],
    "answer": 3,
    "explanation": "Encrypting with the recipient's public key means only their private key can decrypt, which provides confidentiality.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4542,7 +4542,7 @@
    ],
    "answer": 0,
    "explanation": "Because only the signer's private key can produce the signature, the signer cannot easily deny having signed.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4557,7 +4557,7 @@
    ],
    "answer": 1,
    "explanation": "Hashes verify integrity because any change in input changes the output. They are one way, so they do not encrypt.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4572,7 +4572,7 @@
    ],
    "answer": 2,
    "explanation": "MD5 and SHA-1 have collision attacks. SHA-256 and SHA-3 are current choices for integrity.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4587,7 +4587,7 @@
    ],
    "answer": 3,
    "explanation": "Collisions weaken hash based integrity and signatures, since an attacker may substitute altered content with the same hash.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4602,7 +4602,7 @@
    ],
    "answer": 0,
    "explanation": "Unique salts mean identical passwords produce different hashes and precomputed tables are useless against them.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4617,7 +4617,7 @@
    ],
    "answer": 1,
    "explanation": "Algorithms such as PBKDF2, bcrypt, and Argon2 add work per guess, which slows offline attacks.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4632,7 +4632,7 @@
    ],
    "answer": 2,
    "explanation": "Diffie Hellman derives a shared key without sending it. Ephemeral versions give forward secrecy.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4647,7 +4647,7 @@
    ],
    "answer": 3,
    "explanation": "With ephemeral keys per session, an attacker who later steals the server key cannot decrypt recorded traffic.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4662,7 +4662,7 @@
    ],
    "answer": 0,
    "explanation": "GCM provides confidentiality and integrity, and is widely used in TLS. ECB reveals patterns in plaintext and should be avoided.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4677,7 +4677,7 @@
    ],
    "answer": 1,
    "explanation": "ECB leaks patterns, which is why images remain visible after encryption in that mode.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4692,7 +4692,7 @@
    ],
    "answer": 2,
    "explanation": "ECC offers comparable strength to RSA with much smaller keys, which suits mobile and constrained devices.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4707,7 +4707,7 @@
    ],
    "answer": 3,
    "explanation": "2048 bits is the accepted minimum, with 3072 or more used for longer term protection. Smaller sizes are considered weak.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4722,7 +4722,7 @@
    ],
    "answer": 0,
    "explanation": "A CA vouches for the binding between a public key and an identity by signing the certificate with its own private key.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4737,7 +4737,7 @@
    ],
    "answer": 1,
    "explanation": "An RA performs the identity checks and forwards approved requests to the CA, which issues the certificate.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4752,7 +4752,7 @@
    ],
    "answer": 2,
    "explanation": "A CRL is published by the CA and checked by clients. Entries include the serial number and reason for revocation.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4767,7 +4767,7 @@
    ],
    "answer": 3,
    "explanation": "OCSP lets a client query the status of a single certificate. Stapling has the server include a signed response to improve privacy and speed.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4782,7 +4782,7 @@
    ],
    "answer": 0,
    "explanation": "Modern browsers rely on SAN rather than the common name to match the hostname, so all valid names must be included there.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4797,7 +4797,7 @@
    ],
    "answer": 1,
    "explanation": "A wildcard covers names such as any host under one domain. A stolen private key then affects every covered subdomain.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4812,7 +4812,7 @@
    ],
    "answer": 2,
    "explanation": "Self signed certificates provide encryption but no third party trust, so they suit lab or internal use with explicit trust.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4827,7 +4827,7 @@
    ],
    "answer": 3,
    "explanation": "Keeping the root offline limits exposure of the most sensitive key, and an intermediate compromise can be revoked without replacing the root.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4842,7 +4842,7 @@
    ],
    "answer": 0,
    "explanation": "PGP uses a web of trust, which is decentralized and relies on personal validation instead of central authorities.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4857,7 +4857,7 @@
    ],
    "answer": 1,
    "explanation": "Pinning makes a client accept only expected keys, which blocks rogue CAs, though it makes rotation harder.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4872,7 +4872,7 @@
    ],
    "answer": 2,
    "explanation": "Escrow lets an organization recover data if a key is lost, but the escrowed copy must be tightly protected.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4887,7 +4887,7 @@
    ],
    "answer": 3,
    "explanation": "Weak randomness makes keys guessable, so cryptographic systems rely on high quality entropy sources.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4902,7 +4902,7 @@
    ],
    "answer": 0,
    "explanation": "TLS authenticates servers and encrypts the session. SSL versions are deprecated, and TLS 1.2 or 1.3 should be used.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4917,7 +4917,7 @@
    ],
    "answer": 1,
    "explanation": "TLS 1.3 simplifies the handshake and removes weak options, and every key exchange provides forward secrecy.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4932,7 +4932,7 @@
    ],
    "answer": 2,
    "explanation": "SSH encrypts credentials and sessions and supports key based authentication. Telnet sends everything in clear text.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4947,7 +4947,7 @@
    ],
    "answer": 3,
    "explanation": "SFTP runs over SSH on port 22. FTPS is a different method that adds TLS to FTP.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4962,7 +4962,7 @@
    ],
    "answer": 0,
    "explanation": "Full disk encryption protects data at rest and is most effective with pre boot authentication and TPM protected keys.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4977,7 +4977,7 @@
    ],
    "answer": 1,
    "explanation": "Transit protection uses TLS, VPNs, or SSH. At rest uses disk or database encryption, and in use relies on technologies such as confidential computing.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -4992,7 +4992,7 @@
    ],
    "answer": 2,
    "explanation": "Steganography conceals the existence of data rather than its meaning, so it is obscurity and not encryption.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5007,7 +5007,7 @@
    ],
    "answer": 3,
    "explanation": "Homomorphic schemes enable operations on ciphertext, but they are computationally heavy and used for special cases.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5022,7 +5022,7 @@
    ],
    "answer": 0,
    "explanation": "Quantum computers threaten public key algorithms, so new standards for quantum resistant algorithms are being adopted and planned for.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5037,7 +5037,7 @@
    ],
    "answer": 1,
    "explanation": "Each block includes the previous block's hash, so changing history means recomputing every later block, and replicas make that impractical.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5052,7 +5052,7 @@
    ],
    "answer": 2,
    "explanation": "HMAC proves a message came from someone with the shared key and was not changed, which is used for API requests and tokens.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5067,7 +5067,7 @@
    ],
    "answer": 3,
    "explanation": "Base64 only transforms data into text characters and can be reversed by anyone, so it should never protect secrets.",
-   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5082,7 +5082,7 @@
    ],
    "answer": 0,
    "explanation": "Confidentiality means information is disclosed only to authorized parties. Encryption and access control protect it.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5097,7 +5097,7 @@
    ],
    "answer": 1,
    "explanation": "Integrity means data stays accurate and unaltered. Hashing, digital signatures, and change controls help protect it.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5112,7 +5112,7 @@
    ],
    "answer": 2,
    "explanation": "Availability means authorized users can reach systems and data when needed. Backups, redundancy, and DDoS protection support it.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5127,7 +5127,7 @@
    ],
    "answer": 3,
    "explanation": "A guard blocks unauthorized entry before it happens, so the control is preventive, and it is physical, since it is a staffed barrier.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5142,7 +5142,7 @@
    ],
    "answer": 0,
    "explanation": "Managerial controls are policies and governance that set direction. Technical controls are implemented in systems, and physical controls are tangible barriers.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5157,7 +5157,7 @@
    ],
    "answer": 1,
    "explanation": "Cameras record activity so incidents can be identified. They can also deter, but their main function is detection and evidence.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5172,7 +5172,7 @@
    ],
    "answer": 2,
    "explanation": "Corrective controls repair damage after an incident and return systems to a good state.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5187,7 +5187,7 @@
    ],
    "answer": 3,
    "explanation": "Deterrent controls discourage people from attempting misbehavior, without physically stopping them.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5202,7 +5202,7 @@
    ],
    "answer": 0,
    "explanation": "Compensating controls provide equivalent protection when the primary control cannot be used, such as monitoring in place of a missing patch.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5217,7 +5217,7 @@
    ],
    "answer": 1,
    "explanation": "Directive controls tell people what to do. They set expectations and are often paired with technical enforcement.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5232,7 +5232,7 @@
    ],
    "answer": 2,
    "explanation": "Authenticity confirms the source is genuine. Digital signatures and certificates are common ways to provide it.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5247,7 +5247,7 @@
    ],
    "answer": 3,
    "explanation": "Signed records and secure audit logs tie actions to identities so denial is not credible.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5262,7 +5262,7 @@
    ],
    "answer": 0,
    "explanation": "Firewalls usually end with a deny rule, so anything not explicitly permitted is blocked, which is safer than starting from allow.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5277,7 +5277,7 @@
    ],
    "answer": 1,
    "explanation": "The security of a cryptosystem should depend on the key, not secrecy of the algorithm, which is why public algorithms like AES are trusted.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5292,7 +5292,7 @@
    ],
    "answer": 2,
    "explanation": "Obscurity can slow attackers a little but fails once details are found, so it should not be the primary protection.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5307,7 +5307,7 @@
    ],
    "answer": 3,
    "explanation": "Fewer exposed services, interfaces, and accounts mean fewer chances for exploitation.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5322,7 +5322,7 @@
    ],
    "answer": 0,
    "explanation": "A gap analysis finds where current controls fall short of requirements, which guides new investments.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5337,7 +5337,7 @@
    ],
    "answer": 1,
    "explanation": "Teams assess risk, get approval, plan testing, and prepare rollback before any change happens to production.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.2 (change management)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5352,7 +5352,7 @@
    ],
    "answer": 2,
    "explanation": "A backout plan details how to revert quickly, which limits downtime if a change causes problems.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.2 (change management)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5367,7 +5367,7 @@
    ],
    "answer": 3,
    "explanation": "Windows are chosen to reduce disruption and are communicated in advance, and changes outside them need special approval.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.2 (change management)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5382,7 +5382,7 @@
    ],
    "answer": 0,
    "explanation": "Accurate diagrams and records help teams plan changes, troubleshoot, and restore services during incidents.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5397,7 +5397,7 @@
    ],
    "answer": 1,
    "explanation": "Context based decisions use signals like geolocation and time so access can be stricter for unusual requests.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5412,7 +5412,7 @@
    ],
    "answer": 2,
    "explanation": "Traffic from untrusted zones must pass through enforcement points such as firewalls before reaching more trusted segments.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5427,7 +5427,7 @@
    ],
    "answer": 3,
    "explanation": "Zero trust re-evaluates risk during sessions and can revoke access when device health or behavior changes.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5442,7 +5442,7 @@
    ],
    "answer": 0,
    "explanation": "The control plane decides paths, and the data plane moves packets. Software defined networks separate them.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5457,7 +5457,7 @@
    ],
    "answer": 1,
    "explanation": "Controlling who can alter policy and recording each change prevents silent weakening of controls.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5472,7 +5472,7 @@
    ],
    "answer": 2,
    "explanation": "Deception places believable fakes in the environment. Any contact with them is strong evidence of unauthorized activity.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5487,7 +5487,7 @@
    ],
    "answer": 3,
    "explanation": "A mantrap, or access control vestibule, has two interlocked doors so only one person at a time can pass, which defeats tailgating.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5502,7 +5502,7 @@
    ],
    "answer": 0,
    "explanation": "Bollards are short sturdy posts that block vehicle approach while allowing pedestrians.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5517,7 +5517,7 @@
    ],
    "answer": 1,
    "explanation": "Motion detectors using infrared or microwave signal intrusion and can trigger alarms or lighting.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5532,7 +5532,7 @@
    ],
    "answer": 2,
    "explanation": "Clean agents like FM-200 or inert gas extinguish fires without leaving residue, but must be used where people can leave safely.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5547,7 +5547,7 @@
    ],
    "answer": 3,
    "explanation": "Alternating aisles improve cooling efficiency, which keeps equipment within safe temperature ranges and prevents outages.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5562,7 +5562,7 @@
    ],
    "answer": 0,
    "explanation": "Electronic locks tie access to identity and allow audit logs and quick revocation, unlike keys that can be copied.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5577,7 +5577,7 @@
    ],
    "answer": 1,
    "explanation": "Physical access gives attackers many options, such as plugging into switches or stealing disks, so locked spaces are a basic control.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5592,7 +5592,7 @@
    ],
    "answer": 2,
    "explanation": "Fault tolerant systems use redundancy such as dual power supplies or RAID so a single failure does not cause an outage.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5607,7 +5607,7 @@
    ],
    "answer": 3,
    "explanation": "Scalability lets systems increase capacity. Elasticity adds the ability to shrink again when demand drops.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5622,7 +5622,7 @@
    ],
    "answer": 0,
    "explanation": "Redundancy such as clustered servers and dual network paths ensures there is no single element whose failure stops the service.",
-   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5637,7 +5637,7 @@
    ],
    "answer": 1,
    "explanation": "Structured approval with a test and rollback plan lowers the risk of outages and unreviewed exposure, and it leaves an audit trail.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 objective 1.2 (change management)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5652,7 +5652,7 @@
    ],
    "answer": 2,
    "explanation": "Mistaken allow rules are a common cause of exposure, which is why changes are peer reviewed and checked against the standard.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5667,7 +5667,7 @@
    ],
    "answer": 3,
    "explanation": "Approvers vary by risk, and emergency changes still need after the fact review so that exceptions are still tracked.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5682,7 +5682,7 @@
    ],
    "answer": 0,
    "explanation": "Emergency changes bypass normal scheduling to restore service or stop an attack, but they still require documentation and retrospective review.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5697,7 +5697,7 @@
    ],
    "answer": 1,
    "explanation": "Understanding what depends on a component lets teams test the right integrations and notify the right owners before the change.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5712,7 +5712,7 @@
    ],
    "answer": 2,
    "explanation": "Regression tests rerun existing checks after a change to confirm that previous features still work, which is common in code and configuration pipelines.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5727,7 +5727,7 @@
    ],
    "answer": 3,
    "explanation": "An allow list is stricter and safer for known good software, while a block list stops known bad items but misses new threats.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 objective 1.2 (change management)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5742,7 +5742,7 @@
    ],
    "answer": 0,
    "explanation": "Some patches take effect only after a restart, so maintenance windows and clustering are planned to keep services available.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 objective 1.2 (change management)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5757,7 +5757,7 @@
    ],
    "answer": 1,
    "explanation": "Older software can require outdated libraries or settings, so changes are harder to test and some patches cannot be applied.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 objective 1.2 (change management)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5772,7 +5772,7 @@
    ],
    "answer": 2,
    "explanation": "Version control proves what policy was in force at a given date, which is useful for audits and investigations.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5787,7 +5787,7 @@
    ],
    "answer": 3,
    "explanation": "Automated gates enforce standards on each run and reduce the chance of human oversight on repetitive tasks.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5802,7 +5802,7 @@
    ],
    "answer": 0,
    "explanation": "Requiring two people means one person alone cannot make a harmful change without the other noticing.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5817,7 +5817,7 @@
    ],
    "answer": 1,
    "explanation": "Pilots and phased rollouts let teams tune and verify controls, so they do not disrupt operations when deployed widely.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5832,7 +5832,7 @@
    ],
    "answer": 2,
    "explanation": "Drift creates security gaps and makes troubleshooting harder, so teams scan against baselines and correct differences.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5847,7 +5847,7 @@
    ],
    "answer": 3,
    "explanation": "Review and backups catch mistakes early and allow recovery, so a single error does not become a long outage.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5862,7 +5862,7 @@
    ],
    "answer": 0,
    "explanation": "Tickets give accountability and a history that auditors can review, and metrics from them show workload and response performance.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5877,7 +5877,7 @@
    ],
    "answer": 1,
    "explanation": "A tool without owners and alerts will not be maintained or watched, so operational readiness is part of any deployment.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5892,7 +5892,7 @@
    ],
    "answer": 2,
    "explanation": "Controls should be validated by tests, such as attempting a blocked action, since an installed but misconfigured control gives false confidence.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5907,7 +5907,7 @@
    ],
    "answer": 3,
    "explanation": "Accurate clocks keep events ordered across systems, which is essential for investigations and for protocols such as Kerberos.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5922,7 +5922,7 @@
    ],
    "answer": 0,
    "explanation": "Playbooks standardize responses to common events such as phishing or malware, which improves speed and consistency across analysts.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5937,7 +5937,7 @@
    ],
    "answer": 1,
    "explanation": "Runbooks are detailed instructions for operators, while policies set direction and requirements at a higher level.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5952,7 +5952,7 @@
    ],
    "answer": 2,
    "explanation": "Controlled fault injection shows how systems behave under failure and helps teams find hidden dependencies before real outages.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5967,7 +5967,7 @@
    ],
    "answer": 3,
    "explanation": "Tracking compliance against baselines shows hardening progress and highlights groups of systems that drift or need attention.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5982,7 +5982,7 @@
    ],
    "answer": 0,
    "explanation": "Exceptions create tracked risk with an owner, compensating measures, and an end date, instead of hidden gaps in the baseline.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5997,7 +5997,7 @@
    ],
    "answer": 1,
    "explanation": "Postponed updates and quick fixes leave known weaknesses in place, and the cost and risk to fix grow with time.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -6012,7 +6012,7 @@
    ],
    "answer": 2,
    "explanation": "FIM compares files to known good values and alerts on unexpected changes, which can reveal tampering or unauthorized edits.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -6027,7 +6027,7 @@
    ],
    "answer": 3,
    "explanation": "Rollback ready steps, plus staged deployment, ensure a failure affects only a few systems and can be reversed quickly.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 objective 1.2 (change management)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -6042,7 +6042,7 @@
    ],
    "answer": 0,
    "explanation": "Leased devices still hold sensitive data, so sanitization and a record of it must occur before they leave the organization.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -6057,7 +6057,7 @@
    ],
    "answer": 1,
    "explanation": "Individual accounts make actions attributable, and central AAA allows quick revocation and consistent policies across devices.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -6072,7 +6072,7 @@
    ],
    "answer": 2,
    "explanation": "Baselines define the standard secure state to deploy and measure against, and are often drawn from benchmarks such as CIS.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -6087,7 +6087,7 @@
    ],
    "answer": 3,
    "explanation": "Code defined templates give repeatable builds that can be reviewed, tested, and audited, and so reduce inconsistent settings.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -6102,7 +6102,7 @@
    ],
    "answer": 0,
    "explanation": "Signed artifacts and limited access help ensure only reviewed code is built and deployed, which addresses supply chain risk.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -6117,7 +6117,7 @@
    ],
    "answer": 1,
    "explanation": "Assessments become stale when systems or threats change, so significant events prompt updates to risk and controls.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -6132,7 +6132,7 @@
    ],
    "answer": 2,
    "explanation": "Documentation has to be accurate and accessible during incidents, without exposing sensitive details to people who should not have them.",
-   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
   }
