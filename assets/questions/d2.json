@@ -199,7 +199,7 @@
    "id": "sp-072",
    "q": "Which attack targets the time between a user clicking a link and the certificate check completing, downgrading HTTPS to HTTP?",
    "choices": [
-    "Xmas scan",
+    "Xmas scan of the ports",
     "SSL stripping",
     "Bluejacking",
     "Smurf attack"
@@ -385,7 +385,7 @@
     "On-path interception",
     "Cross-site scripting",
     "Cross-site request forgery",
-    "SQL injection"
+    "SQL injection in the search box"
    ],
    "answer": 2,
    "explanation": "CSRF abuses the browser's automatic attachment of session cookies, so the forged request runs with the victim's authenticated session. XSS runs attacker script in the page itself; CSRF only rides the session.",
@@ -458,7 +458,7 @@
    "q": "A widely used open-source library ships a maintainer-approved update that quietly exfiltrates environment variables. What kind of attack is this?",
    "choices": [
     "On-path attack",
-    "Typosquatting",
+    "Typosquatting of the login domain",
     "Watering-hole attack",
     "Software supply chain attack"
    ],
@@ -818,7 +818,7 @@
    "choices": [
     "A larger MX priority",
     "An AAAA record",
-    "A longer TTL",
+    "A longer TTL on the DNS record for that host name",
     "A DMARC reject policy backed by SPF and DKIM"
    ],
    "answer": 3,
@@ -1010,7 +1010,7 @@
     "DMARC published at p=reject with aligned SPF and DKIM",
     "TLS 1.3 on the inbound mail gateway",
     "A bounce-back auto-reply to unknown senders",
-    "A longer SPF include chain"
+    "A longer SPF include chain across all of the sending domains"
    ],
    "answer": 0,
    "explanation": "DMARC at p=reject tells receivers to refuse mail that fails aligned SPF/DKIM checks, closing exact-domain spoofing. TLS encrypts transport between servers but says nothing about sender authenticity.",
@@ -1430,7 +1430,7 @@
     "Insider threat",
     "Hacktivist",
     "Script kiddie",
-    "Shadow IT"
+    "Shadow IT on the corporate network"
    ],
    "answer": 0,
    "explanation": "The person has legitimate access and abuses it, which defines an insider threat regardless of their employment type.",
@@ -1489,7 +1489,7 @@
    "choices": [
     "Business email compromise",
     "Watering hole",
-    "Vishing",
+    "Vishing over the phone line",
     "Tailgating"
    ],
    "answer": 0,
@@ -1504,7 +1504,7 @@
    "choices": [
     "Phishing",
     "Vishing with MFA relay",
-    "Baiting",
+    "Baiting with physical media",
     "Shoulder surfing"
    ],
    "answer": 1,
@@ -1610,7 +1610,7 @@
     "Supply chain compromise",
     "Cross-site scripting",
     "Session fixation",
-    "Data remanence"
+    "Data remanence on the disk"
    ],
    "answer": 0,
    "explanation": "One compromised provider account can reach every customer it serves, which is the defining risk of supply chain dependence.",
@@ -1640,7 +1640,7 @@
     "they require a certificate",
     "they are hard to remember",
     "they are published and rarely changed",
-    "they expire too quickly"
+    "they expire far too quickly for any reuse"
    ],
    "answer": 2,
    "explanation": "Vendor defaults are documented publicly, so an exposed device with unchanged credentials is effectively unauthenticated.",
@@ -1684,7 +1684,7 @@
    "choices": [
     "Privilege escalation",
     "Stored cross-site scripting",
-    "SQL injection",
+    "SQL injection in the login form",
     "Directory traversal"
    ],
    "answer": 1,
@@ -1744,7 +1744,7 @@
    "choices": [
     "Credential stuffing",
     "Distributed denial of service",
-    "Phishing",
+    "Phishing with a lookalike page",
     "SQL injection"
    ],
    "answer": 1,
@@ -1832,7 +1832,7 @@
    "id": "d2q-0031",
    "q": "Antivirus is disabled on a workstation and the security log is cleared shortly afterwards. What does this sequence suggest?",
    "choices": [
-    "A failed disk",
+    "A failed disk in the storage array",
     "A scheduled update",
     "A user preference change",
     "Defence evasion by an intruder"
@@ -1862,7 +1862,7 @@
    "id": "d2q-0033",
    "q": "A new account with administrative rights appears outside any change record. What is the correct interpretation?",
    "choices": [
-    "It is a licence renewal",
+    "It is a routine licence renewal process",
     "It is likely unauthorised persistence",
     "It is routine maintenance",
     "It is a monitoring artefact"
@@ -2014,7 +2014,7 @@
    "choices": [
     "SQL injection",
     "Watering hole",
-    "Smishing",
+    "Smishing by text message",
     "Scheduled task abuse"
    ],
    "answer": 3,
@@ -2165,7 +2165,7 @@
     "A time sync error",
     "Lateral movement from a compromised host",
     "A printer driver update",
-    "A DNS outage"
+    "A DNS outage at the local recursive resolver"
    ],
    "answer": 1,
    "explanation": "An internal host spraying authentication attempts is the signature of an intruder moving sideways, so isolate it and investigate.",
@@ -2284,7 +2284,7 @@
    "choices": [
     "Keylogger",
     "Logic bomb",
-    "Worm",
+    "Worm malware",
     "Rootkit"
    ],
    "answer": 1,
@@ -2300,7 +2300,7 @@
     "Botnet",
     "Dropper",
     "Keylogger",
-    "Wiper"
+    "Wiper malware"
    ],
    "answer": 2,
    "explanation": "Keyloggers capture input, often for banking or corporate credentials. Some are hardware devices attached between keyboard and host.",
@@ -2344,7 +2344,7 @@
    "choices": [
     "Certificate expiry",
     "Unexpected compute cost",
-    "Data loss",
+    "Data loss on the endpoint",
     "Network downtime"
    ],
    "answer": 1,
@@ -2449,7 +2449,7 @@
    "choices": [
     "Server-side request forgery",
     "Cross-site scripting",
-    "SQL injection",
+    "SQL injection in the input field",
     "Open redirect"
    ],
    "answer": 0,
@@ -2462,7 +2462,7 @@
    "id": "d2q-0073",
    "q": "An API returns another customer's record when the identifier is changed in the request. Which flaw is this?",
    "choices": [
-    "Race condition",
+    "Race condition in the shared code path",
     "Insecure direct object reference",
     "Cross-site scripting",
     "Buffer overflow"
@@ -2825,7 +2825,7 @@
     "Directory traversal",
     "Cross-site request forgery",
     "Cross-site scripting",
-    "SQL injection"
+    "SQL injection in the web form"
    ],
    "answer": 1,
    "explanation": "The browser attaches the session cookie automatically. Anti-CSRF tokens and SameSite cookies break the forged request.",
@@ -3184,7 +3184,7 @@
    "choices": [
     "War driving",
     "Deauthentication",
-    "Jamming",
+    "Jamming of the radio band",
     "Bluesnarfing"
    ],
    "answer": 1,
@@ -3288,7 +3288,7 @@
    "q": "Which injection flaw passes operating system commands through an application input?",
    "choices": [
     "Command injection",
-    "SQL injection",
+    "SQL injection in the URL",
     "LDAP injection",
     "Log injection"
    ],
@@ -3318,7 +3318,7 @@
    "q": "Which attack abuses a dangling DNS record pointing at a deprovisioned cloud resource?",
    "choices": [
     "Domain fronting",
-    "DNS rebinding",
+    "DNS rebinding of the record",
     "Subdomain takeover",
     "Typosquatting"
    ],
@@ -3334,7 +3334,7 @@
    "choices": [
     "Domain fronting",
     "Credential stuffing",
-    "Port knocking",
+    "Port knocking on the firewall",
     "Dependency confusion"
    ],
    "answer": 3,
@@ -3437,7 +3437,7 @@
    "id": "d2q-0138",
    "q": "Which property of a hash is broken by a birthday attack?",
    "choices": [
-    "Availability",
+    "Availability of the service",
     "Non-repudiation",
     "Collision resistance",
     "Confidentiality"
@@ -3454,7 +3454,7 @@
    "choices": [
     "Brute force",
     "Spraying",
-    "Replay",
+    "Replay of the request",
     "Hybrid attack"
    ],
    "answer": 3,
@@ -3500,7 +3500,7 @@
     "YAML only",
     "PCAP",
     "STIX/TAXII",
-    "CSV"
+    "CSV export file"
    ],
    "answer": 2,
    "explanation": "STIX describes the indicator and TAXII transports it, which lets tools exchange intelligence without custom parsers.",
@@ -3604,7 +3604,7 @@
    "choices": [
     "BIMI",
     "DMARC",
-    "SPF",
+    "SPF record",
     "DKIM"
    ],
    "answer": 1,
@@ -3648,7 +3648,7 @@
    "q": "Which technique registers a system service to keep malware running after reboot?",
    "choices": [
     "Service persistence",
-    "Clickjacking",
+    "Clickjacking of the page",
     "Session fixation",
     "DNS tunnelling"
    ],
@@ -3678,7 +3678,7 @@
    "q": "Which flaw allows an attacker to reuse a password reset token indefinitely?",
    "choices": [
     "Weak cipher",
-    "Open port",
+    "Open port on the host",
     "Non-expiring token",
     "Long password"
    ],
@@ -3708,7 +3708,7 @@
    "q": "Which AI risk describes a model confidently producing false information?",
    "choices": [
     "Hallucination",
-    "Poisoning",
+    "Poisoning of the model",
     "Inversion",
     "Injection"
    ],
@@ -3722,7 +3722,7 @@
    "id": "d2q-0157",
    "q": "Which AI risk describes hidden instructions embedded in a document the model reads?",
    "choices": [
-    "Overfitting",
+    "Overfitting to the training set",
     "Indirect prompt injection",
     "Data poisoning",
     "Model theft"
@@ -3737,7 +3737,7 @@
    "id": "d2q-0158",
    "q": "Which AI risk describes an attacker extracting a model's behaviour by querying it at scale?",
    "choices": [
-    "Poisoning",
+    "Poisoning of training data",
     "Jailbreak",
     "Model theft",
     "Inversion"
@@ -3782,7 +3782,7 @@
    "id": "d2q-0161",
    "q": "Which practice keeps AI use inside policy?",
    "choices": [
-    "A second router",
+    "A second router on the network",
     "An approved tool list",
     "A longer password",
     "A bigger monitor"
@@ -3828,7 +3828,7 @@
    "q": "Which technique hides a payload in image metadata?",
    "choices": [
     "Steganography",
-    "Salting",
+    "Salting of the hash",
     "Packing",
     "Hashing"
    ],
@@ -3845,7 +3845,7 @@
     "Pharming",
     "Lateral movement",
     "Smishing",
-    "Whaling"
+    "Whaling aimed at executives"
    ],
    "answer": 1,
    "explanation": "Once one host is compromised, its trust relationships give access to neighbours, which segmentation limits.",
@@ -3934,7 +3934,7 @@
    "choices": [
     "Port scanning",
     "Brute force",
-    "Tailgating",
+    "Tailgating at the door",
     "Domain fronting"
    ],
    "answer": 3,
@@ -3964,7 +3964,7 @@
    "choices": [
     "Port scan",
     "Supply chain implant",
-    "Phishing",
+    "Phishing by email link",
     "Tailgating"
    ],
    "answer": 1,
@@ -3994,7 +3994,7 @@
    "choices": [
     "Zero-day exploit",
     "Race condition",
-    "Clickjacking",
+    "Clickjacking in an iframe",
     "Default credential use"
    ],
    "answer": 3,
@@ -4022,7 +4022,7 @@
    "id": "d2q-0177",
    "q": "Which technique slowly steals small amounts of money to avoid detection?",
    "choices": [
-    "Spraying",
+    "Spraying across accounts",
     "Salami slicing",
     "Smurfing",
     "Skimming"
@@ -4113,7 +4113,7 @@
    "q": "Which attack relies on guessing a predictable password reset token?",
    "choices": [
     "Token theft",
-    "Spraying",
+    "Spraying of passwords",
     "Kerberoasting",
     "Token prediction"
    ],
@@ -4128,7 +4128,7 @@
    "q": "Which technique abuses a legitimate feature to run code, such as macros in a document?",
    "choices": [
     "Living off the land",
-    "Packing",
+    "Packing of the binary",
     "Salting",
     "Tunnelling"
    ],
@@ -4173,7 +4173,7 @@
    "q": "Which attack targets the supply chain by compromising a build server?",
    "choices": [
     "Watering hole",
-    "Vishing",
+    "Vishing over the telephone",
     "Tailgating",
     "Build system compromise"
    ],
@@ -4218,7 +4218,7 @@
    "q": "Which technique uses a legitimate cloud storage service to stage exfiltration?",
    "choices": [
     "Salami slicing",
-    "Skimming",
+    "Skimming at the terminal",
     "Cloud exfiltration",
     "Port knocking"
    ],
@@ -4249,7 +4249,7 @@
    "choices": [
     "Time-based trigger",
     "Logic bomb",
-    "Rootkit",
+    "Rootkit in the kernel",
     "Spyware"
    ],
    "answer": 0,
@@ -4265,7 +4265,7 @@
     "Tunnelling",
     "Bring your own driver",
     "Living off the land",
-    "Packing"
+    "Packing of the payload"
    ],
    "answer": 1,
    "explanation": "A signed but vulnerable driver bypasses driver signature enforcement, which is why driver blocklists exist.",
@@ -4280,7 +4280,7 @@
     "CSRF",
     "Clickjacking",
     "SSRF to metadata",
-    "XSS"
+    "XSS in the web page"
    ],
    "answer": 2,
    "explanation": "The endpoint is reachable from the instance, so a server-side request can return temporary credentials.",
@@ -4352,7 +4352,7 @@
    "id": "d2q-0199",
    "q": "Which technique uses a legitimate remote support tool to gain access?",
    "choices": [
-    "Worm",
+    "Worm that self-replicates",
     "Salami slicing",
     "Skimming",
     "Remote tool abuse"
@@ -4382,7 +4382,7 @@
    "id": "d2q-0201",
    "q": "Which technique exploits a public code repository to leak data through commit history?",
    "choices": [
-    "Skimming",
+    "Skimming of the card data",
     "Repository exfiltration",
     "Port scanning",
     "Spraying"
@@ -4414,7 +4414,7 @@
    "choices": [
     "Watering hole",
     "Salami slicing",
-    "Skimming",
+    "Skimming at the pump",
     "Edge device exploit"
    ],
    "answer": 3,
@@ -4428,7 +4428,7 @@
    "q": "Which technique uses a legitimate CI token to modify repository content?",
    "choices": [
     "Token abuse",
-    "Worm",
+    "Worm malware",
     "Pharming",
     "Smurfing"
    ],
@@ -4457,7 +4457,7 @@
    "id": "d2q-0206",
    "q": "Which attack takes advantage of a misconfigured CORS policy?",
    "choices": [
-    "XXE",
+    "XXE in the XML input file",
     "Race condition",
     "Cross-origin data theft",
     "SQL injection"
@@ -4472,7 +4472,7 @@
    "id": "d2q-0207",
    "q": "Which weakness allows an attacker to upload a web shell through a file upload form?",
    "choices": [
-    "Weak cipher",
+    "Weak cipher in the suite",
     "Open redirect",
     "Session fixation",
     "Unrestricted upload"
@@ -4489,7 +4489,7 @@
    "choices": [
     "Request smuggling",
     "Clickjacking",
-    "Smurfing",
+    "Smurfing of traffic",
     "Skimming"
    ],
    "answer": 0,
@@ -4549,7 +4549,7 @@
    "choices": [
     "OAuth consent abuse",
     "Port scan",
-    "Spraying",
+    "Spraying of passwords",
     "Skimming"
    ],
    "answer": 0,
@@ -4577,7 +4577,7 @@
    "id": "d2q-0214",
    "q": "Which attack exploits a race condition during account creation?",
    "choices": [
-    "Smishing",
+    "Smishing by text message",
     "Pharming",
     "Duplicate account abuse",
     "Skimming"
@@ -4637,7 +4637,7 @@
    "id": "d2q-0218",
    "q": "Which technique exploits a vulnerable dependency in a container base image?",
    "choices": [
-    "Skimming",
+    "Skimming of the payment card data",
     "Smurfing",
     "Image vulnerability exploitation",
     "Salami slicing"
@@ -4652,7 +4652,7 @@
    "id": "d2q-0219",
    "q": "Which attack abuses a password reset flow to take over an account?",
    "choices": [
-    "Skimming",
+    "Skimming of the card number",
     "Smurfing",
     "Pharming",
     "Account recovery abuse"
@@ -4682,7 +4682,7 @@
    "id": "d2q-0221",
    "q": "Which technique uses a legitimate file-sharing link to deliver malware?",
    "choices": [
-    "Skimming",
+    "Skimming at the checkout",
     "Link-based delivery",
     "Port scanning",
     "Spraying"
@@ -4697,7 +4697,7 @@
    "id": "d2q-0222",
    "q": "Which attack exploits trust in a calendar invitation?",
    "choices": [
-    "Skimming",
+    "Skimming of the card",
     "Smurfing",
     "Calendar phishing",
     "Salami slicing"
@@ -4728,7 +4728,7 @@
    "q": "Which technique abuses a helpdesk password reset to bypass MFA?",
    "choices": [
     "MFA reset abuse",
-    "Skimming",
+    "Skimming of the card",
     "Smurfing",
     "Pharming"
    ],
@@ -4742,7 +4742,7 @@
    "id": "d2q-0225",
    "q": "Which attack exploits a public S3-style bucket listing to find sensitive files?",
    "choices": [
-    "Skimming",
+    "Skimming at the terminal",
     "Bucket enumeration",
     "Port scanning",
     "Spraying"
@@ -4772,7 +4772,7 @@
    "id": "d2q-0227",
    "q": "Which technique uses a legitimate admin tool to move files laterally?",
    "choices": [
-    "Skimming",
+    "Skimming of the stripe",
     "Smurfing",
     "Pharming",
     "Tool abuse"
@@ -4789,7 +4789,7 @@
    "choices": [
     "Web cache poisoning",
     "Clickjacking",
-    "Smishing",
+    "Smishing by text message",
     "Skimming"
    ],
    "answer": 0,
@@ -4817,7 +4817,7 @@
    "id": "d2q-0230",
    "q": "Which technique abuses a trusted vendor's remote support session?",
    "choices": [
-    "Smurfing",
+    "Smurfing of the traffic",
     "Pharming",
     "Vendor impersonation",
     "Skimming"
@@ -4832,7 +4832,7 @@
    "id": "d2q-0231",
    "q": "Which attack exploits default permissions on a cloud storage bucket?",
    "choices": [
-    "Skimming",
+    "Skimming of the card data",
     "Smurfing",
     "Pharming",
     "Over-permissive access"

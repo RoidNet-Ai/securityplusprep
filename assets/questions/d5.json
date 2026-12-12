@@ -762,7 +762,7 @@
    "id": "d5q-0001",
    "q": "Which document states management's intent and direction for security?",
    "choices": [
-    "Runbook",
+    "Runbook document",
     "Security policy",
     "Procedure",
     "Baseline"
@@ -780,7 +780,7 @@
     "Standard",
     "Charter",
     "Procedure",
-    "Policy"
+    "Policy document"
    ],
    "answer": 2,
    "explanation": "Procedures tell staff exactly how to perform a task, which makes outcomes consistent and auditable.",
@@ -793,7 +793,7 @@
    "q": "Which role approves the overall security strategy and accepts residual risk?",
    "choices": [
     "Helpdesk",
-    "Vendor",
+    "Vendor security team lead",
     "Auditor",
     "Executive leadership"
    ],
@@ -810,7 +810,7 @@
     "Security steering committee",
     "Change advisory board",
     "Audit committee",
-    "Helpdesk team"
+    "Helpdesk and support team lead"
    ],
    "answer": 0,
    "explanation": "A steering committee brings together owners from each function so priorities and risk decisions are shared.",
@@ -837,7 +837,7 @@
    "id": "d5q-0006",
    "q": "Which document records identified risks with owners and treatment decisions?",
    "choices": [
-    "Asset list",
+    "Asset list document",
     "Audit report",
     "Risk register",
     "Incident log"
@@ -897,7 +897,7 @@
    "id": "d5q-0010",
    "q": "Which analysis values a risk in money terms?",
    "choices": [
-    "Heuristic",
+    "Heuristic scoring",
     "Subjective",
     "Quantitative",
     "Qualitative"
@@ -942,7 +942,7 @@
    "id": "d5q-0013",
    "q": "Which study identifies critical business processes and their dependencies?",
    "choices": [
-    "Code review",
+    "Code review of the source",
     "Business impact analysis",
     "Gap analysis",
     "Threat model"
@@ -973,7 +973,7 @@
    "q": "Which document defines the security expectations a supplier must meet?",
    "choices": [
     "Purchase order",
-    "Invoice",
+    "Invoice from the supplier firm",
     "Delivery note",
     "Contract security schedule"
    ],
@@ -1020,7 +1020,7 @@
     "Physical risk",
     "Residual risk",
     "Fourth-party risk",
-    "Insider risk"
+    "Insider risk category"
    ],
    "answer": 2,
    "explanation": "Concentration deeper in the chain matters, which is why contracts ask for disclosure of subcontractors.",
@@ -1138,7 +1138,7 @@
    "q": "Which assessment evaluates privacy risk before a new processing activity?",
    "choices": [
     "Vulnerability scan",
-    "Code review",
+    "Code review of the application code",
     "Data protection impact assessment",
     "Penetration test"
    ],
@@ -1153,7 +1153,7 @@
    "q": "Which control governs moving personal data to another country?",
    "choices": [
     "Compression",
-    "Caching",
+    "Caching of the data",
     "Load balancing",
     "Transfer mechanism"
    ],
@@ -1348,7 +1348,7 @@
    "q": "Which risk is created by a concentration of suppliers in one region?",
    "choices": [
     "Geographic concentration risk",
-    "Insider risk",
+    "Insider risk at the vendor site",
     "Residual risk",
     "Reputational risk"
    ],

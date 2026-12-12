@@ -2464,7 +2464,7 @@
     "Sideloading",
     "Tethering",
     "Containerisation",
-    "Rooting"
+    "Rooting of the handset"
    ],
    "answer": 2,
    "explanation": "A managed container lets the organisation wipe corporate data without touching personal content.",
@@ -2508,7 +2508,7 @@
    "choices": [
     "Outsourcing patching",
     "Asset ownership assignment",
-    "Bulk renaming",
+    "Bulk renaming of the assets",
     "Automatic tagging only"
    ],
    "answer": 1,
@@ -2521,7 +2521,7 @@
    "id": "d4q-0008",
    "q": "Which technique discovers unknown devices on the corporate network?",
    "choices": [
-    "Log rotation",
+    "Log rotation on the host machine",
     "Disk imaging",
     "Network discovery scanning",
     "Password auditing"
@@ -2569,7 +2569,7 @@
     "Close the ticket",
     "Apply a compensating control",
     "Ignore the finding",
-    "Disable logging"
+    "Disable logging on the host itself"
    ],
    "answer": 1,
    "explanation": "Isolation, virtual patching or extra monitoring reduces risk until the real fix is possible, and the decision is documented.",
@@ -2689,7 +2689,7 @@
     "Key rotation",
     "Alert fatigue",
     "Log rotation",
-    "Packet loss"
+    "Packet loss on the link"
    ],
    "answer": 1,
    "explanation": "Analysts start ignoring categories of alert, so real incidents hide in the noise. Tuning and prioritisation are the fix.",
@@ -2701,7 +2701,7 @@
    "id": "d4q-0020",
    "q": "Which baseline makes anomaly detection possible?",
    "choices": [
-    "A patch schedule",
+    "A patch schedule for the fleet",
     "A firewall rule set",
     "A record of normal behaviour",
     "A list of all users"
@@ -2717,7 +2717,7 @@
    "q": "Which data source records which user authenticated to which system and when?",
    "choices": [
     "Flow logs",
-    "DNS logs",
+    "DNS logs from the resolver",
     "Proxy logs",
     "Authentication logs"
    ],
@@ -2761,7 +2761,7 @@
    "id": "d4q-0024",
    "q": "Which practice preserves evidence integrity during an investigation?",
    "choices": [
-    "Rebooting the host",
+    "Rebooting the host machine twice",
     "Reimaging the disk",
     "Documented chain of custody",
     "Emailing screenshots"
@@ -2793,7 +2793,7 @@
    "choices": [
     "Lessons learned",
     "Containment",
-    "Detection",
+    "Detection of the event",
     "Preparation"
    ],
    "answer": 0,
@@ -2822,7 +2822,7 @@
    "q": "Which protocol carries authentication attributes for network access control?",
    "choices": [
     "SMTP",
-    "NTP",
+    "NTP time sync",
     "RADIUS",
     "SNMP"
    ],
@@ -2868,7 +2868,7 @@
    "choices": [
     "Local admin for all",
     "Privileged access management",
-    "Password reuse",
+    "Password reuse across all sites",
     "Shared credentials"
    ],
    "answer": 1,
@@ -2897,7 +2897,7 @@
    "q": "Which control prevents a terminated employee's token from working after offboarding?",
    "choices": [
     "A longer password",
-    "A second factor",
+    "A second authentication factor",
     "A new email alias",
     "Immediate session revocation"
    ],
@@ -2988,7 +2988,7 @@
    "choices": [
     "Badge logs",
     "Firewall and flow logs",
-    "Mail logs",
+    "Mail logs from the gateway",
     "Printer logs"
    ],
    "answer": 1,
@@ -3017,7 +3017,7 @@
    "q": "Which control protects a privileged workstation from commodity malware?",
    "choices": [
     "General office image",
-    "Shared login",
+    "Shared login for the team",
     "Disabled patching",
     "A dedicated hardened PAW"
    ],
@@ -3061,7 +3061,7 @@
    "id": "d4q-0044",
    "q": "Which test exercises the incident response plan without touching production?",
    "choices": [
-    "Load test",
+    "Load test on production",
     "Failover drill",
     "Tabletop exercise",
     "Penetration test"
@@ -3153,7 +3153,7 @@
    "choices": [
     "Passive network monitoring",
     "A longer password",
-    "Disk quotas",
+    "Disk quotas on the file share",
     "Log rotation"
    ],
    "answer": 0,
@@ -3198,7 +3198,7 @@
    "choices": [
     "MTTR",
     "MTBF",
-    "RTO",
+    "RTO of the service",
     "Dwell time"
    ],
    "answer": 3,
@@ -3226,7 +3226,7 @@
    "id": "d4q-0055",
    "q": "Which statement about honeytokens is correct?",
    "choices": [
-    "They encrypt data",
+    "They encrypt data on the whole disk volume",
     "Any use of them is suspicious by design",
     "They block attacks",
     "They replace firewalls"
@@ -3332,7 +3332,7 @@
    "q": "Which containment step limits spread while preserving evidence?",
    "choices": [
     "Network isolation",
-    "Rebooting",
+    "Rebooting the host",
     "Reimaging",
     "Deleting logs"
    ],
@@ -3469,7 +3469,7 @@
     "Screen locks",
     "Audit policy on directory changes",
     "Password expiry",
-    "Disk quotas"
+    "Disk quotas configured on the file share"
    ],
    "answer": 1,
    "explanation": "Adding an account to an admin group is a common persistence step, so the event needs its own alert.",
@@ -3586,7 +3586,7 @@
    "id": "d4q-0079",
    "q": "Which control blocks authentication attempts from an unexpected country for privileged accounts?",
    "choices": [
-    "Static DNS",
+    "Static DNS on the client host",
     "Conditional access policy",
     "Longer password",
     "Security question"
@@ -3601,7 +3601,7 @@
    "id": "d4q-0080",
    "q": "Which practice protects a break-glass account?",
    "choices": [
-    "No MFA",
+    "No MFA on the emergency break-glass account",
     "Public calendar",
     "Vaulted credentials with alerting on use",
     "Shared password"
@@ -3662,7 +3662,7 @@
    "q": "Which vulnerability management practice prioritises internet-facing critical flaws?",
    "choices": [
     "Random sampling",
-    "Ticket age",
+    "Ticket age in the triage queue",
     "Risk-based prioritisation",
     "Alphabetical order"
    ],
@@ -3813,7 +3813,7 @@
    "choices": [
     "Version control with testing",
     "Editing in production",
-    "No documentation",
+    "No documentation of the playbook",
     "Shared admin login"
    ],
    "answer": 0,
@@ -3842,7 +3842,7 @@
    "q": "Which data source best shows what a user did inside a SaaS application?",
    "choices": [
     "Printer logs",
-    "DNS logs",
+    "DNS logs for the tenant",
     "Application audit logs",
     "Firewall logs"
    ],
@@ -4054,7 +4054,7 @@
     "Measured boot with a TPM",
     "Longer password",
     "Larger disk",
-    "Second NIC"
+    "Second network card on the host"
    ],
    "answer": 0,
    "explanation": "Measured boot detects tampering with boot components before the operating system loads.",
@@ -4141,7 +4141,7 @@
    "id": "d4q-0116",
    "q": "Which practice limits risk from a jailbroken or rooted phone?",
    "choices": [
-    "Ignore the state",
+    "Ignore the rooted device state",
     "Disable encryption",
     "Block non-compliant devices",
     "Allow them with a warning"

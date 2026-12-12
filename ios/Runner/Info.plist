@@ -5,7 +5,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>This identifier is used to show ads that are more relevant to you. You can decline and still use the whole app.</string>
+	<string>This identifier is used to show you more relevant ads and to measure how they perform. You can decline and still use every part of the app.</string>
 	<key>GADApplicationIdentifier</key>
 	<string>$(ADMOB_APP_ID)</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>

@@ -1070,7 +1070,7 @@
    "id": "d1q-0004",
    "q": "After a ransomware outbreak, the team restores servers from last night's verified backups. Which control type best describes the restore?",
    "choices": [
-    "Deterrent",
+    "Deterrent control",
     "Corrective",
     "Detective",
     "Directive"
@@ -1116,7 +1116,7 @@
    "q": "A bank splits its internal network so the payment application can reach only the database tier and nothing else. Which Zero Trust practice is this?",
    "choices": [
     "Microsegmentation",
-    "Federation",
+    "Federation service",
     "Key escrow",
     "Data masking"
    ],
@@ -1146,7 +1146,7 @@
    "q": "Which control is detective?",
    "choices": [
     "A backup generator",
-    "A door lock",
+    "A door lock on the server room entrance door",
     "A motion sensor that triggers an alert",
     "A warning banner"
    ],
@@ -1176,7 +1176,7 @@
    "q": "An organisation wants evidence that a former employee's access was removed the same day they left. Which artifact best provides that evidence?",
    "choices": [
     "The identity provider's deprovisioning log",
-    "The network diagram",
+    "The network diagram of the whole corporate estate",
     "The business continuity plan",
     "The employee handbook"
    ],
@@ -1280,7 +1280,7 @@
    "id": "d1q-0018",
    "q": "A developer wants to push their own change straight to production. Which control should prevent this?",
    "choices": [
-    "Data loss prevention",
+    "Data loss prevention rules on outbound email",
     "Full disk encryption",
     "Network address translation",
     "Separation of duties and peer review"
@@ -1448,7 +1448,7 @@
     "To let the user recover the password",
     "To make the hash shorter",
     "To stop precomputed rainbow tables from working",
-    "To encrypt the password"
+    "To encrypt the stored password inside the database"
    ],
    "answer": 2,
    "explanation": "A per-user salt makes identical passwords hash differently, so an attacker cannot reuse a precomputed table. Salting does not encrypt and does not allow recovery.",
@@ -1596,7 +1596,7 @@
    "q": "Which mechanism lets a client check whether a certificate was revoked without downloading the whole list?",
    "choices": [
     "OCSP",
-    "CSR",
+    "CSR request file",
     "SAN",
     "CRL"
    ],
@@ -1658,7 +1658,7 @@
     "Steganography",
     "Tokenization",
     "Obfuscation",
-    "Hashing"
+    "Hashing of the payload"
    ],
    "answer": 0,
    "explanation": "Steganography conceals the existence of a message inside another carrier file. Obfuscation makes code hard to read but does not hide that it exists.",
@@ -1792,7 +1792,7 @@
    "choices": [
     "Updating a help-desk knowledge article",
     "Opening an inbound port to the internet",
-    "Renaming a report",
+    "Renaming a report inside the reporting portal",
     "Changing a user's display name"
    ],
    "answer": 1,
@@ -1913,7 +1913,7 @@
     "Malware attachments",
     "Payment card numbers",
     "Encrypted archives",
-    "Phishing links"
+    "Phishing links in email"
    ],
    "answer": 1,
    "explanation": "The Luhn check validates card-number structure, so the rule targets PANs leaving the organisation. It does not inspect executables or URLs.",
@@ -1972,7 +1972,7 @@
    "choices": [
     "Segmentation and least privilege",
     "Data minimisation and retention limits",
-    "Encryption and hashing",
+    "Encryption and hashing of the data at rest",
     "Federation and single sign-on"
    ],
    "answer": 1,
@@ -2045,7 +2045,7 @@
    "id": "d1q-0069",
    "q": "Which fire suppression system is appropriate for a server room?",
    "choices": [
-    "Water mist",
+    "Water mist from the overhead sprinkler system",
     "Wet pipe sprinklers",
     "Clean agent gas that leaves no residue",
     "Dry chemical powder"
@@ -2077,7 +2077,7 @@
    "choices": [
     "Detection that the case was opened",
     "Prevention of theft",
-    "Cooling efficiency",
+    "Cooling efficiency of the server racks",
     "Encryption of the drives"
    ],
    "answer": 0,
@@ -2180,7 +2180,7 @@
    "id": "d1q-0078",
    "q": "What does envelope encryption use a key encryption key for?",
    "choices": [
-    "Hashing passwords",
+    "Hashing passwords with a per-user salt",
     "Signing certificates",
     "Encrypting the data directly",
     "Protecting the per-object data keys"
@@ -2345,7 +2345,7 @@
    "id": "d1q-0089",
    "q": "What is data remanence?",
    "choices": [
-    "Data in transit",
+    "Data in transit between the two office sites",
     "Data in a cache only",
     "Data left behind after deletion attempts",
     "Data copied to a backup"
@@ -2361,7 +2361,7 @@
    "q": "Logs are written to WORM storage. What does this protect against?",
    "choices": [
     "Slow query performance",
-    "Log rotation",
+    "Log rotation on the affected host machine itself",
     "Log volume growth",
     "An attacker deleting or altering evidence"
    ],
@@ -2498,7 +2498,7 @@
     "A file replaced with a trojaned version",
     "A phishing email",
     "A password guessing attempt",
-    "A network scan"
+    "A network scan of the internal subnet range"
    ],
    "answer": 0,
    "explanation": "The stored hash no longer matches when the file changes, so tampering is exposed. Phishing and scans happen outside the file contents.",
@@ -2585,7 +2585,7 @@
    "id": "d1q-0105",
    "q": "Which statement about directive controls is correct?",
    "choices": [
-    "They detect intrusions",
+    "They detect intrusions only after the fact",
     "They enforce rules technically",
     "They tell people how they must behave",
     "They repair damage after an incident"
@@ -2708,7 +2708,7 @@
     "Disable logging to reduce noise",
     "Attach a broad admin policy and monitor",
     "Grant only the specific actions the workload uses",
-    "Use the root account"
+    "Use the root account for all of the initial setup work"
    ],
    "answer": 2,
    "explanation": "Scoped permissions cap the damage a stolen credential can cause, which is least privilege applied to cloud identity.",
@@ -2812,7 +2812,7 @@
    "choices": [
     "A file extension change",
     "A checksum or hash comparison",
-    "Compression",
+    "Compression of the log file on disk",
     "Encryption at rest only"
    ],
    "answer": 1,
@@ -2856,7 +2856,7 @@
    "q": "Which certificate field binds a name to a key?",
    "choices": [
     "Subject and subject alternative names",
-    "Serial number",
+    "Serial number printed on the certificate",
     "Signature algorithm",
     "Key usage only"
    ],
@@ -2885,7 +2885,7 @@
    "id": "d1q-0125",
    "q": "What does an intermediate CA protect?",
    "choices": [
-    "Session keys",
+    "Session keys for the tunnel",
     "Backup media",
     "The root CA's private key",
     "User passwords"
@@ -2901,7 +2901,7 @@
    "q": "Which control is a technical preventive measure against data theft by an insider?",
    "choices": [
     "A policy document",
-    "A warning banner",
+    "A warning banner on the page",
     "A security poster",
     "Data loss prevention"
    ],
@@ -2930,7 +2930,7 @@
    "id": "d1q-0128",
    "q": "Why is a long random key better than a long passphrase for bulk encryption?",
    "choices": [
-    "It needs no rotation",
+    "It needs no rotation at all in practice",
     "It carries more entropy per character",
     "It is easier to remember",
     "It compresses better"
@@ -2960,7 +2960,7 @@
    "id": "d1q-0130",
    "q": "Which control prevents a deleted file from being recovered from a sold laptop?",
    "choices": [
-    "Deleting the file",
+    "Deleting the file from the disk and its cache",
     "Emptying the recycle bin",
     "Renaming the file",
     "Full disk encryption with the key destroyed"
@@ -3037,7 +3037,7 @@
    "choices": [
     "A security requirements specification",
     "A network diagram",
-    "A backup log",
+    "A backup log showing the last completed run",
     "A licence agreement"
    ],
    "answer": 0,
@@ -3068,7 +3068,7 @@
     "An HTTPS download only",
     "A checksum published on the same page",
     "A vendor signature verified against a pinned key",
-    "A file name match"
+    "A file name match against the vendor download page"
    ],
    "answer": 2,
    "explanation": "A signature verified with a trusted key proves origin and integrity, while a checksum on the same compromised page proves nothing.",
@@ -3140,7 +3140,7 @@
    "id": "d1q-0142",
    "q": "What is the main risk of a shared administrator account?",
    "choices": [
-    "It is harder to type",
+    "It is harder to type correctly every time",
     "It needs a longer password",
     "It expires too often",
     "Actions cannot be attributed to a person"
@@ -3156,7 +3156,7 @@
    "q": "Which control is both preventive and detective?",
    "choices": [
     "A badge reader that logs every attempt",
-    "A warning sign",
+    "A warning sign mounted beside the main door",
     "A backup generator",
     "A fire extinguisher"
    ],
@@ -3173,7 +3173,7 @@
     "Posting a warning banner",
     "Rebuilding it from a known good image",
     "Adding a firewall rule",
-    "Writing a new policy"
+    "Writing a new policy document for staff"
    ],
    "answer": 1,
    "explanation": "Rebuilding removes the intruder and restores a trusted state, which is corrective. The other actions are preventive or directive.",
@@ -3201,7 +3201,7 @@
    "q": "Which cryptographic property prevents an attacker from swapping one signed document for another?",
    "choices": [
     "Compression of the file",
-    "The file extension",
+    "The file extension shown on the downloaded file",
     "The storage location",
     "Uniqueness of the hash and signature over it"
    ],
@@ -3217,7 +3217,7 @@
    "choices": [
     "It defeats the purpose of encryption",
     "It speeds up decryption safely",
-    "It is required by TLS",
+    "It is required by TLS by design in browsers",
     "It improves integrity"
    ],
    "answer": 0,
@@ -3278,7 +3278,7 @@
     "Ensure a message is fresh and not replayed",
     "Increase key length",
     "Compress the message",
-    "Store the password"
+    "Store the password in a plain text file on disk"
    ],
    "answer": 0,
    "explanation": "A value used once per exchange makes replays detectable, which is why nonce reuse weakens stream ciphers.",
@@ -3290,7 +3290,7 @@
    "id": "d1q-0152",
    "q": "Which control limits the impact of a lost corporate laptop?",
    "choices": [
-    "A cable lock only",
+    "A cable lock only, with no disk encryption",
     "Full disk encryption plus remote wipe",
     "A screen lock only",
     "A BIOS password only"
@@ -3305,7 +3305,7 @@
    "id": "d1q-0153",
    "q": "Which governance artifact assigns accountability for a control?",
    "choices": [
-    "A backup log",
+    "A backup log from last night",
     "A vendor brochure",
     "A control ownership record",
     "A network diagram"
@@ -3382,7 +3382,7 @@
    "choices": [
     "It works on any site that asks for a password",
     "It stores passwords in plaintext",
-    "It requires SMS",
+    "It requires an SMS code on every single login attempt",
     "It is bound to the origin and resists phishing"
    ],
    "answer": 3,
@@ -3396,7 +3396,7 @@
    "q": "Which step comes first when decommissioning a server that held regulated data?",
    "choices": [
     "Sanitise or destroy the storage per policy",
-    "Delete the DNS record",
+    "Delete the DNS record for the host from the zone",
     "Remove it from monitoring",
     "Cancel the support contract"
    ],
@@ -3413,7 +3413,7 @@
     "That patches are applied",
     "That current access still matches business need",
     "That passwords are long enough",
-    "That backups ran"
+    "That the nightly backups ran successfully overnight"
    ],
    "answer": 1,
    "explanation": "Reviews catch accumulated permissions and orphaned accounts, which is a core control against excessive access.",
@@ -3516,7 +3516,7 @@
    "q": "Which statement about data classification labels is correct?",
    "choices": [
     "They must drive handling rules to be meaningful",
-    "They are decorative",
+    "They are decorative labels applied to the data only",
     "They replace encryption",
     "They apply only to paper"
    ],
@@ -3530,7 +3530,7 @@
    "id": "d1q-0168",
    "q": "Which cryptographic approach lets two parties agree a key over an untrusted channel?",
    "choices": [
-    "Compressing the key",
+    "Compressing the key material before use",
     "Diffie-Hellman key agreement",
     "Sharing the key by email",
     "Hashing the password"
@@ -3606,7 +3606,7 @@
    "q": "Which control reduces the risk of a malicious insider exfiltrating data over email?",
    "choices": [
     "A new firewall vendor",
-    "A larger mailbox",
+    "A larger mailbox for the whole support team",
     "DLP rules on outbound mail with alerting",
     "A longer password"
    ],
@@ -3637,7 +3637,7 @@
    "choices": [
     "Identify",
     "Protect",
-    "Detect",
+    "Detect function",
     "Respond"
    ],
    "answer": 0,
@@ -3698,7 +3698,7 @@
     "Offline root in an HSM",
     "Shared password",
     "Public storage",
-    "Email backup"
+    "Email backup of the key"
    ],
    "answer": 0,
    "explanation": "An offline root in hardware limits exposure and is brought online only to sign intermediates.",
@@ -3710,7 +3710,7 @@
    "id": "d1q-0180",
    "q": "Which technique limits what a stolen document reveals if shared onward?",
    "choices": [
-    "Hashing",
+    "Hashing the document",
     "Watermarking",
     "Compression",
     "Caching"
@@ -3758,7 +3758,7 @@
     "Endpoint DLP",
     "Network DLP",
     "Email DLP",
-    "Web DLP"
+    "Web DLP gateway"
    ],
    "answer": 0,
    "explanation": "Only an agent on the device can see local copies to removable media.",
@@ -3770,7 +3770,7 @@
    "id": "d1q-0184",
    "q": "Which control prevents a screen from being read by a nearby observer?",
    "choices": [
-    "Firewall",
+    "Firewall appliance",
     "Privacy filter",
     "Screen lock",
     "Antivirus"
@@ -3785,7 +3785,7 @@
    "id": "d1q-0185",
    "q": "Which control detects an unauthorised person in a secure room after hours?",
    "choices": [
-    "UPS",
+    "UPS battery unit",
     "Firewall",
     "Motion sensor",
     "Cable lock"
@@ -3802,7 +3802,7 @@
    "choices": [
     "Longer password",
     "Second firewall",
-    "Disk quotas",
+    "Disk quotas configured on the file share",
     "Temperature monitoring with alerts"
    ],
    "answer": 3,
@@ -3830,7 +3830,7 @@
    "id": "d1q-0188",
    "q": "Which practice ensures media destruction is verifiable?",
    "choices": [
-    "No record",
+    "No record of the disposal at all",
     "Certificate of destruction",
     "Verbal confirmation",
     "Photo of the bin"
@@ -3860,7 +3860,7 @@
    "id": "d1q-0190",
    "q": "Which practice protects an API from replay of captured requests?",
    "choices": [
-    "Longer URLs",
+    "Longer URLs for every API call",
     "More headers",
     "Compression",
     "Nonce and timestamp checks"
@@ -3890,7 +3890,7 @@
    "id": "d1q-0192",
    "q": "Which practice reduces risk from a compromised key management service account?",
    "choices": [
-    "No audit",
+    "No audit trail of who used the key",
     "Separate key admin from key user",
     "One admin for all",
     "Shared keys"
@@ -3921,7 +3921,7 @@
    "q": "Which statement about emergency changes is correct?",
    "choices": [
     "They need no approval",
-    "They skip testing",
+    "They skip testing before the release",
     "They skip documentation",
     "They need retrospective review"
    ],
@@ -3937,7 +3937,7 @@
    "choices": [
     "Test the rollback",
     "Write it once",
-    "Skip backups",
+    "Skip backups and hope",
     "Assume success"
    ],
    "answer": 0,
@@ -3950,7 +3950,7 @@
    "id": "d1q-0196",
    "q": "Which metric shows how often changes cause incidents?",
    "choices": [
-    "Seat count",
+    "Seat count in the office",
     "Change failure rate",
     "Deployment count",
     "Ticket age"
@@ -3966,7 +3966,7 @@
    "q": "Which practice reduces risk when many teams share one cloud account?",
    "choices": [
     "Shared keys",
-    "No tagging",
+    "No tagging of any cloud resource at all",
     "Separate accounts per environment",
     "One admin role"
    ],
@@ -3980,7 +3980,7 @@
    "id": "d1q-0198",
    "q": "Which control proves that a build matches its source code?",
    "choices": [
-    "Manual upload",
+    "Manual upload by a developer",
     "Email approval",
     "Larger runners",
     "Reproducible builds"
@@ -3996,7 +3996,7 @@
    "q": "Which statement about compensating controls and audits is correct?",
    "choices": [
     "They must be documented and reviewed",
-    "They are informal",
+    "They are informal and never documented",
     "They are permanent",
     "They need no owner"
    ],
@@ -4013,7 +4013,7 @@
     "Trust all vendors",
     "Stage and verify updates",
     "Auto-apply everything",
-    "Disable signing"
+    "Disable signing on the build"
    ],
    "answer": 1,
    "explanation": "Staged rollout and signature checks catch a compromised update before it reaches the whole estate.",
@@ -4025,7 +4025,7 @@
    "id": "d1q-0201",
    "q": "Which statement about least functionality is correct?",
    "choices": [
-    "Run as root",
+    "Run as root on the production host itself",
     "Open all ports",
     "Disable unused features and services",
     "Enable everything"
@@ -4042,7 +4042,7 @@
    "choices": [
     "Describe it in prose",
     "Mention it in training",
-    "Add it to a slide",
+    "Add it to a slide deck for the board",
     "Define a metric and target"
    ],
    "answer": 3,
@@ -4057,7 +4057,7 @@
    "choices": [
     "The customer owns key policy decisions",
     "AWS decides who may use keys",
-    "Keys are public",
+    "Keys are public by default in the cloud",
     "Keys need no rotation"
    ],
    "answer": 0,
@@ -4070,7 +4070,7 @@
    "id": "d1q-0204",
    "q": "Which practice prevents a certificate from being used after an employee leaves?",
    "choices": [
-    "Ignore it",
+    "Ignore it until the next audit",
     "Revoke and reissue",
     "Wait for expiry",
     "Share the key"
@@ -4085,7 +4085,7 @@
    "id": "d1q-0205",
    "q": "Which statement about a hash-only integrity check is correct?",
    "choices": [
-    "It encrypts data",
+    "It encrypts all data on the volume at rest",
     "It replaces signatures",
     "It detects change but not who changed it",
     "It proves authorship"
@@ -4100,7 +4100,7 @@
    "id": "d1q-0206",
    "q": "Which practice protects sensitive data in a test environment?",
    "choices": [
-    "Copy production",
+    "Copy production data into the test environment",
     "Share credentials",
     "Disable logging",
     "Use synthetic or masked data"
@@ -4145,7 +4145,7 @@
    "id": "d1q-0209",
    "q": "Which practice limits exposure from a shared printer holding documents?",
    "choices": [
-    "Shared PIN",
+    "Shared PIN for the office printer queue",
     "No retention",
     "Pull printing with badge release",
     "Open trays"
@@ -4176,7 +4176,7 @@
    "q": "Which practice reduces risk from an orphaned cloud resource?",
    "choices": [
     "Periodic inventory reconciliation",
-    "Assume tagging",
+    "Assume tagging is correct everywhere",
     "Ignore billing",
     "Disable monitoring"
    ],
@@ -4205,7 +4205,7 @@
    "id": "d1q-0213",
    "q": "Which practice ensures a cryptographic migration is possible?",
    "choices": [
-    "Wait for a breach",
+    "Wait for a breach to happen first",
     "Ignore dependencies",
     "Inventory where crypto is used",
     "Assume it is documented"
@@ -4220,7 +4220,7 @@
    "id": "d1q-0214",
    "q": "Which statement about key escrow risk is correct?",
    "choices": [
-    "It removes all risk",
+    "It removes all risk from the estate",
     "It is required for TLS",
     "It eliminates rotation",
     "It concentrates decryption power"
@@ -4237,7 +4237,7 @@
    "choices": [
     "Backward-compatible schema steps",
     "One big migration",
-    "No backups",
+    "No backups of the database at all",
     "Drop columns first"
    ],
    "answer": 0,
@@ -4253,7 +4253,7 @@
     "It replaces policy",
     "It tracks scope, owner and expiry",
     "It is optional",
-    "It hides risk"
+    "It hides risk from the board entirely"
    ],
    "answer": 1,
    "explanation": "The register makes accepted risk visible so it can be reviewed and closed.",
@@ -4265,7 +4265,7 @@
    "id": "d1q-0217",
    "q": "Which practice limits damage from a compromised administrator laptop?",
    "choices": [
-    "Shared accounts",
+    "Shared accounts for all administrators",
     "Disabled patching",
     "No admin credentials on endpoints",
     "Daily admin use"
@@ -4297,7 +4297,7 @@
    "choices": [
     "Hardware-backed, offline approval",
     "Stored in CI variables",
-    "Emailed to devs",
+    "Emailed to developers in plain text",
     "In the repository"
    ],
    "answer": 0,
@@ -4326,7 +4326,7 @@
    "q": "Which practice reduces risk from a public code repository leak?",
    "choices": [
     "Private forks",
-    "No scanning",
+    "No scanning of the image before deploy",
     "Secret scanning with push protection",
     "Annual review"
    ],
@@ -4341,7 +4341,7 @@
    "q": "Which statement about a compensating control in the cloud is correct?",
    "choices": [
     "It is assumed effective",
-    "It needs no owner",
+    "It needs no owner once it has been deployed",
     "It is temporary by accident",
     "It must be tested like any other control"
    ],
@@ -4357,7 +4357,7 @@
    "choices": [
     "Define measurable requirements",
     "Write vague goals",
-    "Avoid ownership",
+    "Avoid ownership decisions for now",
     "Publish only once"
    ],
    "answer": 0,
@@ -4372,7 +4372,7 @@
    "choices": [
     "Backups need no inventory",
     "Backups must honour deletion obligations",
-    "Backups are exempt",
+    "Backups are exempt from all deletion duties",
     "Backups never expire"
    ],
    "answer": 1,
@@ -4386,7 +4386,7 @@
    "q": "Which practice gives an auditor confidence in a sampled control?",
    "choices": [
     "A verbal description",
-    "A design document",
+    "A design document supplied by the vendor",
     "Consistent evidence across the period",
     "One example at year end"
    ],
@@ -4401,7 +4401,7 @@
    "q": "Which statement about encryption of backups and key availability is correct?",
    "choices": [
     "Keys can stay on site",
-    "Keys are optional",
+    "Keys are optional in the design document",
     "Keys can be regenerated",
     "Recovery needs the key after site loss"
    ],
@@ -4417,7 +4417,7 @@
    "choices": [
     "Firmware in the patch cycle",
     "Ignore firmware",
-    "Patch OS only",
+    "Patch the OS only and then stop",
     "Disable updates"
    ],
    "answer": 0,
@@ -4433,7 +4433,7 @@
     "Most expensive is best",
     "It should be weighed against the risk reduced",
     "Cost is irrelevant",
-    "Cheapest is best"
+    "Cheapest is always the best choice for every control"
    ],
    "answer": 1,
    "explanation": "Control selection balances risk reduction against cost, which is the core of risk treatment.",
@@ -4446,7 +4446,7 @@
    "q": "Which practice keeps a third-party integration from bypassing controls?",
    "choices": [
     "Disable logging",
-    "Use root",
+    "Use root for every administrative task here",
     "Route it through the same policy checks",
     "Exempt it"
    ],
