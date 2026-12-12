@@ -4455,6 +4455,621 @@
    "source": "SY0-801 objective 1.1 (governance)",
    "sh": "ok",
    "dom": "d1"
+  },
+  {
+   "id": "d1q-0230",
+   "q": "Which type of encryption uses the same key to encrypt and decrypt?",
+   "choices": [
+    "Asymmetric encryption",
+    "Hashing",
+    "Digital signing",
+    "Symmetric encryption"
+   ],
+   "answer": 3,
+   "explanation": "Symmetric algorithms such as AES are fast and suited to bulk data, but the shared key must be exchanged and protected securely.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0231",
+   "q": "Which algorithm is the current standard symmetric cipher for protecting data, with key sizes of 128, 192, and 256 bits?",
+   "choices": [
+    "AES",
+    "DES",
+    "RC4",
+    "MD5"
+   ],
+   "answer": 0,
+   "explanation": "AES replaced DES, which has a small key and is no longer secure. RC4 is a stream cipher with known weaknesses.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0232",
+   "q": "Which type of encryption uses a public key and a private key?",
+   "choices": [
+    "Obfuscation",
+    "Asymmetric encryption",
+    "Symmetric encryption",
+    "Hashing"
+   ],
+   "answer": 1,
+   "explanation": "Asymmetric cryptography lets anyone encrypt with a public key while only the private key holder can decrypt, which solves key distribution.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0233",
+   "q": "Which key does a sender use to create a digital signature?",
+   "choices": [
+    "The recipient's private key",
+    "A shared session key",
+    "The sender's private key",
+    "The recipient's public key"
+   ],
+   "answer": 2,
+   "explanation": "Only the signer holds the private key, and anyone can verify the signature with the matching public key, which proves origin and integrity.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0234",
+   "q": "Which key does a sender use to encrypt a message so only the recipient can read it?",
+   "choices": [
+    "The sender's private key",
+    "The sender's public key",
+    "The recipient's private key",
+    "The recipient's public key"
+   ],
+   "answer": 3,
+   "explanation": "Encrypting with the recipient's public key means only their private key can decrypt, which provides confidentiality.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0235",
+   "q": "Which property does a digital signature provide in addition to integrity?",
+   "choices": [
+    "Non-repudiation",
+    "Availability",
+    "Obfuscation",
+    "Compression"
+   ],
+   "answer": 0,
+   "explanation": "Because only the signer's private key can produce the signature, the signer cannot easily deny having signed.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0236",
+   "q": "Which function produces a fixed length output and cannot practically be reversed?",
+   "choices": [
+    "Key exchange",
+    "Hash function",
+    "Block cipher",
+    "Stream cipher"
+   ],
+   "answer": 1,
+   "explanation": "Hashes verify integrity because any change in input changes the output. They are one way, so they do not encrypt.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0237",
+   "q": "Which hash algorithm is considered broken for security use because of practical collisions?",
+   "choices": [
+    "SHA-3",
+    "BLAKE2",
+    "MD5",
+    "SHA-256"
+   ],
+   "answer": 2,
+   "explanation": "MD5 and SHA-1 have collision attacks. SHA-256 and SHA-3 are current choices for integrity.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0238",
+   "q": "What is a hash collision?",
+   "choices": [
+    "One input producing two hashes",
+    "A hash that is reversed",
+    "A hash that is encrypted",
+    "Two different inputs producing the same hash"
+   ],
+   "answer": 3,
+   "explanation": "Collisions weaken hash based integrity and signatures, since an attacker may substitute altered content with the same hash.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0239",
+   "q": "Which technique adds a unique random value to a password before hashing to stop rainbow tables?",
+   "choices": [
+    "Salting",
+    "Key stretching",
+    "Tokenizing",
+    "Steganography"
+   ],
+   "answer": 0,
+   "explanation": "Unique salts mean identical passwords produce different hashes and precomputed tables are useless against them.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0240",
+   "q": "Which technique makes password cracking slower by repeating hashing many times?",
+   "choices": [
+    "Obfuscation",
+    "Key stretching",
+    "Salting only",
+    "Data masking"
+   ],
+   "answer": 1,
+   "explanation": "Algorithms such as PBKDF2, bcrypt, and Argon2 add work per guess, which slows offline attacks.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0241",
+   "q": "Which key exchange method lets two parties build a shared secret over an insecure channel?",
+   "choices": [
+    "SHA-256",
+    "HMAC",
+    "Diffie-Hellman",
+    "AES-CBC"
+   ],
+   "answer": 2,
+   "explanation": "Diffie Hellman derives a shared key without sending it. Ephemeral versions give forward secrecy.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0242",
+   "q": "Which property means that compromise of a long term key does not expose past session traffic?",
+   "choices": [
+    "Key escrow",
+    "Key stretching",
+    "Non-repudiation",
+    "Perfect forward secrecy"
+   ],
+   "answer": 3,
+   "explanation": "With ephemeral keys per session, an attacker who later steals the server key cannot decrypt recorded traffic.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0243",
+   "q": "Which cipher mode turns a block cipher into a stream and provides authenticated encryption?",
+   "choices": [
+    "AES-GCM",
+    "AES-ECB",
+    "DES-CBC",
+    "RC4"
+   ],
+   "answer": 0,
+   "explanation": "GCM provides confidentiality and integrity, and is widely used in TLS. ECB reveals patterns in plaintext and should be avoided.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0244",
+   "q": "Which block cipher mode is a poor choice because identical plaintext blocks produce identical ciphertext?",
+   "choices": [
+    "CTR with unique nonce",
+    "ECB",
+    "GCM",
+    "CBC with random IV"
+   ],
+   "answer": 1,
+   "explanation": "ECB leaks patterns, which is why images remain visible after encryption in that mode.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0245",
+   "q": "Which algorithm family uses elliptic curves to provide strong security with smaller keys?",
+   "choices": [
+    "DES",
+    "MD5",
+    "ECC",
+    "RSA with 1024 bit keys"
+   ],
+   "answer": 2,
+   "explanation": "ECC offers comparable strength to RSA with much smaller keys, which suits mobile and constrained devices.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0246",
+   "q": "Which is the minimum RSA key length commonly recommended today?",
+   "choices": [
+    "512 bits",
+    "768 bits",
+    "1024 bits",
+    "2048 bits"
+   ],
+   "answer": 3,
+   "explanation": "2048 bits is the accepted minimum, with 3072 or more used for longer term protection. Smaller sizes are considered weak.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0247",
+   "q": "Which entity issues and signs digital certificates?",
+   "choices": [
+    "Certificate authority",
+    "Registration authority only",
+    "Key escrow agent",
+    "Domain registrar"
+   ],
+   "answer": 0,
+   "explanation": "A CA vouches for the binding between a public key and an identity by signing the certificate with its own private key.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0248",
+   "q": "Which entity verifies identity requests before a CA issues a certificate?",
+   "choices": [
+    "Key custodian",
+    "Registration authority",
+    "Certificate revocation list",
+    "OCSP responder"
+   ],
+   "answer": 1,
+   "explanation": "An RA performs the identity checks and forwards approved requests to the CA, which issues the certificate.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0249",
+   "q": "Which list states certificates that have been revoked before they expire?",
+   "choices": [
+    "Trust store",
+    "Key archive",
+    "Certificate revocation list",
+    "Subject alternative name list"
+   ],
+   "answer": 2,
+   "explanation": "A CRL is published by the CA and checked by clients. Entries include the serial number and reason for revocation.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0250",
+   "q": "Which protocol provides real time certificate status checking instead of downloading a full list?",
+   "choices": [
+    "SNMP",
+    "RADIUS",
+    "LDAP",
+    "OCSP"
+   ],
+   "answer": 3,
+   "explanation": "OCSP lets a client query the status of a single certificate. Stapling has the server include a signed response to improve privacy and speed.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0251",
+   "q": "Which certificate field lists additional hostnames that the certificate is valid for?",
+   "choices": [
+    "Subject alternative name",
+    "Serial number",
+    "Signature algorithm",
+    "Key usage"
+   ],
+   "answer": 0,
+   "explanation": "Modern browsers rely on SAN rather than the common name to match the hostname, so all valid names must be included there.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0252",
+   "q": "Which certificate type covers all subdomains of one domain using a single certificate?",
+   "choices": [
+    "Self signed certificate",
+    "Wildcard certificate",
+    "Extended validation certificate",
+    "Code signing certificate"
+   ],
+   "answer": 1,
+   "explanation": "A wildcard covers names such as any host under one domain. A stolen private key then affects every covered subdomain.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0253",
+   "q": "Which certificate is signed by its own private key rather than a CA?",
+   "choices": [
+    "Root certificate from a public CA",
+    "Intermediate certificate",
+    "Self-signed certificate",
+    "Wildcard certificate"
+   ],
+   "answer": 2,
+   "explanation": "Self signed certificates provide encryption but no third party trust, so they suit lab or internal use with explicit trust.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0254",
+   "q": "Which structure describes a root CA that is kept offline with intermediate CAs issuing certificates?",
+   "choices": [
+    "Web of trust",
+    "Flat trust model",
+    "Peer authentication",
+    "Hierarchical PKI"
+   ],
+   "answer": 3,
+   "explanation": "Keeping the root offline limits exposure of the most sensitive key, and an intermediate compromise can be revoked without replacing the root.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0255",
+   "q": "Which trust model relies on users signing each other's keys instead of a central authority?",
+   "choices": [
+    "Web of trust",
+    "Hierarchical PKI",
+    "Public CA model",
+    "Single sign on"
+   ],
+   "answer": 0,
+   "explanation": "PGP uses a web of trust, which is decentralized and relies on personal validation instead of central authorities.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0256",
+   "q": "Which technique pins a known certificate or key to a service to prevent fraudulent certificates?",
+   "choices": [
+    "Steganography",
+    "Certificate pinning",
+    "Key escrow",
+    "Salting"
+   ],
+   "answer": 1,
+   "explanation": "Pinning makes a client accept only expected keys, which blocks rogue CAs, though it makes rotation harder.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0257",
+   "q": "Which process allows a trusted third party to hold a copy of a key for recovery?",
+   "choices": [
+    "Key exchange",
+    "Key pinning",
+    "Key escrow",
+    "Key stretching"
+   ],
+   "answer": 2,
+   "explanation": "Escrow lets an organization recover data if a key is lost, but the escrowed copy must be tightly protected.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0258",
+   "q": "Which hardware or process generates unpredictable values needed for strong keys?",
+   "choices": [
+    "Hash table",
+    "Subnet mask",
+    "Load balancer",
+    "Random number generator"
+   ],
+   "answer": 3,
+   "explanation": "Weak randomness makes keys guessable, so cryptographic systems rely on high quality entropy sources.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0259",
+   "q": "Which protocol secures web traffic and replaced SSL?",
+   "choices": [
+    "TLS",
+    "IPsec AH",
+    "Telnet",
+    "SNMPv1"
+   ],
+   "answer": 0,
+   "explanation": "TLS authenticates servers and encrypts the session. SSL versions are deprecated, and TLS 1.2 or 1.3 should be used.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0260",
+   "q": "Which TLS version removed legacy algorithms and requires forward secrecy?",
+   "choices": [
+    "TLS 1.1",
+    "TLS 1.3",
+    "TLS 1.0",
+    "SSL 3.0"
+   ],
+   "answer": 1,
+   "explanation": "TLS 1.3 simplifies the handshake and removes weak options, and every key exchange provides forward secrecy.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0261",
+   "q": "Which protocol provides an encrypted remote command line replacing Telnet?",
+   "choices": [
+    "HTTP",
+    "TFTP",
+    "SSH",
+    "FTP"
+   ],
+   "answer": 2,
+   "explanation": "SSH encrypts credentials and sessions and supports key based authentication. Telnet sends everything in clear text.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0262",
+   "q": "Which protocol securely transfers files over SSH?",
+   "choices": [
+    "FTP",
+    "TFTP",
+    "SNMPv2",
+    "SFTP"
+   ],
+   "answer": 3,
+   "explanation": "SFTP runs over SSH on port 22. FTPS is a different method that adds TLS to FTP.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0263",
+   "q": "Which technology encrypts data on a laptop drive so that a stolen device does not expose files?",
+   "choices": [
+    "Full disk encryption",
+    "Port security",
+    "File integrity monitoring",
+    "DNS filtering"
+   ],
+   "answer": 0,
+   "explanation": "Full disk encryption protects data at rest and is most effective with pre boot authentication and TPM protected keys.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0264",
+   "q": "Which encryption state covers data moving across a network?",
+   "choices": [
+    "Data at archive",
+    "Data in transit",
+    "Data at rest",
+    "Data in use"
+   ],
+   "answer": 1,
+   "explanation": "Transit protection uses TLS, VPNs, or SSH. At rest uses disk or database encryption, and in use relies on technologies such as confidential computing.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0265",
+   "q": "Which technique hides a message inside another file such as an image?",
+   "choices": [
+    "Salting",
+    "Hashing",
+    "Steganography",
+    "Tokenization"
+   ],
+   "answer": 2,
+   "explanation": "Steganography conceals the existence of data rather than its meaning, so it is obscurity and not encryption.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0266",
+   "q": "Which type of encryption allows computing on data while it remains encrypted?",
+   "choices": [
+    "Symmetric encryption",
+    "Disk encryption",
+    "Hash chaining",
+    "Homomorphic encryption"
+   ],
+   "answer": 3,
+   "explanation": "Homomorphic schemes enable operations on ciphertext, but they are computationally heavy and used for special cases.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0267",
+   "q": "Which approach prepares for future computers that could break RSA and ECC?",
+   "choices": [
+    "Post-quantum cryptography",
+    "Longer MD5 hashes",
+    "Shorter RSA keys",
+    "Plain text storage"
+   ],
+   "answer": 0,
+   "explanation": "Quantum computers threaten public key algorithms, so new standards for quantum resistant algorithms are being adopted and planned for.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0268",
+   "q": "Which blockchain property makes recorded transactions difficult to alter later?",
+   "choices": [
+    "Single copy ledger",
+    "Immutability through chained hashes",
+    "Central administrator control",
+    "Plain text storage"
+   ],
+   "answer": 1,
+   "explanation": "Each block includes the previous block's hash, so changing history means recomputing every later block, and replicas make that impractical.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0269",
+   "q": "Which authentication code combines a hash with a secret key to verify integrity and authenticity?",
+   "choices": [
+    "CRC",
+    "Base64",
+    "HMAC",
+    "MD5 alone"
+   ],
+   "answer": 2,
+   "explanation": "HMAC proves a message came from someone with the shared key and was not changed, which is used for API requests and tokens.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0270",
+   "q": "Which encoding is commonly mistaken for encryption but offers no secrecy?",
+   "choices": [
+    "AES-256",
+    "RSA",
+    "ChaCha20",
+    "Base64"
+   ],
+   "answer": 3,
+   "explanation": "Base64 only transforms data into text characters and can be reversed by anyone, so it should never protect secrets.",
+   "source": "SY0-801 objective 1.4 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
   }
  ]
 }
