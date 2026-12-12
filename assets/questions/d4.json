@@ -4181,6 +4181,681 @@
    "source": "SY0-801 objective 4.1 (hardening)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0119",
+   "q": "Which tool collects logs from many sources and correlates events to raise alerts?",
+   "choices": [
+    "NAC",
+    "SIEM",
+    "DLP",
+    "WAF"
+   ],
+   "answer": 1,
+   "explanation": "A security information and event management platform aggregates and correlates log data so analysts can see patterns that single sources would not reveal.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0120",
+   "q": "Which platform automates repetitive response steps such as blocking an IP and opening a ticket from a playbook?",
+   "choices": [
+    "Proxy server",
+    "Honeypot",
+    "SOAR",
+    "SIEM only"
+   ],
+   "answer": 2,
+   "explanation": "SOAR orchestrates tools and automates playbooks, which reduces response time and analyst workload for routine alerts.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0121",
+   "q": "Which protocol is commonly used to forward device log messages to a central collector?",
+   "choices": [
+    "SMTP",
+    "LDAP",
+    "NTP",
+    "Syslog"
+   ],
+   "answer": 3,
+   "explanation": "Syslog is the standard way for network devices and servers to send log messages to a central server for storage and analysis.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0122",
+   "q": "Why must devices and the SIEM use synchronized time sources such as NTP?",
+   "choices": [
+    "So events from different systems can be correlated in the correct order",
+    "So passwords expire sooner",
+    "So firewalls can encrypt traffic",
+    "So backups run faster"
+   ],
+   "answer": 0,
+   "explanation": "Accurate, consistent timestamps are required to build a reliable timeline across systems during investigation and for legal evidence.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0123",
+   "q": "Which data source records network flow summaries such as source, destination, port, and byte count without payloads?",
+   "choices": [
+    "Registry hive",
+    "NetFlow",
+    "Packet capture",
+    "Application log"
+   ],
+   "answer": 1,
+   "explanation": "Flow records show who talked to whom and how much, which is useful for spotting exfiltration or scans without storing full packet content.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0124",
+   "q": "Which is a common cause of alert fatigue?",
+   "choices": [
+    "Strong encryption settings",
+    "Encrypted backups",
+    "Too many false positives from poorly tuned rules",
+    "Too few user accounts"
+   ],
+   "answer": 2,
+   "explanation": "Noisy detections bury real incidents. Tuning thresholds and suppressing known good activity reduces the load on analysts.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0125",
+   "q": "An alert fires on a legitimate admin task. What is this called?",
+   "choices": [
+    "False negative",
+    "True positive",
+    "True negative",
+    "False positive"
+   ],
+   "answer": 3,
+   "explanation": "A false positive is an alert on benign activity. It wastes time and, if frequent, trains people to ignore alerts.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0126",
+   "q": "An attack happens but no alert is raised. What is this called?",
+   "choices": [
+    "False negative",
+    "False positive",
+    "True positive",
+    "True negative"
+   ],
+   "answer": 0,
+   "explanation": "A false negative is a missed detection, which is more dangerous than a false positive because the attacker proceeds unnoticed.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0127",
+   "q": "Which agent software on endpoints records process, file, and network activity and can isolate a host?",
+   "choices": [
+    "SNMP",
+    "EDR",
+    "DNSSEC",
+    "RADIUS"
+   ],
+   "answer": 1,
+   "explanation": "Endpoint detection and response gives visibility into host behavior and lets responders contain a machine remotely.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0128",
+   "q": "Which technology extends EDR by correlating telemetry across endpoint, identity, email, and cloud?",
+   "choices": [
+    "TACACS+",
+    "SPF",
+    "XDR",
+    "NTP"
+   ],
+   "answer": 2,
+   "explanation": "Extended detection and response combines multiple telemetry sources to detect attacks that cross layers, with a unified investigation view.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0129",
+   "q": "Which control inspects outbound traffic and blocks sensitive data such as card numbers from leaving?",
+   "choices": [
+    "Network access control",
+    "Secure boot",
+    "Load balancer",
+    "Data loss prevention"
+   ],
+   "answer": 3,
+   "explanation": "DLP identifies and blocks or alerts on sensitive content in motion, at rest, and in use, based on patterns and classification labels.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0130",
+   "q": "Which item is a fake system designed to attract attackers so their techniques can be observed?",
+   "choices": [
+    "Honeypot",
+    "Jump server",
+    "Proxy",
+    "Bastion firewall"
+   ],
+   "answer": 0,
+   "explanation": "A honeypot looks valuable but has no real data. Any interaction is suspicious, and observed behavior helps defenders learn tactics.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0131",
+   "q": "Which file placed in a share would raise an alert if anyone opened it, to detect snooping?",
+   "choices": [
+    "Swap file",
+    "Honeyfile",
+    "Hash list",
+    "Backup copy"
+   ],
+   "answer": 1,
+   "explanation": "A honeyfile is bait with no legitimate use. Access suggests an intruder or malicious insider and triggers an alert.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0132",
+   "q": "Which tool identifies unusual behavior by comparing activity to a learned normal baseline?",
+   "choices": [
+    "Static IP filtering",
+    "MAC filtering",
+    "Behavior-based detection",
+    "Signature matching"
+   ],
+   "answer": 2,
+   "explanation": "Behavior or anomaly based detection can catch new attacks without signatures, though it needs a good baseline and generates false positives.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0133",
+   "q": "Which detection method matches traffic to patterns of known attacks?",
+   "choices": [
+    "Heuristic detection",
+    "Anomaly detection",
+    "Baseline detection",
+    "Signature-based detection"
+   ],
+   "answer": 3,
+   "explanation": "Signatures are fast and accurate for known threats but cannot spot new attacks that lack a matching pattern.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0134",
+   "q": "Which device sits inline and can drop malicious packets automatically?",
+   "choices": [
+    "Intrusion prevention system",
+    "Intrusion detection system on a tap",
+    "Network switch",
+    "Wireless access point"
+   ],
+   "answer": 0,
+   "explanation": "An IPS is placed inline and blocks traffic that matches rules. An IDS usually watches a copy of traffic and only alerts.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0135",
+   "q": "Which log would show failed and successful sign in attempts for a Windows server?",
+   "choices": [
+    "System update log",
+    "Security event log",
+    "Application log",
+    "Setup log"
+   ],
+   "answer": 1,
+   "explanation": "The Windows Security log records authentication events such as logons, failures, and privilege use, which is key to detecting brute force.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0136",
+   "q": "Which Windows event ID commonly indicates a failed logon?",
+   "choices": [
+    "4720",
+    "1102",
+    "4625",
+    "4624"
+   ],
+   "answer": 2,
+   "explanation": "Event 4625 is an account failed to log on. 4624 is a successful logon, 4720 is a created user account, and 1102 means the audit log was cleared.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0137",
+   "q": "A sudden clearing of the audit log on a server most likely suggests what?",
+   "choices": [
+    "Normal log rotation",
+    "A successful patch",
+    "A DNS cache flush",
+    "An attacker covering tracks"
+   ],
+   "answer": 3,
+   "explanation": "Clearing security logs removes evidence, so unexpected clears are a strong indicator of compromise and need immediate review.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0138",
+   "q": "Which vulnerability scanning mode logs in to hosts to check patch levels and settings?",
+   "choices": [
+    "Credentialed scan",
+    "Non-credentialed scan",
+    "Passive monitoring",
+    "Port knocking"
+   ],
+   "answer": 0,
+   "explanation": "A credentialed scan sees local configuration and software, giving more accurate results with fewer false positives than an outside only view.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0139",
+   "q": "Which score system rates vulnerability severity from zero to ten?",
+   "choices": [
+    "CPE",
+    "CVSS",
+    "CVE",
+    "CWE"
+   ],
+   "answer": 1,
+   "explanation": "The Common Vulnerability Scoring System rates severity. CVE identifies a specific flaw and CWE names a weakness category.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0140",
+   "q": "Which identifier uniquely names a publicly known vulnerability such as a specific bug in one product?",
+   "choices": [
+    "CVSS",
+    "STIX",
+    "CVE",
+    "CWE"
+   ],
+   "answer": 2,
+   "explanation": "A Common Vulnerabilities and Exposures ID gives one shared name to a flaw so tools and reports refer to the same issue.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0141",
+   "q": "Which list tracks vulnerabilities that attackers are known to be actively exploiting?",
+   "choices": [
+    "Software bill of materials",
+    "Asset inventory",
+    "Change log",
+    "Known exploited vulnerabilities catalog"
+   ],
+   "answer": 3,
+   "explanation": "A catalog of known exploited vulnerabilities helps prioritize patching beyond raw severity, because active exploitation raises real risk.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0142",
+   "q": "Which factor most increases remediation priority beyond CVSS score?",
+   "choices": [
+    "Active exploitation of an exposed, critical asset",
+    "The age of the vendor",
+    "The color of the server",
+    "The size of the patch file"
+   ],
+   "answer": 0,
+   "explanation": "Prioritization blends severity with exploitability, asset criticality, and exposure. A medium flaw being exploited on an internet facing system can outrank a high one that is unreachable.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0143",
+   "q": "Which strategy is used when a patch cannot be applied right away?",
+   "choices": [
+    "Removing monitoring",
+    "Compensating controls such as segmentation or a virtual patch",
+    "Ignoring the finding",
+    "Disabling logging"
+   ],
+   "answer": 1,
+   "explanation": "Compensating controls reduce exposure until a fix can be installed, and the exception should be documented with a review date.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0144",
+   "q": "Which process verifies that a patch fixed a vulnerability?",
+   "choices": [
+    "Archiving the ticket",
+    "Rotating the keys",
+    "Rescanning after remediation",
+    "Increasing the CVSS score"
+   ],
+   "answer": 2,
+   "explanation": "A follow up scan confirms the issue is gone. Without validation a finding can be marked closed while the system is still exposed.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0145",
+   "q": "Which inventory lists the components and libraries inside a piece of software?",
+   "choices": [
+    "Data flow diagram",
+    "Risk register",
+    "Service catalog",
+    "Software bill of materials"
+   ],
+   "answer": 3,
+   "explanation": "An SBOM lets teams quickly find which products contain a vulnerable library when a new flaw such as a widely used logging bug is disclosed.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0146",
+   "q": "Which activity is the first step of incident response in the common lifecycle?",
+   "choices": [
+    "Preparation",
+    "Eradication",
+    "Recovery",
+    "Lessons learned"
+   ],
+   "answer": 0,
+   "explanation": "Preparation builds the plan, team, tools, and training so that detection and response can begin properly when an incident happens.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0147",
+   "q": "In the incident lifecycle, which step stops the spread of an incident while preserving evidence?",
+   "choices": [
+    "Identification",
+    "Containment",
+    "Preparation",
+    "Lessons learned"
+   ],
+   "answer": 1,
+   "explanation": "Containment limits damage, for example by isolating a host, and should keep evidence intact for later analysis.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0148",
+   "q": "Which step removes malware and closes the weakness an attacker used?",
+   "choices": [
+    "Preparation",
+    "Detection",
+    "Eradication",
+    "Containment"
+   ],
+   "answer": 2,
+   "explanation": "Eradication cleans the environment of malicious artifacts and fixes the root cause, such as patching or removing a rogue account.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0149",
+   "q": "Which step returns systems to normal operation and monitors for reinfection?",
+   "choices": [
+    "Containment",
+    "Identification",
+    "Preparation",
+    "Recovery"
+   ],
+   "answer": 3,
+   "explanation": "Recovery restores services from clean sources, validates function, and watches for signs the attacker has returned.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0150",
+   "q": "Which review after an incident records what happened and what to improve?",
+   "choices": [
+    "Lessons learned",
+    "Preparation",
+    "Containment",
+    "Eradication"
+   ],
+   "answer": 0,
+   "explanation": "A lessons learned meeting turns the incident into improvements in controls, detection, and procedures, and ideally happens soon after.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0151",
+   "q": "In digital forensics, which item should be collected first because it disappears when power is lost?",
+   "choices": [
+    "Optical discs",
+    "Memory contents",
+    "Archived backups",
+    "Printed reports"
+   ],
+   "answer": 1,
+   "explanation": "The order of volatility says to collect the most volatile data first, such as RAM and running processes, then disk and then archives.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0152",
+   "q": "Which document tracks who handled evidence and when?",
+   "choices": [
+    "Change request",
+    "Risk register",
+    "Chain of custody",
+    "Service level agreement"
+   ],
+   "answer": 2,
+   "explanation": "Chain of custody shows evidence was controlled and unaltered, which is needed for it to be accepted in legal proceedings.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0153",
+   "q": "Which tool or method makes a bit for bit copy of a drive for analysis?",
+   "choices": [
+    "File sync",
+    "Defragmentation",
+    "Quick format",
+    "Forensic imaging"
+   ],
+   "answer": 3,
+   "explanation": "Forensic images capture everything, including deleted data, and analysts work on the copy so the original stays unchanged.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0154",
+   "q": "Which value is used to prove that a forensic copy matches the original?",
+   "choices": [
+    "Hash",
+    "Salt",
+    "Nonce",
+    "Certificate"
+   ],
+   "answer": 0,
+   "explanation": "Matching hash values show the copy is identical, which supports integrity of the evidence.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0155",
+   "q": "Which action best protects evidence when seizing a running laptop that may have encryption?",
+   "choices": [
+    "Run a disk cleanup",
+    "Capture memory and document state before powering off",
+    "Shut down immediately",
+    "Reinstall the OS"
+   ],
+   "answer": 1,
+   "explanation": "Powering off can lose keys and volatile data. Capturing live state first preserves what would otherwise be gone.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0156",
+   "q": "Which legal process requires an organization to preserve relevant data because of expected litigation?",
+   "choices": [
+    "Tokenization",
+    "Patch window",
+    "Legal hold",
+    "Data masking"
+   ],
+   "answer": 2,
+   "explanation": "A legal hold suspends normal deletion for potentially relevant data until the matter is resolved.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0157",
+   "q": "Which team color is responsible for defending systems and responding to attacks in an exercise?",
+   "choices": [
+    "Red team",
+    "White team",
+    "Purple team always",
+    "Blue team"
+   ],
+   "answer": 3,
+   "explanation": "The blue team defends and detects. Red simulates attackers, and white often sets rules and referees the exercise.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0158",
+   "q": "Which team color simulates adversary actions to test defenses?",
+   "choices": [
+    "Red team",
+    "Blue team",
+    "Yellow team",
+    "Green team"
+   ],
+   "answer": 0,
+   "explanation": "A red team emulates attackers to measure whether detection and response work, going beyond finding individual vulnerabilities.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0159",
+   "q": "Which framework describes adversary tactics and techniques observed in real attacks?",
+   "choices": [
+    "ISO 27002",
+    "MITRE ATT&CK",
+    "OWASP Top Ten",
+    "PCI DSS"
+   ],
+   "answer": 1,
+   "explanation": "ATT&CK is a knowledge base of attacker behavior organized by tactic. Teams map detections and tests to its techniques.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0160",
+   "q": "Which model breaks an intrusion into stages such as reconnaissance, weaponization, delivery, and exploitation?",
+   "choices": [
+    "STRIDE",
+    "DREAD",
+    "Cyber Kill Chain",
+    "Diamond Model only"
+   ],
+   "answer": 2,
+   "explanation": "The Kill Chain describes the stages of an attack so defenders can disrupt the chain at any step.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0161",
+   "q": "Which model of intrusion analysis relates adversary, capability, infrastructure, and victim?",
+   "choices": [
+    "Cyber Kill Chain",
+    "Bell-LaPadula",
+    "Clark-Wilson",
+    "Diamond Model"
+   ],
+   "answer": 3,
+   "explanation": "The Diamond Model structures analysis around four features and their relationships to help link activity to a campaign.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0162",
+   "q": "Which security practice reviews logs of past activity to find hidden threats without an alert?",
+   "choices": [
+    "Threat hunting",
+    "Patch management",
+    "Disaster recovery",
+    "Change control"
+   ],
+   "answer": 0,
+   "explanation": "Threat hunting is a proactive, hypothesis driven search for attackers who evaded automated detection.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0163",
+   "q": "Which source shares indicators such as malicious IPs and hashes among organizations in a standard format?",
+   "choices": [
+    "Asset tags",
+    "Threat intelligence feeds using STIX and TAXII",
+    "Employee handbook",
+    "Backup catalog"
+   ],
+   "answer": 1,
+   "explanation": "Indicator sharing standards let organizations exchange machine readable threat data and load it into SIEM and firewalls.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }
