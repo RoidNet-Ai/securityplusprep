@@ -476,11 +476,29 @@ class _ExplanationCard extends StatelessWidget {
             const SizedBox(height: 4),
             ExplanationText(question),
             const SizedBox(height: 10),
-            Chip(
-              avatar: const Icon(Icons.menu_book_outlined, size: 16),
-              label: Text(
-                '${context.tr('sourceLabel')}: ${question.source}',
-                style: Theme.of(context).textTheme.labelSmall,
+            // Long objective references wrap instead of clipping at the edge.
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              decoration: BoxDecoration(
+                border: Border.all(
+                    color: Theme.of(context).colorScheme.outlineVariant),
+                borderRadius: BorderRadius.circular(3),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.menu_book_outlined,
+                      size: 15,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      '${context.tr('sourceLabel')}: ${question.source}',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
