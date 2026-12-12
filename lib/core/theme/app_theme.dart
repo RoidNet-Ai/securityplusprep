@@ -138,7 +138,7 @@ class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(sharp)),
-          minimumSize: const Size.fromHeight(46),
+          minimumSize: const Size(64, 46), // not fromHeight: infinity breaks buttons in a Column
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
