@@ -6506,6 +6506,426 @@
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0274",
+   "q": "In the asset management life cycle, which stage decides what an organization needs and how much it can spend?",
+   "choices": [
+    "Planning and scoping",
+    "Disposal",
+    "Monitoring",
+    "Assignment"
+   ],
+   "answer": 0,
+   "explanation": "Planning identifies requirements, security needs, and budget before anything is bought, so later stages start from an approved need.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0275",
+   "q": "Which life cycle stage includes vetting the supplier and checking the product's security before it is bought?",
+   "choices": [
+    "Assignment and accounting",
+    "Acquisition and procurement",
+    "Decommissioning",
+    "Asset tracking"
+   ],
+   "answer": 1,
+   "explanation": "Procurement is where security requirements, supplier due diligence, and trusted sources are applied, which reduces supply chain and counterfeit risk.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0276",
+   "q": "Which life cycle stage records who is responsible for each asset?",
+   "choices": [
+    "Disposal",
+    "Acquisition",
+    "Assignment and accounting",
+    "Planning and scoping"
+   ],
+   "answer": 2,
+   "explanation": "Assigning an owner and recording the asset lets someone answer for its patching, use, and return. Unowned assets tend to be forgotten.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0277",
+   "q": "Why should every asset have a named owner?",
+   "choices": [
+    "So the asset can never be moved",
+    "So the asset avoids patching",
+    "So its price is hidden from auditors",
+    "So someone is accountable for its security and lifecycle decisions"
+   ],
+   "answer": 3,
+   "explanation": "Ownership ties each asset to a person who approves access, answers for risk, and confirms when it can be retired.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0278",
+   "q": "Which stage of the asset life cycle uses discovery scans and agents to keep the inventory current?",
+   "choices": [
+    "Monitoring and asset tracking",
+    "Planning and scoping",
+    "Procurement",
+    "Disposal"
+   ],
+   "answer": 0,
+   "explanation": "Continuous tracking finds new, moved, or missing assets so the inventory matches reality. A stale inventory hides unmanaged devices.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0279",
+   "q": "Which inventory gap creates the most security risk?",
+   "choices": [
+    "Devices stored in a locked cabinet",
+    "Devices on the network that nobody knows about",
+    "Devices with a sticker removed",
+    "Devices with older paint"
+   ],
+   "answer": 1,
+   "explanation": "Unknown devices are not patched, monitored, or hardened, so they become easy entry points. Discovery scanning exists to close this gap.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0280",
+   "q": "Which tool maintains a record of hardware, software, and their relationships for use in security and change work?",
+   "choices": [
+    "Certificate revocation list",
+    "Syslog collector",
+    "Configuration management database",
+    "Packet analyzer"
+   ],
+   "answer": 2,
+   "explanation": "A configuration management database stores asset records and links between them, so teams can see what depends on what when changing or responding to an incident.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0281",
+   "q": "Which life cycle stage covers wiping data and recording that an asset has been removed from service?",
+   "choices": [
+    "Procurement",
+    "Monitoring",
+    "Planning",
+    "Disposal and decommissioning"
+   ],
+   "answer": 3,
+   "explanation": "Decommissioning sanitizes storage, revokes access and certificates, updates the inventory, and keeps proof that the steps were done.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0282",
+   "q": "A company returns leased laptops at the end of the contract. What should happen to the drives first?",
+   "choices": [
+    "Sanitize them according to the data's classification",
+    "Return them unchanged",
+    "Reformat them with a quick format",
+    "Remove the asset tags only"
+   ],
+   "answer": 0,
+   "explanation": "Leased devices still hold company data, so storage must be sanitized to the level the data requires before leaving control.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0283",
+   "q": "Which NIST publication provides guidelines for media sanitization?",
+   "choices": [
+    "SP 800-207",
+    "SP 800-88",
+    "SP 800-61",
+    "SP 800-30"
+   ],
+   "answer": 1,
+   "explanation": "NIST SP 800-88 describes the clear, purge, and destroy methods and how to choose among them based on data sensitivity and media type.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0284",
+   "q": "Which sanitization method makes data unrecoverable even with laboratory techniques, short of destroying the device?",
+   "choices": [
+    "Delete",
+    "Format",
+    "Purge",
+    "Clear"
+   ],
+   "answer": 2,
+   "explanation": "Under SP 800-88, purge uses methods such as cryptographic erase or degaussing so recovery is infeasible, while clear only protects against simple recovery.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0285",
+   "q": "Which asset needs the strongest handling when it reaches end of life?",
+   "choices": [
+    "A decommissioned monitor stand",
+    "A spare patch cable",
+    "A blank keyboard",
+    "A drive that held regulated customer data"
+   ],
+   "answer": 3,
+   "explanation": "Sensitivity of the data drives the disposal method. Storage that held regulated data may need purging or physical destruction with a certificate.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0286",
+   "q": "Which problem does keeping end of life dates in the asset inventory help prevent?",
+   "choices": [
+    "Running software that no longer receives security updates",
+    "Buying too many monitors",
+    "Using too few licenses",
+    "Losing paper receipts"
+   ],
+   "answer": 0,
+   "explanation": "Tracking support end dates lets teams plan replacement before products stop receiving patches and become permanent weak points.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0287",
+   "q": "Which practice reduces the risk of counterfeit or tampered hardware during procurement?",
+   "choices": [
+    "Skipping receiving inspection",
+    "Buying from authorized suppliers and verifying integrity on receipt",
+    "Buying the cheapest listing available",
+    "Accepting any unsealed packages"
+   ],
+   "answer": 1,
+   "explanation": "Authorized channels and receiving checks, such as tamper seals and serial verification, make it harder for altered hardware to reach production.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0288",
+   "q": "What is shadow IT in asset management terms?",
+   "choices": [
+    "Backup systems used after hours",
+    "Systems hidden by a firewall",
+    "Systems and services used without the organization's knowledge or approval",
+    "Systems running in a dark data center"
+   ],
+   "answer": 2,
+   "explanation": "Unapproved assets are outside inventory, patching, and monitoring, so they create data exposure and compliance gaps.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0289",
+   "q": "Which action helps discover unapproved cloud accounts used by employees?",
+   "choices": [
+    "Rebooting the core switch",
+    "Changing the wallpaper policy",
+    "Renewing the domain name",
+    "Reviewing expense reports and cloud access broker logs"
+   ],
+   "answer": 3,
+   "explanation": "Spending records and access broker data reveal services the business never registered, which can then be brought under management.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0290",
+   "q": "Why are software assets part of the inventory as well as hardware?",
+   "choices": [
+    "Unpatched or unlicensed software is a source of vulnerabilities and compliance risk",
+    "Software never needs updates",
+    "Hardware cannot run software",
+    "Software cannot be attacked"
+   ],
+   "answer": 0,
+   "explanation": "Knowing which versions run where lets teams find affected systems when a flaw is announced and prove license compliance.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0291",
+   "q": "Which data should be recorded about a data asset in the inventory?",
+   "choices": [
+    "Only the backup brand",
+    "Owner, classification, and location",
+    "Only its file size",
+    "Only its creation color"
+   ],
+   "answer": 1,
+   "explanation": "Classification and location determine how a data asset must be protected, retained, and disposed of, and the owner decides who may use it.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0292",
+   "q": "Which control tags and tracks portable devices so missing ones are noticed quickly?",
+   "choices": [
+    "Added monitor brightness",
+    "New office furniture",
+    "Asset tags with scanning or RFID",
+    "Longer passwords"
+   ],
+   "answer": 2,
+   "explanation": "Tags tied to inventory records let staff confirm presence during audits and spot a missing laptop or drive early.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0293",
+   "q": "What does an asset's criticality rating influence?",
+   "choices": [
+    "The color of its cable",
+    "Its network card brand",
+    "Its desk location",
+    "How quickly it is patched and restored"
+   ],
+   "answer": 3,
+   "explanation": "Critical assets get priority for patching, monitoring, and recovery, so criticality should be recorded in the inventory.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0294",
+   "q": "Which life cycle step should happen before reassigning a laptop to a new employee?",
+   "choices": [
+    "Wipe and reimage it, then update the owner record",
+    "Hand it over with the old data",
+    "Only change the sticker",
+    "Disable its antivirus"
+   ],
+   "answer": 0,
+   "explanation": "Reuse still requires removing prior data and settings, then recording the new owner so accountability stays accurate.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0295",
+   "q": "Which inventory approach finds assets that are connected to the network but missing from the records?",
+   "choices": [
+    "Reading old purchase orders",
+    "Network discovery scanning compared with the inventory",
+    "Annual manual counting alone",
+    "Asking users to self-report"
+   ],
+   "answer": 1,
+   "explanation": "Comparing discovery results with records exposes unknown devices. Manual counts or self-reporting miss assets that nobody remembered to list.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0296",
+   "q": "Which risk grows when an organization cannot show where a particular server is or who owns it?",
+   "choices": [
+    "Smaller backups",
+    "Shorter passwords",
+    "Slow response during an incident",
+    "Lower electricity bills"
+   ],
+   "answer": 2,
+   "explanation": "Without location and ownership, responders waste time finding the system and the right contact, which lengthens containment.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0297",
+   "q": "Which factor most affects the disposal method for a decommissioned server?",
+   "choices": [
+    "The server's rack color",
+    "The brand of the rails",
+    "The age of the warranty paper",
+    "The classification of the data it stored"
+   ],
+   "answer": 3,
+   "explanation": "Disposal controls follow data sensitivity: low sensitivity may allow clearing, while regulated data may require purge or physical destruction.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0298",
+   "q": "What does a bring-your-own-device asset record usually need to add?",
+   "choices": [
+    "Enrollment status and what company data may be on the device",
+    "The device's resale value",
+    "Its paint color",
+    "The owner's home address only"
+   ],
+   "answer": 0,
+   "explanation": "Personal devices need records of management enrollment and data scope so they can be locked or wiped without touching personal content.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0299",
+   "q": "Which activity belongs in the monitoring stage of the asset life cycle?",
+   "choices": [
+    "Writing the budget request",
+    "Checking patch levels and configuration drift",
+    "Choosing the first supplier",
+    "Wiping retired disks"
+   ],
+   "answer": 1,
+   "explanation": "Monitoring watches assets in service for missing updates, unauthorized changes, and unusual behavior until they are retired.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0300",
+   "q": "Which record proves a vendor destroyed retired media correctly?",
+   "choices": [
+    "Warranty card",
+    "Asset tag list",
+    "Certificate of destruction",
+    "Purchase invoice"
+   ],
+   "answer": 2,
+   "explanation": "A signed certificate documents which serial numbers were destroyed, when, and by what method, which auditors can verify.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0301",
+   "q": "Which step in procurement lowers the chance that a purchased product has a known unfixed flaw?",
+   "choices": [
+    "Choosing the nicest packaging",
+    "Skipping security review to hurry",
+    "Paying by invoice",
+    "Reviewing the supplier's vulnerability and patch history"
+   ],
+   "answer": 3,
+   "explanation": "Looking at how quickly a supplier fixed past issues indicates how it will treat future ones and informs the buying decision.",
+   "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

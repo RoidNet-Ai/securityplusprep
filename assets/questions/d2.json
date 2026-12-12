@@ -6567,6 +6567,426 @@
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0347",
+   "q": "On the CVSS qualitative scale, which base score range is rated Critical?",
+   "choices": [
+    "8.0 to 10.0",
+    "7.0 to 10.0",
+    "9.5 to 10.0 only",
+    "9.0 to 10.0"
+   ],
+   "answer": 3,
+   "explanation": "The CVSS qualitative scale rates 0.1 to 3.9 Low, 4.0 to 6.9 Medium, 7.0 to 8.9 High, and 9.0 to 10.0 Critical.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0348",
+   "q": "A scanner reports a flaw with a base score of 5.3. Which CVSS severity rating applies?",
+   "choices": [
+    "Medium",
+    "Low",
+    "High",
+    "Critical"
+   ],
+   "answer": 0,
+   "explanation": "Scores from 4.0 to 6.9 fall in the Medium band. The rating describes technical severity only, not the risk to your own environment.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0349",
+   "q": "What does a CVE identifier such as CVE-2024-12345 provide?",
+   "choices": [
+    "A vendor support ticket number",
+    "A unique public name for one specific vulnerability",
+    "A severity score for the flaw",
+    "A list of every patch available for it"
+   ],
+   "answer": 1,
+   "explanation": "A Common Vulnerabilities and Exposures entry gives one shared name to a publicly disclosed flaw so tools and reports refer to the same issue.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0350",
+   "q": "Which resource assigns a CVSS score and lists affected products for most published CVEs?",
+   "choices": [
+    "A local firewall's rule base",
+    "The domain registrar's record",
+    "The National Vulnerability Database",
+    "The vendor's marketing site"
+   ],
+   "answer": 2,
+   "explanation": "The National Vulnerability Database, run by NIST, enriches CVE records with CVSS scores, weakness types, and affected product lists.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0351",
+   "q": "Which identifier names a class of software weakness, such as improper input validation, rather than one specific flaw?",
+   "choices": [
+    "CVE",
+    "CPE",
+    "CSR",
+    "CWE"
+   ],
+   "answer": 3,
+   "explanation": "The Common Weakness Enumeration catalogs weakness types that cause vulnerabilities. A CVE names one concrete flaw in one product.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0352",
+   "q": "What does the Exploit Prediction Scoring System estimate?",
+   "choices": [
+    "The probability that a vulnerability will be exploited soon",
+    "The cost of the patch for the vendor",
+    "The number of systems running the software",
+    "The time the attacker needs to finish the attack"
+   ],
+   "answer": 0,
+   "explanation": "EPSS gives a probability between 0 and 1 that a CVE will see exploitation activity in the next 30 days, which helps rank patching beyond severity alone.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0353",
+   "q": "Which source lists vulnerabilities that attackers are confirmed to be exploiting in the wild?",
+   "choices": [
+    "The software bill of materials",
+    "CISA Known Exploited Vulnerabilities catalog",
+    "The CWE top weakness list",
+    "A vendor's end of life notice"
+   ],
+   "answer": 1,
+   "explanation": "The CISA catalog records flaws with evidence of active exploitation, so teams treat them as urgent regardless of the base score.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0354",
+   "q": "Two flaws share a CVSS score of 8.1. One is on an isolated test server and one on an internet-facing payment server with known exploits. How should they be prioritized?",
+   "choices": [
+    "Patch the test server first because it is easier",
+    "Defer both until the next quarterly cycle",
+    "Patch the payment server first because of exposure and exploitability",
+    "Patch both at the same time in any order"
+   ],
+   "answer": 2,
+   "explanation": "Prioritization combines severity with asset criticality, exposure, and evidence of exploitation, so equal scores can carry very different risk.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0355",
+   "q": "Which CVSS metric group describes how a flaw can be reached, for example over the network or only with local access?",
+   "choices": [
+    "Impact metrics",
+    "Environmental metrics",
+    "Supplemental metrics",
+    "Exploitability metrics"
+   ],
+   "answer": 3,
+   "explanation": "Exploitability metrics include attack vector, complexity, privileges required, and user interaction. Impact metrics describe the effect on confidentiality, integrity, and availability.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0356",
+   "q": "In risk terms, which pair of factors combine to rate a threat?",
+   "choices": [
+    "Likelihood and impact",
+    "Cost and duration",
+    "Frequency and vendor",
+    "Scope and location"
+   ],
+   "answer": 0,
+   "explanation": "A threat is rated by how likely it is to occur and how much harm it would cause if it does. Many matrices multiply or plot the two.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0357",
+   "q": "What is open source intelligence?",
+   "choices": [
+    "Logs collected from the organization's own sensors",
+    "Information gathered from publicly available sources",
+    "Data bought only from closed criminal forums",
+    "Reports shared only inside one company"
+   ],
+   "answer": 1,
+   "explanation": "Open source intelligence comes from public material such as news, social media, public records, and technical sites, so anyone can collect it, including attackers.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0358",
+   "q": "Which type of organization shares threat information among members in one industry, such as finance or energy?",
+   "choices": [
+    "Internet service provider",
+    "Managed print provider",
+    "Information sharing and analysis center",
+    "Certificate authority"
+   ],
+   "answer": 2,
+   "explanation": "An information sharing and analysis center lets members of a sector exchange indicators and advice on threats that target their industry.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0359",
+   "q": "Which standard language describes cyber threat intelligence objects so tools can exchange them?",
+   "choices": [
+    "SAML",
+    "LDAP",
+    "SNMP",
+    "STIX"
+   ],
+   "answer": 3,
+   "explanation": "Structured Threat Information Expression defines a common format for indicators, actors, and campaigns. TAXII is the transport used to exchange them.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0360",
+   "q": "Which protocol is used to transport threat intelligence between servers and clients?",
+   "choices": [
+    "TAXII",
+    "STIX",
+    "NTP",
+    "RADIUS"
+   ],
+   "answer": 0,
+   "explanation": "Trusted Automated Exchange of Intelligence Information carries STIX content over HTTPS so organizations can publish and subscribe to feeds.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0361",
+   "q": "A team buys a commercial threat feed. What is the main risk of loading it into blocking rules without review?",
+   "choices": [
+    "The feed changes user passwords",
+    "False positives that block legitimate traffic",
+    "The feed will make logs unreadable",
+    "The feed disables the firewall"
+   ],
+   "answer": 1,
+   "explanation": "Feeds contain stale or low-confidence indicators, so blocking them blindly can cut off legitimate services. Confidence and age should guide automated action.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0362",
+   "q": "Which Traffic Light Protocol color marks information that may be shared widely with no restriction?",
+   "choices": [
+    "Amber",
+    "Amber plus strict",
+    "Clear",
+    "Red"
+   ],
+   "answer": 2,
+   "explanation": "The Traffic Light Protocol labels sharing limits. Clear, formerly white, can be shared freely, while red is limited to the named recipients only.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0363",
+   "q": "Which phase of the intelligence cycle turns raw collected data into something analysts can use?",
+   "choices": [
+    "Direction",
+    "Dissemination",
+    "Feedback",
+    "Processing"
+   ],
+   "answer": 3,
+   "explanation": "After collection, processing normalizes and enriches raw data, for example by translating or parsing it. Analysis then draws conclusions from the processed data.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0364",
+   "q": "In the intelligence cycle, what happens in the dissemination phase?",
+   "choices": [
+    "Finished intelligence is delivered to the people who need it",
+    "Raw logs are copied to backup",
+    "Requirements are first written by management",
+    "Sensors are installed on the network"
+   ],
+   "answer": 0,
+   "explanation": "Dissemination delivers analyzed products to decision makers or tools in a usable form. Feedback then tells analysts whether the product met the need.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0365",
+   "q": "Which intelligence source consists of data the organization collects from its own systems, such as firewall and endpoint logs?",
+   "choices": [
+    "Commercial subscriptions",
+    "Internal telemetry",
+    "Open source reports",
+    "Government advisories"
+   ],
+   "answer": 1,
+   "explanation": "Internal telemetry reflects activity in your own environment, so it is highly relevant, but it shows only what already touched your systems.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0366",
+   "q": "What is a key weakness of relying only on a threat feed built from other organizations' incidents?",
+   "choices": [
+    "It cannot be read by security tools",
+    "It is always illegal to use",
+    "It may not cover attacks aimed at your specific environment",
+    "It always contains too few indicators"
+   ],
+   "answer": 2,
+   "explanation": "Shared feeds reflect what others saw, so targeted or novel attacks against you may never appear in them. Feeds work best combined with internal data.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0367",
+   "q": "Which description fits a zero-day vulnerability?",
+   "choices": [
+    "A flaw found in software older than a year",
+    "A flaw that needs a zero-length password",
+    "A flaw fixed by the vendor in the same day",
+    "A flaw unknown to the vendor with no patch available"
+   ],
+   "answer": 3,
+   "explanation": "A zero-day is exploited or disclosed before the vendor has a fix, so defenders have had zero days to prepare a patch.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0368",
+   "q": "Which vulnerability exists when software fails to check the size of input before copying it into memory?",
+   "choices": [
+    "Buffer overflow",
+    "Cross-site request forgery",
+    "Session fixation",
+    "Directory listing"
+   ],
+   "answer": 0,
+   "explanation": "Missing bounds checks let input overwrite adjacent memory, which can crash the program or let an attacker run code.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0369",
+   "q": "Which statement about a vulnerability scanner's report is correct?",
+   "choices": [
+    "It replaces the need for risk analysis",
+    "Findings need validation because scanners can report false positives",
+    "Every finding is confirmed exploitable",
+    "It lists only flaws that are already patched"
+   ],
+   "answer": 1,
+   "explanation": "Scanners infer flaws from versions and responses, so analysts confirm findings before assigning work. A report is an input to risk analysis, not a substitute.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0370",
+   "q": "Which term describes a vulnerability that exists because a product is configured insecurely rather than because of a code bug?",
+   "choices": [
+    "Race condition",
+    "Buffer overflow",
+    "Misconfiguration",
+    "Zero-day"
+   ],
+   "answer": 2,
+   "explanation": "Default accounts, open ports, and permissive settings are configuration weaknesses. They are fixed by hardening rather than by a vendor patch.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0371",
+   "q": "When does the life cycle of a published vulnerability typically begin?",
+   "choices": [
+    "When the patch is installed on all systems",
+    "When the vendor stops supporting the product",
+    "When the CVE record is closed",
+    "When a researcher or attacker discovers the flaw"
+   ],
+   "answer": 3,
+   "explanation": "The cycle runs from discovery through disclosure, patch release, and deployment to ongoing monitoring. Risk is highest between discovery and patching.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0372",
+   "q": "What does the attack vector metric in CVSS describe?",
+   "choices": [
+    "How the attacker reaches the vulnerable component",
+    "Which operating system hosts the flaw",
+    "Who first reported the flaw",
+    "How long the patch takes to install"
+   ],
+   "answer": 0,
+   "explanation": "Attack vector ranges from network, which is remotely reachable, to adjacent, local, and physical. Network vectors score higher because more attackers can use them.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0373",
+   "q": "Which action best fits tracking a vulnerability's severity changes as new exploit code appears?",
+   "choices": [
+    "Ignoring the finding until patched",
+    "Re-scoring with temporal or threat information",
+    "Deleting the original finding",
+    "Lowering the score after each scan"
+   ],
+   "answer": 1,
+   "explanation": "Exploit availability changes real risk over time, so scores are revisited using threat metrics. A finding does not stay at its first rating forever.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0374",
+   "q": "Which statement about unpatched legacy systems is accurate?",
+   "choices": [
+    "They receive free vendor patches indefinitely",
+    "They cannot be scanned for vulnerabilities",
+    "They are a common source of known, easily exploited vulnerabilities",
+    "They are safe because attackers ignore old software"
+   ],
+   "answer": 2,
+   "explanation": "Attackers target old software because exploit code for its flaws is public and fixes are unavailable. Isolation and compensating controls reduce the exposure.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }
