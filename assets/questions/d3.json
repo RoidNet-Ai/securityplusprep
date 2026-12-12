@@ -4416,6 +4416,621 @@
    "source": "SY0-801 objective 3.4 (resilience)",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0115",
+   "q": "Which network design places public facing servers in a separate zone between the internet and the internal network?",
+   "choices": [
+    "Loopback segment",
+    "Screened subnet",
+    "Flat network",
+    "Ad hoc network"
+   ],
+   "answer": 1,
+   "explanation": "A screened subnet, formerly called a DMZ, isolates exposed services so a compromise there does not give direct access to internal systems.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0116",
+   "q": "Which technology divides a physical network into separate logical broadcast domains?",
+   "choices": [
+    "NAT",
+    "RAID",
+    "VLAN",
+    "VPN"
+   ],
+   "answer": 2,
+   "explanation": "VLANs segment a network at layer 2 so groups of devices are isolated, which limits lateral movement and broadcast traffic.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0117",
+   "q": "Which device filters traffic using rules on source, destination, port, and protocol while tracking connection state?",
+   "choices": [
+    "Hub",
+    "Repeater",
+    "Media converter",
+    "Stateful firewall"
+   ],
+   "answer": 3,
+   "explanation": "A stateful firewall remembers connections, so return traffic for allowed sessions is permitted without separate rules.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0118",
+   "q": "Which firewall type inspects application content and can identify the app regardless of port?",
+   "choices": [
+    "Next-generation firewall",
+    "Packet filter",
+    "Layer 2 switch",
+    "Unmanaged hub"
+   ],
+   "answer": 0,
+   "explanation": "An NGFW adds application awareness, intrusion prevention, and user identity to traditional filtering.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0119",
+   "q": "Which device protects a web application from attacks such as SQL injection and cross site scripting?",
+   "choices": [
+    "DHCP server",
+    "Web application firewall",
+    "Network layer firewall only",
+    "Load balancer without rules"
+   ],
+   "answer": 1,
+   "explanation": "A WAF inspects HTTP traffic for application layer attacks and sits in front of the web servers.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0120",
+   "q": "Which design principle states no user or device is trusted by default, even inside the network?",
+   "choices": [
+    "Implicit trust",
+    "Security through obscurity",
+    "Zero trust",
+    "Perimeter defense"
+   ],
+   "answer": 2,
+   "explanation": "Zero trust verifies every request using identity, device health, and context, and grants least privilege, regardless of network location.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0121",
+   "q": "In a zero trust architecture, which component evaluates the access decision?",
+   "choices": [
+    "Policy enforcement point only",
+    "Public key store",
+    "Network hub",
+    "Policy decision point"
+   ],
+   "answer": 3,
+   "explanation": "The policy decision point decides using identity and context, and the enforcement point carries out that decision by allowing or blocking the session.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0122",
+   "q": "Which approach divides a network into very small segments to restrict movement between workloads?",
+   "choices": [
+    "Microsegmentation",
+    "Subnetting only",
+    "Port mirroring",
+    "Link aggregation"
+   ],
+   "answer": 0,
+   "explanation": "Microsegmentation applies policies at the workload level, so an attacker who lands on one host cannot easily reach its neighbors.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0123",
+   "q": "Which technology lets remote users reach internal resources through an encrypted tunnel?",
+   "choices": [
+    "DHCP",
+    "VPN",
+    "VLAN",
+    "SNMP"
+   ],
+   "answer": 1,
+   "explanation": "A VPN encrypts traffic across an untrusted network and authenticates the remote user or site.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0124",
+   "q": "Which VPN mode sends only traffic for company networks through the tunnel?",
+   "choices": [
+    "Loopback",
+    "Out of band",
+    "Split tunnel",
+    "Full tunnel"
+   ],
+   "answer": 2,
+   "explanation": "Split tunneling reduces load but sends other traffic directly to the internet, so it gives less visibility and protection than a full tunnel.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0125",
+   "q": "Which IPsec protocol provides both encryption and authentication of the payload?",
+   "choices": [
+    "AH",
+    "IKE only",
+    "ARP",
+    "ESP"
+   ],
+   "answer": 3,
+   "explanation": "Encapsulating Security Payload offers confidentiality, integrity, and authentication. AH gives integrity and authentication but no encryption.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0126",
+   "q": "Which service provides secure access by combining SD-WAN with cloud delivered security functions?",
+   "choices": [
+    "SASE",
+    "DHCP snooping",
+    "Spanning tree",
+    "Port security"
+   ],
+   "answer": 0,
+   "explanation": "Secure access service edge merges networking and security, such as firewall, SWG, and ZTNA, delivered from the cloud.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0127",
+   "q": "Which control places a proxy between users and the internet to filter web content and log requests?",
+   "choices": [
+    "Print server",
+    "Secure web gateway",
+    "Core switch",
+    "Wireless controller"
+   ],
+   "answer": 1,
+   "explanation": "A secure web gateway enforces acceptable use and blocks malicious sites, and it can inspect traffic for threats.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0128",
+   "q": "Which solution enforces policy and visibility for software as a service use by employees?",
+   "choices": [
+    "SNMP agent",
+    "RADIUS",
+    "CASB",
+    "NTP server"
+   ],
+   "answer": 2,
+   "explanation": "A cloud access security broker sits between users and cloud apps to apply policy, detect shadow IT, and protect data.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0129",
+   "q": "Which cloud model places the most security responsibility on the provider?",
+   "choices": [
+    "Infrastructure as a service",
+    "On-premises",
+    "Colocation",
+    "Software as a service"
+   ],
+   "answer": 3,
+   "explanation": "With SaaS the provider manages nearly the whole stack. The customer still owns data, identities, and configuration of access.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0130",
+   "q": "Under the shared responsibility model, who is always responsible for the data stored in the cloud?",
+   "choices": [
+    "The customer",
+    "The provider",
+    "The internet service provider",
+    "The hardware vendor"
+   ],
+   "answer": 0,
+   "explanation": "Providers secure the infrastructure, but customers are accountable for their data, access control, and how services are configured.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0131",
+   "q": "Which isolation technique runs untrusted code in a restricted environment to limit harm?",
+   "choices": [
+    "Wardriving",
+    "Sandboxing",
+    "Port mirroring",
+    "Tailgating"
+   ],
+   "answer": 1,
+   "explanation": "A sandbox constrains what the code can access, which helps safely analyze malware or run risky applications.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0132",
+   "q": "Which technology hides internal IP addresses by translating them to a public address?",
+   "choices": [
+    "LDAP",
+    "HSRP",
+    "NAT",
+    "DNSSEC"
+   ],
+   "answer": 2,
+   "explanation": "Network address translation maps private addresses to public ones, which conserves addresses and hides internal numbering, though it is not a security control by itself.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0133",
+   "q": "Which concept requires that a failed security control leaves the system in a locked state?",
+   "choices": [
+    "Fail-open",
+    "Fail-over",
+    "Fail-back",
+    "Fail-closed"
+   ],
+   "answer": 3,
+   "explanation": "Fail closed blocks access when the control breaks, which is safer for confidentiality. Fail open keeps access available, which favors safety or availability.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0134",
+   "q": "A door lock that unlocks during a power failure so people can leave safely is an example of what?",
+   "choices": [
+    "Fail-open",
+    "Fail-closed",
+    "Fail-secure",
+    "Fail-over"
+   ],
+   "answer": 0,
+   "explanation": "Life safety needs can justify fail open behavior, so people are able to exit. The risk is weaker physical protection during outages.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0135",
+   "q": "Which concept means using multiple layers of different controls so one failure does not expose the system?",
+   "choices": [
+    "Least functionality",
+    "Defense in depth",
+    "Single point of failure",
+    "Security by obscurity"
+   ],
+   "answer": 1,
+   "explanation": "Layered controls across people, process, and technology mean an attacker must defeat several different defenses.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0136",
+   "q": "Which technology isolates a high security network from all other networks, with no electronic connection?",
+   "choices": [
+    "Screened subnet",
+    "Reverse proxy",
+    "Air gap",
+    "VLAN"
+   ],
+   "answer": 2,
+   "explanation": "An air gap physically separates systems. Data must move by removable media, which brings its own risks, as shown by malware that has crossed such gaps.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0137",
+   "q": "Which approach encapsulates an application and its dependencies so it runs the same in any environment?",
+   "choices": [
+    "Hot site recovery",
+    "Load balancing",
+    "RAID striping",
+    "Containerization"
+   ],
+   "answer": 3,
+   "explanation": "Containers package code and libraries and share the host kernel, so they are lighter than virtual machines but isolate less strongly.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0138",
+   "q": "Which attack tries to break out of a virtual machine to reach the hypervisor or other guests?",
+   "choices": [
+    "VM escape",
+    "Replay",
+    "Smurf",
+    "Evil twin"
+   ],
+   "answer": 0,
+   "explanation": "VM escape exploits a flaw to leave the guest, so keeping the hypervisor patched and limiting guest privileges matters.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0139",
+   "q": "Which security issue arises when too many virtual machines are created and left unmanaged?",
+   "choices": [
+    "Buffer overflow",
+    "VM sprawl",
+    "VM escape",
+    "Memory leak"
+   ],
+   "answer": 1,
+   "explanation": "Sprawl produces unpatched, forgotten systems that expand the attack surface and waste resources.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0140",
+   "q": "Which practice defines infrastructure in code files that can be reviewed and version controlled?",
+   "choices": [
+    "Bring your own device",
+    "Manual provisioning",
+    "Infrastructure as code",
+    "Shadow IT"
+   ],
+   "answer": 2,
+   "explanation": "IaC makes environments repeatable and auditable and lets security checks run on templates before anything is deployed.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0141",
+   "q": "Which architecture limits impact by running each function as a small independent service with its own interface?",
+   "choices": [
+    "Monolith",
+    "Mainframe",
+    "Thin client",
+    "Microservices"
+   ],
+   "answer": 3,
+   "explanation": "Microservices divide an application into parts that communicate through APIs, which scale independently but add many interfaces to secure.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0142",
+   "q": "Which serverless risk is most associated with the customer?",
+   "choices": [
+    "Insecure function code and excess permissions",
+    "Physical server theft",
+    "Hypervisor patching",
+    "Data center cooling"
+   ],
+   "answer": 0,
+   "explanation": "The provider runs the servers, so the customer remains responsible for function code, dependencies, and the permissions attached to each function.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0143",
+   "q": "Which control for industrial systems prevents direct connection between corporate IT and the process network?",
+   "choices": [
+    "Wide open routing",
+    "Segmentation with a demilitarized zone",
+    "Public Wi-Fi",
+    "Shared admin accounts"
+   ],
+   "answer": 1,
+   "explanation": "ICS and SCADA environments are fragile and often unpatched, so isolating them from IT networks with strict conduits is a core safeguard.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0144",
+   "q": "Which risk is common to Internet of Things devices?",
+   "choices": [
+    "High price",
+    "Too much shielding",
+    "Default credentials and infrequent updates",
+    "Excessive memory"
+   ],
+   "answer": 2,
+   "explanation": "Many IoT devices ship with weak defaults and no easy patch path, so they should be placed on isolated segments.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0145",
+   "q": "Which hardware feature stores keys and measures boot integrity in a tamper resistant chip?",
+   "choices": [
+    "GPU",
+    "NIC",
+    "PSU",
+    "TPM"
+   ],
+   "answer": 3,
+   "explanation": "A Trusted Platform Module protects keys and supports measured boot and disk encryption such as BitLocker.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0146",
+   "q": "Which module is a dedicated, tamper resistant appliance for generating and storing keys at scale?",
+   "choices": [
+    "HSM",
+    "Router",
+    "Hub",
+    "KVM switch"
+   ],
+   "answer": 0,
+   "explanation": "A hardware security module performs cryptographic operations inside protected hardware, and keys never leave it in plain form.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0147",
+   "q": "Which boot feature checks that bootloader and kernel are signed by a trusted party?",
+   "choices": [
+    "Network boot",
+    "Secure boot",
+    "Safe mode",
+    "Fast boot"
+   ],
+   "answer": 1,
+   "explanation": "Secure boot verifies signatures during startup so rootkits and untrusted loaders cannot take control early.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0148",
+   "q": "Which RAID level mirrors data across two drives?",
+   "choices": [
+    "RAID 5",
+    "RAID 6",
+    "RAID 1",
+    "RAID 0"
+   ],
+   "answer": 2,
+   "explanation": "RAID 1 writes identical data to both drives, so one can fail without data loss. RAID 0 stripes for speed with no redundancy.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0149",
+   "q": "Which RAID level uses striping with single parity and survives one disk failure?",
+   "choices": [
+    "RAID 0",
+    "RAID 1",
+    "RAID 10 with no mirrors",
+    "RAID 5"
+   ],
+   "answer": 3,
+   "explanation": "RAID 5 spreads data and parity across at least three drives, and one drive can fail without loss, with a rebuild afterward.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0150",
+   "q": "Which site type is fully equipped with current data and ready to take over almost immediately?",
+   "choices": [
+    "Hot site",
+    "Warm site",
+    "Cold site",
+    "Mobile site"
+   ],
+   "answer": 0,
+   "explanation": "A hot site is a duplicate environment with real time or near real time data. It is the fastest and most expensive recovery option.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0151",
+   "q": "Which site type has space and power but little equipment and takes the longest to bring online?",
+   "choices": [
+    "Mirror site",
+    "Cold site",
+    "Hot site",
+    "Warm site"
+   ],
+   "answer": 1,
+   "explanation": "A cold site provides a facility only, so hardware and data must be moved in, which is cheap but slow.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0152",
+   "q": "Which backup type copies only data changed since the last backup of any kind?",
+   "choices": [
+    "Differential backup",
+    "Snapshot copy only",
+    "Incremental backup",
+    "Full backup"
+   ],
+   "answer": 2,
+   "explanation": "Incrementals are small and fast, but a restore needs the last full plus every incremental in sequence.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0153",
+   "q": "Which backup type copies all data changed since the last full backup?",
+   "choices": [
+    "Incremental backup",
+    "Full backup",
+    "Image backup",
+    "Differential backup"
+   ],
+   "answer": 3,
+   "explanation": "Differentials grow each day but restore needs only the last full and the latest differential, which is simpler than many incrementals.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0154",
+   "q": "Which rule suggests three copies of data on two media types with one copy offsite?",
+   "choices": [
+    "3-2-1 backup rule",
+    "2-4-6 rule",
+    "5-4-3 rule",
+    "1-1-1 rule"
+   ],
+   "answer": 0,
+   "explanation": "The 3-2-1 approach protects against media failure and site loss, and a copy that is offline or immutable also resists ransomware.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0155",
+   "q": "Which approach makes backup copies that cannot be altered for a set time?",
+   "choices": [
+    "Hot swap",
+    "Immutable backups",
+    "Differential backups",
+    "Local mirror"
+   ],
+   "answer": 1,
+   "explanation": "Immutability prevents ransomware or an admin from encrypting or deleting backups, which keeps a clean restore point.",
+   "source": "SY0-801 objective 3.2 (security architecture)",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }
