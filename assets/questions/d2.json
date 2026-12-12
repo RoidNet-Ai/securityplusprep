@@ -1877,10 +1877,10 @@
    "id": "d2q-0034",
    "q": "Which observation points to resource consumption as an indicator of compromise?",
    "choices": [
-    "A printer jams",
+    "A scheduled backup job finishing early",
     "A monitor flickers",
     "CPU and outbound bandwidth spike on one host with no workload change",
-    "A laptop battery drains faster"
+    "A user opening a larger spreadsheet"
    ],
    "answer": 2,
    "explanation": "Cryptomining and data staging both consume CPU and bandwidth. A baseline comparison is what makes the spike meaningful.",
@@ -1969,7 +1969,7 @@
    "choices": [
     "Data exfiltration through unmanaged apps",
     "Loss of network bandwidth only",
-    "Shorter battery life",
+    "Lower screen brightness on the devices",
     "Slower email delivery"
    ],
    "answer": 0,
@@ -1982,10 +1982,10 @@
    "id": "d2q-0041",
    "q": "An organisation finds credentials for its VPN in a public paste. Which response is most urgent?",
    "choices": [
-    "Notify the marketing team",
+    "Wait for the next scheduled password rotation",
     "Force password resets and review authentication logs for use",
     "Change the VPN vendor",
-    "Disable logging"
+    "Notify only the users named in the paste"
    ],
    "answer": 1,
    "explanation": "Leaked valid credentials are usable immediately, so rotation plus a review of whether they were already used addresses the real risk.",
@@ -1997,7 +1997,7 @@
    "id": "d2q-0042",
    "q": "What is the security concern with an employee installing a browser extension that reads all page content?",
    "choices": [
-    "It changes the font",
+    "It changes the browser theme",
     "It uses disk space",
     "It can exfiltrate session data and page content",
     "It slows the browser"
@@ -2164,7 +2164,7 @@
    "choices": [
     "A time sync error",
     "Lateral movement from a compromised host",
-    "A printer driver update",
+    "A scheduled print server update",
     "A DNS outage at the local recursive resolver"
    ],
    "answer": 1,
@@ -2749,7 +2749,7 @@
    "choices": [
     "Human review for consequential decisions",
     "A faster GPU",
-    "A larger logo",
+    "Hiding the model version from users",
     "Shorter prompts"
    ],
    "answer": 0,
@@ -2762,7 +2762,7 @@
    "id": "d2q-0093",
    "q": "Why should an organisation keep an inventory of AI models and tools in use?",
    "choices": [
-    "To pick a colour scheme",
+    "To meet the licensing terms of each model vendor",
     "To know where data flows and who owns each risk",
     "To reduce licence costs only",
     "To speed up inference"
@@ -2853,7 +2853,7 @@
    "q": "Why is an unquoted service path a privilege escalation risk on Windows?",
    "choices": [
     "It slows the boot",
-    "It disables logging",
+    "It disables antivirus scanning",
     "It changes the timezone",
     "A lower-privileged user can place a binary in a directory the service loads first"
    ],
@@ -2929,8 +2929,8 @@
    "choices": [
     "Monitoring and least privilege",
     "Longer passwords",
-    "Faster internet",
-    "Larger monitors"
+    "Faster approval of expense reports",
+    "Larger monitors for the staff"
    ],
    "answer": 0,
    "explanation": "Access limits what an insider can reach, and monitoring makes misuse visible. Neither is sufficient alone.",
@@ -2960,7 +2960,7 @@
     "A timezone change",
     "A driver update",
     "Compressed archives appearing in a temp directory",
-    "A new printer queue"
+    "A new shared folder for the finance team"
    ],
    "answer": 2,
    "explanation": "Collecting and compressing files before sending them out is a recognisable staging pattern that file-integrity and EDR tools can flag.",
@@ -3858,7 +3858,7 @@
    "q": "Which indicator suggests a rootkit on a Linux host?",
    "choices": [
     "A timezone change",
-    "A printer queue",
+    "A large number of open browser tabs",
     "Loaded kernel modules that do not match the baseline",
     "A new user avatar"
    ],
@@ -4324,7 +4324,7 @@
    "choices": [
     "A firmware update",
     "An unknown SSID with a strong signal",
-    "A slow printer",
+    "A slow response from the file server",
     "A new calendar entry"
    ],
    "answer": 1,
@@ -4804,7 +4804,7 @@
    "choices": [
     "A backup completion",
     "Unusual outbound sessions from a workstation",
-    "A new printer driver",
+    "A scheduled operating system update on the laptop",
     "A calendar sync"
    ],
    "answer": 1,
@@ -5570,7 +5570,7 @@
     "Compliance checks through MDM",
     "Larger screens",
     "Longer batteries",
-    "Public Wi-Fi use"
+    "Using the device on public Wi-Fi"
    ],
    "answer": 0,
    "explanation": "MDM can verify device integrity and deny or wipe access if the device breaks security rules.",
@@ -5942,9 +5942,9 @@
    "id": "d2q-0305",
    "q": "Which patching practice reduces risk when updates might break production?",
    "choices": [
-    "Disable monitoring",
+    "Apply updates to all servers at once in business hours",
     "Test in staging then deploy in phases",
-    "Skip all updates",
+    "Apply updates only after the vendor reports an exploit",
     "Apply directly to all servers"
    ],
    "answer": 1,
@@ -5972,8 +5972,8 @@
    "id": "d2q-0307",
    "q": "Which control stops removable media from being used on endpoints?",
    "choices": [
-    "Screen savers",
-    "Wallpaper policy",
+    "Screen lock timeouts on idle sessions",
+    "A longer password policy for admins",
     "Longer lockout",
     "USB port blocking"
    ],
@@ -6002,7 +6002,7 @@
    "id": "d2q-0309",
    "q": "Which measure limits an attacker's time to use a stolen credential?",
    "choices": [
-    "Open access",
+    "Open access for all service accounts",
     "Short lived tokens and credential rotation",
     "Longer passwords never expiring",
     "Shared logins"
@@ -6017,10 +6017,10 @@
    "id": "d2q-0310",
    "q": "Which response to a newly found zero day without a patch is most appropriate?",
    "choices": [
-    "Disable all logging",
-    "Remove firewall rules",
+    "Wait for the vendor's patch without other actions",
+    "Disable the affected service permanently",
     "Apply compensating controls and monitor closely",
-    "Ignore until a patch"
+    "Rotate all user passwords across the organization"
    ],
    "answer": 2,
    "explanation": "Without a fix, teams reduce exposure by isolating, blocking exploit patterns, and increasing monitoring for signs of compromise.",
@@ -6064,8 +6064,8 @@
    "choices": [
     "Number of emails",
     "Level of sophistication and capability",
-    "Color of malware",
-    "Size of the logo"
+    "Number of exploits the actor has already published",
+    "Size of the target organization's workforce"
    ],
    "answer": 1,
    "explanation": "Capability ranges from unskilled actors with off the shelf tools to well funded actors with custom exploits and long term planning.",
@@ -6258,7 +6258,7 @@
    "q": "Which indicator suggests a brute force attack against a service?",
    "choices": [
     "A scheduled report",
-    "A new printer",
+    "A new device joining the network",
     "Many failed logons from one source in minutes",
     "One successful logon"
    ],
@@ -6274,7 +6274,7 @@
    "choices": [
     "Slight disk growth",
     "Regular backups",
-    "New wallpaper",
+    "A new desktop theme on file servers",
     "Rapid file renaming and changed extensions"
    ],
    "answer": 3,

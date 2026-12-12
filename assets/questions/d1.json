@@ -1101,8 +1101,8 @@
    "q": "Which principle is the foundation of a Zero Trust architecture?",
    "choices": [
     "Encrypt only data at rest",
-    "Trust users after the first successful login",
-    "Trust devices on the internal network",
+    "Trust users once they pass the first login",
+    "Trust any device inside the corporate firewall",
     "Never trust, always verify every request"
    ],
    "answer": 3,
@@ -1178,7 +1178,7 @@
     "The identity provider's deprovisioning log",
     "The network diagram of the whole corporate estate",
     "The business continuity plan",
-    "The employee handbook"
+    "A printed copy of the acceptable use policy"
    ],
    "answer": 0,
    "explanation": "The identity provider log records the actual disablement action and its timestamp, which is the evidence an auditor asks for. A handbook only states the expectation.",
@@ -1220,9 +1220,9 @@
    "id": "d1q-0014",
    "q": "A critical vulnerability must be patched tonight, outside the normal process. What should happen?",
    "choices": [
-    "Wait for the next scheduled window",
+    "Hold the patch until the next monthly change window",
     "Let the vendor apply the patch",
-    "Skip documentation to save time",
+    "Apply it now and document it only if it fails",
     "Use the emergency change path with retrospective review"
    ],
    "answer": 3,
@@ -1236,7 +1236,7 @@
    "q": "Before upgrading a core router, which step best reduces the risk of an outage?",
    "choices": [
     "Test the upgrade in a staging environment with a rollback plan",
-    "Disable monitoring during the change",
+    "Skip the rollback plan to save time",
     "Apply the change during peak hours",
     "Announce the change on social media"
    ],
@@ -1296,7 +1296,7 @@
    "q": "What is the purpose of an impact analysis before a change?",
    "choices": [
     "To identify affected systems, dependencies and risk",
-    "To set the marketing message",
+    "To choose the vendor for the change",
     "To choose the deployment tool",
     "To calculate the developer's hours"
    ],
@@ -1836,9 +1836,9 @@
    "q": "A company must keep using an unsupported operating system for one year. Which approach is most defensible?",
    "choices": [
     "Document the risk, add compensating controls and a migration date",
-    "Turn off logging to reduce noise",
+    "Remove the system from the asset inventory",
     "Move the system to the DMZ",
-    "Ignore the risk until support ends"
+    "Accept the risk without a record or owner"
    ],
    "answer": 0,
    "explanation": "Accepting risk is legitimate only when it is recorded, owned, and paired with compensating controls such as network isolation and extra monitoring, plus a plan to exit.",
@@ -1882,7 +1882,7 @@
    "choices": [
     "To choose backup software",
     "To calculate storage cost",
-    "To set the corporate font",
+    "To decide which backup tape rotation applies",
     "To decide who may access data and how it must be handled"
    ],
    "answer": 3,
@@ -2077,7 +2077,7 @@
    "choices": [
     "Detection that the case was opened",
     "Prevention of theft",
-    "Cooling efficiency of the server racks",
+    "Encryption of data stored on the disks",
     "Encryption of the drives"
    ],
    "answer": 0,
@@ -2705,7 +2705,7 @@
    "id": "d1q-0113",
    "q": "An organisation wants to limit what a compromised cloud role can do. Which design choice helps most?",
    "choices": [
-    "Disable logging to reduce noise",
+    "Grant broad administrator rights for flexibility",
     "Attach a broad admin policy and monitor",
     "Grant only the specific actions the workload uses",
     "Use the root account for all of the initial setup work"
@@ -2828,7 +2828,7 @@
     "Store it in the web root",
     "Name it public.key",
     "Encrypt it at rest and restrict file permissions",
-    "Email it to the team"
+    "Keep a copy in the shared team folder"
    ],
    "answer": 2,
    "explanation": "Keys need the same protection as the data they protect: encryption at rest, strict permissions and audit of use.",
@@ -2902,7 +2902,7 @@
    "choices": [
     "A policy document",
     "A warning banner on the page",
-    "A security poster",
+    "A printed data handling reminder",
     "Data loss prevention"
    ],
    "answer": 3,
@@ -3053,7 +3053,7 @@
     "The backup schedule",
     "Revenue and availability when staff and tolerance for risk are low",
     "The vendor relationship",
-    "The marketing budget"
+    "The budget for the annual training program"
    ],
    "answer": 1,
    "explanation": "Freezes reduce the chance of a self-inflicted outage at the worst moment and keep engineering attention on operations.",
@@ -3125,10 +3125,10 @@
    "id": "d1q-0141",
    "q": "Which practice protects against a downgrade to a weaker cipher during negotiation?",
    "choices": [
-    "Disable certificates",
+    "Use a certificate signed by an internal CA",
     "Use HTTP instead",
     "Enforce a minimum protocol version and a defined cipher list",
-    "Allow all ciphers for compatibility"
+    "Allow every cipher suite for client compatibility"
    ],
    "answer": 2,
    "explanation": "A strict server-side policy removes the weaker options an attacker would try to negotiate.",
@@ -3246,7 +3246,7 @@
    "q": "Which action best protects a public web server's private key?",
    "choices": [
     "Commit it to the repository",
-    "Email it to support",
+    "Keep a copy in the deployment script",
     "Store it in an HSM or KMS and never export it",
     "Copy it to the developer laptop"
    ],
@@ -3306,7 +3306,7 @@
    "q": "Which governance artifact assigns accountability for a control?",
    "choices": [
     "A backup log from last night",
-    "A vendor brochure",
+    "An unsigned vendor datasheet",
     "A control ownership record",
     "A network diagram"
    ],
@@ -3320,8 +3320,8 @@
    "id": "d1q-0154",
    "q": "Which activity is part of configuration management?",
    "choices": [
-    "Writing marketing copy",
-    "Designing logos",
+    "Negotiating renewal pricing with vendors",
+    "Scheduling user training sessions",
     "Scheduling meetings",
     "Maintaining approved baselines and detecting drift"
    ],
@@ -3397,7 +3397,7 @@
    "choices": [
     "Sanitise or destroy the storage per policy",
     "Delete the DNS record for the host from the zone",
-    "Remove it from monitoring",
+    "Remove it from the monitoring system",
     "Cancel the support contract"
    ],
    "answer": 0,
@@ -3470,7 +3470,7 @@
    "id": "d1q-0164",
    "q": "Which practice best protects an encryption key used for backups?",
    "choices": [
-    "Email it with the backup",
+    "Keep it on the same backup medium",
     "Store it separately from the backup media under different access control",
     "Store it on the same tape",
     "Publish it for recovery"
@@ -3785,7 +3785,7 @@
    "id": "d1q-0185",
    "q": "Which control detects an unauthorised person in a secure room after hours?",
    "choices": [
-    "UPS battery unit",
+    "Uninterruptible power supply unit",
     "Firewall",
     "Motion sensor",
     "Cable lock"
@@ -3921,7 +3921,7 @@
    "q": "Which statement about emergency changes is correct?",
    "choices": [
     "They need no approval",
-    "They skip testing before the release",
+    "They bypass logging for speed",
     "They skip documentation",
     "They need retrospective review"
    ],
@@ -4010,10 +4010,10 @@
    "id": "d1q-0200",
    "q": "Which practice reduces the chance of a supply chain attack through a vendor update?",
    "choices": [
-    "Trust all vendors",
+    "Accept every update the vendor publishes automatically",
     "Stage and verify updates",
     "Auto-apply everything",
-    "Disable signing on the build"
+    "Pull updates directly from a mirror without signatures"
    ],
    "answer": 1,
    "explanation": "Staged rollout and signature checks catch a compromised update before it reaches the whole estate.",
@@ -4070,9 +4070,9 @@
    "id": "d1q-0204",
    "q": "Which practice prevents a certificate from being used after an employee leaves?",
    "choices": [
-    "Ignore it until the next audit",
+    "Shorten the certificate lifetime for future users",
     "Revoke and reissue",
-    "Wait for expiry",
+    "Rotate the CA root key on a schedule",
     "Share the key"
    ],
    "answer": 1,
@@ -4102,7 +4102,7 @@
    "choices": [
     "Copy production data into the test environment",
     "Share credentials",
-    "Disable logging",
+    "Copy production data without changes",
     "Use synthetic or masked data"
    ],
    "answer": 3,
@@ -4145,7 +4145,7 @@
    "id": "d1q-0209",
    "q": "Which practice limits exposure from a shared printer holding documents?",
    "choices": [
-    "Shared PIN for the office printer queue",
+    "A shared PIN for every user",
     "No retention",
     "Pull printing with badge release",
     "Open trays"
@@ -4177,8 +4177,8 @@
    "choices": [
     "Periodic inventory reconciliation",
     "Assume tagging is correct everywhere",
-    "Ignore billing",
-    "Disable monitoring"
+    "Review cost reports for the largest services each month",
+    "Rely on resource tags added by each team"
    ],
    "answer": 0,
    "explanation": "Resources created outside process are unpatched and unmonitored, so reconciliation finds them.",
@@ -4205,8 +4205,8 @@
    "id": "d1q-0213",
    "q": "Which practice ensures a cryptographic migration is possible?",
    "choices": [
-    "Wait for a breach to happen first",
-    "Ignore dependencies",
+    "Choose the strongest algorithm available today",
+    "Wait for the standards body to finalize guidance",
     "Inventory where crypto is used",
     "Assume it is documented"
    ],
@@ -4416,7 +4416,7 @@
    "q": "Which practice reduces risk from an unpatched firmware on a server?",
    "choices": [
     "Firmware in the patch cycle",
-    "Ignore firmware",
+    "Defer firmware updates to the next hardware refresh",
     "Patch the OS only and then stop",
     "Disable updates"
    ],
@@ -4445,7 +4445,7 @@
    "id": "d1q-0229",
    "q": "Which practice keeps a third-party integration from bypassing controls?",
    "choices": [
-    "Disable logging",
+    "Allow it to use a shared admin account",
     "Use root for every administrative task here",
     "Route it through the same policy checks",
     "Exempt it"
@@ -5257,7 +5257,7 @@
    "choices": [
     "Implicit deny",
     "Implicit allow",
-    "Open access",
+    "Allow all access unless blocked later",
     "Discretionary trust"
    ],
    "answer": 0,
@@ -5273,7 +5273,7 @@
     "Fail open",
     "Kerckhoffs's principle",
     "Security through obscurity",
-    "Open access"
+    "Secrecy of the algorithm design"
    ],
    "answer": 1,
    "explanation": "The security of a cryptosystem should depend on the key, not secrecy of the algorithm, which is why public algorithms like AES are trusted.",
@@ -5450,7 +5450,7 @@
    "id": "d1q-0296",
    "q": "Which step ensures only authorized changes to a security policy engine are made?",
    "choices": [
-    "Disabled logging",
+    "Direct edits by any engineer",
     "Role-based administration with approvals",
     "Shared admin login",
     "Open editing"
@@ -5540,7 +5540,7 @@
    "id": "d1q-0302",
    "q": "Which standard layout separates cold and hot air in a data center?",
    "choices": [
-    "Open floor plan",
+    "An open floor plan with mixed airflow",
     "Mixed racks with random airflow",
     "Single aisle",
     "Hot and cold aisles"
@@ -5662,7 +5662,7 @@
    "choices": [
     "Distribution list for general announcements",
     "Phone tree used for emergency call outs",
-    "Seating chart kept by facilities",
+    "A list of staff on the project team",
     "Approval chain defined in the change policy"
    ],
    "answer": 3,
@@ -5690,7 +5690,7 @@
    "id": "d1q-0312",
    "q": "Which dependency check helps avoid breaking other systems when a service is changed?",
    "choices": [
-    "Reviewing the color coding of the cables",
+    "Checking which firewall vendor supplies the edge device",
     "Mapping which applications rely on the service",
     "Counting the licenses installed on each server",
     "Checking the age of the rack hardware"
@@ -5841,8 +5841,8 @@
    "q": "Which resource helps reduce the risk of one administrator making an irreversible mistake?",
    "choices": [
     "A longer password for the account",
-    "A larger monitor for the admin",
-    "A different desk location",
+    "Adding more monitors for the admin",
+    "Longer working hours for the admin",
     "Peer review and tested backups before changes"
    ],
    "answer": 3,
@@ -5872,8 +5872,8 @@
    "choices": [
     "Give every employee administrator rights",
     "Define logging, alerting, and ownership before go live",
-    "Turn off existing monitoring to avoid conflicts",
-    "Skip testing because the vendor is trusted"
+    "Configure alerts to page the whole company",
+    "Deploy to all environments at once without a pilot"
    ],
    "answer": 1,
    "explanation": "A tool without owners and alerts will not be maintained or watched, so operational readiness is part of any deployment.",
@@ -5885,7 +5885,7 @@
    "id": "d1q-0325",
    "q": "Which technique helps verify that a security control works as intended?",
    "choices": [
-    "Trusting the vendor brochure alone",
+    "Trusting the vendor documentation alone",
     "Waiting for a real attack to learn",
     "Testing the control with realistic scenarios",
     "Assuming it works if it is installed"
@@ -5976,9 +5976,9 @@
    "q": "Which action should be taken if a system cannot meet a required baseline setting?",
    "choices": [
     "Request a documented exception with compensating controls",
-    "Ignore the requirement silently",
-    "Remove the system from the inventory",
-    "Disable logging on the system"
+    "Mark the system compliant without evidence",
+    "Lower the baseline for all similar systems",
+    "Move the system to a separate subnet and close the ticket"
    ],
    "answer": 0,
    "explanation": "Exceptions create tracked risk with an owner, compensating measures, and an end date, instead of hidden gaps in the baseline.",
@@ -6022,7 +6022,7 @@
    "choices": [
     "Running scripts on all servers simultaneously",
     "Skipping a test run",
-    "Disabling logging for speed",
+    "Disabling change logs to finish faster",
     "Transactional changes with a tested rollback procedure"
    ],
    "answer": 3,
@@ -6053,7 +6053,7 @@
     "No logging on devices",
     "Individual accounts with centralized AAA",
     "One shared password for all admins",
-    "Password on a sticky note"
+    "A shared password written on the device"
    ],
    "answer": 1,
    "explanation": "Individual accounts make actions attributable, and central AAA allows quick revocation and consistent policies across devices.",
@@ -6112,8 +6112,8 @@
    "choices": [
     "A fiscal calendar printout",
     "A major architecture change or new threat",
-    "A change in office wallpaper",
-    "A new coffee machine"
+    "A change in the office seating plan",
+    "The renewal of a facilities contract"
    ],
    "answer": 1,
    "explanation": "Assessments become stale when systems or threats change, so significant events prompt updates to risk and controls.",
@@ -6125,8 +6125,8 @@
    "id": "d1q-0341",
    "q": "Which statement about security documentation is best practice?",
    "choices": [
-    "Never update it after publication",
-    "Share it publicly with all details",
+    "Publish it once and never revise it",
+    "Share every detail with all external parties",
     "Keep it current, controlled, and available to those who need it",
     "Store it only on the system it describes"
    ],

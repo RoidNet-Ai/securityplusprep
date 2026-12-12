@@ -2268,8 +2268,8 @@
    "choices": [
     "A read-only copy of the production database for maximum realism",
     "Use data masking/synthetic data in the test environment",
-    "Email the data to the test team",
-    "Disable logging"
+    "Give developers read access to the production database",
+    "Copy the production data and remove only the names"
    ],
    "answer": 1,
    "explanation": "Masked or synthetic data preserves format and volume without exposing real personal data, satisfying privacy requirements.",
@@ -3327,9 +3327,9 @@
    "q": "Which practice reduces risk from a compromised hypervisor management interface?",
    "choices": [
     "Isolate the management network",
-    "Publish it to the internet",
+    "Publish it to the internet for vendor access",
     "Share the admin password",
-    "Disable logging"
+    "Disable logging on the management plane"
    ],
    "answer": 0,
    "explanation": "Management planes control every guest, so they belong on a separate network with strong authentication and monitoring.",
@@ -3461,7 +3461,7 @@
    "id": "d3q-0051",
    "q": "Which practice protects secrets used by a serverless function?",
    "choices": [
-    "Email them to developers",
+    "Embed them in the function source code",
     "Store them in a managed secret store",
     "Embed them in the function code",
     "Put them in environment logs"
@@ -3553,7 +3553,7 @@
    "choices": [
     "Lengthen the account name",
     "Add more services",
-    "Remove logging",
+    "Remove logging for the affected role",
     "Rotate credentials and monitor their use"
    ],
    "answer": 3,
@@ -3941,10 +3941,10 @@
    "id": "d3q-0083",
    "q": "Which practice keeps a restore from reintroducing malware?",
    "choices": [
-    "Disable logging",
+    "Restore from the newest backup without checking its age",
     "Scan before promotion",
     "Restore directly",
-    "Skip validation"
+    "Restore only the operating system files"
    ],
    "answer": 1,
    "explanation": "Backups can contain the intruder, so restore points are scanned and validated before production use.",
@@ -4048,8 +4048,8 @@
    "choices": [
     "Session recording and MFA",
     "Shared password",
-    "Open access",
-    "No logging"
+    "A shared administrator password for the jump host",
+    "Allow direct internet access from the host"
    ],
    "answer": 0,
    "explanation": "Recording sessions and requiring a second factor makes misuse visible and harder.",
@@ -4288,8 +4288,8 @@
    "choices": [
     "Central guardrails and inventory",
     "Local admin only",
-    "No tagging",
-    "No logging"
+    "Tags applied manually by each team",
+    "Quarterly cost reviews by the finance team"
    ],
    "answer": 0,
    "explanation": "Guardrails and inventory keep every account visible and inside policy from creation.",
@@ -4332,8 +4332,8 @@
    "q": "Which statement about OT network design is correct?",
    "choices": [
     "Share one flat network",
-    "Allow direct internet",
-    "Disable monitoring",
+    "Allow direct internet access from the OT network",
+    "Disable monitoring on the OT network",
     "Keep OT separate from IT"
    ],
    "answer": 3,
@@ -4829,7 +4829,7 @@
     "Insecure function code and excess permissions",
     "Physical server theft",
     "Hypervisor patching",
-    "Data center cooling"
+    "Physical security of the provider's facilities"
    ],
    "answer": 0,
    "explanation": "The provider runs the servers, so the customer remains responsible for function code, dependencies, and the permissions attached to each function.",
@@ -5444,7 +5444,7 @@
     "Power strip",
     "Generator",
     "Surge protector",
-    "Battery in a laptop"
+    "Surge protector with a built in fuse"
    ],
    "answer": 1,
    "explanation": "Generators run on fuel and take time to start, so UPS units cover the transition and orderly shutdowns.",
@@ -5861,10 +5861,10 @@
    "id": "d3q-0211",
    "q": "Which concern is unique to serverless platforms?",
    "choices": [
-    "Cable length",
+    "Physical hardware failure in the provider's racks",
     "Over-permissive function roles",
-    "Rack space",
-    "Cooling"
+    "Hypervisor patching on the provider's hosts",
+    "Power redundancy at the provider's facility"
    ],
    "answer": 1,
    "explanation": "Each function has its own permissions, and broad roles let a compromised function reach many resources.",

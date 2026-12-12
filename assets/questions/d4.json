@@ -1012,7 +1012,7 @@
     "Validate content type and magic bytes, store outside the web root, scan, and serve with safe headers",
     "Trust the client-supplied Content-Type header and store files in a folder outside version control on the server",
     "Rename files to .jpg",
-    "Trust the file extension"
+    "Check only the file extension against an allow list"
    ],
    "answer": 0,
    "explanation": "Verify real content, never execute uploads, keep them outside executable paths, and scan for malware. Extensions and renames are cosmetic.",
@@ -1837,8 +1837,8 @@
    "q": "DLP flags an engineer repeatedly uploading proprietary source code to a personal code repository days before their resignation. What is the best FIRST step?",
    "choices": [
     "Preserve evidence, restrict further exfiltration and involve HR/legal per the incident process",
-    "Delete their repo",
-    "Ignore until exit interview",
+    "Block the engineer's account and close the alert",
+    "Wait for the exit interview before acting",
     "Confront them publicly"
    ],
    "answer": 0,
@@ -2402,9 +2402,9 @@
    "q": "Which incident response step is specific to an AI data leak through prompts?",
    "choices": [
     "Rename the model",
-    "Ignore it if no one complained",
+    "Retrain the model on a clean dataset only",
     "Identify which prompts and data were exposed, revoke affected keys and notify according to policy and law",
-    "Delete all backups immediately"
+    "Rotate the API keys used by the model"
    ],
    "answer": 2,
    "explanation": "Scoping the exposure, revoking access and notifying as required are core response steps. Original question, not an exam item.",
@@ -2568,8 +2568,8 @@
    "choices": [
     "Close the ticket",
     "Apply a compensating control",
-    "Ignore the finding",
-    "Disable logging on the host itself"
+    "Wait for the vendor's next scheduled release",
+    "Disable the vulnerable feature for all users permanently"
    ],
    "answer": 1,
    "explanation": "Isolation, virtual patching or extra monitoring reduces risk until the real fix is possible, and the decision is documented.",
@@ -2989,7 +2989,7 @@
     "Badge logs",
     "Firewall and flow logs",
     "Mail logs from the gateway",
-    "Printer logs"
+    "Print server logs"
    ],
    "answer": 1,
    "explanation": "Egress records reveal the destination and volume of outbound traffic, which is how beaconing and exfiltration are spotted.",
@@ -3078,7 +3078,7 @@
    "choices": [
     "The helpdesk",
     "The vendor",
-    "The marketing team",
+    "The IT operations manager alone",
     "Legal and compliance with the incident lead"
    ],
    "answer": 3,
@@ -3181,10 +3181,10 @@
    "id": "d4q-0052",
    "q": "Which practice reduces risk when disposing of a laptop with an encrypted disk?",
    "choices": [
-    "Remove the battery",
+    "Delete the user profile and reinstall the OS",
     "Rename the host",
     "Destroy the key and verify the wipe",
-    "Delete the user profile"
+    "Format the disk with a quick format"
    ],
    "answer": 2,
    "explanation": "Key destruction makes the data unrecoverable, and verification produces the record that disposal was completed.",
@@ -3421,7 +3421,7 @@
    "id": "d4q-0068",
    "q": "Which alert tuning change reduces false positives without hiding real attacks?",
    "choices": [
-    "Ignore the source",
+    "Silence the rule for every source",
     "Raise severity",
     "Add context and thresholds to the rule",
     "Disable the rule"
@@ -3556,8 +3556,8 @@
    "id": "d4q-0077",
    "q": "Which practice limits the impact of a compromised federation trust?",
    "choices": [
-    "Trust every claim",
-    "Disable logging",
+    "Accept every claim the partner identity provider sends",
+    "Extend token lifetimes to reduce prompts",
     "Use one global role",
     "Restrict which identities may access which application"
    ],
@@ -3753,8 +3753,8 @@
    "choices": [
     "Verify signatures before deployment",
     "Deploy from any mirror",
-    "Skip provenance",
-    "Disable scanning"
+    "Rely on the repository host's reputation alone",
+    "Scan the artifact only after deployment"
    ],
    "answer": 0,
    "explanation": "Signature verification ties the deployed artefact to the trusted build, which blocks substitution.",
@@ -3766,7 +3766,7 @@
    "id": "d4q-0091",
    "q": "Which statement about guardrails in automation is correct?",
    "choices": [
-    "They remove logging",
+    "They remove logging from workflows",
     "They constrain what automation may change",
     "They slow every action",
     "They replace approvals"
@@ -3781,10 +3781,10 @@
    "id": "d4q-0092",
    "q": "Which practice keeps an automated response from locking out administrators?",
    "choices": [
-    "Remove MFA",
+    "Require MFA for every account without exceptions",
     "Share one admin account",
     "Exclude break-glass accounts with alerting",
-    "Disable the playbook"
+    "Disable the playbook for all administrators"
    ],
    "answer": 2,
    "explanation": "A monitored exception for emergency accounts prevents a self-inflicted outage while keeping the action auditable.",
@@ -3841,7 +3841,7 @@
    "id": "d4q-0096",
    "q": "Which data source best shows what a user did inside a SaaS application?",
    "choices": [
-    "Printer logs",
+    "Print server logs",
     "DNS logs for the tenant",
     "Application audit logs",
     "Firewall logs"
@@ -3901,10 +3901,10 @@
    "id": "d4q-0100",
    "q": "Which practice identifies which hosts talked to a known malicious address?",
    "choices": [
-    "Reading the handbook",
+    "Reviewing the acceptable use policy for web access",
     "Reviewing licences",
     "Searching flow and DNS records",
-    "Checking printer queues"
+    "Checking the patch status of every endpoint"
    ],
    "answer": 2,
    "explanation": "Historical flow and DNS data answers exposure questions quickly during scoping.",
@@ -3962,7 +3962,7 @@
    "q": "Which practice reduces risk from an over-privileged automation role?",
    "choices": [
     "Share the role",
-    "Disable logging",
+    "Disable logging for the automation role",
     "Scope the role to the specific actions used",
     "Grant admin"
    ],
@@ -3994,7 +3994,7 @@
     "Patch and verify before reconnecting",
     "Reconnect immediately",
     "Restore from the oldest backup",
-    "Disable monitoring"
+    "Disable monitoring on the restored host"
    ],
    "answer": 0,
    "explanation": "Reconnecting an unpatched host returns the attacker's entry point, so validation precedes reconnection.",
@@ -4081,10 +4081,10 @@
    "id": "d4q-0112",
    "q": "Which practice reduces risk from removable media?",
    "choices": [
-    "Disable logging",
+    "Log every USB insertion without blocking",
     "Use larger drives",
     "Block or control USB storage by policy",
-    "Allow all devices"
+    "Allow all devices once antivirus scans them"
    ],
    "answer": 2,
    "explanation": "Controlling removable media blocks a common exfiltration and malware path while allowing approved exceptions.",
@@ -4141,8 +4141,8 @@
    "id": "d4q-0116",
    "q": "Which practice limits risk from a jailbroken or rooted phone?",
    "choices": [
-    "Ignore the rooted device state",
-    "Disable encryption",
+    "Allow the device if the user accepts the risk",
+    "Require a longer screen lock passcode on it",
     "Block non-compliant devices",
     "Allow them with a warning"
    ],
@@ -4533,7 +4533,7 @@
    "choices": [
     "Active exploitation of an exposed, critical asset",
     "The age of the vendor",
-    "The color of the server",
+    "How recently the vendor's logo changed",
     "The size of the patch file"
    ],
    "answer": 0,
@@ -4548,8 +4548,8 @@
    "choices": [
     "Removing monitoring",
     "Compensating controls such as segmentation or a virtual patch",
-    "Ignoring the finding",
-    "Disabling logging"
+    "Defer the finding to the next quarterly review",
+    "Increase log retention on the affected host"
    ],
    "answer": 1,
    "explanation": "Compensating controls reduce exposure until a fix can be installed, and the exception should be documented with a review date.",
@@ -4848,7 +4848,7 @@
    "choices": [
     "Asset tags",
     "Threat intelligence feeds using STIX and TAXII",
-    "Employee handbook",
+    "Internal asset inventory spreadsheets",
     "Backup catalog"
    ],
    "answer": 1,
@@ -5446,7 +5446,7 @@
    "id": "d4q-0203",
    "q": "Which asset management step comes first when securing devices on a network?",
    "choices": [
-    "Changing logo colors",
+    "Purchasing an additional vulnerability scanner license",
     "Maintaining an accurate inventory",
     "Buying new firewalls",
     "Writing a retirement plan"
@@ -5462,9 +5462,9 @@
    "q": "Which tag type on equipment allows quick scanning to match devices to the inventory?",
    "choices": [
     "Sticker without ID",
-    "Handwritten note",
+    "A handwritten note on each device",
     "Barcode or RFID asset tag",
-    "Paint color"
+    "A written label listing the department owner"
    ],
    "answer": 2,
    "explanation": "Tags tied to inventory records make audits and loss detection faster and reduce errors in tracking.",
@@ -5598,7 +5598,7 @@
    "choices": [
     "Disk partitioning",
     "Screen resolution",
-    "Font settings",
+    "Mobile device management enrollment profiles",
     "Application allow listing"
    ],
    "answer": 3,
@@ -5674,7 +5674,7 @@
     "Many connection attempts to varied ports",
     "One allowed web request",
     "Single DNS lookup",
-    "One VPN logon"
+    "One VPN logon from a known user"
    ],
    "answer": 0,
    "explanation": "Scans probe many ports or hosts in a short time, which creates a distinctive pattern of denied connections.",
@@ -5732,7 +5732,7 @@
    "q": "Which concern arises when automation uses a powerful shared account?",
    "choices": [
     "Excess privilege and weak accountability",
-    "Faster logons",
+    "Faster logons for all employees",
     "Better audits",
     "Fewer logs"
    ],
@@ -5776,9 +5776,9 @@
    "id": "d4q-0225",
    "q": "Which strategy limits the effect of vulnerable third party libraries discovered later?",
    "choices": [
-    "Ignoring updates",
+    "Pin every library to its current version permanently",
     "Writing code without libraries",
-    "Disabling backups",
+    "Replace third party libraries with in-house code",
     "Maintaining an SBOM and dependency scanning"
    ],
    "answer": 3,
@@ -5808,8 +5808,8 @@
    "choices": [
     "Switch off logging",
     "Prioritize remediation and track to closure",
-    "Delete the report",
-    "Wait for next year"
+    "Mark it as accepted after a quick review",
+    "Fix it only when the next scan reports it again"
    ],
    "answer": 1,
    "explanation": "Findings need owners, deadlines, and validation. Severity and exposure determine the target timeframe.",
@@ -5821,7 +5821,7 @@
    "id": "d4q-0228",
    "q": "Which report format best helps technical teams fix findings?",
    "choices": [
-    "Marketing brochure",
+    "An executive summary written for the board",
     "Network cable list",
     "Detailed findings with affected hosts and remediation steps",
     "One line summary"
@@ -5926,10 +5926,10 @@
    "id": "d4q-0235",
    "q": "Which action should security take after a user reports clicking a phishing link?",
    "choices": [
-    "Delete the report",
+    "Send the user a reminder about phishing training",
     "Reset credentials, review sessions, and check for compromise",
-    "Ignore if nothing happened",
-    "Wait a week"
+    "Monitor the account quietly for a few weeks",
+    "Block the sender domain and take no further action"
    ],
    "answer": 1,
    "explanation": "Treat it as possible compromise. Revoke sessions, reset passwords, check mailbox rules, and scan the endpoint for follow up activity.",
@@ -5941,10 +5941,10 @@
    "id": "d4q-0236",
    "q": "Which mailbox change after a compromise should responders look for first?",
    "choices": [
-    "Larger font settings in mail clients",
-    "Different signature color",
+    "A change in the default mail client language",
+    "An updated email signature with a new title",
     "Hidden forwarding or inbox rules",
-    "New wallpaper"
+    "A larger mailbox storage quota"
    ],
    "answer": 2,
    "explanation": "Attackers often create forwarding rules to keep access to mail after a password reset, so rules must be reviewed.",
@@ -6213,7 +6213,7 @@
    "choices": [
     "Capture memory and a disk image for evidence",
     "Reinstall the OS immediately",
-    "Delete the logs to save space",
+    "Delete the logs to save disk space",
     "Change the hostname only"
    ],
    "answer": 0,
@@ -6272,8 +6272,8 @@
    "q": "Which log would confirm what a user ran with elevated rights on a Linux system?",
    "choices": [
     "Sudo and authentication logs",
-    "Printer queue logs",
-    "Screensaver settings",
+    "Print queue logs on the server",
+    "Screen lock timeout configuration on the host",
     "Calendar entries"
    ],
    "answer": 0,
@@ -6392,8 +6392,8 @@
    "q": "Which artifact in Windows records programs recently executed and can show prior attacker tools?",
    "choices": [
     "Prefetch files",
-    "Wallpaper settings",
-    "Printer drivers",
+    "Display resolution settings in the user profile",
+    "Installed printer driver packages",
     "Language packs"
    ],
    "answer": 0,
@@ -6409,7 +6409,7 @@
     "The brand of the drive",
     "Documented chain of custody and integrity checks",
     "The size of the evidence file",
-    "The color of the storage label"
+    "The make and model of the storage device"
    ],
    "answer": 1,
    "explanation": "Courts need proof that the evidence was handled properly and not changed, which is shown by custody records and matching hashes.",
@@ -6436,9 +6436,9 @@
    "id": "d4q-0269",
    "q": "Which recovery task should follow rebuilding a compromised server?",
    "choices": [
-    "Remove logging to improve speed",
+    "Reconnect it right away to restore service",
     "Reuse the old passwords",
-    "Skip patch installation",
+    "Restore the previous administrator passwords",
     "Verify integrity and monitor for reinfection"
    ],
    "answer": 3,
@@ -6453,7 +6453,7 @@
    "choices": [
     "Alerting on suspicious mailbox rules and logins",
     "Longer meeting agendas",
-    "Larger monitor sizes",
+    "Larger monitor sizes in the SOC",
     "Older operating systems"
    ],
    "answer": 0,
@@ -6466,10 +6466,10 @@
    "id": "d4q-0271",
    "q": "Which action should happen to credentials exposed during an incident?",
    "choices": [
-    "Email them to the team",
+    "Email them to the project team",
     "Reset them and revoke active sessions and tokens",
     "Leave them until the next review",
-    "Share them with the vendor"
+    "Share them with the vendor for review"
    ],
    "answer": 1,
    "explanation": "Resetting passwords alone is not enough, since stolen sessions and tokens can continue to work until revoked.",
@@ -6481,8 +6481,8 @@
    "id": "d4q-0272",
    "q": "Which approach supports faster recovery from ransomware?",
    "choices": [
-    "Ignoring the incident until backups finish",
-    "Disabling all monitoring",
+    "Paying the ransom to speed up decryption",
+    "Restoring from the newest backup without testing",
     "Tested offline or immutable backups",
     "Paying the ransom promptly"
    ],
@@ -6497,8 +6497,8 @@
    "q": "Which document should be updated after the incident to improve future handling?",
    "choices": [
     "Vendor price lists",
-    "Office floor plans",
-    "Holiday calendar for the support team",
+    "Office floor plans for the building",
+    "Procurement templates for the security team",
     "Incident response playbooks"
    ],
    "answer": 3,

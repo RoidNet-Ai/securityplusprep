@@ -989,7 +989,7 @@
    "choices": [
     "SOC 2 report",
     "Balance sheet",
-    "Press release",
+    "A vendor's public sales presentation",
     "User manual"
    ],
    "answer": 0,
@@ -1002,7 +1002,7 @@
    "id": "d5q-0017",
    "q": "Which practice assesses a supplier before signing and then monitors it?",
    "choices": [
-    "Logo approval",
+    "Approval of the vendor's purchase order",
     "Ongoing vendor risk management",
     "One-time questionnaire",
     "Price negotiation"
@@ -1182,7 +1182,7 @@
    "id": "d5q-0029",
    "q": "Which statement distinguishes an audit from an assessment?",
    "choices": [
-    "An audit needs no evidence",
+    "An audit needs no supporting evidence",
     "An audit verifies against defined criteria with evidence",
     "An assessment replaces an audit",
     "They are identical"
@@ -1245,7 +1245,7 @@
     "A longer password policy",
     "Regular simulations with coaching",
     "One annual slide deck",
-    "A poster in the lobby"
+    "A reminder sticker on each monitor about passwords"
    ],
    "answer": 1,
    "explanation": "Simulations give immediate, relevant feedback and measure improvement, unlike one-off awareness material.",
@@ -1257,7 +1257,7 @@
    "id": "d5q-0034",
    "q": "Which awareness approach suits developers better than generic training?",
    "choices": [
-    "A password poster",
+    "A single yearly slide deck on password hygiene",
     "A fire drill",
     "Role-specific secure coding training",
     "General phishing slides"
@@ -1438,7 +1438,7 @@
    "q": "Which practice verifies that a supplier still meets requirements after onboarding?",
    "choices": [
     "A price review",
-    "A logo audit",
+    "A review of the vendor's marketing claims",
     "Periodic reassessment",
     "A single questionnaire"
    ],
@@ -1454,7 +1454,7 @@
    "choices": [
     "They replace encryption",
     "They are optional",
-    "They are marketing documents",
+    "They are public service level reports",
     "They define how a processor may handle personal data"
    ],
    "answer": 3,
@@ -1513,7 +1513,7 @@
    "q": "Which statement about legal hold is correct?",
    "choices": [
     "It speeds up deletion",
-    "It applies to marketing only",
+    "It applies only to financial records",
     "It is optional during litigation",
     "It suspends deletion of relevant data"
    ],
@@ -1574,7 +1574,7 @@
    "choices": [
     "It lists passwords",
     "It replaces the policy",
-    "It is a marketing plan",
+    "It is a vendor contract for managed security services",
     "It defines the programme's scope, authority and reporting line"
    ],
    "answer": 3,
@@ -1618,7 +1618,7 @@
    "q": "Which practice builds a culture that reports incidents early?",
    "choices": [
     "Hiding errors",
-    "Ignoring near misses",
+    "Ignoring near misses in reports",
     "A blame-free reporting process",
     "Punishing reporters"
    ],
@@ -2308,7 +2308,7 @@
    "q": "Which policy tells staff how to request, test, approve, and document modifications to production systems?",
    "choices": [
     "Change management policy",
-    "Clean desk policy",
+    "Clean desk policy for staff areas",
     "Data retention and destruction policy",
     "Onboarding policy"
    ],
@@ -2458,7 +2458,7 @@
    "q": "Which external source requires compliance and carries legal penalties if ignored?",
    "choices": [
     "Best practice",
-    "Internal memo",
+    "An internal memo from management",
     "Regulation",
     "Guideline"
    ],
@@ -2490,7 +2490,7 @@
     "Separation of duties",
     "Job rotation",
     "Mandatory vacation",
-    "Clean desk and screen lock policy"
+    "Mandatory vacation for all staff"
    ],
    "answer": 0,
    "explanation": "Dividing steps, such as requesting and approving payments, makes fraud require collusion.",
@@ -2594,7 +2594,7 @@
    "choices": [
     "Wi-Fi analyzer",
     "Packet sniffer",
-    "Port scanner run from the help desk",
+    "Port scanning of the managed devices",
     "Mobile device management"
    ],
    "answer": 3,
@@ -2982,7 +2982,7 @@
    "id": "d5q-0149",
    "q": "A user asks a company to erase all personal data it holds about them. Which GDPR right is being used?",
    "choices": [
-    "Right to restrict marketing only",
+    "The right to restrict direct marketing only",
     "Right to erasure",
     "Right to portability",
     "Right to rectification"
@@ -3224,7 +3224,7 @@
    "choices": [
     "Count of firewalls",
     "Metrics such as completion, click, and report rates",
-    "Number of posters printed",
+    "Number of posters printed this year",
     "Length of the policy"
    ],
    "answer": 1,
@@ -3450,7 +3450,7 @@
     "Senior management",
     "Help desk staff",
     "Vendor sales team",
-    "Contract cleaners"
+    "The internal audit team"
    ],
    "answer": 0,
    "explanation": "Risks above tolerance require approval from those with authority over the business impact, and the approval should be recorded.",
@@ -3492,9 +3492,9 @@
    "id": "d5q-0183",
    "q": "Which key performance indicator would show detection and response improvement?",
    "choices": [
-    "Number of office plants",
+    "The number of security policies published",
     "Annual leave days",
-    "Printer jams per month across the offices",
+    "The number of vulnerability scans run each month",
     "Mean time to detect and respond"
    ],
    "answer": 3,
@@ -3614,7 +3614,7 @@
    "choices": [
     "Closing the risk register",
     "Deleting findings",
-    "Ignoring monitoring",
+    "Ignoring monitoring until next year",
     "Selecting and applying a risk response"
    ],
    "answer": 3,
@@ -3837,10 +3837,10 @@
    "id": "d5q-0206",
    "q": "Which activity should happen when new regulations affect existing controls?",
    "choices": [
-    "Delete old policies",
-    "Ignore until renewal",
+    "Archive the old policies and keep operating",
+    "Wait for the next scheduled annual policy review",
     "Update the compliance requirements and reassess controls",
-    "Wait for an audit finding"
+    "Wait for an audit finding to raise it"
    ],
    "answer": 2,
    "explanation": "Laws change, so organizations monitor them, map requirements to controls, and update policies and training.",
@@ -4062,7 +4062,7 @@
    "id": "d5q-0221",
    "q": "Which training should system administrators receive beyond general awareness?",
    "choices": [
-    "Marketing basics",
+    "General orientation slides for all new staff",
     "Role specific training on secure administration",
     "Less training",
     "Only general slides"
@@ -4154,7 +4154,7 @@
    "choices": [
     "Reuse one strong password",
     "Write passwords on a monitor note",
-    "Share with coworkers",
+    "Share passwords with coworkers",
     "Use a unique passphrase for each account with a manager"
    ],
    "answer": 3,
@@ -4198,7 +4198,7 @@
    "q": "Which hazard comes from posting a photo of a desk with a visible badge or whiteboard?",
    "choices": [
     "Better morale from sharing office photos",
-    "Longer battery",
+    "A longer retention period for the image",
     "Information leakage",
     "Faster printing"
    ],
@@ -4242,10 +4242,10 @@
    "id": "d5q-0233",
    "q": "Which action is best for a user who suspects their account was compromised?",
    "choices": [
-    "Tell no one and wait to see what happens",
+    "Change the password and tell no one",
     "Report it immediately to security",
-    "Wait to see what happens",
-    "Delete the account"
+    "Wait a few days to see if anything unusual happens",
+    "Ask a coworker to check the account first"
    ],
    "answer": 1,
    "explanation": "Fast reporting lets responders reset credentials, revoke sessions, and look for related activity before damage spreads.",
@@ -4289,7 +4289,7 @@
    "choices": [
     "Designated communications or public relations lead",
     "Any analyst",
-    "The intern",
+    "The IT help desk team lead",
     "A random manager"
    ],
    "answer": 0,
@@ -4305,7 +4305,7 @@
     "Procurement",
     "Legal counsel",
     "Facilities",
-    "Marketing"
+    "The sales and marketing department"
    ],
    "answer": 1,
    "explanation": "Legal advises on notification duties, privilege, and wording. Missing a legal obligation can lead to major penalties.",
@@ -4317,7 +4317,7 @@
    "id": "d5q-0238",
    "q": "Which document records the decisions, actions, and times during an incident?",
    "choices": [
-    "Marketing plan for the product launch",
+    "A published organization chart for the security team",
     "Vendor contract",
     "Incident timeline and log",
     "Asset register"
@@ -4348,8 +4348,8 @@
    "q": "Which plan focuses on restoring IT systems after a disaster?",
    "choices": [
     "Disaster recovery plan",
-    "Marketing plan",
-    "Staffing plan for the help desk team",
+    "A business continuity plan for the sales team",
+    "A staffing plan for the security operations center",
     "Training plan"
    ],
    "answer": 0,
@@ -4392,9 +4392,9 @@
    "id": "d5q-0243",
    "q": "Which provision ensures key staff can work if the office is unusable?",
    "choices": [
-    "More posters",
-    "Extra chairs",
-    "Extended lunch hours",
+    "More posters in the corridors",
+    "A larger budget for office furniture",
+    "Longer service hours for the on site help desk",
     "Remote work and alternate site arrangements"
    ],
    "answer": 3,
@@ -4438,7 +4438,7 @@
    "q": "Which activity validates that backup tapes stored offsite can be retrieved quickly?",
    "choices": [
     "Buying more tapes",
-    "Ignoring them",
+    "Ignoring them until a disaster",
     "Periodic retrieval and restore testing",
     "Labeling only"
    ],
@@ -4468,8 +4468,8 @@
    "q": "Which role reviews security exceptions and policy updates for the organization?",
    "choices": [
     "Governance or risk committee",
-    "Printer vendor",
-    "Receptionist at the front desk team",
+    "The external vendor account manager",
+    "The front desk visitor management staff",
     "Build contractor"
    ],
    "answer": 0,
@@ -4484,7 +4484,7 @@
    "choices": [
     "Sharing by word of mouth",
     "Scheduled reviews and version control",
-    "Never updating",
+    "Never updating them after approval",
     "Updating only after incidents"
    ],
    "answer": 1,
@@ -4498,7 +4498,7 @@
    "q": "Which measure confirms employees have read and accepted policy?",
    "choices": [
     "Posting on a wall",
-    "No evidence",
+    "No evidence of any kind",
     "Signed or electronic acknowledgement",
     "Verbal assumption"
    ],
@@ -4512,9 +4512,9 @@
    "id": "d5q-0251",
    "q": "Which discipline approach supports policy enforcement?",
    "choices": [
-    "Random punishments",
-    "No consequences",
-    "Verbal threats",
+    "Random punishments decided by managers",
+    "No consequences for violations",
+    "Verbal threats during meetings",
     "Defined, consistent sanctions in policy"
    ],
    "answer": 3,
@@ -4617,8 +4617,8 @@
    "id": "d5q-0258",
    "q": "Which action should management take after receiving audit findings?",
    "choices": [
-    "Delete the report after reading",
-    "Wait until the next audit cycle",
+    "File the report and wait for a second audit",
+    "Challenge the findings before reviewing them",
     "Assign owners and deadlines for remediation",
     "Dispute all findings by default"
    ],
@@ -4662,10 +4662,10 @@
    "id": "d5q-0261",
    "q": "Which attestation is most useful to a customer evaluating a SaaS vendor's security controls?",
    "choices": [
-    "Employee handbook",
+    "The vendor's published employee code of conduct",
     "SOC 2 report",
-    "Vendor brochure",
-    "Press release"
+    "A vendor sales presentation with customer logos",
+    "A vendor press statement about its security"
    ],
    "answer": 1,
    "explanation": "A SOC 2 report is an independent auditor's view of controls tied to security criteria, which customers use in vendor due diligence.",
