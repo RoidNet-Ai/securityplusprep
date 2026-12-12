@@ -56,7 +56,7 @@ void main() {
     const letters = r'[\u0621-\u063A\u0641-\u064A]';
     final patterns = <RegExp>[
       for (final w in bad)
-        RegExp('(?<!' + letters + ')' + RegExp.escape(w) + '(?!' + letters + ')'),
+        RegExp('(?<!$letters)${RegExp.escape(w)}(?!$letters)'),
     ];
     final sources = <String, String>{
       'strings': [
