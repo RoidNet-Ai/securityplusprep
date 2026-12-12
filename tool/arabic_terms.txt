@@ -38,3 +38,4 @@ hba.conf L2TP/IPsec Microsoft
 SIPS iSCSI NFSv4 portmapper Squid Redis Elasticsearch Kubernetes etcd REST TGS AS
 Server
 Modbus BACnet DNP3 S7comm ISO-TSAP Stuxnet S7 OT SCADA
+Modbus/TCP BACnet/IP
