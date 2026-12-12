@@ -57,11 +57,6 @@ class HomePage extends ConsumerWidget {
             icon: const Icon(Icons.bar_chart),
             onPressed: () => context.push('/stats'),
           ),
-          IconButton(
-            tooltip: context.tr('tabSettings'),
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => context.push('/settings'),
-          ),
         ],
       ),
       bottomNavigationBar: const BannerAdBar(),
