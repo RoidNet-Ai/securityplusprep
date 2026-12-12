@@ -5070,6 +5070,561 @@
    "source": "SY0-801 objective 1.4 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
+  },
+  {
+   "id": "d1q-0271",
+   "q": "Which part of the CIA triad is violated when an unauthorized person reads a confidential file?",
+   "choices": [
+    "Confidentiality",
+    "Integrity",
+    "Availability",
+    "Non-repudiation"
+   ],
+   "answer": 0,
+   "explanation": "Confidentiality means information is disclosed only to authorized parties. Encryption and access control protect it.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0272",
+   "q": "Which part of the CIA triad is violated when an attacker changes a payment amount in a database?",
+   "choices": [
+    "Authentication",
+    "Integrity",
+    "Confidentiality",
+    "Availability"
+   ],
+   "answer": 1,
+   "explanation": "Integrity means data stays accurate and unaltered. Hashing, digital signatures, and change controls help protect it.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0273",
+   "q": "Which part of the CIA triad is violated by a ransomware attack that locks users out of systems?",
+   "choices": [
+    "Integrity",
+    "Accounting",
+    "Availability",
+    "Confidentiality"
+   ],
+   "answer": 2,
+   "explanation": "Availability means authorized users can reach systems and data when needed. Backups, redundancy, and DDoS protection support it.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0274",
+   "q": "Which control type is a security guard at a building entrance?",
+   "choices": [
+    "Detective technical control",
+    "Corrective administrative control",
+    "Directive technical control",
+    "Preventive physical control"
+   ],
+   "answer": 3,
+   "explanation": "A guard blocks unauthorized entry before it happens, so the control is preventive, and it is physical, since it is a staffed barrier.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0275",
+   "q": "Which control category does a written security policy belong to?",
+   "choices": [
+    "Managerial",
+    "Technical",
+    "Physical",
+    "Operational only"
+   ],
+   "answer": 0,
+   "explanation": "Managerial controls are policies and governance that set direction. Technical controls are implemented in systems, and physical controls are tangible barriers.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0276",
+   "q": "Which control type is a security camera used to review events afterward?",
+   "choices": [
+    "Deterrent only",
+    "Detective",
+    "Preventive",
+    "Corrective"
+   ],
+   "answer": 1,
+   "explanation": "Cameras record activity so incidents can be identified. They can also deter, but their main function is detection and evidence.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0277",
+   "q": "Which control type is restoring data from a backup after corruption?",
+   "choices": [
+    "Detective",
+    "Deterrent",
+    "Corrective",
+    "Preventive"
+   ],
+   "answer": 2,
+   "explanation": "Corrective controls repair damage after an incident and return systems to a good state.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0278",
+   "q": "Which control type is a warning sign stating the premises are under surveillance?",
+   "choices": [
+    "Preventive",
+    "Corrective",
+    "Compensating",
+    "Deterrent"
+   ],
+   "answer": 3,
+   "explanation": "Deterrent controls discourage people from attempting misbehavior, without physically stopping them.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0279",
+   "q": "Which control type is used when the preferred control is not feasible and an alternative is put in place?",
+   "choices": [
+    "Compensating",
+    "Directive",
+    "Preventive",
+    "Detective"
+   ],
+   "answer": 0,
+   "explanation": "Compensating controls provide equivalent protection when the primary control cannot be used, such as monitoring in place of a missing patch.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0280",
+   "q": "Which control type is a policy instructing staff to lock screens?",
+   "choices": [
+    "Physical",
+    "Directive",
+    "Corrective",
+    "Detective"
+   ],
+   "answer": 1,
+   "explanation": "Directive controls tell people what to do. They set expectations and are often paired with technical enforcement.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0281",
+   "q": "Which term describes proof that an action or message really came from its claimed sender?",
+   "choices": [
+    "Obfuscation",
+    "Redundancy",
+    "Authenticity",
+    "Availability"
+   ],
+   "answer": 2,
+   "explanation": "Authenticity confirms the source is genuine. Digital signatures and certificates are common ways to provide it.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0282",
+   "q": "Which concept ensures a person cannot deny performing an action?",
+   "choices": [
+    "Confidentiality",
+    "Availability",
+    "Obfuscation",
+    "Non-repudiation"
+   ],
+   "answer": 3,
+   "explanation": "Signed records and secure audit logs tie actions to identities so denial is not credible.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0283",
+   "q": "Which security principle describes denying all access unless it is explicitly allowed?",
+   "choices": [
+    "Implicit deny",
+    "Implicit allow",
+    "Open access",
+    "Discretionary trust"
+   ],
+   "answer": 0,
+   "explanation": "Firewalls usually end with a deny rule, so anything not explicitly permitted is blocked, which is safer than starting from allow.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0284",
+   "q": "Which design concept says that a system should work securely even if the design details are public?",
+   "choices": [
+    "Fail open",
+    "Kerckhoffs's principle",
+    "Security through obscurity",
+    "Open access"
+   ],
+   "answer": 1,
+   "explanation": "The security of a cryptosystem should depend on the key, not secrecy of the algorithm, which is why public algorithms like AES are trusted.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0285",
+   "q": "Which concept relies on hiding details instead of using real controls and is considered weak?",
+   "choices": [
+    "Least privilege",
+    "Zero trust",
+    "Security through obscurity",
+    "Defense in depth"
+   ],
+   "answer": 2,
+   "explanation": "Obscurity can slow attackers a little but fails once details are found, so it should not be the primary protection.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0286",
+   "q": "Which concept reduces risk by limiting the number of ways an attacker might enter?",
+   "choices": [
+    "Attack surface expansion",
+    "Open ports by default",
+    "Shadow IT",
+    "Attack surface reduction"
+   ],
+   "answer": 3,
+   "explanation": "Fewer exposed services, interfaces, and accounts mean fewer chances for exploitation.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0287",
+   "q": "Which gap exists when documents or tools do not cover a needed control?",
+   "choices": [
+    "Security control gap",
+    "Residual risk",
+    "Hot site",
+    "Quarantine"
+   ],
+   "answer": 0,
+   "explanation": "A gap analysis finds where current controls fall short of requirements, which guides new investments.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0288",
+   "q": "Which change management step comes before implementing a modification?",
+   "choices": [
+    "Deleting backups",
+    "Impact analysis and approval",
+    "Deployment to production",
+    "Closing the ticket"
+   ],
+   "answer": 1,
+   "explanation": "Teams assess risk, get approval, plan testing, and prepare rollback before any change happens to production.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0289",
+   "q": "Which element of change management restores the previous state if a change fails?",
+   "choices": [
+    "Impact analysis",
+    "Maintenance window",
+    "Backout plan",
+    "Approval form"
+   ],
+   "answer": 2,
+   "explanation": "A backout plan details how to revert quickly, which limits downtime if a change causes problems.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0290",
+   "q": "Which term describes scheduled time when changes can be applied with minimal user impact?",
+   "choices": [
+    "Recovery point",
+    "Sprint",
+    "Audit trail",
+    "Maintenance window"
+   ],
+   "answer": 3,
+   "explanation": "Windows are chosen to reduce disruption and are communicated in advance, and changes outside them need special approval.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0291",
+   "q": "Which practice records the current and planned technical state of an asset for change tracking?",
+   "choices": [
+    "Configuration documentation",
+    "Log rotation",
+    "Port scanning",
+    "Code signing"
+   ],
+   "answer": 0,
+   "explanation": "Accurate diagrams and records help teams plan changes, troubleshoot, and restore services during incidents.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0292",
+   "q": "Which concept describes using a person's attributes such as location or time when granting access?",
+   "choices": [
+    "Open guest",
+    "Context-aware access",
+    "Static allow list",
+    "Shared credential"
+   ],
+   "answer": 1,
+   "explanation": "Context based decisions use signals like geolocation and time so access can be stricter for unusual requests.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0293",
+   "q": "Which security zone is considered less trusted and is where the internet resides?",
+   "choices": [
+    "Management zone",
+    "Secure enclave",
+    "Untrusted zone",
+    "Trusted zone"
+   ],
+   "answer": 2,
+   "explanation": "Traffic from untrusted zones must pass through enforcement points such as firewalls before reaching more trusted segments.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0294",
+   "q": "Which element of zero trust verifies every request continuously instead of only at login?",
+   "choices": [
+    "One time trust",
+    "Network location trust",
+    "Perimeter trust",
+    "Continuous verification"
+   ],
+   "answer": 3,
+   "explanation": "Zero trust re-evaluates risk during sessions and can revoke access when device health or behavior changes.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0295",
+   "q": "Which term describes the plane that makes decisions on how traffic is forwarded?",
+   "choices": [
+    "Control plane",
+    "Data plane",
+    "Presentation plane",
+    "Physical plane"
+   ],
+   "answer": 0,
+   "explanation": "The control plane decides paths, and the data plane moves packets. Software defined networks separate them.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0296",
+   "q": "Which step ensures only authorized changes to a security policy engine are made?",
+   "choices": [
+    "Disabled logging",
+    "Role-based administration with approvals",
+    "Shared admin login",
+    "Open editing"
+   ],
+   "answer": 1,
+   "explanation": "Controlling who can alter policy and recording each change prevents silent weakening of controls.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0297",
+   "q": "Which concept uses honeytokens or decoys to detect adversaries inside the environment?",
+   "choices": [
+    "Tokenization",
+    "Salting",
+    "Deception technology",
+    "Data masking"
+   ],
+   "answer": 2,
+   "explanation": "Deception places believable fakes in the environment. Any contact with them is strong evidence of unauthorized activity.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0298",
+   "q": "Which gate type enforces one person at a time passing a controlled door?",
+   "choices": [
+    "Turnstile only",
+    "Fence",
+    "Bollard",
+    "Mantrap"
+   ],
+   "answer": 3,
+   "explanation": "A mantrap, or access control vestibule, has two interlocked doors so only one person at a time can pass, which defeats tailgating.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0299",
+   "q": "Which physical control stops vehicles from ramming into a building?",
+   "choices": [
+    "Bollards",
+    "Fences",
+    "Cameras",
+    "Badges"
+   ],
+   "answer": 0,
+   "explanation": "Bollards are short sturdy posts that block vehicle approach while allowing pedestrians.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0300",
+   "q": "Which sensor detects movement in a protected room?",
+   "choices": [
+    "Card reader",
+    "Motion detector",
+    "Smoke detector",
+    "Humidity gauge"
+   ],
+   "answer": 1,
+   "explanation": "Motion detectors using infrared or microwave signal intrusion and can trigger alarms or lighting.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0301",
+   "q": "Which fire suppression is preferred in a data center because it does not damage equipment with water?",
+   "choices": [
+    "Foam hoses",
+    "Water curtains",
+    "Clean agent gas system",
+    "Wet pipe sprinklers"
+   ],
+   "answer": 2,
+   "explanation": "Clean agents like FM-200 or inert gas extinguish fires without leaving residue, but must be used where people can leave safely.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0302",
+   "q": "Which standard layout separates cold and hot air in a data center?",
+   "choices": [
+    "Open floor plan",
+    "Mixed racks",
+    "Single aisle",
+    "Hot and cold aisles"
+   ],
+   "answer": 3,
+   "explanation": "Alternating aisles improve cooling efficiency, which keeps equipment within safe temperature ranges and prevents outages.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0303",
+   "q": "Which lock type uses a code or card and can log who entered?",
+   "choices": [
+    "Electronic lock",
+    "Padlock",
+    "Deadbolt only",
+    "Combination dial lock"
+   ],
+   "answer": 0,
+   "explanation": "Electronic locks tie access to identity and allow audit logs and quick revocation, unlike keys that can be copied.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0304",
+   "q": "Which attack is commonly prevented by locking cabling closets and server racks?",
+   "choices": [
+    "Phishing",
+    "Unauthorized physical access",
+    "DDoS",
+    "SQL injection"
+   ],
+   "answer": 1,
+   "explanation": "Physical access gives attackers many options, such as plugging into switches or stealing disks, so locked spaces are a basic control.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0305",
+   "q": "Which term refers to the ability of a system to continue operating despite failure of a component?",
+   "choices": [
+    "Vulnerability",
+    "Entropy",
+    "Fault tolerance",
+    "Fault injection"
+   ],
+   "answer": 2,
+   "explanation": "Fault tolerant systems use redundancy such as dual power supplies or RAID so a single failure does not cause an outage.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0306",
+   "q": "Which term describes the ability to handle growth by adding more resources?",
+   "choices": [
+    "Obsolescence",
+    "Persistence",
+    "Obfuscation",
+    "Scalability"
+   ],
+   "answer": 3,
+   "explanation": "Scalability lets systems increase capacity. Elasticity adds the ability to shrink again when demand drops.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0307",
+   "q": "Which design decision removes a single point of failure?",
+   "choices": [
+    "Redundant components",
+    "One large server",
+    "Shared password",
+    "Single link"
+   ],
+   "answer": 0,
+   "explanation": "Redundancy such as clustered servers and dual network paths ensures there is no single element whose failure stops the service.",
+   "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
   }
  ]
 }
