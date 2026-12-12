@@ -5031,6 +5031,546 @@
    "source": "SY0-801 objective 3.2 (security architecture)",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0156",
+   "q": "Which cloud service model gives customers virtual machines and networks but leaves OS patching to them?",
+   "choices": [
+    "Platform as a service",
+    "Function as a service",
+    "Infrastructure as a service",
+    "Software as a service"
+   ],
+   "answer": 2,
+   "explanation": "With IaaS the provider runs hardware and virtualization, while the customer manages the operating system, applications, and data.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0157",
+   "q": "Which cloud model gives customers a runtime to deploy code without managing the OS?",
+   "choices": [
+    "Infrastructure as a service",
+    "On-premises",
+    "Colocation",
+    "Platform as a service"
+   ],
+   "answer": 3,
+   "explanation": "PaaS removes OS management, so customers focus on the application, its configuration, and the data it handles.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0158",
+   "q": "Which cloud deployment shares infrastructure between an organization's own data center and a public provider?",
+   "choices": [
+    "Hybrid cloud",
+    "Public cloud",
+    "Private cloud",
+    "Community cloud"
+   ],
+   "answer": 0,
+   "explanation": "Hybrid combines environments, so workloads can move between them, though it adds complexity in networking and security consistency.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0159",
+   "q": "Which cloud deployment is built for several organizations that share a common mission or compliance needs?",
+   "choices": [
+    "Edge cloud",
+    "Community cloud",
+    "Public cloud",
+    "Private cloud"
+   ],
+   "answer": 1,
+   "explanation": "A community cloud is shared by a defined group, such as government agencies, to meet common requirements and spread cost.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0160",
+   "q": "Which service stores encryption keys for cloud workloads with managed access policies?",
+   "choices": [
+    "Cloud DNS",
+    "Cloud CDN",
+    "Cloud key management service",
+    "Cloud load balancer"
+   ],
+   "answer": 2,
+   "explanation": "Key management services create, rotate, and control keys, and log every use, so customers can prove who accessed encrypted data.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0161",
+   "q": "Which setting in cloud storage commonly causes accidental data exposure?",
+   "choices": [
+    "Versioning",
+    "Encryption at rest",
+    "Access logging",
+    "A publicly readable bucket"
+   ],
+   "answer": 3,
+   "explanation": "Misconfigured public access is a leading cause of cloud data leaks, so block public access settings and automated checks are used.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0162",
+   "q": "Which tool continuously checks cloud accounts for insecure configuration?",
+   "choices": [
+    "Cloud security posture management",
+    "Spam filter",
+    "Packet sniffer",
+    "Disk defragmenter"
+   ],
+   "answer": 0,
+   "explanation": "CSPM compares resources to best practice rules and compliance benchmarks, and alerts or fixes drift.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0163",
+   "q": "Which tool protects workloads such as containers and virtual machines in the cloud at runtime?",
+   "choices": [
+    "Smart card reader",
+    "Cloud workload protection platform",
+    "Proxy server",
+    "Hardware token"
+   ],
+   "answer": 1,
+   "explanation": "CWPP provides runtime protection, vulnerability scanning, and monitoring for workloads across clouds and hosts.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0164",
+   "q": "Which cloud control separates the management interface from customer traffic?",
+   "choices": [
+    "Shared admin credentials",
+    "Open security groups",
+    "Out-of-band management network",
+    "Public IP exposure"
+   ],
+   "answer": 2,
+   "explanation": "Isolating the management plane protects administrative functions from attacks on customer facing networks.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0165",
+   "q": "Which cloud network object acts as a virtual firewall applied to instances?",
+   "choices": [
+    "Route table",
+    "Internet gateway",
+    "Elastic address",
+    "Security group"
+   ],
+   "answer": 3,
+   "explanation": "Security groups allow traffic by rule at the instance or interface level, and are usually stateful with deny by default.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0166",
+   "q": "Which design uses a network connection that bypasses the public internet to reach a cloud provider?",
+   "choices": [
+    "Dedicated private connection",
+    "VPN over public internet",
+    "Open Wi-Fi",
+    "Public peering"
+   ],
+   "answer": 0,
+   "explanation": "Private links provide consistent latency and avoid exposure to the public internet, though they are not encrypted by default.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0167",
+   "q": "Which risk comes from storing API keys in a public repository?",
+   "choices": [
+    "Fewer commits",
+    "Credential exposure leading to account takeover",
+    "Slower builds",
+    "Higher storage cost"
+   ],
+   "answer": 1,
+   "explanation": "Attackers scan public repositories for keys, and exposed cloud credentials can be abused within minutes.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0168",
+   "q": "Which process is used to protect data by splitting it so that no single part is useful?",
+   "choices": [
+    "Deduplication",
+    "Hashing",
+    "Data fragmentation and dispersal",
+    "Compression"
+   ],
+   "answer": 2,
+   "explanation": "Splitting data across locations limits the harm of one location being breached, as used in some storage architectures.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0169",
+   "q": "Which technique obscures production data for use in test environments while keeping its format?",
+   "choices": [
+    "Data mining",
+    "Data archiving",
+    "Data tiering",
+    "Data masking"
+   ],
+   "answer": 3,
+   "explanation": "Masking creates realistic but safe values so developers can test without seeing real personal data.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0170",
+   "q": "Which control restricts which devices on a network can talk to a database server?",
+   "choices": [
+    "Network segmentation with firewall rules",
+    "More RAM",
+    "Longer cables",
+    "Public DNS"
+   ],
+   "answer": 0,
+   "explanation": "Limiting database access to the application tier reduces the chance of direct attacks from user networks.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0171",
+   "q": "Which database protection encrypts a table's data on disk so a stolen file is unreadable?",
+   "choices": [
+    "Log shipping",
+    "Transparent data encryption",
+    "Row indexing",
+    "Query caching"
+   ],
+   "answer": 1,
+   "explanation": "TDE encrypts database files at rest without changing applications, but data is still visible to authorized queries.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0172",
+   "q": "Which term describes the process of removing sensitive data from a document before sharing?",
+   "choices": [
+    "Compression",
+    "Archiving",
+    "Redaction",
+    "Replication"
+   ],
+   "answer": 2,
+   "explanation": "Redaction permanently removes or blacks out sensitive content, and metadata should also be removed so that it cannot be recovered.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0173",
+   "q": "Which method restricts the ability to copy or forward a document after it is shared?",
+   "choices": [
+    "Disk defragmentation",
+    "Port forwarding",
+    "Load balancing",
+    "Digital rights management"
+   ],
+   "answer": 3,
+   "explanation": "DRM embeds usage rules, such as no printing or expiry, that travel with the file.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0174",
+   "q": "Which term describes keeping data in a form that cannot be linked to an individual without extra information?",
+   "choices": [
+    "Pseudonymization",
+    "Deduplication",
+    "Compression",
+    "Tokenless sync"
+   ],
+   "answer": 0,
+   "explanation": "Pseudonymization replaces identifiers with codes, and the mapping is kept separately. It reduces risk but is not full anonymization.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0175",
+   "q": "Which term describes irreversible removal of identifying data so individuals can no longer be identified?",
+   "choices": [
+    "Escrow",
+    "Anonymization",
+    "Pseudonymization",
+    "Salting"
+   ],
+   "answer": 1,
+   "explanation": "Truly anonymized data falls outside many privacy laws, but it is hard to guarantee because datasets can sometimes be re-identified.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0176",
+   "q": "Which technology encrypts data while it is being processed in a protected CPU region?",
+   "choices": [
+    "VPN",
+    "Password hashing",
+    "Confidential computing",
+    "Disk encryption"
+   ],
+   "answer": 2,
+   "explanation": "Trusted execution environments protect data in use from the host operating system and even the cloud operator.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0177",
+   "q": "Which backup location choice helps protect against a regional disaster?",
+   "choices": [
+    "A second drive in the same rack",
+    "A shelf beside the server",
+    "Same room copies",
+    "Geographically separate storage"
+   ],
+   "answer": 3,
+   "explanation": "Offsite copies in another region survive events that destroy the primary site, such as fires and floods.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0178",
+   "q": "Which term describes spreading workloads across multiple data centers to keep service during site failure?",
+   "choices": [
+    "Geographic redundancy",
+    "Vertical scaling",
+    "Single zone design",
+    "Sprawl"
+   ],
+   "answer": 0,
+   "explanation": "Multi site designs allow failover. They need replication of data and tested failover procedures.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0179",
+   "q": "Which approach lets a service keep running by shifting traffic away from a failed node?",
+   "choices": [
+    "Cold standby",
+    "Load balancing with health checks",
+    "Manual restart",
+    "Static routing only"
+   ],
+   "answer": 1,
+   "explanation": "Health checks detect failed nodes, and the balancer removes them from rotation, so users do not notice.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0180",
+   "q": "Which resilience method keeps duplicate hardware ready and running with automatic takeover?",
+   "choices": [
+    "Tape backup",
+    "Cold site",
+    "Active-passive failover cluster",
+    "Offline spare in storage"
+   ],
+   "answer": 2,
+   "explanation": "Standby nodes monitor the primary and take over automatically, with a short interruption during switchover.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0181",
+   "q": "Which approach shares load across all nodes at once, which also provides redundancy?",
+   "choices": [
+    "Single node",
+    "Cold site",
+    "Tape rotation",
+    "Active-active cluster"
+   ],
+   "answer": 3,
+   "explanation": "Active active uses all nodes for work, and if one fails the others absorb its load, which requires spare capacity.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0182",
+   "q": "Which power protection supplies short term battery power during an outage?",
+   "choices": [
+    "Uninterruptible power supply",
+    "Surge tap",
+    "Extension cord",
+    "Generator fuel"
+   ],
+   "answer": 0,
+   "explanation": "A UPS bridges the gap until a generator starts, and protects against sags and surges.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0183",
+   "q": "Which power protection supplies long term power in a prolonged outage?",
+   "choices": [
+    "Power strip",
+    "Generator",
+    "Surge protector",
+    "Battery in a laptop"
+   ],
+   "answer": 1,
+   "explanation": "Generators run on fuel and take time to start, so UPS units cover the transition and orderly shutdowns.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0184",
+   "q": "Which test confirms that a generator and UPS will work when needed?",
+   "choices": [
+    "Waiting for an outage",
+    "Reading the manual",
+    "Periodic load testing",
+    "Visual inspection only"
+   ],
+   "answer": 2,
+   "explanation": "Testing under load proves capacity and finds problems like old fuel or failed batteries before a real outage.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0185",
+   "q": "Which concept describes the length of time data must be kept for legal reasons?",
+   "choices": [
+    "Recovery point",
+    "Maximum tolerable downtime",
+    "Mean time between failures",
+    "Retention period"
+   ],
+   "answer": 3,
+   "explanation": "Retention periods are set by law and policy, and data should be destroyed securely once they expire, unless a legal hold applies.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0186",
+   "q": "Which term describes data that is stored but not currently used?",
+   "choices": [
+    "Data at rest",
+    "Data in transit",
+    "Data in use",
+    "Data in motion"
+   ],
+   "answer": 0,
+   "explanation": "At rest data sits on disks, databases, or backups and is protected by encryption and access control.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0187",
+   "q": "Which term describes data being processed in memory by an application?",
+   "choices": [
+    "Data archived",
+    "Data in use",
+    "Data at rest",
+    "Data in transit"
+   ],
+   "answer": 1,
+   "explanation": "In use data is hardest to protect with encryption because it must be decrypted for processing, which is why secure enclaves exist.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0188",
+   "q": "Which tool is commonly used to isolate sensitive systems for administration through one hardened entry point?",
+   "choices": [
+    "Print server",
+    "File share",
+    "Jump server",
+    "Hub"
+   ],
+   "answer": 2,
+   "explanation": "A jump server or bastion host gives admins a controlled and logged path into a secured zone.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0189",
+   "q": "Which architecture uses a proxy that terminates client connections and forwards them to internal servers?",
+   "choices": [
+    "Forward proxy",
+    "Packet filter",
+    "Hub",
+    "Reverse proxy"
+   ],
+   "answer": 3,
+   "explanation": "A reverse proxy sits in front of servers, hiding them and enabling TLS offload, caching, and filtering.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0190",
+   "q": "Which proxy sits in front of clients to control and log their outbound web access?",
+   "choices": [
+    "Forward proxy",
+    "Reverse proxy",
+    "Layer 2 switch",
+    "Repeater"
+   ],
+   "answer": 0,
+   "explanation": "Forward proxies enforce acceptable use, filter content, and cache, and they can inspect encrypted traffic when set up for it.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0191",
+   "q": "Which feature lets a load balancer keep a user connected to the same server during a session?",
+   "choices": [
+    "Failover",
+    "Session persistence",
+    "Round robin",
+    "Health check"
+   ],
+   "answer": 1,
+   "explanation": "Persistence, or affinity, sends a user's requests to the same backend, which some applications need to keep state.",
+   "source": "SY0-801 objective 3.3 (data protection and cloud)",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }
