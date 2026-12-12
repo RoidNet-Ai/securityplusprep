@@ -3957,6 +3957,891 @@
    "source": "SY0-801 objective 2.2 (social engineering)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0173",
+   "q": "Which technique hides malicious code inside a signed binary from a trusted vendor?",
+   "choices": [
+    "Port scan",
+    "Supply chain implant",
+    "Phishing",
+    "Tailgating"
+   ],
+   "answer": 1,
+   "explanation": "The code inherits the vendor's trust and signature, so blocklists and allowlists both pass it.",
+   "source": "SY0-801 objective 2.2 (supply chain)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0174",
+   "q": "Which attack uses a stolen session token to impersonate a user without credentials?",
+   "choices": [
+    "Smishing",
+    "DNS poisoning",
+    "Token theft",
+    "Password spray"
+   ],
+   "answer": 2,
+   "explanation": "A valid token is already authenticated, so the attacker never needs the password or the second factor.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0175",
+   "q": "Which technique exploits a default administrator password on a network device?",
+   "choices": [
+    "Zero-day exploit",
+    "Race condition",
+    "Clickjacking",
+    "Default credential use"
+   ],
+   "answer": 3,
+   "explanation": "Published defaults are the fastest route into exposed devices, which is why they must be changed at install.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0176",
+   "q": "Which attack exploits a trust relationship by asking a service to act on the attacker's behalf?",
+   "choices": [
+    "Confused deputy",
+    "Buffer overflow",
+    "Worm propagation",
+    "Salami slicing"
+   ],
+   "answer": 0,
+   "explanation": "The service has permission the attacker lacks, so a crafted request makes it perform the action.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0177",
+   "q": "Which technique slowly steals small amounts of money to avoid detection?",
+   "choices": [
+    "Spraying",
+    "Salami slicing",
+    "Smurfing",
+    "Skimming"
+   ],
+   "answer": 1,
+   "explanation": "Small amounts across many accounts stay under thresholds, which is why aggregate anomaly checks matter.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0178",
+   "q": "Which attack copies card data at a payment terminal?",
+   "choices": [
+    "Spoofing",
+    "Sniffing",
+    "Skimming",
+    "Phishing"
+   ],
+   "answer": 2,
+   "explanation": "A skimmer reads the magnetic stripe or chip data, often with a hidden camera for the PIN.",
+   "source": "SY0-801 objective 2.2 (physical attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0179",
+   "q": "Which technique fragments transactions to evade reporting thresholds?",
+   "choices": [
+    "Slicing",
+    "Skimming",
+    "Spraying",
+    "Structuring"
+   ],
+   "answer": 3,
+   "explanation": "Splitting amounts below reporting limits is a recognised laundering pattern that monitoring rules detect.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0180",
+   "q": "Which attack exploits a web form by injecting script that runs in other users' browsers?",
+   "choices": [
+    "XSS",
+    "CSRF",
+    "SSRF",
+    "XXE"
+   ],
+   "answer": 0,
+   "explanation": "Output encoding and a content security policy are the main defences against script injection.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0181",
+   "q": "Which attack forces a logged-in user's browser to perform an unwanted action?",
+   "choices": [
+    "XXE",
+    "CSRF",
+    "XSS",
+    "SQLi"
+   ],
+   "answer": 1,
+   "explanation": "The browser sends the session cookie automatically, so anti-CSRF tokens are needed to prove intent.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0182",
+   "q": "Which weakness allows an attacker to bypass authorisation by changing a parameter value?",
+   "choices": [
+    "CSRF",
+    "Race condition",
+    "IDOR",
+    "XSS"
+   ],
+   "answer": 2,
+   "explanation": "The object identifier is trusted without an ownership check, so another record can be read or changed.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0183",
+   "q": "Which attack relies on guessing a predictable password reset token?",
+   "choices": [
+    "Token theft",
+    "Spraying",
+    "Kerberoasting",
+    "Token prediction"
+   ],
+   "answer": 3,
+   "explanation": "Weak randomness lets an attacker derive a valid token, so tokens must be long and cryptographically random.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0184",
+   "q": "Which technique abuses a legitimate feature to run code, such as macros in a document?",
+   "choices": [
+    "Living off the land",
+    "Packing",
+    "Salting",
+    "Tunnelling"
+   ],
+   "answer": 0,
+   "explanation": "Approved applications doing the work avoids new binaries, which is why macro and script controls matter.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0185",
+   "q": "Which attack abuses the Windows management instrumentation service for persistence and execution?",
+   "choices": [
+    "Smishing",
+    "WMI abuse",
+    "Clickjacking",
+    "Salami slicing"
+   ],
+   "answer": 1,
+   "explanation": "WMI is a legitimate administrative interface, so its misuse blends into normal system activity.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0186",
+   "q": "Which technique hides malicious traffic inside a trusted application's protocol?",
+   "choices": [
+    "Password spraying",
+    "Privilege escalation",
+    "Protocol tunnelling",
+    "Port scanning"
+   ],
+   "answer": 2,
+   "explanation": "Traffic on an allowed port such as 443 passes filtering, which is why deep inspection and egress control are used.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0187",
+   "q": "Which attack targets the supply chain by compromising a build server?",
+   "choices": [
+    "Watering hole",
+    "Vishing",
+    "Tailgating",
+    "Build system compromise"
+   ],
+   "answer": 3,
+   "explanation": "Compromising the build inserts code into every artefact it produces, which reaches all downstream customers.",
+   "source": "SY0-801 objective 2.2 (supply chain)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0188",
+   "q": "Which indicator suggests an attacker is enumerating accounts?",
+   "choices": [
+    "Many failed logins across many usernames",
+    "One failed login",
+    "A password change",
+    "A new device"
+   ],
+   "answer": 0,
+   "explanation": "Distributed low-volume failures across accounts map which identities exist before a password attack.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0189",
+   "q": "Which indicator suggests data was accessed rather than altered?",
+   "choices": [
+    "New admin account",
+    "Read-only access to many records",
+    "Deleted backups",
+    "Modified system files"
+   ],
+   "answer": 1,
+   "explanation": "Bulk reads are the signature of collection, and they often precede exfiltration.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0190",
+   "q": "Which technique uses a legitimate cloud storage service to stage exfiltration?",
+   "choices": [
+    "Salami slicing",
+    "Skimming",
+    "Cloud exfiltration",
+    "Port knocking"
+   ],
+   "answer": 2,
+   "explanation": "Traffic to a reputable storage provider may not be blocked, which is why volume and destination anomalies matter.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0191",
+   "q": "Which attack modifies the boot process to load malware before the operating system?",
+   "choices": [
+    "Rootkit",
+    "Worm",
+    "Adware",
+    "Bootkit"
+   ],
+   "answer": 3,
+   "explanation": "Bootkits persist below the OS, so secure boot and firmware verification are the countermeasures.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0192",
+   "q": "Which malware encrypts files only when a specific user is idle?",
+   "choices": [
+    "Time-based trigger",
+    "Logic bomb",
+    "Rootkit",
+    "Spyware"
+   ],
+   "answer": 0,
+   "explanation": "Triggers delay action to avoid detection and maximise damage, which is why behaviour analytics beats schedules.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0193",
+   "q": "Which technique abuses a signed driver to run malicious code in the kernel?",
+   "choices": [
+    "Tunnelling",
+    "Bring your own driver",
+    "Living off the land",
+    "Packing"
+   ],
+   "answer": 1,
+   "explanation": "A signed but vulnerable driver bypasses driver signature enforcement, which is why driver blocklists exist.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0194",
+   "q": "Which attack exploits a public cloud metadata endpoint to obtain credentials?",
+   "choices": [
+    "CSRF",
+    "Clickjacking",
+    "SSRF to metadata",
+    "XSS"
+   ],
+   "answer": 2,
+   "explanation": "The endpoint is reachable from the instance, so a server-side request can return temporary credentials.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0195",
+   "q": "Which weakness allows an attacker to send mail as a user's domain without authorisation?",
+   "choices": [
+    "Long passwords",
+    "Unencrypted disk",
+    "Open ports",
+    "Missing DMARC"
+   ],
+   "answer": 3,
+   "explanation": "Without a policy that rejects unauthenticated mail, spoofed messages reach recipients looking legitimate.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0196",
+   "q": "Which technique uses a victim's own device to relay malicious traffic?",
+   "choices": [
+    "Proxy botnet",
+    "Port scan",
+    "Salami slicing",
+    "Skimming"
+   ],
+   "answer": 0,
+   "explanation": "Residential proxies make attacks appear to come from ordinary users, which defeats IP reputation.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0197",
+   "q": "Which indicator suggests a rogue access point on the corporate network?",
+   "choices": [
+    "A firmware update",
+    "An unknown SSID with a strong signal",
+    "A slow printer",
+    "A new calendar entry"
+   ],
+   "answer": 1,
+   "explanation": "A duplicate or unknown SSID can lure clients, so wireless monitoring should map all access points.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0198",
+   "q": "Which attack abuses trust in a USB device by emulating a keyboard?",
+   "choices": [
+    "Smishing",
+    "Pharming",
+    "BadUSB",
+    "Bluesnarfing"
+   ],
+   "answer": 2,
+   "explanation": "The host treats it as an input device and accepts typed commands, which bypasses file-based controls.",
+   "source": "SY0-801 objective 2.2 (physical attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0199",
+   "q": "Which technique uses a legitimate remote support tool to gain access?",
+   "choices": [
+    "Worm",
+    "Salami slicing",
+    "Skimming",
+    "Remote tool abuse"
+   ],
+   "answer": 3,
+   "explanation": "The tool is already approved and installed, so detection must focus on who initiates sessions and from where.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0200",
+   "q": "Which attack manipulates search results to send users to a malicious site?",
+   "choices": [
+    "SEO poisoning",
+    "Typosquatting",
+    "Clickjacking",
+    "Smurfing"
+   ],
+   "answer": 0,
+   "explanation": "Ranking a malicious page for common queries intercepts users before they reach a legitimate destination.",
+   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0201",
+   "q": "Which technique exploits a public code repository to leak data through commit history?",
+   "choices": [
+    "Skimming",
+    "Repository exfiltration",
+    "Port scanning",
+    "Spraying"
+   ],
+   "answer": 1,
+   "explanation": "Commits and branches are often overlooked by controls, which makes repository access a real exfiltration path.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0202",
+   "q": "Which indicator suggests a compromised browser extension?",
+   "choices": [
+    "A new bookmark",
+    "A larger cache",
+    "Injected ads and redirects on trusted sites",
+    "Faster page loads"
+   ],
+   "answer": 2,
+   "explanation": "An extension with page access can rewrite content and steal tokens, which users rarely notice.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0203",
+   "q": "Which attack exploits an unpatched VPN appliance to gain network access?",
+   "choices": [
+    "Watering hole",
+    "Salami slicing",
+    "Skimming",
+    "Edge device exploit"
+   ],
+   "answer": 3,
+   "explanation": "Internet-facing appliances are scanned constantly, so they need rapid patching and monitoring.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0204",
+   "q": "Which technique uses a legitimate CI token to modify repository content?",
+   "choices": [
+    "Token abuse",
+    "Worm",
+    "Pharming",
+    "Smurfing"
+   ],
+   "answer": 0,
+   "explanation": "A stolen automation token often has broad write access and is rarely monitored like a human account.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0205",
+   "q": "Which indicator suggests a compromised supply chain package?",
+   "choices": [
+    "A new README",
+    "A new outbound connection after an update",
+    "A slower build",
+    "A larger artefact"
+   ],
+   "answer": 1,
+   "explanation": "New network behaviour after a dependency update is the classic sign that a package was compromised.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0206",
+   "q": "Which attack takes advantage of a misconfigured CORS policy?",
+   "choices": [
+    "XXE",
+    "Race condition",
+    "Cross-origin data theft",
+    "SQL injection"
+   ],
+   "answer": 2,
+   "explanation": "A wildcard origin lets any site read authenticated responses, which exposes data to third-party pages.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0207",
+   "q": "Which weakness allows an attacker to upload a web shell through a file upload form?",
+   "choices": [
+    "Weak cipher",
+    "Open redirect",
+    "Session fixation",
+    "Unrestricted upload"
+   ],
+   "answer": 3,
+   "explanation": "Accepting executable content into a served directory gives the attacker remote command execution.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0208",
+   "q": "Which attack exploits a web server's handling of HTTP requests to smuggle a second request?",
+   "choices": [
+    "Request smuggling",
+    "Clickjacking",
+    "Smurfing",
+    "Skimming"
+   ],
+   "answer": 0,
+   "explanation": "Mismatched parsing between front end and back end lets an attacker poison another user's request.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0209",
+   "q": "Which technique exploits a deserialisation flaw in a Java application?",
+   "choices": [
+    "Skimming",
+    "Gadget chain",
+    "Salami slicing",
+    "Port knocking"
+   ],
+   "answer": 1,
+   "explanation": "Chaining classes already on the classpath executes arbitrary code without uploading a payload.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0210",
+   "q": "Which indicator suggests an attacker disabled audit logging?",
+   "choices": [
+    "A new log source",
+    "A rotated log file",
+    "A gap in log coverage for one host",
+    "A long log line"
+   ],
+   "answer": 2,
+   "explanation": "Missing logs from a single system while others continue is a strong sign of deliberate tampering.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0211",
+   "q": "Which attack targets the update mechanism of a mobile app?",
+   "choices": [
+    "Smishing",
+    "Bluejacking",
+    "Skimming",
+    "Malicious update"
+   ],
+   "answer": 3,
+   "explanation": "An attacker who controls the update channel distributes code to every installed device.",
+   "source": "SY0-801 objective 2.2 (supply chain)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0212",
+   "q": "Which technique uses a legitimate SaaS integration to read mail?",
+   "choices": [
+    "OAuth consent abuse",
+    "Port scan",
+    "Spraying",
+    "Skimming"
+   ],
+   "answer": 0,
+   "explanation": "The grant is real, so access survives password changes and looks like normal API traffic.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0213",
+   "q": "Which indicator suggests an attacker is testing defences before an attack?",
+   "choices": [
+    "A backup job",
+    "A burst of 404 errors from one client",
+    "A slow page load",
+    "A new user"
+   ],
+   "answer": 1,
+   "explanation": "Enumeration produces many not-found responses, which is why web logs are monitored for that pattern.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0214",
+   "q": "Which attack exploits a race condition during account creation?",
+   "choices": [
+    "Smishing",
+    "Pharming",
+    "Duplicate account abuse",
+    "Skimming"
+   ],
+   "answer": 2,
+   "explanation": "Two concurrent requests can bypass a uniqueness check, which creates accounts the system did not intend.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0215",
+   "q": "Which technique abuses a public paste service to stage commands for malware?",
+   "choices": [
+    "Port knocking",
+    "Skimming",
+    "Smurfing",
+    "Dead drop"
+   ],
+   "answer": 3,
+   "explanation": "The malware polls a public page, which avoids a direct command channel to the attacker's own infrastructure.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0216",
+   "q": "Which attack uses a compromised printer to reach the internal network?",
+   "choices": [
+    "IoT pivot",
+    "Watering hole",
+    "Salami slicing",
+    "Skimming"
+   ],
+   "answer": 0,
+   "explanation": "Embedded devices are rarely patched, so they make convenient footholds unless segmented.",
+   "source": "SY0-801 objective 2.2 (attack surface)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0217",
+   "q": "Which indicator suggests an attacker is using stolen credentials from a breach?",
+   "choices": [
+    "A slow login",
+    "Logins succeeding with old passwords",
+    "A password reset",
+    "A new device"
+   ],
+   "answer": 1,
+   "explanation": "Credentials leaked elsewhere remain valid until rotated, which is why breach monitoring and rotation matter.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0218",
+   "q": "Which technique exploits a vulnerable dependency in a container base image?",
+   "choices": [
+    "Skimming",
+    "Smurfing",
+    "Image vulnerability exploitation",
+    "Salami slicing"
+   ],
+   "answer": 2,
+   "explanation": "Old base images carry known CVEs, so images need scanning and rebuilding on a schedule.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0219",
+   "q": "Which attack abuses a password reset flow to take over an account?",
+   "choices": [
+    "Skimming",
+    "Smurfing",
+    "Pharming",
+    "Account recovery abuse"
+   ],
+   "answer": 3,
+   "explanation": "Weak identity checks in recovery bypass the password entirely, which is why recovery needs the same rigour as login.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0220",
+   "q": "Which indicator suggests an attacker is preparing a denial of service?",
+   "choices": [
+    "A surge in half-open connections",
+    "A new user account",
+    "A longer log file",
+    "A backup failure"
+   ],
+   "answer": 0,
+   "explanation": "Incomplete handshakes consume connection state, which is the signature of a SYN flood.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0221",
+   "q": "Which technique uses a legitimate file-sharing link to deliver malware?",
+   "choices": [
+    "Skimming",
+    "Link-based delivery",
+    "Port scanning",
+    "Spraying"
+   ],
+   "answer": 1,
+   "explanation": "Hosted links bypass attachment scanning, so URL reputation and sandboxing are needed.",
+   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0222",
+   "q": "Which attack exploits trust in a calendar invitation?",
+   "choices": [
+    "Skimming",
+    "Smurfing",
+    "Calendar phishing",
+    "Salami slicing"
+   ],
+   "answer": 2,
+   "explanation": "Invitations reach users through a trusted app and often include a credential-harvesting link.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0223",
+   "q": "Which indicator suggests a compromised service account used for cryptomining?",
+   "choices": [
+    "A password change",
+    "A new dashboard",
+    "A log rotation",
+    "Sustained high CPU from an API-driven workload"
+   ],
+   "answer": 3,
+   "explanation": "Mining shows up as steady compute consumption that does not match the workload's normal profile.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0224",
+   "q": "Which technique abuses a helpdesk password reset to bypass MFA?",
+   "choices": [
+    "MFA reset abuse",
+    "Skimming",
+    "Smurfing",
+    "Pharming"
+   ],
+   "answer": 0,
+   "explanation": "If a reset also removes enrolled factors, the attacker can enrol their own and satisfy MFA legitimately.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0225",
+   "q": "Which attack exploits a public S3-style bucket listing to find sensitive files?",
+   "choices": [
+    "Skimming",
+    "Bucket enumeration",
+    "Port scanning",
+    "Spraying"
+   ],
+   "answer": 1,
+   "explanation": "Public listings expose object names, which attackers use to locate backups and exports.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0226",
+   "q": "Which indicator suggests an attacker is using DNS over HTTPS to hide traffic?",
+   "choices": [
+    "A slow lookup",
+    "A cached answer",
+    "Encrypted DNS to an unapproved resolver",
+    "A new DNS record"
+   ],
+   "answer": 2,
+   "explanation": "Approved resolvers are visible to monitoring, so bypass resolvers remove that visibility and need blocking.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0227",
+   "q": "Which technique uses a legitimate admin tool to move files laterally?",
+   "choices": [
+    "Skimming",
+    "Smurfing",
+    "Pharming",
+    "Tool abuse"
+   ],
+   "answer": 3,
+   "explanation": "Approved tools such as remote management suites are already allowed through the firewall.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0228",
+   "q": "Which attack exploits a web cache to serve a poisoned page to many users?",
+   "choices": [
+    "Web cache poisoning",
+    "Clickjacking",
+    "Smishing",
+    "Skimming"
+   ],
+   "answer": 0,
+   "explanation": "One crafted request affects every later visitor until the entry expires.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0229",
+   "q": "Which indicator suggests a compromised laptop is used as a proxy?",
+   "choices": [
+    "A backup completion",
+    "Unusual outbound sessions from a workstation",
+    "A new printer driver",
+    "A calendar sync"
+   ],
+   "answer": 1,
+   "explanation": "Workstations rarely accept inbound sessions, so proxy traffic from one is anomalous.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0230",
+   "q": "Which technique abuses a trusted vendor's remote support session?",
+   "choices": [
+    "Smurfing",
+    "Pharming",
+    "Vendor impersonation",
+    "Skimming"
+   ],
+   "answer": 2,
+   "explanation": "Attackers pose as support staff to obtain a session, which is why vendor access needs verification and recording.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0231",
+   "q": "Which attack exploits default permissions on a cloud storage bucket?",
+   "choices": [
+    "Skimming",
+    "Smurfing",
+    "Pharming",
+    "Over-permissive access"
+   ],
+   "answer": 3,
+   "explanation": "Defaults that allow broad read access expose data without any exploit, which configuration scanning catches.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }

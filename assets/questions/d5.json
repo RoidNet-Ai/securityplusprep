@@ -757,6 +757,891 @@
    "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
    "sh": "ok",
    "dom": "d5"
+  },
+  {
+   "id": "d5q-0001",
+   "q": "Which document states management's intent and direction for security?",
+   "choices": [
+    "Runbook",
+    "Security policy",
+    "Procedure",
+    "Baseline"
+   ],
+   "answer": 1,
+   "explanation": "Policy is the high-level statement of intent. Standards, baselines and procedures implement it at increasing detail.",
+   "source": "SY0-801 objective 5.1 (governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0002",
+   "q": "Which artifact gives step-by-step instructions for a routine task?",
+   "choices": [
+    "Standard",
+    "Charter",
+    "Procedure",
+    "Policy"
+   ],
+   "answer": 2,
+   "explanation": "Procedures tell staff exactly how to perform a task, which makes outcomes consistent and auditable.",
+   "source": "SY0-801 objective 5.1 (governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0003",
+   "q": "Which role approves the overall security strategy and accepts residual risk?",
+   "choices": [
+    "Helpdesk",
+    "Vendor",
+    "Auditor",
+    "Executive leadership"
+   ],
+   "answer": 3,
+   "explanation": "Risk acceptance belongs to the business owner at a level with authority to commit resources and answer for the outcome.",
+   "source": "SY0-801 objective 5.1 (governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0004",
+   "q": "Which committee coordinates security decisions across business units?",
+   "choices": [
+    "Security steering committee",
+    "Change advisory board",
+    "Audit committee",
+    "Helpdesk team"
+   ],
+   "answer": 0,
+   "explanation": "A steering committee brings together owners from each function so priorities and risk decisions are shared.",
+   "source": "SY0-801 objective 5.1 (governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0005",
+   "q": "Which practice shows that management takes security obligations seriously?",
+   "choices": [
+    "Due date",
+    "Due care",
+    "Due diligence",
+    "Due process"
+   ],
+   "answer": 1,
+   "explanation": "Due care is acting on known risk with reasonable controls, while due diligence is the ongoing investigation that informs it.",
+   "source": "SY0-801 objective 5.2 (risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0006",
+   "q": "Which document records identified risks with owners and treatment decisions?",
+   "choices": [
+    "Asset list",
+    "Audit report",
+    "Risk register",
+    "Incident log"
+   ],
+   "answer": 2,
+   "explanation": "The register is the working record of risk, and every entry needs an owner, a rating and a chosen treatment.",
+   "source": "SY0-801 objective 5.2 (risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0007",
+   "q": "Which risk treatment buys insurance to cover a loss?",
+   "choices": [
+    "Mitigate",
+    "Avoid",
+    "Accept",
+    "Transfer"
+   ],
+   "answer": 3,
+   "explanation": "Insurance transfers financial impact, though accountability for the risk stays with the organisation.",
+   "source": "SY0-801 objective 5.2 (risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0008",
+   "q": "Which risk treatment stops the activity that creates the risk?",
+   "choices": [
+    "Avoid",
+    "Mitigate",
+    "Transfer",
+    "Accept"
+   ],
+   "answer": 0,
+   "explanation": "Avoidance removes the risk by not doing the activity, which is sometimes the cheapest option.",
+   "source": "SY0-801 objective 5.2 (risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0009",
+   "q": "Which risk treatment accepts the risk with no further action?",
+   "choices": [
+    "Avoid",
+    "Accept",
+    "Mitigate",
+    "Transfer"
+   ],
+   "answer": 1,
+   "explanation": "Acceptance is legitimate when the cost of control exceeds the impact, but it must be documented and owned.",
+   "source": "SY0-801 objective 5.2 (risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0010",
+   "q": "Which analysis values a risk in money terms?",
+   "choices": [
+    "Heuristic",
+    "Subjective",
+    "Quantitative",
+    "Qualitative"
+   ],
+   "answer": 2,
+   "explanation": "Quantitative analysis uses figures such as asset value and annual rate of occurrence to produce a monetary estimate.",
+   "source": "SY0-801 objective 5.2 (risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0011",
+   "q": "Which calculation gives an expected yearly loss?",
+   "choices": [
+    "ARO divided by SLE",
+    "SLE plus ARO",
+    "SLE minus ARO",
+    "SLE multiplied by ARO"
+   ],
+   "answer": 3,
+   "explanation": "Single loss expectancy times annualised rate of occurrence produces the annualised loss expectancy.",
+   "source": "SY0-801 objective 5.2 (risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0012",
+   "q": "Which analysis ranks risk on a likelihood and impact matrix?",
+   "choices": [
+    "Qualitative",
+    "Quantitative",
+    "Actuarial",
+    "Statistical"
+   ],
+   "answer": 0,
+   "explanation": "Qualitative analysis uses scales such as high, medium and low, which is faster when precise figures are unavailable.",
+   "source": "SY0-801 objective 5.2 (risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0013",
+   "q": "Which study identifies critical business processes and their dependencies?",
+   "choices": [
+    "Code review",
+    "Business impact analysis",
+    "Gap analysis",
+    "Threat model"
+   ],
+   "answer": 1,
+   "explanation": "A BIA establishes which processes matter most and what they depend on, which drives recovery priorities.",
+   "source": "SY0-801 objective 5.2 (risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0014",
+   "q": "Which statement about risk appetite is correct?",
+   "choices": [
+    "It replaces the register",
+    "It is set by the auditor",
+    "It states how much risk the organisation will take",
+    "It lists all risks"
+   ],
+   "answer": 2,
+   "explanation": "Appetite is the tolerance leadership sets, and it is the reference for deciding whether a risk needs treatment.",
+   "source": "SY0-801 objective 5.2 (risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0015",
+   "q": "Which document defines the security expectations a supplier must meet?",
+   "choices": [
+    "Purchase order",
+    "Invoice",
+    "Delivery note",
+    "Contract security schedule"
+   ],
+   "answer": 3,
+   "explanation": "Security obligations belong in the contract, with audit rights, breach notification duties and exit terms.",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0016",
+   "q": "Which report gives independent assurance about a supplier's controls?",
+   "choices": [
+    "SOC 2 report",
+    "Balance sheet",
+    "Press release",
+    "User manual"
+   ],
+   "answer": 0,
+   "explanation": "A SOC 2 report covers security, availability and confidentiality controls, and the scope and period must be checked.",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0017",
+   "q": "Which practice assesses a supplier before signing and then monitors it?",
+   "choices": [
+    "Logo approval",
+    "Ongoing vendor risk management",
+    "One-time questionnaire",
+    "Price negotiation"
+   ],
+   "answer": 1,
+   "explanation": "Risk changes over time, so periodic reassessment and continuous monitoring are needed, not just onboarding checks.",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0018",
+   "q": "Which risk arises when a supplier depends on another provider you never assessed?",
+   "choices": [
+    "Physical risk",
+    "Residual risk",
+    "Fourth-party risk",
+    "Insider risk"
+   ],
+   "answer": 2,
+   "explanation": "Concentration deeper in the chain matters, which is why contracts ask for disclosure of subcontractors.",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0019",
+   "q": "Which contractual right lets you inspect a supplier's controls?",
+   "choices": [
+    "Right to renew",
+    "Right to sublicense",
+    "Right to resell",
+    "Right to audit"
+   ],
+   "answer": 3,
+   "explanation": "Without an audit right, assurance depends entirely on what the supplier chooses to disclose.",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0020",
+   "q": "Which practice reduces risk when ending a supplier relationship?",
+   "choices": [
+    "Verified data return and destruction",
+    "Keeping access open",
+    "Deleting the contract",
+    "Extending the term"
+   ],
+   "answer": 0,
+   "explanation": "Offboarding must confirm data is returned or destroyed and that accounts, keys and integrations are removed.",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0021",
+   "q": "Which regulation governs personal data of EU residents?",
+   "choices": [
+    "SOX",
+    "GDPR",
+    "HIPAA",
+    "PCI DSS"
+   ],
+   "answer": 1,
+   "explanation": "GDPR sets lawful basis, rights and transfer rules for EU personal data, with significant penalties.",
+   "source": "SY0-801 objective 5.4 (compliance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0022",
+   "q": "Which standard applies to organisations handling payment card data?",
+   "choices": [
+    "GDPR",
+    "ISO 9001",
+    "PCI DSS",
+    "HIPAA"
+   ],
+   "answer": 2,
+   "explanation": "PCI DSS sets technical and operational requirements for cardholder data environments.",
+   "source": "SY0-801 objective 5.4 (compliance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0023",
+   "q": "Which law governs protected health information in the United States?",
+   "choices": [
+    "GDPR",
+    "SOX",
+    "FERPA",
+    "HIPAA"
+   ],
+   "answer": 3,
+   "explanation": "HIPAA sets privacy and security rules for health information and requires safeguards and breach notification.",
+   "source": "SY0-801 objective 5.4 (compliance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0024",
+   "q": "Which principle builds privacy controls into a system from the start?",
+   "choices": [
+    "Privacy by design",
+    "Privacy by policy only",
+    "Privacy by audit",
+    "Privacy by outsourcing"
+   ],
+   "answer": 0,
+   "explanation": "Designing minimisation, retention and access controls into the system is cheaper and more effective than retrofitting.",
+   "source": "SY0-801 objective 5.4 (privacy)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0025",
+   "q": "Which right lets an individual obtain a copy of their personal data?",
+   "choices": [
+    "Objection",
+    "Subject access",
+    "Right to erasure",
+    "Data portability"
+   ],
+   "answer": 1,
+   "explanation": "Access requests require an organisation to locate and provide the data within a legal deadline.",
+   "source": "SY0-801 objective 5.4 (privacy)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0026",
+   "q": "Which assessment evaluates privacy risk before a new processing activity?",
+   "choices": [
+    "Vulnerability scan",
+    "Code review",
+    "Data protection impact assessment",
+    "Penetration test"
+   ],
+   "answer": 2,
+   "explanation": "A DPIA identifies privacy risks and mitigations before processing begins, which regulators expect for high-risk activities.",
+   "source": "SY0-801 objective 5.4 (privacy)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0027",
+   "q": "Which control governs moving personal data to another country?",
+   "choices": [
+    "Compression",
+    "Caching",
+    "Load balancing",
+    "Transfer mechanism"
+   ],
+   "answer": 3,
+   "explanation": "Cross-border transfers need a lawful mechanism such as standard contractual clauses, plus a transfer risk assessment.",
+   "source": "SY0-801 objective 5.4 (privacy)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0028",
+   "q": "Which audit type is performed by the organisation's own staff?",
+   "choices": [
+    "Internal audit",
+    "External audit",
+    "Certification audit",
+    "Regulatory inspection"
+   ],
+   "answer": 0,
+   "explanation": "Internal audit provides early assurance and is usually independent of the teams being audited.",
+   "source": "SY0-801 objective 5.5 (audits)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0029",
+   "q": "Which statement distinguishes an audit from an assessment?",
+   "choices": [
+    "An audit needs no evidence",
+    "An audit verifies against defined criteria with evidence",
+    "An assessment replaces an audit",
+    "They are identical"
+   ],
+   "answer": 1,
+   "explanation": "Audits test conformity against a standard and produce findings, while assessments are broader reviews that inform decisions.",
+   "source": "SY0-801 objective 5.5 (audits)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0030",
+   "q": "Which statement about a certification is correct?",
+   "choices": [
+    "It never expires",
+    "It replaces controls",
+    "It is issued by a body after independent assessment",
+    "It is self-declared"
+   ],
+   "answer": 2,
+   "explanation": "Certification follows external assessment against a standard and has a scope and a validity period to check.",
+   "source": "SY0-801 objective 5.5 (audits)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0031",
+   "q": "Which evidence best supports an audit finding about access reviews?",
+   "choices": [
+    "A policy statement",
+    "A verbal assurance",
+    "A screenshot of a login page",
+    "Signed review records with dates"
+   ],
+   "answer": 3,
+   "explanation": "Auditors need evidence that the control operated, which means records showing who reviewed what and when.",
+   "source": "SY0-801 objective 5.5 (audits)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0032",
+   "q": "Which practice tracks audit findings to closure?",
+   "choices": [
+    "A findings register with owners and dates",
+    "An email chain",
+    "A meeting note",
+    "A verbal reminder"
+   ],
+   "answer": 0,
+   "explanation": "A register makes outstanding findings visible and assigns accountability, which is what auditors recheck.",
+   "source": "SY0-801 objective 5.5 (audits)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0033",
+   "q": "Which training is most effective at reducing phishing success?",
+   "choices": [
+    "A longer password policy",
+    "Regular simulations with coaching",
+    "One annual slide deck",
+    "A poster in the lobby"
+   ],
+   "answer": 1,
+   "explanation": "Simulations give immediate, relevant feedback and measure improvement, unlike one-off awareness material.",
+   "source": "SY0-801 objective 5.6 (awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0034",
+   "q": "Which awareness approach suits developers better than generic training?",
+   "choices": [
+    "A password poster",
+    "A fire drill",
+    "Role-specific secure coding training",
+    "General phishing slides"
+   ],
+   "answer": 2,
+   "explanation": "Role-based content addresses the risks each group actually creates, which makes the training useful rather than routine.",
+   "source": "SY0-801 objective 5.6 (awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0035",
+   "q": "Which metric shows whether awareness training is working?",
+   "choices": [
+    "Number of slides shown",
+    "Training budget",
+    "Course length",
+    "Phishing report rate over time"
+   ],
+   "answer": 3,
+   "explanation": "Report rate and click rate trends show behaviour change, which is the outcome the programme exists for.",
+   "source": "SY0-801 objective 5.6 (awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0036",
+   "q": "Which statement about executive support for a security programme is correct?",
+   "choices": [
+    "It determines whether controls are funded and enforced",
+    "It is optional",
+    "It replaces policy",
+    "It is only symbolic"
+   ],
+   "answer": 0,
+   "explanation": "Without visible sponsorship, exceptions multiply and controls are treated as optional by the rest of the business.",
+   "source": "SY0-801 objective 5.1 (governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0037",
+   "q": "Which practice keeps policies current?",
+   "choices": [
+    "Deleting old versions",
+    "Scheduled review with an owner",
+    "Writing once and filing",
+    "Reviewing only after an incident"
+   ],
+   "answer": 1,
+   "explanation": "Technology and regulations change, so policies need a review cycle and a named owner responsible for updates.",
+   "source": "SY0-801 objective 5.1 (governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0038",
+   "q": "Which statement about exceptions to policy is correct?",
+   "choices": [
+    "They are permanent",
+    "They need no record",
+    "They need approval, an expiry date and a compensating control",
+    "They are informal"
+   ],
+   "answer": 2,
+   "explanation": "Time-bound, approved exceptions keep risk visible and force a decision when the exception expires.",
+   "source": "SY0-801 objective 5.1 (governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0039",
+   "q": "Which practice measures whether a control operates as designed?",
+   "choices": [
+    "Policy writing",
+    "Budget review",
+    "Vendor selection",
+    "Control testing"
+   ],
+   "answer": 3,
+   "explanation": "Testing samples the control in operation, which is different from assuming it works because it is documented.",
+   "source": "SY0-801 objective 5.5 (audits)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0040",
+   "q": "Which risk is created by a concentration of suppliers in one region?",
+   "choices": [
+    "Geographic concentration risk",
+    "Insider risk",
+    "Residual risk",
+    "Reputational risk"
+   ],
+   "answer": 0,
+   "explanation": "A single regional disruption can affect many suppliers at once, so dependency mapping matters.",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0041",
+   "q": "Which statement about residual risk is correct?",
+   "choices": [
+    "It is set by auditors",
+    "It is what remains after controls are applied",
+    "It is the same as inherent risk",
+    "It is always zero"
+   ],
+   "answer": 1,
+   "explanation": "Residual risk is what leadership formally accepts, and it should be documented in the register.",
+   "source": "SY0-801 objective 5.2 (risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0042",
+   "q": "Which practice reduces the risk of a regulatory breach from data collection?",
+   "choices": [
+    "Keep data indefinitely",
+    "Share data broadly",
+    "Collect only data with a documented purpose",
+    "Collect everything possible"
+   ],
+   "answer": 2,
+   "explanation": "Purpose limitation and minimisation reduce both compliance exposure and the impact of any breach.",
+   "source": "SY0-801 objective 5.4 (privacy)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0043",
+   "q": "Which statement about security metrics reported to leadership is correct?",
+   "choices": [
+    "They should list every alert",
+    "They should be technical only",
+    "They should be withheld",
+    "They should tie to business outcomes and trends"
+   ],
+   "answer": 3,
+   "explanation": "Leadership needs trend and risk information, such as dwell time or patch compliance, not raw operational detail.",
+   "source": "SY0-801 objective 5.1 (governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0044",
+   "q": "Which practice supports a defensible decision to accept a high risk?",
+   "choices": [
+    "Documented analysis with leadership sign-off",
+    "A verbal agreement",
+    "An anonymous note",
+    "No documentation"
+   ],
+   "answer": 0,
+   "explanation": "The record shows the decision was informed and authorised, which protects the organisation if the risk materialises.",
+   "source": "SY0-801 objective 5.2 (risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0045",
+   "q": "Which statement about third-party breach notification is correct?",
+   "choices": [
+    "It can wait for the annual review",
+    "It must be contractually required with a deadline",
+    "It is optional",
+    "It is the customer's responsibility"
+   ],
+   "answer": 1,
+   "explanation": "A short notification deadline in the contract gives the organisation time to meet its own regulatory duties.",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0046",
+   "q": "Which practice verifies that a supplier still meets requirements after onboarding?",
+   "choices": [
+    "A price review",
+    "A logo audit",
+    "Periodic reassessment",
+    "A single questionnaire"
+   ],
+   "answer": 2,
+   "explanation": "Controls, ownership and subcontractors change, so reassessment at an agreed cadence keeps the risk picture current.",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0047",
+   "q": "Which statement about data processing agreements is correct?",
+   "choices": [
+    "They replace encryption",
+    "They are optional",
+    "They are marketing documents",
+    "They define how a processor may handle personal data"
+   ],
+   "answer": 3,
+   "explanation": "The agreement sets purpose, security obligations and sub-processor rules, which is a legal requirement in many regimes.",
+   "source": "SY0-801 objective 5.4 (compliance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0048",
+   "q": "Which practice ensures awareness training reaches new staff quickly?",
+   "choices": [
+    "Include it in onboarding",
+    "Wait for the annual cycle",
+    "Send it after probation",
+    "Make it optional"
+   ],
+   "answer": 0,
+   "explanation": "New starters face phishing and data handling risk in their first days, so training belongs in the onboarding path.",
+   "source": "SY0-801 objective 5.6 (awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0049",
+   "q": "Which statement about a tabletop exercise for executives is correct?",
+   "choices": [
+    "It needs no scenario",
+    "It tests decision-making and communication",
+    "It tests patch levels",
+    "It replaces technical drills"
+   ],
+   "answer": 1,
+   "explanation": "Executive exercises expose gaps in authority, escalation and external communication, which technical drills do not cover.",
+   "source": "SY0-801 objective 5.5 (assessments)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0050",
+   "q": "Which practice supports an assertion that a control is effective?",
+   "choices": [
+    "A vendor claim",
+    "A design document",
+    "Evidence sampled over the audit period",
+    "A single screenshot"
+   ],
+   "answer": 2,
+   "explanation": "Effectiveness is about operation over time, so samples across the period are what auditors accept.",
+   "source": "SY0-801 objective 5.5 (audits)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0051",
+   "q": "Which statement about legal hold is correct?",
+   "choices": [
+    "It speeds up deletion",
+    "It applies to marketing only",
+    "It is optional during litigation",
+    "It suspends deletion of relevant data"
+   ],
+   "answer": 3,
+   "explanation": "Once litigation is reasonably anticipated, relevant records must be preserved, which overrides normal retention schedules.",
+   "source": "SY0-801 objective 5.4 (compliance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0052",
+   "q": "Which practice reduces the chance of a compliance gap after a regulation changes?",
+   "choices": [
+    "Regulatory monitoring with assigned ownership",
+    "Annual reading of the news",
+    "Waiting for an audit",
+    "Asking the vendor"
+   ],
+   "answer": 0,
+   "explanation": "Someone must track changes and map them to controls, otherwise obligations are discovered only when an auditor arrives.",
+   "source": "SY0-801 objective 5.4 (compliance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0053",
+   "q": "Which statement about security awareness for contractors is correct?",
+   "choices": [
+    "They need it after a year",
+    "They need the same training as employees",
+    "They are exempt",
+    "They only need a badge"
+   ],
+   "answer": 1,
+   "explanation": "Contractors often have the same access and face the same social engineering, so the same baseline applies.",
+   "source": "SY0-801 objective 5.6 (awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0054",
+   "q": "Which practice makes a risk decision repeatable?",
+   "choices": [
+    "Manager preference",
+    "Vendor advice",
+    "A defined risk methodology",
+    "Case-by-case intuition"
+   ],
+   "answer": 2,
+   "explanation": "A consistent method for scoring likelihood and impact makes decisions comparable and defensible over time.",
+   "source": "SY0-801 objective 5.2 (risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0055",
+   "q": "Which statement about a security charter is correct?",
+   "choices": [
+    "It lists passwords",
+    "It replaces the policy",
+    "It is a marketing plan",
+    "It defines the programme's scope, authority and reporting line"
+   ],
+   "answer": 3,
+   "explanation": "The charter establishes who the security function reports to and what it is empowered to require, which prevents later disputes.",
+   "source": "SY0-801 objective 5.1 (governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0056",
+   "q": "Which practice reduces privacy risk in analytics?",
+   "choices": [
+    "Aggregate or de-identify data where possible",
+    "Collect identifiers",
+    "Share raw data",
+    "Retain indefinitely"
+   ],
+   "answer": 0,
+   "explanation": "Reducing identifiability limits the impact of a breach and the compliance burden of handling personal data.",
+   "source": "SY0-801 objective 5.4 (privacy)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0057",
+   "q": "Which statement about audit scope is correct?",
+   "choices": [
+    "Scope is set by the auditor alone",
+    "Findings apply only to what the audit covered",
+    "An audit covers everything",
+    "Scope does not matter"
+   ],
+   "answer": 1,
+   "explanation": "A clean report on a narrow scope says nothing about systems outside it, which is a common misunderstanding.",
+   "source": "SY0-801 objective 5.5 (audits)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0058",
+   "q": "Which practice builds a culture that reports incidents early?",
+   "choices": [
+    "Hiding errors",
+    "Ignoring near misses",
+    "A blame-free reporting process",
+    "Punishing reporters"
+   ],
+   "answer": 2,
+   "explanation": "Early reporting shortens dwell time, and it only happens when people are not punished for honest mistakes.",
+   "source": "SY0-801 objective 5.6 (awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0059",
+   "q": "Which statement about security requirements in procurement is correct?",
+   "choices": [
+    "They can be added later",
+    "They slow nothing",
+    "They are optional",
+    "They should be defined before the purchase"
+   ],
+   "answer": 3,
+   "explanation": "Requirements written after selection become change requests with cost and delay, so they belong in the tender.",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "sh": "ok",
+   "dom": "d5"
   }
  ]
 }

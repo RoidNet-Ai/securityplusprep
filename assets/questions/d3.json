@@ -3576,6 +3576,846 @@
    "source": "SY0-801 objective 3.3 (data protection)",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0059",
+   "q": "Which service model shifts operating system patching to the provider?",
+   "choices": [
+    "Colocation",
+    "PaaS",
+    "IaaS",
+    "On-premises"
+   ],
+   "answer": 1,
+   "explanation": "In platform services the provider runs the OS and runtime, so the customer only manages the application and data.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0060",
+   "q": "Which tool brokers access to cloud apps for unmanaged devices?",
+   "choices": [
+    "IDS",
+    "HSM",
+    "CASB",
+    "NAC"
+   ],
+   "answer": 2,
+   "explanation": "A cloud access security broker enforces policy and visibility between users and SaaS applications.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0061",
+   "q": "Which tool continuously checks cloud configurations against policy?",
+   "choices": [
+    "CASB",
+    "SIEM",
+    "DLP",
+    "CSPM"
+   ],
+   "answer": 3,
+   "explanation": "Cloud security posture management finds public buckets, open groups and drift across accounts.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0062",
+   "q": "Which technology gives users private access to apps without a full VPN?",
+   "choices": [
+    "ZTNA",
+    "IPsec",
+    "NAT",
+    "BGP"
+   ],
+   "answer": 0,
+   "explanation": "Zero trust network access grants per-application access after identity and device checks, not whole-network access.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0063",
+   "q": "Which protocol encrypts site-to-site tunnels at the network layer?",
+   "choices": [
+    "SNMP",
+    "IPsec",
+    "TLS",
+    "SSH"
+   ],
+   "answer": 1,
+   "explanation": "IPsec protects IP traffic between gateways and is the basis of most site-to-site VPNs.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0064",
+   "q": "Which control inspects east-west traffic between workloads?",
+   "choices": [
+    "Proxy cache",
+    "Load balancer",
+    "Microsegmentation",
+    "Perimeter firewall"
+   ],
+   "answer": 2,
+   "explanation": "Policy between workloads limits lateral movement that a perimeter device never sees.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0065",
+   "q": "Which practice keeps secrets out of container images?",
+   "choices": [
+    "Build-time baking",
+    "Image tags",
+    "Layer caching",
+    "Runtime secret injection"
+   ],
+   "answer": 3,
+   "explanation": "Images are pullable by anyone with registry access, so secrets must arrive at run time.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0066",
+   "q": "Which control limits what a compromised pod can reach in Kubernetes?",
+   "choices": [
+    "Network policies",
+    "Node labels",
+    "Ingress rules",
+    "Pod counts"
+   ],
+   "answer": 0,
+   "explanation": "Network policies restrict pod-to-pod traffic, which contains a breach inside one namespace.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0067",
+   "q": "Which practice hardens a Kubernetes control plane?",
+   "choices": [
+    "Disabled audit",
+    "Restrict API server access",
+    "Public API server",
+    "Shared kubeconfig"
+   ],
+   "answer": 1,
+   "explanation": "The API server is the highest-value target, so it needs private endpoints, strong auth and audit logging.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0068",
+   "q": "Which practice reduces risk from a shared CI runner?",
+   "choices": [
+    "Root build user",
+    "Open egress",
+    "Isolated ephemeral runners",
+    "Shared long-lived host"
+   ],
+   "answer": 2,
+   "explanation": "Fresh isolated runners leave no state for one build to steal from the next.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0069",
+   "q": "Which control keeps a compromised workload from reaching the internet?",
+   "choices": [
+    "Inbound rules only",
+    "Open proxy",
+    "Public IP",
+    "Egress filtering"
+   ],
+   "answer": 3,
+   "explanation": "Limiting outbound destinations blocks command-and-control and exfiltration paths.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0070",
+   "q": "Which practice protects data in a multi-tenant SaaS integration?",
+   "choices": [
+    "Tenant isolation checks",
+    "Shared database role",
+    "Wildcard scopes",
+    "No logging"
+   ],
+   "answer": 0,
+   "explanation": "Isolation failures leak one customer's data to another, which is the classic SaaS vulnerability class.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0071",
+   "q": "Which control protects an API from credential stuffing?",
+   "choices": [
+    "Caching",
+    "Rate limiting and bot detection",
+    "Longer URLs",
+    "More endpoints"
+   ],
+   "answer": 1,
+   "explanation": "Limits and bot signals stop automated replay of leaked credentials at scale.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0072",
+   "q": "Which practice reduces risk from a public API gateway misconfiguration?",
+   "choices": [
+    "Disabled throttling",
+    "Wildcard CORS",
+    "Authentication on every route",
+    "Anonymous access"
+   ],
+   "answer": 2,
+   "explanation": "Every route needs an authoriser, otherwise one forgotten endpoint becomes an open door.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0073",
+   "q": "Which statement about serverless permissions is correct?",
+   "choices": [
+    "One role for all",
+    "Root role",
+    "No role",
+    "Each function needs its own role"
+   ],
+   "answer": 3,
+   "explanation": "Per-function roles limit the blast radius of a single vulnerable handler.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0074",
+   "q": "Which practice protects a message queue from unauthorised producers?",
+   "choices": [
+    "Authentication and scoped policies",
+    "Public queue",
+    "Shared key",
+    "No encryption"
+   ],
+   "answer": 0,
+   "explanation": "Without authentication anyone can inject messages, which can trigger privileged consumers.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0075",
+   "q": "Which control prevents a compromised service from impersonating another?",
+   "choices": [
+    "Plain HTTP",
+    "Mutual TLS between services",
+    "Shared API key",
+    "Open network"
+   ],
+   "answer": 1,
+   "explanation": "mTLS proves each side's identity, which blocks impersonation inside the network.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0076",
+   "q": "Which practice reduces risk from a public DNS zone misconfiguration?",
+   "choices": [
+    "Public zone transfers",
+    "No monitoring",
+    "Review records and enable DNSSEC",
+    "Wildcard records"
+   ],
+   "answer": 2,
+   "explanation": "Stale or wildcard records enable takeover and hijacking, so records are reviewed and signed.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0077",
+   "q": "Which control detects a rogue device on a wired port?",
+   "choices": [
+    "QoS",
+    "VLAN trunking",
+    "STP",
+    "Port security"
+   ],
+   "answer": 3,
+   "explanation": "Limiting allowed MAC addresses per port stops an unknown device from joining the segment.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0078",
+   "q": "Which practice protects a backup repository from ransomware?",
+   "choices": [
+    "Immutability",
+    "Writable mounts",
+    "Shared credentials",
+    "No monitoring"
+   ],
+   "answer": 0,
+   "explanation": "Immutable or offline copies cannot be encrypted or deleted by an attacker with domain access.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0079",
+   "q": "Which practice validates a disaster recovery plan's realism?",
+   "choices": [
+    "Vendor call",
+    "Full failover test",
+    "Document review",
+    "Budget review"
+   ],
+   "answer": 1,
+   "explanation": "A full test exercises DNS, data, dependencies and people, which documents cannot.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0080",
+   "q": "Which statement about RPO and backup frequency is correct?",
+   "choices": [
+    "RPO equals RTO",
+    "RPO is irrelevant",
+    "Backup interval must be shorter than RPO",
+    "Backup interval can exceed RPO"
+   ],
+   "answer": 2,
+   "explanation": "If backups run every 24 hours, the worst case data loss is a day, which exceeds a one-hour RPO.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0081",
+   "q": "Which practice reduces recovery time for a critical database?",
+   "choices": [
+    "Cold backup only",
+    "Nightly export",
+    "Manual rebuild",
+    "Warm standby replica"
+   ],
+   "answer": 3,
+   "explanation": "A running replica shortens the switchover compared with restoring from a nightly dump.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0082",
+   "q": "Which control limits the impact of a single Availability Zone failure?",
+   "choices": [
+    "Multi-AZ deployment",
+    "Single AZ",
+    "Shared volume",
+    "One subnet"
+   ],
+   "answer": 0,
+   "explanation": "Spreading across AZs means one zone's failure does not remove all capacity.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0083",
+   "q": "Which practice keeps a restore from reintroducing malware?",
+   "choices": [
+    "Disable logging",
+    "Scan before promotion",
+    "Restore directly",
+    "Skip validation"
+   ],
+   "answer": 1,
+   "explanation": "Backups can contain the intruder, so restore points are scanned and validated before production use.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0084",
+   "q": "Which statement about chaos testing is correct?",
+   "choices": [
+    "It tests code style",
+    "It measures cost",
+    "It verifies resilience by injecting failure",
+    "It replaces backups"
+   ],
+   "answer": 2,
+   "explanation": "Deliberately failing components in a controlled way proves that redundancy and recovery actually work.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0085",
+   "q": "Which practice protects data in a shared analytics environment?",
+   "choices": [
+    "One shared account",
+    "Public dataset",
+    "No audit",
+    "Row and column level access"
+   ],
+   "answer": 3,
+   "explanation": "Fine-grained permissions let analysts query without seeing fields they should not.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0086",
+   "q": "Which control keeps test data from exposing production records?",
+   "choices": [
+    "Synthetic data generation",
+    "Production copies",
+    "Shared dumps",
+    "Open buckets"
+   ],
+   "answer": 0,
+   "explanation": "Synthetic data removes the compliance burden and the exposure risk of real records in test systems.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0087",
+   "q": "Which practice limits exposure from a public data lake?",
+   "choices": [
+    "Shared keys",
+    "Catalog permissions and encryption",
+    "Open read access",
+    "No tagging"
+   ],
+   "answer": 1,
+   "explanation": "Catalog-level permissions decide which tables and columns a principal can query.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0088",
+   "q": "Which control prevents a compromised VM from reading another VM's memory?",
+   "choices": [
+    "Same host only",
+    "Disabled updates",
+    "Hypervisor isolation",
+    "Shared memory"
+   ],
+   "answer": 2,
+   "explanation": "The hypervisor enforces guest isolation, so its patching and configuration are critical.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0089",
+   "q": "Which practice reduces risk from a privileged container?",
+   "choices": [
+    "Run privileged",
+    "Mount host root",
+    "Disable seccomp",
+    "Drop capabilities"
+   ],
+   "answer": 3,
+   "explanation": "Privileged containers can reach the host, so capabilities are dropped to the minimum needed.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0090",
+   "q": "Which control limits the impact of a compromised jump host?",
+   "choices": [
+    "Session recording and MFA",
+    "Shared password",
+    "Open access",
+    "No logging"
+   ],
+   "answer": 0,
+   "explanation": "Recording sessions and requiring a second factor makes misuse visible and harder.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0091",
+   "q": "Which practice protects a hybrid identity bridge?",
+   "choices": [
+    "Disabled MFA",
+    "Tiered admin accounts",
+    "One global admin",
+    "Shared sync account"
+   ],
+   "answer": 1,
+   "explanation": "The sync account can change identities everywhere, so it needs the highest tier of protection.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0092",
+   "q": "Which control detects data leaving through a SaaS app?",
+   "choices": [
+    "DNS cache",
+    "Load balancer",
+    "API-based CASB",
+    "Firewall only"
+   ],
+   "answer": 2,
+   "explanation": "API integration sees in-app sharing that network devices never inspect.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0093",
+   "q": "Which practice reduces risk from an over-broad wildcard certificate?",
+   "choices": [
+    "One wildcard everywhere",
+    "Shared private key",
+    "No revocation",
+    "Scope certificates per host"
+   ],
+   "answer": 3,
+   "explanation": "Narrow certificates limit what a stolen key can impersonate.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0094",
+   "q": "Which practice secures a CI/CD pipeline's supply chain?",
+   "choices": [
+    "Pin and verify dependencies",
+    "Use latest tags",
+    "Skip checksums",
+    "Anonymous pulls"
+   ],
+   "answer": 0,
+   "explanation": "Pinning with verification blocks silent substitution of a dependency.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0095",
+   "q": "Which statement about a bastion host is correct?",
+   "choices": [
+    "It is public",
+    "It concentrates admin access",
+    "It replaces firewalls",
+    "It stores data"
+   ],
+   "answer": 1,
+   "explanation": "One hardened, audited entry point is easier to protect than many exposed management ports.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0096",
+   "q": "Which practice keeps a compromised build from signing artefacts?",
+   "choices": [
+    "Shared token",
+    "No approval",
+    "Separate signing service",
+    "Keys in runner"
+   ],
+   "answer": 2,
+   "explanation": "Isolating signing means a build compromise cannot produce trusted releases.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0097",
+   "q": "Which control protects data at rest on a decommissioned disk?",
+   "choices": [
+    "File delete",
+    "Rename volume",
+    "Unmount",
+    "Cryptographic erase"
+   ],
+   "answer": 3,
+   "explanation": "Destroying the key makes the residual data unreadable without physical destruction.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0098",
+   "q": "Which practice reduces risk from a shared logging platform?",
+   "choices": [
+    "Per-tenant access control",
+    "One admin role",
+    "Public dashboards",
+    "No retention"
+   ],
+   "answer": 0,
+   "explanation": "Logs contain sensitive detail, so access must be scoped to the tenant that owns them.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0099",
+   "q": "Which control prevents DNS rebinding attacks against internal services?",
+   "choices": [
+    "Disabled DNSSEC",
+    "Validate Host headers",
+    "Open resolvers",
+    "Wildcard records"
+   ],
+   "answer": 1,
+   "explanation": "Checking the Host header stops a browser from being used to reach an internal service by name.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0100",
+   "q": "Which practice protects a public-facing API from abuse by a single client?",
+   "choices": [
+    "No logging",
+    "Open CORS",
+    "Per-client quotas",
+    "Shared key"
+   ],
+   "answer": 2,
+   "explanation": "Quotas per identity bound the damage one compromised client can cause.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0101",
+   "q": "Which statement about SD-WAN security is correct?",
+   "choices": [
+    "It removes firewalls",
+    "It is unencrypted",
+    "It replaces identity",
+    "It needs policy at each site"
+   ],
+   "answer": 3,
+   "explanation": "Distributed traffic means each site needs consistent policy and inspection, often delivered as SASE.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0102",
+   "q": "Which practice protects a shared file server from ransomware?",
+   "choices": [
+    "Immutable snapshots",
+    "Open write access",
+    "One admin",
+    "No monitoring"
+   ],
+   "answer": 0,
+   "explanation": "Snapshots that cannot be altered give a recovery point even if shares are encrypted.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0103",
+   "q": "Which control limits exposure from a public code artefact repository?",
+   "choices": [
+    "Shared tokens",
+    "Private registry with scanning",
+    "Public images",
+    "No scanning"
+   ],
+   "answer": 1,
+   "explanation": "Private registries with scanning keep vulnerable or tampered images out of deployments.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0104",
+   "q": "Which practice reduces risk from an internet-exposed management interface?",
+   "choices": [
+    "Default password",
+    "No logging",
+    "Private access with MFA",
+    "Public access"
+   ],
+   "answer": 2,
+   "explanation": "Management planes belong on private paths with strong authentication, never on the open internet.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0105",
+   "q": "Which statement about encryption in a shared database is correct?",
+   "choices": [
+    "One global key",
+    "No keys",
+    "Public keys",
+    "Per-tenant keys reduce blast radius"
+   ],
+   "answer": 3,
+   "explanation": "Separate keys mean a compromise in one tenant cannot decrypt another's data.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0106",
+   "q": "Which practice keeps a cloud account from becoming a shadow IT island?",
+   "choices": [
+    "Central guardrails and inventory",
+    "Local admin only",
+    "No tagging",
+    "No logging"
+   ],
+   "answer": 0,
+   "explanation": "Guardrails and inventory keep every account visible and inside policy from creation.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0107",
+   "q": "Which control detects a compromised container at run time?",
+   "choices": [
+    "Build logs",
+    "Runtime behaviour monitoring",
+    "Image scan only",
+    "Static analysis"
+   ],
+   "answer": 1,
+   "explanation": "Image scans catch known flaws, but runtime monitoring catches exploitation and unexpected behaviour.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0108",
+   "q": "Which practice protects an IoT fleet at scale?",
+   "choices": [
+    "No updates",
+    "Open ports",
+    "Unique per-device credentials",
+    "Shared password"
+   ],
+   "answer": 2,
+   "explanation": "Per-device identity means one compromised device does not unlock the fleet.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0109",
+   "q": "Which statement about OT network design is correct?",
+   "choices": [
+    "Share one flat network",
+    "Allow direct internet",
+    "Disable monitoring",
+    "Keep OT separate from IT"
+   ],
+   "answer": 3,
+   "explanation": "Separating operational technology from business networks limits the path from a compromised laptop to physical processes.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0110",
+   "q": "Which practice protects a shared secrets store?",
+   "choices": [
+    "Split admin and read roles",
+    "One admin role",
+    "Shared tokens",
+    "No audit"
+   ],
+   "answer": 0,
+   "explanation": "Separating administration from use means an attacker needs more than one role to read secrets.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0111",
+   "q": "Which control detects tampering with a container image after publication?",
+   "choices": [
+    "Name checks",
+    "Image signing",
+    "Tags only",
+    "Size checks"
+   ],
+   "answer": 1,
+   "explanation": "A signature fails if the image content changes, which blocks substitution.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0112",
+   "q": "Which practice reduces risk from a public snapshot of a disk?",
+   "choices": [
+    "No review",
+    "Shared account",
+    "Encrypt snapshots",
+    "Public sharing"
+   ],
+   "answer": 2,
+   "explanation": "Encryption makes an exposed snapshot unreadable, and sharing should be blocked by policy.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0113",
+   "q": "Which statement about network segmentation and compliance is correct?",
+   "choices": [
+    "It increases scope",
+    "It has no effect",
+    "It replaces encryption",
+    "It reduces the scope of audits"
+   ],
+   "answer": 3,
+   "explanation": "Isolating cardholder or health data limits which systems fall inside the regulated boundary.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0114",
+   "q": "Which practice keeps a recovery site usable after a regional event?",
+   "choices": [
+    "Test failover regularly",
+    "Assume it works",
+    "Document only",
+    "Skip data sync"
+   ],
+   "answer": 0,
+   "explanation": "Regular failover tests expose missing data, DNS and dependency problems before a real disaster.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }

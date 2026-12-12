@@ -2411,6 +2411,1776 @@
    "source": "CompTIA Security+ V8 (SY0-801) objectives overview, comptia.org/en-us/certifications/security/v8/ (AI security risks: systems, models, prompts, privacy, data exposure), read Nov 30 2026; original wording",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0001",
+   "q": "Which endpoint control detects and responds to malicious behaviour rather than only matching signatures?",
+   "choices": [
+    "Antivirus",
+    "Host firewall",
+    "Disk encryption",
+    "EDR"
+   ],
+   "answer": 3,
+   "explanation": "Endpoint detection and response records process behaviour and enables investigation and containment, which signature antivirus cannot do alone.",
+   "source": "SY0-801 objective 4.1 (endpoint security)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0002",
+   "q": "Which practice removes unnecessary services from a server before deployment?",
+   "choices": [
+    "Hardening",
+    "Baselining",
+    "Patch testing",
+    "Capacity planning"
+   ],
+   "answer": 0,
+   "explanation": "Hardening reduces the attack surface by removing or disabling everything the server does not need to do its job.",
+   "source": "SY0-801 objective 4.1 (hardening)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0003",
+   "q": "Which control limits the damage from a compromised mobile device joining the corporate network?",
+   "choices": [
+    "A second SIM",
+    "MDM enrolment",
+    "A longer PIN",
+    "A bigger screen"
+   ],
+   "answer": 1,
+   "explanation": "Mobile device management enforces encryption, patching and remote wipe, and can block non-compliant devices.",
+   "source": "SY0-801 objective 4.1 (mobile security)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0004",
+   "q": "Which practice separates personal from corporate data on a BYOD phone?",
+   "choices": [
+    "Sideloading",
+    "Tethering",
+    "Containerisation",
+    "Rooting"
+   ],
+   "answer": 2,
+   "explanation": "A managed container lets the organisation wipe corporate data without touching personal content.",
+   "source": "SY0-801 objective 4.1 (mobile security)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0005",
+   "q": "Which record should list every asset with its owner, version and support status?",
+   "choices": [
+    "Incident log",
+    "Change calendar",
+    "Risk register",
+    "Asset inventory"
+   ],
+   "answer": 3,
+   "explanation": "You cannot patch or retire what you have not recorded, so the inventory underpins vulnerability and lifecycle management.",
+   "source": "SY0-801 objective 4.2 (asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0006",
+   "q": "Which status means a vendor no longer provides security fixes?",
+   "choices": [
+    "End of life",
+    "General availability",
+    "Beta",
+    "Deprecated feature"
+   ],
+   "answer": 0,
+   "explanation": "End-of-life software accumulates unpatched flaws, so it must be isolated and scheduled for replacement.",
+   "source": "SY0-801 objective 4.2 (asset lifecycle)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0007",
+   "q": "Which practice gives each asset a business owner accountable for its risk?",
+   "choices": [
+    "Outsourcing patching",
+    "Asset ownership assignment",
+    "Bulk renaming",
+    "Automatic tagging only"
+   ],
+   "answer": 1,
+   "explanation": "Without an owner, findings stay unresolved because nobody is answerable for the decision to fix or accept them.",
+   "source": "SY0-801 objective 4.2 (asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0008",
+   "q": "Which technique discovers unknown devices on the corporate network?",
+   "choices": [
+    "Log rotation",
+    "Disk imaging",
+    "Network discovery scanning",
+    "Password auditing"
+   ],
+   "answer": 2,
+   "explanation": "Scanning and passive monitoring find devices that were never entered in the inventory, which is the first step to controlling them.",
+   "source": "SY0-801 objective 4.2 (asset discovery)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0009",
+   "q": "Which scanning mode gives the most accurate vulnerability results on a host?",
+   "choices": [
+    "Unauthenticated scan",
+    "Port scan only",
+    "Ping sweep",
+    "Authenticated scan"
+   ],
+   "answer": 3,
+   "explanation": "Credentials let the scanner read installed packages and configuration, which produces far fewer false results than external probing.",
+   "source": "SY0-801 objective 4.3 (vulnerability scanning)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0010",
+   "q": "Which metric expresses the technical severity of a vulnerability?",
+   "choices": [
+    "CVSS score",
+    "EPSS score",
+    "MTTR",
+    "RPO"
+   ],
+   "answer": 0,
+   "explanation": "CVSS rates severity. EPSS estimates exploitation probability, and both inform prioritisation alongside exposure.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0011",
+   "q": "Which practice is appropriate when a critical patch cannot be applied to a production system immediately?",
+   "choices": [
+    "Close the ticket",
+    "Apply a compensating control",
+    "Ignore the finding",
+    "Disable logging"
+   ],
+   "answer": 1,
+   "explanation": "Isolation, virtual patching or extra monitoring reduces risk until the real fix is possible, and the decision is documented.",
+   "source": "SY0-801 objective 4.3 (mitigation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0012",
+   "q": "Which test simulates a real attacker against production with authorisation?",
+   "choices": [
+    "Code review",
+    "Tabletop exercise",
+    "Penetration test",
+    "Vulnerability scan"
+   ],
+   "answer": 2,
+   "explanation": "A penetration test chains findings into realistic attack paths, which a scanner cannot do, and needs a defined scope and rules of engagement.",
+   "source": "SY0-801 objective 4.3 (testing)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0013",
+   "q": "Which analysis reviews source code without executing it?",
+   "choices": [
+    "DAST",
+    "Fuzzing",
+    "Penetration test",
+    "SAST"
+   ],
+   "answer": 3,
+   "explanation": "Static analysis inspects code for patterns such as unsanitised input, while dynamic testing runs the application.",
+   "source": "SY0-801 objective 4.3 (testing)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0014",
+   "q": "Which testing technique sends malformed input to find crashes?",
+   "choices": [
+    "Fuzzing",
+    "Code review",
+    "Threat modelling",
+    "Port scanning"
+   ],
+   "answer": 0,
+   "explanation": "Fuzzing generates unexpected input at scale, which exposes parsing and bounds errors that manual review misses.",
+   "source": "SY0-801 objective 4.3 (testing)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0015",
+   "q": "Which document lists the components and versions inside a software build?",
+   "choices": [
+    "Charter",
+    "SBOM",
+    "Runbook",
+    "Playbook"
+   ],
+   "answer": 1,
+   "explanation": "A software bill of materials lets you answer quickly when a dependency is found vulnerable.",
+   "source": "SY0-801 objective 4.2 (asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0016",
+   "q": "Which activity models threats against a design before code is written?",
+   "choices": [
+    "Log review",
+    "Patch testing",
+    "Threat modelling",
+    "Vulnerability scanning"
+   ],
+   "answer": 2,
+   "explanation": "Threat modelling identifies trust boundaries and attack paths early, when design changes are cheap.",
+   "source": "SY0-801 objective 4.3 (risk analysis)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0017",
+   "q": "Which platform centralises logs and correlates events into alerts?",
+   "choices": [
+    "SOAR",
+    "EDR",
+    "DLP",
+    "SIEM"
+   ],
+   "answer": 3,
+   "explanation": "A SIEM normalises and correlates log sources so related events become one actionable alert.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0018",
+   "q": "Which technology automates response actions across security tools?",
+   "choices": [
+    "SOAR",
+    "SIEM",
+    "NIDS",
+    "DLP"
+   ],
+   "answer": 0,
+   "explanation": "SOAR runs playbooks that enrich alerts and take actions such as isolating a host or blocking an address.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0019",
+   "q": "Which problem results from alerts that fire too often and are mostly benign?",
+   "choices": [
+    "Key rotation",
+    "Alert fatigue",
+    "Log rotation",
+    "Packet loss"
+   ],
+   "answer": 1,
+   "explanation": "Analysts start ignoring categories of alert, so real incidents hide in the noise. Tuning and prioritisation are the fix.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0020",
+   "q": "Which baseline makes anomaly detection possible?",
+   "choices": [
+    "A patch schedule",
+    "A firewall rule set",
+    "A record of normal behaviour",
+    "A list of all users"
+   ],
+   "answer": 2,
+   "explanation": "Without a documented normal, deviations cannot be recognised, which is why baselining precedes anomaly alerting.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0021",
+   "q": "Which data source records which user authenticated to which system and when?",
+   "choices": [
+    "Flow logs",
+    "DNS logs",
+    "Proxy logs",
+    "Authentication logs"
+   ],
+   "answer": 3,
+   "explanation": "Authentication logs are the primary evidence for account misuse and are usually the first place an investigation looks.",
+   "source": "SY0-801 objective 4.8 (data sources)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0022",
+   "q": "Which data source shows the domains a host tried to resolve?",
+   "choices": [
+    "DNS logs",
+    "Firewall logs",
+    "Proxy logs",
+    "Mail logs"
+   ],
+   "answer": 0,
+   "explanation": "DNS logs expose beaconing and tunnelling even when traffic is encrypted, because the lookup itself is visible.",
+   "source": "SY0-801 objective 4.8 (data sources)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0023",
+   "q": "Which evidence is most volatile and should be captured first?",
+   "choices": [
+    "Printed reports",
+    "Memory contents",
+    "Disk contents",
+    "Backup tapes"
+   ],
+   "answer": 1,
+   "explanation": "Order of volatility puts memory and running state first, because they disappear on shutdown while disks persist.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0024",
+   "q": "Which practice preserves evidence integrity during an investigation?",
+   "choices": [
+    "Rebooting the host",
+    "Reimaging the disk",
+    "Documented chain of custody",
+    "Emailing screenshots"
+   ],
+   "answer": 2,
+   "explanation": "A chain of custody records who handled evidence and when, which is what makes it defensible later.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0025",
+   "q": "Which incident response phase isolates affected systems?",
+   "choices": [
+    "Preparation",
+    "Recovery",
+    "Lessons learned",
+    "Containment"
+   ],
+   "answer": 3,
+   "explanation": "Containment stops the spread before eradication and recovery begin, which protects unaffected systems.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0026",
+   "q": "Which activity follows recovery to prevent a repeat incident?",
+   "choices": [
+    "Lessons learned",
+    "Containment",
+    "Detection",
+    "Preparation"
+   ],
+   "answer": 0,
+   "explanation": "The review identifies what failed, what worked and which controls or procedures need to change.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0027",
+   "q": "Which authentication factor is a hardware token?",
+   "choices": [
+    "Somewhere you are",
+    "Something you have",
+    "Something you know",
+    "Something you are"
+   ],
+   "answer": 1,
+   "explanation": "A token is a possession factor. Passwords are knowledge, biometrics are inherence and location is context.",
+   "source": "SY0-801 objective 4.5 (identity)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0028",
+   "q": "Which protocol carries authentication attributes for network access control?",
+   "choices": [
+    "SMTP",
+    "NTP",
+    "RADIUS",
+    "SNMP"
+   ],
+   "answer": 2,
+   "explanation": "RADIUS centralises authentication, authorisation and accounting for VPN, Wi-Fi and switch access.",
+   "source": "SY0-801 objective 4.5 (identity)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0029",
+   "q": "Which standard lets an identity provider assert a user's identity to an application using XML assertions?",
+   "choices": [
+    "OAuth",
+    "RADIUS",
+    "Kerberos",
+    "SAML"
+   ],
+   "answer": 3,
+   "explanation": "SAML is the federation standard for browser single sign-on. OAuth is for delegated authorisation, not authentication.",
+   "source": "SY0-801 objective 4.5 (identity)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0030",
+   "q": "Which technology issues short-lived access to a privileged system only when needed?",
+   "choices": [
+    "Just-in-time access",
+    "Permanent admin rights",
+    "Shared accounts",
+    "Static passwords"
+   ],
+   "answer": 0,
+   "explanation": "JIT access removes standing privilege, so there is no persistent admin credential for an attacker to steal.",
+   "source": "SY0-801 objective 4.5 (privileged access)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0031",
+   "q": "Which practice removes standing administrator rights from daily accounts?",
+   "choices": [
+    "Local admin for all",
+    "Privileged access management",
+    "Password reuse",
+    "Shared credentials"
+   ],
+   "answer": 1,
+   "explanation": "PAM vaults and brokers privileged credentials, so elevation is explicit, time-bound and recorded.",
+   "source": "SY0-801 objective 4.5 (privileged access)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0032",
+   "q": "Which access model grants permissions based on attributes such as department and location?",
+   "choices": [
+    "MAC",
+    "DAC",
+    "ABAC",
+    "RBAC"
+   ],
+   "answer": 2,
+   "explanation": "Attribute-based access control evaluates attributes and context, which is more flexible than static roles.",
+   "source": "SY0-801 objective 4.5 (authorisation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0033",
+   "q": "Which control prevents a terminated employee's token from working after offboarding?",
+   "choices": [
+    "A longer password",
+    "A second factor",
+    "A new email alias",
+    "Immediate session revocation"
+   ],
+   "answer": 3,
+   "explanation": "Revoking sessions and refresh tokens closes the gap where an issued token outlives the account disablement.",
+   "source": "SY0-801 objective 4.5 (identity lifecycle)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0034",
+   "q": "Which practice limits the blast radius of a compromised CI runner?",
+   "choices": [
+    "Ephemeral runners with scoped roles",
+    "Permanent admin runners",
+    "Shared long-lived keys",
+    "Unrestricted egress"
+   ],
+   "answer": 0,
+   "explanation": "Short-lived, disposable runners with narrow permissions leave nothing persistent for an attacker to abuse.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0035",
+   "q": "Which practice hardens an automation pipeline against tampering?",
+   "choices": [
+    "Disabled audit logs",
+    "Signed commits and protected branches",
+    "Shared accounts",
+    "Direct pushes to production"
+   ],
+   "answer": 1,
+   "explanation": "Signing and branch protection make unauthorised code changes visible and block them before deployment.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0036",
+   "q": "Which use of automation reduces mean time to respond?",
+   "choices": [
+    "Weekly status meetings",
+    "Longer approval chains",
+    "Automated containment playbooks",
+    "Manual ticket routing"
+   ],
+   "answer": 2,
+   "explanation": "Pre-approved automated actions such as isolating a host cut the time between detection and containment.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0037",
+   "q": "Which risk comes with automated remediation in production?",
+   "choices": [
+    "It is too slow",
+    "It cannot be logged",
+    "It needs no testing",
+    "A wrong action scales quickly"
+   ],
+   "answer": 3,
+   "explanation": "Automation multiplies whatever it does, so guardrails, dry runs and approval for destructive actions are essential.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0038",
+   "q": "Which statement about AI-assisted triage is correct?",
+   "choices": [
+    "It needs human review for consequential decisions",
+    "It removes the need for logs",
+    "It replaces the incident plan",
+    "It cannot be wrong"
+   ],
+   "answer": 0,
+   "explanation": "Models can misjudge context, so a person remains accountable for containment and communication decisions.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0039",
+   "q": "Which log source best shows outbound connections from a compromised server?",
+   "choices": [
+    "Badge logs",
+    "Firewall and flow logs",
+    "Mail logs",
+    "Printer logs"
+   ],
+   "answer": 1,
+   "explanation": "Egress records reveal the destination and volume of outbound traffic, which is how beaconing and exfiltration are spotted.",
+   "source": "SY0-801 objective 4.8 (data sources)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0040",
+   "q": "Which practice keeps log evidence usable in an investigation?",
+   "choices": [
+    "Disabled timestamps",
+    "Weekly deletion",
+    "Centralised, time-synchronised, write-once storage",
+    "Local logs on each host"
+   ],
+   "answer": 2,
+   "explanation": "Consistent time and tamper-resistant central storage let events from different systems be correlated and trusted.",
+   "source": "SY0-801 objective 4.8 (data sources)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0041",
+   "q": "Which control protects a privileged workstation from commodity malware?",
+   "choices": [
+    "General office image",
+    "Shared login",
+    "Disabled patching",
+    "A dedicated hardened PAW"
+   ],
+   "answer": 3,
+   "explanation": "A privileged access workstation runs only approved tools, which removes the browsing and email paths most malware uses.",
+   "source": "SY0-801 objective 4.5 (privileged access)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0042",
+   "q": "Which statement about service accounts is correct?",
+   "choices": [
+    "They need owners, scoped rights and rotation",
+    "They should use shared passwords",
+    "They need interactive login",
+    "They should never be inventoried"
+   ],
+   "answer": 0,
+   "explanation": "Service accounts often hold broad access and are rarely rotated, which makes them a prime target unless governed.",
+   "source": "SY0-801 objective 4.5 (identity lifecycle)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0043",
+   "q": "Which practice detects misuse of a shared local administrator password?",
+   "choices": [
+    "No password rotation",
+    "Unique local admin passwords per host",
+    "One password for the fleet",
+    "Password in a spreadsheet"
+   ],
+   "answer": 1,
+   "explanation": "Unique passwords stop a single compromised hash from unlocking every workstation in the estate.",
+   "source": "SY0-801 objective 4.5 (privileged access)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0044",
+   "q": "Which test exercises the incident response plan without touching production?",
+   "choices": [
+    "Load test",
+    "Failover drill",
+    "Tabletop exercise",
+    "Penetration test"
+   ],
+   "answer": 2,
+   "explanation": "A tabletop walks roles and decisions through a scenario, which exposes gaps in communication and authority.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0045",
+   "q": "Which role decides whether to notify regulators after a breach?",
+   "choices": [
+    "The helpdesk",
+    "The vendor",
+    "The marketing team",
+    "Legal and compliance with the incident lead"
+   ],
+   "answer": 3,
+   "explanation": "Notification duties are legal obligations with deadlines, so legal and compliance must be in the response structure from the start.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0046",
+   "q": "Which statement about communication during an incident is correct?",
+   "choices": [
+    "A single named spokesperson reduces confusion",
+    "Anyone may brief the press",
+    "Silence is always best",
+    "Customers should learn from social media"
+   ],
+   "answer": 0,
+   "explanation": "One channel and one voice prevent contradictory statements, which is a legal and reputational risk in itself.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0047",
+   "q": "Which practice validates that a vulnerability was actually fixed?",
+   "choices": [
+    "Waiting a month",
+    "Rescanning the host",
+    "Closing the ticket",
+    "Trusting the vendor note"
+   ],
+   "answer": 1,
+   "explanation": "A rescan or configuration check confirms the remediation worked, which closes the loop on the finding.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0048",
+   "q": "Which statement about false positives in vulnerability scanning is correct?",
+   "choices": [
+    "They should be deleted",
+    "They mean the host is safe",
+    "They must be triaged, not ignored",
+    "They prove the scanner is broken"
+   ],
+   "answer": 2,
+   "explanation": "A false positive wastes effort but a dismissed true positive is a breach waiting to happen, so each result needs a decision.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0049",
+   "q": "Which practice protects a build from a compromised developer laptop?",
+   "choices": [
+    "Building on the laptop",
+    "Sharing signing keys",
+    "Skipping tests",
+    "Building in an isolated pipeline"
+   ],
+   "answer": 3,
+   "explanation": "Isolated, reproducible builds with controlled signing keys keep a compromised endpoint out of the release path.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0050",
+   "q": "Which control detects a new device appearing on a monitored subnet?",
+   "choices": [
+    "Passive network monitoring",
+    "A longer password",
+    "Disk quotas",
+    "Log rotation"
+   ],
+   "answer": 0,
+   "explanation": "Passive monitoring sees new MAC and IP pairs, which reveals rogue devices that never announced themselves.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0051",
+   "q": "Which statement about patching embedded devices is correct?",
+   "choices": [
+    "They are immune to attack",
+    "Vendor constraints often require network isolation",
+    "They patch like servers",
+    "They need no inventory"
+   ],
+   "answer": 1,
+   "explanation": "When patching is impossible, isolating the device and limiting what it can reach becomes the primary control.",
+   "source": "SY0-801 objective 4.2 (asset lifecycle)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0052",
+   "q": "Which practice reduces risk when disposing of a laptop with an encrypted disk?",
+   "choices": [
+    "Remove the battery",
+    "Rename the host",
+    "Destroy the key and verify the wipe",
+    "Delete the user profile"
+   ],
+   "answer": 2,
+   "explanation": "Key destruction makes the data unrecoverable, and verification produces the record that disposal was completed.",
+   "source": "SY0-801 objective 4.2 (asset disposal)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0053",
+   "q": "Which metric shows how long an attacker was present before detection?",
+   "choices": [
+    "MTTR",
+    "MTBF",
+    "RTO",
+    "Dwell time"
+   ],
+   "answer": 3,
+   "explanation": "Dwell time measures detection effectiveness, which is why it is tracked separately from repair time.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0054",
+   "q": "Which practice improves detection of lateral movement?",
+   "choices": [
+    "Centralised authentication logging",
+    "Local-only logs",
+    "Disabled auditing",
+    "Longer passwords"
+   ],
+   "answer": 0,
+   "explanation": "Correlating authentication events across hosts reveals patterns such as one account touching many systems in minutes.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0055",
+   "q": "Which statement about honeytokens is correct?",
+   "choices": [
+    "They encrypt data",
+    "Any use of them is suspicious by design",
+    "They block attacks",
+    "They replace firewalls"
+   ],
+   "answer": 1,
+   "explanation": "A honeytoken has no legitimate use, so access indicates an intruder already inside the environment.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0056",
+   "q": "Which action is appropriate immediately after confirming a workstation is infected with ransomware?",
+   "choices": [
+    "Reconnect it to share files",
+    "Email the files to IT",
+    "Isolate it from the network",
+    "Reboot it repeatedly"
+   ],
+   "answer": 2,
+   "explanation": "Isolation stops encryption from reaching network shares while evidence is collected and the scope is established.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0057",
+   "q": "Which statement about backups during a ransomware incident is correct?",
+   "choices": [
+    "They are always safe",
+    "They need no testing",
+    "They can be skipped",
+    "They must be verified clean before restore"
+   ],
+   "answer": 3,
+   "explanation": "Attackers target backups and can linger in them, so restore points need validation before they re-enter production.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0058",
+   "q": "Which practice gives an analyst the timeline of an intrusion across systems?",
+   "choices": [
+    "Normalised timestamps in a SIEM",
+    "Local text files",
+    "Screenshots",
+    "Verbal accounts"
+   ],
+   "answer": 0,
+   "explanation": "A common time base lets events from endpoints, network and identity be ordered into a single narrative.",
+   "source": "SY0-801 objective 4.8 (data sources)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0059",
+   "q": "Which step of incident response establishes roles, tools and communications before an event?",
+   "choices": [
+    "Recovery",
+    "Preparation",
+    "Detection",
+    "Containment"
+   ],
+   "answer": 1,
+   "explanation": "Preparation builds the plan, contacts, tooling and training that every later phase depends on.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0060",
+   "q": "Which phase confirms whether an alert is a real incident?",
+   "choices": [
+    "Eradication",
+    "Recovery",
+    "Analysis",
+    "Preparation"
+   ],
+   "answer": 2,
+   "explanation": "Analysis validates the alert, establishes scope and decides the response level before containment actions are taken.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0061",
+   "q": "Which action removes the attacker's access and malware during an incident?",
+   "choices": [
+    "Containment",
+    "Recovery",
+    "Preparation",
+    "Eradication"
+   ],
+   "answer": 3,
+   "explanation": "Eradication removes the cause: malware, persistence and compromised credentials, before recovery restores service.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0062",
+   "q": "Which containment step limits spread while preserving evidence?",
+   "choices": [
+    "Network isolation",
+    "Rebooting",
+    "Reimaging",
+    "Deleting logs"
+   ],
+   "answer": 0,
+   "explanation": "Isolating the host stops spread and keeps volatile evidence intact, unlike rebooting or reimaging.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0063",
+   "q": "Which document lists the steps to handle a specific incident type?",
+   "choices": [
+    "Charter",
+    "Playbook",
+    "Policy",
+    "Standard"
+   ],
+   "answer": 1,
+   "explanation": "Playbooks give responders concrete steps, owners and decision points for a scenario such as ransomware.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0064",
+   "q": "Which practice ensures an incident is escalated to the right people quickly?",
+   "choices": [
+    "A weekly meeting",
+    "A shared spreadsheet",
+    "A tested contact and escalation matrix",
+    "An email alias only"
+   ],
+   "answer": 2,
+   "explanation": "A matrix defines who is called, when and by whom, which removes delay at the worst moment.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0065",
+   "q": "Which statement about evidence handling is correct?",
+   "choices": [
+    "Edit files in place",
+    "Use the original disk",
+    "Skip documentation",
+    "Work on copies and record every action"
+   ],
+   "answer": 3,
+   "explanation": "Copying and documenting preserves the original for legal use and makes the analysis reproducible.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0066",
+   "q": "Which record links an incident to the systems, users and data affected?",
+   "choices": [
+    "Incident log",
+    "Asset tag",
+    "Purchase order",
+    "Shift rota"
+   ],
+   "answer": 0,
+   "explanation": "The log captures scope, timeline and actions, which supports both response and later reporting obligations.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0067",
+   "q": "Which indicator most reliably reveals a compromised account rather than a broken application?",
+   "choices": [
+    "A failed backup",
+    "Successful logins from an unusual location",
+    "A 500 error",
+    "A slow page"
+   ],
+   "answer": 1,
+   "explanation": "Successful authentication from an unexpected place points to credential misuse, not a code fault.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0068",
+   "q": "Which alert tuning change reduces false positives without hiding real attacks?",
+   "choices": [
+    "Ignore the source",
+    "Raise severity",
+    "Add context and thresholds to the rule",
+    "Disable the rule"
+   ],
+   "answer": 2,
+   "explanation": "Adding conditions such as asset criticality or expected process lineage keeps coverage while cutting noise.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0069",
+   "q": "Which practice gives a detection rule a documented reason to exist?",
+   "choices": [
+    "Naming it after the author",
+    "Adding more alerts",
+    "Running it weekly",
+    "Mapping it to a threat technique"
+   ],
+   "answer": 3,
+   "explanation": "Mapping to a known technique shows what behaviour the rule covers and what gap remains if it is disabled.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0070",
+   "q": "Which statement about log retention is correct?",
+   "choices": [
+    "Retention must cover investigation and legal needs",
+    "Logs can be deleted daily",
+    "Only errors need retention",
+    "Retention has no cost"
+   ],
+   "answer": 0,
+   "explanation": "Intrusions are often discovered months later, so retention windows must match detection and legal timelines.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0071",
+   "q": "Which control detects changes to privileged group membership?",
+   "choices": [
+    "Screen locks",
+    "Audit policy on directory changes",
+    "Password expiry",
+    "Disk quotas"
+   ],
+   "answer": 1,
+   "explanation": "Adding an account to an admin group is a common persistence step, so the event needs its own alert.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0072",
+   "q": "Which statement about EDR telemetry is correct?",
+   "choices": [
+    "It replaces network monitoring",
+    "It needs no central storage",
+    "It records process, file and network behaviour on endpoints",
+    "It only stores file hashes"
+   ],
+   "answer": 2,
+   "explanation": "Behavioural telemetry is what allows an analyst to reconstruct an attack on a host.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0073",
+   "q": "Which practice reduces dwell time for a compromised server?",
+   "choices": [
+    "Monthly manual review",
+    "Annual audit",
+    "Quarterly scan",
+    "Continuous monitoring with alerting"
+   ],
+   "answer": 3,
+   "explanation": "Continuous detection shortens the period an intruder operates unnoticed, which limits damage.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0074",
+   "q": "Which identity control stops a stolen session cookie from working on another device?",
+   "choices": [
+    "Binding the session to device or IP context",
+    "Longer cookie lifetime",
+    "Removing TLS",
+    "Sharing cookies"
+   ],
+   "answer": 0,
+   "explanation": "Context binding makes a stolen token useless elsewhere, which is a standard token theft mitigation.",
+   "source": "SY0-801 objective 4.5 (identity)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0075",
+   "q": "Which MFA method resists phishing best?",
+   "choices": [
+    "Security questions",
+    "FIDO2 security key",
+    "SMS code",
+    "Email code"
+   ],
+   "answer": 1,
+   "explanation": "FIDO2 binds the assertion to the origin, so a lookalike site cannot relay it.",
+   "source": "SY0-801 objective 4.5 (identity)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0076",
+   "q": "Which statement about passwordless authentication is correct?",
+   "choices": [
+    "It uses shorter secrets",
+    "It disables MFA",
+    "It replaces the password with a key or certificate",
+    "It removes authentication"
+   ],
+   "answer": 2,
+   "explanation": "Passwordless methods use cryptographic credentials bound to a device, which removes password reuse and phishing of secrets.",
+   "source": "SY0-801 objective 4.5 (identity)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0077",
+   "q": "Which practice limits the impact of a compromised federation trust?",
+   "choices": [
+    "Trust every claim",
+    "Disable logging",
+    "Use one global role",
+    "Restrict which identities may access which application"
+   ],
+   "answer": 3,
+   "explanation": "Scoping claims to applications means a compromised identity provider account cannot reach everything.",
+   "source": "SY0-801 objective 4.5 (identity)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0078",
+   "q": "Which statement about Kerberos ticket lifetime is correct?",
+   "choices": [
+    "Shorter lifetimes reduce the window for ticket theft",
+    "Longer lifetimes improve security",
+    "Lifetime has no effect",
+    "Tickets never expire"
+   ],
+   "answer": 0,
+   "explanation": "Stolen tickets are usable until they expire, so shorter lifetimes limit the value of a theft.",
+   "source": "SY0-801 objective 4.5 (identity)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0079",
+   "q": "Which control blocks authentication attempts from an unexpected country for privileged accounts?",
+   "choices": [
+    "Static DNS",
+    "Conditional access policy",
+    "Longer password",
+    "Security question"
+   ],
+   "answer": 1,
+   "explanation": "Conditional access evaluates context and can deny or require stronger proof for risky sign-ins.",
+   "source": "SY0-801 objective 4.5 (identity)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0080",
+   "q": "Which practice protects a break-glass account?",
+   "choices": [
+    "No MFA",
+    "Public calendar",
+    "Vaulted credentials with alerting on use",
+    "Shared password"
+   ],
+   "answer": 2,
+   "explanation": "The emergency account must work when normal paths fail, so its use is vaulted, monitored and reviewed afterwards.",
+   "source": "SY0-801 objective 4.5 (identity)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0081",
+   "q": "Which statement about role-based access control is correct?",
+   "choices": [
+    "Permissions are set per request",
+    "Roles cannot be audited",
+    "Roles are per device",
+    "Permissions come from the role a user holds"
+   ],
+   "answer": 3,
+   "explanation": "RBAC ties access to job function, which makes reviews and provisioning predictable.",
+   "source": "SY0-801 objective 4.5 (authorisation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0082",
+   "q": "Which practice detects an attacker adding a new federated identity provider?",
+   "choices": [
+    "Alerting on identity provider configuration changes",
+    "Annual review",
+    "Password rotation",
+    "Antivirus scans"
+   ],
+   "answer": 0,
+   "explanation": "A rogue identity provider is a durable backdoor, so configuration changes must alert immediately.",
+   "source": "SY0-801 objective 4.5 (identity)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0083",
+   "q": "Which statement about just-in-time privilege is correct?",
+   "choices": [
+    "Elevation needs no approval",
+    "Elevation is granted for a limited time and recorded",
+    "Elevation is permanent",
+    "Elevation is anonymous"
+   ],
+   "answer": 1,
+   "explanation": "Time-bound, logged elevation reduces standing access and creates an audit trail of who elevated when.",
+   "source": "SY0-801 objective 4.5 (privileged access)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0084",
+   "q": "Which vulnerability management practice prioritises internet-facing critical flaws?",
+   "choices": [
+    "Random sampling",
+    "Ticket age",
+    "Risk-based prioritisation",
+    "Alphabetical order"
+   ],
+   "answer": 2,
+   "explanation": "Exposure and impact drive real risk, so reachable critical systems are remediated first.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0085",
+   "q": "Which statement about an unauthenticated scan is correct?",
+   "choices": [
+    "It is more accurate than an authenticated scan",
+    "It needs credentials",
+    "It replaces patch management",
+    "It sees only what an outside attacker sees"
+   ],
+   "answer": 3,
+   "explanation": "Unauthenticated scanning measures external exposure, which complements but does not replace internal inventory checks.",
+   "source": "SY0-801 objective 4.3 (vulnerability scanning)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0086",
+   "q": "Which practice validates a compensating control for an unpatchable system?",
+   "choices": [
+    "Testing that the control actually blocks the exploit path",
+    "Assuming it works",
+    "Documenting only",
+    "Reviewing annually"
+   ],
+   "answer": 0,
+   "explanation": "A compensating control only reduces risk if it demonstrably blocks the path, so it must be tested like any other control.",
+   "source": "SY0-801 objective 4.3 (mitigation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0087",
+   "q": "Which statement about a bug bounty programme is correct?",
+   "choices": [
+    "It has no legal terms",
+    "It needs scope, rules and a response process",
+    "It replaces testing",
+    "It is anonymous by default"
+   ],
+   "answer": 1,
+   "explanation": "Clear scope and safe harbour encourage useful reports, and a triage process ensures they are acted on.",
+   "source": "SY0-801 objective 4.3 (testing)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0088",
+   "q": "Which practice protects the integrity of a penetration test?",
+   "choices": [
+    "Shared credentials",
+    "No reporting",
+    "Defined scope and rules of engagement",
+    "Unannounced testing of everything"
+   ],
+   "answer": 2,
+   "explanation": "Scope and rules prevent outages and legal exposure, and define what counts as a finding.",
+   "source": "SY0-801 objective 4.3 (testing)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0089",
+   "q": "Which statement about dependency scanning is correct?",
+   "choices": [
+    "It replaces code review",
+    "It scans network ports",
+    "It checks passwords",
+    "It flags vulnerable libraries in the build"
+   ],
+   "answer": 3,
+   "explanation": "Most code is third-party, so scanning manifests and lock files catches known vulnerable components.",
+   "source": "SY0-801 objective 4.3 (testing)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0090",
+   "q": "Which practice reduces risk from a compromised build artefact?",
+   "choices": [
+    "Verify signatures before deployment",
+    "Deploy from any mirror",
+    "Skip provenance",
+    "Disable scanning"
+   ],
+   "answer": 0,
+   "explanation": "Signature verification ties the deployed artefact to the trusted build, which blocks substitution.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0091",
+   "q": "Which statement about guardrails in automation is correct?",
+   "choices": [
+    "They remove logging",
+    "They constrain what automation may change",
+    "They slow every action",
+    "They replace approvals"
+   ],
+   "answer": 1,
+   "explanation": "Guardrails such as policy checks and blast-radius limits let automation run safely at speed.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0092",
+   "q": "Which practice keeps an automated response from locking out administrators?",
+   "choices": [
+    "Remove MFA",
+    "Share one admin account",
+    "Exclude break-glass accounts with alerting",
+    "Disable the playbook"
+   ],
+   "answer": 2,
+   "explanation": "A monitored exception for emergency accounts prevents a self-inflicted outage while keeping the action auditable.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0093",
+   "q": "Which statement about infrastructure as code and security review is correct?",
+   "choices": [
+    "Templates cannot be reviewed",
+    "Review happens after deploy",
+    "Review is optional",
+    "Templates can be scanned before deployment"
+   ],
+   "answer": 3,
+   "explanation": "Scanning templates catches public buckets and open security groups before they exist.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0094",
+   "q": "Which practice keeps a SOAR playbook trustworthy?",
+   "choices": [
+    "Version control with testing",
+    "Editing in production",
+    "No documentation",
+    "Shared admin login"
+   ],
+   "answer": 0,
+   "explanation": "Versioning and testing make changes reviewable and reversible, which matters when the playbook can isolate hosts.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0095",
+   "q": "Which statement about automated enrichment is correct?",
+   "choices": [
+    "It deletes alerts",
+    "It adds context such as reputation and asset owner",
+    "It replaces analyst judgement",
+    "It hides the source"
+   ],
+   "answer": 1,
+   "explanation": "Context speeds triage, but a person still decides whether the alert is a real incident.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0096",
+   "q": "Which data source best shows what a user did inside a SaaS application?",
+   "choices": [
+    "Printer logs",
+    "DNS logs",
+    "Application audit logs",
+    "Firewall logs"
+   ],
+   "answer": 2,
+   "explanation": "SaaS audit logs record in-application actions such as file shares and permission changes.",
+   "source": "SY0-801 objective 4.8 (data sources)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0097",
+   "q": "Which statement about packet capture during an investigation is correct?",
+   "choices": [
+    "It shows file contents on disk",
+    "It replaces endpoint logs",
+    "It needs no storage",
+    "It can prove what was transmitted on the wire"
+   ],
+   "answer": 3,
+   "explanation": "Capture gives ground truth about network traffic, which corroborates or contradicts other sources.",
+   "source": "SY0-801 objective 4.8 (data sources)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0098",
+   "q": "Which practice preserves the value of timestamps across systems?",
+   "choices": [
+    "Synchronise clocks with NTP",
+    "Use local timezones",
+    "Disable time sync",
+    "Rely on file names"
+   ],
+   "answer": 0,
+   "explanation": "Consistent time is what allows events from different sources to be ordered reliably.",
+   "source": "SY0-801 objective 4.8 (data sources)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0099",
+   "q": "Which statement about cloud audit logs is correct?",
+   "choices": [
+    "They are optional",
+    "They record control-plane actions on resources",
+    "They store object contents",
+    "They replace application logs"
+   ],
+   "answer": 1,
+   "explanation": "Control-plane logs show who created, changed or deleted resources, which is essential in cloud investigations.",
+   "source": "SY0-801 objective 4.8 (data sources)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0100",
+   "q": "Which practice identifies which hosts talked to a known malicious address?",
+   "choices": [
+    "Reading the handbook",
+    "Reviewing licences",
+    "Searching flow and DNS records",
+    "Checking printer queues"
+   ],
+   "answer": 2,
+   "explanation": "Historical flow and DNS data answers exposure questions quickly during scoping.",
+   "source": "SY0-801 objective 4.8 (data sources)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0101",
+   "q": "Which statement about memory analysis is correct?",
+   "choices": [
+    "It is unnecessary if disk is imaged",
+    "It destroys evidence",
+    "It only shows files",
+    "It can reveal injected code and keys not on disk"
+   ],
+   "answer": 3,
+   "explanation": "Memory holds running processes, credentials and injected code that never touches the filesystem.",
+   "source": "SY0-801 objective 4.8 (data sources)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0102",
+   "q": "Which practice limits the impact of a compromised monitoring account?",
+   "choices": [
+    "Read-only access with separate response accounts",
+    "Full admin for convenience",
+    "Shared credentials",
+    "No audit"
+   ],
+   "answer": 0,
+   "explanation": "Separating visibility from action means a compromised analyst account cannot disable controls or delete data.",
+   "source": "SY0-801 objective 4.5 (privileged access)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0103",
+   "q": "Which statement about alert severity is correct?",
+   "choices": [
+    "Severity should be random",
+    "Severity should reflect asset criticality and confidence",
+    "All alerts are critical",
+    "Severity is fixed by the tool"
+   ],
+   "answer": 1,
+   "explanation": "Contextual severity directs limited analyst attention to what actually matters to the business.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0104",
+   "q": "Which practice reduces risk from an over-privileged automation role?",
+   "choices": [
+    "Share the role",
+    "Disable logging",
+    "Scope the role to the specific actions used",
+    "Grant admin"
+   ],
+   "answer": 2,
+   "explanation": "Narrow automation roles limit what a hijacked pipeline or playbook can change.",
+   "source": "SY0-801 objective 4.6 (automation)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0105",
+   "q": "Which statement about incident severity classification is correct?",
+   "choices": [
+    "It is only administrative",
+    "It has no effect on response",
+    "It is set after recovery",
+    "It drives escalation, communication and resourcing"
+   ],
+   "answer": 3,
+   "explanation": "Classification determines who is involved and how fast, so it must be agreed before an incident.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0106",
+   "q": "Which practice ensures a restored system is not re-infected?",
+   "choices": [
+    "Patch and verify before reconnecting",
+    "Reconnect immediately",
+    "Restore from the oldest backup",
+    "Disable monitoring"
+   ],
+   "answer": 0,
+   "explanation": "Reconnecting an unpatched host returns the attacker's entry point, so validation precedes reconnection.",
+   "source": "SY0-801 objective 4.7 (incident response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0107",
+   "q": "Which statement about threat hunting hypotheses is correct?",
+   "choices": [
+    "They need no data",
+    "They start from a technique and look for evidence",
+    "They start from a random query",
+    "They replace alerting"
+   ],
+   "answer": 1,
+   "explanation": "Hypothesis-driven hunting tests whether a specific attack behaviour exists in the environment.",
+   "source": "SY0-801 objective 4.4 (monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0108",
+   "q": "Which practice keeps vulnerability data actionable?",
+   "choices": [
+    "Store it in a folder",
+    "Scan annually",
+    "Assign owners and remediation deadlines",
+    "Email the report"
+   ],
+   "answer": 2,
+   "explanation": "Findings without an owner and a date are not remediated, which is why workflow matters as much as scanning.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0109",
+   "q": "Which statement about asset criticality is correct?",
+   "choices": [
+    "It has no security use",
+    "It is set by the scanner",
+    "It equals purchase price",
+    "It changes remediation priority"
+   ],
+   "answer": 3,
+   "explanation": "A flaw on a system that holds regulated data or runs production ranks above the same flaw on a test box.",
+   "source": "SY0-801 objective 4.2 (asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0110",
+   "q": "Which practice protects a server's boot integrity?",
+   "choices": [
+    "Measured boot with a TPM",
+    "Longer password",
+    "Larger disk",
+    "Second NIC"
+   ],
+   "answer": 0,
+   "explanation": "Measured boot detects tampering with boot components before the operating system loads.",
+   "source": "SY0-801 objective 4.1 (endpoint security)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0111",
+   "q": "Which statement about host firewalls is correct?",
+   "choices": [
+    "They need no rules",
+    "They add a control independent of the network firewall",
+    "They replace network firewalls",
+    "They only filter inbound"
+   ],
+   "answer": 1,
+   "explanation": "Defence in depth means a host still filters traffic even if a network rule is wrong or bypassed.",
+   "source": "SY0-801 objective 4.1 (endpoint security)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0112",
+   "q": "Which practice reduces risk from removable media?",
+   "choices": [
+    "Disable logging",
+    "Use larger drives",
+    "Block or control USB storage by policy",
+    "Allow all devices"
+   ],
+   "answer": 2,
+   "explanation": "Controlling removable media blocks a common exfiltration and malware path while allowing approved exceptions.",
+   "source": "SY0-801 objective 4.1 (endpoint security)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0113",
+   "q": "Which statement about full-disk versus file-level encryption is correct?",
+   "choices": [
+    "File-level protects the whole disk",
+    "They are identical",
+    "File-level needs no keys",
+    "Full-disk protects everything when the device is off"
+   ],
+   "answer": 3,
+   "explanation": "Full-disk encryption covers the whole volume at rest, while file-level encryption protects specific files even when the system runs.",
+   "source": "SY0-801 objective 4.1 (endpoint security)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0114",
+   "q": "Which practice verifies endpoint compliance before granting network access?",
+   "choices": [
+    "Health attestation",
+    "Password reuse",
+    "Guest VLAN for all",
+    "Disabled patching"
+   ],
+   "answer": 0,
+   "explanation": "Attestation checks patch level, encryption and agent presence, which keeps unhealthy devices off sensitive networks.",
+   "source": "SY0-801 objective 4.1 (endpoint security)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0115",
+   "q": "Which statement about mobile application management is correct?",
+   "choices": [
+    "It disables encryption",
+    "It controls corporate apps without full device control",
+    "It wipes the whole device",
+    "It needs rooting"
+   ],
+   "answer": 1,
+   "explanation": "MAM manages the app and its data, which is a better fit for BYOD than full device management.",
+   "source": "SY0-801 objective 4.1 (mobile security)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0116",
+   "q": "Which practice limits risk from a jailbroken or rooted phone?",
+   "choices": [
+    "Ignore the state",
+    "Disable encryption",
+    "Block non-compliant devices",
+    "Allow them with a warning"
+   ],
+   "answer": 2,
+   "explanation": "Rooting removes platform protections, so compliance policy should refuse access from such devices.",
+   "source": "SY0-801 objective 4.1 (mobile security)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0117",
+   "q": "Which statement about OT network monitoring is correct?",
+   "choices": [
+    "Active scanning is always safe",
+    "OT needs no monitoring",
+    "Only IT needs logs",
+    "Passive monitoring avoids disrupting processes"
+   ],
+   "answer": 3,
+   "explanation": "Active scans can disturb industrial protocols, so passive capture is used to see assets and behaviour safely.",
+   "source": "SY0-801 objective 4.1 (OT security)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0118",
+   "q": "Which practice gives a security team evidence that hardening was applied to a fleet?",
+   "choices": [
+    "Compliance scanning against a baseline",
+    "Verbal confirmation",
+    "A design document",
+    "A purchase record"
+   ],
+   "answer": 0,
+   "explanation": "Scanning produces per-host evidence of the actual state, which is what proves the baseline is enforced.",
+   "source": "SY0-801 objective 4.1 (hardening)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }
