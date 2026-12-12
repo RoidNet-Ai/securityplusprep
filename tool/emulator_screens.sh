@@ -7,7 +7,8 @@ PKG=com.roidnet.securityplusprep
 OUT=${OUT:-emulator-shots}
 mkdir -p "$OUT"
 
-shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "captured $1"; }
+shot() {
+  dismiss_system_dialogs adb exec-out screencap -p > "$OUT/$1.png"; echo "captured $1"; }
 
 # Wait until our activity is the focused window (dismisses stray dialogs).
 wait_focus() {
@@ -46,6 +47,23 @@ launch() {
 }
 
 # Tap the centre of the first node whose text or content description contains $1.
+# A system dialog (launcher ANR, "app isn't responding") steals every tap that
+# follows it, so clear anything that is not our app before each step.
+dismiss_system_dialogs() {
+  for _ in 1 2 3; do
+    top=$(adb shell dumpsys window 2>/dev/null | sed -n 's/.*mCurrentFocus=Window{[^ ]* [^ ]* \([^}]*\)}.*/\1/p' | head -1)
+    case "$top" in
+      *"$PKG"*) return 0 ;;
+      *"Application Not Responding"*|*"isn't responding"*|*"is not responding"*)
+        adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+        sleep 2 ;;
+      "") return 0 ;;
+      *) adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
+         sleep 1 ;;
+    esac
+  done
+}
+
 tap_text() {
   local needle="$1" xml=/tmp/ui.xml
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
