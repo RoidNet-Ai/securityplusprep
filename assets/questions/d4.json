@@ -6926,6 +6926,501 @@
    "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0302",
+   "q": "Which activity belongs to the identification step of vulnerability management?",
+   "choices": [
+    "Scanning assets for known weaknesses",
+    "Applying a vendor patch",
+    "Writing the closure report",
+    "Approving a risk exception"
+   ],
+   "answer": 0,
+   "explanation": "Identification discovers weaknesses through scanning, configuration checks, or code review before they can be assessed and fixed.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0303",
+   "q": "Which tool class checks cloud accounts for insecure settings such as public storage?",
+   "choices": [
+    "Password cracker",
+    "Cloud security posture management",
+    "Packet analyzer",
+    "Keylogger"
+   ],
+   "answer": 1,
+   "explanation": "Posture management compares cloud configuration with benchmarks and flags drift, which finds misconfigurations that traditional scanners miss.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0304",
+   "q": "What does IP address management help vulnerability programs do?",
+   "choices": [
+    "Grant users access",
+    "Hash passwords",
+    "Know which addresses and subnets must be scanned",
+    "Encrypt network traffic"
+   ],
+   "answer": 2,
+   "explanation": "A current record of address space shows which ranges are in use, so scans cover everything and rogue addresses stand out.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0305",
+   "q": "Which method finds flaws by reading the program's code without running it?",
+   "choices": [
+    "Dynamic scan of a live site",
+    "Penetration test with exploits",
+    "Packet capture",
+    "Static source code review"
+   ],
+   "answer": 3,
+   "explanation": "Source review inspects code for insecure patterns early in development, while dynamic testing observes behavior of the running application.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0306",
+   "q": "Which input to prioritization shows what an attacker could actually do with a weakness?",
+   "choices": [
+    "Penetration test report",
+    "Marketing plan",
+    "Office floor plan",
+    "Vendor price list"
+   ],
+   "answer": 0,
+   "explanation": "A penetration test report demonstrates exploitability and impact, which helps rank findings better than a raw scan list.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0307",
+   "q": "Which step in vulnerability management confirms that a fix worked?",
+   "choices": [
+    "Procurement",
+    "Verification",
+    "Identification",
+    "Reporting"
+   ],
+   "answer": 1,
+   "explanation": "After remediation, a rescan or retest proves the weakness is gone. Without verification, a ticket may close while the system stays exposed.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0308",
+   "q": "Which kind of reporting goes to executives and focuses on trends and risk reduction?",
+   "choices": [
+    "Packet captures",
+    "Firewall rule exports",
+    "Summary reporting for management",
+    "Raw scanner output"
+   ],
+   "answer": 2,
+   "explanation": "Leaders need counts, ageing, and risk trends rather than technical detail, while engineers need host-level lists to fix issues.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0309",
+   "q": "What is a bug bounty program?",
+   "choices": [
+    "A tool that scans internal servers",
+    "A legal hold on logs",
+    "An insurance policy for breaches",
+    "A program that pays outside researchers for valid vulnerability reports"
+   ],
+   "answer": 3,
+   "explanation": "Bounties invite vetted outside testing within defined scope and rules, and they reward reports that lead to fixes.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0310",
+   "q": "Which policy tells outsiders how to report a flaw they find in your systems?",
+   "choices": [
+    "Vulnerability disclosure policy",
+    "Acceptable use policy",
+    "Clean desk policy",
+    "Retention policy"
+   ],
+   "answer": 0,
+   "explanation": "A disclosure policy provides a contact route, scope, and safe harbor expectations so researchers report privately instead of publishing.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0311",
+   "q": "Which scan type is more likely to produce accurate patch level results?",
+   "choices": [
+    "Ping sweep",
+    "Credentialed scan",
+    "Unauthenticated external scan",
+    "Passive listening only"
+   ],
+   "answer": 1,
+   "explanation": "With credentials, a scanner reads installed software and settings directly, which gives fewer false positives than guessing from outside.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0312",
+   "q": "Which approach to remediation fits a flaw that cannot be patched for six months?",
+   "choices": [
+    "Hide it from reports",
+    "Ignore it",
+    "Apply compensating controls and track an exception",
+    "Mark it fixed"
+   ],
+   "answer": 2,
+   "explanation": "A documented exception with temporary safeguards such as segmentation keeps the risk visible and owned until the real fix arrives.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0313",
+   "q": "Why do teams schedule scans with the service owners' knowledge?",
+   "choices": [
+    "To hide results from managers",
+    "To avoid ever finding flaws",
+    "To reduce the number of assets",
+    "To avoid disrupting fragile systems and to plan around business hours"
+   ],
+   "answer": 3,
+   "explanation": "Scans can slow or crash old devices, so coordination limits outages and lets owners prepare for findings.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0314",
+   "q": "Which metric best shows whether remediation is keeping pace?",
+   "choices": [
+    "Time to remediate by severity",
+    "Number of scanner licenses",
+    "Size of the report",
+    "Count of office printers"
+   ],
+   "answer": 0,
+   "explanation": "Remediation time against severity targets shows if critical items are fixed fast enough and where processes stall.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0315",
+   "q": "A finding is repeatedly reopened because the patch fails on some hosts. What does this point to?",
+   "choices": [
+    "A reason to stop scanning",
+    "A deployment or configuration problem to investigate",
+    "A need to delete the finding",
+    "A scanner license issue"
+   ],
+   "answer": 1,
+   "explanation": "Recurring failures suggest packaging, dependencies, or reboot issues, so root cause work beats repeated reopening.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0316",
+   "q": "Which scenario justifies an emergency out of cycle patch?",
+   "choices": [
+    "A minor typo in documentation",
+    "A request to change a theme",
+    "A critical flaw under active exploitation on exposed systems",
+    "A cosmetic bug in a menu"
+   ],
+   "answer": 2,
+   "explanation": "Active exploitation of critical exposed assets raises risk beyond normal windows, so emergency change procedures apply with documentation afterward.",
+   "source": "SY0-801 objective 4.3 (vulnerability management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0317",
+   "q": "Which protocol do network devices commonly use to send status and health data to a monitoring system?",
+   "choices": [
+    "SMTP",
+    "FTP",
+    "DHCP",
+    "SNMP"
+   ],
+   "answer": 3,
+   "explanation": "The Simple Network Management Protocol lets a monitoring system poll devices or receive traps about interface status, load, and faults. Version 3 adds authentication and encryption.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0318",
+   "q": "Which protocol is a standard for sending log messages from devices to a central collector?",
+   "choices": [
+    "Syslog",
+    "SNMP only",
+    "LDAP",
+    "NTP"
+   ],
+   "answer": 0,
+   "explanation": "Syslog forwards event messages with facility and severity fields to a collector, which supports log aggregation across many sources.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0319",
+   "q": "Which collection method requires no software on the monitored host?",
+   "choices": [
+    "Full disk imaging",
+    "Agentless monitoring",
+    "Agent-based monitoring",
+    "Host-based intrusion prevention"
+   ],
+   "answer": 1,
+   "explanation": "Agentless methods use existing protocols such as SNMP or remote APIs. Agents give deeper host data but must be deployed and maintained.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0320",
+   "q": "Which activity reduces false alerts without hiding real attacks?",
+   "choices": [
+    "Deleting the logs",
+    "Increasing log verbosity everywhere",
+    "Alert tuning",
+    "Disabling all alerts"
+   ],
+   "answer": 2,
+   "explanation": "Tuning adjusts thresholds and rules using context and known good activity, so analysts see fewer irrelevant alerts and keep detection value.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0321",
+   "q": "Which tool gathers, normalizes, and correlates logs from many sources to raise alerts?",
+   "choices": [
+    "DNS",
+    "DHCP relay",
+    "Proxy cache",
+    "SIEM"
+   ],
+   "answer": 3,
+   "explanation": "A security information and event management system centralizes events and correlates them, so patterns across systems become visible.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0322",
+   "q": "Which standard from NIST helps tools automate checks of system configuration against a baseline?",
+   "choices": [
+    "Security Content Automation Protocol",
+    "Simple Mail Transfer Protocol",
+    "Point-to-Point Protocol",
+    "Border Gateway Protocol"
+   ],
+   "answer": 0,
+   "explanation": "SCAP provides a common language to express checks, benchmarks, and vulnerability data so scanners and management tools can automate compliance reporting.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0323",
+   "q": "What is the purpose of log archiving?",
+   "choices": [
+    "Hiding logs from auditors",
+    "Keeping older logs for investigations and compliance",
+    "Speeding up live queries",
+    "Replacing backups"
+   ],
+   "answer": 1,
+   "explanation": "Archives hold historical logs at lower cost for the retention period that laws or policy require, and for investigations that look far back.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0324",
+   "q": "Which monitoring approach copies traffic from a switch port to an analysis tool?",
+   "choices": [
+    "Spanning tree",
+    "Link aggregation",
+    "Port mirroring",
+    "Port security"
+   ],
+   "answer": 2,
+   "explanation": "Mirroring sends a copy of frames to a monitor port, so an intrusion detection system can inspect traffic without sitting inline.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0325",
+   "q": "Which data source summarizes who talked to whom, with ports and byte counts, but not the payload?",
+   "choices": [
+    "Packet capture",
+    "Application log",
+    "Memory dump",
+    "NetFlow"
+   ],
+   "answer": 3,
+   "explanation": "Flow records describe conversations compactly, which makes them useful for baselining and spotting unusual transfers at scale.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0326",
+   "q": "Which feature gives security teams a live view of key metrics and open alerts?",
+   "choices": [
+    "Dashboard",
+    "Backup catalog",
+    "Group policy",
+    "Boot sector"
+   ],
+   "answer": 0,
+   "explanation": "Dashboards visualize alerts, trends, and health so teams can spot anomalies quickly and report status.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0327",
+   "q": "A SIEM rule fires every time a backup job runs. What is the best action?",
+   "choices": [
+    "Raise its severity",
+    "Tune the rule to account for the scheduled job",
+    "Disable the SIEM",
+    "Delete the backup job"
+   ],
+   "answer": 1,
+   "explanation": "Known benign activity can be excluded or weighted lower, which removes noise while leaving the rule active for real misuse.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0328",
+   "q": "Why is time synchronization important for monitoring?",
+   "choices": [
+    "It encrypts logs",
+    "It removes duplicate alerts",
+    "Events from different systems must be ordered correctly",
+    "It speeds up disks"
+   ],
+   "answer": 2,
+   "explanation": "When clocks differ, correlation across systems gives wrong sequences, which can mislead an investigation. Network time protocol keeps clocks aligned.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0329",
+   "q": "Which resource monitoring signal might indicate cryptomining malware on a server?",
+   "choices": [
+    "Lower disk free space after a backup",
+    "A scheduled reboot",
+    "A normal patch cycle",
+    "Sustained high processor use with no workload change"
+   ],
+   "answer": 3,
+   "explanation": "Unexplained steady processor load is a typical sign of mining. Baselines make such deviations easy to see.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0330",
+   "q": "Which benefit does a network management system provide for security monitoring?",
+   "choices": [
+    "Central visibility of device health and configuration changes",
+    "Automatic payroll processing",
+    "Better screen resolution",
+    "Lower cable costs"
+   ],
+   "answer": 0,
+   "explanation": "Central views let teams notice unexpected outages and changes, which can indicate failure or tampering.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0331",
+   "q": "Which alert type is most valuable but hardest to produce well?",
+   "choices": [
+    "Informational notice",
+    "True positive on a new attack",
+    "False positive on a known job",
+    "Duplicate alert"
+   ],
+   "answer": 1,
+   "explanation": "Useful detection finds genuine threats without drowning analysts, which takes good data, tuning, and testing.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0332",
+   "q": "Which tool class is a benchmark used with when checking configurations?",
+   "choices": [
+    "Load balancers",
+    "Backup tapes",
+    "Vulnerability and compliance scanners",
+    "Printers"
+   ],
+   "answer": 2,
+   "explanation": "Benchmarks such as those from the Center for Internet Security define secure settings that scanners compare systems against.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0333",
+   "q": "Which log source best helps detect abnormal use of a web application by a user?",
+   "choices": [
+    "Printer queue logs",
+    "Power supply logs",
+    "Badge reader logs only",
+    "Application logs"
+   ],
+   "answer": 3,
+   "explanation": "Application logs record user actions inside the app, such as failed logins or unusual requests, which infrastructure logs cannot show.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0334",
+   "q": "Which practice helps make sure monitoring covers newly built systems?",
+   "choices": [
+    "Include logging and agent setup in the build process",
+    "Add logging only after an incident",
+    "Rely on users to report",
+    "Let each admin decide later"
+   ],
+   "answer": 0,
+   "explanation": "Building monitoring into provisioning prevents gaps where new systems run unseen until a problem occurs.",
+   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

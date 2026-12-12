@@ -6987,6 +6987,306 @@
    "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0375",
+   "q": "Which motivation best describes an attacker who encrypts a hospital's files and demands payment?",
+   "choices": [
+    "Espionage",
+    "Notoriety",
+    "Ethical research",
+    "Extortion"
+   ],
+   "answer": 3,
+   "explanation": "Extortion is coercing payment by threatening harm or exposure, which is the core of ransomware operations run by criminal groups.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0376",
+   "q": "Which threat actor is most likely to run a long, quiet campaign to steal another country's defense designs?",
+   "choices": [
+    "State-sponsored actor",
+    "Unskilled attacker",
+    "Hacktivist",
+    "Accidental insider"
+   ],
+   "answer": 0,
+   "explanation": "State sponsored groups have funding, patience, and custom tools, and their goal is often espionage or strategic advantage rather than quick profit.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0377",
+   "q": "Which actor defaces a company's website to protest its policies?",
+   "choices": [
+    "State-sponsored actor",
+    "Hacktivist",
+    "Crime syndicate",
+    "Competitor"
+   ],
+   "answer": 1,
+   "explanation": "Hacktivists attack to draw attention to a political or social cause, commonly through defacement, data leaks, or denial of service.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0378",
+   "q": "A rival firm pays someone to obtain a company's product roadmap. Which motivation applies?",
+   "choices": [
+    "General curiosity",
+    "Ethical disclosure",
+    "Intellectual property theft",
+    "Fear and chaos"
+   ],
+   "answer": 2,
+   "explanation": "Competitors may seek trade secrets to gain market advantage, which makes designs, source code, and plans valuable targets.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0379",
+   "q": "Which actor uses prebuilt tools without understanding how they work?",
+   "choices": [
+    "State-sponsored actor",
+    "Crime syndicate",
+    "Competitor",
+    "Unskilled attacker"
+   ],
+   "answer": 3,
+   "explanation": "Unskilled attackers run available tools and scripts, so they are low in sophistication but still dangerous to unpatched or poorly configured systems.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0380",
+   "q": "Which attribute separates an insider from an outsider threat actor?",
+   "choices": [
+    "The insider already has legitimate access",
+    "The insider always has more money",
+    "The insider uses only malware",
+    "The insider always acts for a government"
+   ],
+   "answer": 0,
+   "explanation": "Insiders hold trusted access, so controls such as least privilege, monitoring, and separation of duties matter more than perimeter defenses.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0381",
+   "q": "An employee clicks a malicious link in good faith and exposes credentials. How is this actor best described?",
+   "choices": [
+    "Hacktivist",
+    "Accidental insider",
+    "Malicious insider",
+    "State-sponsored actor"
+   ],
+   "answer": 1,
+   "explanation": "An unintentional insider causes harm through error or deception, not intent. Training and technical safeguards address this group.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0382",
+   "q": "Which motivation drives an employee who leaks documents after being passed over for promotion?",
+   "choices": [
+    "Financial extortion only",
+    "Ethical hacking",
+    "Revenge",
+    "Espionage"
+   ],
+   "answer": 2,
+   "explanation": "Disgruntled staff act out of grievance. Prompt offboarding and monitoring of privileged access reduce the damage they can do.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0383",
+   "q": "Which type of actor is the least constrained by law and most willing to destroy systems to cause fear and chaos?",
+   "choices": [
+    "Competitor",
+    "Researcher",
+    "Auditor",
+    "Terrorist"
+   ],
+   "answer": 3,
+   "explanation": "Groups seeking fear or chaos target critical services for disruption rather than profit, so impact on safety and availability is their aim.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0384",
+   "q": "Which attribute of a threat actor describes their funding and available tooling?",
+   "choices": [
+    "Resources and funding",
+    "Internal or external position",
+    "Ideology",
+    "Notoriety"
+   ],
+   "answer": 0,
+   "explanation": "Resources determine whether an actor uses free tools or builds custom exploits. Well funded actors can sustain long campaigns.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0385",
+   "q": "Which actor is best described by seeking recognition among peers rather than money?",
+   "choices": [
+    "Competitor",
+    "Attacker motivated by notoriety",
+    "Crime syndicate",
+    "State-sponsored actor"
+   ],
+   "answer": 1,
+   "explanation": "Notoriety seekers want status or fame, so they favor visible attacks such as defacements and publicized breaches.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0386",
+   "q": "A researcher finds a flaw and reports it to the vendor under a published disclosure policy. Which motivation is this?",
+   "choices": [
+    "Extortion",
+    "Espionage",
+    "Ethical",
+    "Revenge"
+   ],
+   "answer": 2,
+   "explanation": "Ethical hackers act to improve security with permission or under disclosure rules, and they are distinct from malicious actors even when they use similar techniques.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0387",
+   "q": "Which is the most common motivation of organized crime groups online?",
+   "choices": [
+    "Political protest",
+    "Curiosity",
+    "Revenge on a former employer",
+    "Financial gain"
+   ],
+   "answer": 3,
+   "explanation": "Criminal groups operate like businesses, using ransomware, fraud, and stolen data sales to make money at scale.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0388",
+   "q": "Why is an insider threat harder to detect than an external attacker?",
+   "choices": [
+    "Their access and activity look legitimate",
+    "They always avoid all logs",
+    "They never use credentials",
+    "They cannot access sensitive data"
+   ],
+   "answer": 0,
+   "explanation": "Insiders use authorized accounts, so their actions blend with normal work. Behavior analytics and access reviews help find abnormal use.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0389",
+   "q": "Which actor commonly gains initial access, then sells that access to other criminals?",
+   "choices": [
+    "Accidental insider",
+    "Initial access broker",
+    "Hacktivist",
+    "Auditor"
+   ],
+   "answer": 1,
+   "explanation": "Brokers specialize in compromising networks and selling the foothold, which separates intrusion skill from the later ransomware or theft stages.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0390",
+   "q": "Which motivation applies to an attacker who steals data to influence a public election?",
+   "choices": [
+    "Notoriety only",
+    "Ethical testing",
+    "Influence and political aims",
+    "Curiosity"
+   ],
+   "answer": 2,
+   "explanation": "Operations that aim to sway opinion or politics use leaks, disinformation, and disruption, and often come from state-aligned groups.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0391",
+   "q": "Which actor type is most likely to use previously unknown vulnerabilities and custom malware?",
+   "choices": [
+    "Unskilled attacker",
+    "Curious student",
+    "Script runner",
+    "Advanced, well-funded group"
+   ],
+   "answer": 3,
+   "explanation": "Zero-day exploits and tailor-made malware demand skill and money, which points to sophisticated state backed or large criminal groups.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0392",
+   "q": "An attacker breaks into systems out of interest with no plan to profit or harm. Which motivation is this?",
+   "choices": [
+    "General curiosity",
+    "Extortion",
+    "Espionage",
+    "Revenge"
+   ],
+   "answer": 0,
+   "explanation": "Curiosity driven intruders explore for the challenge. Their actions can still cause damage or legal consequences.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0393",
+   "q": "Which classification describes a contractor who misuses their network access?",
+   "choices": [
+    "Hacktivist collective",
+    "Internal threat actor",
+    "External threat actor",
+    "Nation-state group"
+   ],
+   "answer": 1,
+   "explanation": "Contractors and partners with granted access count as internal actors for risk purposes, so they need the same access controls as employees.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0394",
+   "q": "Which factor best explains why a small business can still be targeted by a state-sponsored group?",
+   "choices": [
+    "Its servers are always unpatched",
+    "It has no data",
+    "It may be a supplier to a larger target",
+    "Governments only attack small firms"
+   ],
+   "answer": 2,
+   "explanation": "Attackers often use less protected suppliers as a stepping stone toward larger targets, so size alone does not make a firm safe.",
+   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }
