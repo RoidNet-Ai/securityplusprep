@@ -4842,6 +4842,636 @@
    "source": "SY0-801 objective 2.4 (vulnerabilities)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0232",
+   "q": "Which malware type encrypts files and demands payment for the key?",
+   "choices": [
+    "Ransomware",
+    "Spyware",
+    "Adware",
+    "Rootkit"
+   ],
+   "answer": 0,
+   "explanation": "Ransomware locks data with encryption and extorts payment. Offline immutable backups and tested restores are the strongest defense.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0233",
+   "q": "Which malware replicates itself across a network without needing a host file or user action?",
+   "choices": [
+    "Keylogger",
+    "Worm",
+    "Logic bomb",
+    "Trojan"
+   ],
+   "answer": 1,
+   "explanation": "Worms spread by exploiting vulnerabilities on their own, which is why they can saturate networks quickly.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0234",
+   "q": "Which malware appears legitimate but hides malicious function?",
+   "choices": [
+    "Boot sector virus",
+    "Adware",
+    "Trojan",
+    "Worm"
+   ],
+   "answer": 2,
+   "explanation": "A trojan relies on deception to get installed, and often opens a backdoor or installs other tools once run.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0235",
+   "q": "Which malware lies dormant until a specific date or condition and then runs its payload?",
+   "choices": [
+    "Worm",
+    "Spyware",
+    "Cryptominer",
+    "Logic bomb"
+   ],
+   "answer": 3,
+   "explanation": "A logic bomb executes when a trigger such as a date or account deletion occurs, and is often planted by insiders.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0236",
+   "q": "Which malware hides its presence by modifying the operating system at a low level?",
+   "choices": [
+    "Rootkit",
+    "Adware",
+    "Worm",
+    "Macro virus"
+   ],
+   "answer": 0,
+   "explanation": "Rootkits conceal files, processes, and connections, so detection often needs offline scans or integrity checks from trusted media.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0237",
+   "q": "Which malware records keystrokes to capture credentials?",
+   "choices": [
+    "Botnet client",
+    "Keylogger",
+    "Ransomware",
+    "Wiper"
+   ],
+   "answer": 1,
+   "explanation": "Keyloggers can be software or hardware and are countered by MFA, endpoint protection, and inspection of physical ports.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0238",
+   "q": "Which term describes a network of compromised devices controlled remotely by an attacker?",
+   "choices": [
+    "Subnet",
+    "Intranet",
+    "Botnet",
+    "Honeynet"
+   ],
+   "answer": 2,
+   "explanation": "Botnets are used for DDoS, spam, and credential stuffing, and are controlled through command and control servers.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0239",
+   "q": "Which malware type permanently destroys data instead of seeking payment?",
+   "choices": [
+    "Ransomware",
+    "Adware",
+    "Spyware",
+    "Wiper"
+   ],
+   "answer": 3,
+   "explanation": "Wipers overwrite or destroy data and are used for sabotage, sometimes disguised as ransomware.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0240",
+   "q": "Which attack floods a server with traffic from many sources to make it unavailable?",
+   "choices": [
+    "Distributed denial of service",
+    "Man in the middle",
+    "Cross site scripting",
+    "Privilege escalation"
+   ],
+   "answer": 0,
+   "explanation": "A DDoS overwhelms capacity using many sources, so defenses include scrubbing services, rate limiting, and content delivery networks.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0241",
+   "q": "Which attack uses a spoofed source address so that replies flood a victim?",
+   "choices": [
+    "Shoulder surfing",
+    "Reflection and amplification attack",
+    "Password spraying",
+    "Session fixation"
+   ],
+   "answer": 1,
+   "explanation": "Attackers send small requests to open services with the victim's address forged, and the larger replies hit the victim.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0242",
+   "q": "Which password attack tries a few common passwords against many accounts to avoid lockouts?",
+   "choices": [
+    "Rainbow table lookup",
+    "Pass the hash",
+    "Password spraying",
+    "Brute force on one account"
+   ],
+   "answer": 2,
+   "explanation": "Spraying stays under lockout thresholds by trying one common password across many accounts. MFA and monitoring failed logons help.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0243",
+   "q": "Which attack uses leaked username and password pairs from other breaches?",
+   "choices": [
+    "Dictionary attack",
+    "Birthday attack",
+    "Downgrade attack",
+    "Credential stuffing"
+   ],
+   "answer": 3,
+   "explanation": "People reuse passwords, so credentials from one breach are tried on other sites. Unique passwords and MFA reduce the risk.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0244",
+   "q": "Which attack precomputes hashes to quickly reverse unsalted password hashes?",
+   "choices": [
+    "Rainbow table attack",
+    "Replay attack",
+    "Smurf attack",
+    "SYN flood"
+   ],
+   "answer": 0,
+   "explanation": "Rainbow tables trade storage for speed and are defeated by unique salts and slow hashing such as bcrypt or Argon2.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0245",
+   "q": "Which attack reuses captured authentication hashes without cracking the password?",
+   "choices": [
+    "Typosquatting",
+    "Pass the hash",
+    "Brute force",
+    "Phishing"
+   ],
+   "answer": 1,
+   "explanation": "In pass the hash the attacker authenticates with the stolen hash, so protections include credential guard, limiting admin logon, and unique local admin passwords.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0246",
+   "q": "Which attack captures valid network data and sends it again later to gain access?",
+   "choices": [
+    "Cross site request forgery",
+    "Watering hole",
+    "Replay attack",
+    "Smishing"
+   ],
+   "answer": 2,
+   "explanation": "Replay uses a captured valid exchange. Nonces, timestamps, and session tokens make old messages useless.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0247",
+   "q": "Which attack places the attacker between two parties to read or change their traffic?",
+   "choices": [
+    "Brute force",
+    "Logic bomb",
+    "Cryptojacking",
+    "On-path attack"
+   ],
+   "answer": 3,
+   "explanation": "An on-path attack, also called man in the middle, is countered by encryption with authentication such as TLS and certificate validation.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0248",
+   "q": "Which attack sends fake ARP replies to redirect local traffic through the attacker?",
+   "choices": [
+    "ARP poisoning",
+    "DNS sinkholing",
+    "Port scanning",
+    "SQL injection"
+   ],
+   "answer": 0,
+   "explanation": "ARP has no authentication, so a fake mapping can redirect traffic. Dynamic ARP inspection on switches blocks it.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0249",
+   "q": "Which attack corrupts DNS cache entries so users go to a malicious site?",
+   "choices": [
+    "Tailgating",
+    "DNS poisoning",
+    "ARP flooding",
+    "Bluejacking"
+   ],
+   "answer": 1,
+   "explanation": "DNS poisoning inserts false records into a resolver. DNSSEC signs records so that forged answers are rejected.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0250",
+   "q": "Which rogue wireless network imitates a legitimate SSID to capture user traffic?",
+   "choices": [
+    "Bluesnarfing",
+    "Jamming",
+    "Evil twin",
+    "Wardriving"
+   ],
+   "answer": 2,
+   "explanation": "An evil twin uses the same network name with a stronger signal to lure clients. Certificate validation and VPNs reduce risk.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0251",
+   "q": "Which attack steals data from a Bluetooth device without permission?",
+   "choices": [
+    "Bluejacking",
+    "Wardriving",
+    "Jamming",
+    "Bluesnarfing"
+   ],
+   "answer": 3,
+   "explanation": "Bluesnarfing takes information such as contacts from a device. Bluejacking only sends unsolicited messages.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0252",
+   "q": "Which injection attack inserts database commands through an input field?",
+   "choices": [
+    "SQL injection",
+    "Cross site scripting",
+    "Directory traversal",
+    "Buffer overflow"
+   ],
+   "answer": 0,
+   "explanation": "SQL injection abuses unsanitized input. Parameterized queries and input validation are the primary fixes.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0253",
+   "q": "Which attack injects scripts into a page that other users then run in their browsers?",
+   "choices": [
+    "Pass the hash",
+    "Cross-site scripting",
+    "SQL injection",
+    "Directory traversal"
+   ],
+   "answer": 1,
+   "explanation": "XSS runs attacker script in the victim's browser context. Output encoding and content security policies reduce it.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0254",
+   "q": "Which attack tricks a logged in user's browser into sending an unwanted request to a site?",
+   "choices": [
+    "Buffer overflow",
+    "Clickjacking only",
+    "Cross-site request forgery",
+    "SQL injection"
+   ],
+   "answer": 2,
+   "explanation": "CSRF abuses an existing session, and anti forgery tokens or same site cookies prevent the forged request from being accepted.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0255",
+   "q": "Which attack uses sequences like dot dot slash to reach files outside the web root?",
+   "choices": [
+    "XSS",
+    "CSRF",
+    "Session hijacking",
+    "Directory traversal"
+   ],
+   "answer": 3,
+   "explanation": "Path traversal escapes the intended folder. Validating paths and running with least privilege stops reads of system files.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0256",
+   "q": "Which flaw occurs when a program writes more data than a buffer holds?",
+   "choices": [
+    "Buffer overflow",
+    "Race condition",
+    "Memory leak",
+    "Integer underflow"
+   ],
+   "answer": 0,
+   "explanation": "Overflows overwrite adjacent memory and can allow code execution. Bounds checking, ASLR, and safe languages reduce the risk.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0257",
+   "q": "Which flaw arises when the outcome depends on the timing of two actions?",
+   "choices": [
+    "Format string bug",
+    "Race condition",
+    "Buffer overflow",
+    "Dangling pointer"
+   ],
+   "answer": 1,
+   "explanation": "A time of check to time of use gap lets an attacker change a resource between validation and use, so atomic operations are needed.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0258",
+   "q": "Which attack sends crafted input to make a server fetch internal resources on the attacker's behalf?",
+   "choices": [
+    "Bluejacking",
+    "Wardriving",
+    "Server-side request forgery",
+    "Clickjacking"
+   ],
+   "answer": 2,
+   "explanation": "SSRF abuses a server's trust to reach internal services such as cloud metadata. Allow lists and network egress limits mitigate it.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0259",
+   "q": "Which social engineering attack uses a phone call to trick someone into revealing information?",
+   "choices": [
+    "Smishing",
+    "Pharming",
+    "Whaling",
+    "Vishing"
+   ],
+   "answer": 3,
+   "explanation": "Vishing is voice phishing, often impersonating banks or support. Callback verification through known numbers helps.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0260",
+   "q": "Which social engineering attack uses text messages with malicious links?",
+   "choices": [
+    "Smishing",
+    "Vishing",
+    "Spear phishing",
+    "Typosquatting"
+   ],
+   "answer": 0,
+   "explanation": "Smishing uses SMS. Users should not click links in unexpected texts and should verify through official channels.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0261",
+   "q": "Which phishing attack targets a specific senior executive?",
+   "choices": [
+    "Pharming",
+    "Whaling",
+    "Vishing",
+    "Smishing"
+   ],
+   "answer": 1,
+   "explanation": "Whaling targets high value individuals, where a successful compromise can authorize large payments or access.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0262",
+   "q": "Which scam impersonates an executive or vendor to request a fraudulent payment by email?",
+   "choices": [
+    "Bluejacking",
+    "Dumpster diving",
+    "Business email compromise",
+    "Cryptojacking"
+   ],
+   "answer": 2,
+   "explanation": "BEC relies on trust and urgency, so out of band verification of payment changes is the best control.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0263",
+   "q": "Which attack registers a domain that is a common misspelling of a popular site?",
+   "choices": [
+    "Pharming",
+    "Tailgating",
+    "Shoulder surfing",
+    "Typosquatting"
+   ],
+   "answer": 3,
+   "explanation": "Typosquatting catches users who mistype addresses. Defenders register lookalike domains and monitor for them.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0264",
+   "q": "Which attack compromises a website frequented by a target group to infect visitors?",
+   "choices": [
+    "Watering hole attack",
+    "Spear phishing",
+    "Vishing",
+    "Baiting"
+   ],
+   "answer": 0,
+   "explanation": "Attackers compromise sites their targets visit, so keeping browsers patched and isolating browsing reduce the risk.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0265",
+   "q": "Which physical attack follows an authorized person through a door without presenting credentials?",
+   "choices": [
+    "Skimming",
+    "Tailgating",
+    "Shoulder surfing",
+    "Dumpster diving"
+   ],
+   "answer": 1,
+   "explanation": "Tailgating defeats access control. Mantraps, badge checks, and staff awareness are the common defenses.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0266",
+   "q": "Which attack searches discarded materials for sensitive information?",
+   "choices": [
+    "Vishing",
+    "Wardriving",
+    "Dumpster diving",
+    "Tailgating"
+   ],
+   "answer": 2,
+   "explanation": "Shredding documents and securely wiping media stop attackers from recovering information from trash.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0267",
+   "q": "Which device attached to a card reader captures card data?",
+   "choices": [
+    "Keylogger",
+    "Jammer",
+    "Sniffer",
+    "Skimmer"
+   ],
+   "answer": 3,
+   "explanation": "Skimmers copy card data at ATMs and gas pumps. Tamper evident seals and inspections help detect them.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0268",
+   "q": "Which principle do social engineers most often exploit when claiming urgency or authority?",
+   "choices": [
+    "Human psychology such as trust and fear",
+    "Encryption weaknesses",
+    "Operating system bugs",
+    "Network latency"
+   ],
+   "answer": 0,
+   "explanation": "Social engineering targets people, using authority, urgency, familiarity, scarcity, and consensus, so training and process checks matter.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0269",
+   "q": "Which type of threat actor is most often motivated by ideology or political causes?",
+   "choices": [
+    "Competitor",
+    "Hacktivist",
+    "Organized crime",
+    "Script kiddie"
+   ],
+   "answer": 1,
+   "explanation": "Hacktivists attack to promote a cause, often using defacement, leaks, or DDoS.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0270",
+   "q": "Which threat actor usually has the greatest resources and persistence?",
+   "choices": [
+    "Insider by accident",
+    "Hobbyist",
+    "Nation-state",
+    "Script kiddie"
+   ],
+   "answer": 2,
+   "explanation": "Nation state actors fund long term campaigns, often called advanced persistent threats, with custom tools.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0271",
+   "q": "Which threat actor uses prebuilt tools without much understanding of them?",
+   "choices": [
+    "Nation-state",
+    "Organized crime",
+    "Insider threat",
+    "Script kiddie"
+   ],
+   "answer": 3,
+   "explanation": "Unskilled attackers run available tools, so they are less sophisticated but still dangerous against unpatched systems.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0272",
+   "q": "Which term describes employees using unapproved applications or services at work?",
+   "choices": [
+    "Shadow IT",
+    "Zero trust",
+    "Least privilege",
+    "Hardening"
+   ],
+   "answer": 0,
+   "explanation": "Shadow IT bypasses review and controls, creating data exposure and compliance gaps. CASBs and discovery tools help find it.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0273",
+   "q": "Which supply chain attack inserts malicious code into a legitimate software update?",
+   "choices": [
+    "Tailgating",
+    "Compromised update",
+    "Brute force",
+    "Keylogging"
+   ],
+   "answer": 1,
+   "explanation": "Attackers who breach a vendor's build or update system reach all of its customers, so code signing and monitoring of suppliers matter.",
+   "source": "SY0-801 objective 2.2 (threats and attack types)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }
