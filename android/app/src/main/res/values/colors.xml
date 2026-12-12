@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app's dark slate canvas, so the launch screen matches the app
+         instead of flashing white. -->
+    <color name="launch_background">#0E131A</color>
+</resources>

@@ -124,22 +124,37 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         Text(context.tr('settingsLanguage'),
             style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final (code, label) in [
-              ('system', context.tr('langSystem')),
-              ('en', 'English'),
-              ('es', 'Español'),
-              ('ar', 'العربية'),
-            ])
-              ChoiceChip(
-                label: Text(label),
-                selected: progress.localeCode == code,
-                onSelected: (_) =>
-                    ref.read(progressProvider.notifier).setLocale(code),
-              ),
-          ],
+        // Two even rows, so a long label such as العربية never drops alone
+        // onto a ragged third line.
+        LayoutBuilder(
+          builder: (context, box) {
+            final w = (box.maxWidth - 8) / 2;
+            return Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final (code, label) in [
+                  ('system', context.tr('langSystem')),
+                  ('en', 'English'),
+                  ('es', 'Español'),
+                  ('ar', 'العربية'),
+                ])
+                  SizedBox(
+                    width: w,
+                    child: ChoiceChip(
+                      label: SizedBox(
+                        width: w - 40,
+                        child: Text(label, maxLines: 1,
+                            overflow: TextOverflow.ellipsis),
+                      ),
+                      selected: progress.localeCode == code,
+                      onSelected: (_) =>
+                          ref.read(progressProvider.notifier).setLocale(code),
+                    ),
+                  ),
+              ],
+            );
+          },
         ),
         const SizedBox(height: 8),
         Text(context.tr('translatedNote'), style: theme.textTheme.bodySmall),
