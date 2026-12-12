@@ -37,10 +37,11 @@ seed_progress() {
 }
 
 launch() {
-  adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
-  sleep 5
+  local locale="${1:-en}"
+  adb shell am start -W -n "$PKG/.MainActivity" --ez shot true --es shot_locale "$locale" >/dev/null 2>&1 || true
+  sleep 9
   wait_focus
-  sleep 2
+  sleep 3
 }
 
 # Tap the centre of the first node whose text or content description contains $1.
@@ -77,8 +78,7 @@ adb shell settings put global transition_animation_scale 0 >/dev/null 2>&1 || tr
 adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
 
 # ---- English pass: home, a question, the review card, settings -------------
-seed_progress en
-launch
+launch en
 shot 01_home_en
 
 if tap_text "General Security"; then
@@ -88,18 +88,17 @@ if tap_text "General Security"; then
 fi
 
 adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
-launch
+launch en
 if tap_text "Settings"; then shot 04_settings_en; fi
 if tap_text "Acronym glossary"; then sleep 1; shot 05_glossary_en; fi
 
 # ---- Arabic pass: same screens in Arabic ----------------------------------
-seed_progress ar
-launch
+launch ar
 shot 06_home_ar
 if tap_text "المفاهيم"; then sleep 2; shot 07_quiz_ar; fi
 
 adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
-launch
+launch ar
 if tap_text "الإعدادات"; then shot 08_settings_ar; fi
 
 echo "--- screens ---"

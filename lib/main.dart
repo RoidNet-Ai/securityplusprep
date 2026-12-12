@@ -9,12 +9,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'core/ads/ad_config.dart';
 import 'core/config/app_config.dart';
+import 'core/debug/shot_mode.dart';
 import 'core/reminders/reminders.dart';
 import 'core/state/app_state.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
+
+  // Debug builds can be launched with intent extras for emulator screenshots.
+  await applyShotExtras(prefs);
 
   // Smart review prompt: on the 2nd open, 3 seconds after launch.
   final opens = (prefs.getInt('open_count') ?? 0) + 1;
