@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/digits.dart';
 import '../../core/config/app_config.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
@@ -221,7 +222,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           children: [
             for (final n in AppConfig.dailyGoalOptions)
               ChoiceChip(
-                label: Text('$n'),
+                label: Text(localizeDigits('$n', Localizations.localeOf(context).languageCode)),
                 selected: _goal == n,
                 onSelected: (_) => setState(() => _goal = n),
               ),

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/digits.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
@@ -562,7 +563,7 @@ class _SequenceEditor extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Text('${i + 1}.',
+              Text(localizeDigits('${i + 1}.', Localizations.localeOf(context).languageCode),
                   style: Theme.of(context).textTheme.labelLarge),
               const SizedBox(width: 10),
               Expanded(

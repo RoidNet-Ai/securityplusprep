@@ -4,6 +4,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 
 /// Acronym glossary. Users keep telling every prep app the same thing: the
@@ -92,7 +93,7 @@ class _GlossaryPageState extends ConsumerState<GlossaryPage> {
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                     color: theme.colorScheme.onSurfaceVariant)),
                             const SizedBox(height: 2),
-                            Text(e['ar'] ?? '',
+                            Text(localizeDigits(e['ar'] ?? '', 'ar'),
                                 textDirection: TextDirection.rtl,
                                 style: theme.textTheme.bodySmall),
                           ],

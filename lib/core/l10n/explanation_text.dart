@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/question.dart';
+import 'digits.dart';
 
 /// Translated explanations by question id, per language. English is the
 /// source text stored in the question itself.
@@ -30,6 +31,9 @@ class ExplanationText extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final lang = Localizations.localeOf(context).languageCode;
     final map = ref.watch(explanationsProvider(lang)).value ?? const {};
-    return Text(map[question.id] ?? question.explanation, style: style);
+    return Text(
+      localizeDigits(map[question.id] ?? question.explanation, lang),
+      style: style,
+    );
   }
 }

@@ -9,6 +9,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/l10n/digits.dart';
 import '../../core/config/app_config.dart';
 import '../../core/billing/billing.dart';
 import '../../core/l10n/strings.dart';
@@ -110,7 +111,7 @@ class SettingsPage extends ConsumerWidget {
                     underline: const SizedBox.shrink(),
                     items: [
                       for (final n in AppConfig.dailyGoalOptions)
-                        DropdownMenuItem(value: n, child: Text('$n')),
+                        DropdownMenuItem(value: n, child: Text(localizeDigits('$n', Localizations.localeOf(context).languageCode))),
                     ],
                     onChanged: (v) {
                       if (v != null) {

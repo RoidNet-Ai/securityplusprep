@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/digits.dart';
 import '../../core/config/app_config.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
@@ -116,7 +117,8 @@ class _ExamTile extends StatelessWidget {
         leading:
             Icon(icon, color: Theme.of(context).colorScheme.primary),
         title: Text(title),
-        subtitle: Text('$countStr  ·  $minStr'),
+        subtitle: Text(localizeDigits('$countStr  ·  $minStr',
+            Localizations.localeOf(context).languageCode)),
         trailing: const Icon(Icons.chevron_right),
         onTap: onTap,
       ),
