@@ -5,12 +5,12 @@
    "id": "sp-008",
    "q": "Which RAID level provides striping with parity and survives a single disk failure?",
    "choices": [
+    "RAID 5",
     "RAID 10",
     "RAID 0",
-    "RAID 1",
-    "RAID 5"
+    "RAID 1"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "RAID 5 stripes data with distributed parity and tolerates one disk failure. RAID 0 has no redundancy; RAID 1 mirrors two disks; RAID 10 mirrors stripes and can survive one disk per mirror pair.",
    "source": "CompTIA Security+ SY0-701 objective 3.4 (resilience)",
    "sh": "ok",
@@ -20,12 +20,12 @@
    "id": "sp-014",
    "q": "Which wireless security protocol should a new enterprise deployment choose today?",
    "choices": [
-    "WPA2 with TKIP",
-    "WEP",
     "WPA",
-    "WPA3"
+    "WPA3",
+    "WPA2 with TKIP",
+    "WEP"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "WPA3 is the current standard with SAE replacing the PSK handshake and forward secrecy. WEP, WPA and TKIP are deprecated for known weaknesses.",
    "source": "CompTIA Security+ SY0-701 objective 3.3 (wireless security)",
    "sh": "ok",
@@ -50,12 +50,12 @@
    "id": "sp-020",
    "q": "Which backup strategy copies only data changed since the last backup of any kind?",
    "choices": [
+    "Snapshot of the full volume",
     "Differential backup",
     "Full backup",
-    "Incremental backup",
-    "Snapshot of the full volume"
+    "Incremental backup"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "Incremental backups capture changes since the last backup (full or incremental). Differential captures changes since the last full backup.",
    "source": "CompTIA Security+ SY0-701 objective 3.4 (backup types)",
    "sh": "ok",
@@ -65,12 +65,12 @@
    "id": "sp-023",
    "q": "Which cloud service model gives the customer control over the operating system and above, but not the hypervisor or hardware?",
    "choices": [
+    "IaaS",
     "DaaS",
     "SaaS",
-    "PaaS",
-    "IaaS"
+    "PaaS"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "In IaaS the provider runs facilities, hardware and virtualization while the customer manages the OS, runtime and apps. PaaS hides the OS; SaaS hides everything below the application.",
    "source": "CompTIA Security+ SY0-701 objective 3.6 (cloud service models)",
    "sh": "ok",
@@ -80,12 +80,12 @@
    "id": "sp-032",
    "q": "Which network segmentation approach isolates workloads so each gets only explicitly allowed communication paths, assuming breach?",
    "choices": [
-    "Flat network with one VLAN",
-    "A single flat VLAN for all servers with strong ACLs at the edge",
     "Single perimeter firewall",
-    "Zero trust with microsegmentation"
+    "Zero trust with microsegmentation",
+    "Flat network with one VLAN",
+    "A single flat VLAN for all servers with strong ACLs at the edge"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Zero trust removes implicit trust and verifies every request; microsegmentation enforces fine-grained per-workload paths, limiting lateral movement.",
    "source": "CompTIA Security+ SY0-701 objective 3.2 (zero trust and segmentation)",
    "sh": "ok",
@@ -125,12 +125,12 @@
    "id": "sp-044",
    "q": "Which disaster recovery site has equipment and connectivity ready but needs current data restored before it can run?",
    "choices": [
-    "Active-active site",
     "Warm site",
     "Cold site",
-    "Hot site"
+    "Hot site",
+    "Active-active site"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "A warm site has hardware and links in place but not live data; restoration takes hours to days. Hot sites run near-real-time replicas; cold sites are empty space.",
    "source": "CompTIA Security+ SY0-701 objective 3.4 (recovery sites)",
    "sh": "ok",
@@ -140,12 +140,12 @@
    "id": "sp-054",
    "q": "Which zero-trust principle replaces the idea of a trusted internal network?",
    "choices": [
-    "VPN access implies full access",
-    "Trust all RFC1918 traffic",
     "Trust internal traffic but log every packet fully forever",
-    "Never trust, always verify each request explicitly"
+    "Never trust, always verify each request explicitly",
+    "VPN access implies full access",
+    "Trust all RFC1918 traffic"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Zero trust authenticates and authorizes every request regardless of network location; being 'inside' grants no implicit trust.",
    "source": "NIST SP 800-207; SY0-701 objective 1.2",
    "sh": "ok",
@@ -170,12 +170,12 @@
    "id": "sp-061",
    "q": "What does tokenization do in a payment system?",
    "choices": [
-    "Replaces card numbers with non-sensitive surrogates mapped in a vault",
     "Hashes the card for storage",
     "Masks logs only",
-    "Hashes card numbers so they cannot be reversed by anyone, including the merchant's own systems"
+    "Hashes card numbers so they cannot be reversed by anyone, including the merchant's own systems",
+    "Replaces card numbers with non-sensitive surrogates mapped in a vault"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Tokenization swaps PANs for random tokens whose mapping lives in a secure vault, shrinking PCI scope. Hashing cards is not reversible for use.",
    "source": "PCI DSS guidance; SY0-701 objective 3.3 (data protection)",
    "sh": "ok",
@@ -185,12 +185,12 @@
    "id": "sp-064",
    "q": "Which technique lets a cloud customer prove data deletion when hardware is shared?",
    "choices": [
+    "Cryptographic erasure by destroying the encryption keys",
     "Degaussing the provider's disks",
     "Physical shredding",
-    "Degaussing the physical drives in the provider's facility",
-    "Cryptographic erasure by destroying the encryption keys"
+    "Degaussing the physical drives in the provider's facility"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "With customer-managed keys, destroying keys renders ciphertext unrecoverable, which is practical crypto-shredding on shared cloud media.",
    "source": "NIST SP 800-88; SY0-701 objectives 1.4/3.3",
    "sh": "ok",
@@ -214,12 +214,12 @@
    "id": "sp-071",
    "q": "DNSSEC protects DNS by...",
    "choices": [
+    "Blocking all UDP",
     "Encrypting DNS queries between the client and resolver with TLS or HTTPS",
     "Digitally signing DNS records so resolvers can validate authenticity",
-    "Hiding domain names",
-    "Blocking all UDP"
+    "Hiding domain names"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "DNSSEC adds cryptographic signatures to DNS records, letting resolvers detect forged answers; it authenticates, not encrypts.",
    "source": "CompTIA SY0-701 objective 1.4; RFC 4033",
    "dom": "d3"
@@ -228,12 +228,12 @@
    "id": "sp-084",
    "q": "A zero-trust architecture is best summarised by the principle...",
    "choices": [
-    "Never trust, always verify - every request is authenticated and authorised regardless of network location",
     "Trust but verify - internal users are trusted implicitly once they have passed the corporate perimeter firewall",
     "Trust nothing outside, everything inside - the LAN is a safe zone by definition",
-    "Verify once, then trust - a valid login grants access for the whole session"
+    "Verify once, then trust - a valid login grants access for the whole session",
+    "Never trust, always verify - every request is authenticated and authorised regardless of network location"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Zero trust removes implicit trust from network position: identity, device health and context are evaluated continuously for every request, with least-privilege access.",
    "source": "CompTIA Security+ SY0-701 objectives - security architecture",
    "sh": "ok",
@@ -258,12 +258,12 @@
    "id": "sp-088",
    "q": "A warm site for disaster recovery is characterised by...",
    "choices": [
+    "A cloud backup folder that users can download when needed",
     "Hardware and connectivity in place but needing data restoration and configuration before use",
     "A fully equipped duplicate site that is running live and ready to take over all operations instantly",
-    "An empty facility with power and space but no equipment installed",
-    "A cloud backup folder that users can download when needed"
+    "An empty facility with power and space but no equipment installed"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Hot sites run live replicas (immediate, costly); warm sites have equipment but need loading and configuration (hours-days); cold sites provide only the facility.",
    "source": "CompTIA Security+ SY0-701 objectives - resilience and recovery",
    "sh": "ok",
@@ -273,12 +273,12 @@
    "id": "sp-089",
    "q": "Data loss prevention (DLP) tools are designed to...",
    "choices": [
-    "Detect and block sensitive data leaving the organisation via email, endpoints or the network",
-    "Encrypt all data at rest on file servers so it cannot be stolen",
     "Back up sensitive data continuously to prevent accidental deletion",
-    "Encrypt all data at rest on file servers and laptops so that it cannot be read if the hardware is stolen"
+    "Encrypt all data at rest on file servers and laptops so that it cannot be read if the hardware is stolen",
+    "Detect and block sensitive data leaving the organisation via email, endpoints or the network",
+    "Encrypt all data at rest on file servers so it cannot be stolen"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "DLP inspects content in motion, at rest and in use, blocking or alerting on policy violations such as card numbers or source code leaving the organisation.",
    "source": "CompTIA Security+ SY0-701 objectives - data protection",
    "sh": "ok",
@@ -288,12 +288,12 @@
    "id": "sp-090",
    "q": "Tokenisation protects stored card numbers by...",
    "choices": [
-    "Replacing the real number with a random token whose mapping lives in a separate secure vault",
     "Encrypting the number with a symmetric key that is stored in a column alongside the protected data",
     "Hashing the number so it can be compared but never recovered",
-    "Masking all but the last four digits in the database itself"
+    "Masking all but the last four digits in the database itself",
+    "Replacing the real number with a random token whose mapping lives in a separate secure vault"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Tokenisation substitutes a non-sensitive token for the real value; only the vault holds the mapping, so a database breach exposes no usable card data. Hashing cannot be reversed for later use.",
    "source": "CompTIA Security+ SY0-701 objectives - data protection",
    "sh": "ok",
@@ -317,12 +317,12 @@
    "id": "sp-123",
    "q": "What does tokenization do with sensitive data such as card numbers?",
    "choices": [
+    "It splits the value into shares stored across multiple databases so no single breach exposes the whole",
     "It replaces the sensitive value with a non-sensitive token that maps back only inside a secure vault",
     "It encrypts the value with a symmetric key that is stored alongside the data for easy decryption",
-    "It hashes the value with a salt so the original can never be recovered by anyone, including the merchant",
-    "It splits the value into shares stored across multiple databases so no single breach exposes the whole"
+    "It hashes the value with a salt so the original can never be recovered by anyone, including the merchant"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Tokens are surrogates: systems store the token, and only the vault can detokenize back to the real value.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d3"
@@ -331,12 +331,12 @@
    "id": "sp-131",
    "q": "What is the difference between a hot site and a cold site for disaster recovery?",
    "choices": [
-    "A hot site is fully equipped and synced for rapid failover, while a cold site is empty space requiring full build-out",
-    "A hot site stores only backup tapes off-site, while a cold site runs a live replica of every production system",
     "A hot site is located in the same city for fast staff access, while a cold site is always in another country",
-    "A hot site hosts only the most critical application tier, while a cold site hosts everything else except for the database"
+    "A hot site hosts only the most critical application tier, while a cold site hosts everything else except for the database",
+    "A hot site is fully equipped and synced for rapid failover, while a cold site is empty space requiring full build-out",
+    "A hot site stores only backup tapes off-site, while a cold site runs a live replica of every production system"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Hot sites cost more but cut recovery time to minutes/hours; cold sites are cheap space with long recovery times.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d3"
@@ -345,12 +345,12 @@
    "id": "sp-157",
    "q": "Which data state is hardest to protect with conventional encryption because the data must be decrypted for an application to compute on it?",
    "choices": [
+    "Data in backup archives",
     "Data at rest on disk",
     "Data in transit over TLS",
-    "Data in use in memory",
-    "Data in backup archives"
+    "Data in use in memory"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "Data in use must be processed in cleartext unless techniques like homomorphic encryption or secure enclaves are used. Data at rest and in transit are covered by storage and transport encryption.",
    "source": "CompTIA Security+ SY0-701 objective 3.3 (data states)",
    "sh": "ok",
@@ -360,12 +360,12 @@
    "id": "sp-169",
    "q": "What does SASE (Secure Access Service Edge) combine?",
    "choices": [
-    "Antivirus and firewall appliances",
     "SD-WAN networking with cloud-delivered security services like SWG, CASB and ZTNA",
     "SIEM and SOAR platforms",
-    "VPN concentrators only"
+    "VPN concentrators only",
+    "Antivirus and firewall appliances"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "SASE converges SD-WAN with cloud security functions (SWG, CASB, FWaaS, ZTNA) delivered as a service at the edge.",
    "source": "CompTIA Security+ SY0-701 objective 3.2",
    "sh": "ok",
@@ -390,12 +390,12 @@
    "id": "sp-172",
    "q": "What is a screened subnet (DMZ)?",
    "choices": [
+    "An encrypted tunnel",
     "The internal LAN",
     "A buffer network between the internet and the internal LAN hosting public-facing services",
-    "A wireless guest network",
-    "An encrypted tunnel"
+    "A wireless guest network"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "A DMZ isolates public-facing servers so a compromise there does not expose the internal network directly.",
    "source": "CompTIA Security+ SY0-701 objective 3.2",
    "sh": "ok",
@@ -405,12 +405,12 @@
    "id": "pt-001",
    "q": "Which port does SSH use by default?",
    "choices": [
+    "21",
     "23",
     "25",
-    "22",
-    "21"
+    "22"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "SSH listens on TCP 22. Telnet (23) is its insecure predecessor; FTP uses 21 for control.",
    "source": "IANA service name registry; CompTIA A+ 220-1101 objective 2.1",
    "sh": "ok",
@@ -420,12 +420,12 @@
    "id": "pt-002",
    "q": "Which protocol and port receive email at a mail server from other servers?",
    "choices": [
-    "SNMP on 161",
     "SMTP on 25",
     "POP3 on 110",
-    "IMAP on 143"
+    "IMAP on 143",
+    "SNMP on 161"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Server-to-server mail transfer uses SMTP on TCP 25 (submission from clients uses 587). POP3/IMAP are for reading mail.",
    "source": "RFC 5321; IANA registry",
    "sh": "ok",
@@ -435,12 +435,12 @@
    "id": "pt-003",
    "q": "Which port does DNS use for most queries, and which transport?",
    "choices": [
-    "TCP 443",
     "UDP 67",
     "UDP 53, with TCP 53 for zone transfers and large responses",
-    "TCP 53 only, for both standard queries and zone transfers alike"
+    "TCP 53 only, for both standard queries and zone transfers alike",
+    "TCP 443"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "DNS primarily uses UDP 53; TCP 53 handles zone transfers (AXFR) and oversized responses including DNSSEC.",
    "source": "RFC 1035; IANA registry",
    "sh": "ok",
@@ -450,12 +450,12 @@
    "id": "pt-004",
    "q": "A technician needs to manage switches over an encrypted command-line session. Which protocol/port?",
    "choices": [
-    "SSH 22",
-    "Telnet 23",
     "HTTP 80",
-    "SNMP 161"
+    "SNMP 161",
+    "SSH 22",
+    "Telnet 23"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "SSH (TCP 22) encrypts the session. Telnet and HTTP send credentials in clear text; SNMP is for monitoring, not shell access.",
    "source": "CompTIA A+ 220-1101 objective 2.1",
    "sh": "ok",
@@ -465,12 +465,12 @@
    "id": "pt-005",
    "q": "Which ports does DHCP use?",
    "choices": [
-    "UDP 67 (server) and UDP 68 (client)",
     "UDP 68 (server side) and UDP 67 (client side)",
     "TCP 67 and 68",
-    "UDP 53 and 54"
+    "UDP 53 and 54",
+    "UDP 67 (server) and UDP 68 (client)"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "DHCPv4 servers listen on UDP 67 and clients on UDP 68. DHCPv6 uses UDP 546/547.",
    "source": "RFC 2131; IANA registry",
    "sh": "ok",
@@ -480,12 +480,12 @@
    "id": "pt-006",
    "q": "Which port does RDP use?",
    "choices": [
+    "TCP 3389",
     "TCP 445",
     "TCP 1433",
-    "TCP 5900",
-    "TCP 3389"
+    "TCP 5900"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Remote Desktop Protocol listens on TCP/UDP 3389. VNC typically uses 5900; SMB uses 445; MS SQL uses 1433.",
    "source": "IANA registry; CompTIA A+ 220-1101 objective 2.1",
    "sh": "ok",
@@ -495,12 +495,12 @@
    "id": "pt-007",
    "q": "Which protocol syncs clocks across a network and on which port?",
    "choices": [
-    "SNTP, TCP 13",
     "LDAP, 389",
     "NTP, UDP 123",
-    "PTP, TCP 319 only"
+    "PTP, TCP 319 only",
+    "SNTP, TCP 13"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Network Time Protocol uses UDP 123. Accurate time matters for Kerberos, certificates and log correlation.",
    "source": "RFC 5905; IANA registry",
    "sh": "ok",
@@ -510,12 +510,12 @@
    "id": "pt-008",
    "q": "Which port does secure LDAP (LDAPS) use?",
    "choices": [
+    "3268",
     "88",
     "636",
-    "389",
-    "3268"
+    "389"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "LDAPS wraps LDAP in TLS on TCP 636. Port 389 is plain LDAP (or StartTLS), 88 is Kerberos, 3268 is the AD global catalog.",
    "source": "IANA registry",
    "sh": "ok",
@@ -540,12 +540,12 @@
    "id": "pt-010",
    "q": "Which port does SMB file sharing use on modern Windows networks?",
    "choices": [
+    "445",
     "139",
     "2049",
-    "548",
-    "445"
+    "548"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "SMB runs directly over TCP 445 (older NetBIOS session service used 139). AFP used 548, NFS commonly 2049.",
    "source": "IANA registry",
    "sh": "ok",
@@ -555,12 +555,12 @@
    "id": "pt-011",
    "q": "What does ICMP primarily provide?",
    "choices": [
-    "Time sync",
-    "Reliable delivery of small packets between hosts on the LAN, with retransmission on loss",
     "File transfer",
-    "Echo requests (ping) and error messages like destination unreachable"
+    "Echo requests (ping) and error messages like destination unreachable",
+    "Time sync",
+    "Reliable delivery of small packets between hosts on the LAN, with retransmission on loss"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "ICMP carries diagnostics: ping echo, traceroute time-exceeded messages and unreachable errors. It has no ports.",
    "source": "RFC 792",
    "sh": "ok",
@@ -570,12 +570,12 @@
    "id": "pt-013",
    "q": "Which protocol and port does a web browser use for an HTTPS API call?",
    "choices": [
-    "HTTPS, TCP 443",
-    "SMTPS, TCP 465",
     "FTPS, TCP 990",
-    "HTTP, TCP 80"
+    "HTTP, TCP 80",
+    "HTTPS, TCP 443",
+    "SMTPS, TCP 465"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "HTTPS (HTTP over TLS) uses TCP 443. 465 is mail submission over TLS; 990 is implicit FTPS control.",
    "source": "RFC 9110; IANA registry",
    "sh": "ok",
@@ -585,12 +585,12 @@
    "id": "pt-014",
    "q": "Which email protocol keeps messages on the server and syncs folders across devices, on which default port?",
    "choices": [
-    "POP3 on port 110 (995 over TLS)",
-    "IMAP4 on 143 (993 with TLS)",
     "POP3 on 110",
-    "LDAP on 389"
+    "LDAP on 389",
+    "POP3 on port 110 (995 over TLS)",
+    "IMAP4 on 143 (993 with TLS)"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "IMAP keeps mail on the server and syncs state across clients: TCP 143 plain/StartTLS, 993 over TLS. POP3 downloads to one device.",
    "source": "RFC 3501; IANA registry",
    "sh": "ok",
@@ -600,12 +600,12 @@
    "id": "pt-015",
    "q": "Which port does Kerberos authentication use?",
    "choices": [
+    "88",
     "464",
     "135",
-    "389",
-    "88"
+    "389"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Kerberos KDC listens on TCP/UDP 88. Port 464 handles password changes; 389 is LDAP; 135 is the RPC endpoint mapper.",
    "source": "RFC 4120; IANA registry",
    "sh": "ok",
@@ -645,12 +645,12 @@
    "id": "pt-018",
    "q": "Which well-known port does Microsoft SQL Server listen on by default?",
    "choices": [
+    "3306",
     "1521",
     "5432",
-    "1433",
-    "3306"
+    "1433"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "MS SQL uses TCP 1433. Oracle commonly 1521, MySQL/MariaDB 3306, PostgreSQL 5432.",
    "source": "IANA registry",
    "sh": "ok",
@@ -660,12 +660,12 @@
    "id": "pt-019",
    "q": "Which protocol gathers device metrics and can change device configuration, using UDP 161/162?",
    "choices": [
+    "SNMP",
     "NetFlow",
     "Syslog",
-    "LLDP",
-    "SNMP"
+    "LLDP"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "SNMP managers poll agents on UDP 161 and receive traps on 162. Syslog (514) only collects messages; NetFlow exports flow data; LLDP is link-layer discovery.",
    "source": "RFC 3411-3418; IANA registry",
    "sh": "ok",
@@ -675,12 +675,12 @@
    "id": "pt-020",
    "q": "What is the destination port range officially registered for dynamic/private (ephemeral) use?",
    "choices": [
+    "1024-49151",
     "49152-65535",
     "1024-49151 inclusive range",
-    "0-1023",
-    "1024-49151"
+    "0-1023"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "IANA splits ports into well-known (0-1023), registered (1024-49151) and dynamic/private (49152-65535) used for ephemeral source ports.",
    "source": "RFC 6335",
    "sh": "ok",
@@ -705,12 +705,12 @@
    "id": "pt-022",
    "q": "Which port is used by the BGP routing protocol?",
    "choices": [
-    "UDP 1812",
-    "TCP 179",
     "UDP 520",
-    "TCP 89"
+    "TCP 89",
+    "UDP 1812",
+    "TCP 179"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "BGP peers over TCP 179. RIP uses UDP 520; OSPF uses IP protocol 89; RADIUS auth uses UDP 1812.",
    "source": "RFC 4271; IANA registry",
    "sh": "ok",
@@ -720,12 +720,12 @@
    "id": "pt-023",
    "q": "A firewall must allow secure email submission from clients to the mail server. Which port?",
    "choices": [
-    "TCP 465 only",
     "TCP 587",
     "TCP 25",
-    "TCP 110"
+    "TCP 110",
+    "TCP 465 only"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "The message submission port is TCP 587 with StartTLS (and authentication). Port 25 is for server-to-server relay; 465 is the older implicit-TLS variant.",
    "source": "RFC 6409",
    "sh": "ok",
@@ -735,12 +735,12 @@
    "id": "pt-024",
    "q": "Which port does the TACACS+ AAA protocol use?",
    "choices": [
-    "UDP 1645",
     "TCP 88",
     "TCP 49",
-    "UDP 1812"
+    "UDP 1812",
+    "UDP 1645"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "TACACS+ uses TCP 49 and encrypts the full payload. RADIUS uses UDP 1812/1813 (legacy 1645/1646) and encrypts only the password.",
    "source": "RFC 8907; IANA registry",
    "sh": "ok",
@@ -750,12 +750,12 @@
    "id": "pt-025",
    "q": "Which protocol translates domain names to IP addresses?",
    "choices": [
-    "DHCP",
     "ARP",
     "NAT",
-    "DNS"
+    "DNS",
+    "DHCP"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "DNS resolves names to addresses. DHCP assigns configuration, NAT rewrites addresses in transit, ARP maps IP to MAC locally.",
    "source": "RFC 1034",
    "sh": "ok",
@@ -765,12 +765,12 @@
    "id": "pt-026",
    "q": "Which port does Syslog traditionally use?",
    "choices": [
-    "UDP 161",
-    "UDP 514",
     "TCP 601",
-    "TCP 515"
+    "TCP 515",
+    "UDP 161",
+    "UDP 514"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Classic syslog sends to UDP 514 (TCP 514 and TLS 6514 exist too). LPD printing used 515.",
    "source": "RFC 5424; IANA registry",
    "sh": "ok",
@@ -795,12 +795,12 @@
    "id": "pt-028",
    "q": "Which protocol automatically assigns IP address, mask, gateway and DNS to clients?",
    "choices": [
+    "DNS",
     "DHCP",
     "NTP",
-    "ICMP",
-    "DNS"
+    "ICMP"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "DHCP hands out leases with address, mask, gateway, DNS and more. Without it, clients self-assign APIPA link-local addresses.",
    "source": "RFC 2131",
    "sh": "ok",
@@ -810,12 +810,12 @@
    "id": "pt-029",
    "q": "Which port does the HTTPS-based DoH (DNS over HTTPS) service share with regular web traffic?",
    "choices": [
-    "443",
-    "53",
     "8443 only",
-    "853"
+    "853",
+    "443",
+    "53"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "DoH rides HTTPS on TCP 443, blending with web traffic. DNS over TLS (DoT) uses the dedicated TCP 853.",
    "source": "RFC 8484",
    "sh": "ok",
@@ -840,12 +840,12 @@
    "id": "pt-031",
    "q": "Which port does DNS primarily use for standard queries?",
    "choices": [
+    "53",
     "67",
     "110",
-    "80",
-    "53"
+    "80"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "DNS standard queries use UDP 53 for speed, falling back to TCP 53 for large responses and zone transfers. The distractors map to DHCP (67/68), HTTP (80) and POP3 (110), so knowing the pairings matters.",
    "source": "IANA service name registry; Network+ / Security+ SY0-701 objective 1.4",
    "sh": "ok",
@@ -855,12 +855,12 @@
    "id": "pt-032",
    "q": "A mail client uses IMAP over TLS. Which port does it connect to?",
    "choices": [
-    "995",
-    "587",
     "143",
-    "993"
+    "993",
+    "995",
+    "587"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "IMAPS is TCP 993. 995 is POP3S, 143 plaintext IMAP, 587 is SMTP submission.",
    "source": "IANA service name registry",
    "sh": "ok",
@@ -885,12 +885,12 @@
    "id": "pt-034",
    "q": "Which protocol and port securely transfers files using SSH as transport?",
    "choices": [
-    "FTPS over 990",
-    "SFTP over 22",
     "FTP over 21",
-    "TFTP over 69"
+    "TFTP over 69",
+    "FTPS over 990",
+    "SFTP over 22"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "SFTP rides inside SSH on port 22. TFTP (69) is insecure and FTP (21) is plaintext; FTPS is TLS-wrapped FTP, a different protocol.",
    "source": "IANA service name registry; RFC 4253/draft SFTP",
    "sh": "ok",
@@ -900,12 +900,12 @@
    "id": "pt-035",
    "q": "Which port does LDAPS (LDAP over TLS) use?",
    "choices": [
-    "3268",
-    "88",
     "636",
-    "389"
+    "389",
+    "3268",
+    "88"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "LDAPS is TCP 636. 389 is plaintext LDAP/StartTLS, 3268 global catalog, 88 Kerberos.",
    "source": "IANA service name registry",
    "sh": "ok",
@@ -930,12 +930,12 @@
    "id": "pt-037",
    "q": "Which port does HTTPS use and which protocol secures it?",
    "choices": [
-    "443 with TLS",
-    "443 with SSH",
     "80 with TLS",
-    "8080 with IPsec"
+    "8080 with IPsec",
+    "443 with TLS",
+    "443 with SSH"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "HTTPS is HTTP over TLS on TCP 443. 80 is plaintext HTTP; SSH and IPsec are not what secures web TLS sessions.",
    "source": "IANA service name registry; RFC 8446",
    "sh": "ok",
@@ -945,12 +945,12 @@
    "id": "pt-038",
    "q": "Kerberos authentication primarily uses which port?",
    "choices": [
-    "1812",
-    "88",
     "749",
-    "464"
+    "464",
+    "1812",
+    "88"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Kerberos KDC uses TCP/UDP 88. 464 is kpasswd, 749 kadmin, 1812 RADIUS.",
    "source": "IANA service name registry; RFC 4120",
    "sh": "ok",
@@ -975,12 +975,12 @@
    "id": "pt-041",
    "q": "Which port does LDAP use by default?",
    "choices": [
+    "1812",
     "389",
     "636",
-    "3268",
-    "1812"
+    "3268"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "LDAP uses TCP/UDP 389 by default; 636 is LDAPS (TLS) and 3268 is the global catalog.",
    "source": "IANA service name registry; RFC 4511",
    "dom": "d3"
@@ -989,12 +989,12 @@
    "id": "pt-042",
    "q": "Which port does the PostgreSQL database use by default?",
    "choices": [
-    "5432",
-    "3306",
     "1433",
-    "27017"
+    "27017",
+    "5432",
+    "3306"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "PostgreSQL defaults to TCP 5432; MySQL 3306, MSSQL 1433, MongoDB 27017.",
    "source": "IANA service name registry; PostgreSQL documentation",
    "dom": "d3"
@@ -1003,12 +1003,12 @@
    "id": "pt-043",
    "q": "Which port does the IPsec IKE (Internet Key Exchange) protocol use?",
    "choices": [
-    "500",
     "1701",
     "1194",
-    "5060"
+    "5060",
+    "500"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "IKE negotiates IPsec security associations on UDP 500; NAT-T adds UDP 4500. 1701 is L2TP, 1194 OpenVPN, 5060 SIP.",
    "source": "IANA service name registry; RFC 7296",
    "dom": "d3"
@@ -1031,12 +1031,12 @@
    "id": "pt-045",
    "q": "Which port does POP3 use with TLS encryption?",
    "choices": [
+    "587",
     "995",
     "993",
-    "110",
-    "587"
+    "110"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "POP3S uses TCP 995; plain POP3 is 110, IMAPS 993, submission 587.",
    "source": "IANA service name registry; RFC 8314",
    "dom": "d3"
@@ -1045,12 +1045,12 @@
    "id": "pt-046",
    "q": "Which port does the TFTP protocol use?",
    "choices": [
-    "69",
-    "21",
     "20",
-    "989"
+    "989",
+    "69",
+    "21"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "TFTP uses UDP 69; FTP uses TCP 21 (control) and 20 (data), and FTPS uses 989/990.",
    "source": "IANA service name registry; RFC 1350",
    "dom": "d3"
@@ -1059,12 +1059,12 @@
    "id": "pt-047",
    "q": "Which port does the VNC remote desktop service use by default?",
    "choices": [
-    "5900",
     "3389",
     "5800",
-    "23"
+    "23",
+    "5900"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "VNC listens on TCP 5900 (display :0); RDP is 3389 and Telnet 23.",
    "source": "IANA service name registry; RFC 6143",
    "dom": "d3"
@@ -1087,12 +1087,12 @@
    "id": "pt-049",
    "q": "Which port does the OpenVPN service use by default?",
    "choices": [
+    "4500",
     "1194",
     "1723",
-    "500",
-    "4500"
+    "500"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "OpenVPN defaults to UDP 1194; 1723 is PPTP, 500/4500 are IKE/NAT-T for IPsec.",
    "source": "IANA service name registry; OpenVPN documentation",
    "dom": "d3"
@@ -1101,12 +1101,12 @@
    "id": "pt-050",
    "q": "Which port does the PPTP VPN protocol use?",
    "choices": [
-    "1723",
-    "1701",
     "500",
-    "1194"
+    "1194",
+    "1723",
+    "1701"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "PPTP uses TCP 1723 for control plus GRE; L2TP is UDP 1701, IKE 500, OpenVPN 1194.",
    "source": "IANA service name registry; RFC 2637",
    "dom": "d3"
@@ -1115,12 +1115,12 @@
    "id": "pt-051",
    "q": "Kerberos authentication traffic uses which port by default?",
    "choices": [
-    "TCP/UDP 88, used by the Key Distribution Center for ticket issuance",
     "TCP 389, used for unencrypted directory lookups against an LDAP server",
     "UDP 123, used for network time synchronization between hosts",
-    "TCP 636, used for directory access wrapped in TLS encryption"
+    "TCP 636, used for directory access wrapped in TLS encryption",
+    "TCP/UDP 88, used by the Key Distribution Center for ticket issuance"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Kerberos listens on port 88 (both TCP and UDP). It issues tickets from the KDC and underpins domain authentication in Active Directory environments.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
    "sh": "ok",
@@ -1145,12 +1145,12 @@
    "id": "pt-054",
    "q": "SNMP managers receive unsolicited alert messages (traps) from devices on which port?",
    "choices": [
+    "TCP 23, the legacy port used by Telnet for remote sessions",
     "UDP 162, while the agents respond to polling on UDP 161",
     "UDP 161, while the agents send the traps from UDP 162",
-    "TCP 514, the standard port used for syslog message transport",
-    "TCP 23, the legacy port used by Telnet for remote sessions"
+    "TCP 514, the standard port used for syslog message transport"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "SNMP agents listen on UDP 161 for queries and send traps to the manager on UDP 162. SNMPv3 adds authentication and encryption and should be preferred.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
    "sh": "ok",
@@ -1160,12 +1160,12 @@
    "id": "pt-055",
    "q": "Which pair of ports does DHCP use for its client-server communication?",
    "choices": [
-    "UDP 67 on the server side and UDP 68 on the client side",
-    "TCP 67 on the server side and TCP 68 on the client side",
     "UDP 53 and UDP 5353, shared with the DNS resolution service",
-    "TCP 80 and TCP 443, reused from the web service stack"
+    "TCP 80 and TCP 443, reused from the web service stack",
+    "UDP 67 on the server side and UDP 68 on the client side",
+    "TCP 67 on the server side and TCP 68 on the client side"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "DHCP servers listen on UDP 67 and clients use UDP 68. Rogue DHCP servers are a common network attack, countered by DHCP snooping on switches.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
    "sh": "ok",
@@ -1175,12 +1175,12 @@
    "id": "pt-056",
    "q": "Which protocol and port combination provides secure file transfer using an SSH tunnel?",
    "choices": [
-    "SFTP over TCP 22, which runs the file transfer subsystem inside SSH",
     "TFTP over UDP 69, used mainly for lightweight device boot images",
     "FTPS over TCP 21, which adds TLS to the legacy FTP protocol",
-    "FTP over TCP 20 and 21, the classic cleartext file transfer protocol"
+    "FTP over TCP 20 and 21, the classic cleartext file transfer protocol",
+    "SFTP over TCP 22, which runs the file transfer subsystem inside SSH"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "SFTP rides inside SSH on port 22 with full encryption. It is unrelated to FTP; FTPS instead wraps FTP in TLS, and TFTP offers no security at all.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
    "sh": "ok",
@@ -1205,12 +1205,12 @@
    "id": "pt-058",
    "q": "IPsec's Internet Key Exchange (IKE) negotiation traffic uses...",
    "choices": [
+    "TCP 1723 for IKE, the control channel used by the PPTP protocol",
     "UDP 500 for IKE, with ESP and AH carried as IP protocols 50 and 51",
     "TCP 500 for IKE, with ESP and AH also running over TCP 500",
-    "UDP 1701 for IKE, the same port that is used by the L2TP tunnel protocol",
-    "TCP 1723 for IKE, the control channel used by the PPTP protocol"
+    "UDP 1701 for IKE, the same port that is used by the L2TP tunnel protocol"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "IKE/IKEv2 uses UDP 500 (and 4500 for NAT traversal); ESP and AH are IP protocol numbers 50 and 51, not ports, which matters when writing firewall rules.",
    "source": "CompTIA Security+ SY0-701 objectives - ports and protocols",
    "sh": "ok",
@@ -1220,12 +1220,12 @@
    "id": "pt-061",
    "q": "Which TCP port does the Remote Desktop Protocol use?",
    "choices": [
-    "3389",
-    "3390",
     "5900",
-    "5800"
+    "5800",
+    "3389",
+    "3390"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "RDP listens on TCP 3389 (UDP 3389 for the transport-optimized variant). It is a top brute-force and BlueKeep-style target, so internet-facing 3389 should be closed or placed behind a gateway or VPN.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1234,12 +1234,12 @@
    "id": "pt-062",
    "q": "Which UDP port does the DHCP server listen on for client requests?",
    "choices": [
-    "67",
     "68",
     "69",
-    "546"
+    "546",
+    "67"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "The DHCP server listens on UDP 67; the client side uses UDP 68.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1262,12 +1262,12 @@
    "id": "pt-064",
    "q": "Which port does IMAP4 over TLS use?",
    "choices": [
+    "587",
     "993",
     "995",
-    "143",
-    "587"
+    "143"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "IMAP4 over TLS (IMAPS) listens on TCP 993, the encrypted counterpart of cleartext 143. IMAP keeps mail on the server and syncs folders, unlike POP3's download-and-delete model.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1276,12 +1276,12 @@
    "id": "pt-065",
    "q": "Which UDP port does the NetBIOS name service use?",
    "choices": [
-    "137",
-    "138",
     "139",
-    "135"
+    "135",
+    "137",
+    "138"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "NetBIOS name resolution runs on UDP 137; datagrams use 138 and sessions use TCP 139.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1290,12 +1290,12 @@
    "id": "pt-066",
    "q": "Which TCP port does the Server Message Block protocol use directly in modern Windows networks?",
    "choices": [
-    "445",
     "139",
     "137",
-    "389"
+    "389",
+    "445"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Modern SMB (2.x/3.x) runs directly over TCP 445, no NetBIOS needed; 445's exposure drove worms like WannaCry. Legacy NetBIOS used 137-139 and should stay disabled and blocked at boundaries.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1318,12 +1318,12 @@
    "id": "pt-068",
    "q": "Which UDP port carries SNMP trap notifications sent by agents?",
    "choices": [
+    "199",
     "162",
     "161",
-    "163",
-    "199"
+    "163"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "SNMP agents send unsolicited trap alerts to the manager's UDP 162 listener, while polls go to the agent's UDP 161. SNMPv3 adds authentication and encryption, so prefer it over v1/v2c community strings.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1332,12 +1332,12 @@
    "id": "pt-069",
    "q": "Which TCP port does the LDAP directory protocol use for unencrypted or StartTLS connections?",
    "choices": [
-    "389",
-    "636",
     "3268",
-    "88"
+    "88",
+    "389",
+    "636"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "LDAP listens on 389 (TCP and UDP) and can upgrade with STARTTLS; LDAPS uses 636 with implicit TLS. Prefer 636 or STARTTLS so directory credentials never cross the network in cleartext.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1346,12 +1346,12 @@
    "id": "pt-070",
    "q": "Which TCP port does LDAPS (LDAP over TLS) use?",
    "choices": [
-    "636",
     "389",
     "3269",
-    "464"
+    "464",
+    "636"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "LDAPS listens on TCP 636; the Global Catalog over TLS uses 3269.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1374,12 +1374,12 @@
    "id": "pt-074",
    "q": "Which TCP port does the MySQL database server use by default?",
    "choices": [
+    "1521",
     "3306",
     "1433",
-    "5432",
-    "1521"
+    "5432"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "MySQL and MariaDB listen on TCP 3306 by default. Exposing it to the network invites brute force and exploit attempts, so bind it to localhost or restrict it to application hosts.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1388,12 +1388,12 @@
    "id": "pt-075",
    "q": "Which TCP port does the PostgreSQL database server use by default?",
    "choices": [
-    "5432",
-    "3306",
     "1433",
-    "27017"
+    "27017",
+    "5432",
+    "3306"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "PostgreSQL listens on TCP 5432 by default. Like any database port it should be reachable only from application servers, with pg_hba.conf limiting which hosts and users may connect.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1402,12 +1402,12 @@
    "id": "pt-076",
    "q": "Which TCP port does the Rsync file synchronization service use?",
    "choices": [
-    "873",
     "874",
     "2049",
-    "111"
+    "111",
+    "873"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Rsync's native daemon protocol listens on TCP 873; run over SSH instead for encryption. An open anonymous rsync module is a classic data-leak finding on internet scans.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1430,12 +1430,12 @@
    "id": "pt-078",
    "q": "Which TCP port does the VNC remote framebuffer protocol use for its first display?",
    "choices": [
+    "6000",
     "5900",
     "5800",
-    "3389",
-    "6000"
+    "3389"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "VNC display :0 listens on TCP 5900; the browser-based variant uses 5800.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1444,12 +1444,12 @@
    "id": "pt-079",
    "q": "Which TCP port does the Apple Filing Protocol use?",
    "choices": [
-    "548",
-    "139",
     "445",
-    "631"
+    "631",
+    "548",
+    "139"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Apple Filing Protocol listens on TCP 548 for legacy macOS file sharing. Modern macOS defaults to SMB, so AFP should be disabled unless old clients still need it.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1458,12 +1458,12 @@
    "id": "pt-080",
    "q": "Which TCP port does the Internet Printing Protocol use?",
    "choices": [
-    "631",
     "515",
     "9100",
-    "548"
+    "548",
+    "631"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "IPP listens on TCP 631; the legacy LPD line-printer protocol uses 515.",
    "source": "Professor Messer Network+",
    "dom": "d3"
@@ -1472,12 +1472,12 @@
    "id": "pt-081",
    "q": "Which TCP port does FTP use for its control connection?",
    "choices": [
-    "20",
     "21",
     "22",
-    "23"
+    "23",
+    "20"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "FTP's control channel listens on TCP 21; data transfers use a separate channel (port 20 in active mode). SSH-based alternatives SFTP/SCP ride port 22.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (FTP 20-21)",
    "sh": "ok",
@@ -1487,12 +1487,12 @@
    "id": "pt-082",
    "q": "In active-mode FTP, which port does the server use to open the data connection back to the client?",
    "choices": [
+    "TCP 989",
     "TCP 20",
     "TCP 21",
-    "UDP 21",
-    "TCP 989"
+    "UDP 21"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Active-mode FTP data originates from the server's TCP 20 to a client-chosen port, which is why active FTP struggles through NAT and firewalls; passive mode keeps both flows client-initiated.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (FTP data 20)",
    "sh": "ok",
@@ -1517,12 +1517,12 @@
    "id": "pt-084",
    "q": "Which port does POP3 use WITHOUT encryption?",
    "choices": [
+    "143",
     "995",
     "993",
-    "110",
-    "143"
+    "110"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "POP3 listens on TCP 110 in cleartext and 995 with TLS. IMAP's pair is 143/993. POP3 downloads and typically removes mail from the server.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (POP3 110/995)",
    "sh": "ok",
@@ -1547,12 +1547,12 @@
    "id": "pt-086",
    "q": "Some legacy clients submit email over implicit TLS on which port (distinct from submission's 587)?",
    "choices": [
+    "467",
     "465",
     "25",
-    "2525",
-    "467"
+    "2525"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "TCP 465 is the legacy implicit-TLS SMTP submission port, revived by RFC 8314; 587 with STARTTLS is the modern standard submission port, and 25 is server-to-server relay.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (SMTPS 465)",
    "sh": "ok",
@@ -1577,12 +1577,12 @@
    "id": "pt-088",
    "q": "When IPsec traffic must pass through NAT, IKE encapsulates ESP into UDP on which port (NAT-T)?",
    "choices": [
-    "500",
-    "4500",
     "1701",
-    "1194"
+    "1194",
+    "500",
+    "4500"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "NAT traversal moves IKE and ESP into UDP 4500 because NAT devices cannot track protocol-50 ESP flows. UDP 500 is plain IKE without NAT-T.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (IPsec NAT-T 4500)",
    "sh": "ok",
@@ -1592,12 +1592,12 @@
    "id": "pt-089",
    "q": "IPsec's Encapsulating Security Payload is identified in the IP header by which protocol number (not a port)?",
    "choices": [
-    "47",
     "50",
     "51",
-    "89"
+    "89",
+    "47"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "ESP is IP protocol 50; AH is 51, GRE is 47 and OSPF is 89. These are protocol numbers, so stateless 'port-only' filters need explicit rules for them.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (ESP protocol 50)",
    "sh": "ok",
@@ -1622,12 +1622,12 @@
    "id": "pt-091",
    "q": "Which UDP port does a default WireGuard VPN endpoint listen on?",
    "choices": [
+    "51825",
     "1194",
     "51820",
-    "4500",
-    "51825"
+    "4500"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "WireGuard defaults to UDP 51820 with modern cryptography (ChaCha20, Curve25519). OpenVPN traditionally uses 1194, and 4500 is IPsec NAT-T.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (WireGuard 51820)",
    "sh": "ok",
@@ -1637,12 +1637,12 @@
    "id": "pt-092",
    "q": "Which UDP port does the RIP routing protocol use?",
    "choices": [
-    "179",
-    "520",
     "1985",
-    "89"
+    "89",
+    "179",
+    "520"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "RIP (v1/v2) exchanges routes over UDP 520. BGP uses TCP 179, HSRP uses UDP 1985, and OSPF rides directly on IP protocol 89 with no port.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (RIP 520)",
    "sh": "ok",
@@ -1667,12 +1667,12 @@
    "id": "pt-094",
    "q": "Which TCP port does the Oracle database listener use by default?",
    "choices": [
-    "1433",
-    "3306",
     "5432",
-    "1521"
+    "1521",
+    "1433",
+    "3306"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Oracle's TNS listener defaults to TCP 1521. 1433 is Microsoft SQL Server, 3306 is MySQL/MariaDB and 5432 is PostgreSQL.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (Oracle 1521)",
    "sh": "ok",
@@ -1682,12 +1682,12 @@
    "id": "pt-096",
    "q": "Windows Remote Management (WinRM) over plain HTTP listens on which TCP port?",
    "choices": [
-    "5985",
-    "5986",
     "3389",
-    "5900"
+    "5900",
+    "5985",
+    "5986"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "WinRM uses TCP 5985 for HTTP and 5986 for HTTPS. PowerShell remoting runs over WinRM, so these ports deserve the same hardening and monitoring as RDP's 3389.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (WinRM 5985/5986)",
    "sh": "ok",
@@ -1697,12 +1697,12 @@
    "id": "pt-097",
    "q": "WinRM over HTTPS uses which TCP port?",
    "choices": [
+    "8443",
     "443",
     "5985",
-    "5986",
-    "8443"
+    "5986"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "WinRM's TLS listener is TCP 5986, preferred over 5985 for anything beyond a lab. 443 and 8443 are generic HTTPS alternates, not the WinRM default.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (WinRM 5985/5986)",
    "sh": "ok",
@@ -1712,12 +1712,12 @@
    "id": "pt-098",
    "q": "Which UDP port does the SQL Server Browser service use to help clients find named instances?",
    "choices": [
-    "1433",
     "1434",
     "1521",
-    "3355"
+    "3355",
+    "1433"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "The SQL Browser answers on UDP 1434 with the dynamic port of each named instance; attackers use it for discovery, which is why it featured in the SQL Slammer worm.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (SQL Browser 1434)",
    "sh": "ok",
@@ -1727,12 +1727,12 @@
    "id": "pt-099",
    "q": "Which TCP port carried the legacy NetBIOS session service used by older Windows file sharing?",
    "choices": [
-    "137",
     "138",
     "139",
-    "445"
+    "445",
+    "137"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "NetBIOS sessions ran on TCP 139 (with 137/138 for name and datagram services over UDP). Modern SMB talks directly on TCP 445, and the NetBIOS ports should stay closed.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (NetBIOS 137-139)",
    "sh": "ok",
@@ -1742,12 +1742,12 @@
    "id": "pt-100",
    "q": "Which UDP port does mDNS (Bonjour / zero-configuration name resolution) use?",
    "choices": [
-    "5353",
-    "5355",
     "5358",
-    "1900"
+    "1900",
+    "5353",
+    "5355"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Multicast DNS uses UDP 5353 for link-local name resolution without a DNS server. Windows' similar LLMNR uses 5355; both are spoofable and often disabled in hardened networks.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (mDNS 5353)",
    "sh": "ok",
@@ -1757,12 +1757,12 @@
    "id": "pt-102",
    "q": "DNS zone transfers between servers use which transport and port?",
    "choices": [
-    "UDP 53",
-    "TCP 53",
     "TCP 853",
-    "UDP 5353"
+    "UDP 5353",
+    "UDP 53",
+    "TCP 53"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Standard queries use UDP 53, but zone transfers (AXFR) run over TCP 53 because they are large and must be reliable. Restrict AXFR to authorized secondaries.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (DNS TCP 53)",
    "sh": "ok",
@@ -1772,12 +1772,12 @@
    "id": "pt-103",
    "q": "In DHCPv6, the server listens for client messages on which UDP port?",
    "choices": [
+    "547",
     "67",
     "68",
-    "546",
-    "547"
+    "546"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "DHCPv6 flips the IPv4 pairing: servers listen on UDP 547 and clients on 546. IPv4 DHCP uses 67 (server) and 68 (client).",
    "source": "CompTIA Security+ SY0-701 / A+ port list (DHCPv6 546/547)",
    "sh": "ok",
@@ -1787,12 +1787,12 @@
    "id": "pt-104",
    "q": "Which TCP port serves the Active Directory global catalog over SSL?",
    "choices": [
-    "636",
     "3268",
     "3269",
-    "389"
+    "389",
+    "636"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "The global catalog listens on 3268 (cleartext) and 3269 (SSL/TLS), complementing LDAP's 389 and LDAPS's 636 for full directory queries.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (global catalog 3268/3269)",
    "sh": "ok",
@@ -1802,12 +1802,12 @@
    "id": "pt-105",
    "q": "Kerberos password-change requests (kpasswd) use which port?",
    "choices": [
+    "750",
     "88",
     "464",
-    "749",
-    "750"
+    "749"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "The kpasswd service runs on TCP/UDP 464 while authentication (AS/TGS exchanges) uses 88. Both belong to a Kerberos realm's exposed surface on domain controllers.",
    "source": "CompTIA Security+ SY0-701 / A+ port list (Kerberos 88, kpasswd 464)",
    "sh": "ok",
@@ -1817,12 +1817,12 @@
    "id": "pt-106",
    "q": "In passive-mode FTP, which ports does the server use for data connections?",
    "choices": [
-    "Port 20 only",
-    "Ephemeral high ports the client connects to",
     "Port 21 only",
-    "UDP 53"
+    "UDP 53",
+    "Port 20 only",
+    "Ephemeral high ports the client connects to"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Passive FTP has the server open a random high port and wait for the client's data connection, unlike active mode's port 20 callback.",
    "source": "IANA service name registry; RFC 959",
    "sh": "ok",
@@ -1832,12 +1832,12 @@
    "id": "pt-107",
    "q": "Which TCP port does SIP use when secured with TLS?",
    "choices": [
-    "5060",
     "5061",
     "5070",
-    "1720"
+    "1720",
+    "5060"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "SIP over TLS (SIPS) listens on TCP 5061; 5060 is cleartext signaling.",
    "source": "IANA service name registry; RFC 3261",
    "sh": "ok",
@@ -1847,12 +1847,12 @@
    "id": "pt-108",
    "q": "Which port does the H.323 video-conferencing protocol use for call setup?",
    "choices": [
+    "1433",
     "1720",
     "5060",
-    "3389",
-    "1433"
+    "3389"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "H.323 call signaling uses TCP 1720.",
    "source": "IANA service name registry",
    "sh": "ok",
@@ -1862,12 +1862,12 @@
    "id": "pt-109",
    "q": "Which TCP port does iSCSI storage traffic use by default?",
    "choices": [
+    "548",
     "2049",
     "3260",
-    "873",
-    "548"
+    "873"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "iSCSI target portals listen on TCP 3260.",
    "source": "IANA service name registry",
    "sh": "ok",
@@ -1877,12 +1877,12 @@
    "id": "pt-110",
    "q": "Which port does NFS (Network File System) use in modern implementations?",
    "choices": [
-    "111 only",
-    "2049",
     "445",
-    "3260"
+    "3260",
+    "111 only",
+    "2049"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "NFSv4 runs over TCP 2049; earlier versions also used portmapper 111.",
    "source": "IANA service name registry",
    "sh": "ok",
@@ -1892,12 +1892,12 @@
    "id": "pt-111",
    "q": "Which TCP port does a SOCKS proxy typically listen on?",
    "choices": [
-    "3128",
-    "8080",
     "1080",
-    "8888"
+    "8888",
+    "3128",
+    "8080"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "SOCKS proxies conventionally use TCP 1080.",
    "source": "IANA service name registry",
    "sh": "ok",
@@ -1907,12 +1907,12 @@
    "id": "pt-112",
    "q": "Which port is the de-facto default for Squid and many HTTP proxy servers?",
    "choices": [
+    "9090",
     "3128",
     "443",
-    "8443",
-    "9090"
+    "8443"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "HTTP caching proxies commonly listen on TCP 3128 (Squid) or 8080.",
    "source": "IANA service name registry",
    "sh": "ok",
@@ -1922,12 +1922,12 @@
    "id": "pt-114",
    "q": "Which TCP port does the Redis in-memory data store use by default?",
    "choices": [
-    "6379",
-    "11211",
     "27017",
-    "5432"
+    "5432",
+    "6379",
+    "11211"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Redis listens on TCP 6379 and ships without authentication by default in older versions.",
    "source": "IANA service name registry",
    "sh": "ok",
@@ -1937,12 +1937,12 @@
    "id": "pt-115",
    "q": "Which TCP port does MongoDB use by default?",
    "choices": [
-    "27017",
     "9200",
     "1521",
-    "3306"
+    "3306",
+    "27017"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "MongoDB listens on TCP 27017; unsecured exposed instances are a common breach source.",
    "source": "IANA service name registry",
    "sh": "ok",
@@ -1967,12 +1967,12 @@
    "id": "pt-118",
    "q": "Which TCP port does the Kubernetes API server use for secure HTTPS access?",
    "choices": [
+    "9090",
     "6443",
     "2379",
-    "8080",
-    "9090"
+    "8080"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "The Kubernetes API server listens on TCP 6443 for authenticated HTTPS requests.",
    "source": "Kubernetes documentation",
    "sh": "ok",
@@ -1982,12 +1982,12 @@
    "id": "pt-119",
    "q": "Which TCP port does the etcd key-value store (Kubernetes backing store) use for client traffic?",
    "choices": [
-    "2379",
-    "6443",
     "8200",
-    "9090"
+    "9090",
+    "2379",
+    "6443"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "etcd serves client requests on TCP 2379 (2380 is peer traffic).",
    "source": "etcd documentation; IANA registry",
    "sh": "ok",
@@ -1997,12 +1997,12 @@
    "id": "pt-122",
    "q": "Which UDP port does the Modbus industrial protocol use for its TCP variant's well-known counterpart... which TCP port does Modbus/TCP use?",
    "choices": [
-    "502",
     "47808",
     "20000",
-    "102"
+    "102",
+    "502"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Modbus/TCP listens on TCP 502 and has no built-in authentication.",
    "source": "IANA service name registry; CISA ICS guidance",
    "sh": "ok",
@@ -2027,12 +2027,12 @@
    "id": "pt-124",
    "q": "Which TCP port does the DNP3 SCADA protocol use?",
    "choices": [
+    "102",
     "20000",
     "502",
-    "47808",
-    "102"
+    "47808"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "DNP3 uses TCP/UDP 20000 in electric-utility SCADA networks.",
    "source": "IANA service name registry",
    "sh": "ok",
@@ -2042,12 +2042,12 @@
    "id": "pt-125",
    "q": "Which TCP port does Siemens S7 industrial protocol use?",
    "choices": [
-    "102",
-    "502",
     "20000",
-    "47808"
+    "47808",
+    "102",
+    "502"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "S7comm uses TCP 102 (ISO-TSAP); the Stuxnet incident targeted S7 systems.",
    "source": "IANA service name registry",
    "sh": "ok",
@@ -2057,12 +2057,12 @@
    "id": "pt-126",
    "q": "Which IP protocol number identifies Authentication Header (AH), the IPsec protocol providing integrity without encryption?",
    "choices": [
-    "50",
-    "51",
     "47",
-    "89"
+    "89",
+    "50",
+    "51"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "AH is IP protocol 51; ESP is 50 and encrypts.",
    "source": "IANA protocol numbers registry; RFC 4302",
    "sh": "ok",
@@ -2087,12 +2087,12 @@
    "id": "pt-128",
    "q": "Which IP protocol number does OSPF use directly (it does not run over TCP or UDP)?",
    "choices": [
+    "47",
     "89",
     "88",
-    "112",
-    "47"
+    "112"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "OSPF runs directly over IP as protocol 89.",
    "source": "IANA protocol numbers registry; RFC 2328",
    "sh": "ok",
@@ -2102,12 +2102,12 @@
    "id": "pt-129",
    "q": "Which IP protocol number does VRRP (Virtual Router Redundancy Protocol) use?",
    "choices": [
-    "112",
-    "89",
     "47",
-    "50"
+    "50",
+    "112",
+    "89"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "VRRP is IP protocol 112, used for first-hop gateway redundancy.",
    "source": "IANA protocol numbers registry; RFC 5798",
    "sh": "ok",
@@ -2117,12 +2117,12 @@
    "id": "pt-130",
    "q": "Which UDP/TCP port does DNS over TLS (DoT) use?",
    "choices": [
-    "853",
     "443",
     "53",
-    "8853"
+    "8853",
+    "853"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "DoT encrypts DNS inside TLS on port 853; DoH instead shares 443 with HTTPS.",
    "source": "IANA service name registry; RFC 7858",
    "sh": "ok",
@@ -2132,12 +2132,12 @@
    "id": "pb-001",
    "q": "Scenario: an e-commerce site must stay up during a regional cloud outage. You can change one architectural element today. Which change best improves availability?",
    "choices": [
-    "Enable verbose logging",
     "Deploy the app across multiple availability zones behind a load balancer with health checks",
     "Deploy a single very large instance in the biggest region with a generous headroom margin for growth",
-    "Add more local SSD to the web server"
+    "Add more local SSD to the web server",
+    "Enable verbose logging"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Multi-AZ deployment behind health-checked load balancing removes the single point of failure. Bigger single servers and logs do not survive a zone loss.",
    "source": "CompTIA Security+ SY0-701 objective 3.4 (resilience design)",
    "sh": "ok",
@@ -2147,12 +2147,12 @@
    "id": "pb-010",
    "q": "Scenario: your company onboards 50 remote workers. Management wants access to internal apps without a flat VPN into the whole LAN. Which architecture fits?",
    "choices": [
+    "Site-to-site VPN to every home",
     "ZTNA: per-app, identity- and device-aware brokered access",
     "Open RDP to the internet with MFA",
-    "Split-tunnel VPN for everyone with longer session timeouts",
-    "Site-to-site VPN to every home"
+    "Split-tunnel VPN for everyone with longer session timeouts"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Zero trust network access brokers access to specific applications based on identity and device posture instead of granting network-wide reach.",
    "source": "CompTIA Security+ SY0-701 objective 3.2 (ZTNA)",
    "sh": "ok",
@@ -2162,12 +2162,12 @@
    "id": "pb-013",
    "q": "Scenario: your CA must issue a certificate for a service that answers on many hostnames under one domain (api.example.com, cdn.example.com). Which certificate type is most cost-effective?",
    "choices": [
-    "A wildcard certificate for *.example.com",
-    "An EV certificate per host",
     "An extended validation certificate for every subdomain individually",
-    "A self-signed cert per host"
+    "A self-signed cert per host",
+    "A wildcard certificate for *.example.com",
+    "An EV certificate per host"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "A wildcard covers all first-level subdomains with one certificate. Note it does not cover the bare domain or second-level names, and a stolen wildcard key has wide impact.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (certificate types)",
    "sh": "ok",
@@ -2177,12 +2177,12 @@
    "id": "pb-014",
    "q": "Scenario: a database holds EU customer data. Legal says it must not leave the EU region. Which concept applies?",
    "choices": [
-    "Data sovereignty/residency",
     "Tokenization",
     "Data loss prevention tooling",
-    "Data masking"
+    "Data masking",
+    "Data sovereignty/residency"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Data residency/sovereignty requirements dictate where data may be stored and processed; pin the region and restrict replication.",
    "source": "CompTIA Security+ SY0-701 objective 5.5 (data sovereignty)",
    "sh": "ok",
@@ -2192,12 +2192,12 @@
    "id": "pb-024",
    "q": "Scenario: two data centers must fail over within 5 minutes with at most 1 minute of data loss for the payment DB. Which design meets it?",
    "choices": [
+    "Synchronous or near-sync replication with automated failover and tested runbooks",
     "Nightly backups shipped to the second site with a documented same-day restore procedure",
     "Cold standby server",
-    "Weekly tape shipped by courier",
-    "Synchronous or near-sync replication with automated failover and tested runbooks"
+    "Weekly tape shipped by courier"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "RTO 5 min / RPO 1 min requires continuous replication and automatic failover, rehearsed regularly. Backups and cold standbys cannot meet the window.",
    "source": "CompTIA Security+ SY0-701 objective 3.4 (RTO/RPO design)",
    "sh": "ok",
@@ -2207,12 +2207,12 @@
    "id": "pb-026",
    "q": "Scenario: staff must reach internal apps from home. Policy forbids exposing the apps publicly. Which solution best fits?",
    "choices": [
-    "Port-forward RDP on the edge firewall to each worker's registered home IP address",
     "A public proxy with a secret URL",
     "A VPN concentrator with MFA so remote users tunnel into the internal network",
-    "Port-forwarding each app on the firewall"
+    "Port-forwarding each app on the firewall",
+    "Port-forward RDP on the edge firewall to each worker's registered home IP address"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "A VPN with MFA gives authenticated, encrypted remote access without public exposure. Port forwards and obscurity expose services directly.",
    "source": "CompTIA Security+ SY0-701 objective 3.2 (secure remote access)",
    "sh": "ok",
@@ -2222,12 +2222,12 @@
    "id": "pb-031",
    "q": "Scenario: two sites must fail over automatically with at most seconds of data loss for the database. Which design fits best?",
    "choices": [
+    "Weekly tape backups couriered to the standby site in a fireproof case",
     "A cold site with documentation",
     "Synchronous replication to a standby site with automated promotion",
-    "Weekly rsync of database files",
-    "Weekly tape backups couriered to the standby site in a fireproof case"
+    "Weekly rsync of database files"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Synchronous replication keeps the standby current (near-zero RPO) and automated promotion gives fast failover. Tapes and weekly copies lose hours to days of data.",
    "source": "CompTIA Security+ SY0-701 objective 4.3 (resilience)",
    "sh": "ok",
@@ -2252,12 +2252,12 @@
    "id": "pb-041",
    "q": "Scenario: a file server must keep serving shares if one disk fails, and rebuild automatically when a hot spare is present. Which configuration achieves this?",
    "choices": [
-    "RAID 0 with no spare",
     "RAID 5 or RAID 6 with a configured hot spare",
     "A single large disk",
-    "Two disks in RAID 0"
+    "Two disks in RAID 0",
+    "RAID 0 with no spare"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Redundant RAID levels tolerate disk failure; a hot spare automatically replaces the failed member and rebuild starts without intervention.",
    "source": "CompTIA SY0-701 objective 4.2",
    "dom": "d3"
@@ -2280,12 +2280,12 @@
    "id": "pb-046",
    "q": "Scenario: two offices must share files over the internet as if on one LAN, with all traffic encrypted. Which solution fits BEST?",
    "choices": [
+    "A shared SFTP account on a public cloud VM instance in one office",
     "Open FTP",
     "A site-to-site IPsec VPN between the offices' gateways",
-    "Public SMB shares",
-    "A shared SFTP account on a public cloud VM instance in one office"
+    "Public SMB shares"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Site-to-site IPsec tunnels encrypt all traffic between gateways transparently, joining the sites securely over untrusted networks.",
    "source": "CompTIA SY0-701 objective 3.2; RFC 4301",
    "dom": "d3"
@@ -2294,12 +2294,12 @@
    "id": "pb-057",
    "q": "A company wants servers in different security zones to share one physical switch. The correct technology is...",
    "choices": [
-    "VLANs with ACLs between them, logically segmenting the zones on shared hardware",
     "A single flat subnet, which keeps routing simple and avoids configuration errors",
     "Port mirroring, which copies all traffic to a monitoring port for review",
-    "MAC filtering, which permanently binds each switch port to one address"
+    "MAC filtering, which permanently binds each switch port to one address",
+    "VLANs with ACLs between them, logically segmenting the zones on shared hardware"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "VLANs segment broadcast domains on shared switches; inter-VLAN traffic passes through a firewall or layer-3 ACLs so zones stay isolated by policy.",
    "source": "CompTIA Security+ SY0-701 - network segmentation scenarios",
    "sh": "ok",
@@ -2323,12 +2323,12 @@
    "id": "pb-063",
    "q": "A company wants wireless authentication where every user has unique credentials tied to Active Directory. Which combination should be configured?",
    "choices": [
+    "Open network with a captive portal login page",
     "WPA2-Enterprise with 802.1X and RADIUS",
     "WPA2-Personal with a complex shared passphrase",
-    "WPA3-Personal with simultaneous authentication of equals",
-    "Open network with a captive portal login page"
+    "WPA3-Personal with simultaneous authentication of equals"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "WPA2-Enterprise with 802.1X/RADIUS authenticates each user individually against the directory.",
    "source": "CompTIA PBQ-style practice",
    "dom": "d3"
@@ -2337,12 +2337,12 @@
    "id": "pb-070",
    "q": "An organization wants employees to reach internal web apps from home without a full VPN client. Which technology fits BEST?",
    "choices": [
-    "A TLS reverse proxy or application gateway publishing only the approved internal applications",
-    "An always-on site-to-site IPsec tunnel from every employee's home router to the data center",
     "Direct RDP exposure of an internal jump box to the internet protected by a strong password policy",
-    "A split-tunnel VPN client configured so that only web traffic bypasses the encrypted tunnel path"
+    "A split-tunnel VPN client configured so that only web traffic bypasses the encrypted tunnel path",
+    "A TLS reverse proxy or application gateway publishing only the approved internal applications",
+    "An always-on site-to-site IPsec tunnel from every employee's home router to the data center"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "A reverse proxy/app gateway publishes specific internal apps over TLS without giving network-level VPN access.",
    "source": "CompTIA PBQ-style practice",
    "dom": "d3"
@@ -2351,12 +2351,12 @@
    "id": "pb-089",
    "q": "Scenario: a power plant's control network must never exchange traffic with the business LAN, yet engineers want email on the plant floor. What architecture is appropriate?",
    "choices": [
-    "A single firewall rule denying most traffic",
-    "An air-gapped control network with no path to the LAN",
     "One VLAN for IT and one for OT on the same switch",
-    "A jump server reachable from both networks"
+    "A jump server reachable from both networks",
+    "A single firewall rule denying most traffic",
+    "An air-gapped control network with no path to the LAN"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "An air gap physically separates the ICS network, removing the attack path entirely. VLANs and single firewalls still share infrastructure and have failed to segmentation errors; a jump host creates the bridge you are trying to avoid.",
    "source": "CompTIA Security+ SY0-701 objective 3.1 (physical isolation, air gap, ICS/SCADA)",
    "sh": "ok",
@@ -2366,12 +2366,12 @@
    "id": "pb-093",
    "q": "Scenario: a bank wants cloud storage encryption where the provider's staff cannot decrypt data even under subpoena, and keys rotate on the bank's schedule. Which model fits?",
    "choices": [
+    "Customer-managed keys (BYOK/HYOK) in an external key manager",
     "Provider-managed encryption keys (default)",
     "TLS 1.3 in transit only",
-    "Client-side hashing of all files",
-    "Customer-managed keys (BYOK/HYOK) in an external key manager"
+    "Client-side hashing of all files"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "With customer-managed or customer-held keys the provider never controls key material, so it cannot decrypt on its own; rotation and revocation stay with the customer. Provider-managed keys fail the subpoena requirement.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (key management)",
    "sh": "ok",
@@ -2381,12 +2381,12 @@
    "id": "df-105",
    "q": "Which backup property matters most for ransomware recovery?",
    "choices": [
-    "A single daily copy",
     "Backups on the same live volume in every single case without any exception or tuning",
     "Tested, offline or immutable copies",
-    "Backups only of user documents"
+    "Backups only of user documents",
+    "A single daily copy"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Ransomware encrypts reachable backups too; offline or immutable copies that are restore-tested survive.",
    "source": "CISA guidance (cisa.gov): ransomware guidance",
    "sh": "ok",
@@ -2396,12 +2396,12 @@
    "id": "df-108",
    "q": "Network segmentation primarily helps defenders by",
    "choices": [
+    "speeding up browsing",
     "reducing cabling costs",
     "limiting how far an intruder can move between systems",
-    "removing the need for patching in every single case without any exception or tuning",
-    "speeding up browsing"
+    "removing the need for patching in every single case without any exception or tuning"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Segments with filtered traffic contain a compromise instead of letting it spread flatly.",
    "source": "NIST Cybersecurity Framework 2.0 (nist.gov): Protect function",
    "sh": "ok",
@@ -2426,12 +2426,12 @@
    "id": "rm-125",
    "q": "A system ran 8760 hours in a year and failed 2 time(s). What is its MTBF in hours?",
    "choices": [
+    "4380 hours",
     "17520 hours",
     "2190 hours",
-    "4382 hours",
-    "4380 hours"
+    "4382 hours"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "MTBF = operating time / number of failures = 8760 / 2 = 4380 hours.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
    "sh": "ok",
@@ -2456,12 +2456,12 @@
    "id": "rm-127",
    "q": "A system ran 8760 hours in a year and failed 8 time(s). What is its MTBF in hours?",
    "choices": [
+    "547.5 hours",
     "70080 hours",
     "1095 hours",
-    "1103 hours",
-    "547.5 hours"
+    "1103 hours"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "MTBF = operating time / number of failures = 8760 / 8 = 1095 hours.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
    "sh": "ok",
@@ -2471,12 +2471,12 @@
    "id": "rm-128",
    "q": "A server has an MTBF of 900 hours and an MTTR of 100 hours. What is its availability, rounded to a whole percent?",
    "choices": [
+    "85%",
     "80%",
     "10%",
-    "90%",
-    "85%"
+    "90%"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "Availability = MTBF / (MTBF + MTTR) = 900 / 1000 = about 90%.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
    "sh": "ok",
@@ -2516,12 +2516,12 @@
    "id": "rm-131",
    "q": "A server has an MTBF of 1900 hours and an MTTR of 100 hours. What is its availability, rounded to a whole percent?",
    "choices": [
+    "85%",
     "90%",
     "95%",
-    "5%",
-    "85%"
+    "5%"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Availability = MTBF / (MTBF + MTTR) = 1900 / 2000 = about 95%.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
    "sh": "ok",
@@ -2531,12 +2531,12 @@
    "id": "rm-132",
    "q": "A server has an MTBF of 99 hours and an MTTR of 1 hours. What is its availability, rounded to a whole percent?",
    "choices": [
-    "99%",
     "89%",
     "1%",
-    "94%"
+    "94%",
+    "99%"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Availability = MTBF / (MTBF + MTTR) = 99 / 100 = about 99%.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): risk management; formula worked out in plain Python",
    "sh": "ok",
@@ -2561,12 +2561,12 @@
    "id": "rm-165",
    "q": "An outage starts at 9:00 and the RTO is 4 hours. By what time must service be restored?",
    "choices": [
-    "12:00",
-    "14:00",
     "17:00",
-    "13:00"
+    "13:00",
+    "12:00",
+    "14:00"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "RTO is the maximum acceptable downtime: 9:00 + 4 hours = 13:00.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
    "sh": "ok",
@@ -2576,12 +2576,12 @@
    "id": "rm-166",
    "q": "An outage starts at 13:00 and the RTO is 2 hours. By what time must service be restored?",
    "choices": [
-    "16:00",
     "17:00",
     "14:00",
-    "15:00"
+    "15:00",
+    "16:00"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "RTO is the maximum acceptable downtime: 13:00 + 2 hours = 15:00.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
    "sh": "ok",
@@ -2591,12 +2591,12 @@
    "id": "rm-167",
    "q": "An outage starts at 6:00 and the RTO is 8 hours. By what time must service be restored?",
    "choices": [
-    "15:00",
-    "14:00",
     "13:00",
-    "22:00"
+    "22:00",
+    "15:00",
+    "14:00"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "RTO is the maximum acceptable downtime: 6:00 + 8 hours = 14:00.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
    "sh": "ok",
@@ -2606,12 +2606,12 @@
    "id": "rm-168",
    "q": "An outage starts at 12:00 and the RTO is 6 hours. By what time must service be restored?",
    "choices": [
+    "18:00",
     "24:00",
     "19:00",
-    "17:00",
-    "18:00"
+    "17:00"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "RTO is the maximum acceptable downtime: 12:00 + 6 hours = 18:00.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
    "sh": "ok",
@@ -2636,12 +2636,12 @@
    "id": "rm-170",
    "q": "Backups run every 4 hours. In the worst case, how many hours of data can be lost?",
    "choices": [
-    "2 hours",
     "8 hours",
     "5 hours",
-    "4 hours"
+    "4 hours",
+    "2 hours"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 4 hours.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
    "sh": "ok",
@@ -2651,12 +2651,12 @@
    "id": "rm-171",
    "q": "Backups run every 12 hours. In the worst case, how many hours of data can be lost?",
    "choices": [
-    "12 hours",
     "6 hours",
     "13 hours",
-    "24 hours"
+    "24 hours",
+    "12 hours"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 12 hours.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
    "sh": "ok",
@@ -2666,12 +2666,12 @@
    "id": "rm-172",
    "q": "Backups run every 2 hours. In the worst case, how many hours of data can be lost?",
    "choices": [
+    "2 hours",
     "3 hours",
     "4 hours",
-    "1 hours",
-    "2 hours"
+    "1 hours"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 2 hours.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
    "sh": "ok",
@@ -2681,12 +2681,12 @@
    "id": "rm-173",
    "q": "Backups run every 6 hours. In the worst case, how many hours of data can be lost?",
    "choices": [
-    "7 hours",
-    "12 hours",
     "3 hours",
-    "6 hours"
+    "6 hours",
+    "7 hours",
+    "12 hours"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 6 hours.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
    "sh": "ok",
@@ -2696,12 +2696,12 @@
    "id": "rm-174",
    "q": "Backups run every 24 hours. In the worst case, how many hours of data can be lost?",
    "choices": [
-    "25 hours",
     "12 hours",
     "48 hours",
-    "24 hours"
+    "24 hours",
+    "25 hours"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 24 hours.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
    "sh": "ok",
