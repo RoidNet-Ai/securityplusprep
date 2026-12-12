@@ -1,5 +1,7 @@
 // Every locale block must cover every key, with no silent EN fallback:
 // a missing key would render English inside a non-English UI unnoticed.
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:securityplusprep/core/l10n/strings.dart';
