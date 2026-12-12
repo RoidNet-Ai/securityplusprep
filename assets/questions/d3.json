@@ -5571,6 +5571,516 @@
    "source": "SY0-801 objective 3.3 (data protection and cloud)",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0192",
+   "q": "Which network device operates at layer 3 and forwards packets between different networks?",
+   "choices": [
+    "Repeater",
+    "Media converter",
+    "Router",
+    "Hub"
+   ],
+   "answer": 2,
+   "explanation": "Routers use IP addresses to forward traffic between networks and can enforce access control lists as a basic filter.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0193",
+   "q": "Which device forwards frames using MAC addresses within a local network?",
+   "choices": [
+    "Repeater",
+    "Modem",
+    "Print server",
+    "Switch"
+   ],
+   "answer": 3,
+   "explanation": "Layer 2 switches learn which MAC addresses are on which ports, so traffic is sent only where needed and not to every port.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0194",
+   "q": "Which technology allows the traffic from one switch port to be copied to a monitoring device?",
+   "choices": [
+    "Port mirroring",
+    "Port security",
+    "Spanning tree",
+    "Link aggregation"
+   ],
+   "answer": 0,
+   "explanation": "Mirroring, also called SPAN, feeds copies of traffic to an IDS or analyzer without sitting inline.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0195",
+   "q": "Which device is placed passively on a link and copies traffic for monitoring without affecting it?",
+   "choices": [
+    "Load balancer",
+    "Network tap",
+    "Inline firewall",
+    "Router"
+   ],
+   "answer": 1,
+   "explanation": "A tap gives a faithful copy of traffic and has no impact on the live path, even if the monitor fails.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0196",
+   "q": "Which routing issue could let an attacker redirect traffic by advertising false routes?",
+   "choices": [
+    "Credential stuffing",
+    "Cross site scripting",
+    "Route hijacking",
+    "Port scanning"
+   ],
+   "answer": 2,
+   "explanation": "Without authentication of routing updates, bad routes can be accepted. Route filtering and signed updates protect against it.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0197",
+   "q": "Which IPv4 address range is private and not routable on the public internet?",
+   "choices": [
+    "8.8.8.0/24",
+    "52.0.0.0/8",
+    "203.0.113.0/24",
+    "192.168.0.0/16"
+   ],
+   "answer": 3,
+   "explanation": "RFC 1918 defines private ranges 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. These need NAT to reach the internet.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0198",
+   "q": "Which protocol resolves names to IP addresses?",
+   "choices": [
+    "DNS",
+    "DHCP",
+    "ARP",
+    "ICMP"
+   ],
+   "answer": 0,
+   "explanation": "DNS maps names to addresses. Securing it with DNSSEC, filtering, and logging protects users from redirection.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0199",
+   "q": "Which protocol assigns IP addresses automatically to clients?",
+   "choices": [
+    "SNMP",
+    "DHCP",
+    "DNS",
+    "NTP"
+   ],
+   "answer": 1,
+   "explanation": "DHCP leases addresses and settings. Rogue servers are a risk, which switch features like DHCP snooping guard against.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0200",
+   "q": "Which protocol maps IP addresses to MAC addresses on a local network?",
+   "choices": [
+    "DHCP",
+    "ICMP",
+    "ARP",
+    "DNS"
+   ],
+   "answer": 2,
+   "explanation": "ARP resolves local addresses and has no authentication, which makes it vulnerable to poisoning without switch protections.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0201",
+   "q": "Which port is used by the Remote Desktop Protocol?",
+   "choices": [
+    "389",
+    "443",
+    "110",
+    "3389"
+   ],
+   "answer": 3,
+   "explanation": "RDP uses TCP 3389 and should not be exposed to the internet without a VPN, MFA, and network level authentication.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0202",
+   "q": "Which port is used by LDAP over TLS?",
+   "choices": [
+    "636",
+    "389",
+    "53",
+    "161"
+   ],
+   "answer": 0,
+   "explanation": "LDAPS uses 636, and plain LDAP uses 389. Encrypting directory queries protects credentials and data.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0203",
+   "q": "Which port does DNS use for standard queries?",
+   "choices": [
+    "161",
+    "53",
+    "67",
+    "123"
+   ],
+   "answer": 1,
+   "explanation": "DNS uses port 53 over UDP, and TCP for large responses and zone transfers.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0204",
+   "q": "Which port does NTP use?",
+   "choices": [
+    "110",
+    "143",
+    "123",
+    "25"
+   ],
+   "answer": 2,
+   "explanation": "NTP uses UDP 123 to synchronize time. Accurate time matters for logs, Kerberos, and certificates.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0205",
+   "q": "Which protocol and port combination is used for secure email retrieval with IMAP over TLS?",
+   "choices": [
+    "POP3 on 110",
+    "SMTP on 25",
+    "IMAP on 143",
+    "IMAPS on 993"
+   ],
+   "answer": 3,
+   "explanation": "IMAPS wraps IMAP in TLS on 993. Plain IMAP on 143 sends data unencrypted unless STARTTLS is used.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0206",
+   "q": "Which management protocol should use version 3 to provide authentication and encryption?",
+   "choices": [
+    "SNMPv3",
+    "SNMPv1",
+    "SNMPv2c",
+    "Telnet"
+   ],
+   "answer": 0,
+   "explanation": "SNMPv3 adds user authentication and encryption, and earlier versions rely on community strings sent in clear text.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0207",
+   "q": "Which IPv6 feature is relevant to security because it can be a covert path when unmanaged?",
+   "choices": [
+    "Smaller headers",
+    "Tunneling and dual stack exposure",
+    "Subnet math",
+    "Faster routing"
+   ],
+   "answer": 1,
+   "explanation": "Unmonitored IPv6 on networks that only filter IPv4 may let traffic bypass controls, so both stacks should be secured.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0208",
+   "q": "Which technology provides software defined control of a wide area network across many sites?",
+   "choices": [
+    "RAID",
+    "NAC",
+    "SD-WAN",
+    "VLAN"
+   ],
+   "answer": 2,
+   "explanation": "SD-WAN centralizes policy and can steer traffic over multiple links, with encryption and integrated security features.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0209",
+   "q": "Which term describes running computing close to data sources instead of in a central data center?",
+   "choices": [
+    "Mainframe computing",
+    "Cold storage",
+    "Thin imaging",
+    "Edge computing"
+   ],
+   "answer": 3,
+   "explanation": "Edge nodes reduce latency and bandwidth use, but add many devices to manage and secure in less controlled locations.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0210",
+   "q": "Which model gives each developer and each service its own virtual environment image defined in code?",
+   "choices": [
+    "Immutable infrastructure",
+    "Manual snowflake servers",
+    "Shadow servers",
+    "Static scripts only"
+   ],
+   "answer": 0,
+   "explanation": "Immutable systems are replaced instead of changed, so drift is minimal and rollback is simple.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0211",
+   "q": "Which concern is unique to serverless platforms?",
+   "choices": [
+    "Cable length",
+    "Over-permissive function roles",
+    "Rack space",
+    "Cooling"
+   ],
+   "answer": 1,
+   "explanation": "Each function has its own permissions, and broad roles let a compromised function reach many resources.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0212",
+   "q": "Which security model treats the cloud provider as responsible for physical security and the customer for data security?",
+   "choices": [
+    "Zero knowledge model",
+    "Full outsourcing model",
+    "Shared responsibility model",
+    "Open trust model"
+   ],
+   "answer": 2,
+   "explanation": "The split varies by service type, but the customer always keeps accountability for data and access.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0213",
+   "q": "Which deployment pattern runs two identical production environments and switches traffic between them?",
+   "choices": [
+    "Waterfall",
+    "Shadow IT",
+    "Big bang",
+    "Blue-green deployment"
+   ],
+   "answer": 3,
+   "explanation": "Blue green allows instant rollback by switching back to the old environment, and it supports tests in the idle one.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0214",
+   "q": "Which environment is used for final tests that closely match production before release?",
+   "choices": [
+    "Staging",
+    "Development",
+    "Sandbox for experiments",
+    "Archive"
+   ],
+   "answer": 0,
+   "explanation": "Staging mirrors production so teams can validate performance and security before the actual release.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0215",
+   "q": "Which practice separates development, test, and production environments?",
+   "choices": [
+    "Single database",
+    "Environment segregation",
+    "Shared credentials",
+    "Open networks"
+   ],
+   "answer": 1,
+   "explanation": "Segregating limits blast radius, so test mistakes or compromised developer machines cannot touch production data.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0216",
+   "q": "Which technology allows multiple operating systems to run on one physical machine?",
+   "choices": [
+    "Proxy",
+    "Hub",
+    "Hypervisor",
+    "Firewall"
+   ],
+   "answer": 2,
+   "explanation": "A hypervisor manages virtual machines. Type 1 runs on hardware and type 2 runs on top of a host OS.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0217",
+   "q": "Which hypervisor type runs directly on the hardware?",
+   "choices": [
+    "Type 2",
+    "Type 3",
+    "Hosted",
+    "Type 1"
+   ],
+   "answer": 3,
+   "explanation": "Bare metal hypervisors like ESXi offer better performance and a smaller attack surface than hosted ones.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0218",
+   "q": "Which mobile or embedded system choice often lacks update capability and so raises risk?",
+   "choices": [
+    "Real-time operating system on embedded devices",
+    "General purpose server",
+    "Cloud VM",
+    "Managed laptop"
+   ],
+   "answer": 0,
+   "explanation": "Embedded and RTOS devices can run for years unpatched, so network isolation and vendor support terms matter.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0219",
+   "q": "Which system type controls physical processes such as pumps and valves?",
+   "choices": [
+    "Directory service",
+    "SCADA or industrial control system",
+    "Mail server",
+    "Web proxy"
+   ],
+   "answer": 1,
+   "explanation": "ICS and SCADA manage processes and often favor availability and safety over confidentiality, with long lifecycles.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0220",
+   "q": "Which feature of a data diode enforces one way data flow?",
+   "choices": [
+    "Password policy",
+    "VLAN tag",
+    "Hardware enforced unidirectional transfer",
+    "Software firewall rule"
+   ],
+   "answer": 2,
+   "explanation": "Data diodes physically allow data to move only one direction, which protects high security networks from inbound traffic.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0221",
+   "q": "Which term describes a standard secure build of a system, used for deployments?",
+   "choices": [
+    "Legacy image",
+    "Shadow copy",
+    "Orphan image",
+    "Golden image"
+   ],
+   "answer": 3,
+   "explanation": "Golden images ensure consistent configuration and speed up recovery, and they should be updated and signed regularly.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0222",
+   "q": "Which principle states that a system should only include features it needs?",
+   "choices": [
+    "Least functionality",
+    "Least privilege",
+    "Defense in depth",
+    "Obscurity"
+   ],
+   "answer": 0,
+   "explanation": "Removing unneeded functions reduces attack surface and the number of patches to apply.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0223",
+   "q": "Which approach isolates risky browsing from the endpoint by running it in a remote container?",
+   "choices": [
+    "Bookmark sync",
+    "Remote browser isolation",
+    "Local cache clearing",
+    "Tab grouping"
+   ],
+   "answer": 1,
+   "explanation": "Isolation sends only rendered output to the user, so malicious code never runs on the endpoint.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0224",
+   "q": "Which architecture places authentication and authorization checks at every API call instead of only at the network edge?",
+   "choices": [
+    "Perimeter only checks",
+    "Shared API keys",
+    "API gateway with per request authorization",
+    "Open internal APIs"
+   ],
+   "answer": 2,
+   "explanation": "Per request checks stop abuse from inside the network or compromised clients, and gateways add logging and rate limits.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0225",
+   "q": "Which connection type is commonly used for out of band management of servers even when the OS is down?",
+   "choices": [
+    "Operating system RDP",
+    "Browser plugin",
+    "Guest Wi-Fi",
+    "Baseboard management controller"
+   ],
+   "answer": 3,
+   "explanation": "BMC interfaces such as iLO or iDRAC allow remote control but must be isolated on a management network and patched.",
+   "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }
