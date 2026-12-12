@@ -5472,6 +5472,561 @@
    "source": "SY0-801 objective 2.2 (threats and attack types)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0274",
+   "q": "Which hardening step removes unneeded services and closes unused ports?",
+   "choices": [
+    "Adding more users",
+    "Enabling guest access",
+    "Reducing the attack surface",
+    "Increasing log size"
+   ],
+   "answer": 2,
+   "explanation": "Each running service is a possible entry point, so disabling what is not needed reduces exposure and the patching burden.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0275",
+   "q": "Which configuration baseline step ensures new servers start from a known secure state?",
+   "choices": [
+    "Installing defaults by hand",
+    "Letting users choose settings",
+    "Skipping updates",
+    "Deploying from a hardened image"
+   ],
+   "answer": 3,
+   "explanation": "Golden images with secure settings make builds consistent and quickly show drift from the approved configuration.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0276",
+   "q": "Which tool compares current settings to an approved baseline to detect unauthorized changes?",
+   "choices": [
+    "Configuration management or file integrity monitoring",
+    "Password vault",
+    "Load balancer",
+    "Packet shaper"
+   ],
+   "answer": 0,
+   "explanation": "Monitoring for drift highlights changes that could signal compromise or mistakes, and lets teams restore the baseline.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0277",
+   "q": "Which mitigation segments a vulnerable legacy system from the rest of the network?",
+   "choices": [
+    "Renaming the host",
+    "Network isolation",
+    "Increased logging only",
+    "Adding a banner"
+   ],
+   "answer": 1,
+   "explanation": "If a system cannot be patched, isolating it with strict firewall rules reduces the chance an attacker can reach or pivot from it.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0278",
+   "q": "Which technique applies an input filter or rule at a firewall to stop exploitation before a patch exists?",
+   "choices": [
+    "Disk defragmentation",
+    "Account renaming",
+    "Virtual patching",
+    "Rebooting"
+   ],
+   "answer": 2,
+   "explanation": "Virtual patching blocks the exploit pattern at a WAF or IPS, buying time until the code fix can be tested and deployed.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0279",
+   "q": "Which tool prevents unapproved applications from running on endpoints?",
+   "choices": [
+    "Browser history",
+    "Spam filter",
+    "DNS cache",
+    "Application allow list"
+   ],
+   "answer": 3,
+   "explanation": "Allow listing permits only approved programs, so unknown malware cannot execute even if it reaches the machine.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0280",
+   "q": "Which mobile hardening step prevents jailbroken or rooted devices from accessing company data?",
+   "choices": [
+    "Compliance checks through MDM",
+    "Larger screens",
+    "Longer batteries",
+    "Public Wi-Fi use"
+   ],
+   "answer": 0,
+   "explanation": "MDM can verify device integrity and deny or wipe access if the device breaks security rules.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0281",
+   "q": "Which email authentication record lists the servers allowed to send mail for a domain?",
+   "choices": [
+    "MX",
+    "SPF",
+    "DKIM",
+    "DMARC"
+   ],
+   "answer": 1,
+   "explanation": "SPF publishes allowed sending hosts in DNS, so receivers can detect spoofed senders that use the domain from other servers.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0282",
+   "q": "Which email authentication method adds a cryptographic signature to messages?",
+   "choices": [
+    "MX",
+    "PTR",
+    "DKIM",
+    "SPF"
+   ],
+   "answer": 2,
+   "explanation": "DKIM signs headers and body with a private key, and receivers verify with the public key published in DNS.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0283",
+   "q": "Which email policy tells receivers what to do when SPF and DKIM checks fail and provides reports?",
+   "choices": [
+    "SPF",
+    "DKIM",
+    "S/MIME",
+    "DMARC"
+   ],
+   "answer": 3,
+   "explanation": "DMARC ties SPF and DKIM to the visible From domain and lets owners choose none, quarantine, or reject, with reporting.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0284",
+   "q": "Which control checks attachments by running them in an isolated environment before delivery?",
+   "choices": [
+    "Email sandboxing",
+    "Spanning tree",
+    "Port security",
+    "DHCP snooping"
+   ],
+   "answer": 0,
+   "explanation": "Detonating attachments in a sandbox shows behavior and catches malware that signature scanning might miss.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0285",
+   "q": "Which DNS control blocks access to known malicious domains?",
+   "choices": [
+    "Reverse lookup",
+    "DNS filtering",
+    "DNS zone transfer",
+    "Dynamic DNS"
+   ],
+   "answer": 1,
+   "explanation": "DNS filtering stops connections to bad domains early, even before traffic reaches the endpoint or proxy.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0286",
+   "q": "Which switch feature limits which MAC addresses can use a port?",
+   "choices": [
+    "Spanning tree",
+    "Link aggregation",
+    "Port security",
+    "VLAN trunking"
+   ],
+   "answer": 2,
+   "explanation": "Port security can restrict the number or identity of devices on a port, and shut it down when violations occur.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0287",
+   "q": "Which switch feature protects against rogue DHCP servers?",
+   "choices": [
+    "Port mirroring",
+    "QoS",
+    "Trunking",
+    "DHCP snooping"
+   ],
+   "answer": 3,
+   "explanation": "Snooping marks trusted ports and drops DHCP offers from untrusted ports, which stops attackers from handing out bad addresses.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0288",
+   "q": "Which protocol prevents switching loops at layer 2?",
+   "choices": [
+    "Spanning tree protocol",
+    "SNMP",
+    "DHCP",
+    "TLS"
+   ],
+   "answer": 0,
+   "explanation": "STP blocks redundant paths to prevent loops that cause broadcast storms, and BPDU guard protects against rogue switches.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0289",
+   "q": "Which wireless setting prevents attackers from guessing the WPS PIN to join the network?",
+   "choices": [
+    "Hiding the SSID only",
+    "Disabling WPS",
+    "Increasing signal power",
+    "Using a longer SSID"
+   ],
+   "answer": 1,
+   "explanation": "WPS PIN has design flaws that allow brute force. Turning it off removes that path.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0290",
+   "q": "Which wireless security standard is the most current for personal networks and uses SAE?",
+   "choices": [
+    "WPA",
+    "Open",
+    "WPA3",
+    "WEP"
+   ],
+   "answer": 2,
+   "explanation": "WPA3 uses simultaneous authentication of equals to resist offline guessing, and it improves protection over WPA2 pre shared keys.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0291",
+   "q": "Which wireless authentication uses individual credentials through RADIUS instead of a shared key?",
+   "choices": [
+    "WEP",
+    "Open authentication",
+    "Static PSK",
+    "802.1X with EAP"
+   ],
+   "answer": 3,
+   "explanation": "Enterprise mode authenticates each user or device with its own identity, so access can be revoked individually.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0292",
+   "q": "Which network control authenticates devices before allowing access to the switch port or wireless network?",
+   "choices": [
+    "802.1X",
+    "ARP",
+    "ICMP",
+    "NAT"
+   ],
+   "answer": 0,
+   "explanation": "802.1X is port based access control that works with RADIUS and EAP to admit only authenticated devices.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0293",
+   "q": "Which technology checks a device's patch level and antivirus status before it joins the network?",
+   "choices": [
+    "Load balancer",
+    "Network access control",
+    "Packet sniffer",
+    "Honeypot"
+   ],
+   "answer": 1,
+   "explanation": "NAC enforces posture checks and can place noncompliant devices in a remediation VLAN.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0294",
+   "q": "Which operating system protection randomizes memory addresses to make exploits harder?",
+   "choices": [
+    "DHCP",
+    "ARP",
+    "ASLR",
+    "NTFS"
+   ],
+   "answer": 2,
+   "explanation": "Address space layout randomization changes where code loads, so exploits that need fixed addresses fail or become unreliable.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0295",
+   "q": "Which protection marks memory regions as non executable to stop injected code from running?",
+   "choices": [
+    "Defragmentation",
+    "Hibernation",
+    "Paging",
+    "Data execution prevention"
+   ],
+   "answer": 3,
+   "explanation": "DEP prevents code from running in areas meant for data, which blocks many buffer overflow exploits.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0296",
+   "q": "Which development practice checks all user input for type, length, and format before using it?",
+   "choices": [
+    "Input validation",
+    "Code obfuscation",
+    "Rate limiting",
+    "Log rotation"
+   ],
+   "answer": 0,
+   "explanation": "Validation reduces injection and overflow risks. It should be done on the server because client side checks are easy to bypass.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0297",
+   "q": "Which approach uses parameterized statements to separate code from data?",
+   "choices": [
+    "Verbose errors",
+    "Prepared statements",
+    "String concatenation",
+    "Dynamic SQL strings"
+   ],
+   "answer": 1,
+   "explanation": "Prepared statements ensure that input is treated only as data, which defeats SQL injection in a reliable way.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0298",
+   "q": "Which header tells browsers to load only content from approved sources, limiting XSS?",
+   "choices": [
+    "Server banner",
+    "Cache-Control only",
+    "Content Security Policy",
+    "X-Powered-By"
+   ],
+   "answer": 2,
+   "explanation": "CSP restricts which scripts, styles, and other resources may load, reducing the impact of injected script.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0299",
+   "q": "Which practice prevents secrets such as API keys from being stored in source code repositories?",
+   "choices": [
+    "Putting keys in comments",
+    "Hardcoding for speed",
+    "Emailing keys to the team",
+    "Using a secrets manager"
+   ],
+   "answer": 3,
+   "explanation": "Secrets managers store and rotate credentials centrally, and scanning tools can catch committed secrets before release.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0300",
+   "q": "Which development approach integrates security testing into each stage of the pipeline?",
+   "choices": [
+    "DevSecOps",
+    "Waterfall only",
+    "Shadow IT",
+    "Big bang release"
+   ],
+   "answer": 0,
+   "explanation": "DevSecOps automates static, dynamic, and dependency checks so that issues are found early when they are cheaper to fix.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0301",
+   "q": "Which practice reviews dependencies for known vulnerable versions?",
+   "choices": [
+    "Packet capture",
+    "Software composition analysis",
+    "Port scanning",
+    "Fuzzing"
+   ],
+   "answer": 1,
+   "explanation": "SCA identifies open source components and flags those with known flaws or licensing issues, often using an SBOM.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0302",
+   "q": "Which code practice verifies that software came from the vendor and is unchanged?",
+   "choices": [
+    "Minification",
+    "Refactoring",
+    "Code signing",
+    "Code obfuscation"
+   ],
+   "answer": 2,
+   "explanation": "A digital signature on code proves publisher identity and integrity, and platforms may refuse unsigned code.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0303",
+   "q": "Which error handling practice avoids helping attackers?",
+   "choices": [
+    "Displaying stack traces",
+    "Revealing database names",
+    "Including file paths",
+    "Showing generic errors to users and logging details privately"
+   ],
+   "answer": 3,
+   "explanation": "Verbose messages expose internals. Detailed logs should be kept server side for staff only.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0304",
+   "q": "Which backup practice confirms backups can really be restored?",
+   "choices": [
+    "Periodic restore testing",
+    "Increasing compression",
+    "Renaming files",
+    "Deleting old logs"
+   ],
+   "answer": 0,
+   "explanation": "Untested backups may be corrupt or incomplete, so regular restore tests prove they work and measure recovery time.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0305",
+   "q": "Which patching practice reduces risk when updates might break production?",
+   "choices": [
+    "Disable monitoring",
+    "Test in staging then deploy in phases",
+    "Skip all updates",
+    "Apply directly to all servers"
+   ],
+   "answer": 1,
+   "explanation": "Staging tests and phased rollouts catch problems early while still applying fixes quickly, with a rollback plan ready.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0306",
+   "q": "Which term describes systems that no longer receive vendor security updates?",
+   "choices": [
+    "Long term support",
+    "Beta",
+    "End of life",
+    "Release candidate"
+   ],
+   "answer": 2,
+   "explanation": "End of life products are unpatched and should be replaced, isolated, or covered by compensating controls.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0307",
+   "q": "Which control stops removable media from being used on endpoints?",
+   "choices": [
+    "Screen savers",
+    "Wallpaper policy",
+    "Longer lockout",
+    "USB port blocking"
+   ],
+   "answer": 3,
+   "explanation": "Blocking or restricting USB storage prevents data theft and malware introduction via removable drives.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0308",
+   "q": "Which physical control prevents someone from viewing a screen over a user's shoulder?",
+   "choices": [
+    "Privacy screen filter",
+    "Fire extinguisher",
+    "Mantrap",
+    "Bollard"
+   ],
+   "answer": 0,
+   "explanation": "Privacy filters narrow the viewing angle. They address shoulder surfing in public or shared spaces.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0309",
+   "q": "Which measure limits an attacker's time to use a stolen credential?",
+   "choices": [
+    "Open access",
+    "Short lived tokens and credential rotation",
+    "Longer passwords never expiring",
+    "Shared logins"
+   ],
+   "answer": 1,
+   "explanation": "Short token lifetimes and rotation reduce the window of misuse, and revocation can end access fast after a theft.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0310",
+   "q": "Which response to a newly found zero day without a patch is most appropriate?",
+   "choices": [
+    "Disable all logging",
+    "Remove firewall rules",
+    "Apply compensating controls and monitor closely",
+    "Ignore until a patch"
+   ],
+   "answer": 2,
+   "explanation": "Without a fix, teams reduce exposure by isolating, blocking exploit patterns, and increasing monitoring for signs of compromise.",
+   "source": "SY0-801 objective 2.5 (mitigation techniques)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }
