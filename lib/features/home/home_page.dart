@@ -1,3 +1,4 @@
+import 'dart:ui' show FontFeature;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,36 +8,43 @@ import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
-import '../../core/theme/app_theme.dart';
 import '../quiz/session.dart';
+
+/// Mastery of a domain: share of its questions answered correctly at least
+/// once. Honest and simple; accuracy is shown elsewhere (stats).
+({int mastered, int total}) _mastery(
+    List<Question> questions, ProgressData progress) {
+  var m = 0;
+  for (final q in questions) {
+    if ((progress.correct[q.id] ?? 0) > 0) m++;
+  }
+  return (mastered: m, total: questions.length);
+}
+
+void _startDrill(
+    BuildContext context, WidgetRef ref, QuizCategory c, List<Question> qs) {
+  ref.read(progressProvider.notifier).setLastCategory(c.id);
+  context.push(
+    '/quiz',
+    extra: QuizConfig(
+      title: context.cat(c.id, c.title),
+      questions: List.of(qs)..shuffle(),
+      mode: QuizMode.practice,
+      categoryId: c.id,
+    ),
+  );
+}
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
-
-  static const Map<String, IconData> _icons = {
-    'school': Icons.school,
-    'shield': Icons.shield_outlined,
-    'bug_report': Icons.bug_report_outlined,
-    'architecture': Icons.account_tree_outlined,
-    'settings_suggest': Icons.settings_suggest_outlined,
-    'policy': Icons.policy_outlined,
-    'air': Icons.air,
-    'link': Icons.link,
-    'checklist': Icons.checklist,
-    'inventory_2': Icons.inventory_2,
-    'warning': Icons.warning_amber,
-    'oil_barrel': Icons.oil_barrel,
-    'alt_route': Icons.alt_route,
-    'airline_seat_recline_normal': Icons.airline_seat_recline_normal,
-    'directions_bus': Icons.directions_bus,
-  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     final allAsync = ref.watch(allQuestionsProvider);
-    final total = allAsync.value?.length ?? 0;
+    final all = allAsync.value ?? const <Question>[];
+    final theme = Theme.of(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -54,33 +62,26 @@ class HomePage extends ConsumerWidget {
       ),
       bottomNavigationBar: const BannerAdBar(),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
-          Text(context.tr('homeStepPick'),
-              style: Theme.of(context).textTheme.headlineSmall),
-          const SizedBox(height: 6),
-          Text(
-              context.tr('homeOfBank',
-                  {'done': '${progress.answeredCount}', 'total': '$total'}),
-              style: Theme.of(context).textTheme.bodyMedium),
-          const SizedBox(height: 8),
-          LinearProgressIndicator(
-            value: total == 0 ? 0 : progress.answeredCount / total,
-            minHeight: 8,
-            borderRadius: BorderRadius.circular(4),
-          ),
-          const SizedBox(height: 16),
-          _WeakestCard(icons: _icons),
-          const SizedBox(height: 12),
-          for (final c in cats) _CategoryTile(category: c, icons: _icons),
+          _WeakDomainCard(cats: cats, all: all),
           const SizedBox(height: 20),
-          Text(context.tr('homeMore'),
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(context.tr('homeStepPick').toUpperCase(),
+              style: theme.textTheme.labelSmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          const SizedBox(height: 6),
+          _TableHeader(),
+          for (final c in cats) _DomainRow(category: c),
+          Divider(color: theme.colorScheme.outline),
+          const SizedBox(height: 20),
+          Text(context.tr('homeMore').toUpperCase(),
+              style: theme.textTheme.labelSmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
           const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
-                child: _QuickAction(
+                child: _MoreButton(
                   icon: Icons.timer_outlined,
                   label: context.tr('homeQuickExam'),
                   onTap: () => context.push('/exam'),
@@ -88,7 +89,7 @@ class HomePage extends ConsumerWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: _QuickAction(
+                child: _MoreButton(
                   icon: Icons.replay_outlined,
                   label: context.tr('homeQuickMissed'),
                   onTap: () => context.push('/review'),
@@ -96,11 +97,10 @@ class HomePage extends ConsumerWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: _QuickAction(
+                child: _MoreButton(
                   icon: Icons.wb_sunny_outlined,
                   label: context.tr('homeQuickDaily'),
                   onTap: () {
-                    final all = allAsync.value ?? const <Question>[];
                     if (all.isEmpty) return;
                     // Same question all day: index from the calendar date.
                     final now = DateTime.now();
@@ -126,60 +126,214 @@ class HomePage extends ConsumerWidget {
   }
 }
 
-/// Weakest-area card: highlights the category with the lowest accuracy
-/// (among those with enough answers) and jumps straight into practicing it.
-class _WeakestCard extends ConsumerWidget {
-  const _WeakestCard({required this.icons});
-  final Map<String, IconData> icons;
+/// The only large element on the home screen: the domain to work on next.
+/// The weakest practised domain, or the least mastered one before any
+/// practice. One button, one decision.
+class _WeakDomainCard extends ConsumerWidget {
+  const _WeakDomainCard({required this.cats, required this.all});
+  final List<QuizCategory> cats;
+  final List<Question> all;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (cats.isEmpty) return const SizedBox.shrink();
     final progress = ref.watch(progressProvider);
-    final all = ref.watch(allQuestionsProvider).value ?? const <Question>[];
-    final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final byCat = {for (final q in all) q.id: q.categoryId};
-    final weak =
+    final weakId =
         weakestCategoryId(progress.attempts, progress.correct, byCat);
-    if (weak == null) return const SizedBox.shrink();
+    QuizCategory? pick;
+    if (weakId != null) {
+      pick = cats.where((c) => c.id == weakId).firstOrNull;
+    }
+    final practised = pick != null;
+    if (pick == null) {
+      // Nothing practised yet: lead with the least mastered domain.
+      double best = 2;
+      for (final c in cats) {
+        final qs = all.where((q) => q.categoryId == c.id).toList();
+        if (qs.isEmpty) continue;
+        final m = _mastery(qs, progress);
+        final r = m.mastered / m.total;
+        if (r < best) {
+          best = r;
+          pick = c;
+        }
+      }
+    }
+    if (pick == null) return const SizedBox.shrink();
+    final chosen = pick;
+    final qs = all.where((q) => q.categoryId == chosen.id).toList();
     final tallies = categoryTallies(progress.attempts, progress.correct, byCat);
-    final t = tallies[weak] ?? (0, 0);
+    final t = tallies[chosen.id] ?? (0, 0);
     final pct = t.$1 == 0 ? 0 : (t.$2 / t.$1 * 100).round();
-    final cat = cats.where((c) => c.id == weak).firstOrNull;
-    final title =
-        cat == null ? weak : context.cat(cat.id, cat.title);
-    final questions =
-        ref.watch(categoryQuestionsProvider(weak)).value ?? const <Question>[];
+    final m = _mastery(qs, progress);
 
-    return Card(
-      child: ListTile(
-        leading: Icon(Icons.trending_down,
-            color: Theme.of(context).colorScheme.error),
-        title: Text(context.tr('weakestTitle')),
-        subtitle: Text(
-            '$title  ·  ${context.tr('weakestAccuracy', {'pct': '$pct'})}'),
-        trailing: Icon(icons[cat?.icon ?? 'school'] ?? Icons.school,
-            color: Theme.of(context).colorScheme.primary),
-        onTap: questions.isEmpty
-            ? null
-            : () {
-                ref.read(progressProvider.notifier).setLastCategory(weak);
-                context.push(
-                  '/quiz',
-                  extra: QuizConfig(
-                    title: title,
-                    questions: List.of(questions)..shuffle(),
-                    mode: QuizMode.practice,
-                    categoryId: weak,
-                  ),
-                );
-              },
+    return Container(
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(3),
+        border: Border.all(color: scheme.outline),
+      ),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(width: 5, color: scheme.primary),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                        context
+                            .tr(practised ? 'weakestTitle' : 'homeStartHere')
+                            .toUpperCase(),
+                        style: theme.textTheme.labelSmall
+                            ?.copyWith(color: scheme.primary)),
+                    const SizedBox(height: 8),
+                    Text(context.cat(chosen.id, chosen.title),
+                        style: theme.textTheme.headlineSmall),
+                    const SizedBox(height: 8),
+                    Text(
+                      practised
+                          ? context.tr('weakestAccuracy', {'pct': '$pct'})
+                          : context.tr('questionsCount', {'n': '${m.total}'}),
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: scheme.onSurfaceVariant),
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: qs.isEmpty
+                          ? null
+                          : () => _startDrill(context, ref, chosen, qs),
+                      child: Text(context.tr('homeDrill')),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _QuickAction extends StatelessWidget {
-  const _QuickAction(
+class _TableHeader extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.textTheme.labelSmall
+        ?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(color: theme.colorScheme.outline),
+          bottom: BorderSide(color: theme.colorScheme.outline),
+        ),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+              flex: 5,
+              child: Text(context.tr('homeColDomain').toUpperCase(),
+                  style: style)),
+          Expanded(
+              flex: 4,
+              child: Text(context.tr('homeColMastery').toUpperCase(),
+                  style: style)),
+          SizedBox(
+              width: 44,
+              child: Text('%',
+                  textAlign: TextAlign.end, style: style)),
+        ],
+      ),
+    );
+  }
+}
+
+/// One compact table row per domain: name and size, a thin mastery bar,
+/// and the percent mastered.
+class _DomainRow extends ConsumerWidget {
+  const _DomainRow({required this.category});
+  final QuizCategory category;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final qs =
+        ref.watch(categoryQuestionsProvider(category.id)).value ?? const [];
+    final progress = ref.watch(progressProvider);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final empty = qs.isEmpty;
+    final m = _mastery(qs, progress);
+    final ratio = m.total == 0 ? 0.0 : m.mastered / m.total;
+    final pct = (ratio * 100).round();
+
+    return InkWell(
+      onTap: empty ? null : () => _startDrill(context, ref, category, qs),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 56),
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              flex: 5,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(end: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(context.cat(category.id, category.title),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall),
+                    const SizedBox(height: 2),
+                    Text(
+                        empty
+                            ? context.tr('comingSoon')
+                            : context.tr('questionsCount', {'n': '${qs.length}'}),
+                        style: theme.textTheme.bodySmall
+                            ?.copyWith(color: scheme.onSurfaceVariant)),
+                  ],
+                ),
+              ),
+            ),
+            Expanded(
+              flex: 4,
+              child: Container(
+                height: 6,
+                color: scheme.outlineVariant,
+                alignment: AlignmentDirectional.centerStart,
+                child: FractionallySizedBox(
+                  widthFactor: ratio.clamp(0.0, 1.0),
+                  child: Container(color: scheme.primary),
+                ),
+              ),
+            ),
+            SizedBox(
+              width: 44,
+              child: Text('$pct',
+                  textAlign: TextAlign.end,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                      fontFeatures: const [FontFeature.tabularFigures()])),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MoreButton extends StatelessWidget {
+  const _MoreButton(
       {required this.icon, required this.label, required this.onTap});
   final IconData icon;
   final String label;
@@ -187,129 +341,23 @@ class _QuickAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
-          child: Column(
-            children: [
-              Icon(icon, color: Theme.of(context).colorScheme.primary),
-              const SizedBox(height: 6),
-              Text(label,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.labelLarge),
-            ],
-          ),
-        ),
+    return OutlinedButton(
+      onPressed: onTap,
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+        minimumSize: const Size(0, 64),
       ),
-    );
-  }
-}
-
-class _CategoryTile extends ConsumerWidget {
-  const _CategoryTile({required this.category, required this.icons});
-  final QuizCategory category;
-  final Map<String, IconData> icons;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final questions =
-        ref.watch(categoryQuestionsProvider(category.id)).value ?? const [];
-    final progress = ref.watch(progressProvider);
-    final answered =
-        questions.where((q) => progress.attempts.containsKey(q.id)).length;
-    final empty = questions.isEmpty;
-    final allSample = questions.isNotEmpty && questions.every((q) => q.sample);
-
-    return Card(
-      child: ListTile(
-        leading: Icon(icons[category.icon] ?? Icons.school,
-            color: empty
-                ? Theme.of(context).disabledColor
-                : Theme.of(context).colorScheme.primary),
-        title: Row(
-          children: [
-            Flexible(child: Text(context.cat(category.id, category.title))),
-            if (allSample) ...[
-              const SizedBox(width: 6),
-              Chip(
-                label: Text(context.tr('sampleTag')),
-                visualDensity: VisualDensity.compact,
-              ),
-            ],
-          ],
-        ),
-        subtitle: Text(empty
-            ? context.tr('comingSoon')
-            : context.tr('questionsCount', {'n': '${questions.length}'}) +
-                (answered > 0
-                    ? '  ·  ${context.tr('doneN', {'n': '$answered'})}'
-                    : '')),
-        trailing: empty
-            ? null
-            : _AccuracyBadge(questions: questions, progress: progress),
-        onTap: empty
-            ? () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                content: Text(context.tr('emptyCategoryBody'))))
-            : () {
-                ref
-                    .read(progressProvider.notifier)
-                    .setLastCategory(category.id);
-                context.push(
-                  '/quiz',
-                  extra: QuizConfig(
-                    title: context.cat(category.id, category.title),
-                    questions: List.of(questions)..shuffle(),
-                    mode: QuizMode.practice,
-                    categoryId: category.id,
-                  ),
-                );
-              },
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 20),
+          const SizedBox(height: 4),
+          Text(label,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              style: Theme.of(context).textTheme.labelSmall),
+        ],
       ),
-    );
-  }
-}
-
-/// Per-category accuracy chip: icon + percent, so colour is never the only
-/// signal. Hidden until at least one question was answered.
-class _AccuracyBadge extends StatelessWidget {
-  const _AccuracyBadge({required this.questions, required this.progress});
-  final List<Question> questions;
-  final ProgressData progress;
-
-  @override
-  Widget build(BuildContext context) {
-    var attempts = 0;
-    var correct = 0;
-    for (final q in questions) {
-      attempts += progress.attempts[q.id] ?? 0;
-      correct += progress.correct[q.id] ?? 0;
-    }
-    if (attempts == 0) return const Icon(Icons.chevron_right);
-    final pct = (correct / attempts * 100).round();
-    final Color color;
-    final IconData icon;
-    if (pct >= 90) {
-      color = AppColors.correct(context);
-      icon = Icons.check_circle;
-    } else if (pct >= 70) {
-      color = AppColors.warning(context);
-      icon = Icons.timelapse;
-    } else {
-      color = AppColors.wrong(context);
-      icon = Icons.error_outline;
-    }
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 18, color: color),
-        const SizedBox(width: 4),
-        Text('$pct%',
-            style: TextStyle(fontWeight: FontWeight.bold, color: color)),
-        const Icon(Icons.chevron_right),
-      ],
     );
   }
 }

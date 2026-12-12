@@ -5,7 +5,8 @@ import 'package:material_ui/material_ui.dart';
 /// [AppColors.wrong] or [AppColors.warning], which return a shade that
 /// meets WCAG AA (>= 4.5:1) against the current theme's surfaces.
 class AppColors {
-  static const Color seed = Color(0xFF0277BD); // deep cyan
+  static const Color seed = Color(0xFF00D1FF); // electric cyan
+  static const Color slate = Color(0xFF0E131A); // dark slate canvas
 
   // Light-theme shades: AA on surface (#F7F9FE) and cards.
   static const Color _correctLight = Color(0xFF1B7340); // 5.6:1 / 5.0:1
@@ -47,23 +48,125 @@ class AppTheme {
     );
   }
 
+  /// Serious exam tool: dark slate, one electric accent, sharp corners,
+  /// flat surfaces with hairline borders, dense type. No pastel anywhere.
   static ThemeData build(Brightness brightness) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.seed,
-      brightness: brightness,
-    );
-    return ThemeData(
+    final dark = brightness == Brightness.dark;
+    final scheme = dark
+        ? const ColorScheme(
+            brightness: Brightness.dark,
+            primary: Color(0xFF00D1FF),
+            onPrimary: Color(0xFF00141C),
+            secondary: Color(0xFF00D1FF),
+            onSecondary: Color(0xFF00141C),
+            error: Color(0xFFFF6B6B),
+            onError: Color(0xFF1A0000),
+            surface: Color(0xFF0E131A),
+            onSurface: Color(0xFFE6EDF5),
+            onSurfaceVariant: Color(0xFF9AA8BA),
+            outline: Color(0xFF2B3544),
+            outlineVariant: Color(0xFF1F2733),
+            surfaceContainerLowest: Color(0xFF0A0E13),
+            surfaceContainerLow: Color(0xFF121821),
+            surfaceContainer: Color(0xFF151C26),
+            surfaceContainerHigh: Color(0xFF1B2330),
+            surfaceContainerHighest: Color(0xFF222C3B),
+          )
+        : const ColorScheme(
+            brightness: Brightness.light,
+            primary: Color(0xFF005FCC),
+            onPrimary: Color(0xFFFFFFFF),
+            secondary: Color(0xFF005FCC),
+            onSecondary: Color(0xFFFFFFFF),
+            error: Color(0xFFB3261E),
+            onError: Color(0xFFFFFFFF),
+            surface: Color(0xFFEEF1F5),
+            onSurface: Color(0xFF0E131A),
+            onSurfaceVariant: Color(0xFF4A5666),
+            outline: Color(0xFFA9B3C1),
+            outlineVariant: Color(0xFFD0D6DF),
+            surfaceContainerLowest: Color(0xFFFFFFFF),
+            surfaceContainerLow: Color(0xFFF7F9FB),
+            surfaceContainer: Color(0xFFFFFFFF),
+            surfaceContainerHigh: Color(0xFFE4E9EF),
+            surfaceContainerHighest: Color(0xFFDDE3EA),
+          );
+    const sharp = 3.0;
+    final shape = RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(sharp),
+        side: BorderSide(color: scheme.outline));
+    final base = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      scaffoldBackgroundColor: scheme.surface,
+      visualDensity: VisualDensity.compact,
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1, thickness: 1),
+    );
+    final tt = base.textTheme;
+    return base.copyWith(
+      // Tighter, more technical scale than the default Material one.
+      textTheme: tt.copyWith(
+        headlineSmall: tt.headlineSmall?.copyWith(
+            fontSize: 21, fontWeight: FontWeight.w700, letterSpacing: -0.3, height: 1.2),
+        titleLarge: tt.titleLarge?.copyWith(
+            fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: -0.2),
+        titleMedium: tt.titleMedium?.copyWith(
+            fontSize: 15, fontWeight: FontWeight.w600, letterSpacing: 0),
+        titleSmall: tt.titleSmall?.copyWith(fontSize: 13, fontWeight: FontWeight.w600),
+        bodyLarge: tt.bodyLarge?.copyWith(fontSize: 15, height: 1.35),
+        bodyMedium: tt.bodyMedium?.copyWith(fontSize: 13.5, height: 1.35),
+        bodySmall: tt.bodySmall?.copyWith(fontSize: 12, height: 1.3),
+        labelLarge: tt.labelLarge?.copyWith(
+            fontSize: 13, fontWeight: FontWeight.w700, letterSpacing: 0.4),
+        labelSmall: tt.labelSmall?.copyWith(
+            fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.8),
+      ),
       cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,
-        color: scheme.surfaceContainerHighest.withValues(alpha: 0.5),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        color: scheme.surfaceContainer,
+        shape: shape,
       ),
-      appBarTheme: const AppBarTheme(centerTitle: false),
+      appBarTheme: AppBarTheme(
+        centerTitle: false,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        backgroundColor: scheme.surface,
+        foregroundColor: scheme.onSurface,
+        shape: Border(bottom: BorderSide(color: scheme.outline)),
+        titleTextStyle: tt.titleMedium?.copyWith(
+            color: scheme.onSurface, fontSize: 16, fontWeight: FontWeight.w700),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(sharp)),
+          minimumSize: const Size.fromHeight(46),
+          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, letterSpacing: 0.4),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(sharp)),
+          side: BorderSide(color: scheme.outline),
+          textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+        ),
+      ),
       chipTheme: ChipThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(sharp)),
+        side: BorderSide(color: scheme.outline),
+      ),
+      listTileTheme: const ListTileThemeData(dense: true),
+      dialogTheme: DialogThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(sharp)),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: scheme.primary,
+        linearTrackColor: scheme.outlineVariant,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(sharp),
+            borderSide: BorderSide(color: scheme.outline)),
       ),
     );
   }
