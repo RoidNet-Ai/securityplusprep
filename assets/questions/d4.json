@@ -4186,7 +4186,7 @@
    "id": "d4q-0119",
    "q": "Which tool collects logs from many sources and correlates events to raise alerts?",
    "choices": [
-    "NAC",
+    "NAC enforcing device posture checks",
     "SIEM",
     "DLP",
     "WAF"
@@ -4218,7 +4218,7 @@
    "choices": [
     "SMTP",
     "LDAP",
-    "NTP",
+    "NTP synchronizing device clocks",
     "Syslog"
    ],
    "answer": 3,
@@ -4382,7 +4382,7 @@
    "q": "Which tool identifies unusual behavior by comparing activity to a learned normal baseline?",
    "choices": [
     "Static IP filtering",
-    "MAC filtering",
+    "MAC filtering of known device addresses",
     "Behavior-based detection",
     "Signature matching"
    ],
@@ -4397,7 +4397,7 @@
    "q": "Which detection method matches traffic to patterns of known attacks?",
    "choices": [
     "Heuristic detection",
-    "Anomaly detection",
+    "Anomaly detection against a learned baseline",
     "Baseline detection",
     "Signature-based detection"
    ],
@@ -4429,7 +4429,7 @@
     "System update log",
     "Security event log",
     "Application log",
-    "Setup log"
+    "Setup log of installed components"
    ],
    "answer": 1,
    "explanation": "The Windows Security log records authentication events such as logons, failures, and privilege use, which is key to detecting brute force.",
@@ -4486,7 +4486,7 @@
    "id": "d4q-0139",
    "q": "Which score system rates vulnerability severity from zero to ten?",
    "choices": [
-    "CPE",
+    "CPE naming of affected products",
     "CVSS",
     "CVE",
     "CWE"
@@ -4577,7 +4577,7 @@
    "q": "Which inventory lists the components and libraries inside a piece of software?",
    "choices": [
     "Data flow diagram",
-    "Risk register",
+    "Risk register of treated risks",
     "Service catalog",
     "Software bill of materials"
    ],
@@ -4652,7 +4652,7 @@
    "q": "Which review after an incident records what happened and what to improve?",
    "choices": [
     "Lessons learned",
-    "Preparation",
+    "Preparation of the response team and tools",
     "Containment",
     "Eradication"
    ],
@@ -4696,7 +4696,7 @@
    "id": "d4q-0153",
    "q": "Which tool or method makes a bit for bit copy of a drive for analysis?",
    "choices": [
-    "File sync",
+    "File sync to a cloud storage folder",
     "Defragmentation",
     "Quick format",
     "Forensic imaging"
@@ -4878,7 +4878,7 @@
    "choices": [
     "A password and a PIN",
     "Two security questions",
-    "Two passwords",
+    "Two passwords entered in sequence",
     "A password and a hardware token"
    ],
    "answer": 3,
@@ -4924,7 +4924,7 @@
     "Email codes",
     "Security questions",
     "FIDO2 security keys",
-    "SMS codes"
+    "SMS codes sent to a registered phone"
    ],
    "answer": 2,
    "explanation": "FIDO2 binds credentials to the genuine site, so a fake site cannot capture a usable response, unlike codes that can be typed into a phishing page.",
@@ -4953,7 +4953,7 @@
    "choices": [
     "RADIUS",
     "SMTP",
-    "NTP",
+    "NTP for time synchronization of switches",
     "SNMP"
    ],
    "answer": 0,
@@ -4966,7 +4966,7 @@
    "id": "d4q-0171",
    "q": "Which Cisco developed protocol separates authentication, authorization, and accounting and is often used for device administration?",
    "choices": [
-    "SAML",
+    "SAML assertions for single sign-on",
     "TACACS+",
     "RADIUS",
     "LDAP"
@@ -4998,7 +4998,7 @@
    "choices": [
     "RADIUS",
     "OAuth",
-    "SAML",
+    "SAML assertions between organizations",
     "Kerberos"
    ],
    "answer": 3,
@@ -5041,7 +5041,7 @@
    "id": "d4q-0176",
    "q": "Which framework delegates authorization so an app can access resources without receiving the user's password?",
    "choices": [
-    "NTLM",
+    "NTLM challenge response authentication",
     "LDAP",
     "OAuth 2.0",
     "Kerberos"
@@ -5057,7 +5057,7 @@
    "q": "Which protocol adds an identity layer on OAuth 2.0 for user sign in?",
    "choices": [
     "SAML 1.0",
-    "NTLMv1",
+    "NTLMv1 challenge response authentication",
     "RADIUS",
     "OpenID Connect"
    ],
@@ -5072,7 +5072,7 @@
    "q": "Which access control model lets the resource owner decide who may access it?",
    "choices": [
     "Discretionary access control",
-    "Mandatory access control",
+    "Mandatory access control with labels",
     "Role-based access control",
     "Rule-based access control"
    ],
@@ -5118,7 +5118,7 @@
    "choices": [
     "Role-based access control",
     "Discretionary access control",
-    "Mandatory access control",
+    "Mandatory access control with labels",
     "Attribute-based access control"
    ],
    "answer": 3,
@@ -5146,7 +5146,7 @@
    "id": "d4q-0183",
    "q": "Which process confirms a user's claimed identity?",
    "choices": [
-    "Auditing",
+    "Auditing of completed actions in logs",
     "Authentication",
     "Authorization",
     "Accounting"
@@ -5206,7 +5206,7 @@
    "id": "d4q-0187",
    "q": "Which tool stores, rotates, and controls use of privileged credentials and records sessions?",
    "choices": [
-    "DNS filtering",
+    "DNS filtering of malicious domains",
     "Privileged access management",
     "Disk encryption",
     "Packet filtering"
@@ -5236,7 +5236,7 @@
    "id": "d4q-0189",
    "q": "Which security issue arises when many people share one administrator account?",
    "choices": [
-    "Faster logon",
+    "Faster logon for shared administrators",
     "Better auditing",
     "Stronger passwords",
     "Lack of accountability"
@@ -5342,7 +5342,7 @@
    "q": "Which term describes the point where false acceptance and false rejection rates are equal?",
    "choices": [
     "Mean time to repair",
-    "Recovery point",
+    "Recovery point objective in minutes",
     "Crossover error rate",
     "Failure to enroll"
    ],
@@ -5357,7 +5357,7 @@
    "q": "Which process creates, updates, and removes user accounts across systems based on HR data?",
    "choices": [
     "Key escrow",
-    "Hashing",
+    "Hashing of stored password values",
     "Data masking",
     "Identity provisioning"
    ],
@@ -5389,7 +5389,7 @@
     "Wardriving",
     "Privilege escalation",
     "Credential stuffing",
-    "Phishing"
+    "Phishing against privileged staff"
    ],
    "answer": 1,
    "explanation": "Escalation can be vertical, gaining admin rights, or horizontal, accessing another user's data at the same level.",
@@ -5537,7 +5537,7 @@
    "q": "Which feature on mobile devices allows the location of a lost phone to be tracked and a remote wipe issued?",
    "choices": [
     "Sideloading",
-    "Rooting",
+    "Rooting of devices by the user",
     "Tethering",
     "Mobile device management"
    ],
@@ -5581,7 +5581,7 @@
    "id": "d4q-0212",
    "q": "Which network device is added without approval and connects to the internal network?",
    "choices": [
-    "Firewall",
+    "Firewall placed at the perimeter",
     "Repeater",
     "Rogue access point",
     "Managed switch"
@@ -5613,7 +5613,7 @@
    "choices": [
     "Centralized log management",
     "Local file only",
-    "Email inbox",
+    "Email inbox kept on each server",
     "Browser cache"
    ],
    "answer": 0,
@@ -5716,7 +5716,7 @@
    "id": "d4q-0221",
    "q": "Which scripting use helps with consistent deployment of settings to many servers?",
    "choices": [
-    "Manual edits",
+    "Manual edits on each server by hand",
     "Ad hoc fixes",
     "Verbal instructions",
     "Configuration automation"
@@ -5749,7 +5749,7 @@
     "Fire and forget",
     "Human in the loop",
     "Fully autonomous",
-    "Zero touch"
+    "Zero touch deployment with no review"
    ],
    "answer": 1,
    "explanation": "Human review is kept for high impact actions so mistakes in automation do not cause outages or data loss.",
@@ -5896,7 +5896,7 @@
    "id": "d4q-0233",
    "q": "Which encrypted email standard uses certificates to sign and encrypt messages?",
    "choices": [
-    "SMTP",
+    "SMTP relay between mail servers",
     "IMAP",
     "POP3",
     "S/MIME"
@@ -5913,7 +5913,7 @@
    "choices": [
     "STARTTLS",
     "Telnet",
-    "FTP",
+    "FTP transfers wrapped in basic authentication",
     "TFTP"
    ],
    "answer": 0,
@@ -5941,7 +5941,7 @@
    "id": "d4q-0236",
    "q": "Which mailbox change after a compromise should responders look for first?",
    "choices": [
-    "Larger font",
+    "Larger font settings in mail clients",
     "Different signature color",
     "Hidden forwarding or inbox rules",
     "New wallpaper"
@@ -5956,7 +5956,7 @@
    "id": "d4q-0237",
    "q": "Which control stops use of an old protocol that cannot support MFA?",
    "choices": [
-    "Allowing IMAP",
+    "Allowing IMAP with basic authentication",
     "Enabling basic auth",
     "Removing logs",
     "Blocking legacy authentication"
@@ -5986,7 +5986,7 @@
    "id": "d4q-0239",
    "q": "Which process verifies a former employee's accounts are disabled everywhere?",
    "choices": [
-    "Spam test",
+    "Spam test results from the filter",
     "Access review during offboarding",
     "Backup restore",
     "Password reuse check"
@@ -5994,6 +5994,516 @@
    "answer": 1,
    "explanation": "Checking all systems, including SaaS and shared accounts, avoids orphaned accounts that could be abused.",
    "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0240",
+   "q": "Which tool captures full packet contents from a network interface for deep analysis?",
+   "choices": [
+    "A syslog server that stores device messages",
+    "A vulnerability scanner that probes open ports",
+    "Packet analyzer such as Wireshark",
+    "A NetFlow collector that stores only summaries"
+   ],
+   "answer": 2,
+   "explanation": "Packet captures hold payloads and headers, so analysts can reconstruct sessions. Flow data and syslog do not keep the full contents of the traffic.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0241",
+   "q": "Which Linux command shows active network connections and the processes using them?",
+   "choices": [
+    "chmod on the configuration file",
+    "df on the mounted volumes",
+    "tar on the home directory",
+    "netstat or ss"
+   ],
+   "answer": 3,
+   "explanation": "Seeing listening ports and established connections helps responders spot unexpected remote sessions or backdoors on a host.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0242",
+   "q": "Which command-line tool tests whether a host responds to ICMP echo requests?",
+   "choices": [
+    "ping",
+    "nslookup for name resolution only",
+    "tracert for path discovery only",
+    "ipconfig for interface listings only"
+   ],
+   "answer": 0,
+   "explanation": "Ping tests reachability using ICMP echo. Traceroute shows the path, and nslookup queries DNS records.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0243",
+   "q": "Which tool maps the path packets take to a destination hop by hop?",
+   "choices": [
+    "netstat with the listening view",
+    "tracert or traceroute",
+    "ping with default settings",
+    "arp with the cache table"
+   ],
+   "answer": 1,
+   "explanation": "Traceroute shows each router along the path and where delays or drops occur, which helps locate network faults or odd routing.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0244",
+   "q": "Which tool queries DNS servers for records such as A and MX?",
+   "choices": [
+    "route with the print option",
+    "netsh with the wlan context",
+    "nslookup or dig",
+    "ipconfig with the all option"
+   ],
+   "answer": 2,
+   "explanation": "DNS query tools help verify records and spot poisoned answers or unexpected changes to domain data.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0245",
+   "q": "Which tool scans a host for open ports and identifies running services?",
+   "choices": [
+    "A hex editor used for files",
+    "A disk imager used for copies",
+    "A password vault used for secrets",
+    "Nmap"
+   ],
+   "answer": 3,
+   "explanation": "Nmap discovers hosts, open ports, and service versions, and is widely used by both administrators and attackers during reconnaissance.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0246",
+   "q": "Which tool helps recover the text of strings embedded inside a suspicious binary?",
+   "choices": [
+    "strings utility",
+    "A packet analyzer on the wire",
+    "A backup client for restores",
+    "A firewall log viewer for rules"
+   ],
+   "answer": 0,
+   "explanation": "The strings tool pulls readable text from files, which can reveal URLs, commands, and messages that give clues about malware behavior.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0247",
+   "q": "Which tool computes a file hash used to compare against known malware lists?",
+   "choices": [
+    "A screen recorder for demos",
+    "sha256sum or similar hash utility",
+    "A text editor used for notes",
+    "A ping utility for testing hosts"
+   ],
+   "answer": 1,
+   "explanation": "Hashing a file lets analysts check reputation databases and confirm the file has not changed since collection.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0248",
+   "q": "Which tool creates a bit by bit copy of a drive on Linux?",
+   "choices": [
+    "A scheduler for cron jobs",
+    "A shell for logins",
+    "dd or a forensic imager",
+    "A pager tool for text"
+   ],
+   "answer": 2,
+   "explanation": "Imaging tools make an exact copy including unallocated space, and a write blocker prevents any change to the original drive.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0249",
+   "q": "Which hardware device prevents writes to a drive being examined?",
+   "choices": [
+    "A hardware firewall appliance",
+    "A smart card reader attached",
+    "A KVM switch for consoles",
+    "Write blocker"
+   ],
+   "answer": 3,
+   "explanation": "A write blocker allows reading but not changing the source drive, which preserves integrity of evidence.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0250",
+   "q": "Which action preserves the state of a virtual machine for later analysis?",
+   "choices": [
+    "Taking a snapshot",
+    "Deleting the template image",
+    "Reducing the CPU count",
+    "Renaming the virtual disk"
+   ],
+   "answer": 0,
+   "explanation": "A snapshot saves disk and memory state, so investigators can examine the system at that moment, without losing volatile data.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0251",
+   "q": "Which action is part of the identification phase of incident response?",
+   "choices": [
+    "Purchasing replacement hardware",
+    "Analyzing alerts to confirm an incident occurred",
+    "Restoring services from clean backups",
+    "Updating the lessons learned report"
+   ],
+   "answer": 1,
+   "explanation": "Identification determines whether an event is a real incident and its scope, so the right response and priority can be applied.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0252",
+   "q": "Which situation requires immediate escalation to senior management and legal counsel?",
+   "choices": [
+    "A scheduled patch installation",
+    "A routine antivirus update",
+    "A confirmed breach of regulated customer data",
+    "A single failed login by a user"
+   ],
+   "answer": 2,
+   "explanation": "Regulated data exposure triggers notification duties and legal exposure, so executives and counsel must be told as soon as it is confirmed.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0253",
+   "q": "Which severity factor increases an incident's priority the most?",
+   "choices": [
+    "A single user device with no sensitive data",
+    "A test server with no connections",
+    "A retired workstation in storage",
+    "Business critical systems and sensitive data affected"
+   ],
+   "answer": 3,
+   "explanation": "Priority reflects impact on business operations and data sensitivity, with the number of systems affected also important.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0254",
+   "q": "Which step should responders take before wiping a compromised server?",
+   "choices": [
+    "Capture memory and a disk image for evidence",
+    "Reinstall the OS immediately",
+    "Delete the logs to save space",
+    "Change the hostname only"
+   ],
+   "answer": 0,
+   "explanation": "Once a system is wiped, the evidence and root cause are lost, so it should be collected first if investigation is needed.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0255",
+   "q": "Which technique reduces attacker visibility into responders' actions during an investigation?",
+   "choices": [
+    "Broadcasting status on a shared wall",
+    "Out of band communication",
+    "Discussion on the compromised email system",
+    "Posting updates in a company wide chat"
+   ],
+   "answer": 1,
+   "explanation": "If attackers control email or chat, they can monitor the response, so responders use separate channels to plan containment.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0256",
+   "q": "Which control helps a team find all systems exposed to a newly disclosed vulnerability quickly?",
+   "choices": [
+    "A new firewall brand for the edge",
+    "A longer password for each person",
+    "Accurate asset and software inventory",
+    "A larger conference room for planning"
+   ],
+   "answer": 2,
+   "explanation": "Inventory data identifies affected products and versions, which shortens the time to scope exposure and begin patching.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0257",
+   "q": "Which technique isolates a compromised endpoint while keeping it powered on?",
+   "choices": [
+    "Unplugging power at once",
+    "Formatting its drive",
+    "Giving users admin rights",
+    "Network quarantine through EDR or VLAN change"
+   ],
+   "answer": 3,
+   "explanation": "Network isolation stops lateral movement and command traffic while preserving memory and running processes for analysis.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0258",
+   "q": "Which log would confirm what a user ran with elevated rights on a Linux system?",
+   "choices": [
+    "Sudo and authentication logs",
+    "Printer queue logs",
+    "Screensaver settings",
+    "Calendar entries"
+   ],
+   "answer": 0,
+   "explanation": "Authentication and sudo logs record privileged commands and logon events, which help build timelines of administrative activity.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0259",
+   "q": "Which approach correlates events across firewall, proxy, and endpoint logs to build an attack timeline?",
+   "choices": [
+    "Sorting events by device name",
+    "Centralized log analysis in a SIEM",
+    "Reading each device log separately by hand",
+    "Deleting duplicate entries from sources"
+   ],
+   "answer": 1,
+   "explanation": "Centralization with synchronized time allows analysts to link events across systems and follow the attacker's path.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0260",
+   "q": "Which term describes artifacts like file names, IP addresses, and hashes that show a system is compromised?",
+   "choices": [
+    "Key performance indicators",
+    "Service level objectives",
+    "Indicators of compromise",
+    "Indicators of risk appetite"
+   ],
+   "answer": 2,
+   "explanation": "IOCs are observable evidence of malicious activity and can be shared and searched for across systems to find other victims.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0261",
+   "q": "Which term describes the behaviors and methods an attacker uses rather than single artifacts?",
+   "choices": [
+    "Terms, conditions, and privileges",
+    "Tickets, tasks, and projects",
+    "Threshold, trigger, and policy",
+    "Tactics, techniques, and procedures"
+   ],
+   "answer": 3,
+   "explanation": "TTPs describe how adversaries operate. They are more durable than IOCs, because attackers change tools and addresses more often than habits.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0262",
+   "q": "Which technique helps determine if an executable is malicious by running it in a controlled environment?",
+   "choices": [
+    "Dynamic malware analysis in a sandbox",
+    "Static review of file names",
+    "Checking file size alone",
+    "Renaming the file extension"
+   ],
+   "answer": 0,
+   "explanation": "Running the sample in isolation shows behavior such as network calls and registry changes that static review may miss.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0263",
+   "q": "Which approach to malware analysis examines the code without running it?",
+   "choices": [
+    "Behavior sandbox execution",
+    "Static analysis",
+    "Dynamic analysis",
+    "Live analysis in production"
+   ],
+   "answer": 1,
+   "explanation": "Static analysis inspects strings, headers, and disassembly. It is safe from execution but can be defeated by packing and obfuscation.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0264",
+   "q": "Which team handles communication with law enforcement during a significant crime?",
+   "choices": [
+    "The facilities team",
+    "The purchasing department",
+    "Legal and executive leadership",
+    "The help desk on duty"
+   ],
+   "answer": 2,
+   "explanation": "Contacting law enforcement has legal and reputational effects, so it is decided by leadership with counsel rather than by technical staff alone.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0265",
+   "q": "Which technique lets you recover deleted files from a forensic image?",
+   "choices": [
+    "Disk defragmentation",
+    "File compression",
+    "Directory renaming",
+    "File carving"
+   ],
+   "answer": 3,
+   "explanation": "Carving finds file signatures in unallocated space, so deleted content may be recovered even without file system records.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0266",
+   "q": "Which artifact in Windows records programs recently executed and can show prior attacker tools?",
+   "choices": [
+    "Prefetch files",
+    "Wallpaper settings",
+    "Printer drivers",
+    "Language packs"
+   ],
+   "answer": 0,
+   "explanation": "Prefetch and similar artifacts show execution history, which helps analysts build a timeline of what ran on a system and when.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0267",
+   "q": "Which factor most affects admissibility of digital evidence in court?",
+   "choices": [
+    "The brand of the drive",
+    "Documented chain of custody and integrity checks",
+    "The size of the evidence file",
+    "The color of the storage label"
+   ],
+   "answer": 1,
+   "explanation": "Courts need proof that the evidence was handled properly and not changed, which is shown by custody records and matching hashes.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0268",
+   "q": "Which activity occurs during the lessons learned phase?",
+   "choices": [
+    "Wiping infected devices",
+    "Installing monitoring agents",
+    "Reviewing what happened and updating procedures",
+    "Containing the active spread"
+   ],
+   "answer": 2,
+   "explanation": "Teams review decisions, timeline, and gaps, then update controls, playbooks, and training so the same failure is less likely to recur.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0269",
+   "q": "Which recovery task should follow rebuilding a compromised server?",
+   "choices": [
+    "Remove logging to improve speed",
+    "Reuse the old passwords",
+    "Skip patch installation",
+    "Verify integrity and monitor for reinfection"
+   ],
+   "answer": 3,
+   "explanation": "After restoration, systems are validated, hardened, and watched closely for signs that the attacker is still present or returns.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0270",
+   "q": "Which control reduces dwell time after a phishing compromise?",
+   "choices": [
+    "Alerting on suspicious mailbox rules and logins",
+    "Longer meeting agendas",
+    "Larger monitor sizes",
+    "Older operating systems"
+   ],
+   "answer": 0,
+   "explanation": "Quickly detecting persistence methods and odd logins cuts the time the attacker has to move or steal data.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0271",
+   "q": "Which action should happen to credentials exposed during an incident?",
+   "choices": [
+    "Email them to the team",
+    "Reset them and revoke active sessions and tokens",
+    "Leave them until the next review",
+    "Share them with the vendor"
+   ],
+   "answer": 1,
+   "explanation": "Resetting passwords alone is not enough, since stolen sessions and tokens can continue to work until revoked.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0272",
+   "q": "Which approach supports faster recovery from ransomware?",
+   "choices": [
+    "Ignoring the incident until backups finish",
+    "Disabling all monitoring",
+    "Tested offline or immutable backups",
+    "Paying the ransom promptly"
+   ],
+   "answer": 2,
+   "explanation": "Clean immutable backups let organizations restore without relying on attackers, and testing proves that recovery meets time targets.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0273",
+   "q": "Which document should be updated after the incident to improve future handling?",
+   "choices": [
+    "Vendor price lists",
+    "Office floor plans",
+    "Holiday calendar for the support team",
+    "Incident response playbooks"
+   ],
+   "answer": 3,
+   "explanation": "Updating playbooks incorporates what worked and failed, so future responders have better procedures and tooling.",
+   "source": "SY0-801 objective 4.9 (investigation and response)",
    "sh": "ok",
    "dom": "d4"
   }
