@@ -1665,7 +1665,7 @@
     "Risk mitigation",
     "Risk transference",
     "Risk acceptance",
-    "Risk avoidance"
+    "Risk mitigation through added controls"
    ],
    "answer": 1,
    "explanation": "Insurance moves part of the financial impact to a third party, which is transference. The company still owns the underlying risk and the work to reduce it.",
@@ -1770,7 +1770,7 @@
     "Risk tolerance",
     "Risk register",
     "Risk matrix",
-    "Risk owner"
+    "Risk owner assigned to the register entry"
    ],
    "answer": 0,
    "explanation": "Risk tolerance sets the boundary around appetite for a given objective. Exceeding tolerance normally forces escalation or treatment.",
@@ -2112,7 +2112,7 @@
    "id": "d5q-0091",
    "q": "Which US law governs the accuracy of financial reporting by public companies?",
    "choices": [
-    "HIPAA",
+    "The Health Insurance Portability Act",
     "FERPA",
     "COPPA",
     "Sarbanes-Oxley Act"
@@ -2232,7 +2232,7 @@
    "id": "d5q-0099",
    "q": "Which training approach gives employees a fake phishing email to measure how many click?",
    "choices": [
-    "Penetration test",
+    "Penetration test against the web servers",
     "Tabletop exercise",
     "Vulnerability scan",
     "Phishing simulation"
@@ -2277,7 +2277,7 @@
    "id": "d5q-0102",
    "q": "Who typically conducts an external audit for regulatory attestation?",
    "choices": [
-    "The helpdesk team",
+    "The internal system administration team",
     "The project sponsor",
     "An independent third party",
     "The system administrator"
@@ -2309,7 +2309,7 @@
    "choices": [
     "Change management policy",
     "Clean desk policy",
-    "Retention policy",
+    "Data retention and destruction policy",
     "Onboarding policy"
    ],
    "answer": 0,
@@ -2322,7 +2322,7 @@
    "id": "d5q-0105",
    "q": "Which framework provides five functions to organize cybersecurity activities across identify, protect, detect, respond, and recover?",
    "choices": [
-    "COBIT",
+    "COBIT governance framework for IT",
     "NIST Cybersecurity Framework",
     "PCI DSS",
     "ISO 9001"
@@ -2352,7 +2352,7 @@
    "id": "d5q-0107",
    "q": "Which governance document gives step by step instructions to complete a specific task?",
    "choices": [
-    "Policy",
+    "Policy statement approved by management",
     "Standard",
     "Charter",
     "Procedure"
@@ -2400,7 +2400,7 @@
     "Internal audit",
     "Patch team",
     "Change advisory board",
-    "Help desk"
+    "Help desk ticket triage team"
    ],
    "answer": 2,
    "explanation": "A CAB assesses impact, risk, and scheduling of proposed changes, which avoids conflicts and uncontrolled outages.",
@@ -2414,7 +2414,7 @@
    "choices": [
     "Network technician",
     "Data entry clerk",
-    "Backup operator",
+    "Backup operator with restore rights",
     "Chief information security officer"
    ],
    "answer": 3,
@@ -2429,7 +2429,7 @@
    "choices": [
     "Security steering committee",
     "Help desk team",
-    "Patch group",
+    "Patch deployment working group",
     "Vendor sales team"
    ],
    "answer": 0,
@@ -2490,7 +2490,7 @@
     "Separation of duties",
     "Job rotation",
     "Mandatory vacation",
-    "Clean desk"
+    "Clean desk and screen lock policy"
    ],
    "answer": 0,
    "explanation": "Dividing steps, such as requesting and approving payments, makes fraud require collusion.",
@@ -2577,7 +2577,7 @@
    "id": "d5q-0122",
    "q": "Which agreement defines how an employee may use a personal device for work?",
    "choices": [
-    "Backup policy",
+    "Backup and recovery policy for laptops",
     "Retirement policy",
     "Bring your own device policy",
     "Change policy"
@@ -2594,7 +2594,7 @@
    "choices": [
     "Wi-Fi analyzer",
     "Packet sniffer",
-    "Port scanner",
+    "Port scanner run from the help desk",
     "Mobile device management"
    ],
    "answer": 3,
@@ -2624,7 +2624,7 @@
    "choices": [
     "Data minimization",
     "Data classification",
-    "Data masking",
+    "Data masking for display fields",
     "Data sanitization"
    ],
    "answer": 1,
@@ -2730,7 +2730,7 @@
     "Cryptographic erase",
     "File copy",
     "Disk compression",
-    "Indexing"
+    "Indexing of storage volumes weekly"
    ],
    "answer": 0,
    "explanation": "If data was encrypted with a strong key, destroying the key renders the data unreadable, which is quick for large cloud or SSD storage.",
@@ -2790,7 +2790,7 @@
     "Passive reconnaissance",
     "Active scanning",
     "Exploitation",
-    "Persistence"
+    "Persistence on the compromised host"
    ],
    "answer": 0,
    "explanation": "Passive methods such as public records and search engines leave no traces on the target, which makes them hard to detect.",
@@ -2877,7 +2877,7 @@
    "id": "d5q-0142",
    "q": "Which security awareness practice reinforces training through periodic short lessons and reminders?",
    "choices": [
-    "Annual audit",
+    "Annual compliance audit of controls",
     "Backup rotation",
     "Continuous awareness training",
     "One time orientation"
@@ -2922,7 +2922,7 @@
    "id": "d5q-0145",
    "q": "Which document defines roles and expected actions during a security incident?",
    "choices": [
-    "Change calendar",
+    "Change calendar for maintenance windows",
     "Incident response plan",
     "Acceptable use policy",
     "Data retention policy"
@@ -3000,7 +3000,7 @@
     "Rectification",
     "Objection",
     "Data portability",
-    "Erasure"
+    "Erasure of all stored records"
    ],
    "answer": 2,
    "explanation": "Portability lets individuals receive their data in a structured, commonly used format and transfer it to another controller.",
@@ -3014,7 +3014,7 @@
    "choices": [
     "HIPAA",
     "FERPA",
-    "SOX",
+    "SOX financial reporting controls",
     "PCI DSS"
    ],
    "answer": 3,
@@ -3090,7 +3090,7 @@
     "ISO/IEC 27001",
     "ISO 9001",
     "PCI DSS",
-    "SOC 1"
+    "SOC 1 report on financial controls"
    ],
    "answer": 0,
    "explanation": "ISO 27001 specifies requirements for an information security management system and organizations can be certified by an accredited body.",
@@ -3150,7 +3150,7 @@
     "Access recertification",
     "Penetration testing",
     "Patch deployment",
-    "Key rotation"
+    "Cryptographic key rotation review"
    ],
    "answer": 0,
    "explanation": "Periodic reviews by managers confirm each person's access is still needed, and remove excess permissions that accumulate over time.",
@@ -3162,7 +3162,7 @@
    "id": "d5q-0161",
    "q": "After three failed audits of a control, management decides to fix it. Which document tracks the committed actions and dates?",
    "choices": [
-    "Data map",
+    "Data map of regulated information flows",
     "Corrective action plan",
     "Acceptable use policy",
     "Asset register"
@@ -3177,7 +3177,7 @@
    "id": "d5q-0162",
    "q": "A company wants to test whether its disaster recovery plan truly works by shutting down the primary site and failing over. Which test is this?",
    "choices": [
-    "Walkthrough",
+    "Walkthrough of the written recovery steps",
     "Checklist review",
     "Full interruption test",
     "Tabletop exercise"
@@ -3282,7 +3282,7 @@
    "id": "d5q-0169",
    "q": "Which clause lets a company end a vendor contract when security requirements are not met?",
    "choices": [
-    "Assignment",
+    "Assignment of the contract to another firm",
     "Termination for cause",
     "Auto renewal",
     "Volume discount"
@@ -3297,7 +3297,7 @@
    "id": "d5q-0170",
    "q": "A security team must choose one framework designed for risk based, voluntary improvement of critical infrastructure. Which one fits?",
    "choices": [
-    "HIPAA",
+    "HIPAA security and privacy rules",
     "FERPA",
     "NIST CSF",
     "PCI DSS"
@@ -3358,7 +3358,7 @@
    "q": "Which program lets cloud providers meet standardized US government security requirements once and reuse them?",
    "choices": [
     "GDPR",
-    "SOX",
+    "SOX internal control attestation program",
     "FedRAMP",
     "HIPAA"
    ],
@@ -3374,7 +3374,7 @@
    "choices": [
     "PCI DSS",
     "ISO 22301",
-    "ITIL",
+    "ITIL service management practices",
     "CIS Controls"
    ],
    "answer": 3,
@@ -3465,7 +3465,7 @@
     "Data flow mapping",
     "Risk matrix scoring",
     "Gap analysis only",
-    "Penetration test"
+    "Penetration test of the exposed applications"
    ],
    "answer": 1,
    "explanation": "A matrix multiplies or plots likelihood and impact to rank risks, so teams can prioritize which to treat first.",
@@ -3477,7 +3477,7 @@
    "id": "d5q-0182",
    "q": "Which key risk indicator would most clearly show worsening patch hygiene?",
    "choices": [
-    "Number of badge swipes",
+    "Number of badge swipes at the front door each week",
     "Server room temperature",
     "Growing count of overdue critical patches",
     "Rising number of employees"
@@ -3494,7 +3494,7 @@
    "choices": [
     "Number of office plants",
     "Annual leave days",
-    "Printer jams",
+    "Printer jams per month across the offices",
     "Mean time to detect and respond"
    ],
    "answer": 3,
@@ -3657,7 +3657,7 @@
    "id": "d5q-0194",
    "q": "A firm outsources payment processing to a specialist so the specialist handles card data. Which response is this?",
    "choices": [
-    "Avoidance",
+    "Avoidance by dropping the service",
     "Deterrence",
     "Transference",
     "Acceptance"
@@ -3702,7 +3702,7 @@
    "id": "d5q-0197",
    "q": "Which exercise would best find single points of failure in a business process?",
    "choices": [
-    "Code review",
+    "Code review of the newest release",
     "Business impact analysis",
     "Phishing simulation",
     "Password audit"
@@ -3720,7 +3720,7 @@
     "Age of equipment",
     "Size of the facility",
     "Impact per hour of downtime",
-    "Number of staff"
+    "Number of staff assigned to the process"
    ],
    "answer": 2,
    "explanation": "Putting a loss figure on downtime lets leaders compare processes and set recovery priorities and budgets.",
@@ -3762,7 +3762,7 @@
    "id": "d5q-0201",
    "q": "A business can lose at most 15 minutes of data. Which backup approach best fits?",
    "choices": [
-    "Annual tape",
+    "Annual tape rotation to an offsite vault",
     "Continuous replication",
     "Weekly full backup",
     "Monthly archive"
@@ -3854,7 +3854,7 @@
    "choices": [
     "Single loss expectancy",
     "Exposure factor",
-    "Recovery time",
+    "Recovery time objective in hours",
     "Annualized rate of occurrence"
    ],
    "answer": 3,
@@ -3900,7 +3900,7 @@
     "Point in time audit",
     "Exit interview",
     "Continuous monitoring",
-    "Annual review"
+    "Annual review of the control set"
    ],
    "answer": 2,
    "explanation": "Continuous monitoring provides current risk visibility, instead of a snapshot that may be outdated within weeks.",
@@ -3929,7 +3929,7 @@
    "choices": [
     "Memorandum of understanding",
     "Master service agreement",
-    "Statement of work",
+    "Statement of work for one project",
     "Non-disclosure agreement"
    ],
    "answer": 0,
@@ -3958,7 +3958,7 @@
    "q": "Which agreement covers how two companies will interconnect their networks securely?",
    "choices": [
     "Bill of lading",
-    "Lease",
+    "Lease agreement for the data center space",
     "Interconnection security agreement",
     "Service level agreement"
    ],
@@ -3973,7 +3973,7 @@
    "q": "Which term describes a vendor evaluation using a standard questionnaire about its controls?",
    "choices": [
     "Penetration test",
-    "Port scan",
+    "Port scan of the vendor's public range",
     "Exit survey",
     "Security questionnaire"
    ],
@@ -3989,7 +3989,7 @@
    "choices": [
     "Due diligence",
     "Termination",
-    "Re-imaging",
+    "Re-imaging of the acquired company's laptops",
     "Load testing"
    ],
    "answer": 0,
@@ -4005,11 +4005,521 @@
     "Regional offices",
     "Single source dependency",
     "Competitive pricing",
-    "Open standards"
+    "Adoption of open standards for interfaces"
    ],
    "answer": 1,
    "explanation": "Reliance on one supplier creates a point of failure, so contracts and alternate sources help ensure continuity.",
    "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0218",
+   "q": "Which training topic best helps employees spot a fraudulent invoice request from a \"vendor\"?",
+   "choices": [
+    "Locking the screen",
+    "Using a VPN",
+    "Verifying payment changes through a known contact",
+    "Creating longer passwords"
+   ],
+   "answer": 2,
+   "explanation": "Business email compromise depends on trust, so a callback to a known number, not the number in the email, breaks the attack.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0219",
+   "q": "Which behavior is a sign of good security culture?",
+   "choices": [
+    "Staff hide incidents",
+    "Staff share passwords",
+    "Staff avoid training",
+    "Staff report mistakes quickly without fear of blame"
+   ],
+   "answer": 3,
+   "explanation": "People who report early limit damage, and a blame free approach encourages reporting.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0220",
+   "q": "Which awareness activity targets new hires?",
+   "choices": [
+    "Security orientation at onboarding",
+    "Annual penetration test",
+    "Quarterly patching",
+    "Firewall rule review"
+   ],
+   "answer": 0,
+   "explanation": "Early training sets expectations, covers policies like acceptable use, and gets acknowledgements signed on day one.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0221",
+   "q": "Which training should system administrators receive beyond general awareness?",
+   "choices": [
+    "Marketing basics",
+    "Role specific training on secure administration",
+    "Less training",
+    "Only general slides"
+   ],
+   "answer": 1,
+   "explanation": "Privileged users face different risks, so training covers secure configuration, logging, and protecting admin credentials.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0222",
+   "q": "Which program element gives staff a simple way to report suspected phishing?",
+   "choices": [
+    "A new VPN",
+    "A bigger firewall",
+    "A report phishing button",
+    "A longer password"
+   ],
+   "answer": 2,
+   "explanation": "Easy reporting increases the number of reports and gives security quick visibility into campaigns targeting the company.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0223",
+   "q": "Which action helps reduce social engineering at a reception desk?",
+   "choices": [
+    "Allowing any visitor in",
+    "Leaving doors propped open",
+    "Sharing access codes",
+    "Verifying visitors and issuing badges and escorts"
+   ],
+   "answer": 3,
+   "explanation": "Controlled visitor processes keep unauthorized people from walking in with confidence or fake credentials.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0224",
+   "q": "Which behavior increases risk when working remotely?",
+   "choices": [
+    "Using public Wi-Fi without a VPN",
+    "Using a company laptop",
+    "Locking the screen",
+    "Enabling disk encryption"
+   ],
+   "answer": 0,
+   "explanation": "Open networks allow snooping and on-path attacks, so VPNs and TLS are required for remote work on untrusted networks.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0225",
+   "q": "Which practice protects data when traveling to high risk countries?",
+   "choices": [
+    "Sharing passwords with hotel staff",
+    "Using loaner devices and wiping them afterward",
+    "Carrying all data",
+    "Disabling updates"
+   ],
+   "answer": 1,
+   "explanation": "Clean devices contain only what is needed, so border inspection or theft exposes less information.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0226",
+   "q": "Which policy covers how employees may use social media regarding company information?",
+   "choices": [
+    "Retention policy",
+    "Patch management policy for servers",
+    "Social media policy",
+    "Backup policy"
+   ],
+   "answer": 2,
+   "explanation": "These policies set rules on sharing company details and warn about oversharing that helps social engineers.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0227",
+   "q": "Which step is part of a good password habit taught in awareness training?",
+   "choices": [
+    "Reuse one strong password",
+    "Write passwords on a monitor note",
+    "Share with coworkers",
+    "Use a unique passphrase for each account with a manager"
+   ],
+   "answer": 3,
+   "explanation": "Unique credentials limit damage from breaches, and a manager makes it practical to have many long ones.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0228",
+   "q": "Which reaction is correct when a user finds an unknown USB drive?",
+   "choices": [
+    "Hand it to security without plugging it in",
+    "Plug it in to find the owner",
+    "Take it home",
+    "Format it on a work PC"
+   ],
+   "answer": 0,
+   "explanation": "Unknown media may contain malware, so it should be reported and examined in an isolated environment by trained staff.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0229",
+   "q": "Which indicator shows a message may be phishing?",
+   "choices": [
+    "A calendar invite from a coworker",
+    "Urgent language and a mismatched sender address",
+    "A known sender with proper signature",
+    "Plain greetings"
+   ],
+   "answer": 1,
+   "explanation": "Pressure, odd sender domains, and unexpected requests are common signs, but even polished messages can be malicious.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0230",
+   "q": "Which hazard comes from posting a photo of a desk with a visible badge or whiteboard?",
+   "choices": [
+    "Better morale from sharing office photos",
+    "Longer battery",
+    "Information leakage",
+    "Faster printing"
+   ],
+   "answer": 2,
+   "explanation": "Images can reveal sensitive details that help attackers, such as names, systems, and passwords.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0231",
+   "q": "Which term describes an employee who unknowingly helps attackers through a mistake?",
+   "choices": [
+    "Malicious insider",
+    "Hacktivist acting for a political cause",
+    "Nation-state",
+    "Unintentional insider"
+   ],
+   "answer": 3,
+   "explanation": "Many insider incidents are accidents, such as misdirected emails. Training and technical controls reduce them.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0232",
+   "q": "Which activity measures whether training changes real behavior?",
+   "choices": [
+    "Phishing simulations and trend tracking",
+    "Counting slides",
+    "Measuring room size",
+    "Printing certificates"
+   ],
+   "answer": 0,
+   "explanation": "Behavior metrics over time show if click rates fall and report rates rise, which is the real measure of success.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0233",
+   "q": "Which action is best for a user who suspects their account was compromised?",
+   "choices": [
+    "Tell no one and wait to see what happens",
+    "Report it immediately to security",
+    "Wait to see what happens",
+    "Delete the account"
+   ],
+   "answer": 1,
+   "explanation": "Fast reporting lets responders reset credentials, revoke sessions, and look for related activity before damage spreads.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0234",
+   "q": "Which security program step defines who does what during an incident, including contact numbers?",
+   "choices": [
+    "Asset tag list",
+    "Backup rotation",
+    "Incident response roles and escalation list",
+    "Patch calendar"
+   ],
+   "answer": 2,
+   "explanation": "Clear roles reduce delay and confusion, and contact lists must be current and available when systems are down.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0235",
+   "q": "Which communication practice applies during an incident?",
+   "choices": [
+    "Post details on social media",
+    "Email the whole company details",
+    "Discuss in public places",
+    "Share information on a need to know basis through approved channels"
+   ],
+   "answer": 3,
+   "explanation": "Controlled communication prevents leaks, protects evidence and legal position, and keeps messages consistent.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0236",
+   "q": "Which team member usually speaks to the press about a breach?",
+   "choices": [
+    "Designated communications or public relations lead",
+    "Any analyst",
+    "The intern",
+    "A random manager"
+   ],
+   "answer": 0,
+   "explanation": "Only authorized spokespeople should make public statements, to keep messages accurate and legally reviewed.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0237",
+   "q": "Which stakeholder must be consulted before notifying regulators of a breach?",
+   "choices": [
+    "Procurement",
+    "Legal counsel",
+    "Facilities",
+    "Marketing"
+   ],
+   "answer": 1,
+   "explanation": "Legal advises on notification duties, privilege, and wording. Missing a legal obligation can lead to major penalties.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0238",
+   "q": "Which document records the decisions, actions, and times during an incident?",
+   "choices": [
+    "Marketing plan for the product launch",
+    "Vendor contract",
+    "Incident timeline and log",
+    "Asset register"
+   ],
+   "answer": 2,
+   "explanation": "A timeline supports the investigation, post incident review, and any legal or regulatory process.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0239",
+   "q": "Which decision would a business continuity plan address?",
+   "choices": [
+    "How to buy more disks",
+    "How to write code faster",
+    "How to set up a Wi-Fi network",
+    "How critical operations continue during disruption"
+   ],
+   "answer": 3,
+   "explanation": "BCP covers keeping the business running by planning for people, facilities, suppliers, and processes during disruptions.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0240",
+   "q": "Which plan focuses on restoring IT systems after a disaster?",
+   "choices": [
+    "Disaster recovery plan",
+    "Marketing plan",
+    "Staffing plan for the help desk team",
+    "Training plan"
+   ],
+   "answer": 0,
+   "explanation": "A DR plan covers technology recovery steps, priorities, and responsibilities, and supports the broader continuity plan.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0241",
+   "q": "Which exercise tests that staff know where to go and what to do during an evacuation?",
+   "choices": [
+    "Patch test",
+    "Fire drill",
+    "Penetration test",
+    "Code review"
+   ],
+   "answer": 1,
+   "explanation": "Drills build muscle memory and show gaps in the plan, such as blocked exits or unclear assembly points.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0242",
+   "q": "Which information is crucial in a continuity plan's contact list?",
+   "choices": [
+    "Work phone extensions only",
+    "Social media handles",
+    "Alternate contact methods outside the corporate network",
+    "Only email addresses"
+   ],
+   "answer": 2,
+   "explanation": "If the company network is down, staff need personal or out of band ways to be reached.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0243",
+   "q": "Which provision ensures key staff can work if the office is unusable?",
+   "choices": [
+    "More posters",
+    "Extra chairs",
+    "Extended lunch hours",
+    "Remote work and alternate site arrangements"
+   ],
+   "answer": 3,
+   "explanation": "Alternate work arrangements keep critical roles functioning, with secure remote access planned and tested in advance.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0244",
+   "q": "Which analysis identifies which suppliers are critical to operations?",
+   "choices": [
+    "Dependency mapping",
+    "Port scanning",
+    "Patch review",
+    "Mailbox cleanup"
+   ],
+   "answer": 0,
+   "explanation": "Mapping dependencies shows where a supplier failure could stop operations and which alternatives are needed.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0245",
+   "q": "Which control addresses the loss of a key person in a security team?",
+   "choices": [
+    "More antivirus",
+    "Documented procedures and cross training",
+    "Longer passwords",
+    "Bigger servers"
+   ],
+   "answer": 1,
+   "explanation": "Written runbooks and shared knowledge keep the team effective when someone leaves or is absent.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0246",
+   "q": "Which activity validates that backup tapes stored offsite can be retrieved quickly?",
+   "choices": [
+    "Buying more tapes",
+    "Ignoring them",
+    "Periodic retrieval and restore testing",
+    "Labeling only"
+   ],
+   "answer": 2,
+   "explanation": "Testing the process proves media is readable and that logistics meet the recovery time target.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0247",
+   "q": "Which evidence suggests a security program is maturing?",
+   "choices": [
+    "More tools purchased",
+    "Longer meetings",
+    "More policies written",
+    "Declining time to detect and improved audit results"
+   ],
+   "answer": 3,
+   "explanation": "Outcomes such as faster detection and fewer repeat findings show real improvement, not spending or document volume.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0248",
+   "q": "Which role reviews security exceptions and policy updates for the organization?",
+   "choices": [
+    "Governance or risk committee",
+    "Printer vendor",
+    "Receptionist at the front desk team",
+    "Build contractor"
+   ],
+   "answer": 0,
+   "explanation": "A committee with business and security leaders gives consistent decisions and documented accountability.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0249",
+   "q": "Which practice ensures policies stay current?",
+   "choices": [
+    "Sharing by word of mouth",
+    "Scheduled reviews and version control",
+    "Never updating",
+    "Updating only after incidents"
+   ],
+   "answer": 1,
+   "explanation": "Policies are reviewed on a cycle, and when laws or systems change, with approvals and version history kept.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0250",
+   "q": "Which measure confirms employees have read and accepted policy?",
+   "choices": [
+    "Posting on a wall",
+    "No evidence",
+    "Signed or electronic acknowledgement",
+    "Verbal assumption"
+   ],
+   "answer": 2,
+   "explanation": "Recording acknowledgement shows that staff were informed, which supports enforcement and compliance evidence.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0251",
+   "q": "Which discipline approach supports policy enforcement?",
+   "choices": [
+    "Random punishments",
+    "No consequences",
+    "Verbal threats",
+    "Defined, consistent sanctions in policy"
+   ],
+   "answer": 3,
+   "explanation": "Clear and consistently applied consequences make policies credible and defensible in disputes.",
+   "source": "SY0-801 objective 5.6 (security awareness and program)",
    "sh": "ok",
    "dom": "d5"
   }
