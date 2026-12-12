@@ -2217,6 +2217,1746 @@
    "source": "SY0-801 objective 2.2 (attack vectors)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0057",
+   "q": "Which malware type spreads by itself across a network without user action?",
+   "choices": [
+    "Rootkit",
+    "Worm",
+    "Trojan",
+    "Logic bomb"
+   ],
+   "answer": 1,
+   "explanation": "Worms self-propagate by exploiting reachable hosts. A trojan needs a user to run it, and a rootkit only hides an existing intrusion.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0058",
+   "q": "Which malware hides its presence by modifying the operating system kernel?",
+   "choices": [
+    "Worm",
+    "Keylogger",
+    "Rootkit",
+    "Adware"
+   ],
+   "answer": 2,
+   "explanation": "A rootkit intercepts system calls so its files and processes are invisible to ordinary tools, which is why out-of-band scanning is needed.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0059",
+   "q": "A program looks like a free PDF converter but installs a remote access tool in the background. Which type is this?",
+   "choices": [
+    "Worm",
+    "Ransomware",
+    "Wiper",
+    "Trojan"
+   ],
+   "answer": 3,
+   "explanation": "A trojan disguises itself as wanted software. Unlike a worm it does not self-replicate; the user installs it themselves.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0060",
+   "q": "Malware that encrypts files and demands payment is best described as:",
+   "choices": [
+    "Ransomware",
+    "Spyware",
+    "Rootkit",
+    "Logic bomb"
+   ],
+   "answer": 0,
+   "explanation": "Ransomware denies access to data and sells it back. Reliable offline backups and tested restores are the primary defence.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0061",
+   "q": "Code that triggers destructive action on a specific date is a:",
+   "choices": [
+    "Keylogger",
+    "Logic bomb",
+    "Worm",
+    "Rootkit"
+   ],
+   "answer": 1,
+   "explanation": "A logic bomb waits for a condition such as a date or the removal of an employee record, then executes its payload.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0062",
+   "q": "Which malware is designed to record keystrokes for credential theft?",
+   "choices": [
+    "Botnet",
+    "Dropper",
+    "Keylogger",
+    "Wiper"
+   ],
+   "answer": 2,
+   "explanation": "Keyloggers capture input, often for banking or corporate credentials. Some are hardware devices attached between keyboard and host.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0063",
+   "q": "Which malware technique makes each infection look different to evade signatures?",
+   "choices": [
+    "Steganography",
+    "Armouring",
+    "Tunnelling",
+    "Polymorphism"
+   ],
+   "answer": 3,
+   "explanation": "Polymorphic code changes its own appearance while keeping the same behaviour, so hash-based detection fails and behaviour detection is required.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0064",
+   "q": "A small program whose only job is to download and run the real payload is called a:",
+   "choices": [
+    "Dropper",
+    "Rootkit",
+    "Wiper",
+    "Ransom note"
+   ],
+   "answer": 0,
+   "explanation": "Droppers and loaders install the second stage, which keeps the first stage small and harder to detect by signature.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0065",
+   "q": "What does a cryptominer on a compromised cloud account primarily cause?",
+   "choices": [
+    "Certificate expiry",
+    "Unexpected compute cost",
+    "Data loss",
+    "Network downtime"
+   ],
+   "answer": 1,
+   "explanation": "Mining consumes CPU and GPU quota, so the first sign is often a billing spike rather than a functional failure.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0066",
+   "q": "Which detection method compares file content against known malicious hashes?",
+   "choices": [
+    "Heuristic",
+    "Anomaly-based",
+    "Signature-based",
+    "Behaviour-based"
+   ],
+   "answer": 2,
+   "explanation": "Signatures match known bad content, which is fast and precise but blind to new variants. Behaviour and anomaly detection cover that gap.",
+   "source": "SY0-801 objective 2.3 (detection)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0067",
+   "q": "Which control best detects living-off-the-land activity on an endpoint?",
+   "choices": [
+    "Antivirus signature updates",
+    "A host firewall",
+    "Disk encryption",
+    "Behavioural EDR telemetry"
+   ],
+   "answer": 3,
+   "explanation": "The attacker uses tools that already exist, so only process lineage and command-line behaviour distinguish malicious use.",
+   "source": "SY0-801 objective 2.3 (detection)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0068",
+   "q": "What is an indicator of compromise?",
+   "choices": [
+    "Observable evidence that a system was attacked",
+    "A vendor patch",
+    "A firewall rule",
+    "A licence key"
+   ],
+   "answer": 0,
+   "explanation": "IoCs include hashes, domains, IP addresses and registry artefacts. They are useful for hunting but age quickly as attackers change infrastructure.",
+   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0069",
+   "q": "Which is a tactic, technique or procedure rather than an indicator?",
+   "choices": [
+    "A domain name",
+    "A sequence of behaviours describing how an actor operates",
+    "A malicious file hash",
+    "An IP address"
+   ],
+   "answer": 1,
+   "explanation": "TTPs describe behaviour and outlive infrastructure changes, which makes them more durable intelligence than hashes or IPs.",
+   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0070",
+   "q": "What does CVSS measure?",
+   "choices": [
+    "The vendor's patch speed",
+    "The number of affected users",
+    "The severity of a vulnerability's technical characteristics",
+    "The likelihood of exploitation in the wild"
+   ],
+   "answer": 2,
+   "explanation": "CVSS scores intrinsic severity. Exploitation likelihood comes from other signals such as EPSS, threat intelligence and exposure.",
+   "source": "SY0-801 objective 2.4 (risk)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0071",
+   "q": "Why should patch priority consider exposure as well as severity?",
+   "choices": [
+    "Severity scores are usually wrong",
+    "Vendors prefer small patches",
+    "Exposure has no effect on risk",
+    "A critical flaw on an unreachable host is less urgent than a moderate one exposed to the internet"
+   ],
+   "answer": 3,
+   "explanation": "Risk is likelihood times impact, and reachability drives likelihood. A high score behind three layers of control can wait behind an exposed medium one.",
+   "source": "SY0-801 objective 2.4 (risk)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0072",
+   "q": "Which vulnerability class lets an attacker make the server fetch an internal URL?",
+   "choices": [
+    "Server-side request forgery",
+    "Cross-site scripting",
+    "SQL injection",
+    "Open redirect"
+   ],
+   "answer": 0,
+   "explanation": "SSRF abuses the server's network position to reach internal services such as metadata endpoints. Allowlisting destinations is the main mitigation.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0073",
+   "q": "An API returns another customer's record when the identifier is changed in the request. Which flaw is this?",
+   "choices": [
+    "Race condition",
+    "Insecure direct object reference",
+    "Cross-site scripting",
+    "Buffer overflow"
+   ],
+   "answer": 1,
+   "explanation": "The server authorised the request but not the object. Every object access must check that the caller owns or may see that record.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0074",
+   "q": "Which attack relies on a page being framed inside an invisible iframe?",
+   "choices": [
+    "SQL injection",
+    "Smurf attack",
+    "Clickjacking",
+    "Session fixation"
+   ],
+   "answer": 2,
+   "explanation": "The victim clicks a disguised control on the attacker's page. Frame-ancestors and X-Frame-Options prevent the framing.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0075",
+   "q": "What is the risk of deserialising untrusted data?",
+   "choices": [
+    "It uses too much memory",
+    "It breaks encryption",
+    "It requires a certificate",
+    "It can execute attacker-controlled code during object creation"
+   ],
+   "answer": 3,
+   "explanation": "Deserialisation can instantiate arbitrary classes and run their code. Prefer signed or schema-validated payloads over native serialisation.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0076",
+   "q": "A cloud storage bucket is set to public read. Which vulnerability category does this represent?",
+   "choices": [
+    "Misconfiguration",
+    "Zero-day exploit",
+    "Buffer overflow",
+    "Race condition"
+   ],
+   "answer": 0,
+   "explanation": "The code was not broken; the configuration exposed data. Continuous configuration scanning is the control that catches it.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0077",
+   "q": "Which is an example of a legacy platform risk?",
+   "choices": [
+    "A segmented guest network",
+    "An end-of-life server with no vendor support",
+    "A patched container image",
+    "A rotating key schedule"
+   ],
+   "answer": 1,
+   "explanation": "End-of-life means no fixes, so the platform accumulates permanent vulnerabilities and must be isolated and replaced.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0078",
+   "q": "Why is a virtual machine escape considered a serious vulnerability?",
+   "choices": [
+    "It disables backups",
+    "It expires certificates",
+    "It breaks the isolation boundary between guest and host",
+    "It slows the hypervisor"
+   ],
+   "answer": 2,
+   "explanation": "Escaping the guest gives access to the host and every other guest on it, which is why hypervisor patching and hardening matter.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0079",
+   "q": "Which mobile risk is created by sideloading apps from outside the official store?",
+   "choices": [
+    "Slower charging",
+    "Reduced screen brightness",
+    "Longer update times",
+    "Installing unvetted code with excessive permissions"
+   ],
+   "answer": 3,
+   "explanation": "Outside the store there is no review or revocation, so malware and over-broad permissions reach the device directly.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0080",
+   "q": "What does an attacker achieve with a downgrade attack on TLS?",
+   "choices": [
+    "Forcing a weaker protocol version that can be broken",
+    "Faster encryption",
+    "A longer session key",
+    "A new certificate"
+   ],
+   "answer": 0,
+   "explanation": "If both sides allow old versions, the attacker can push the handshake to a weak suite. Enforcing a minimum version prevents it.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0081",
+   "q": "Which practice reduces the risk from a compromised dependency in a build pipeline?",
+   "choices": [
+    "Disabling build logs",
+    "Pinning versions and verifying checksums and signatures",
+    "Building as root",
+    "Storing secrets in the pipeline file"
+   ],
+   "answer": 1,
+   "explanation": "Pinning stops silent substitution, and signature checks prove the artefact is the one the maintainer published.",
+   "source": "SY0-801 objective 2.2 (supply chain)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0082",
+   "q": "What is the security concern with a public S3-style bucket used for backups?",
+   "choices": [
+    "Backups lose compression",
+    "Backups cannot be restored",
+    "Backups become readable and deletable by outsiders",
+    "Backups take longer"
+   ],
+   "answer": 2,
+   "explanation": "A public backup bucket exposes the data and lets an attacker destroy the recovery path before launching ransomware.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0083",
+   "q": "Which condition makes a social engineering attack against a vendor more likely to succeed?",
+   "choices": [
+    "The vendor uses encryption",
+    "The vendor has an office",
+    "The vendor publishes a privacy policy",
+    "The vendor has a shared support inbox with no verification"
+   ],
+   "answer": 3,
+   "explanation": "Without identity verification, an attacker who knows a ticket number can request changes. Verification procedures are the control.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0084",
+   "q": "What is prompt injection in an AI system?",
+   "choices": [
+    "Untrusted input that overrides the model's instructions",
+    "A database query attack",
+    "A network flood",
+    "A certificate error"
+   ],
+   "answer": 0,
+   "explanation": "Content the model processes can contain instructions that hijack its behaviour, especially when it has access to tools or private data.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0085",
+   "q": "An attacker plants biased records in a model's training data. Which risk is this?",
+   "choices": [
+    "Hallucination",
+    "Data poisoning",
+    "Model inversion",
+    "Prompt injection"
+   ],
+   "answer": 1,
+   "explanation": "Poisoning corrupts behaviour at the source and can persist across retraining, so training data provenance and review matter.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0086",
+   "q": "Which risk is created by pasting customer data into a public AI chat tool?",
+   "choices": [
+    "Slower responses",
+    "Higher storage cost",
+    "Disclosure of confidential data to a third party",
+    "Loss of formatting"
+   ],
+   "answer": 2,
+   "explanation": "The data leaves the organisation's control and may be retained or used for training. Approved tools and data handling rules are the control.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0087",
+   "q": "What is model inversion?",
+   "choices": [
+    "Reversing a hash",
+    "Decrypting a session key",
+    "Rewriting source code",
+    "Reconstructing training data or sensitive attributes from model output"
+   ],
+   "answer": 3,
+   "explanation": "A model can leak information about its training set, which is why personal data should not be used for training without controls.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0088",
+   "q": "Which control best limits the damage from an AI agent that can call internal tools?",
+   "choices": [
+    "Least-privilege tool permissions and human approval for high-impact actions",
+    "A larger context window",
+    "A friendlier prompt",
+    "More training data"
+   ],
+   "answer": 0,
+   "explanation": "An agent with a stolen or hijacked instruction can only do what its permissions allow, so scope and approval gates are the real control.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0089",
+   "q": "Why is over-reliance on an AI assistant a security risk?",
+   "choices": [
+    "It cannot read files",
+    "Confident output can be wrong and is accepted without checking",
+    "It uses too much electricity",
+    "It types too quickly"
+   ],
+   "answer": 1,
+   "explanation": "Hallucinated detail, such as a wrong command or citation, becomes an incident when it is applied without verification.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0090",
+   "q": "What is shadow AI?",
+   "choices": [
+    "A hidden network segment",
+    "A backup AI system",
+    "Employees using unapproved AI tools with company data",
+    "An AI model trained in secret"
+   ],
+   "answer": 2,
+   "explanation": "Shadow AI mirrors shadow IT: data flows to services the organisation has not assessed, contracted with or logged.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0091",
+   "q": "Which AI risk does a deepfake video of a finance director create?",
+   "choices": [
+    "Faster network scanning",
+    "Weaker encryption",
+    "Larger log files",
+    "Fraudulent authorisation of a payment"
+   ],
+   "answer": 3,
+   "explanation": "Synthetic media defeats voice and face recognition, so payment approvals need a second channel such as a callback.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0092",
+   "q": "Which measure best protects against adversarial input designed to fool a classifier?",
+   "choices": [
+    "Human review for consequential decisions",
+    "A faster GPU",
+    "A larger logo",
+    "Shorter prompts"
+   ],
+   "answer": 0,
+   "explanation": "Adversarial examples are crafted to look normal to the model, so a person must own consequential outcomes.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0093",
+   "q": "Why should an organisation keep an inventory of AI models and tools in use?",
+   "choices": [
+    "To pick a colour scheme",
+    "To know where data flows and who owns each risk",
+    "To reduce licence costs only",
+    "To speed up inference"
+   ],
+   "answer": 1,
+   "explanation": "You cannot secure or govern what you have not recorded. The inventory is the basis for review, logging and incident response.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0094",
+   "q": "What does a ransomware note delivered after encryption mainly indicate?",
+   "choices": [
+    "Backups are intact",
+    "The network is isolated",
+    "The encryption stage completed",
+    "The initial access failed"
+   ],
+   "answer": 2,
+   "explanation": "The note appears at the end of the encryption run, so by then persistence and exfiltration may already have happened.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0095",
+   "q": "Which indicator suggests data exfiltration rather than normal backup traffic?",
+   "choices": [
+    "Nightly transfers to the approved backup target",
+    "A steady inbound rate",
+    "Periodic log rotation",
+    "Large outbound transfers to an unfamiliar cloud host outside backup windows"
+   ],
+   "answer": 3,
+   "explanation": "Volume, destination and timing together separate exfiltration from expected traffic. Any one alone is weak evidence.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0096",
+   "q": "What is a botnet used for?",
+   "choices": [
+    "Coordinating many compromised hosts for attacks",
+    "Encrypting backups",
+    "Managing licences",
+    "Synchronising time"
+   ],
+   "answer": 0,
+   "explanation": "The bot herder commands infected hosts for DDoS, spam, credential stuffing and proxying, which spreads the source of attacks.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0097",
+   "q": "Which vulnerability allows an attacker to force a victim's browser to submit an authenticated request?",
+   "choices": [
+    "Directory traversal",
+    "Cross-site request forgery",
+    "Cross-site scripting",
+    "SQL injection"
+   ],
+   "answer": 1,
+   "explanation": "The browser attaches the session cookie automatically. Anti-CSRF tokens and SameSite cookies break the forged request.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0098",
+   "q": "Which condition makes a pass-the-hash attack possible?",
+   "choices": [
+    "MFA is enabled",
+    "The host is patched",
+    "Reusable credential material is exposed to the attacker",
+    "The password is long"
+   ],
+   "answer": 2,
+   "explanation": "The attacker replays a captured hash instead of cracking it. Credential Guard, tiering and avoiding local admin reuse limit it.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0099",
+   "q": "Why is an unquoted service path a privilege escalation risk on Windows?",
+   "choices": [
+    "It slows the boot",
+    "It disables logging",
+    "It changes the timezone",
+    "A lower-privileged user can place a binary in a directory the service loads first"
+   ],
+   "answer": 3,
+   "explanation": "The service looks up the executable in several locations, so a writable directory earlier in the search order wins.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0100",
+   "q": "What does an attacker gain from DNS cache poisoning?",
+   "choices": [
+    "Traffic is redirected to a host of their choosing",
+    "The domain expires",
+    "The certificate is revoked",
+    "The server reboots"
+   ],
+   "answer": 0,
+   "explanation": "Poisoned records send victims to the attacker's server while the name looks correct, which enables credential theft.",
+   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0101",
+   "q": "Which vulnerability is present when a session identifier stays the same after login?",
+   "choices": [
+    "Cross-site scripting",
+    "Session fixation",
+    "Session hijacking",
+    "Clickjacking"
+   ],
+   "answer": 1,
+   "explanation": "The attacker sets a known identifier before login and inherits the authenticated session. Rotating the identifier at login prevents it.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0102",
+   "q": "Which source of threat intelligence is an official vendor security advisory?",
+   "choices": [
+    "Social media rumour",
+    "Peer gossip",
+    "Vendor advisory feed",
+    "Dark web forum"
+   ],
+   "answer": 2,
+   "explanation": "Vendor advisories are authoritative for their own products and include affected versions and fixes, which makes them actionable.",
+   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0103",
+   "q": "What is the value of sharing indicators through an ISAC?",
+   "choices": [
+    "It reduces licence cost",
+    "It replaces firewalls",
+    "It encrypts traffic",
+    "Members see attacks against peers earlier"
+   ],
+   "answer": 3,
+   "explanation": "Sector sharing gives early warning of campaigns before they reach you, at the cost of needing to filter for relevance.",
+   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0104",
+   "q": "Which practice reduces the risk from an insider with legitimate access?",
+   "choices": [
+    "Monitoring and least privilege",
+    "Longer passwords",
+    "Faster internet",
+    "Larger monitors"
+   ],
+   "answer": 0,
+   "explanation": "Access limits what an insider can reach, and monitoring makes misuse visible. Neither is sufficient alone.",
+   "source": "SY0-801 objective 2.1 (insider threat)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0105",
+   "q": "Why is an email from an internal address not automatically trustworthy?",
+   "choices": [
+    "Internal mail has no headers",
+    "Senders can be spoofed or an account compromised",
+    "Internal mail is never scanned",
+    "Internal mail is unencrypted"
+   ],
+   "answer": 1,
+   "explanation": "SPF, DKIM and DMARC plus user reporting catch spoofing, and account compromise makes a real internal address hostile.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0106",
+   "q": "Which indicator suggests an attacker is staging data before exfiltration?",
+   "choices": [
+    "A timezone change",
+    "A driver update",
+    "Compressed archives appearing in a temp directory",
+    "A new printer queue"
+   ],
+   "answer": 2,
+   "explanation": "Collecting and compressing files before sending them out is a recognisable staging pattern that file-integrity and EDR tools can flag.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0107",
+   "q": "What is a watering hole attack's main advantage over mass phishing?",
+   "choices": [
+    "It needs no infrastructure",
+    "It cannot be detected",
+    "It avoids email filters only",
+    "It reaches a specific group through a site they already trust"
+   ],
+   "answer": 3,
+   "explanation": "Pre-selecting a site the target group visits raises the hit rate and lowers suspicion, at the cost of more reconnaissance.",
+   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0108",
+   "q": "Which vulnerability lets an attacker reuse an old captured authentication exchange?",
+   "choices": [
+    "Replay attack",
+    "Race condition",
+    "Buffer overflow",
+    "Clickjacking"
+   ],
+   "answer": 0,
+   "explanation": "Without nonces or timestamps a captured exchange stays valid. Protocol design, not user training, is the fix.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0109",
+   "q": "Why is patching firmware important for server security?",
+   "choices": [
+    "It speeds up the network",
+    "Firmware flaws can bypass the operating system's controls",
+    "It improves the screen resolution",
+    "It reduces cable count"
+   ],
+   "answer": 1,
+   "explanation": "A compromised baseboard management controller or UEFI can persist below the OS and defeat reinstallation.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0110",
+   "q": "Which behaviour is characteristic of a credential harvester on a phishing page?",
+   "choices": [
+    "A page that downloads a PDF",
+    "A page that plays audio",
+    "A lookalike login page that forwards the victim to the real site after capture",
+    "A page that only shows an image"
+   ],
+   "answer": 2,
+   "explanation": "Forwarding the victim to the genuine site hides the theft, which is why the URL and MFA prompts are the real signals.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0111",
+   "q": "Which risk does an over-permissioned third-party SaaS integration create?",
+   "choices": [
+    "It uses more storage",
+    "It changes the interface",
+    "It slows the browser",
+    "It can read and act on data beyond its purpose"
+   ],
+   "answer": 3,
+   "explanation": "OAuth scopes are the boundary. Broad scopes mean a compromised integration can read mail, files and contacts without further access.",
+   "source": "SY0-801 objective 2.2 (supply chain)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0112",
+   "q": "An employee receives a calendar invite with a link to a document that requires a login. Which risk is highest?",
+   "choices": [
+    "Credential theft through a lookalike sign-in",
+    "Calendar corruption",
+    "Time zone confusion",
+    "Meeting room double booking"
+   ],
+   "answer": 0,
+   "explanation": "Invitations bypass email filters and create urgency, and the login prompt harvests credentials. Verify the domain before signing in.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0113",
+   "q": "Which malware displays unwanted advertisements and redirects browser searches?",
+   "choices": [
+    "Loader",
+    "Adware",
+    "Wiper",
+    "Rootkit"
+   ],
+   "answer": 1,
+   "explanation": "Adware monetises attention rather than stealing data, though it often arrives bundled with more harmful software.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0114",
+   "q": "Which malware silently collects browsing habits and sends them to an attacker?",
+   "choices": [
+    "Wiper",
+    "Logic bomb",
+    "Spyware",
+    "Worm"
+   ],
+   "answer": 2,
+   "explanation": "Spyware gathers information about the user without consent, and keyloggers are a specialised form of it.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0115",
+   "q": "Which malware gives an attacker interactive control of a victim host?",
+   "choices": [
+    "Adware",
+    "Hoax",
+    "Wiper",
+    "RAT"
+   ],
+   "answer": 3,
+   "explanation": "A remote access trojan provides a command channel, which is how intruders keep hands-on access after the first foothold.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0116",
+   "q": "Which malware destroys data with no intention of restoring it?",
+   "choices": [
+    "Wiper",
+    "Ransomware",
+    "Spyware",
+    "Rootkit"
+   ],
+   "answer": 0,
+   "explanation": "Wipers masquerade as ransomware but the data is unrecoverable, so backups are the only defence.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0117",
+   "q": "Which malware access path survives a password change?",
+   "choices": [
+    "Hoax",
+    "Backdoor",
+    "Keylogger",
+    "Adware"
+   ],
+   "answer": 1,
+   "explanation": "A backdoor authenticates independently of the user password, so credential rotation alone does not remove it.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0118",
+   "q": "Which criminal service model rents ransomware tooling to affiliates?",
+   "choices": [
+    "IaaS",
+    "PaaS",
+    "RaaS",
+    "SaaS"
+   ],
+   "answer": 2,
+   "explanation": "Ransomware as a service splits development from intrusion, which is why many unrelated intrusions share identical encryptors.",
+   "source": "SY0-801 objective 2.1 (threat actors)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0119",
+   "q": "Which technique wraps malware so its code is unreadable until it runs?",
+   "choices": [
+    "Salting",
+    "Hashing",
+    "Tunnelling",
+    "Packing"
+   ],
+   "answer": 3,
+   "explanation": "Packed or armoured binaries defeat static inspection, so the payload only appears in memory when executed.",
+   "source": "SY0-801 objective 2.3 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0120",
+   "q": "Which attack intercepts traffic by impersonating a legitimate wireless access point?",
+   "choices": [
+    "Evil twin",
+    "VLAN hopping",
+    "Bluejacking",
+    "Pharming"
+   ],
+   "answer": 0,
+   "explanation": "The evil twin uses the same SSID so devices connect to it, which enables on-path capture of credentials.",
+   "source": "SY0-801 objective 2.2 (wireless attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0121",
+   "q": "Which attack forces wireless clients off a network so they reconnect to a rogue AP?",
+   "choices": [
+    "War driving",
+    "Deauthentication",
+    "Jamming",
+    "Bluesnarfing"
+   ],
+   "answer": 1,
+   "explanation": "Forced disconnection plus a stronger rogue signal moves clients to the attacker, which is why WPA3 protected management frames matter.",
+   "source": "SY0-801 objective 2.2 (wireless attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0122",
+   "q": "Which attack reads data from a Bluetooth device without the owner's consent?",
+   "choices": [
+    "Smishing",
+    "Clickjacking",
+    "Bluesnarfing",
+    "Tailgating"
+   ],
+   "answer": 2,
+   "explanation": "Bluesnarfing exfiltrates contacts and messages over an open Bluetooth pairing. Bluejacking only sends unsolicited messages.",
+   "source": "SY0-801 objective 2.2 (wireless attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0123",
+   "q": "Which attack copies a badge credential by reading it at close range?",
+   "choices": [
+    "ARP spoofing",
+    "DNS poisoning",
+    "Session replay",
+    "RFID cloning"
+   ],
+   "answer": 3,
+   "explanation": "Unencrypted low-frequency badges can be copied with a reader, so shielded badges and mutual authentication are used.",
+   "source": "SY0-801 objective 2.2 (physical attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0124",
+   "q": "Which attack manipulates routing advertisements to redirect internet traffic?",
+   "choices": [
+    "BGP hijacking",
+    "DNS tunnelling",
+    "Port scanning",
+    "Session fixation"
+   ],
+   "answer": 0,
+   "explanation": "A false route announcement can attract traffic for address ranges the attacker does not own, which affects many networks at once.",
+   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0125",
+   "q": "Which technique makes one host appear to have several MAC addresses to bypass port security?",
+   "choices": [
+    "ARP poisoning",
+    "MAC flooding",
+    "MAC spoofing",
+    "IP spoofing"
+   ],
+   "answer": 1,
+   "explanation": "Flooding the switch's MAC table can force it into hub-like behaviour and expose traffic, which port security counters.",
+   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0126",
+   "q": "Which technique sends frames tagged for another VLAN to reach a different segment?",
+   "choices": [
+    "Subnetting",
+    "NAT traversal",
+    "VLAN hopping",
+    "VLAN pruning"
+   ],
+   "answer": 2,
+   "explanation": "Double tagging or switch spoofing crosses segmentation boundaries, so unused ports are disabled and native VLANs are changed.",
+   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0127",
+   "q": "Which injection flaw targets the XML parser of an application?",
+   "choices": [
+    "XSS",
+    "CSRF",
+    "SSRF",
+    "XXE"
+   ],
+   "answer": 3,
+   "explanation": "External entity injection can read local files or reach internal services, so parsers should disable external entities.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0128",
+   "q": "Which injection flaw passes operating system commands through an application input?",
+   "choices": [
+    "Command injection",
+    "SQL injection",
+    "LDAP injection",
+    "Log injection"
+   ],
+   "answer": 0,
+   "explanation": "Unsanitised input reaching a shell allows arbitrary commands with the application's privileges.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0129",
+   "q": "Which flaw lets an attacker poison a shared cache so other users receive a malicious response?",
+   "choices": [
+    "Replay",
+    "Cache poisoning",
+    "Session fixation",
+    "Clickjacking"
+   ],
+   "answer": 1,
+   "explanation": "One poisoned entry is served to many users, which is why cache keys must include every header that varies the response.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0130",
+   "q": "Which attack abuses a dangling DNS record pointing at a deprovisioned cloud resource?",
+   "choices": [
+    "Domain fronting",
+    "DNS rebinding",
+    "Subdomain takeover",
+    "Typosquatting"
+   ],
+   "answer": 2,
+   "explanation": "An attacker claims the released resource and serves content under your trusted name, so records must be cleaned up with the resource.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0131",
+   "q": "Which attack abuses a package name that is close to a popular internal library?",
+   "choices": [
+    "Domain fronting",
+    "Credential stuffing",
+    "Port knocking",
+    "Dependency confusion"
+   ],
+   "answer": 3,
+   "explanation": "The build resolves the public package instead of the internal one, which runs attacker code in the pipeline.",
+   "source": "SY0-801 objective 2.2 (supply chain)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0132",
+   "q": "Which attack forges a Kerberos ticket granting access to any service in the domain?",
+   "choices": [
+    "Golden ticket",
+    "Silver ticket",
+    "Kerberoasting",
+    "Pass-the-hash"
+   ],
+   "answer": 0,
+   "explanation": "Forging a ticket-granting ticket requires the krbtgt hash, which is why that account is protected and rotated after compromise.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0133",
+   "q": "Which attack requests service tickets to crack service account passwords offline?",
+   "choices": [
+    "Credential stuffing",
+    "Kerberoasting",
+    "Golden ticket",
+    "Password spraying"
+   ],
+   "answer": 1,
+   "explanation": "Service tickets are encrypted with the service account key, so a weak service password falls to offline cracking.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0134",
+   "q": "Which OAuth abuse tricks a user into granting a malicious app access to their mailbox?",
+   "choices": [
+    "Clickjacking",
+    "Session fixation",
+    "Consent phishing",
+    "MFA fatigue"
+   ],
+   "answer": 2,
+   "explanation": "The user approves real scopes for an attacker-controlled app, so no password is stolen and the grant survives a password reset.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0135",
+   "q": "Which weakness allows a container to affect the host kernel?",
+   "choices": [
+    "Namespace isolation",
+    "Read-only mount",
+    "Resource quota",
+    "Container escape"
+   ],
+   "answer": 3,
+   "explanation": "Containers share the host kernel, so a kernel flaw or excessive privileges can break isolation.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0136",
+   "q": "Which practice prevents secrets from leaking through a container image?",
+   "choices": [
+    "Injecting secrets at run time",
+    "Baking secrets into the image",
+    "Storing secrets in the Dockerfile",
+    "Using ARG for passwords"
+   ],
+   "answer": 0,
+   "explanation": "Image layers are readable by anyone who pulls the image, so secrets must come from a runtime secret store.",
+   "source": "SY0-801 objective 1.3 (secrets management)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0137",
+   "q": "Which hash attack uses precomputed tables of common passwords?",
+   "choices": [
+    "Length extension",
+    "Rainbow table",
+    "Birthday attack",
+    "Collision"
+   ],
+   "answer": 1,
+   "explanation": "Salting per user defeats precomputation, which is why unsalted password hashes are a serious weakness.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0138",
+   "q": "Which property of a hash is broken by a birthday attack?",
+   "choices": [
+    "Availability",
+    "Non-repudiation",
+    "Collision resistance",
+    "Confidentiality"
+   ],
+   "answer": 2,
+   "explanation": "Finding two inputs with the same digest undermines integrity guarantees, which is why digest length matters.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0139",
+   "q": "Which attack combines a dictionary with modifications such as appended digits?",
+   "choices": [
+    "Brute force",
+    "Spraying",
+    "Replay",
+    "Hybrid attack"
+   ],
+   "answer": 3,
+   "explanation": "A hybrid attack covers common password patterns efficiently, which is why length matters more than complexity rules.",
+   "source": "SY0-801 objective 2.3 (credential attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0140",
+   "q": "Which technique authenticates with a captured hash instead of the password?",
+   "choices": [
+    "Pass-the-hash",
+    "Pass-the-ticket",
+    "Kerberoasting",
+    "Spraying"
+   ],
+   "answer": 0,
+   "explanation": "The hash is enough for NTLM authentication, so credential theft can succeed without cracking anything.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0141",
+   "q": "Which source of intelligence is publicly available information collected from the internet?",
+   "choices": [
+    "Proprietary feed",
+    "OSINT",
+    "HUMINT",
+    "SIGINT"
+   ],
+   "answer": 1,
+   "explanation": "OSINT includes advisories, forums, social media and public records, and it needs validation before use.",
+   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0142",
+   "q": "Which format standardises sharing of threat indicators between platforms?",
+   "choices": [
+    "YAML only",
+    "PCAP",
+    "STIX/TAXII",
+    "CSV"
+   ],
+   "answer": 2,
+   "explanation": "STIX describes the indicator and TAXII transports it, which lets tools exchange intelligence without custom parsers.",
+   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0143",
+   "q": "Which deception control attracts attackers to a monitored fake system?",
+   "choices": [
+    "Bastion host",
+    "Jump box",
+    "Reverse proxy",
+    "Honeypot"
+   ],
+   "answer": 3,
+   "explanation": "A honeypot has no business purpose, so any interaction is suspicious and gives early warning plus attacker behaviour data.",
+   "source": "SY0-801 objective 2.3 (detection)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0144",
+   "q": "Which environment executes suspected malware to observe its behaviour?",
+   "choices": [
+    "Sandbox",
+    "Bastion host",
+    "DMZ",
+    "Jump box"
+   ],
+   "answer": 0,
+   "explanation": "Isolated execution reveals network calls and file changes, and modern malware detects sandboxes, so results are indicative.",
+   "source": "SY0-801 objective 2.3 (detection)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0145",
+   "q": "Which activity searches proactively for threats that automated alerts missed?",
+   "choices": [
+    "Asset discovery",
+    "Threat hunting",
+    "Vulnerability scanning",
+    "Patch management"
+   ],
+   "answer": 1,
+   "explanation": "Hunting starts from a hypothesis about attacker behaviour rather than a signature, so it finds quiet intrusions.",
+   "source": "SY0-801 objective 2.3 (detection)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0146",
+   "q": "Which technique sends a unique marker to identify who leaks a document?",
+   "choices": [
+    "Hash chain",
+    "Nonce reuse",
+    "Canary token",
+    "Watermarking? no"
+   ],
+   "answer": 2,
+   "explanation": "A canary is a unique value or beacon that reports when it is opened or used, which pinpoints the source of a leak.",
+   "source": "SY0-801 objective 2.3 (detection)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0147",
+   "q": "Which email spoofing defence publishes which servers may send for a domain?",
+   "choices": [
+    "DKIM",
+    "DMARC",
+    "BIMI",
+    "SPF"
+   ],
+   "answer": 3,
+   "explanation": "SPF lists authorised sending hosts. DKIM signs messages and DMARC ties the two to a policy for failures.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0148",
+   "q": "Which email control cryptographically signs a message so tampering is detectable?",
+   "choices": [
+    "DKIM",
+    "SPF",
+    "DMARC",
+    "MTA-STS"
+   ],
+   "answer": 0,
+   "explanation": "DKIM signs selected headers and the body, so a modified message fails verification at the receiver.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0149",
+   "q": "Which policy tells receivers what to do when SPF or DKIM fails?",
+   "choices": [
+    "BIMI",
+    "DMARC",
+    "SPF",
+    "DKIM"
+   ],
+   "answer": 1,
+   "explanation": "DMARC defines monitoring, quarantine or reject, and it also sends aggregate reports to the domain owner.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0150",
+   "q": "Which attack floods a phone system with calls to exhaust its lines?",
+   "choices": [
+    "Smishing",
+    "Vishing",
+    "TDoS",
+    "DDoS"
+   ],
+   "answer": 2,
+   "explanation": "Telephony denial of service targets voice circuits, which matters for emergency and call-centre operations.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0151",
+   "q": "Which attack hides malicious activity inside legitimate scheduled jobs on Linux?",
+   "choices": [
+    "Golden ticket",
+    "Spraying",
+    "Smurfing",
+    "Cron abuse"
+   ],
+   "answer": 3,
+   "explanation": "Adding a cron entry gives persistence that survives reboots, so scheduled jobs need baselining.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0152",
+   "q": "Which technique registers a system service to keep malware running after reboot?",
+   "choices": [
+    "Service persistence",
+    "Clickjacking",
+    "Session fixation",
+    "DNS tunnelling"
+   ],
+   "answer": 0,
+   "explanation": "New or modified services are a standard persistence mechanism, which is why service creation is a monitored event.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0153",
+   "q": "Which vulnerability class affects applications that trust the Host header?",
+   "choices": [
+    "Race condition",
+    "Host header injection",
+    "SQL injection",
+    "XXE"
+   ],
+   "answer": 1,
+   "explanation": "A forged Host header can poison password reset links and caches, so the server must validate it against known names.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0154",
+   "q": "Which flaw allows an attacker to reuse a password reset token indefinitely?",
+   "choices": [
+    "Weak cipher",
+    "Open port",
+    "Non-expiring token",
+    "Long password"
+   ],
+   "answer": 2,
+   "explanation": "Tokens must be single-use and short-lived, otherwise a leaked link stays valid forever.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0155",
+   "q": "Which practice reduces the risk from an exposed API key in a public repository?",
+   "choices": [
+    "Add a comment",
+    "Rename the file",
+    "Increase the rate limit",
+    "Rotate the key and scan history"
+   ],
+   "answer": 3,
+   "explanation": "Public history keeps the key forever, so rotation is the only real fix, plus scanning to catch the next leak.",
+   "source": "SY0-801 objective 1.3 (secrets management)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0156",
+   "q": "Which AI risk describes a model confidently producing false information?",
+   "choices": [
+    "Hallucination",
+    "Poisoning",
+    "Inversion",
+    "Injection"
+   ],
+   "answer": 0,
+   "explanation": "Hallucination is plausible but wrong output, which is why consequential uses need verification against authoritative sources.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0157",
+   "q": "Which AI risk describes hidden instructions embedded in a document the model reads?",
+   "choices": [
+    "Overfitting",
+    "Indirect prompt injection",
+    "Data poisoning",
+    "Model theft"
+   ],
+   "answer": 1,
+   "explanation": "The payload arrives through content rather than the user, so any model that reads untrusted documents can be steered.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0158",
+   "q": "Which AI risk describes an attacker extracting a model's behaviour by querying it at scale?",
+   "choices": [
+    "Poisoning",
+    "Jailbreak",
+    "Model theft",
+    "Inversion"
+   ],
+   "answer": 2,
+   "explanation": "Enough queries can approximate a model, which matters when the model itself is the valuable asset.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0159",
+   "q": "Which control limits what a hijacked AI agent can change in production?",
+   "choices": [
+    "A larger model",
+    "More training data",
+    "Longer prompts",
+    "Approval gates"
+   ],
+   "answer": 3,
+   "explanation": "Human approval before high-impact actions contains a manipulated agent, whatever the cause of the manipulation.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0160",
+   "q": "Which risk is created by training a model on data that includes personal information?",
+   "choices": [
+    "Privacy leakage",
+    "Denial of service",
+    "Packet loss",
+    "Key rotation"
+   ],
+   "answer": 0,
+   "explanation": "A model can memorise and later reveal training data, so personal data needs minimisation or exclusion.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0161",
+   "q": "Which practice keeps AI use inside policy?",
+   "choices": [
+    "A second router",
+    "An approved tool list",
+    "A longer password",
+    "A bigger monitor"
+   ],
+   "answer": 1,
+   "explanation": "Naming approved tools gives staff a safe path and gives security a defined data flow to protect and log.",
+   "source": "SY0-801 objective 2.5 (AI risks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0162",
+   "q": "Which indicator most suggests an insider is preparing to exfiltrate data?",
+   "choices": [
+    "A new laptop",
+    "A calendar update",
+    "Bulk access to records outside the person's role",
+    "A password change"
+   ],
+   "answer": 2,
+   "explanation": "Access volume and scope relative to the role is the signal, which is why user behaviour analytics baselines each user.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0163",
+   "q": "Which attack relies on a victim's browser sending a request to an internal service?",
+   "choices": [
+    "CSRF",
+    "XSS",
+    "SQLi",
+    "SSRF"
+   ],
+   "answer": 3,
+   "explanation": "Server-side request forgery makes the server fetch internal resources, which is dangerous on cloud metadata endpoints.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0164",
+   "q": "Which technique hides a payload in image metadata?",
+   "choices": [
+    "Steganography",
+    "Salting",
+    "Packing",
+    "Hashing"
+   ],
+   "answer": 0,
+   "explanation": "Metadata and pixel data can both carry hidden content that survives normal file inspection.",
+   "source": "SY0-801 objective 1.3 (obfuscation)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0165",
+   "q": "Which attack exploits a trusted relationship between two internal hosts?",
+   "choices": [
+    "Pharming",
+    "Lateral movement",
+    "Smishing",
+    "Whaling"
+   ],
+   "answer": 1,
+   "explanation": "Once one host is compromised, its trust relationships give access to neighbours, which segmentation limits.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0166",
+   "q": "Which indicator suggests a rootkit on a Linux host?",
+   "choices": [
+    "A timezone change",
+    "A printer queue",
+    "Loaded kernel modules that do not match the baseline",
+    "A new user avatar"
+   ],
+   "answer": 2,
+   "explanation": "Kernel modules that are not in the approved baseline are a direct sign of kernel-level tampering.",
+   "source": "SY0-801 objective 2.3 (indicators)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0167",
+   "q": "Which vulnerability does an unauthenticated message queue expose?",
+   "choices": [
+    "Slow disk",
+    "Certificate expiry",
+    "Screen burn",
+    "Data tampering"
+   ],
+   "answer": 3,
+   "explanation": "Without authentication any client can publish or consume, so queues need access policies and TLS.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0168",
+   "q": "Which threat is most associated with a malicious insider who has left the company but kept a VPN profile?",
+   "choices": [
+    "Persistent access",
+    "Denial of service",
+    "Physical theft",
+    "Supply chain attack"
+   ],
+   "answer": 0,
+   "explanation": "The profile is a credential path that survives employment, which is why offboarding must revoke certificates and profiles, not just accounts.",
+   "source": "SY0-801 objective 2.1 (insider threat)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0169",
+   "q": "Which control best detects an attacker using stolen credentials successfully?",
+   "choices": [
+    "A backup schedule",
+    "Anomalous behaviour analytics",
+    "A longer password policy",
+    "A firewall rule"
+   ],
+   "answer": 1,
+   "explanation": "Valid credentials defeat authentication checks, so detection must come from behaviour that departs from the account's normal pattern.",
+   "source": "SY0-801 objective 2.3 (detection)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0170",
+   "q": "Which statement about indicators of compromise is correct?",
+   "choices": [
+    "They replace threat hunting",
+    "They are always file hashes",
+    "They lose value quickly as attackers change infrastructure",
+    "They never expire"
+   ],
+   "answer": 2,
+   "explanation": "Hashes, IPs and domains are cheap to change, which is why behavioural TTPs give longer-lived detection.",
+   "source": "SY0-801 objective 2.3 (threat intelligence)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0171",
+   "q": "Which technique uses a legitimate cloud service as a command channel?",
+   "choices": [
+    "Port scanning",
+    "Brute force",
+    "Tailgating",
+    "Domain fronting"
+   ],
+   "answer": 3,
+   "explanation": "Traffic appears to go to a reputable host, which defeats domain-based blocking and looks normal in logs.",
+   "source": "SY0-801 objective 2.2 (attack vectors)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0172",
+   "q": "Which condition allows a phishing email to pass SPF but still be malicious?",
+   "choices": [
+    "The attacker uses a lookalike domain they control",
+    "The attacker forges the envelope sender",
+    "The receiver disables DMARC",
+    "The attacker uses plain text"
+   ],
+   "answer": 0,
+   "explanation": "SPF only checks that the sending host is authorised for the domain it uses, and the attacker's own lookalike domain passes for itself.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }

@@ -2706,6 +2706,876 @@
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): business continuity; formula worked out in plain Python",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0001",
+   "q": "Which architecture places public-facing servers in a separate subnet behind a firewall?",
+   "choices": [
+    "A flat network",
+    "A peer-to-peer mesh",
+    "A hub network",
+    "A DMZ"
+   ],
+   "answer": 3,
+   "explanation": "A DMZ isolates internet-facing services so a compromise there does not grant direct access to the internal network.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0002",
+   "q": "Which control limits which devices may connect to a switch port?",
+   "choices": [
+    "802.1X",
+    "NAT",
+    "DNS",
+    "QoS"
+   ],
+   "answer": 0,
+   "explanation": "Port-based authentication requires a device or user to authenticate before the port carries traffic.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0003",
+   "q": "Which device hides the internal addressing of a network from the internet?",
+   "choices": [
+    "Packet sniffer",
+    "NAT gateway",
+    "Load balancer",
+    "Proxy cache"
+   ],
+   "answer": 1,
+   "explanation": "Network address translation rewrites addresses so internal hosts are not directly addressable from outside.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0004",
+   "q": "Which architecture pattern runs one small service per container with its own data store?",
+   "choices": [
+    "Mainframe",
+    "Fat client",
+    "Microservices",
+    "Monolith"
+   ],
+   "answer": 2,
+   "explanation": "Microservices reduce blast radius per service and allow independent scaling, at the cost of more network surface to secure.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0005",
+   "q": "Which risk is specific to serverless functions?",
+   "choices": [
+    "Cable theft",
+    "Disk failure",
+    "HVAC outage",
+    "Event injection"
+   ],
+   "answer": 3,
+   "explanation": "Functions are triggered by events, so untrusted event data reaching code is the main injection path.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0006",
+   "q": "Which architecture model keeps the whole application on one server?",
+   "choices": [
+    "Monolithic",
+    "Microservice",
+    "Serverless",
+    "Distributed"
+   ],
+   "answer": 0,
+   "explanation": "A monolith is simpler to operate but a single flaw or failure can affect the entire application.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0007",
+   "q": "Which technology lets several virtual machines share one physical host?",
+   "choices": [
+    "Proxy",
+    "Hypervisor",
+    "Load balancer",
+    "Switch"
+   ],
+   "answer": 1,
+   "explanation": "The hypervisor enforces isolation between guests, so its patch level and configuration are security critical.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0008",
+   "q": "Which environment combines operational technology with internet connectivity and raises safety risk?",
+   "choices": [
+    "VDI",
+    "SD-WAN",
+    "ICS",
+    "SaaS"
+   ],
+   "answer": 2,
+   "explanation": "Industrial control systems prioritise availability and safety, so a compromise can affect physical processes.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0009",
+   "q": "Which practice protects an IoT device that cannot run a security agent?",
+   "choices": [
+    "Longer passwords only",
+    "Cloud backup",
+    "Screen locks",
+    "Network segmentation"
+   ],
+   "answer": 3,
+   "explanation": "If the device cannot protect itself, isolating it limits what an attacker can reach from it.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0010",
+   "q": "Which architecture applies policy per request rather than per network location?",
+   "choices": [
+    "Zero Trust",
+    "Perimeter",
+    "Flat",
+    "Air-gapped"
+   ],
+   "answer": 0,
+   "explanation": "Zero Trust evaluates identity and context on every request instead of trusting a network position.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0011",
+   "q": "Which service model delivers security controls from the cloud to branch users?",
+   "choices": [
+    "SOAR",
+    "SASE",
+    "SDLC",
+    "SIEM"
+   ],
+   "answer": 1,
+   "explanation": "Secure access service edge converges networking and security functions at the edge, close to the user.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0012",
+   "q": "Which host is hardened and used only to reach management interfaces?",
+   "choices": [
+    "Proxy cache",
+    "File server",
+    "Bastion",
+    "Honeypot"
+   ],
+   "answer": 2,
+   "explanation": "A bastion concentrates administrative access into one audited path instead of exposing management ports broadly.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0013",
+   "q": "Which device terminates TLS and inspects requests before forwarding them?",
+   "choices": [
+    "Hub",
+    "Repeater",
+    "Modem",
+    "Reverse proxy"
+   ],
+   "answer": 3,
+   "explanation": "A reverse proxy fronts servers, so it can enforce TLS policy, authentication and request filtering centrally.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0014",
+   "q": "Which practice reduces lateral movement inside a data centre?",
+   "choices": [
+    "Segmentation",
+    "Broad ACLs",
+    "Flat VLANs",
+    "Shared admin accounts"
+   ],
+   "answer": 0,
+   "explanation": "Segmenting workloads so each tier reaches only what it needs limits how far an intruder can move.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0015",
+   "q": "Which statement about VLANs is correct?",
+   "choices": [
+    "They provide physical isolation",
+    "They separate broadcast domains logically",
+    "They encrypt traffic",
+    "They replace firewalls"
+   ],
+   "answer": 1,
+   "explanation": "VLANs are logical separation, so traffic between them still needs routing and policy enforcement.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0016",
+   "q": "Which approach puts security inspection close to the workload rather than at the perimeter?",
+   "choices": [
+    "Air gap",
+    "Flat network",
+    "Microsegmentation",
+    "Perimeter defence"
+   ],
+   "answer": 2,
+   "explanation": "Microsegmentation applies policy between workloads, which suits east-west traffic that never crosses the perimeter.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0017",
+   "q": "Which backup rule keeps three copies on two media types with one offsite?",
+   "choices": [
+    "1-2-3",
+    "2-1-3",
+    "3-3-3",
+    "3-2-1"
+   ],
+   "answer": 3,
+   "explanation": "The 3-2-1 rule protects against media failure and site loss at the same time.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0018",
+   "q": "Which backup type captures only changes since the last full backup?",
+   "choices": [
+    "Incremental",
+    "Differential",
+    "Full",
+    "Snapshot"
+   ],
+   "answer": 0,
+   "explanation": "Incremental backups are small and fast but need the full plus every increment to restore.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0019",
+   "q": "Which backup type captures changes since the last full backup but grows each day?",
+   "choices": [
+    "Archival",
+    "Differential",
+    "Incremental",
+    "Full"
+   ],
+   "answer": 1,
+   "explanation": "A differential needs only the full plus the latest differential to restore, which simplifies recovery.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0020",
+   "q": "Which practice makes backups resistant to ransomware encryption?",
+   "choices": [
+    "Local only copies",
+    "Unmonitored copies",
+    "Immutable offsite copies",
+    "Online writable copies"
+   ],
+   "answer": 2,
+   "explanation": "Immutable or offline copies cannot be encrypted by an attacker with domain access, which keeps recovery possible.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0021",
+   "q": "Which test proves that a disaster recovery plan works?",
+   "choices": [
+    "A policy review",
+    "A licence audit",
+    "A code review",
+    "A tabletop exercise"
+   ],
+   "answer": 3,
+   "explanation": "A tabletop walks the team through a scenario and exposes gaps in roles, contacts and sequencing before a real event.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0022",
+   "q": "Which statement about RTO and cost is correct?",
+   "choices": [
+    "A shorter RTO costs more",
+    "A shorter RTO costs less",
+    "RTO has no cost impact",
+    "RTO equals RPO"
+   ],
+   "answer": 0,
+   "explanation": "Standby infrastructure, replication and automation all raise cost as the acceptable downtime falls.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0023",
+   "q": "Which metric measures the average time to restore service after a failure?",
+   "choices": [
+    "SLA",
+    "MTTR",
+    "MTBF",
+    "RPO"
+   ],
+   "answer": 1,
+   "explanation": "MTTR is repair time, and MTBF is the expected time between failures.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0024",
+   "q": "Which statement about a hot site is correct?",
+   "choices": [
+    "It is a cold shell",
+    "It holds only backups",
+    "It is fully equipped and ready to take over immediately",
+    "It has power but no systems"
+   ],
+   "answer": 2,
+   "explanation": "A hot site mirrors production, so failover is fast and the standing cost is highest.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0025",
+   "q": "Which practice validates that restores actually work?",
+   "choices": [
+    "Backup job success only",
+    "Storage capacity checks",
+    "Vendor certification",
+    "Scheduled restore tests"
+   ],
+   "answer": 3,
+   "explanation": "A successful backup job says nothing about recoverability, so restores must be tested regularly.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0026",
+   "q": "Which control keeps a snapshot of a database consistent while it is in use?",
+   "choices": [
+    "Application-consistent snapshot",
+    "Raw disk copy",
+    "File copy",
+    "Log truncation"
+   ],
+   "answer": 0,
+   "explanation": "An application-aware snapshot flushes and quiesces writes so the image can be restored cleanly.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0027",
+   "q": "Which statement about replication across sites is correct?",
+   "choices": [
+    "It removes the need for testing",
+    "It reduces RPO but not automatically RTO",
+    "It guarantees zero downtime",
+    "It replaces backups"
+   ],
+   "answer": 1,
+   "explanation": "Replication keeps a recent copy, but failover still takes time and needs tested procedures.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0028",
+   "q": "Which data protection technique keeps production usable while hiding values from staff who do not need them?",
+   "choices": [
+    "Compression",
+    "Deduplication",
+    "Data masking",
+    "Encryption in transit"
+   ],
+   "answer": 2,
+   "explanation": "Masking replaces sensitive values with realistic substitutes, so support staff can work without seeing personal data.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0029",
+   "q": "Which statement about data retention is correct?",
+   "choices": [
+    "Longer retention is always safer",
+    "Retention has no legal dimension",
+    "Deletion is optional",
+    "Data kept past its need increases breach impact"
+   ],
+   "answer": 3,
+   "explanation": "Keeping data longer than required expands exposure and can breach regulations, so retention schedules matter.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0030",
+   "q": "Which practice protects data in use on a shared host?",
+   "choices": [
+    "Confidential computing",
+    "Disk encryption",
+    "TLS",
+    "Compression"
+   ],
+   "answer": 0,
+   "explanation": "Encrypted memory enclaves keep data unreadable to the host OS and hypervisor while it is processed.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0031",
+   "q": "Which architecture removes an entire attack path by disconnecting a network physically?",
+   "choices": [
+    "Proxy",
+    "Air gap",
+    "DMZ",
+    "VLAN"
+   ],
+   "answer": 1,
+   "explanation": "An air gap means no network path exists, which is used for the most sensitive control systems.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0032",
+   "q": "Which control enforces that only approved software runs on endpoints?",
+   "choices": [
+    "Disk quotas",
+    "Log rotation",
+    "Application allowlisting",
+    "Patch management"
+   ],
+   "answer": 2,
+   "explanation": "Allowlisting blocks everything not explicitly approved, which stops unapproved executables and many malware families.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0033",
+   "q": "Which statement about a load balancer's security role is correct?",
+   "choices": [
+    "It encrypts disks",
+    "It stores credentials",
+    "It replaces IAM",
+    "It can terminate TLS and hide backend addresses"
+   ],
+   "answer": 3,
+   "explanation": "Terminating TLS centrally and presenting only the balancer to clients reduces exposure of backend servers.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0034",
+   "q": "Which practice reduces risk when decommissioning a virtual machine?",
+   "choices": [
+    "Destroy the disks and revoke its credentials",
+    "Delete the DNS record only",
+    "Power it off",
+    "Rename it"
+   ],
+   "answer": 0,
+   "explanation": "Volumes, snapshots, certificates and service accounts all outlive the VM, so each must be removed deliberately.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0035",
+   "q": "Which architecture pattern keeps sensitive processing inside a controlled network segment?",
+   "choices": [
+    "Shared VLAN",
+    "Trusted zone",
+    "Flat network",
+    "Public subnet"
+   ],
+   "answer": 1,
+   "explanation": "A trusted zone with strict ingress and egress rules limits who can reach sensitive processing.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0036",
+   "q": "Which statement about container image provenance is correct?",
+   "choices": [
+    "Tags prove provenance",
+    "Size proves provenance",
+    "Images should be signed and verified before deploy",
+    "Any public image is safe"
+   ],
+   "answer": 2,
+   "explanation": "Signing and verification tie the deployed image to a trusted build, which blocks substituted or tampered images.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0037",
+   "q": "Which risk do shared tenancy and co-location introduce in the cloud?",
+   "choices": [
+    "Cable theft",
+    "Physical break-ins",
+    "HVAC failure",
+    "Side-channel exposure between guests"
+   ],
+   "answer": 3,
+   "explanation": "Providers isolate tenants, but shared hardware means side-channel and noisy-neighbour risks exist, which dedicated options address.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0038",
+   "q": "Which statement about a hybrid architecture is correct?",
+   "choices": [
+    "It needs consistent identity and policy across both sides",
+    "It removes the need for encryption",
+    "It is always cheaper",
+    "It has no shared dependencies"
+   ],
+   "answer": 0,
+   "explanation": "A hybrid design fails if identities, logging and policy differ between the data centre and the cloud.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0039",
+   "q": "Which practice limits the blast radius of a compromised CI/CD pipeline?",
+   "choices": [
+    "Unreviewed deploys",
+    "Separate build and deploy permissions",
+    "One admin token for all stages",
+    "Shared credentials"
+   ],
+   "answer": 1,
+   "explanation": "Splitting build from deploy means a compromised build cannot push to production without a second authorised step.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0040",
+   "q": "Which control protects a database from direct internet access?",
+   "choices": [
+    "A larger instance",
+    "A second index",
+    "Private subnet with no route to the internet",
+    "A longer password"
+   ],
+   "answer": 2,
+   "explanation": "Removing the route means the database is unreachable from outside regardless of credentials.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0041",
+   "q": "Which statement about encryption in transit inside a data centre is correct?",
+   "choices": [
+    "Internal traffic never needs encryption",
+    "Only internet traffic matters",
+    "Encryption is only for backups",
+    "Internal traffic should be encrypted where the data is sensitive"
+   ],
+   "answer": 3,
+   "explanation": "East-west traffic carries the same data as north-south, so sensitive internal flows need TLS or equivalent.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0042",
+   "q": "Which practice reduces risk from a compromised hypervisor management interface?",
+   "choices": [
+    "Isolate the management network",
+    "Publish it to the internet",
+    "Share the admin password",
+    "Disable logging"
+   ],
+   "answer": 0,
+   "explanation": "Management planes control every guest, so they belong on a separate network with strong authentication and monitoring.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0043",
+   "q": "Which statement about a warm site is correct?",
+   "choices": [
+    "It is only a contract",
+    "It has infrastructure ready but needs data and configuration",
+    "It is fully live",
+    "It has no hardware"
+   ],
+   "answer": 1,
+   "explanation": "A warm site balances cost against recovery time by pre-installing hardware and restoring data on failover.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0044",
+   "q": "Which control provides redundancy for a single power supply failure?",
+   "choices": [
+    "A single generator",
+    "A surge protector",
+    "Dual power supplies on separate feeds",
+    "A larger UPS only"
+   ],
+   "answer": 2,
+   "explanation": "Two supplies on independent feeds remove the single point of failure that one supply or one feed creates.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0045",
+   "q": "Which practice makes recovery faster after a ransomware event?",
+   "choices": [
+    "Longer password rotation",
+    "More user training only",
+    "A second antivirus",
+    "Documented, tested restore runbooks"
+   ],
+   "answer": 3,
+   "explanation": "A runbook with order of restoration and verification steps turns a chaotic event into a rehearsed procedure.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0046",
+   "q": "Which statement about capacity planning and security is correct?",
+   "choices": [
+    "Overload can cause outages that attackers exploit",
+    "Capacity has no security dimension",
+    "Scaling always increases risk",
+    "Capacity is only a cost concern"
+   ],
+   "answer": 0,
+   "explanation": "Resource exhaustion degrades controls and availability, so capacity limits and autoscaling are part of resilience.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0047",
+   "q": "Which technique ensures deleted cloud storage cannot be recovered by a later owner?",
+   "choices": [
+    "Access log deletion",
+    "Cryptographic erasure",
+    "File rename",
+    "Bucket rename"
+   ],
+   "answer": 1,
+   "explanation": "Destroying the key makes any residual blocks unreadable, which is the practical control for shared cloud media.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0048",
+   "q": "Which practice secures an API gateway against abuse?",
+   "choices": [
+    "More endpoints",
+    "Larger payloads",
+    "Rate limiting and authentication",
+    "Longer URLs"
+   ],
+   "answer": 2,
+   "explanation": "Authentication identifies the caller and rate limits bound the damage a single client can do.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0049",
+   "q": "Which statement about embedded systems in a corporate network is correct?",
+   "choices": [
+    "They are always up to date",
+    "They cannot be attacked",
+    "They need no monitoring",
+    "They often cannot be patched and need isolation"
+   ],
+   "answer": 3,
+   "explanation": "Firmware and vendor constraints leave many embedded devices unpatched, so segmentation and monitoring replace patching.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0050",
+   "q": "Which control prevents a compromised web server from reaching the internal database subnet?",
+   "choices": [
+    "Egress filtering from the web tier",
+    "A larger web server",
+    "A second web server",
+    "Longer passwords"
+   ],
+   "answer": 0,
+   "explanation": "Restricting outbound traffic from the web tier breaks the path an attacker would use after compromising it.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0051",
+   "q": "Which practice protects secrets used by a serverless function?",
+   "choices": [
+    "Email them to developers",
+    "Store them in a managed secret store",
+    "Embed them in the function code",
+    "Put them in environment logs"
+   ],
+   "answer": 1,
+   "explanation": "Function code and environment can be read by anyone with console access, so secrets belong in a managed store with scoped access.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0052",
+   "q": "Which statement about a cold site is correct?",
+   "choices": [
+    "It mirrors production",
+    "It needs no setup time",
+    "It provides space and power but no systems",
+    "It is fully operational"
+   ],
+   "answer": 2,
+   "explanation": "A cold site is the cheapest option and has the longest recovery time, since everything must be installed and restored.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0053",
+   "q": "Which control detects unauthorised changes to a critical configuration file?",
+   "choices": [
+    "Disk quotas",
+    "Log rotation",
+    "Cache control",
+    "File integrity monitoring"
+   ],
+   "answer": 3,
+   "explanation": "Baseline hashes reveal modification of sensitive files, which is often the first sign of persistence.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0054",
+   "q": "Which statement about multi-cloud architecture is correct?",
+   "choices": [
+    "It increases operational complexity and identity sprawl",
+    "It removes the need for governance",
+    "It always lowers cost",
+    "It has a single control plane"
+   ],
+   "answer": 0,
+   "explanation": "Different providers mean different identity, logging and policy models, so governance effort rises with each one.",
+   "source": "SY0-801 objective 3.1 (architecture models)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0055",
+   "q": "Which practice keeps a compromised laptop from reaching production systems?",
+   "choices": [
+    "A faster CPU",
+    "Network access control that checks device health",
+    "A longer password",
+    "A second monitor"
+   ],
+   "answer": 1,
+   "explanation": "Health checks quarantine devices that are unpatched or missing protection before they reach internal resources.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0056",
+   "q": "Which statement about backup encryption keys is correct?",
+   "choices": [
+    "They need no backup",
+    "They can be derived from the hostname",
+    "They must be recoverable when the primary site is lost",
+    "They can be stored only on the primary site"
+   ],
+   "answer": 2,
+   "explanation": "A backup you cannot decrypt is useless, so key custody must survive the loss of the site it protects.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0057",
+   "q": "Which practice reduces the risk of an attacker persisting through a compromised service account?",
+   "choices": [
+    "Lengthen the account name",
+    "Add more services",
+    "Remove logging",
+    "Rotate credentials and monitor their use"
+   ],
+   "answer": 3,
+   "explanation": "Rotation breaks stolen credentials, and monitoring shows whether the account is being used from unexpected places.",
+   "source": "SY0-801 objective 3.2 (secure infrastructure)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0058",
+   "q": "Which statement about data classification in an architecture design is correct?",
+   "choices": [
+    "It determines the controls each data flow needs",
+    "It only affects storage cost",
+    "It is decided after deployment",
+    "It applies only to paper records"
+   ],
+   "answer": 0,
+   "explanation": "Knowing what data crosses a boundary tells you where encryption, segmentation and logging are required.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }
