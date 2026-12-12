@@ -14,6 +14,7 @@ import 'package:securityplusprep/features/stats/stats_page.dart';
 import 'package:securityplusprep/features/practice/practice_page.dart';
 import 'package:securityplusprep/features/search/search_page.dart';
 import 'package:securityplusprep/features/settings/settings_page.dart';
+import 'package:securityplusprep/features/glossary/glossary_page.dart';
 import 'package:securityplusprep/core/models/question.dart';
 import 'package:securityplusprep/core/data/question_repository.dart';
 import 'package:securityplusprep/core/state/app_state.dart';
@@ -213,6 +214,11 @@ void main() {
       await shot('09_search');
       await _pumpScreen(tester, const SettingsPage(), prefs);
       await shot('10_settings');
+      await _pumpScreen(tester, const GlossaryPage(initialQuery: 'SIEM'), prefs);
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 400)));
+      await tester.pumpAndSettle();
+      await shot('12_glossary');
 
       final dq = general.skip(7).take(5).toList();
       await _pumpScreen(

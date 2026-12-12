@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/l10n/digits.dart';
 import '../../core/config/app_config.dart';
@@ -483,7 +484,11 @@ class _ExplanationCard extends StatelessWidget {
             ExplanationText(question),
             const SizedBox(height: 10),
             // Long objective references wrap instead of clipping at the edge.
-            Container(
+            // Tapping opens the official objectives the tag points at, which is
+            // the "link to the source" complaint every competitor gets.
+            InkWell(
+              onTap: () => _openSource(context, question),
+              child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               decoration: BoxDecoration(
                 border: Border.all(
@@ -504,7 +509,24 @@ class _ExplanationCard extends StatelessWidget {
                           color: Theme.of(context).colorScheme.onSurfaceVariant),
                     ),
                   ),
+                  Icon(Icons.open_in_new,
+                      size: 14,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ],
+              ),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => _reportQuestion(question),
+                icon: const Icon(Icons.flag_outlined, size: 16),
+                label: Text(context.tr('reportQuestion')),
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  minimumSize: const Size(0, 36),
+                ),
               ),
             ),
           ],
@@ -653,4 +675,30 @@ class _MatchEditor extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Opens the official objectives document for the tagged objective.
+Future<void> _openSource(BuildContext context, Question question) async {
+  final uri = Uri.parse(AppConfig.objectivesUrl);
+  final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+  if (!ok && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.tr('openFailed'))),
+    );
+  }
+}
+
+/// Reports a wrong or unclear question. The body carries the question id so a
+/// reply can find it in the bank without guessing.
+Future<void> _reportQuestion(Question question) async {
+  final body = 'Question id: ${question.id}\n'
+      'Reference: ${question.source}\n\n'
+      'What is wrong with it:\n';
+  final uri = Uri(
+    scheme: 'mailto',
+    path: AppConfig.supportEmail,
+    query: 'subject=${Uri.encodeComponent('Question ${question.id}')}'
+        '&body=${Uri.encodeComponent(body)}',
+  );
+  await launchUrl(uri);
 }

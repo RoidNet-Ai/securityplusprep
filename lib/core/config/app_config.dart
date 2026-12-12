@@ -48,6 +48,13 @@ class AppConfig {
       'https://roidnet.com/l/wa-channel/?utm_source=$packageSuffix';
   static const String roidnetUrl = 'https://roidnet.com/';
   static const String supportEmail = 'info@roidnet.com';
+
+  /// Official CompTIA SY0-801 exam objectives, the reference every question
+  /// tag points at. Tapping a source line opens it.
+  static const String objectivesUrl =
+      'https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/'
+      'efe4d00ab0b7980a594b83edf67db802/'
+      'CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf';
   static const String whatsappNumber = '+963933025098';
   static const String contactPhone = '+963 933 025 098';
   static String getWhatsappUrl(String languageCode) {
