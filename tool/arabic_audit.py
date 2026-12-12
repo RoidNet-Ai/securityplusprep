@@ -21,6 +21,23 @@ END = re.compile(r'[.!?\u061F]$')
 ALLOWED = {w for ln in open('tool/arabic_terms.txt')
            if not ln.lstrip().startswith('#') for w in ln.split()}
 
+
+def acronym_drops(bank, english):
+    """Arabic explanations whose English source names an acronym that the
+    Arabic text never mentions. Exam prep needs the acronym visible."""
+    out = []
+    for qid, text in bank.items():
+        en = english.get(qid)
+        if not en:
+            continue
+        for tok in set(re.findall(r'\b[A-Z][A-Z0-9]{1,7}\b', en)):
+            if tok in ('A', 'I', 'OK', 'AND', 'OR'):
+                continue
+            if tok not in text:
+                out.append((qid, tok))
+                break
+    return out
+
 def main(path='assets/questions/i18n/ar.json'):
     data = json.load(open(path))
     finds = collections.defaultdict(list)
@@ -49,7 +66,17 @@ def main(path='assets/questions/i18n/ar.json'):
         if len(t) < 40:
             finds['short'].append(qid)
     total = len(data)
+    english = {}
+    import glob
+    for f in sorted(glob.glob('assets/questions/*.json')):
+        d = json.load(open(f))
+        qs = d if isinstance(d, list) else d.get('questions', [])
+        for q in qs:
+            if q.get('explanation'):
+                english[q['id']] = q['explanation']
+    drops = acronym_drops(data, english)
     print(f'entries {total}')
+    print(f"{'acronym_dropped':16} {len(drops):5}  {drops[:8]}")
     for k in ('not_arabic','placeholder','latin','noend','repeat','short','dblspace','dupword'):
         v = finds[k]
         print(f'{k:12} {len(v):5}  {v[:6]}')
