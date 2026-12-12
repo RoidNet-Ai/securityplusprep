@@ -8,7 +8,9 @@ OUT=${OUT:-emulator-shots}
 mkdir -p "$OUT"
 
 shot() {
-  dismiss_system_dialogs adb exec-out screencap -p > "$OUT/$1.png"; echo "captured $1"; }
+  dismiss_system_dialogs
+  adb exec-out screencap -p > "$OUT/$1.png"; echo "captured $1";
+}
 
 # Wait until our activity is the focused window (dismisses stray dialogs).
 wait_focus() {
