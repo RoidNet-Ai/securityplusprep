@@ -4522,6 +4522,156 @@
    "source": "SY0-801 objective 5.6 (security awareness and program)",
    "sh": "ok",
    "dom": "d5"
+  },
+  {
+   "id": "d5q-0252",
+   "q": "Which statement distinguishes a vulnerability assessment from a penetration test?",
+   "choices": [
+    "An assessment identifies weaknesses while a pen test attempts to exploit them",
+    "An assessment exploits flaws while a pen test only lists them",
+    "They are the same activity under two names",
+    "Neither involves any scanning of systems"
+   ],
+   "answer": 0,
+   "explanation": "Assessments give broad lists of flaws, while pen tests show how flaws can be chained into real impact within an agreed scope.",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0253",
+   "q": "Which result do auditors expect when a control operates effectively over time?",
+   "choices": [
+    "A policy with no supporting records",
+    "Consistent evidence across the whole review period",
+    "A single screenshot from one day",
+    "Verbal assurance from the control owner"
+   ],
+   "answer": 1,
+   "explanation": "Operating effectiveness is shown by samples over a period, such as logs and tickets, not by a snapshot or by statements alone.",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0254",
+   "q": "Which person should perform an internal audit of a department's controls?",
+   "choices": [
+    "The person who designed the controls",
+    "A new hire without any training",
+    "Someone independent of the department being reviewed",
+    "The manager who runs the department"
+   ],
+   "answer": 2,
+   "explanation": "Independence keeps the conclusion objective, so reviewers should not audit their own work or report to the area being examined.",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0255",
+   "q": "Which audit finding type describes a control that exists but was not followed?",
+   "choices": [
+    "Design deficiency",
+    "Scope limitation",
+    "Observation of best practice",
+    "Operating deficiency"
+   ],
+   "answer": 3,
+   "explanation": "A control may be well designed yet not performed consistently, which is an operating deficiency. A design deficiency means the control itself cannot meet the objective.",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0256",
+   "q": "Which audit finding type describes a missing control that cannot meet the objective?",
+   "choices": [
+    "Design deficiency",
+    "Operating deficiency",
+    "Clean opinion",
+    "Informational note"
+   ],
+   "answer": 0,
+   "explanation": "If a control is absent or flawed in design, even perfect performance would not reach the objective, so redesign is needed.",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0257",
+   "q": "Which document summarizes the auditor's opinion and the findings for management?",
+   "choices": [
+    "Training roster",
+    "Audit report",
+    "Purchase order",
+    "Asset tag list"
+   ],
+   "answer": 1,
+   "explanation": "The report states the scope, method, findings, and recommendations, and management responds with action plans and dates.",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0258",
+   "q": "Which action should management take after receiving audit findings?",
+   "choices": [
+    "Delete the report after reading",
+    "Wait until the next audit cycle",
+    "Assign owners and deadlines for remediation",
+    "Dispute all findings by default"
+   ],
+   "answer": 2,
+   "explanation": "Remediation tracking shows that findings are being fixed, and follow up verifies closure before the issue is closed.",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0259",
+   "q": "Which technique helps an assessor choose a representative subset when reviewing many records?",
+   "choices": [
+    "Deletion",
+    "Encryption",
+    "Compression",
+    "Sampling"
+   ],
+   "answer": 3,
+   "explanation": "Sampling allows conclusions about a large population from a smaller set, with selection methods meant to avoid bias.",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0260",
+   "q": "Which term describes ongoing automated testing of controls and collection of evidence?",
+   "choices": [
+    "Continuous control monitoring",
+    "Annual manual review",
+    "Point in time interview",
+    "Exit questionnaire"
+   ],
+   "answer": 0,
+   "explanation": "Continuous monitoring provides frequent assurance and reduces audit effort, since evidence is collected throughout the year.",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0261",
+   "q": "Which attestation is most useful to a customer evaluating a SaaS vendor's security controls?",
+   "choices": [
+    "Employee handbook",
+    "SOC 2 report",
+    "Vendor brochure",
+    "Press release"
+   ],
+   "answer": 1,
+   "explanation": "A SOC 2 report is an independent auditor's view of controls tied to security criteria, which customers use in vendor due diligence.",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
+   "sh": "ok",
+   "dom": "d5"
   }
  ]
 }

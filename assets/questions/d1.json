@@ -4493,7 +4493,7 @@
     "Obfuscation",
     "Asymmetric encryption",
     "Symmetric encryption",
-    "Hashing"
+    "Hashing with a salted digest"
    ],
    "answer": 1,
    "explanation": "Asymmetric cryptography lets anyone encrypt with a public key while only the private key holder can decrypt, which solves key distribution.",
@@ -4537,7 +4537,7 @@
    "choices": [
     "Non-repudiation",
     "Availability",
-    "Obfuscation",
+    "Obfuscation of stored records",
     "Compression"
    ],
    "answer": 0,
@@ -4610,7 +4610,7 @@
    "id": "d1q-0240",
    "q": "Which technique makes password cracking slower by repeating hashing many times?",
    "choices": [
-    "Obfuscation",
+    "Key stretching with PBKDF2",
     "Key stretching",
     "Salting only",
     "Data masking"
@@ -4640,7 +4640,7 @@
    "id": "d1q-0242",
    "q": "Which property means that compromise of a long term key does not expose past session traffic?",
    "choices": [
-    "Key escrow",
+    "Perfect forward secrecy for sessions",
     "Key stretching",
     "Non-repudiation",
     "Perfect forward secrecy"
@@ -4778,7 +4778,7 @@
     "Subject alternative name",
     "Serial number",
     "Signature algorithm",
-    "Key usage"
+    "Subject alternative name entries"
    ],
    "answer": 0,
    "explanation": "Modern browsers rely on SAN rather than the common name to match the hostname, so all valid names must be included there.",
@@ -4853,7 +4853,7 @@
     "Steganography",
     "Certificate pinning",
     "Key escrow",
-    "Salting"
+    "Salting of stored passwords"
    ],
    "answer": 1,
    "explanation": "Pinning makes a client accept only expected keys, which blocks rogue CAs, though it makes rotation harder.",
@@ -4880,7 +4880,7 @@
    "id": "d1q-0258",
    "q": "Which hardware or process generates unpredictable values needed for strong keys?",
    "choices": [
-    "Hash table",
+    "Random number generator seeding",
     "Subnet mask",
     "Load balancer",
     "Random number generator"
@@ -4985,7 +4985,7 @@
    "id": "d1q-0265",
    "q": "Which technique hides a message inside another file such as an image?",
    "choices": [
-    "Salting",
+    "Steganography inside image files",
     "Hashing",
     "Steganography",
     "Tokenization"
@@ -5002,7 +5002,7 @@
    "choices": [
     "Symmetric encryption",
     "Disk encryption",
-    "Hash chaining",
+    "Hash chaining of audit entries",
     "Homomorphic encryption"
    ],
    "answer": 3,
@@ -5017,7 +5017,7 @@
    "choices": [
     "Post-quantum cryptography",
     "Longer MD5 hashes",
-    "Shorter RSA keys",
+    "Shorter RSA keys for speed",
     "Plain text storage"
    ],
    "answer": 0,
@@ -5196,7 +5196,7 @@
    "q": "Which control type is used when the preferred control is not feasible and an alternative is put in place?",
    "choices": [
     "Compensating",
-    "Directive",
+    "Directive control by written policy",
     "Preventive",
     "Detective"
    ],
@@ -5286,7 +5286,7 @@
    "q": "Which concept relies on hiding details instead of using real controls and is considered weak?",
    "choices": [
     "Least privilege",
-    "Zero trust",
+    "Zero trust with continuous checks",
     "Security through obscurity",
     "Defense in depth"
    ],
@@ -5317,7 +5317,7 @@
    "choices": [
     "Security control gap",
     "Residual risk",
-    "Hot site",
+    "Hot site with real time replication",
     "Quarantine"
    ],
    "answer": 0,
@@ -5330,7 +5330,7 @@
    "id": "d1q-0288",
    "q": "Which change management step comes before implementing a modification?",
    "choices": [
-    "Deleting backups",
+    "Impact analysis then written approval",
     "Impact analysis and approval",
     "Deployment to production",
     "Closing the ticket"
@@ -5361,7 +5361,7 @@
    "q": "Which term describes scheduled time when changes can be applied with minimal user impact?",
    "choices": [
     "Recovery point",
-    "Sprint",
+    "Sprint planning for the next release",
     "Audit trail",
     "Maintenance window"
    ],
@@ -5376,7 +5376,7 @@
    "q": "Which practice records the current and planned technical state of an asset for change tracking?",
    "choices": [
     "Configuration documentation",
-    "Log rotation",
+    "Log rotation of old archives",
     "Port scanning",
     "Code signing"
    ],
@@ -5466,7 +5466,7 @@
    "q": "Which concept uses honeytokens or decoys to detect adversaries inside the environment?",
    "choices": [
     "Tokenization",
-    "Salting",
+    "Salting of password hashes",
     "Deception technology",
     "Data masking"
    ],
@@ -5496,7 +5496,7 @@
    "q": "Which physical control stops vehicles from ramming into a building?",
    "choices": [
     "Bollards",
-    "Fences",
+    "Fences around the whole perimeter",
     "Cameras",
     "Badges"
    ],
@@ -5541,7 +5541,7 @@
    "q": "Which standard layout separates cold and hot air in a data center?",
    "choices": [
     "Open floor plan",
-    "Mixed racks",
+    "Mixed racks with random airflow",
     "Single aisle",
     "Hot and cold aisles"
    ],
@@ -5572,7 +5572,7 @@
    "choices": [
     "Phishing",
     "Unauthorized physical access",
-    "DDoS",
+    "DDoS floods against the website",
     "SQL injection"
    ],
    "answer": 1,
@@ -5618,11 +5618,521 @@
     "Redundant components",
     "One large server",
     "Shared password",
-    "Single link"
+    "Single link to the internet provider"
    ],
    "answer": 0,
    "explanation": "Redundancy such as clustered servers and dual network paths ensures there is no single element whose failure stops the service.",
    "source": "SY0-801 objective 1.2 (fundamental security concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0308",
+   "q": "Which activity must happen before a firewall rule change is made in production?",
+   "choices": [
+    "A request sent after the change is already live",
+    "Documented approval after an impact analysis and test plan review",
+    "A verbal agreement between two engineers on the team",
+    "Deployment first with a review the following month"
+   ],
+   "answer": 1,
+   "explanation": "Structured approval with a test and rollback plan lowers the risk of outages and unreviewed exposure, and it leaves an audit trail.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0309",
+   "q": "Which security impact can an uncontrolled firewall change cause?",
+   "choices": [
+    "A stronger encryption algorithm on every connection",
+    "A faster directory replication across the sites",
+    "An unintended open port that exposes an internal service",
+    "A guaranteed reduction in network latency for all users"
+   ],
+   "answer": 2,
+   "explanation": "Mistaken allow rules are a common cause of exposure, which is why changes are peer reviewed and checked against the standard.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0310",
+   "q": "Which term describes the formal list of people who must approve a change?",
+   "choices": [
+    "Distribution list for general announcements",
+    "Phone tree used for emergency call outs",
+    "Seating chart kept by facilities",
+    "Approval chain defined in the change policy"
+   ],
+   "answer": 3,
+   "explanation": "Approvers vary by risk, and emergency changes still need after the fact review so that exceptions are still tracked.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0311",
+   "q": "Which factor makes a change an emergency change?",
+   "choices": [
+    "Urgent need to fix an active outage or security issue",
+    "A convenient time slot on a quiet weekend",
+    "A request from a user who wants a feature",
+    "A planned yearly refresh of the equipment"
+   ],
+   "answer": 0,
+   "explanation": "Emergency changes bypass normal scheduling to restore service or stop an attack, but they still require documentation and retrospective review.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0312",
+   "q": "Which dependency check helps avoid breaking other systems when a service is changed?",
+   "choices": [
+    "Reviewing the color coding of the cables",
+    "Mapping which applications rely on the service",
+    "Counting the licenses installed on each server",
+    "Checking the age of the rack hardware"
+   ],
+   "answer": 1,
+   "explanation": "Understanding what depends on a component lets teams test the right integrations and notify the right owners before the change.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0313",
+   "q": "Which kind of testing confirms that a change did not break existing functionality?",
+   "choices": [
+    "Load testing for capacity only",
+    "Usability testing with new staff",
+    "Regression testing",
+    "Penetration testing of the edge"
+   ],
+   "answer": 2,
+   "explanation": "Regression tests rerun existing checks after a change to confirm that previous features still work, which is common in code and configuration pipelines.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0314",
+   "q": "Which statement about allow lists and block lists is correct?",
+   "choices": [
+    "Block lists permit only listed items and deny the rest",
+    "Both lists work the same way for every control",
+    "Neither list can be applied to applications",
+    "Allow lists permit only listed items and block everything else"
+   ],
+   "answer": 3,
+   "explanation": "An allow list is stricter and safer for known good software, while a block list stops known bad items but misses new threats.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0315",
+   "q": "Which restart behavior often follows application of an operating system patch?",
+   "choices": [
+    "A required reboot or service restart that must be planned",
+    "No impact on running services in any case",
+    "Automatic rollback of earlier updates",
+    "Permanent removal of user profiles"
+   ],
+   "answer": 0,
+   "explanation": "Some patches take effect only after a restart, so maintenance windows and clustering are planned to keep services available.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0316",
+   "q": "Which legacy application risk affects change management?",
+   "choices": [
+    "Less need for documentation",
+    "Dependencies on old components that limit updates",
+    "Faster performance on new hardware",
+    "Lower cost of cloud hosting"
+   ],
+   "answer": 1,
+   "explanation": "Older software can require outdated libraries or settings, so changes are harder to test and some patches cannot be applied.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0317",
+   "q": "Which document records versions of a policy and who approved each?",
+   "choices": [
+    "A personal note kept by the author",
+    "A printed memo without dates",
+    "Version history within document control",
+    "A chat transcript between managers"
+   ],
+   "answer": 2,
+   "explanation": "Version control proves what policy was in force at a given date, which is useful for audits and investigations.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0318",
+   "q": "Which practice makes sure security tools are not disabled by changes in a build?",
+   "choices": [
+    "Manual review of every file by one person",
+    "Trusting developers to remember each time",
+    "Disabling checks to speed up delivery",
+    "Pipeline checks that fail builds when controls are missing"
+   ],
+   "answer": 3,
+   "explanation": "Automated gates enforce standards on each run and reduce the chance of human oversight on repetitive tasks.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0319",
+   "q": "Which principle is reinforced by dual approval of sensitive changes?",
+   "choices": [
+    "Separation of duties",
+    "Security through obscurity",
+    "Fail open design",
+    "Implicit allow"
+   ],
+   "answer": 0,
+   "explanation": "Requiring two people means one person alone cannot make a harmful change without the other noticing.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0320",
+   "q": "Which term describes the period before a security control is fully effective as a new system is brought into use?",
+   "choices": [
+    "Emergency exception handling",
+    "Onboarding of a new control with a pilot phase",
+    "Decommissioning of an old control",
+    "End of life for the vendor product"
+   ],
+   "answer": 1,
+   "explanation": "Pilots and phased rollouts let teams tune and verify controls, so they do not disrupt operations when deployed widely.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0321",
+   "q": "Which term describes undocumented, unapproved modifications that cause systems to differ from the baseline?",
+   "choices": [
+    "Release management",
+    "Asset tagging of new equipment",
+    "Configuration drift",
+    "Version control"
+   ],
+   "answer": 2,
+   "explanation": "Drift creates security gaps and makes troubleshooting harder, so teams scan against baselines and correct differences.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0322",
+   "q": "Which resource helps reduce the risk of one administrator making an irreversible mistake?",
+   "choices": [
+    "A longer password for the account",
+    "A larger monitor for the admin",
+    "A different desk location",
+    "Peer review and tested backups before changes"
+   ],
+   "answer": 3,
+   "explanation": "Review and backups catch mistakes early and allow recovery, so a single error does not become a long outage.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0323",
+   "q": "Which function does a service desk ticket serve in security operations?",
+   "choices": [
+    "Records requests and incidents with an owner and timeline",
+    "Encrypts messages in transit between users",
+    "Scans hosts for vulnerabilities each night",
+    "Blocks malicious domains at the resolver"
+   ],
+   "answer": 0,
+   "explanation": "Tickets give accountability and a history that auditors can review, and metrics from them show workload and response performance.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0324",
+   "q": "Which step is part of onboarding a new security tool into production?",
+   "choices": [
+    "Give every employee administrator rights",
+    "Define logging, alerting, and ownership before go live",
+    "Turn off existing monitoring to avoid conflicts",
+    "Skip testing because the vendor is trusted"
+   ],
+   "answer": 1,
+   "explanation": "A tool without owners and alerts will not be maintained or watched, so operational readiness is part of any deployment.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0325",
+   "q": "Which technique helps verify that a security control works as intended?",
+   "choices": [
+    "Trusting the vendor brochure alone",
+    "Waiting for a real attack to learn",
+    "Testing the control with realistic scenarios",
+    "Assuming it works if it is installed"
+   ],
+   "answer": 2,
+   "explanation": "Controls should be validated by tests, such as attempting a blocked action, since an installed but misconfigured control gives false confidence.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0326",
+   "q": "Which concept means making sure system time is the same across devices for logging?",
+   "choices": [
+    "Port forwarding",
+    "Address translation",
+    "Load balancing across web servers",
+    "Time synchronization"
+   ],
+   "answer": 3,
+   "explanation": "Accurate clocks keep events ordered across systems, which is essential for investigations and for protocols such as Kerberos.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0327",
+   "q": "Which document type outlines a repeatable set of steps a responder follows for a specific alert?",
+   "choices": [
+    "Playbook",
+    "Mission statement",
+    "Organizational chart",
+    "Budget plan"
+   ],
+   "answer": 0,
+   "explanation": "Playbooks standardize responses to common events such as phishing or malware, which improves speed and consistency across analysts.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0328",
+   "q": "Which feature of a runbook distinguishes it from a policy?",
+   "choices": [
+    "It sets the budget for security",
+    "It gives operational steps for a recurring task",
+    "It states legal obligations only",
+    "It lists vendor contacts only"
+   ],
+   "answer": 1,
+   "explanation": "Runbooks are detailed instructions for operators, while policies set direction and requirements at a higher level.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0329",
+   "q": "Which concept involves deliberately breaking a system in a safe way to find weaknesses in resilience?",
+   "choices": [
+    "Change freeze",
+    "Patch Tuesday",
+    "Chaos engineering",
+    "Penetration reporting"
+   ],
+   "answer": 2,
+   "explanation": "Controlled fault injection shows how systems behave under failure and helps teams find hidden dependencies before real outages.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0330",
+   "q": "Which security metric shows the percentage of systems that meet the approved configuration baseline?",
+   "choices": [
+    "Mean time between failures",
+    "Recovery point objective",
+    "Annual loss expectancy",
+    "Compliance rate"
+   ],
+   "answer": 3,
+   "explanation": "Tracking compliance against baselines shows hardening progress and highlights groups of systems that drift or need attention.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0331",
+   "q": "Which action should be taken if a system cannot meet a required baseline setting?",
+   "choices": [
+    "Request a documented exception with compensating controls",
+    "Ignore the requirement silently",
+    "Remove the system from the inventory",
+    "Disable logging on the system"
+   ],
+   "answer": 0,
+   "explanation": "Exceptions create tracked risk with an owner, compensating measures, and an end date, instead of hidden gaps in the baseline.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0332",
+   "q": "Which statement about technical debt is true from a security view?",
+   "choices": [
+    "It applies only to hardware purchases",
+    "Deferred fixes and old components can accumulate risk over time",
+    "It always improves performance of applications",
+    "It removes the need for patching"
+   ],
+   "answer": 1,
+   "explanation": "Postponed updates and quick fixes leave known weaknesses in place, and the cost and risk to fix grow with time.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0333",
+   "q": "Which mechanism ensures that changes to critical configuration files trigger alerts?",
+   "choices": [
+    "Wireless site survey reports",
+    "Application load balancing",
+    "File integrity monitoring",
+    "Spam filtering on inbound mail"
+   ],
+   "answer": 2,
+   "explanation": "FIM compares files to known good values and alerts on unexpected changes, which can reveal tampering or unauthorized edits.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0334",
+   "q": "Which approach limits damage when a scripted change fails halfway?",
+   "choices": [
+    "Running scripts on all servers simultaneously",
+    "Skipping a test run",
+    "Disabling logging for speed",
+    "Transactional changes with a tested rollback procedure"
+   ],
+   "answer": 3,
+   "explanation": "Rollback ready steps, plus staged deployment, ensure a failure affects only a few systems and can be reversed quickly.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0335",
+   "q": "Which practice is part of secure disposal of leased equipment?",
+   "choices": [
+    "Wiping data and obtaining proof before return",
+    "Returning devices as they are",
+    "Reselling devices unchecked",
+    "Leaving drives in place unwiped"
+   ],
+   "answer": 0,
+   "explanation": "Leased devices still hold sensitive data, so sanitization and a record of it must occur before they leave the organization.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0336",
+   "q": "Which control addresses the risk of shared accounts on network devices?",
+   "choices": [
+    "No logging on devices",
+    "Individual accounts with centralized AAA",
+    "One shared password for all admins",
+    "Password on a sticky note"
+   ],
+   "answer": 1,
+   "explanation": "Individual accounts make actions attributable, and central AAA allows quick revocation and consistent policies across devices.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0337",
+   "q": "Which statement describes the purpose of a security baseline?",
+   "choices": [
+    "A list of all employees with access",
+    "A budget for security tools",
+    "A minimum set of secure configuration settings for systems",
+    "The highest level of encryption possible"
+   ],
+   "answer": 2,
+   "explanation": "Baselines define the standard secure state to deploy and measure against, and are often drawn from benchmarks such as CIS.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0338",
+   "q": "Which approach makes it easier to scale secure configuration for many cloud servers?",
+   "choices": [
+    "Manual setup by each administrator",
+    "Ad hoc scripts without versioning",
+    "Copying settings from memory",
+    "Templates and infrastructure as code with review"
+   ],
+   "answer": 3,
+   "explanation": "Code defined templates give repeatable builds that can be reviewed, tested, and audited, and so reduce inconsistent settings.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0339",
+   "q": "Which action reduces the risk of a compromised build server pushing malicious code?",
+   "choices": [
+    "Signing artifacts and restricting build permissions",
+    "Allowing everyone to modify build jobs",
+    "Storing secrets in the repository",
+    "Disabling build logs"
+   ],
+   "answer": 0,
+   "explanation": "Signed artifacts and limited access help ensure only reviewed code is built and deployed, which addresses supply chain risk.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0340",
+   "q": "Which event should trigger a review of existing risk assessments?",
+   "choices": [
+    "A fiscal calendar printout",
+    "A major architecture change or new threat",
+    "A change in office wallpaper",
+    "A new coffee machine"
+   ],
+   "answer": 1,
+   "explanation": "Assessments become stale when systems or threats change, so significant events prompt updates to risk and controls.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0341",
+   "q": "Which statement about security documentation is best practice?",
+   "choices": [
+    "Never update it after publication",
+    "Share it publicly with all details",
+    "Keep it current, controlled, and available to those who need it",
+    "Store it only on the system it describes"
+   ],
+   "answer": 2,
+   "explanation": "Documentation has to be accurate and accessible during incidents, without exposing sensitive details to people who should not have them.",
+   "source": "SY0-801 objective 1.3 (change management and security operations concepts)",
    "sh": "ok",
    "dom": "d1"
   }

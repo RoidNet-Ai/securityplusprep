@@ -6081,6 +6081,156 @@
    "source": "SY0-801 objective 3.1 (architecture models and infrastructure)",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0226",
+   "q": "Which recovery site choice gives the best balance of cost and recovery speed when a few hours of downtime are tolerable?",
+   "choices": [
+    "Warm site with hardware ready and data restored from recent backups",
+    "Cold site with empty space and no equipment on hand",
+    "Hot site with full real time duplication of production",
+    "No alternate site with recovery from scratch"
+   ],
+   "answer": 0,
+   "explanation": "A warm site has equipment and connectivity but needs data restored, so it recovers faster than cold sites and costs less than a hot site.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0227",
+   "q": "Which test restores a sample of production backups in an isolated lab to prove they work?",
+   "choices": [
+    "Vendor onboarding review",
+    "Restore validation test",
+    "Firewall rule review",
+    "Account recertification"
+   ],
+   "answer": 1,
+   "explanation": "Restores are the only proof a backup is usable. Testing also gives a measured recovery time to compare against the target.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0228",
+   "q": "Which design lets a database continue after a node failure with no data loss?",
+   "choices": [
+    "Manual export once a month",
+    "A single node with a larger disk",
+    "Synchronous replication to a standby node",
+    "Weekly full backups to a local disk"
+   ],
+   "answer": 2,
+   "explanation": "Synchronous replication commits writes on both nodes, so a failover loses no committed data, at the cost of some latency.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0229",
+   "q": "Which drawback is common to asynchronous replication?",
+   "choices": [
+    "It cannot be used over long distances",
+    "It requires identical hardware",
+    "It disables backups",
+    "Recent transactions may be lost in a failover"
+   ],
+   "answer": 3,
+   "explanation": "Asynchronous replication acknowledges writes before the replica has them, so a sudden failure can lose the last few changes.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0230",
+   "q": "Which technique captures the state of a system at a point in time for quick rollback?",
+   "choices": [
+    "Snapshot",
+    "Port mirror",
+    "Syslog message",
+    "Load test"
+   ],
+   "answer": 0,
+   "explanation": "Snapshots allow quick recovery from a bad change, but they are not a replacement for backups held on separate storage.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0231",
+   "q": "Which choice improves resilience of an internet link used by a critical office?",
+   "choices": [
+    "A longer patch cable",
+    "Two links from different providers with automatic failover",
+    "One link with a larger bandwidth plan",
+    "A second router connected to the same link"
+   ],
+   "answer": 1,
+   "explanation": "Independent providers and paths remove a single point of failure, and automatic failover keeps the office online during an outage.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0232",
+   "q": "Which capacity planning action helps ensure a system can survive a sudden spike in demand?",
+   "choices": [
+    "Lowering the log level on servers",
+    "Using only one large server",
+    "Load testing and autoscaling policies",
+    "Removing monitoring to save resources"
+   ],
+   "answer": 2,
+   "explanation": "Testing finds limits before users do, and autoscaling adds capacity automatically when demand rises.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0233",
+   "q": "Which resilience concept describes a system quickly returning to normal after disruption?",
+   "choices": [
+    "Obfuscation",
+    "Segmentation",
+    "Tokenization",
+    "Recoverability"
+   ],
+   "answer": 3,
+   "explanation": "Recoverability measures how fast and completely a system returns to a normal state, which is tracked through RTO and tested through exercises.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0234",
+   "q": "Which backup consideration matters most for a regulated database with a short RPO?",
+   "choices": [
+    "Frequent transaction log backups",
+    "Monthly tape rotation",
+    "Annual archive copies",
+    "Backups only after major releases"
+   ],
+   "answer": 0,
+   "explanation": "Log backups capture changes between full backups, so the amount of data lost in a failure stays within the allowed window.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0235",
+   "q": "Which storage practice protects backups from a ransomware attack that reaches the network?",
+   "choices": [
+    "Unprotected shares open to everyone",
+    "Offline or immutable copies in a separate account",
+    "Backups on a mapped drive with write access",
+    "Copies in the same folder as the data"
+   ],
+   "answer": 1,
+   "explanation": "Backups that the attacker cannot modify or delete remain a reliable source for restoration after an attack.",
+   "source": "SY0-801 objective 3.4 (resilience)",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }
