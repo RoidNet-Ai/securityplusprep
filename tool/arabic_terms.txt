@@ -39,3 +39,5 @@ SIPS iSCSI NFSv4 portmapper Squid Redis Elasticsearch Kubernetes etcd REST TGS A
 Server
 Modbus BACnet DNP3 S7comm ISO-TSAP Stuxnet S7 OT SCADA
 Modbus/TCP BACnet/IP
+URL SSID VLAN HR CI BMC UEFI CPU ID
+BEC SMS GPU
