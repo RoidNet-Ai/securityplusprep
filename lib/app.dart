@@ -109,7 +109,11 @@ class CdlPrepApp extends ConsumerWidget {
           : Locale(progress.localeCode),
       supportedLocales: const [Locale('en'), Locale('es'), Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => _FirstRunGate(child: child!),
+      builder: (context, child) => Theme(
+        data: AppTheme.forLocale(
+            Theme.of(context), Localizations.localeOf(context)),
+        child: _FirstRunGate(child: child!),
+      ),
     );
   }
 }

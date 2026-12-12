@@ -36,6 +36,17 @@ class AppColors {
 }
 
 class AppTheme {
+  /// Arabic text always uses the bundled Almarai font (SIL OFL, shipped in
+  /// assets/fonts, never fetched at run time). Other languages keep the
+  /// platform font.
+  static ThemeData forLocale(ThemeData t, Locale locale) {
+    if (locale.languageCode != 'ar') return t;
+    return t.copyWith(
+      textTheme: t.textTheme.apply(fontFamily: 'Almarai'),
+      primaryTextTheme: t.primaryTextTheme.apply(fontFamily: 'Almarai'),
+    );
+  }
+
   static ThemeData build(Brightness brightness) {
     final scheme = ColorScheme.fromSeed(
       seedColor: AppColors.seed,

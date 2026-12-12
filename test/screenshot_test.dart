@@ -32,6 +32,10 @@ Future<void> _loadFonts() async {
     ..addFont(b('test/fonts/Roboto-Medium.ttf'))
     ..addFont(b('test/fonts/Roboto-Bold.ttf'));
   await roboto.load();
+  final almarai = FontLoader('Almarai')
+    ..addFont(b('assets/fonts/Almarai-Regular.ttf'))
+    ..addFont(b('assets/fonts/Almarai-Bold.ttf'));
+  await almarai.load();
   final naskh = FontLoader('NotoNaskh')
     ..addFont(b('test/fonts/NotoNaskhArabic-Regular.ttf'))
     ..addFont(b('test/fonts/NotoNaskhArabic-Bold.ttf'));
@@ -44,9 +48,6 @@ Future<void> _loadFonts() async {
     await l.load();
   }
 }
-
-ThemeData _withArabic(ThemeData t) => t.copyWith(
-    textTheme: t.textTheme.apply(fontFamilyFallback: const ['NotoNaskh']));
 
 String _lang = 'en';
 Brightness _bright = Brightness.light;
@@ -73,7 +74,7 @@ Future<void> _pumpScreen(
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: _withArabic(AppTheme.build(_bright)),
+        theme: AppTheme.forLocale(AppTheme.build(_bright), Locale(_lang)),
         locale: Locale(_lang),
         supportedLocales: const [Locale('en'), Locale('es'), Locale('ar')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
