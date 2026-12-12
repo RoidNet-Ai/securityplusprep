@@ -35,3 +35,6 @@ rsync IPP LPD AFP RFC MySQL MariaDB PostgreSQL pg_hba.conf
 pg macOS IMAP4 hba conf
 WireGuard ChaCha20 Curve25519 HSRP VRRP TNS WinRM SQL Browser Slammer remoting
 hba.conf L2TP/IPsec Microsoft
+SIPS iSCSI NFSv4 portmapper Squid Redis Elasticsearch Kubernetes etcd REST TGS AS
+Server
+Modbus BACnet DNP3 S7comm ISO-TSAP Stuxnet S7 OT SCADA
