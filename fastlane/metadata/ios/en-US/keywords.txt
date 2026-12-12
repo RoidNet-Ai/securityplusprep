@@ -1,1 +1,1 @@
-security+,sy0-701,comptia,a+,220-1101,220-1102,certification,ports,pbq,mock exam,it
+security+,sy0-801,comptia,certification,cybersecurity,mock exam,practice test,it

@@ -46,11 +46,21 @@ void main() {
         .where((f) => f.path.contains('en-US') && f.path.endsWith('.txt'));
     for (final f in files) {
       final text = f.readAsStringSync();
-      for (final m in RegExp(r'(\d+) (?:original |practice |sourced )*questions across (\w+) sections')
+      // Any "N questions" claim, with or without a thousands comma, must be
+      // the real bank size. Catches stale counts in every phrasing.
+      for (final m in RegExp(r'(\d[\d,]*)\+? (?:original |practice |sourced )*questions')
           .allMatches(text)) {
-        expect(int.parse(m.group(1)!), bank.total, reason: f.path);
-        expect(words[m.group(2)], bank.sections, reason: f.path);
+        expect(int.parse(m.group(1)!.replaceAll(',', '')), bank.total,
+            reason: '${f.path}: stale question count');
       }
+      for (final m in RegExp(r'questions across (\w+) sections').allMatches(text)) {
+        expect(words[m.group(1)], bank.sections, reason: f.path);
+      }
+      // The app covers Security+ SY0-801 only: no old exam code, no A+.
+      expect(text.contains('SY0-701') || text.contains('sy0-701'), isFalse,
+          reason: '${f.path}: old exam code');
+      expect(RegExp(r'\bA\+|220-11').hasMatch(text), isFalse,
+          reason: '${f.path}: A+ is not in this app');
     }
   });
 
