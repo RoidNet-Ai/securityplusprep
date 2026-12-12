@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Drives the installed app on a booted emulator and captures real screenshots.
-# Every screen is grabbed from the running app, not a render harness.
-set -euo pipefail
+# Every screen comes from the running app, not a render harness.
+set -uo pipefail
 
 PKG=com.roidnet.securityplusprep
 OUT=${OUT:-emulator-shots}
@@ -9,7 +9,41 @@ mkdir -p "$OUT"
 
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "captured $1"; }
 
-# Tap the centre of the first node whose text contains $1 (uiautomator dump).
+# Wait until our activity is the focused window (dismisses stray dialogs).
+wait_focus() {
+  for _ in $(seq 1 30); do
+    if adb shell dumpsys window 2>/dev/null | grep -q "mCurrentFocus.*$PKG"; then
+      return 0
+    fi
+    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+    sleep 1
+  done
+  echo "focus never reached; continuing"
+}
+
+# Seed onboarding so the run starts on the real home screen in a chosen locale.
+seed_progress() {
+  local locale="$1"
+  local json
+  json=$(printf '{"onboarded":true,"disclaimerAccepted":true,"welcomeShown":true,"firstPaywallShown":true,"themeCode":"dark","localeCode":"%s","dailyGoal":20}' "$locale")
+  local esc
+  esc=$(printf '%s' "$json" | sed 's/&/\\&amp;/g; s/"/\\&quot;/g')
+  local xml
+  xml=$(printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n  <string name="flutter.progress_v1">%s</string>\n</map>\n' "$esc")
+  local b64
+  b64=$(printf '%s' "$xml" | base64 -w0)
+  adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && echo $b64 | base64 -d > shared_prefs/FlutterSharedPreferences.xml'" || true
+  adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
+}
+
+launch() {
+  adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
+  sleep 5
+  wait_focus
+  sleep 2
+}
+
+# Tap the centre of the first node whose text or content description contains $1.
 tap_text() {
   local needle="$1" xml=/tmp/ui.xml
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
@@ -17,43 +51,56 @@ tap_text() {
   python3 - "$needle" "$xml" <<'PY' > /tmp/tap.txt
 import re,sys
 needle,path=sys.argv[1],sys.argv[2]
-xml=open(path,encoding='utf-8',errors='ignore').read()
+try:
+    xml=open(path,encoding='utf-8',errors='ignore').read()
+except OSError:
+    sys.exit(0)
 for m in re.finditer(r'<node[^>]*>',xml):
     tag=m.group(0)
-    t=re.search(r'text="([^"]*)"',tag)
+    labels=re.findall(r'(?:text|content-desc)="([^"]*)"',tag)
     b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',tag)
-    if not t or not b: continue
-    if needle.lower() in t.group(1).lower():
+    if not b: continue
+    if any(needle.lower() in l.lower() for l in labels if l):
         x=(int(b.group(1))+int(b.group(3)))//2
         y=(int(b.group(2))+int(b.group(4)))//2
         print(x,y); break
 PY
-  read -r x y < /tmp/tap.txt || { echo "not found: $needle"; return 1; }
+  local x y
+  read -r x y < /tmp/tap.txt || true
+  if [ -z "${x:-}" ]; then echo "not found: $needle"; return 1; fi
   adb shell input tap "$x" "$y"
-  sleep 1.5
+  sleep 2
 }
 
-adb shell settings put global window_animation_scale 0 || true
-adb shell settings put global transition_animation_scale 0 || true
-adb shell settings put global animator_duration_scale 0 || true
+adb shell settings put global window_animation_scale 0 >/dev/null 2>&1 || true
+adb shell settings put global transition_animation_scale 0 >/dev/null 2>&1 || true
+adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
 
-adb shell am force-stop "$PKG" || true
-adb shell am start -n "$PKG/.MainActivity" >/dev/null
-sleep 6
-shot 01_home
+# ---- English pass: home, a question, the review card, settings -------------
+seed_progress en
+launch
+shot 01_home_en
 
-# Into the main working screen: the first domain row on the home table.
 if tap_text "General Security"; then
   sleep 2
-  shot 02_quiz
-  # Answer the first option so the review card with source and report shows.
-  if tap_text "NTFS"; then sleep 1; shot 03_answer; fi
-  adb shell input keyevent KEYCODE_BACK; sleep 1.5
+  shot 02_quiz_en
+  if tap_text "NTFS"; then sleep 1; shot 03_answer_en; fi
 fi
 
-# Settings, then the glossary from inside it.
-adb shell am force-stop "$PKG"; sleep 1
-adb shell am start -n "$PKG/.MainActivity" >/dev/null; sleep 4
-if tap_text "Settings"; then sleep 1.5; shot 04_settings; fi
+adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
+launch
+if tap_text "Settings"; then shot 04_settings_en; fi
+if tap_text "Acronym glossary"; then sleep 1; shot 05_glossary_en; fi
 
+# ---- Arabic pass: same screens in Arabic ----------------------------------
+seed_progress ar
+launch
+shot 06_home_ar
+if tap_text "المفاهيم"; then sleep 2; shot 07_quiz_ar; fi
+
+adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
+launch
+if tap_text "الإعدادات"; then shot 08_settings_ar; fi
+
+echo "--- screens ---"
 ls -l "$OUT"
