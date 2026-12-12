@@ -64,6 +64,21 @@ void main() {
     }
   });
 
+  test('listing mentions ads only when the app can show them', () {
+    final cfg = File('lib/core/config/app_config.dart').readAsStringSync();
+    final adsOn = RegExp(r'adsEnabled\s*=\s*true').hasMatch(cfg);
+    if (!Directory('fastlane/metadata').existsSync()) return;
+    for (final f in Directory('fastlane/metadata')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.txt'))) {
+      final text = f.readAsStringSync().toLowerCase();
+      if (text.contains('contains ads') || text.contains('banner ads')) {
+        expect(adsOn, isTrue, reason: '${f.path}: ads claimed but adsEnabled is false');
+      }
+    }
+  });
+
   test('package and reminder copy do not carry the HESI template text', () {
     expect(File('pubspec.yaml').readAsStringSync(), isNot(contains('HESI A2 Prep')));
     expect(File('lib/core/reminders/reminders.dart').readAsStringSync(),
