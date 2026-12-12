@@ -93,7 +93,7 @@ class ProgressData {
     this.bookmarks = const {},
     this.exams = const [],
     this.daily = const {},
-    this.themeCode = 'system',
+    this.themeCode = 'dark', // the app's own look is dark slate; light and system are one tap away in Settings
     this.dailyGoal = AppConfig.defaultDailyGoal,
     this.onboarded = false,
     this.targetClass = 'A',
@@ -265,7 +265,7 @@ class ProgressNotifier extends Notifier<ProgressData> {
             .map((e) => ExamResult.fromJson(e as Map<String, dynamic>))
             .toList(),
         daily: mapOf('daily'),
-        themeCode: j['themeCode'] as String? ?? 'system',
+        themeCode: j['themeCode'] as String? ?? 'dark',
         dailyGoal: j['dailyGoal'] as int? ?? AppConfig.defaultDailyGoal,
         onboarded: j['onboarded'] as bool? ?? false,
         targetClass: j['targetClass'] as String? ?? 'A',
