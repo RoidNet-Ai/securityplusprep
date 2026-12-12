@@ -24,4 +24,18 @@ void main() {
       }
     }
   });
+
+  // Fleet standard: Arabic UI text is pure Arabic, so it renders in the
+  // bundled Almarai font with no Latin fallback. Placeholders like {pct} are
+  // stripped before the check; digits and punctuation are fine.
+  test('Arabic strings carry no Latin letters', () {
+    final ar = Strings.debugTable['ar']!;
+    final latin = RegExp(r'[A-Za-z]');
+    final bad = <String>[];
+    for (final e in ar.entries) {
+      final v = e.value.replaceAll(RegExp(r'\{\w+\}'), '');
+      if (latin.hasMatch(v)) bad.add('${e.key}: ${v.substring(0, v.length.clamp(0, 60))}');
+    }
+    expect(bad, isEmpty, reason: 'Latin letters in Arabic strings: $bad');
+  });
 }

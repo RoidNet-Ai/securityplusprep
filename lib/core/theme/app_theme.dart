@@ -109,7 +109,7 @@ class AppTheme {
         headlineSmall: tt.headlineSmall?.copyWith(
             fontSize: 21, fontWeight: FontWeight.w700, letterSpacing: -0.3, height: 1.2),
         titleLarge: tt.titleLarge?.copyWith(
-            fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: -0.2),
+            fontSize: 17, fontWeight: FontWeight.w700, letterSpacing: -0.2),
         titleMedium: tt.titleMedium?.copyWith(
             fontSize: 15, fontWeight: FontWeight.w600, letterSpacing: 0),
         titleSmall: tt.titleSmall?.copyWith(fontSize: 13, fontWeight: FontWeight.w600),
@@ -134,21 +134,17 @@ class AppTheme {
         backgroundColor: scheme.surface,
         foregroundColor: scheme.onSurface,
         shape: Border(bottom: BorderSide(color: scheme.outline)),
-        titleTextStyle: tt.titleMedium?.copyWith(
-            color: scheme.onSurface, fontSize: 16, fontWeight: FontWeight.w700),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(sharp)),
           minimumSize: const Size.fromHeight(46),
-          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, letterSpacing: 0.4),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(sharp)),
           side: BorderSide(color: scheme.outline),
-          textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
         ),
       ),
       chipTheme: ChipThemeData(

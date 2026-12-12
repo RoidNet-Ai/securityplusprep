@@ -173,7 +173,7 @@ class Strings {
       'settingsAbout': 'About & disclaimer',
       'settingsPrivacy': 'Privacy',
       'settingsPrivacyBody':
-          'Questions, answers and progress are stored on your phone and are not uploaded. No account is needed. The app shows ads through Google AdMob, which may use device identifiers and, where you allow it, personalized ads. In some regions you can change your ad choices when asked. Purchases are handled by the app store and RevenueCat; we do not see your payment details.',
+          'Questions, answers and progress are stored on your phone and are not uploaded. No account is needed. Purchases are handled by the app store; we do not see your payment details.',
       'developedBy': 'Developed by RoidNet',
       'customAppPitch': 'Request a custom mobile app for your business',
       'contactWhatsapp': 'WhatsApp',
@@ -426,7 +426,7 @@ Every question still carries its own explanation and source reference. A short s
       'settingsRate': 'Calificar la app',
       'settingsAbout': 'Acerca de y aviso legal',
       'settingsPrivacy': 'Privacidad',
-      'settingsPrivacyBody': 'Las preguntas, respuestas y el progreso se guardan en tu teléfono y no se suben. No necesitas cuenta. La app muestra anuncios mediante Google AdMob, que puede usar identificadores del dispositivo y, si lo permites, anuncios personalizados. En algunas regiones puedes cambiar tus opciones de anuncios cuando se te pida. Las compras las gestiona la tienda de aplicaciones y RevenueCat; no vemos los datos de tu pago.',
+      'settingsPrivacyBody': 'Las preguntas, respuestas y el progreso se guardan en tu teléfono y no se suben. No necesitas cuenta. Las compras las gestiona la tienda de aplicaciones; no vemos los datos de tu pago.',
       'developedBy': 'Desarrollado por RoidNet',
       'customAppPitch': 'Solicita una app móvil a medida para tu negocio',
       'contactWhatsapp': 'WhatsApp',
@@ -542,7 +542,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'guidesSub': '''Una orientacion breve para cada area de preguntas antes de empezar a practicar.''',
     },
     'ar': {
-      'appName': 'تحضير Security+',
+      'appName': 'تحضير سيكيوريتي بلس',
       'tabHome': 'الرئيسية',
       'tabPractice': 'التدريب',
       'tabExam': 'الاختبار',
@@ -554,7 +554,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'onboardingSubtitle': 'اختر مسار الاختبار ومجالات التركيز، وسنرتب خطة دراستك حولها.',
       'onboardingEndorsements': 'مجالات التركيز',
       'onboardingDone': 'أنشئ خطتي',
-      'homeGreeting': 'جاهز للتدرب على اختبار Security+‎؟',
+      'homeGreeting': 'جاهز للتدرب على اختبار سيكيوريتي بلس؟',
       'homeStepPick': 'اختر مجالاً للتدرب',
       'homeDrill': 'تدرب على هذا المجال',
       'homeStartHere': 'ابدأ من هنا',
@@ -574,7 +574,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'weakestAccuracy': 'دقة {pct}٪',
       'homeQuickMissed': 'الأسئلة الخاطئة',
       'homeQuickDaily': 'سؤال اليوم',
-      'readAloud': 'قراءة بصوت عالٍ (Pro)',
+      'readAloud': 'قراءة بصوت عالٍ (برو)',
       'smartChallenge': 'التحدي',
       'smartChallengeSub': '20 سؤالاً بوقت محدد من نقاط ضعفك',
       'smartChallengeBadge': 'نلت شارة التحدي: 90% أو أكثر مرتين',
@@ -672,14 +672,14 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'settingsRate': 'قيّم التطبيق',
       'settingsAbout': 'حول التطبيق وإخلاء المسؤولية',
       'settingsPrivacy': 'الخصوصية',
-      'settingsPrivacyBody': 'تُحفظ الأسئلة والإجابات والتقدم على هاتفك ولا تُرفع. لا حاجة إلى حساب. يعرض التطبيق إعلانات عبر Google AdMob، وقد يستخدم معرّفات الجهاز وإعلانات مخصصة إذا سمحت بذلك. في بعض المناطق يمكنك تغيير خيارات الإعلانات عند الطلب. تتولى المشتريات متجر التطبيقات وRevenueCat، ولا نطّلع على بيانات الدفع.',
-      'developedBy': 'تطوير RoidNet',
+      'settingsPrivacyBody': 'تُحفظ الأسئلة والإجابات والتقدم على هاتفك ولا تُرفع. لا حاجة إلى حساب. تتولى متجر التطبيقات عملية الشراء، ولا نطّلع على بيانات الدفع.',
+      'developedBy': 'تطوير رويدنت',
       'customAppPitch': 'اطلب تطبيق جوال مخصصاً لنشاطك',
       'contactWhatsapp': 'واتساب',
       'website': 'الموقع',
       'version': 'الإصدار {v}',
       'disclaimerTitle': 'حول التطبيق وإخلاء المسؤولية',
-      'disclaimerBody': 'يحتوي هذا التطبيق على أسئلة تدريبية كتبتها RoidNet ومنسجمة مع أهداف اختبارات CompTIA العامة (SY0-801، V8). وهي ليست أسئلة الاختبار الرسمية، ولا يعرف أحد خارج CompTIA الأسئلة الفعلية لاختبارك.\n\nتتغير أهداف الاختبار بين الإصدارات. راجع دائماً أهداف CompTIA الرسمية قبل الاعتماد على أي تفاصيل.\n\nيعرض كل سؤال مرجع الهدف الذي يقيسه لتتحقق منه بنفسك.\n\nهذا التطبيق مستقل. وهو غير تابع لشركة CompTIA, Inc. ولا ترعاه أو تعتمده. CompTIA وSecurity+‎ علامات تجارية لشركة CompTIA, Inc.',
+      'disclaimerBody': 'يحتوي هذا التطبيق على أسئلة تدريبية كتبتها رويدنت ومنسجمة مع أهداف اختبارات كومبتيا العامة (الإصدار الثامن). وهي ليست أسئلة الاختبار الرسمية، ولا يعرف أحد خارج كومبتيا الأسئلة الفعلية لاختبارك.\n\nتتغير أهداف الاختبار بين الإصدارات. راجع دائماً أهداف كومبتيا الرسمية قبل الاعتماد على أي تفاصيل.\n\nيعرض كل سؤال مرجع الهدف الذي يقيسه لتتحقق منه بنفسك.\n\nهذا التطبيق مستقل. وهو غير تابع لشركة كومبتيا ولا ترعاه أو تعتمده. وكومبتيا وسيكيوريتي بلس علامتان تجاريتان لشركة كومبتيا.',
       'disclaimerAccept': 'فهمت',
       'ok': 'حسناً',
       'done': 'تم',
@@ -689,9 +689,9 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'back': 'رجوع',
       'continue': 'متابعة',
       'retry': 'إعادة المحاولة',
-      'welcomeTitle': 'استعد لاختبار Security+‎',
+      'welcomeTitle': 'استعد لاختبار سيكيوريتي بلس',
       'welcomeSub': 'تدريب يتبع تقدمك، مع شرح لكل إجابة ومصدرها.',
-      'welcomeB1': 'أسئلة أصلية متوافقة مع أهداف امتحان CompTIA العامة',
+      'welcomeB1': 'أسئلة أصلية متوافقة مع أهداف امتحان كومبتيا العامة',
       'welcomeB2': 'اختبارات تجريبية بوقت محدد ودرجة النجاح الحقيقية',
       'welcomeB3': 'تابع تقدمك ومواضيعك الضعيفة',
       'settingsLanguage': 'اللغة',
@@ -709,7 +709,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'paywallTitle': 'افتح كل شيء لاختبارك',
       'paywallLimitTitle': 'استخدمت اختبار اليوم التجريبي المجاني',
       'paywallResultTitle': 'هل أنت جاهز للاختبار التجريبي التالي؟',
-      'paywallSub': 'المجاني يشمل التدريب الأساسي واختباراً تجريبياً واحداً يومياً. وPro يزيل الحدود.',
+      'paywallSub': 'المجاني يشمل التدريب الأساسي واختباراً تجريبياً واحداً يومياً. و«برو» يزيل الحدود.',
       'paywallB1': 'اختبارات تجريبية كاملة بلا حد',
       'paywallB2': 'تدريب على نقاط الضعف من أخطائك',
       'paywallB3': 'يدعم التطوير المستمر',
@@ -734,8 +734,8 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'legalSub': 'تتجدد الاشتراكات الأسبوعية والشهرية والسنوية تلقائياً بالسعر المعروض حتى تلغيها، ويُخصم المبلغ من حسابك في المتجر. وإذا تضمّن تجربة مجانية فسيُخصم المبلغ عند انتهائها ما لم تلغِ قبل ذلك. يعرض المتجر مدة التجربة وتاريخ الخصم قبل أن تؤكد. يمكنك الإدارة أو الإلغاء في أي وقت من إعدادات حسابك في المتجر.',
       'legalOneOff': 'دفعة واحدة تُخصم من حسابك في المتجر. لا تتجدد.',
       'welcomeOffer': 'عرض ترحيبي لمرة واحدة',
-      'proUpgrade': 'الترقية إلى Pro',
-      'proActive': 'Pro مفعّل',
+      'proUpgrade': 'الترقية إلى برو',
+      'proActive': 'برو مفعّل',
       'examSuffix': 'اختبار',
       'suffixNew': 'جديدة',
       'suffixMissed': 'خاطئة',
@@ -749,36 +749,36 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
 
 طريقة الدراسة: تعلم تسمية نوع الضابط (تقني او اداري او تشغيلي او مادي؛ وقائي او كاشف او تصحيحي) لاي مثال. في التشفير، اعرف ما يثبته كل اداة: التجزئة تعطي السلامة، والتوقيعات تعطي عدم الانكار، والشهادات تربط المفاتيح بالهويات.
 
-انتبه الى: الفرق بين التمليح (salting) واطالة المفتاح، والمتماثل مقابل غير المتماثل، ولماذا تسبق موافقات التغيير النشر.''',
+انتبه الى: الفرق بين تمليح التجزئة واطالة المفتاح، والمتماثل مقابل غير المتماثل، ولماذا تسبق موافقات التغيير النشر.''',
       'guide_d2_title': '''التهديدات والثغرات والهجمات (24%)''',
       'guide_d2_body': '''اكبر مجال بعد العمليات: جهات التهديد ونواقل الهجوم ومؤشرات النشاط الخبيث والثغرات ومخاطر الذكاء الاصطناعي.
 
-طريقة الدراسة: لكل هجوم احفظ سطراً عن كيفية عمله وسطراً عن كيفية اكتشافه. انواع التصيد والحقن وهجمات بيانات الاعتماد والبرمجيات الخبيثة حفظ محض؛ اما المؤشرات (النداء المتكرر، السفر المستحيل، DNS الغريب) فتكافئ تمييز الانماط.
+طريقة الدراسة: لكل هجوم احفظ سطراً عن كيفية عمله وسطراً عن كيفية اكتشافه. انواع التصيد والحقن وهجمات بيانات الاعتماد والبرمجيات الخبيثة حفظ محض؛ اما المؤشرات (النداء المتكرر، السفر المستحيل، استعلامات أسماء النطاقات الغريبة) فتكافئ تمييز الانماط.
 
-انتبه الى: الفرق بين اصناف الثغرات (SQLi وXSS وSSRF واجتياز المسار) وبين دوافع جهات التهديد.''',
+انتبه الى: الفرق بين اصناف الثغرات (حقن قواعد البيانات، والبرمجة النصية عبر المواقع، وتزوير الطلبات من الخادم، واجتياز المسار) وبين دوافع جهات التهديد.''',
       'guide_d3_title': '''البنية الامنية (19%)''',
       'guide_d3_body': '''الامان من جهة التصميم: نماذج البنية والبنية التحتية الامنة وحماية البيانات والمرونة والتعافي. معظم اسئلة المنافذ والبروتوكولات هنا.
 
 طريقة الدراسة: المنافذ حفظ محض، فدربها يومياً في جولات قصيرة. في اسئلة التصميم اسال ما الذي يحميه السيناريو (السرية ام التوفر ام السلامة) واختر ابسط ضابط يحققه.
 
-انتبه الى: مستويات RAID وانواع النسخ الاحتياطي ومستويات المواقع (الساخن والدافئ والبارد): تختلف فقط في الكلفة مقابل سرعة التعافي.''',
+انتبه الى: مستويات مصفوفات الأقراص وانواع النسخ الاحتياطي ومستويات المواقع (الساخن والدافئ والبارد): تختلف فقط في الكلفة مقابل سرعة التعافي.''',
       'guide_d4_title': '''العمليات الامنية (27%)''',
       'guide_d4_body': '''اكبر مجال: التحصين والمراقبة وادارة الثغرات والهوية والوصول والتشغيل الالي والاستجابة للحوادث والتحقيقات.
 
 طريقة الدراسة: احفظ ترتيب الاستجابة للحوادث عن ظهر قلب (التحضير ثم الكشف ثم الاحتواء ثم التعافي ثم الدروس المستفادة) وتدرب على قراءة سيناريوهات السجلات: ما الذي انطلق وماذا يعني وما اول خطوة. في اسئلة الهوية تفوز غالباً اجابة الامتياز الادنى.
 
-انتبه الى: ادوار SIEM وEDR وSOAR، والتعامل مع الادلة (ترتيب التطاير وسلسلة الحفظ)، وترتيب معالجة الثغرات: تحديد ثم اولوية ثم معالجة ثم تحقق.''',
+انتبه الى: أدوار إدارة معلومات الأمن، وكشف الاستجابة على الأجهزة، والتنسيق والأتمتة والاستجابة، والتعامل مع الادلة (ترتيب التطاير وسلسلة الحفظ)، وترتيب معالجة الثغرات: تحديد ثم اولوية ثم معالجة ثم تحقق.''',
       'guide_d5_title': '''ادارة البرامج والاشراف (14%)''',
       'guide_d5_body': '''جانب الاعمال: الحوكمة والمخاطر والامتثال ومخاطر الاطراف الثالثة والتدقيق والتوعية الامنية.
 
-طريقة الدراسة: اعرف وظيفة كل وثيقة: السياسات تضع القواعد والمعايير تضع المتطلبات والاجراءات تضع الخطوات. في المخاطر، تدرب على الحساب (SLE وALE وARO) حتى يصبح الياً، واحفظ الاستجابات للمخاطر: القبول والتجنب والنقل والتخفيف.
+طريقة الدراسة: اعرف وظيفة كل وثيقة: السياسات تضع القواعد والمعايير تضع المتطلبات والاجراءات تضع الخطوات. في المخاطر، تدرب على الحساب (التوقع المنفرد للخسارة، والخسارة السنوية المتوقعة، ومعدل الحدوث السنوي) حتى يصبح الياً، واحفظ الاستجابات للمخاطر: القبول والتجنب والنقل والتخفيف.
 
-انتبه الى: اسئلة الاطراف الثالثة (مراجعات الموردين والاتفاقيات) ومفاهيم الخصوصية (PII مقابل PHI ومالك البيانات مقابل امينها).''',
+انتبه الى: اسئلة الاطراف الثالثة (مراجعات الموردين والاتفاقيات) ومفاهيم الخصوصية (البيانات الشخصية مقابل البيانات الصحية المحمية، ومالك البيانات مقابل امينها).''',
 
       'questionsEnglishNote': 'الأسئلة بالإنجليزية، مثل الاختبار الحقيقي. الشروح مترجمة.',
       'settingsWhatsNew': '''ما الجديد''',
       'whatsNewTitle': '''ما الجديد''',
-      'whatsNewBody': '''اصبح بنك الاسئلة منظماً بحسب المجالات الخمسة الرسمية لامتحان Security+ V8: المفاهيم الامنية العامة؛ التهديدات والثغرات والهجمات؛ البنية الامنية؛ العمليات الامنية؛ وادارة البرامج والاشراف.
+      'whatsNewBody': '''اصبح بنك الاسئلة منظماً بحسب المجالات الخمسة الرسمية لامتحان سيكيوريتي بلس الإصدار الثامن: المفاهيم الامنية العامة؛ التهديدات والثغرات والهجمات؛ البنية الامنية؛ العمليات الامنية؛ وادارة البرامج والاشراف.
 
 انواع جديدة من الاسئلة في التدريب: رتب خطوات الاستجابة للحوادث، وطابق المصطلحات مع معانيها.
 
