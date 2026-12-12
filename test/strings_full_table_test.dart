@@ -120,4 +120,20 @@ final latinDigit = RegExp(r'[0-9]');
     }
     expect(bad, isEmpty, reason: 'Latin digits in glossary Arabic: $bad');
   });
+
+  // One orthography everywhere: tanween sits on the alif (سؤالًا, not سؤالاً),
+  // and the Arabic comma separates clauses, never the decimal separator. The
+  // bank and the glossary follow the same rule, so the screens must too.
+  test('Arabic strings use standard tanween and the Arabic comma', () {
+    final ar = Strings.debugTable['ar']!;
+    final bad = <String>[];
+    for (final e in ar.entries) {
+      final v = e.value;
+      if (v.contains('\u0627\u064B')) bad.add('${e.key}: tanween before alif');
+      if (v.contains('\u066B ') || v.contains("\u066B'")) {
+        bad.add('${e.key}: decimal separator used as a comma');
+      }
+    }
+    expect(bad, isEmpty, reason: bad.take(10).join(' | '));
+  });
 }

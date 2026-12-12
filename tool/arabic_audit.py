@@ -38,6 +38,16 @@ def acronym_drops(bank, english):
                 break
     return out
 
+
+def ui_strings(path='lib/core/l10n/strings.dart'):
+    """Arabic UI strings must use the same orthography as the bank: tanween on
+    the alif, and the Arabic comma rather than the decimal separator."""
+    text = open(path, encoding='utf-8').read()
+    bad_tanween = text.count('\u0627\u064B')
+    bad_comma = text.count('\u066B ') + text.count("\u066B'")
+    print(f"{'ui_tanween':16} {bad_tanween:5}  lib/core/l10n/strings.dart")
+    print(f"{'ui_comma':16} {bad_comma:5}  lib/core/l10n/strings.dart")
+
 def main(path='assets/questions/i18n/ar.json'):
     data = json.load(open(path))
     finds = collections.defaultdict(list)
@@ -74,6 +84,7 @@ def main(path='assets/questions/i18n/ar.json'):
         for q in qs:
             if q.get('explanation'):
                 english[q['id']] = q['explanation']
+    ui_strings()
     drops = acronym_drops(data, english)
     print(f'entries {total}')
     print(f"{'acronym_dropped':16} {len(drops):5}  {drops[:8]}")
