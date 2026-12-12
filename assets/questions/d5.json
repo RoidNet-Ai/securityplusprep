@@ -3502,6 +3502,516 @@
    "source": "SY0-801 objective 5.4 (compliance and scenarios)",
    "sh": "ok",
    "dom": "d5"
+  },
+  {
+   "id": "d5q-0184",
+   "q": "A laptop costs 2,000 dollars and a theft would destroy its full value. Thefts are expected twice a year. What is the ALE?",
+   "choices": [
+    "4,000 dollars",
+    "2,000 dollars",
+    "1,000 dollars",
+    "8,000 dollars"
+   ],
+   "answer": 0,
+   "explanation": "SLE is 2,000 dollars because the exposure factor is 100 percent. ALE is SLE times ARO, so 2,000 times 2 is 4,000 dollars per year.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0185",
+   "q": "A database worth 500,000 dollars would lose 40 percent of its value in a breach. What is the SLE?",
+   "choices": [
+    "540,000 dollars",
+    "200,000 dollars",
+    "40,000 dollars",
+    "500,000 dollars"
+   ],
+   "answer": 1,
+   "explanation": "SLE equals asset value times exposure factor, so 500,000 times 0.4 is 200,000 dollars for one breach.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0186",
+   "q": "A threat with an SLE of 60,000 dollars occurs once every five years. What is the ALE?",
+   "choices": [
+    "300,000 dollars",
+    "5,000 dollars",
+    "12,000 dollars",
+    "60,000 dollars"
+   ],
+   "answer": 2,
+   "explanation": "ARO is 0.2 for one event in five years. 60,000 times 0.2 is 12,000 dollars per year.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0187",
+   "q": "A control costs 15,000 dollars a year and cuts ALE from 40,000 to 20,000 dollars. What is the net annual benefit?",
+   "choices": [
+    "20,000 dollars",
+    "25,000 dollars",
+    "15,000 dollars",
+    "5,000 dollars"
+   ],
+   "answer": 3,
+   "explanation": "The reduction in ALE is 20,000 dollars. Subtracting the 15,000 dollar cost leaves 5,000 dollars of annual benefit, so the control is worth buying.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0188",
+   "q": "A control costs 30,000 dollars a year and reduces ALE by 10,000 dollars. What does the analysis show?",
+   "choices": [
+    "Cost exceeds the benefit",
+    "Benefit exceeds cost",
+    "Cost equals benefit",
+    "The control is free"
+   ],
+   "answer": 0,
+   "explanation": "The control costs three times the risk it removes. Accepting the risk or finding a cheaper control is more rational.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0189",
+   "q": "Which result would most strongly justify buying a control?",
+   "choices": [
+    "Most popular brand",
+    "Reduction in ALE greater than annual cost of the control",
+    "Highest price of the vendor",
+    "Largest number of features"
+   ],
+   "answer": 1,
+   "explanation": "A control is worthwhile when the loss it prevents outweighs what it costs, also considering non financial impact.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0190",
+   "q": "Which risk analysis outcome ranks risks high, medium, or low based on expert opinion?",
+   "choices": [
+    "Vulnerability scan report",
+    "Penetration test report",
+    "Qualitative risk assessment",
+    "Quantitative risk assessment"
+   ],
+   "answer": 2,
+   "explanation": "Qualitative approaches are faster and need less data, though they are subjective and cannot easily show financial return.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0191",
+   "q": "Which risk management step follows identifying risks and assessing them?",
+   "choices": [
+    "Closing the risk register",
+    "Deleting findings",
+    "Ignoring monitoring",
+    "Selecting and applying a risk response"
+   ],
+   "answer": 3,
+   "explanation": "After assessment, the organization chooses to mitigate, transfer, avoid, or accept the risk and then monitors the outcome.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0192",
+   "q": "A company installs a firewall to reduce the chance of network attacks. Which response is this?",
+   "choices": [
+    "Mitigation",
+    "Transference",
+    "Avoidance",
+    "Acceptance"
+   ],
+   "answer": 0,
+   "explanation": "Mitigation applies controls to lower likelihood or impact of a risk that remains in the business activity.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0193",
+   "q": "A manager says the cost of protecting a low value test server is higher than its value, so no controls will be added. Which response is this?",
+   "choices": [
+    "Avoidance",
+    "Acceptance",
+    "Mitigation",
+    "Transference"
+   ],
+   "answer": 1,
+   "explanation": "Acceptance is a conscious decision to live with a risk when the cost of treatment outweighs its benefit, ideally with documented approval.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0194",
+   "q": "A firm outsources payment processing to a specialist so the specialist handles card data. Which response is this?",
+   "choices": [
+    "Avoidance",
+    "Deterrence",
+    "Transference",
+    "Acceptance"
+   ],
+   "answer": 2,
+   "explanation": "Moving the activity and some liability to a third party transfers risk, but responsibility for oversight stays with the firm.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0195",
+   "q": "A company decides not to store card data at all and uses a hosted payment page. Which response is this?",
+   "choices": [
+    "Acceptance",
+    "Mitigation only",
+    "Transference only",
+    "Avoidance"
+   ],
+   "answer": 3,
+   "explanation": "By not holding the data, the company removes the exposure entirely, which is avoidance, and reduces its compliance scope.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0196",
+   "q": "Which term describes a risk that remains after the organization has accepted it and applied controls?",
+   "choices": [
+    "Residual risk",
+    "Inherent risk",
+    "Control risk",
+    "Exposed risk"
+   ],
+   "answer": 0,
+   "explanation": "Residual risk must be within tolerance and approved by risk owners. Higher residual risk needs further treatment or formal acceptance.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0197",
+   "q": "Which exercise would best find single points of failure in a business process?",
+   "choices": [
+    "Code review",
+    "Business impact analysis",
+    "Phishing simulation",
+    "Password audit"
+   ],
+   "answer": 1,
+   "explanation": "A BIA maps processes to their dependencies, such as people and systems, and shows which failures cause the most harm.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0198",
+   "q": "In a BIA, which value shows the cost of each hour a process is unavailable?",
+   "choices": [
+    "Age of equipment",
+    "Size of the facility",
+    "Impact per hour of downtime",
+    "Number of staff"
+   ],
+   "answer": 2,
+   "explanation": "Putting a loss figure on downtime lets leaders compare processes and set recovery priorities and budgets.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0199",
+   "q": "Which recovery order should a plan follow after a major outage?",
+   "choices": [
+    "Restore the oldest systems first",
+    "Restore the cheapest systems first",
+    "Restore alphabetically",
+    "Restore the highest priority critical systems first"
+   ],
+   "answer": 3,
+   "explanation": "Recovery sequence follows BIA priorities and dependencies, so that systems like authentication and networks come back before the apps that need them.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0200",
+   "q": "A process has an RTO of 4 hours and a system takes 6 hours to restore. What is the problem?",
+   "choices": [
+    "Recovery takes longer than the business can tolerate",
+    "The RPO is too low",
+    "The system is too cheap",
+    "The risk is accepted"
+   ],
+   "answer": 0,
+   "explanation": "Restoration time exceeds the RTO, so either the recovery method must be faster, or leaders must formally accept the gap.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0201",
+   "q": "A business can lose at most 15 minutes of data. Which backup approach best fits?",
+   "choices": [
+    "Annual tape",
+    "Continuous replication",
+    "Weekly full backup",
+    "Monthly archive"
+   ],
+   "answer": 1,
+   "explanation": "An RPO of 15 minutes needs near continuous protection, such as replication or log shipping, because nightly backups lose up to a day.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0202",
+   "q": "Which statement describes MTD compared with RTO?",
+   "choices": [
+    "They are always equal",
+    "They measure data loss",
+    "RTO must be shorter than MTD",
+    "MTD must be shorter than RTO"
+   ],
+   "answer": 2,
+   "explanation": "Recovery has to finish before the business reaches its maximum tolerable downtime, so planners keep RTO inside that limit.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0203",
+   "q": "An organization wants to see how an attack would proceed through its network using real exploits. Which activity does this?",
+   "choices": [
+    "Vulnerability scan",
+    "Policy review",
+    "Backup test",
+    "Penetration test"
+   ],
+   "answer": 3,
+   "explanation": "Pen tests attempt exploitation to prove impact, while vulnerability scans only identify potential weaknesses.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0204",
+   "q": "Which result is the most useful output of a risk assessment for executives?",
+   "choices": [
+    "Prioritized risks with recommended treatments",
+    "A raw list of IP addresses",
+    "Packet captures",
+    "Scanner logs"
+   ],
+   "answer": 0,
+   "explanation": "Leadership needs context and priorities for decisions, not technical data dumps, so reports link risks to business impact.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0205",
+   "q": "Which factor increases risk likelihood but not impact?",
+   "choices": [
+    "Regulatory fines",
+    "Internet exposure of a vulnerable service",
+    "Value of the asset",
+    "Size of the customer base"
+   ],
+   "answer": 1,
+   "explanation": "Exposure and exploit availability affect how likely an attack is. Asset value, data volume, and fines affect the impact.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0206",
+   "q": "Which activity should happen when new regulations affect existing controls?",
+   "choices": [
+    "Delete old policies",
+    "Ignore until renewal",
+    "Update the compliance requirements and reassess controls",
+    "Wait for an audit finding"
+   ],
+   "answer": 2,
+   "explanation": "Laws change, so organizations monitor them, map requirements to controls, and update policies and training.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0207",
+   "q": "Which metric shows how often a particular threat is expected to occur in a year?",
+   "choices": [
+    "Single loss expectancy",
+    "Exposure factor",
+    "Recovery time",
+    "Annualized rate of occurrence"
+   ],
+   "answer": 3,
+   "explanation": "ARO expresses frequency, such as 0.5 for an event expected once every two years, and feeds the ALE calculation.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0208",
+   "q": "Which risk register field shows the date by which a treatment must be complete?",
+   "choices": [
+    "Due date",
+    "Inherent score",
+    "Asset tag",
+    "Vendor name"
+   ],
+   "answer": 0,
+   "explanation": "Deadlines make treatments accountable. Overdue items should be escalated to the risk owner and committee.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0209",
+   "q": "Which term describes a trigger value that, when crossed, requires escalation of a risk?",
+   "choices": [
+    "Risk acceptance form",
+    "Risk threshold",
+    "Risk appetite statement",
+    "Risk matrix"
+   ],
+   "answer": 1,
+   "explanation": "Thresholds define when a risk indicator needs action, which lets teams respond before a risk exceeds tolerance.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0210",
+   "q": "Which approach to ongoing risk uses automated tools to assess controls and posture at all times?",
+   "choices": [
+    "Point in time audit",
+    "Exit interview",
+    "Continuous monitoring",
+    "Annual review"
+   ],
+   "answer": 2,
+   "explanation": "Continuous monitoring provides current risk visibility, instead of a snapshot that may be outdated within weeks.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0211",
+   "q": "Which concept describes spreading important duties across a team so one person leaving does not stop operations?",
+   "choices": [
+    "Job rotation only",
+    "Privilege creep",
+    "Separation of duties",
+    "Succession planning"
+   ],
+   "answer": 3,
+   "explanation": "Planning for key person loss reduces operational risk, and documented procedures and cross training support it.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0212",
+   "q": "Which agreement describes how two organizations will work together without being a legal contract?",
+   "choices": [
+    "Memorandum of understanding",
+    "Master service agreement",
+    "Statement of work",
+    "Non-disclosure agreement"
+   ],
+   "answer": 0,
+   "explanation": "An MOU records shared intent and roles. It is usually less binding than a contract and does not specify detailed terms.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0213",
+   "q": "Which agreement defines the overall terms under which later work orders are issued?",
+   "choices": [
+    "Acceptable use policy",
+    "Master service agreement",
+    "Memorandum of understanding",
+    "Rules of engagement"
+   ],
+   "answer": 1,
+   "explanation": "An MSA sets general terms once, and individual statements of work describe specific projects under it.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0214",
+   "q": "Which agreement covers how two companies will interconnect their networks securely?",
+   "choices": [
+    "Bill of lading",
+    "Lease",
+    "Interconnection security agreement",
+    "Service level agreement"
+   ],
+   "answer": 2,
+   "explanation": "An ISA documents technical and security requirements for connecting systems between organizations, including responsibilities and incident notification.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0215",
+   "q": "Which term describes a vendor evaluation using a standard questionnaire about its controls?",
+   "choices": [
+    "Penetration test",
+    "Port scan",
+    "Exit survey",
+    "Security questionnaire"
+   ],
+   "answer": 3,
+   "explanation": "Questionnaires collect consistent information about vendor practices, and answers should be backed by evidence such as audit reports.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0216",
+   "q": "Which process assesses the security of an acquired company before merging networks?",
+   "choices": [
+    "Due diligence",
+    "Termination",
+    "Re-imaging",
+    "Load testing"
+   ],
+   "answer": 0,
+   "explanation": "Reviewing the target's controls, incidents, and compliance prevents inheriting hidden risk and informs integration plans.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0217",
+   "q": "Which factor makes a single supplier risky for the business?",
+   "choices": [
+    "Regional offices",
+    "Single source dependency",
+    "Competitive pricing",
+    "Open standards"
+   ],
+   "answer": 1,
+   "explanation": "Reliance on one supplier creates a point of failure, so contracts and alternate sources help ensure continuity.",
+   "source": "SY0-801 objective 5.2 (risk calculations and scenarios)",
+   "sh": "ok",
+   "dom": "d5"
   }
  ]
 }
