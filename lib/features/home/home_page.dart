@@ -339,11 +339,15 @@ class _MoreButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
+    // Fixed height so a two-line label never makes one button taller than
+    // the two beside it.
+    return SizedBox(
+      height: 76,
+      child: OutlinedButton(
       onPressed: onTap,
       style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
-        minimumSize: const Size(0, 64),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+        minimumSize: const Size(0, 76),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -355,6 +359,7 @@ class _MoreButton extends StatelessWidget {
               maxLines: 2,
               style: Theme.of(context).textTheme.labelSmall),
         ],
+      ),
       ),
     );
   }
