@@ -70,6 +70,11 @@ class ResultsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 16),
+          FilledButton(
+            onPressed: () => context.go('/home'),
+            child: Text(context.tr('resultsBackHome')),
+          ),
+          const SizedBox(height: 16),
           if (outcome.missedIndexes.isNotEmpty) ...[
             Text(context.tr('resultsReview'),
                 style: Theme.of(context).textTheme.titleMedium),
@@ -124,11 +129,6 @@ class ResultsPage extends ConsumerWidget {
               },
             ),
           ],
-          const SizedBox(height: 12),
-          FilledButton(
-            onPressed: () => context.go('/home'),
-            child: Text(context.tr('resultsBackHome')),
-          ),
         ],
       ),
     );

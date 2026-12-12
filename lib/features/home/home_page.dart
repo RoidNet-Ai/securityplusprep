@@ -1,11 +1,8 @@
-import 'dart:math' as math;
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/ads/banner_ad_bar.dart';
-import '../../core/config/app_config.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
@@ -59,60 +56,27 @@ class HomePage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(context.tr('homeGreeting'),
-              style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(context.tr('homeReadiness'),
-                            style: Theme.of(context).textTheme.titleMedium),
-                      ),
-                      Text(
-                        total == 0
-                            ? '0%'
-                            : '${(progress.answeredCount / total * 100).round()}%',
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  LinearProgressIndicator(
-                    value: total == 0 ? 0 : progress.answeredCount / total,
-                    minHeight: 8,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(context.tr('homeOfBank',
-                      {'done': '${progress.answeredCount}', 'total': '$total'})),
-                  const SizedBox(height: 8),
-                  _PassChance(progress: progress, total: total),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 16,
-                    children: [
-                      Text(context.tr('homeDailyProgress', {
-                        'done': '${progress.todayCount}',
-                        'goal': '${progress.dailyGoal}'
-                      })),
-                      Text(context.tr(
-                          progress.streak == 1 ? 'homeStreakOne' : 'homeStreak',
-                          {'n': '${progress.streak}'})),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+          Text(context.tr('homeStepPick'),
+              style: Theme.of(context).textTheme.headlineSmall),
+          const SizedBox(height: 6),
+          Text(
+              context.tr('homeOfBank',
+                  {'done': '${progress.answeredCount}', 'total': '$total'}),
+              style: Theme.of(context).textTheme.bodyMedium),
+          const SizedBox(height: 8),
+          LinearProgressIndicator(
+            value: total == 0 ? 0 : progress.answeredCount / total,
+            minHeight: 8,
+            borderRadius: BorderRadius.circular(4),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           _WeakestCard(icons: _icons),
           const SizedBox(height: 12),
+          for (final c in cats) _CategoryTile(category: c, icons: _icons),
+          const SizedBox(height: 20),
+          Text(context.tr('homeMore'),
+              style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
           Row(
             children: [
               Expanded(
@@ -156,11 +120,6 @@ class HomePage extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 20),
-          Text(context.tr('homeCategories'),
-              style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
-          for (final c in cats) _CategoryTile(category: c, icons: _icons),
         ],
       ),
     );
@@ -309,43 +268,6 @@ class _CategoryTile extends ConsumerWidget {
                 );
               },
       ),
-    );
-  }
-}
-
-/// Estimated chance of passing: logistic on accuracy around the 80% pass
-/// mark, scaled by how much of the bank was covered. Shown as an estimate.
-class _PassChance extends StatelessWidget {
-  const _PassChance({required this.progress, required this.total});
-  final ProgressData progress;
-  final int total;
-
-  @override
-  Widget build(BuildContext context) {
-    if (progress.answeredCount < 20 || total == 0) {
-      return Text(context.tr('homePassChanceNeed'),
-          style: Theme.of(context).textTheme.bodyMedium);
-    }
-    final acc = progress.accuracy;
-    final p = 1 / (1 + math.exp(-(acc - AppConfig.passScore) * 12));
-    final coverage = math.min(1.0, progress.answeredCount / (total * 0.5));
-    final pct = math.min(99, (p * coverage * 100).round());
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(context.tr('homePassChance'),
-                  style: Theme.of(context).textTheme.titleSmall),
-            ),
-            Text('$pct%', style: Theme.of(context).textTheme.titleMedium),
-          ],
-        ),
-        const SizedBox(height: 2),
-        Text(context.tr('homePassChanceNote'),
-            style: Theme.of(context).textTheme.bodySmall),
-      ],
     );
   }
 }

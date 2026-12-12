@@ -38,6 +38,8 @@ class Strings {
 
       // Home
       'homeGreeting': 'Ready to practise for Security+?',
+      'homeStepPick': 'Pick a domain to drill',
+      'homeMore': 'More practice',
       'homeReadiness': 'Readiness',
       'homeOfBank': '{done} of {total} questions answered',
       'homeContinue': 'Continue',
@@ -124,7 +126,7 @@ class Strings {
       'resultsReview': 'Review answers',
       'resultsRetryMissed': 'Retry missed',
       'resultsNewSession': 'New session',
-      'resultsBackHome': 'Back to home',
+      'resultsBackHome': 'Next: pick a domain',
       'resultsTime': 'Time used: {time}',
 
       // Review
@@ -303,6 +305,8 @@ Every question still carries its own explanation and source reference. A short s
       'onboardingEndorsements': 'Áreas de enfoque',
       'onboardingDone': 'Crear mi plan',
       'homeGreeting': '¿Listo para practicar para Security+?',
+      'homeStepPick': 'Elige un dominio para practicar',
+      'homeMore': 'Más práctica',
       'homeReadiness': 'Preparación',
       'homeOfBank': '{done} de {total} preguntas respondidas',
       'homeContinue': 'Continuar',
@@ -380,7 +384,7 @@ Every question still carries its own explanation and source reference. A short s
       'resultsReview': 'Revisar respuestas',
       'resultsRetryMissed': 'Repetir falladas',
       'resultsNewSession': 'Nueva sesión',
-      'resultsBackHome': 'Volver al inicio',
+      'resultsBackHome': 'Siguiente: elige un dominio',
       'resultsTime': 'Tiempo usado: {time}',
       'reviewMissed': 'Preguntas falladas',
       'reviewBookmarks': 'Guardadas',
@@ -543,6 +547,8 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'onboardingEndorsements': 'مجالات التركيز',
       'onboardingDone': 'أنشئ خطتي',
       'homeGreeting': 'جاهز للتدرب على اختبار Security+‎؟',
+      'homeStepPick': 'اختر مجالاً للتدرب',
+      'homeMore': 'مزيد من التدريب',
       'homeReadiness': 'الجاهزية',
       'homeOfBank': 'أجبت عن {done} من {total} سؤالاً',
       'homeContinue': 'متابعة',
@@ -620,7 +626,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'resultsReview': 'مراجعة الإجابات',
       'resultsRetryMissed': 'أعد الخاطئة',
       'resultsNewSession': 'جلسة جديدة',
-      'resultsBackHome': 'العودة إلى الرئيسية',
+      'resultsBackHome': 'التالي: اختر مجالاً',
       'resultsTime': 'الوقت المستغرق: {time}',
       'reviewMissed': 'الأسئلة الخاطئة',
       'reviewBookmarks': 'المحفوظة',
