@@ -4672,6 +4672,246 @@
    "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
+  },
+  {
+   "id": "d5q-0262",
+   "q": "Which type of training is given when someone is first hired?",
+   "choices": [
+    "Targeted training only",
+    "Annual audit",
+    "Initial or onboarding training",
+    "Corrective training"
+   ],
+   "answer": 2,
+   "explanation": "Onboarding training sets expectations early, such as acceptable use and reporting duties, before staff touch company systems.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0263",
+   "q": "Which training is delivered to a person who repeatedly falls for simulated phishing?",
+   "choices": [
+    "Initial training",
+    "Ongoing newsletter",
+    "Vendor training",
+    "Corrective training"
+   ],
+   "answer": 3,
+   "explanation": "Corrective training addresses a specific failure or behavior after it appears, with coaching rather than only general reminders.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0264",
+   "q": "Which type of training is aimed at a specific group, such as finance staff who handle payments?",
+   "choices": [
+    "Targeted training",
+    "One size fits all slides",
+    "Exit briefing",
+    "Vendor demo"
+   ],
+   "answer": 0,
+   "explanation": "Targeted training covers the risks a role faces, such as payment fraud for finance, so it stays relevant.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0265",
+   "q": "Which tool commonly delivers and tracks security training completion?",
+   "choices": [
+    "Backup agent",
+    "Learning management system",
+    "Packet analyzer",
+    "Firewall"
+   ],
+   "answer": 1,
+   "explanation": "A learning management system assigns courses, records completion, and reports results, which supports compliance evidence.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0266",
+   "q": "Which metric shows whether people recognize and report suspicious email?",
+   "choices": [
+    "Length of course",
+    "Printer usage",
+    "Phishing report rate",
+    "Number of slides"
+   ],
+   "answer": 2,
+   "explanation": "A rising report rate indicates employees are noticing and acting, which is a better signal than click rate alone.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0267",
+   "q": "Which training topic covers safe handling of USB drives and charging cables found in public?",
+   "choices": [
+    "Cloud billing",
+    "Network cabling standards",
+    "Disk partitioning",
+    "Removable media and cables"
+   ],
+   "answer": 3,
+   "explanation": "Unknown drives and cables can carry malware or data-stealing hardware, so staff should not connect them to work devices.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0268",
+   "q": "Which training topic helps employees spot an urgent payment request from a spoofed executive?",
+   "choices": [
+    "Business email compromise",
+    "Disk encryption",
+    "Patch management",
+    "Load balancing"
+   ],
+   "answer": 0,
+   "explanation": "BEC awareness teaches staff to verify payment or account changes through a separate, known channel before acting.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0269",
+   "q": "Which topic addresses risks when employees work from home on personal networks?",
+   "choices": [
+    "Data center cooling",
+    "Remote work and hybrid security",
+    "Server rack layout",
+    "Cable color codes"
+   ],
+   "answer": 1,
+   "explanation": "Remote staff face weaker networks and shared spaces, so training covers VPN use, updates, and screen privacy.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0270",
+   "q": "Which concept means noticing and reporting unusual behavior in one's surroundings?",
+   "choices": [
+    "Key stretching",
+    "Port scanning",
+    "Situational awareness",
+    "Data masking"
+   ],
+   "answer": 2,
+   "explanation": "Situational awareness trains people to notice tailgaters, unfamiliar visitors, or odd requests and to report them.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0271",
+   "q": "Which practice protects information by avoiding sharing details that adversaries could piece together?",
+   "choices": [
+    "Open sharing",
+    "Public posting",
+    "Data mining",
+    "Operational security"
+   ],
+   "answer": 3,
+   "explanation": "Operational security treats small disclosures as a combined risk, so staff avoid posting schedules, locations, or system details publicly.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0272",
+   "q": "Which delivery method suits a short reminder pushed to everyone at once?",
+   "choices": [
+    "One-to-many communication",
+    "One-to-one coaching",
+    "Individual mentoring",
+    "Personal interview"
+   ],
+   "answer": 0,
+   "explanation": "One-to-many channels such as email or a portal announcement reach a large audience quickly, while one-to-one fits corrective coaching.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0273",
+   "q": "Which report might show which departments are behind on required courses?",
+   "choices": [
+    "Hash lists",
+    "Managerial reports",
+    "Packet captures",
+    "Firewall logs"
+   ],
+   "answer": 1,
+   "explanation": "Management reports summarize completion and results by team, so leaders can follow up and show compliance.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0274",
+   "q": "Which approach scores each person's behavior to target extra help?",
+   "choices": [
+    "Uniform treatment",
+    "Deleting results",
+    "Personnel behavior risk scoring",
+    "Random selection"
+   ],
+   "answer": 2,
+   "explanation": "Behavior scoring combines signals such as clicks and reports to find people who need more support, while treating data fairly.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0275",
+   "q": "Which training topic covers using weak or reused passwords?",
+   "choices": [
+    "Cable management",
+    "Storage tiering",
+    "Rack mounting",
+    "Password and credential management"
+   ],
+   "answer": 3,
+   "explanation": "Staff learn to use unique passphrases and password managers and to recognize credential theft attempts.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0276",
+   "q": "Why should training include emerging topics such as deepfake voice calls?",
+   "choices": [
+    "Attack methods change and staff need current examples",
+    "Old attacks never work",
+    "Training must be identical every year",
+    "Deepfakes are not a risk"
+   ],
+   "answer": 0,
+   "explanation": "Training that follows real trends keeps staff alert to new tricks, such as cloned voices used for fraud.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0277",
+   "q": "Which feature of a self-service portal helps with training?",
+   "choices": [
+    "Courses cannot be repeated",
+    "Staff can complete modules on their own schedule",
+    "Only live classes are allowed",
+    "Training cannot be tracked"
+   ],
+   "answer": 1,
+   "explanation": "Self paced modules reduce scheduling burden and let people repeat material, while completion still reports to managers.",
+   "source": "SY0-801 objective 5.6 (security awareness)",
+   "sh": "ok",
+   "dom": "d5"
   }
  ]
 }

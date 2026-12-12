@@ -7421,6 +7421,261 @@
    "source": "SY0-801 objective 4.4 (alerting and monitoring)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0335",
+   "q": "Which use case of automation removes repetitive manual work when a new employee joins?",
+   "choices": [
+    "Disk imaging",
+    "User provisioning",
+    "Packet capture",
+    "Penetration testing"
+   ],
+   "answer": 1,
+   "explanation": "Automated provisioning creates accounts and access from approved records, which is faster, more consistent, and less error prone than manual setup.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0336",
+   "q": "Which concept keeps systems matching a defined configuration automatically over time?",
+   "choices": [
+    "Port mirroring",
+    "Key escrow",
+    "Desired state management",
+    "Packet shaping"
+   ],
+   "answer": 2,
+   "explanation": "Desired state tools compare the actual configuration with the declared one and correct drift, which enforces baselines without manual checks.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0337",
+   "q": "Which risk comes from automation that runs with broad administrative rights?",
+   "choices": [
+    "It makes logs unreadable",
+    "It lowers network speed",
+    "It removes the need for backups",
+    "A mistake or compromise can spread quickly at scale"
+   ],
+   "answer": 3,
+   "explanation": "Automation multiplies both good and bad actions, so least privilege and review are needed for the accounts and scripts it uses.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0338",
+   "q": "Which control limits what an automated workflow is allowed to change?",
+   "choices": [
+    "Guardrails",
+    "Wallpaper",
+    "Cable labels",
+    "Screen savers"
+   ],
+   "answer": 0,
+   "explanation": "Guardrails set boundaries such as approved actions, targets, and change limits, so a faulty rule cannot cause unbounded damage.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0339",
+   "q": "Which workflow element sends an alert to ticketing so a person can follow up?",
+   "choices": [
+    "Printed report",
+    "Integration between tools",
+    "Manual spreadsheet copy",
+    "Phone call only"
+   ],
+   "answer": 1,
+   "explanation": "Integrations pass data between systems through interfaces, so detection tools can open tickets without human copying.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0340",
+   "q": "Which automation outcome is most directly measured by faster incident closure?",
+   "choices": [
+    "More passwords",
+    "Higher licensing cost",
+    "Reduced response time",
+    "Larger log size"
+   ],
+   "answer": 2,
+   "explanation": "Automated enrichment and containment shorten the time from alert to action, which is a common metric for orchestration.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0341",
+   "q": "What is a drawback of automating a process that is not well understood?",
+   "choices": [
+    "It always lowers costs",
+    "It removes all risk",
+    "It makes the process legal",
+    "It can automate mistakes and add complexity"
+   ],
+   "answer": 3,
+   "explanation": "Automation encodes existing logic, so unclear or flawed processes should be fixed and documented first.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0342",
+   "q": "Which term describes a coordinated sequence of automated and manual steps across several tools?",
+   "choices": [
+    "Orchestration",
+    "Hashing",
+    "Tokenization",
+    "Salting"
+   ],
+   "answer": 0,
+   "explanation": "Orchestration coordinates multiple tools and tasks into one workflow, while a single automated task is just scripting or automation.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0343",
+   "q": "Which practice helps ensure an automated change can be undone?",
+   "choices": [
+    "Disabling monitoring",
+    "Version control and tested rollback",
+    "Running it once without logs",
+    "Using shared passwords"
+   ],
+   "answer": 1,
+   "explanation": "Keeping scripts in version control with a tested way back makes automated changes reviewable and reversible.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0344",
+   "q": "Which pipeline practice builds security checks into each code change automatically?",
+   "choices": [
+    "Annual code review",
+    "Testing only in production",
+    "Continuous integration and deployment with security tests",
+    "Manual release by email"
+   ],
+   "answer": 2,
+   "explanation": "Pipeline stages can run scans and tests on every commit so problems are found before release, when they are cheapest to fix.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0345",
+   "q": "Which AI capability acts on its own to carry out multi-step tasks toward a goal?",
+   "choices": [
+    "Chatbot reply",
+    "Predictive chart",
+    "Static report",
+    "Agentic AI"
+   ],
+   "answer": 3,
+   "explanation": "Agentic systems plan and take actions through tools, so they need strong permission limits and human oversight for risky steps.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0346",
+   "q": "Which use of AI helps spot unusual activity by learning normal patterns?",
+   "choices": [
+    "Anomaly detection",
+    "Disk defragmentation",
+    "Cable testing",
+    "Manual ticketing"
+   ],
+   "answer": 0,
+   "explanation": "Models trained on normal behavior flag deviations such as odd logins, but they need tuning to avoid noise.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0347",
+   "q": "Which risk should be considered before letting AI close alerts automatically?",
+   "choices": [
+    "Cleaner dashboards",
+    "Wrong decisions that hide real incidents",
+    "Faster email",
+    "Lower cost"
+   ],
+   "answer": 1,
+   "explanation": "Automated closing of a real threat is costly, so confidence thresholds and human review are kept for high impact cases.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0348",
+   "q": "Which automation goal is served by scripts that check and correct security settings every night?",
+   "choices": [
+    "Reducing monitoring",
+    "Raising license cost",
+    "Enforcing baselines",
+    "Increasing downtime"
+   ],
+   "answer": 2,
+   "explanation": "Scheduled correction keeps systems aligned to approved baselines so unauthorized changes are reverted quickly.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0349",
+   "q": "Which factor is part of the cost side when deciding whether to automate?",
+   "choices": [
+    "Number of office chairs",
+    "Length of cables",
+    "Color of dashboards",
+    "Time to build and maintain the automation"
+   ],
+   "answer": 3,
+   "explanation": "Building, testing, and maintaining automation takes effort, so the benefit must outweigh it over time.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0350",
+   "q": "Which statement about ticket management automation is correct?",
+   "choices": [
+    "It can route and escalate issues based on rules",
+    "It deletes the need for owners",
+    "It prevents audits",
+    "It stops all alerts"
+   ],
+   "answer": 0,
+   "explanation": "Rules can assign owners and escalate overdue items, which keeps work moving and produces an audit trail.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0351",
+   "q": "Which security operations idea merges development, operations, and security tasks into shared pipelines?",
+   "choices": [
+    "Mandatory vacation",
+    "SecOps with automation",
+    "Air gapping",
+    "Job rotation"
+   ],
+   "answer": 1,
+   "explanation": "Shared pipelines let security checks run as part of normal delivery work instead of as a late separate step.",
+   "source": "SY0-801 objective 4.6 (automation and orchestration)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

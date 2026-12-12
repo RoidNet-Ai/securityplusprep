@@ -6231,6 +6231,276 @@
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0236",
+   "q": "Which data type has a defined format and fits into database tables?",
+   "choices": [
+    "Encrypted data only",
+    "Archived data only",
+    "Structured data",
+    "Unstructured data"
+   ],
+   "answer": 2,
+   "explanation": "Structured data, such as rows with fixed fields, is easier to search and protect with field level controls than free form content.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0237",
+   "q": "Which data state describes a file stored on a laptop drive?",
+   "choices": [
+    "Data in transit",
+    "Data in use",
+    "Data in motion",
+    "Data at rest"
+   ],
+   "answer": 3,
+   "explanation": "At rest data sits in storage, so disk or file encryption protects it. In transit data is protected by transport encryption, and in use data is in memory.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0238",
+   "q": "Which data state is hardest to protect with standard encryption because it must be readable?",
+   "choices": [
+    "Data in use",
+    "Data at rest",
+    "Data archived",
+    "Data backed up"
+   ],
+   "answer": 0,
+   "explanation": "Processing requires data in clear form in memory, so protection relies on access controls and technologies such as confidential computing.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0239",
+   "q": "Which role is accountable for deciding how a dataset is classified?",
+   "choices": [
+    "Data processor",
+    "Data owner",
+    "Data custodian",
+    "Data subject"
+   ],
+   "answer": 1,
+   "explanation": "The owner is accountable for the data and sets classification and permitted use, while the custodian implements the technical controls.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0240",
+   "q": "Which role manages day-to-day protection of data on behalf of the owner?",
+   "choices": [
+    "Data subject",
+    "Regulator",
+    "Data custodian",
+    "Data owner"
+   ],
+   "answer": 2,
+   "explanation": "Custodians handle storage, backup, and access mechanisms according to the owner's decisions.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0241",
+   "q": "Which role ensures data quality and proper use across the organization, often by defining standards?",
+   "choices": [
+    "Data subject",
+    "Data processor",
+    "Auditor",
+    "Data steward"
+   ],
+   "answer": 3,
+   "explanation": "Stewards focus on definitions, quality, and appropriate use, working between business owners and technical custodians.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0242",
+   "q": "Which party decides why and how personal data is processed?",
+   "choices": [
+    "Data controller",
+    "Data processor",
+    "Data subprocessor",
+    "Data subject"
+   ],
+   "answer": 0,
+   "explanation": "The controller determines purposes and means. A processor acts on the controller's instructions, and a subprocessor is engaged by the processor.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0243",
+   "q": "Which technique replaces a sensitive value with a random placeholder while the real value is stored elsewhere?",
+   "choices": [
+    "Salting",
+    "Tokenization",
+    "Hashing",
+    "Masking"
+   ],
+   "answer": 1,
+   "explanation": "Tokenization maps a token to the real value in a protected vault. A system that holds only tokens does not hold the sensitive data itself.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0244",
+   "q": "Which technique hides part of a value, such as showing only the last four digits of a card?",
+   "choices": [
+    "Hashing",
+    "Compression",
+    "Masking",
+    "Tokenization"
+   ],
+   "answer": 2,
+   "explanation": "Masking obscures portions of data for display or testing while keeping the format familiar.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0245",
+   "q": "Which technique removes direct identifiers so data cannot be linked back to a person?",
+   "choices": [
+    "Replication",
+    "Compression",
+    "Archiving",
+    "Deidentification"
+   ],
+   "answer": 3,
+   "explanation": "Deidentification strips or generalizes identifying fields. Whether it is reversible depends on the method, and linkage with other data can still re-identify people.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0246",
+   "q": "Which classification label would a government use for the most sensitive material?",
+   "choices": [
+    "Top secret",
+    "Public",
+    "Internal",
+    "Restricted use only"
+   ],
+   "answer": 0,
+   "explanation": "Government schemes rise from public through confidential and secret to top secret by the damage disclosure would cause.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0247",
+   "q": "Which practice marks documents so handlers know how to treat them?",
+   "choices": [
+    "Replication",
+    "Marking and labeling",
+    "Compression",
+    "Defragmentation"
+   ],
+   "answer": 1,
+   "explanation": "Labels such as confidential or restricted tell people and tools the required handling, such as encryption or approval before sharing.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0248",
+   "q": "Which control blocks data from being accessed or processed outside a defined region?",
+   "choices": [
+    "Key stretching",
+    "Tokenizing",
+    "Geofencing",
+    "Salting"
+   ],
+   "answer": 2,
+   "explanation": "Geofencing restricts where data or services can be used, which supports residency and sovereignty requirements.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0249",
+   "q": "Which stage of the data life cycle includes secure destruction?",
+   "choices": [
+    "Creation",
+    "Distribution",
+    "Management",
+    "Disposal"
+   ],
+   "answer": 3,
+   "explanation": "At the end of life, data is destroyed using a method suited to its classification and the destruction is recorded.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0250",
+   "q": "Which data type includes emails, documents, and images that have no fixed schema?",
+   "choices": [
+    "Unstructured data",
+    "Structured data",
+    "Relational data",
+    "Indexed fields"
+   ],
+   "answer": 0,
+   "explanation": "Unstructured content is harder to discover and classify, so tools scan files and mailboxes to find sensitive items.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0251",
+   "q": "Which law-driven data category requires extra safeguards when it involves children?",
+   "choices": [
+    "Server logs",
+    "Child or minor data",
+    "Public records",
+    "Marketing statistics"
+   ],
+   "answer": 1,
+   "explanation": "Many privacy laws set stricter rules, such as parental consent, for collecting and using children's personal data.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0252",
+   "q": "Which placement choice reduces exposure when a database holds regulated data?",
+   "choices": [
+    "Sending it to personal cloud accounts",
+    "Leaving it on shared drives",
+    "Storing it in an approved location with restricted access",
+    "Copying it to every laptop"
+   ],
+   "answer": 2,
+   "explanation": "Data placement should follow classification and legal location rules, with limited access and monitoring.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0253",
+   "q": "Which method detects and blocks sensitive data leaving through email or uploads?",
+   "choices": [
+    "Load balancing",
+    "Port mirroring",
+    "Disk defragmentation",
+    "Data loss prevention"
+   ],
+   "answer": 3,
+   "explanation": "DLP inspects content against policies and can block, quarantine, or alert, based on classification labels and patterns.",
+   "source": "SY0-801 objective 3.3 (data protection)",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }
