@@ -136,4 +136,15 @@ final latinDigit = RegExp(r'[0-9]');
     }
     expect(bad, isEmpty, reason: bad.take(10).join(' | '));
   });
+
+  // The Arabic UI writes every sign in Arabic form: the percent sign is ٪, not
+  // the Latin %. A Latin one next to Arabic-Indic digits reads as a typo.
+  test('Arabic strings carry no Latin percent sign', () {
+    final ar = Strings.debugTable['ar']!;
+    final bad = [
+      for (final e in ar.entries)
+        if (e.value.contains('%')) e.key
+    ];
+    expect(bad, isEmpty, reason: 'Latin % in Arabic strings: $bad');
+  });
 }

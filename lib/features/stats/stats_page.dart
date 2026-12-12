@@ -43,7 +43,8 @@ class StatsPage extends ConsumerWidget {
                   label: context.tr('statsAccuracy'),
                   value: progress.totalAttempts == 0
                       ? '-'
-                      : '${(progress.accuracy * 100).round()}%',
+                      : localizeDigits('${(progress.accuracy * 100).round()}%',
+                          Localizations.localeOf(context).languageCode),
                 ),
               ),
             ],

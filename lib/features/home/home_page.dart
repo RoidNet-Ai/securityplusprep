@@ -247,8 +247,10 @@ class _TableHeader extends StatelessWidget {
                   style: style)),
           SizedBox(
               width: 44,
-              child: Text('%',
-                  textAlign: TextAlign.end, style: style)),
+              child: Text(
+                  localizeDigits('%', Localizations.localeOf(context).languageCode),
+                  textAlign: TextAlign.end,
+                  style: style)),
         ],
       ),
     );
@@ -319,7 +321,7 @@ class _DomainRow extends ConsumerWidget {
             ),
             SizedBox(
               width: 44,
-              child: Text(localizeDigits('$pct', Localizations.localeOf(context).languageCode),
+              child: Text(localizeDigits('$pct%', Localizations.localeOf(context).languageCode),
                   textAlign: TextAlign.end,
                   style: theme.textTheme.titleSmall?.copyWith(
                       fontFeatures: const [FontFeature.tabularFigures()])),
