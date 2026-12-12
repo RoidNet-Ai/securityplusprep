@@ -2332,6 +2332,621 @@
    "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
+  },
+  {
+   "id": "d5q-0106",
+   "q": "Which document is a high level statement of management intent that sets direction for security?",
+   "choices": [
+    "Guideline",
+    "Baseline",
+    "Policy",
+    "Procedure"
+   ],
+   "answer": 2,
+   "explanation": "A policy states what management requires and why. Standards, procedures, and guidelines then explain the details of meeting it.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0107",
+   "q": "Which governance document gives step by step instructions to complete a specific task?",
+   "choices": [
+    "Policy",
+    "Standard",
+    "Charter",
+    "Procedure"
+   ],
+   "answer": 3,
+   "explanation": "Procedures describe how to perform a task, such as onboarding a user, in ordered steps so that results are consistent.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0108",
+   "q": "Which governance document sets mandatory, measurable requirements such as minimum password length?",
+   "choices": [
+    "Standard",
+    "Guideline",
+    "Procedure",
+    "Mission statement"
+   ],
+   "answer": 0,
+   "explanation": "Standards turn policy into specific required settings or methods. Guidelines are recommendations and are not mandatory.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0109",
+   "q": "Which governance document offers optional recommendations that staff may adapt?",
+   "choices": [
+    "Regulation",
+    "Guideline",
+    "Standard",
+    "Policy"
+   ],
+   "answer": 1,
+   "explanation": "Guidelines suggest good practice and leave room for judgment, unlike standards, which are required.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0110",
+   "q": "Which group reviews and approves significant technology changes to reduce operational risk?",
+   "choices": [
+    "Internal audit",
+    "Patch team",
+    "Change advisory board",
+    "Help desk"
+   ],
+   "answer": 2,
+   "explanation": "A CAB assesses impact, risk, and scheduling of proposed changes, which avoids conflicts and uncontrolled outages.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0111",
+   "q": "Which role is accountable for organization wide information security strategy?",
+   "choices": [
+    "Network technician",
+    "Data entry clerk",
+    "Backup operator",
+    "Chief information security officer"
+   ],
+   "answer": 3,
+   "explanation": "The CISO leads the security program, reports on risk to executives, and aligns security with business goals.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0112",
+   "q": "Which committee provides executive oversight and sets priorities for security spending?",
+   "choices": [
+    "Security steering committee",
+    "Help desk team",
+    "Patch group",
+    "Vendor sales team"
+   ],
+   "answer": 0,
+   "explanation": "Steering committees include business and technology leaders, so security decisions reflect business priorities and funding.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0113",
+   "q": "Which governance structure has decisions made by a central authority for the whole organization?",
+   "choices": [
+    "Ad hoc governance",
+    "Centralized governance",
+    "Decentralized governance",
+    "Federated model with no authority"
+   ],
+   "answer": 1,
+   "explanation": "Centralized models give consistency and clear accountability. Decentralized ones allow local flexibility but risk inconsistent controls.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0114",
+   "q": "Which external source requires compliance and carries legal penalties if ignored?",
+   "choices": [
+    "Best practice",
+    "Internal memo",
+    "Regulation",
+    "Guideline"
+   ],
+   "answer": 2,
+   "explanation": "Laws and regulations are binding, while frameworks and guidelines are voluntary unless a contract or law makes them required.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0115",
+   "q": "Which principle states people should only have the access needed to do their jobs?",
+   "choices": [
+    "Separation of duties",
+    "Job rotation",
+    "Implicit deny",
+    "Least privilege"
+   ],
+   "answer": 3,
+   "explanation": "Least privilege limits damage from mistakes or compromise by granting the minimum rights needed, and reviewing them regularly.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0116",
+   "q": "Which control splits a sensitive task so that no single person can complete it alone?",
+   "choices": [
+    "Separation of duties",
+    "Job rotation",
+    "Mandatory vacation",
+    "Clean desk"
+   ],
+   "answer": 0,
+   "explanation": "Dividing steps, such as requesting and approving payments, makes fraud require collusion.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0117",
+   "q": "Which practice moves employees between roles to help detect fraud and reduce dependency?",
+   "choices": [
+    "Need to know",
+    "Job rotation",
+    "Least privilege",
+    "Dual control"
+   ],
+   "answer": 1,
+   "explanation": "Rotation lets a new person see the previous work, which can reveal irregularities, and also builds cross training.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0118",
+   "q": "Which practice requires employees to take time off so another person can review their work?",
+   "choices": [
+    "Separation of duties",
+    "Onboarding",
+    "Mandatory vacation",
+    "Job rotation"
+   ],
+   "answer": 2,
+   "explanation": "Fraud schemes often need constant attention, so a forced absence can bring problems to the surface.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0119",
+   "q": "Which control requires two people to act together, such as two keys for a safe?",
+   "choices": [
+    "Single sign on",
+    "Job rotation",
+    "Least functionality",
+    "Dual control"
+   ],
+   "answer": 3,
+   "explanation": "Dual control means both people must participate, which prevents one person from acting alone on a critical action.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0120",
+   "q": "Which process removes a departing employee's access and retrieves assets?",
+   "choices": [
+    "Offboarding",
+    "Onboarding",
+    "Job rotation",
+    "Acceptable use review"
+   ],
+   "answer": 0,
+   "explanation": "Prompt offboarding disables accounts, collects devices and badges, and reminds the person of continuing confidentiality duties.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0121",
+   "q": "Which policy requires employees to keep sensitive documents out of sight when away from their desks?",
+   "choices": [
+    "Data retention policy",
+    "Clean desk policy",
+    "Acceptable use policy",
+    "Remote work policy"
+   ],
+   "answer": 1,
+   "explanation": "A clean desk policy reduces casual exposure of sensitive materials to visitors or cleaning staff.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0122",
+   "q": "Which agreement defines how an employee may use a personal device for work?",
+   "choices": [
+    "Backup policy",
+    "Retirement policy",
+    "Bring your own device policy",
+    "Change policy"
+   ],
+   "answer": 2,
+   "explanation": "BYOD policies set security requirements such as MDM enrollment, encryption, and what data the company can wipe.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0123",
+   "q": "Which mobile control lets the company remotely wipe corporate data from a lost phone?",
+   "choices": [
+    "Wi-Fi analyzer",
+    "Packet sniffer",
+    "Port scanner",
+    "Mobile device management"
+   ],
+   "answer": 3,
+   "explanation": "MDM enforces settings and can lock or wipe devices, and it can separate corporate and personal data through containers.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0124",
+   "q": "Which data classification label is typically the highest for government material that would cause exceptionally grave damage if disclosed?",
+   "choices": [
+    "Top secret",
+    "Public",
+    "Private",
+    "Internal use only"
+   ],
+   "answer": 0,
+   "explanation": "Government labels such as confidential, secret, and top secret rise with damage if disclosed. Commercial labels differ but follow the same principle.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0125",
+   "q": "Which term describes assigning a sensitivity label to data to decide how it is handled?",
+   "choices": [
+    "Data minimization",
+    "Data classification",
+    "Data masking",
+    "Data sanitization"
+   ],
+   "answer": 1,
+   "explanation": "Classification drives access control, encryption, sharing rules, and retention for each type of data.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0126",
+   "q": "Which privacy principle says to collect only the personal data needed for a stated purpose?",
+   "choices": [
+    "Data sovereignty",
+    "Data exfiltration",
+    "Data minimization",
+    "Data retention"
+   ],
+   "answer": 2,
+   "explanation": "Collecting less reduces exposure and compliance burden, and it supports purpose limitation under laws such as GDPR.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0127",
+   "q": "Which term describes laws applying to data based on the country where it is stored?",
+   "choices": [
+    "Data masking",
+    "Data tokenization",
+    "Data obfuscation",
+    "Data sovereignty"
+   ],
+   "answer": 3,
+   "explanation": "Data stored in a country is subject to that country's laws, which affects cloud region choice.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0128",
+   "q": "Which technique replaces sensitive values with random tokens while keeping a secure mapping elsewhere?",
+   "choices": [
+    "Tokenization",
+    "Hashing with salt only",
+    "Steganography",
+    "Defragmentation"
+   ],
+   "answer": 0,
+   "explanation": "Tokenization removes the real value from a system, so card data in an application database is not actual card data.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0129",
+   "q": "Which technique hides parts of data, for example showing only the last four digits of a card?",
+   "choices": [
+    "Key stretching",
+    "Data masking",
+    "Tokenization",
+    "Salting"
+   ],
+   "answer": 1,
+   "explanation": "Masking obscures portions of data for display or testing while leaving it usable in format.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0130",
+   "q": "Which process makes data unrecoverable, such as degaussing or shredding a drive?",
+   "choices": [
+    "Archiving",
+    "Imaging",
+    "Sanitization",
+    "Classification"
+   ],
+   "answer": 2,
+   "explanation": "Sanitization ensures that discarded media cannot be read. The method depends on the media type and sensitivity.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0131",
+   "q": "Which method destroys magnetic media by disrupting its field?",
+   "choices": [
+    "Quick format",
+    "Defragmentation",
+    "Hibernation",
+    "Degaussing"
+   ],
+   "answer": 3,
+   "explanation": "Degaussing erases magnetic hard drives and tapes but does not work on solid state drives, which need cryptographic erase or physical destruction.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0132",
+   "q": "Which method makes encrypted data unreadable by destroying only the key?",
+   "choices": [
+    "Cryptographic erase",
+    "File copy",
+    "Disk compression",
+    "Indexing"
+   ],
+   "answer": 0,
+   "explanation": "If data was encrypted with a strong key, destroying the key renders the data unreadable, which is quick for large cloud or SSD storage.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0133",
+   "q": "Which document records approval, scope, and rules of engagement for a penetration test?",
+   "choices": [
+    "Service catalog",
+    "Rules of engagement",
+    "Acceptable use policy",
+    "Business impact analysis"
+   ],
+   "answer": 1,
+   "explanation": "Written authorization and scope protect both sides by specifying targets, timing, methods, and escalation contacts.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0134",
+   "q": "Which testing type gives testers no prior knowledge of the target?",
+   "choices": [
+    "Partially known test",
+    "Credentialed scan",
+    "Unknown environment test",
+    "Known environment test"
+   ],
+   "answer": 2,
+   "explanation": "An unknown environment, or black box, test simulates an outsider. Known environment tests give full details, which find more issues in less time.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0135",
+   "q": "Which testing type gives testers full information such as architecture and credentials?",
+   "choices": [
+    "Unknown environment test",
+    "Passive reconnaissance",
+    "Social engineering test",
+    "Known environment test"
+   ],
+   "answer": 3,
+   "explanation": "Known environment tests share details to maximize coverage, simulating an insider or focusing on depth.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0136",
+   "q": "Which activity gathers information about a target without directly interacting with its systems?",
+   "choices": [
+    "Passive reconnaissance",
+    "Active scanning",
+    "Exploitation",
+    "Persistence"
+   ],
+   "answer": 0,
+   "explanation": "Passive methods such as public records and search engines leave no traces on the target, which makes them hard to detect.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0137",
+   "q": "Which term describes performing a security test after finding a vulnerability by attempting to use it?",
+   "choices": [
+    "Scoping",
+    "Exploitation",
+    "Reconnaissance",
+    "Reporting"
+   ],
+   "answer": 1,
+   "explanation": "Exploitation proves that the vulnerability is real and shows the impact, and it should remain inside the authorized scope.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0138",
+   "q": "Which activity maintains access in a target environment between testing sessions?",
+   "choices": [
+    "Cleanup",
+    "Reporting",
+    "Persistence",
+    "Reconnaissance"
+   ],
+   "answer": 2,
+   "explanation": "Persistence mechanisms let access survive reboots or password changes, and testers must remove them at the end of the engagement.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0139",
+   "q": "Which bug bounty term describes a program where outside researchers report flaws for rewards?",
+   "choices": [
+    "Insider threat program",
+    "Honeypot",
+    "Penetration firewall",
+    "Responsible disclosure program"
+   ],
+   "answer": 3,
+   "explanation": "Bounty programs invite vetted reporting of vulnerabilities, with defined scope, rules, and rewards.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0140",
+   "q": "Which review inspects source code without running the application?",
+   "choices": [
+    "Static analysis",
+    "Dynamic analysis",
+    "Fuzzing",
+    "Penetration test"
+   ],
+   "answer": 0,
+   "explanation": "Static analysis finds flaws such as injection patterns early. Dynamic analysis tests a running application.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0141",
+   "q": "Which technique sends malformed or random input to an application to find crashes and bugs?",
+   "choices": [
+    "Obfuscation",
+    "Fuzzing",
+    "Code signing",
+    "Sandboxing"
+   ],
+   "answer": 1,
+   "explanation": "Fuzzing finds unexpected failures, many of them exploitable, and is often used to test parsers and protocols.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0142",
+   "q": "Which security awareness practice reinforces training through periodic short lessons and reminders?",
+   "choices": [
+    "Annual audit",
+    "Backup rotation",
+    "Continuous awareness training",
+    "One time orientation"
+   ],
+   "answer": 2,
+   "explanation": "People forget, so regular training and recognition of good reporting behavior keep awareness high.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0143",
+   "q": "Which employee action is most helpful when receiving a suspicious email?",
+   "choices": [
+    "Forwarding it to coworkers",
+    "Replying to ask who sent it",
+    "Deleting it without telling anyone",
+    "Reporting it through the designated channel"
+   ],
+   "answer": 3,
+   "explanation": "Reporting lets security block the campaign and check whether others received it. A simple reporting button makes this easy.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0144",
+   "q": "Which metric shows how many users report phishing simulations rather than click?",
+   "choices": [
+    "Report rate",
+    "Patch latency",
+    "Mean time to repair",
+    "Recovery point"
+   ],
+   "answer": 0,
+   "explanation": "A rising report rate shows awareness is improving, and it is a better indicator than click rate alone.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0145",
+   "q": "Which document defines roles and expected actions during a security incident?",
+   "choices": [
+    "Change calendar",
+    "Incident response plan",
+    "Acceptable use policy",
+    "Data retention policy"
+   ],
+   "answer": 1,
+   "explanation": "The plan names responders, escalation steps, communication paths, and procedures so that the team acts quickly and consistently.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0146",
+   "q": "Which compliance activity collects proof that controls operate as claimed?",
+   "choices": [
+    "Packet capture",
+    "Patch rollup",
+    "Evidence gathering for an assessment",
+    "Penetration firewall"
+   ],
+   "answer": 2,
+   "explanation": "Auditors rely on evidence such as logs, screenshots, and configuration exports, so it must be kept organized and current.",
+   "source": "SY0-801 objective 5.1 (security governance)",
+   "sh": "ok",
+   "dom": "d5"
   }
  ]
 }
