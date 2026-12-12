@@ -77,7 +77,7 @@ void main() {
           reason: '${s.key}: bare alif where hamza is needed: ${hits.take(12).toList()}');
     }
   });
-final _latinDigit = RegExp(r'[0-9]');
+final latinDigit = RegExp(r'[0-9]');
 
 
   test('converter maps digits and the decimal separator', () {
@@ -91,7 +91,7 @@ final _latinDigit = RegExp(r'[0-9]');
     final bad = <String>[];
     for (final e in ar.entries) {
       final rendered = localizeDigits(e.value, 'ar');
-      if (_latinDigit.hasMatch(rendered)) bad.add(e.key);
+      if (latinDigit.hasMatch(rendered)) bad.add(e.key);
     }
     expect(bad, isEmpty, reason: 'Latin digits in Arabic strings: $bad');
   });
@@ -103,7 +103,7 @@ final _latinDigit = RegExp(r'[0-9]');
     final bad = <String>[];
     for (final e in map.entries) {
       final rendered = localizeDigits('${e.value}', 'ar');
-      if (_latinDigit.hasMatch(rendered)) bad.add(e.key);
+      if (latinDigit.hasMatch(rendered)) bad.add(e.key);
     }
     expect(bad, isEmpty,
         reason: 'Latin digits in Arabic explanations: ${bad.take(10).toList()}');
@@ -116,7 +116,7 @@ final _latinDigit = RegExp(r'[0-9]');
     final bad = <String>[];
     for (final e in list) {
       final ar = '${(e as Map<String, dynamic>)['ar'] ?? ''}';
-      if (_latinDigit.hasMatch(localizeDigits(ar, 'ar'))) bad.add('$ar');
+      if (latinDigit.hasMatch(localizeDigits(ar, 'ar'))) bad.add(ar);
     }
     expect(bad, isEmpty, reason: 'Latin digits in glossary Arabic: $bad');
   });
