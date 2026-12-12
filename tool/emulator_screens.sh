@@ -38,7 +38,8 @@ seed_progress() {
 
 launch() {
   local locale="${1:-en}"
-  adb shell am start -W -n "$PKG/.MainActivity" --ez shot true --es shot_locale "$locale" >/dev/null 2>&1 || true
+  # -S stops any running copy first, so the extras are applied to a fresh start.
+  adb shell am start -S -W -n "$PKG/.MainActivity" --ez shot true --es shot_locale "$locale" >/dev/null 2>&1 || true
   sleep 9
   wait_focus
   sleep 3
@@ -81,21 +82,27 @@ adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
 launch en
 shot 01_home_en
 
-if tap_text "General Security"; then
-  sleep 2
+# The big card's title is not tappable; its button is the way into a quiz.
+if tap_text "Drill this domain"; then
+  sleep 3
   shot 02_quiz_en
-  if tap_text "NTFS"; then sleep 1; shot 03_answer_en; fi
+  if tap_text "A strong BIOS"; then sleep 1; shot 03_answer_en; fi
 fi
 
 adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
 launch en
 if tap_text "Settings"; then shot 04_settings_en; fi
-if tap_text "Acronym glossary"; then sleep 1; shot 05_glossary_en; fi
+if tap_text "Acronym glossary"; then
+  sleep 2
+  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true  # close the keyboard
+  sleep 1
+  shot 05_glossary_en
+fi
 
 # ---- Arabic pass: same screens in Arabic ----------------------------------
 launch ar
 shot 06_home_ar
-if tap_text "المفاهيم"; then sleep 2; shot 07_quiz_ar; fi
+if tap_text "تدرب على هذا المجال"; then sleep 3; shot 07_quiz_ar; fi
 
 adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
 launch ar
