@@ -65,12 +65,12 @@
    "id": "sp-017",
    "q": "A certificate's private key is suspected stolen. What should the CA do so clients stop trusting it before expiry?",
    "choices": [
+    "Add it to the CRL or serve it via OCSP as revoked",
     "Move it to a new SAN entry",
     "Reissue the certificate with a longer validity period",
-    "Lower the key length",
-    "Add it to the CRL or serve it via OCSP as revoked"
+    "Lower the key length"
    ],
-   "answer": 3,
+   "answer": 0,
    "explanation": "Revocation through the certificate revocation list (CRL) or OCSP tells clients the certificate is no longer trustworthy before its expiry date.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (PKI and revocation)",
    "sh": "ok",
@@ -80,12 +80,12 @@
    "id": "sp-027",
    "q": "Which physical security control is a small lobby that requires one door to close and authenticate before the second opens?",
    "choices": [
-    "Air gap",
     "Bollard",
     "Access control vestibule (mantrap)",
-    "A CCTV-monitored parking barrier gate"
+    "A CCTV-monitored parking barrier gate",
+    "Air gap"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "A mantrap (access control vestibule) uses two interlocked doors to control entry one person at a time and stop tailgating.",
    "source": "CompTIA Security+ SY0-701 objective 1.1 (physical controls)",
    "sh": "ok",
@@ -95,12 +95,12 @@
    "id": "sp-028",
    "q": "What is the main purpose of salting a password before hashing?",
    "choices": [
+    "Make the hash output longer so brute-force attacks take more memory and time on the attacker's hardware",
     "Encrypt the password",
     "Ensure identical passwords produce different hashes and defeat precomputed tables",
-    "Speed up verification",
-    "Make the hash output longer so brute-force attacks take more memory and time on the attacker's hardware"
+    "Speed up verification"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "A unique random salt per password defeats rainbow tables and forces attackers to crack each hash individually.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (salting and key stretching)",
    "sh": "ok",
@@ -125,12 +125,12 @@
    "id": "sp-047",
    "q": "What does the principle of non-repudiation primarily provide?",
    "choices": [
-    "Redundancy across sites",
     "Proof of origin and integrity that a sender cannot later deny",
     "Anonymous communication",
-    "Encryption of messages so only the intended recipient can read them"
+    "Encryption of messages so only the intended recipient can read them",
+    "Redundancy across sites"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Non-repudiation, typically via digital signatures, binds an action to a signer with integrity evidence so it cannot be credibly denied.",
    "source": "CompTIA Security+ SY0-701 objective 1.2 (security concepts)",
    "sh": "ok",
@@ -140,12 +140,12 @@
    "id": "sp-048",
    "q": "Which algorithm is a modern asymmetric signature scheme based on elliptic curves?",
    "choices": [
-    "AES-256-GCM",
-    "MD5",
     "DES",
-    "ECDSA"
+    "ECDSA",
+    "AES-256-GCM",
+    "MD5"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "ECDSA is the elliptic-curve digital signature algorithm. MD5 is a broken hash; RC4 and DES are obsolete symmetric ciphers.",
    "source": "NIST FIPS 186-5; SY0-701 objective 1.4 (cryptography)",
    "sh": "ok",
@@ -155,12 +155,12 @@
    "id": "sp-053",
    "q": "In PKI, what does a certificate revocation list (CRL) contain?",
    "choices": [
+    "Encrypted private keys",
     "Public keys of all certificates currently in force in the domain",
     "Serial numbers of certificates revoked before expiry",
-    "All expired passwords",
-    "Encrypted private keys"
+    "All expired passwords"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "A CA publishes the CRL with serials of certificates revoked early so relying parties can reject them.",
    "source": "RFC 5280; SY0-701 objective 1.4 (PKI)",
    "sh": "ok",
@@ -170,12 +170,12 @@
    "id": "sp-073",
    "q": "What does 'non-repudiation' provide?",
    "choices": [
-    "Deniability for senders",
-    "Proof of origin and delivery that a party cannot credibly deny",
     "Faster encryption",
-    "Anonymous communication"
+    "Anonymous communication",
+    "Deniability for senders",
+    "Proof of origin and delivery that a party cannot credibly deny"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Digital signatures and logging give non-repudiation: evidence tying an action to an identity that cannot later be denied.",
    "source": "CompTIA SY0-701 objective 1.4",
    "dom": "d1"
@@ -199,12 +199,12 @@
    "id": "sp-082",
    "q": "Adding a unique random 'salt' to each password before hashing defeats...",
    "choices": [
+    "Replay attacks that capture and resend authentication traffic",
     "Rainbow table attacks, because precomputed digests no longer match the salted hashes",
     "Brute-force login attempts made directly against the online authentication service exposed to the internet",
-    "Phishing attacks that trick users into revealing their passwords",
-    "Replay attacks that capture and resend authentication traffic"
+    "Phishing attacks that trick users into revealing their passwords"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "A salt makes every digest unique even for identical passwords, so precomputed rainbow tables become useless; each hash must be cracked individually.",
    "source": "CompTIA Security+ SY0-701 objectives - cryptography",
    "sh": "ok",
@@ -214,12 +214,12 @@
    "id": "sp-091",
    "q": "A hardware security module (HSM) provides...",
    "choices": [
-    "Tamper-resistant hardware for generating, storing and using cryptographic keys securely",
-    "A software library that speeds up hashing operations on the server",
     "A software library that speeds up hashing and signing operations on the server by caching results",
-    "A backup device that stores copies of certificates on removable media"
+    "A backup device that stores copies of certificates on removable media",
+    "Tamper-resistant hardware for generating, storing and using cryptographic keys securely",
+    "A software library that speeds up hashing operations on the server"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "HSMs keep private keys inside tamper-resistant hardware and perform signing/decryption internally, so keys never leave the device - used by CAs, payment systems and PKI.",
    "source": "CompTIA Security+ SY0-701 objectives - cryptography",
    "sh": "ok",
@@ -229,12 +229,12 @@
    "id": "sp-095",
    "q": "Defense in depth means...",
    "choices": [
-    "Layering multiple independent controls so a single failure does not compromise the whole system",
     "Concentrating the entire security budget on the strongest possible perimeter firewall appliance available",
     "Rotating encryption keys frequently to limit the value of stolen keys",
-    "Hiding system details so attackers cannot plan their intrusion"
+    "Hiding system details so attackers cannot plan their intrusion",
+    "Layering multiple independent controls so a single failure does not compromise the whole system"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Layered controls (firewall, segmentation, EDR, MFA, patching, training) mean an attacker who defeats one layer meets another; no single control is trusted alone.",
    "source": "CompTIA Security+ SY0-701 objectives - security architecture",
    "sh": "ok",
@@ -259,12 +259,12 @@
    "id": "sp-103",
    "q": "What is the primary difference between symmetric and asymmetric encryption?",
    "choices": [
+    "Symmetric encryption provides non-repudiation, while asymmetric encryption provides only confidentiality",
     "Symmetric encryption uses one shared key for both operations, while asymmetric uses a public and private key pair",
     "Symmetric encryption works only on data at rest, while asymmetric encryption works only on data in transit over networks",
-    "Symmetric encryption is always slower than asymmetric encryption because of its longer key schedules",
-    "Symmetric encryption provides non-repudiation, while asymmetric encryption provides only confidentiality"
+    "Symmetric encryption is always slower than asymmetric encryption because of its longer key schedules"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "One shared secret key vs. a mathematically linked public/private pair is the defining distinction.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
@@ -273,12 +273,12 @@
    "id": "sp-116",
    "q": "What is the function of a certificate authority (CA) in PKI?",
    "choices": [
-    "It issues and digitally signs certificates that bind a public key to a verified identity, forming trust",
-    "It stores every user's private key in escrow so that encrypted data can be recovered after key loss",
     "It generates the symmetric session keys that two parties use for the bulk of their encrypted traffic each session",
-    "It revokes expired domain names so that attackers cannot register them for phishing infrastructure"
+    "It revokes expired domain names so that attackers cannot register them for phishing infrastructure",
+    "It issues and digitally signs certificates that bind a public key to a verified identity, forming trust",
+    "It stores every user's private key in escrow so that encrypted data can be recovered after key loss"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "The CA's signature on a certificate lets relying parties trust that a public key belongs to the named entity.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
@@ -287,12 +287,12 @@
    "id": "sp-121",
    "q": "What is the key property of a blockchain that supports its use for integrity verification?",
    "choices": [
-    "Appending records requires consensus and cryptographic linking, so altering history is detectable and infeasible",
     "Each block is encrypted with a fresh symmetric key, so reading any historical record is impossible for attackers",
     "Its peer-to-peer structure removes any central point of failure, so the ledger stays available under any attack",
-    "Its smart contracts automatically enforce compliance rules without any human administrator being involved"
+    "Its smart contracts automatically enforce compliance rules without any human administrator being involved",
+    "Appending records requires consensus and cryptographic linking, so altering history is detectable and infeasible"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Cryptographic linking of blocks plus distributed consensus makes tampering with past records evident and impractical.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
@@ -315,12 +315,12 @@
    "id": "sp-129",
    "q": "What does the 'C' in the CIA triad stand for, and what does it mean?",
    "choices": [
+    "Compliance - all handling of the information follows the laws and the regulations that apply to the business units",
     "Confidentiality - only authorized parties can access the information, enforced by encryption and access control",
     "Consistency - all copies of the data remain identical across every system that stores or processes it",
-    "Control - administrators can always override user actions on any system when a security event occurs",
-    "Compliance - all handling of the information follows the laws and the regulations that apply to the business units"
+    "Control - administrators can always override user actions on any system when a security event occurs"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "CIA = Confidentiality, Integrity, Availability. Confidentiality keeps data limited to authorized viewers.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
@@ -329,12 +329,12 @@
    "id": "sp-134",
    "q": "Which key management practice best protects encrypted backups stored off-site?",
    "choices": [
-    "Storing the decryption keys separately from the backup media, under split control with documented access",
-    "Storing a copy of the decryption key taped to the backup drive so it can always be found when needed",
     "Using the same encryption key for every backup so that key rotation can never strand older archives",
-    "Letting the backup software vendor hold the keys in escrow so recovery support is always only one call away"
+    "Letting the backup software vendor hold the keys in escrow so recovery support is always only one call away",
+    "Storing the decryption keys separately from the backup media, under split control with documented access",
+    "Storing a copy of the decryption key taped to the backup drive so it can always be found when needed"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Keys stored with the data protect nothing; separation, dual control and access logging keep off-site backups safe.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
@@ -343,12 +343,12 @@
    "id": "sp-136",
    "q": "Which mechanism allows a browser to verify that a web server's certificate chains to a trusted root?",
    "choices": [
-    "The browser validates each signature up the chain to a root CA present in its trusted certificate store",
     "The browser asks its own vendor's servers in real time whether the presented certificate is considered safe",
     "The browser compares the certificate's fingerprint against a value published in the site's DNS records only",
-    "The browser checks that the certificate was issued within the last twelve months and rejects older ones"
+    "The browser checks that the certificate was issued within the last twelve months and rejects older ones",
+    "The browser validates each signature up the chain to a root CA present in its trusted certificate store"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Chain building ends at a self-signed root in the trust store; each link's signature must verify with the issuer's key.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
@@ -371,12 +371,12 @@
    "id": "sp-140",
    "q": "Which physical control BEST detects unauthorized entry into a data center after hours?",
    "choices": [
+    "An access badge system that logs every successful badge swipe at each door throughout the entire facility",
     "Intrusion detection with door contacts and motion sensors tied to an alarm and camera verification workflow",
     "A sign-in sheet at the front desk where all visitors write their name, company and time of entry and exit",
-    "A taller perimeter fence with anti-climb mesh and warning signage placed at regular intervals around the site",
-    "An access badge system that logs every successful badge swipe at each door throughout the entire facility"
+    "A taller perimeter fence with anti-climb mesh and warning signage placed at regular intervals around the site"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "Detection needs sensors that raise alerts when nobody should be present; logs and fences deter or record but do not alert.",
    "source": "CompTIA Security+ SY0-701 objectives; NIST SP 800-63; MITRE ATT&CK; vendor docs",
    "dom": "d1"
@@ -385,12 +385,12 @@
    "id": "sp-150",
    "q": "Why are organizations beginning to plan migrations to post-quantum cryptography?",
    "choices": [
-    "Quantum computers already broke AES-256 in practice",
     "Symmetric ciphers will stop working entirely within two years",
     "Quantum key distribution is now mandated for all TLS endpoints",
-    "Future large quantum computers could break RSA and elliptic-curve cryptography"
+    "Future large quantum computers could break RSA and elliptic-curve cryptography",
+    "Quantum computers already broke AES-256 in practice"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Shor's algorithm on a cryptographically relevant quantum computer would break RSA and ECC; symmetric algorithms only need larger keys (Grover). 'Harvest now, decrypt later' makes early migration urgent.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (cryptographic algorithms)",
    "sh": "ok",
@@ -400,12 +400,12 @@
    "id": "sp-151",
    "q": "Which technique makes offline cracking of stolen password hashes expensive by running the hash function through many thousands of iterations?",
    "choices": [
-    "Salting",
-    "Key stretching",
     "Perfect forward secrecy",
-    "Certificate stapling"
+    "Certificate stapling",
+    "Salting",
+    "Key stretching"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Key stretching (bcrypt, PBKDF2, Argon2) deliberately slows each guess. Salting defeats rainbow tables but does not slow single-password guessing; the two controls are complementary.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (hashing, salting, key stretching)",
    "sh": "ok",
@@ -415,12 +415,12 @@
    "id": "sp-152",
    "q": "Which certificate type secures both example.com and *.example.com with one certificate?",
    "choices": [
-    "A self-signed root certificate",
-    "A code-signing certificate",
     "A subject alternative name (SAN) certificate combined with wildcard",
-    "An extended validation certificate"
+    "An extended validation certificate",
+    "A self-signed root certificate",
+    "A code-signing certificate"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "A wildcard SAN entry covers one level of subdomains, and SAN certificates can mix the apex name with the wildcard in a single certificate. Self-signed and EV describe trust/validation, not name coverage.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (certificate types: wildcard, SAN)",
    "sh": "ok",
@@ -430,12 +430,12 @@
    "id": "sp-153",
    "q": "What problem does OCSP stapling solve in TLS certificate validation?",
    "choices": [
+    "It encrypts the OCSP responder's database at rest",
     "It lets the server attach a time-stamped CA-signed revocation status, sparing clients a live OCSP lookup",
     "It prevents certificate authorities from ever revoking a compromised intermediate",
-    "It pins the server's public key inside the browser permanently",
-    "It encrypts the OCSP responder's database at rest"
+    "It pins the server's public key inside the browser permanently"
    ],
-   "answer": 0,
+   "answer": 1,
    "explanation": "With stapling the server periodically fetches a signed OCSP response and delivers it in the handshake, improving privacy and removing the latency and failure modes of client-side OCSP checks.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (CRL, OCSP, stapling)",
    "sh": "ok",
@@ -445,12 +445,12 @@
    "id": "sp-174",
    "q": "Which two standards provide end-to-end email message encryption?",
    "choices": [
+    "DKIM and SPF",
     "SMTP and POP3",
     "S/MIME and OpenPGP",
-    "TLS and SSH",
-    "DKIM and SPF"
+    "TLS and SSH"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "S/MIME and OpenPGP encrypt email content end to end; TLS only protects the transport between servers.",
    "source": "CompTIA Security+ SY0-701 objective 1.4",
    "sh": "ok",
@@ -460,12 +460,12 @@
    "id": "sp-175",
    "q": "What does homomorphic encryption allow?",
    "choices": [
-    "Faster hashing",
-    "Computation on encrypted data without decrypting it first",
     "Quantum-proof key exchange",
-    "Compression of ciphertext"
+    "Compression of ciphertext",
+    "Faster hashing",
+    "Computation on encrypted data without decrypting it first"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Homomorphic encryption permits processing (e.g., sums) directly on ciphertext, keeping data encrypted in use.",
    "source": "CompTIA Security+ SY0-701 objective 1.4",
    "sh": "ok",
@@ -475,12 +475,12 @@
    "id": "sp-178",
    "q": "What is the purpose of a formal change management process?",
    "choices": [
-    "To slow down all work",
     "To ensure changes are reviewed, approved, tested and can be rolled back",
     "To assign blame after outages",
-    "To track staff hours"
+    "To track staff hours",
+    "To slow down all work"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Change management requires documented approval, testing and rollback plans so changes do not introduce outages or vulnerabilities.",
    "source": "CompTIA Security+ SY0-701 objective 5.5",
    "sh": "ok",
@@ -490,12 +490,12 @@
    "id": "pb-018",
    "q": "Scenario: you must choose between storing passwords with SHA-256 + salt or bcrypt(cost 12). Which and why?",
    "choices": [
-    "SHA-256 with a single global salt, since a stronger hash always beats a slow one",
     "Either: a salt makes them equal",
     "bcrypt: it is deliberately slow with tunable cost, resisting offline cracking",
-    "SHA-256: faster verification"
+    "SHA-256: faster verification",
+    "SHA-256 with a single global salt, since a stronger hash always beats a slow one"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Fast hashes let attackers test billions of guesses per second on a leaked database. bcrypt/scrypt/Argon2/PBKDF2 are memory- or time-hard and tunable.",
    "source": "CompTIA Security+ SY0-701 objective 1.4 (password hashing)",
    "sh": "ok",
@@ -520,12 +520,12 @@
    "id": "pb-112",
    "q": "A firewall admin adds a temporary 'any-any' rule to fix an outage. Six months later it is still there. What process failed?",
    "choices": [
-    "Change management: temporary rules need expiry, review and removal",
     "Nothing failed",
     "The rule needs a better name",
-    "The firewall needs more RAM"
+    "The firewall needs more RAM",
+    "Change management: temporary rules need expiry, review and removal"
    ],
-   "answer": 0,
+   "answer": 3,
    "explanation": "Unreviewed temporary rules become permanent holes; change management must track expiry and removal.",
    "source": "CompTIA Security+ SY0-701 objective 5.5",
    "sh": "ok",
@@ -535,12 +535,12 @@
    "id": "pb-113",
    "q": "The server room door is regularly found propped open during hot days. Which risk does this primarily create?",
    "choices": [
-    "Higher cooling costs only",
     "Unauthorized physical access and tailgating into critical infrastructure",
     "Slower network speeds",
-    "Static electricity"
+    "Static electricity",
+    "Higher cooling costs only"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Physical access bypasses most logical controls; door props defeat access control entirely.",
    "source": "CompTIA Security+ SY0-701 objective 3.4",
    "sh": "ok",
@@ -590,12 +590,12 @@
    "id": "df-116",
    "q": "Full-disk encryption on endpoints protects against which threat?",
    "choices": [
-    "SQL injection",
     "Denial of service in every single case without any exception or tuning",
     "Data exposure when a device is lost or stolen",
-    "Phishing emails"
+    "Phishing emails",
+    "SQL injection"
    ],
-   "answer": 2,
+   "answer": 1,
    "explanation": "Encryption at rest keeps data unreadable without the key when the device is lost.",
    "source": "CompTIA Security+ SY0-701 objectives (comptia.org): data protection",
    "sh": "ok",
@@ -605,12 +605,12 @@
    "id": "rm-134",
    "q": "How many possible keys exist in a 4-bit keyspace?",
    "choices": [
+    "2 x 4",
     "2^2",
     "2^4",
-    "4^2",
-    "2 x 4"
+    "4^2"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Each added bit doubles the possibilities, so 4 bits give 2 raised to the power 4.",
    "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
@@ -620,12 +620,12 @@
    "id": "rm-135",
    "q": "How many possible keys exist in a 8-bit keyspace?",
    "choices": [
-    "2^4",
-    "2^8",
     "2 x 8",
-    "8^2"
+    "8^2",
+    "2^4",
+    "2^8"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Each added bit doubles the possibilities, so 8 bits give 2 raised to the power 8.",
    "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
@@ -635,12 +635,12 @@
    "id": "rm-136",
    "q": "How many possible keys exist in a 10-bit keyspace?",
    "choices": [
-    "2^5",
-    "2 x 10",
     "2^10",
-    "10^2"
+    "10^2",
+    "2^5",
+    "2 x 10"
    ],
-   "answer": 2,
+   "answer": 0,
    "explanation": "Each added bit doubles the possibilities, so 10 bits give 2 raised to the power 10.",
    "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
@@ -665,12 +665,12 @@
    "id": "rm-138",
    "q": "How many possible keys exist in a 20-bit keyspace?",
    "choices": [
-    "20^2",
     "2 x 20",
     "2^10",
-    "2^20"
+    "2^20",
+    "20^2"
    ],
-   "answer": 3,
+   "answer": 2,
    "explanation": "Each added bit doubles the possibilities, so 20 bits give 2 raised to the power 20.",
    "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
@@ -680,12 +680,12 @@
    "id": "rm-139",
    "q": "How many possible keys exist in a 24-bit keyspace?",
    "choices": [
-    "2 x 24",
-    "2^24",
     "24^2",
-    "2^12"
+    "2^12",
+    "2 x 24",
+    "2^24"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Each added bit doubles the possibilities, so 24 bits give 2 raised to the power 24.",
    "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
@@ -695,12 +695,12 @@
    "id": "rm-140",
    "q": "How many possible keys exist in a 32-bit keyspace?",
    "choices": [
-    "2 x 32",
     "2^32",
     "2^16",
-    "32^2"
+    "32^2",
+    "2 x 32"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Each added bit doubles the possibilities, so 32 bits give 2 raised to the power 32.",
    "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
@@ -725,12 +725,12 @@
    "id": "rm-142",
    "q": "How many possible keys exist in a 56-bit keyspace?",
    "choices": [
-    "2^56",
-    "2 x 56",
     "56^2",
-    "2^28"
+    "2^28",
+    "2^56",
+    "2 x 56"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Each added bit doubles the possibilities, so 56 bits give 2 raised to the power 56.",
    "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
@@ -740,12 +740,12 @@
    "id": "rm-143",
    "q": "How many possible keys exist in a 64-bit keyspace?",
    "choices": [
-    "2^32",
-    "2^64",
     "64^2",
-    "2 x 64"
+    "2 x 64",
+    "2^32",
+    "2^64"
    ],
-   "answer": 1,
+   "answer": 3,
    "explanation": "Each added bit doubles the possibilities, so 64 bits give 2 raised to the power 64.",
    "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
@@ -755,12 +755,12 @@
    "id": "rm-144",
    "q": "How many possible keys exist in a 128-bit keyspace?",
    "choices": [
-    "2^64",
     "2^128",
     "2 x 128",
-    "128^2"
+    "128^2",
+    "2^64"
    ],
-   "answer": 1,
+   "answer": 0,
    "explanation": "Each added bit doubles the possibilities, so 128 bits give 2 raised to the power 128.",
    "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
@@ -785,12 +785,12 @@
    "id": "rm-146",
    "q": "How many possible passwords exist with 8 characters drawn from 26 options (lowercase letters)?",
    "choices": [
+    "26^7 (8,031,810,176)",
     "26 x 8 (208)",
     "26^8 (208,827,064,576)",
-    "8^26 (302,231,454,903,657,293,676,544)",
-    "26^7 (8,031,810,176)"
+    "8^26 (302,231,454,903,657,293,676,544)"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Combinations = options raised to the length: 26^8 = 208,827,064,576.",
    "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
    "sh": "ok",
@@ -845,12 +845,12 @@
    "id": "rm-150",
    "q": "How many possible passwords exist with 5 characters drawn from 26 options (lowercase letters)?",
    "choices": [
+    "5^26 (1,490,116,119,384,765,625)",
     "26^4 (456,976)",
     "26^5 (11,881,376)",
-    "26 x 5 (130)",
-    "5^26 (1,490,116,119,384,765,625)"
+    "26 x 5 (130)"
    ],
-   "answer": 1,
+   "answer": 2,
    "explanation": "Combinations = options raised to the length: 26^5 = 11,881,376.",
    "source": "NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
    "sh": "ok",
@@ -890,12 +890,12 @@
    "id": "rm-175",
    "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 5 users shares a unique key?",
    "choices": [
-    "25",
-    "20",
     "5",
-    "10"
+    "10",
+    "25",
+    "20"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Pairs = n x (n - 1) / 2 = 5 x 4 / 2 = 10 keys.",
    "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
@@ -905,12 +905,12 @@
    "id": "rm-176",
    "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 4 users shares a unique key?",
    "choices": [
-    "6",
-    "12",
     "4",
-    "16"
+    "16",
+    "6",
+    "12"
    ],
-   "answer": 0,
+   "answer": 2,
    "explanation": "Pairs = n x (n - 1) / 2 = 4 x 3 / 2 = 6 keys.",
    "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
@@ -920,12 +920,12 @@
    "id": "rm-177",
    "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 6 users shares a unique key?",
    "choices": [
+    "30",
     "36",
     "6",
-    "15",
-    "30"
+    "15"
    ],
-   "answer": 2,
+   "answer": 3,
    "explanation": "Pairs = n x (n - 1) / 2 = 6 x 5 / 2 = 15 keys.",
    "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
@@ -1010,14 +1010,1724 @@
    "id": "rm-183",
    "q": "With public-key cryptography, how many key pairs are needed for 10 users to each have their own?",
    "choices": [
-    "45",
-    "20",
     "100",
-    "10"
+    "10",
+    "45",
+    "20"
    ],
-   "answer": 3,
+   "answer": 1,
    "explanation": "Each user needs one key pair, so 10 users need 10 pairs.",
    "source": "NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0001",
+   "q": "A hospital installs a second badge reader at the data-center door and logs every entry attempt. Which control type is this?",
+   "choices": [
+    "Deterrent",
+    "Detective",
+    "Preventive",
+    "Corrective"
+   ],
+   "answer": 2,
+   "explanation": "A badge reader that only admits authorised staff prevents entry, so it is preventive. The logging it also produces is detective, but the control's primary purpose is to stop unauthorised access.",
+   "source": "SY0-801 objective 1.1 (control types)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0002",
+   "q": "A company posts signs reading 'CCTV in operation' at every entrance. Which control type do the signs represent on their own?",
+   "choices": [
+    "Detective",
+    "Compensating",
+    "Corrective",
+    "Deterrent"
+   ],
+   "answer": 3,
+   "explanation": "The signs discourage would-be intruders, which is a deterrent control. The cameras behind them are detective; the signs by themselves only discourage.",
+   "source": "SY0-801 objective 1.1 (control types)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0003",
+   "q": "Which of the following is a managerial control?",
+   "choices": [
+    "A written acceptable-use policy approved by leadership",
+    "A web application firewall",
+    "A server-room lock",
+    "A SIEM correlation rule"
+   ],
+   "answer": 0,
+   "explanation": "Managerial (administrative) controls are policy, procedure and governance documents that direct behaviour. Firewalls, locks and SIEM rules are technical controls.",
+   "source": "SY0-801 objective 1.1 (control categories)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0004",
+   "q": "After a ransomware outbreak, the team restores servers from last night's verified backups. Which control type best describes the restore?",
+   "choices": [
+    "Deterrent",
+    "Corrective",
+    "Detective",
+    "Directive"
+   ],
+   "answer": 1,
+   "explanation": "Restoring from backup returns systems to a known good state after an incident, which is corrective. Detection already happened; prevention failed.",
+   "source": "SY0-801 objective 1.1 (control types)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0005",
+   "q": "A legacy billing application cannot enforce multifactor authentication. The team places it behind a jump host that enforces MFA and records sessions. What is the jump host?",
+   "choices": [
+    "A preventive control that replaces MFA",
+    "A corrective control",
+    "A compensating control",
+    "A directive control"
+   ],
+   "answer": 2,
+   "explanation": "When the primary control cannot be applied to a system, an alternative that provides comparable protection is a compensating control. Here the jump host adds MFA and session logging around the legacy app.",
+   "source": "SY0-801 objective 1.1 (control types)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0006",
+   "q": "Which principle is the foundation of a Zero Trust architecture?",
+   "choices": [
+    "Encrypt only data at rest",
+    "Trust users after the first successful login",
+    "Trust devices on the internal network",
+    "Never trust, always verify every request"
+   ],
+   "answer": 3,
+   "explanation": "Zero Trust removes implicit trust based on network location and verifies each request explicitly using identity, device state and context. Network location alone never grants access.",
+   "source": "SY0-801 objective 1.1 (Zero Trust)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0007",
+   "q": "A bank splits its internal network so the payment application can reach only the database tier and nothing else. Which Zero Trust practice is this?",
+   "choices": [
+    "Microsegmentation",
+    "Federation",
+    "Key escrow",
+    "Data masking"
+   ],
+   "answer": 0,
+   "explanation": "Microsegmentation limits east-west traffic to exactly what each workload needs, which is a core Zero Trust technique for containing lateral movement.",
+   "source": "SY0-801 objective 1.1 (Zero Trust)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0008",
+   "q": "Which activity is an operational control rather than a managerial or technical one?",
+   "choices": [
+    "Approving the risk register annually",
+    "Reviewing security alerts each shift",
+    "Configuring a firewall rule set",
+    "Writing the encryption standard"
+   ],
+   "answer": 1,
+   "explanation": "Operational controls are the day-to-day procedures carried out by people, such as shift reviews of alerts. Approving risk and writing standards are managerial; firewall configuration is technical.",
+   "source": "SY0-801 objective 1.1 (control categories)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0009",
+   "q": "Which control is detective?",
+   "choices": [
+    "A backup generator",
+    "A door lock",
+    "A motion sensor that triggers an alert",
+    "A warning banner"
+   ],
+   "answer": 2,
+   "explanation": "A sensor that reports an event detects activity in progress. Locks prevent, banners deter and generators correct.",
+   "source": "SY0-801 objective 1.1 (control types)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0010",
+   "q": "Which control is directive?",
+   "choices": [
+    "A firewall that blocks SMB",
+    "A camera that records the lobby",
+    "A UPS that keeps servers running",
+    "A documented password standard that staff must follow"
+   ],
+   "answer": 3,
+   "explanation": "Directive controls tell people what they must do, and a written password standard is the classic example. It guides behaviour instead of enforcing it technically.",
+   "source": "SY0-801 objective 1.1 (control types)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0011",
+   "q": "An organisation wants evidence that a former employee's access was removed the same day they left. Which artifact best provides that evidence?",
+   "choices": [
+    "The identity provider's deprovisioning log",
+    "The network diagram",
+    "The business continuity plan",
+    "The employee handbook"
+   ],
+   "answer": 0,
+   "explanation": "The identity provider log records the actual disablement action and its timestamp, which is the evidence an auditor asks for. A handbook only states the expectation.",
+   "source": "SY0-801 objective 1.1 (control validation)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0012",
+   "q": "What is the main security benefit of a formal change management process?",
+   "choices": [
+    "It shortens the software development cycle",
+    "It prevents unapproved configuration changes that weaken controls",
+    "It removes the need for testing",
+    "It guarantees no outages"
+   ],
+   "answer": 1,
+   "explanation": "Change management makes every modification reviewed, approved and recorded, so a change that would weaken a control is caught before it reaches production.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0013",
+   "q": "Who typically approves a normal production change in a mature organisation?",
+   "choices": [
+    "Any member of the operations team",
+    "The developer who wrote the change",
+    "The change advisory board",
+    "The vendor of the software"
+   ],
+   "answer": 2,
+   "explanation": "The change advisory board reviews impact, risk and rollback for normal changes. The person who wrote the change should not be the sole approver, which is separation of duties.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0014",
+   "q": "A critical vulnerability must be patched tonight, outside the normal process. What should happen?",
+   "choices": [
+    "Wait for the next scheduled window",
+    "Let the vendor apply the patch",
+    "Skip documentation to save time",
+    "Use the emergency change path with retrospective review"
+   ],
+   "answer": 3,
+   "explanation": "Emergency changes still need a documented, authorised path: a named approver, a rollback plan, and review afterwards. Skipping the process entirely leaves no record of what changed.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0015",
+   "q": "Before upgrading a core router, which step best reduces the risk of an outage?",
+   "choices": [
+    "Test the upgrade in a staging environment with a rollback plan",
+    "Disable monitoring during the change",
+    "Apply the change during peak hours",
+    "Announce the change on social media"
+   ],
+   "answer": 0,
+   "explanation": "Testing the exact upgrade in a comparable environment and having a tested rollback plan addresses the two biggest outage risks. Monitoring should stay on so you can see failures.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0016",
+   "q": "Why should infrastructure configuration be stored in version control?",
+   "choices": [
+    "It compresses the configuration files",
+    "It gives an auditable history and enables rollback",
+    "It encrypts the configuration automatically",
+    "It removes the need for approvals"
+   ],
+   "answer": 1,
+   "explanation": "Version control records who changed what and when, and lets you restore a previous known-good configuration. It is an audit and recovery tool, not an encryption or approval tool.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0017",
+   "q": "What does a configuration baseline provide?",
+   "choices": [
+    "A backup of all databases",
+    "A schedule of penetration tests",
+    "A documented known-good state to compare systems against",
+    "A list of every user account"
+   ],
+   "answer": 2,
+   "explanation": "A baseline is the approved reference configuration. Comparing a system to it exposes drift such as an extra open port or a removed security agent.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0018",
+   "q": "A developer wants to push their own change straight to production. Which control should prevent this?",
+   "choices": [
+    "Data loss prevention",
+    "Full disk encryption",
+    "Network address translation",
+    "Separation of duties and peer review"
+   ],
+   "answer": 3,
+   "explanation": "Requiring a second person to review and approve the change prevents one individual from introducing unreviewed code, which is separation of duties.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0019",
+   "q": "What is the purpose of an impact analysis before a change?",
+   "choices": [
+    "To identify affected systems, dependencies and risk",
+    "To set the marketing message",
+    "To choose the deployment tool",
+    "To calculate the developer's hours"
+   ],
+   "answer": 0,
+   "explanation": "Impact analysis maps what the change touches, including downstream dependencies, so risk and rollback scope are understood before approval.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0020",
+   "q": "A change freeze is announced for the last two weeks of December. What is the security rationale?",
+   "choices": [
+    "To reduce staff overtime",
+    "To avoid risky changes during a period of low staffing and high business criticality",
+    "To force users to change passwords",
+    "To lower cloud costs"
+   ],
+   "answer": 1,
+   "explanation": "Freezes protect the business when support staff are thin and transaction volume is high. Only emergency fixes are allowed, each with explicit approval.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0021",
+   "q": "Which two roles must stay separate when a developer changes code that touches payment data?",
+   "choices": [
+    "Approver and auditor",
+    "Tester and documenter",
+    "Developer and approver",
+    "Developer and documenter"
+   ],
+   "answer": 2,
+   "explanation": "The person who writes the change should not be the person who approves it. The documenter, tester and auditor can be other people without breaking that specific conflict.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0022",
+   "q": "A patch passes testing but breaks a downstream report in production. Which step in the process failed to catch it?",
+   "choices": [
+    "Approval by the change board",
+    "Documentation of the change",
+    "Rollback planning",
+    "Dependency identification during impact analysis"
+   ],
+   "answer": 3,
+   "explanation": "The report depends on the patched component, so the impact analysis should have listed it and included it in testing. Approval and documentation were not the gap.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0023",
+   "q": "Which of these is the strongest reason to enforce least privilege on service accounts?",
+   "choices": [
+    "It limits what an attacker can do with a stolen credential",
+    "It speeds up application performance",
+    "It removes the need for logging",
+    "It makes auditing unnecessary"
+   ],
+   "answer": 0,
+   "explanation": "Least privilege caps the blast radius: a compromised service account can only perform the actions it was granted. Auditing and logging are still required.",
+   "source": "SY0-801 objective 1.1 (security principles)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0024",
+   "q": "Defence in depth means which of the following?",
+   "choices": [
+    "Using one very strong control",
+    "Layering independent controls so one failure does not expose the asset",
+    "Encrypting everything twice",
+    "Hiring more security staff"
+   ],
+   "answer": 1,
+   "explanation": "Defence in depth assumes any single control can fail, so it stacks independent preventive, detective and corrective layers around the same asset.",
+   "source": "SY0-801 objective 1.1 (security principles)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0025",
+   "q": "A web server is configured to deny all traffic by default and allow only port 443. Which principle does this apply?",
+   "choices": [
+    "Open design",
+    "Defence in depth",
+    "Implicit deny",
+    "Fail-open"
+   ],
+   "answer": 2,
+   "explanation": "Implicit deny blocks anything not explicitly permitted, which is the safest default for access control lists and firewall policy.",
+   "source": "SY0-801 objective 1.1 (security principles)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0026",
+   "q": "Which data state does full disk encryption protect?",
+   "choices": [
+    "Data in use",
+    "Data in memory",
+    "Data in transit",
+    "Data at rest"
+   ],
+   "answer": 3,
+   "explanation": "Full disk encryption protects stored data when the media is lost or stolen. Data in use needs other controls such as secure enclaves or memory encryption.",
+   "source": "SY0-801 objective 1.3 (data protection)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0027",
+   "q": "A payment system replaces card numbers with surrogate values that only its own vault can map back. What is this called?",
+   "choices": [
+    "Tokenization",
+    "Salting",
+    "Steganography",
+    "Hashing"
+   ],
+   "answer": 0,
+   "explanation": "Tokenization swaps sensitive data for a non-sensitive token whose mapping lives in a protected vault. Unlike hashing, the original can be recovered by the token service.",
+   "source": "SY0-801 objective 1.3 (data protection)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0028",
+   "q": "Which property does a cryptographic hash provide?",
+   "choices": [
+    "Confidentiality",
+    "Integrity",
+    "Availability",
+    "Non-repudiation on its own"
+   ],
+   "answer": 1,
+   "explanation": "A hash detects any change to the data, which is integrity. It hides nothing and on its own cannot prove who created the data.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0029",
+   "q": "Why is a unique salt added to each stored password hash?",
+   "choices": [
+    "To let the user recover the password",
+    "To make the hash shorter",
+    "To stop precomputed rainbow tables from working",
+    "To encrypt the password"
+   ],
+   "answer": 2,
+   "explanation": "A per-user salt makes identical passwords hash differently, so an attacker cannot reuse a precomputed table. Salting does not encrypt and does not allow recovery.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0030",
+   "q": "What does a digital signature prove about a message?",
+   "choices": [
+    "That the recipient is authorised",
+    "That it was delivered on time",
+    "That it is encrypted",
+    "That it came from the holder of the private key and was not altered"
+   ],
+   "answer": 3,
+   "explanation": "Signing with the sender's private key and verifying with the public key proves origin and integrity, which supports non-repudiation. It does not encrypt the content.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0031",
+   "q": "Why does symmetric encryption need a separate key exchange mechanism?",
+   "choices": [
+    "Both parties need the same secret without sending it in the clear",
+    "Symmetric keys cannot be rotated",
+    "Symmetric encryption cannot be used on files",
+    "Symmetric keys are too short"
+   ],
+   "answer": 0,
+   "explanation": "The shared secret has to reach both sides safely. Asymmetric cryptography or a key agreement protocol such as Diffie-Hellman solves that distribution problem.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0032",
+   "q": "A TLS session uses asymmetric cryptography at the start and symmetric encryption for the bulk data. Why?",
+   "choices": [
+    "Asymmetric is faster for bulk data",
+    "Asymmetric solves key exchange, symmetric is far faster for volume",
+    "Symmetric provides authentication",
+    "TLS requires both by law"
+   ],
+   "answer": 1,
+   "explanation": "Asymmetric operations are computationally expensive, so they are used to authenticate and agree a session key; the session key then encrypts the bulk traffic quickly.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0033",
+   "q": "What is the role of a TPM in BitLocker-style full disk encryption?",
+   "choices": [
+    "It backs up the recovery key to the cloud",
+    "It encrypts network traffic",
+    "It stores the decryption key sealed to the device and its boot state",
+    "It scans the disk for malware"
+   ],
+   "answer": 2,
+   "explanation": "The TPM seals the key so it is released only when the boot measurements match, which also defends against offline tampering. Recovery keys are a separate mechanism.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0034",
+   "q": "Which device is designed to generate and store keys so they never leave the hardened boundary?",
+   "choices": [
+    "A smart card reader",
+    "A UTM appliance",
+    "A TPM",
+    "An HSM"
+   ],
+   "answer": 3,
+   "explanation": "A hardware security module performs key operations inside tamper-resistant hardware, which suits certificate authorities and high-volume signing. A TPM is device-bound and less capable.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0035",
+   "q": "An organisation escrows its encryption keys with a third party. What is the main benefit and the main risk?",
+   "choices": [
+    "Benefit: recovery after key loss. Risk: the escrow holder can decrypt data",
+    "Benefit: faster encryption. Risk: larger keys",
+    "Benefit: cheaper licences. Risk: slower backups",
+    "Benefit: automatic rotation. Risk: none"
+   ],
+   "answer": 0,
+   "explanation": "Escrow restores access when the only copy of a key is lost, but it concentrates power: whoever holds escrowed keys can decrypt the data if they abuse that access.",
+   "source": "SY0-801 objective 1.3 (key management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0036",
+   "q": "Why must encryption keys be rotated periodically?",
+   "choices": [
+    "To reduce storage use",
+    "To limit the data exposed if a key is compromised",
+    "To speed up decryption",
+    "To satisfy browser requirements"
+   ],
+   "answer": 1,
+   "explanation": "Rotation bounds the exposure window: an attacker who obtains one key can only decrypt the data protected during that key's lifetime.",
+   "source": "SY0-801 objective 1.3 (key management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0037",
+   "q": "A client validates that the server presents a certificate chaining to a trusted public CA. What does this prove?",
+   "choices": [
+    "The server has no vulnerabilities",
+    "The server software is patched",
+    "The certificate was issued to that domain by a trusted authority",
+    "The data is encrypted end to end"
+   ],
+   "answer": 2,
+   "explanation": "Chain validation confirms the CA vouched for the identity in the certificate. It says nothing about patch level or application security.",
+   "source": "SY0-801 objective 1.3 (PKI)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0038",
+   "q": "What is certificate pinning?",
+   "choices": [
+    "Storing certificates in a database",
+    "Pinning a session to one IP address",
+    "Requiring a password with the certificate",
+    "Locking a certificate to a specific public key or CA in the client"
+   ],
+   "answer": 3,
+   "explanation": "Pinning makes the client accept only the expected key or issuer, which blocks man-in-the-middle attacks using a fraudulently issued certificate.",
+   "source": "SY0-801 objective 1.3 (PKI)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0039",
+   "q": "Which mechanism lets a client check whether a certificate was revoked without downloading the whole list?",
+   "choices": [
+    "OCSP",
+    "CSR",
+    "SAN",
+    "CRL"
+   ],
+   "answer": 0,
+   "explanation": "OCSP asks the responder about one certificate, while a CRL downloads the full revocation list. CSR is a signing request and SAN lists subject alternative names.",
+   "source": "SY0-801 objective 1.3 (PKI)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0040",
+   "q": "A wildcard certificate for *.example.com is deployed on a shared hosting platform. What is the main risk?",
+   "choices": [
+    "It cannot be renewed",
+    "A compromise on one host can be reused against every subdomain",
+    "It disables TLS 1.3",
+    "It prevents OCSP checks"
+   ],
+   "answer": 1,
+   "explanation": "The same private key protects every matching hostname, so theft from the weakest host enables impersonation of all of them.",
+   "source": "SY0-801 objective 1.3 (PKI)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0041",
+   "q": "Users report a certificate warning on an internal site that uses a self-signed certificate. What is the correct security response?",
+   "choices": [
+    "Switch the site to HTTP",
+    "Tell users to click through the warning",
+    "Deploy the internal CA root to trusted stores and issue a proper certificate",
+    "Disable certificate validation in the browser"
+   ],
+   "answer": 2,
+   "explanation": "A self-signed certificate cannot be validated, and training users to click through warnings destroys the value of the warning. An internal CA with a distributed root fixes it properly.",
+   "source": "SY0-801 objective 1.3 (PKI)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0042",
+   "q": "Which use case fits an immutable distributed ledger?",
+   "choices": [
+    "Encrypting database columns",
+    "Compressing log files",
+    "Storing employee passwords",
+    "Proving a record was not altered after it was written"
+   ],
+   "answer": 3,
+   "explanation": "Append-only chains with shared verification suit tamper-evident records. They are public by design and are a poor fit for secrets such as passwords.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0043",
+   "q": "An analyst hides a document inside a JPEG so the file still opens normally. What technique is this?",
+   "choices": [
+    "Steganography",
+    "Tokenization",
+    "Obfuscation",
+    "Hashing"
+   ],
+   "answer": 0,
+   "explanation": "Steganography conceals the existence of a message inside another carrier file. Obfuscation makes code hard to read but does not hide that it exists.",
+   "source": "SY0-801 objective 1.3 (obfuscation)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0044",
+   "q": "Why is code obfuscation considered a weak protection on its own?",
+   "choices": [
+    "It changes program behaviour",
+    "It only raises the effort of reverse engineering",
+    "It breaks digital signatures",
+    "It requires a licence"
+   ],
+   "answer": 1,
+   "explanation": "Obfuscation hides intent but the code still runs, so a determined analyst can deobfuscate it. It should never be the only protection for a secret.",
+   "source": "SY0-801 objective 1.3 (obfuscation)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0045",
+   "q": "What does perfect forward secrecy provide in a TLS session?",
+   "choices": [
+    "Automatic certificate renewal",
+    "Faster handshakes",
+    "A stolen long-term key cannot decrypt past sessions",
+    "Stronger passwords"
+   ],
+   "answer": 2,
+   "explanation": "With ephemeral key agreement, each session has its own key, so compromise of the server's long-term key does not expose recorded traffic.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0046",
+   "q": "A legacy application still depends on SHA-1 signatures. What is the main concern?",
+   "choices": [
+    "SHA-1 cannot be used with certificates",
+    "SHA-1 is slower than SHA-256",
+    "SHA-1 produces hashes that are too long",
+    "Practical collision attacks undermine its integrity guarantee"
+   ],
+   "answer": 3,
+   "explanation": "Chosen-prefix collisions against SHA-1 are practical, so an attacker can produce two documents with the same hash. Migration to SHA-256 or stronger is required.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0047",
+   "q": "Which control category does security awareness training belong to?",
+   "choices": [
+    "Managerial",
+    "Corrective",
+    "Technical",
+    "Physical"
+   ],
+   "answer": 0,
+   "explanation": "Training is a managerial control because it shapes behaviour through policy and instruction. It is not a device, a barrier or a repair action.",
+   "source": "SY0-801 objective 1.1 (control categories)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0048",
+   "q": "A data centre adds bollards in front of the loading dock. Which threat do they address?",
+   "choices": [
+    "Phishing",
+    "Vehicle ramming",
+    "SQL injection",
+    "Insider data theft"
+   ],
+   "answer": 1,
+   "explanation": "Bollards are physical preventive controls that stop a vehicle from reaching the building. They do nothing for logical attacks.",
+   "source": "SY0-801 objective 1.1 (control types)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0049",
+   "q": "Which statement about preventive and detective controls is correct?",
+   "choices": [
+    "Detective controls are always technical",
+    "Detective controls stop an attack before it happens",
+    "Preventive controls reduce likelihood, detective controls reduce detection time",
+    "They are interchangeable"
+   ],
+   "answer": 2,
+   "explanation": "Prevention lowers the chance of success; detection shortens the time an attacker operates unnoticed. Good architectures need both.",
+   "source": "SY0-801 objective 1.1 (control types)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0050",
+   "q": "An auditor asks for proof that firewall rules are reviewed quarterly. Which record satisfies the request?",
+   "choices": [
+    "The network topology diagram",
+    "The change freeze calendar",
+    "The firewall vendor contract",
+    "Signed review records with dates and reviewer names"
+   ],
+   "answer": 3,
+   "explanation": "Audit evidence must show the review actually happened, with who did it and when. A diagram or contract proves intent, not execution.",
+   "source": "SY0-801 objective 1.1 (control validation)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0051",
+   "q": "What is the security purpose of a sandbox in change testing?",
+   "choices": [
+    "To run untrusted code or configurations with limited impact",
+    "To speed up compilation",
+    "To store backups",
+    "To encrypt test data"
+   ],
+   "answer": 0,
+   "explanation": "A sandbox isolates the test from production so failures or malicious payloads cannot reach live systems or data.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0052",
+   "q": "Which change would most likely require a full security review before approval?",
+   "choices": [
+    "Updating a help-desk knowledge article",
+    "Opening an inbound port to the internet",
+    "Renaming a report",
+    "Changing a user's display name"
+   ],
+   "answer": 1,
+   "explanation": "Exposing a service to the internet changes the attack surface, so it needs threat review, justification and compensating controls.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0053",
+   "q": "After a change is deployed, what confirms it worked as intended?",
+   "choices": [
+    "The change ticket being closed",
+    "The approval email",
+    "Post-change verification and monitoring against expected results",
+    "The developer's opinion"
+   ],
+   "answer": 2,
+   "explanation": "Verification checks the intended outcome, and monitoring confirms nothing else broke. Closing a ticket records process, not outcome.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0054",
+   "q": "Which statement best describes the relationship between policies, standards and procedures?",
+   "choices": [
+    "Standards are optional guidance, policies are technical settings",
+    "They are three names for the same document",
+    "Policies are step-by-step instructions, procedures are intent",
+    "Policies state intent, standards set mandatory requirements, procedures describe how"
+   ],
+   "answer": 3,
+   "explanation": "Policy is management intent, standards are the mandatory specifics that satisfy it, and procedures are the step-by-step instructions staff follow.",
+   "source": "SY0-801 objective 1.1 (governance)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0055",
+   "q": "A company must keep using an unsupported operating system for one year. Which approach is most defensible?",
+   "choices": [
+    "Document the risk, add compensating controls and a migration date",
+    "Turn off logging to reduce noise",
+    "Move the system to the DMZ",
+    "Ignore the risk until support ends"
+   ],
+   "answer": 0,
+   "explanation": "Accepting risk is legitimate only when it is recorded, owned, and paired with compensating controls such as network isolation and extra monitoring, plus a plan to exit.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0056",
+   "q": "Which statement about a hardware root of trust is correct?",
+   "choices": [
+    "It replaces antivirus software",
+    "It verifies boot components against known good measurements",
+    "It encrypts all network traffic",
+    "It stores user passwords"
+   ],
+   "answer": 1,
+   "explanation": "A hardware root of trust measures the boot chain and refuses to unseal secrets if measurements change, which resists bootkits and firmware tampering.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0057",
+   "q": "Which choice best explains why encryption alone does not satisfy a data protection requirement?",
+   "choices": [
+    "Encryption does not work on databases",
+    "Encryption is too slow for all data",
+    "Keys, access and data handling must also be controlled",
+    "Encryption is illegal for some data"
+   ],
+   "answer": 2,
+   "explanation": "Encryption protects confidentiality only while keys stay secret and access is restricted. Weak key handling or over-broad access defeats it.",
+   "source": "SY0-801 objective 1.3 (data protection)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0058",
+   "q": "An organisation classifies data as public, internal, confidential and restricted. What is the main purpose of the scheme?",
+   "choices": [
+    "To choose backup software",
+    "To calculate storage cost",
+    "To set the corporate font",
+    "To decide who may access data and how it must be handled"
+   ],
+   "answer": 3,
+   "explanation": "Classification drives handling rules: who can access each level, what encryption and retention apply, and how it may be shared.",
+   "source": "SY0-801 objective 1.3 (data protection)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0059",
+   "q": "Testers need realistic production data but must not see real customer records. Which technique fits?",
+   "choices": [
+    "Data masking in the test environment",
+    "Hashing the production database",
+    "Compressing the production database",
+    "Copying the production database nightly"
+   ],
+   "answer": 0,
+   "explanation": "Masking replaces sensitive fields with realistic but false values, so tests still work while real identities stay out of the test estate. A nightly copy spreads the exposure.",
+   "source": "SY0-801 objective 1.3 (data protection)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0060",
+   "q": "A DLP rule blocks outbound email that contains 16-digit numbers passing the Luhn check. What is this rule detecting?",
+   "choices": [
+    "Malware attachments",
+    "Payment card numbers",
+    "Encrypted archives",
+    "Phishing links"
+   ],
+   "answer": 1,
+   "explanation": "The Luhn check validates card-number structure, so the rule targets PANs leaving the organisation. It does not inspect executables or URLs.",
+   "source": "SY0-801 objective 1.3 (data protection)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0061",
+   "q": "What is crypto-shredding?",
+   "choices": [
+    "Deleting the file allocation table",
+    "Overwriting a disk seven times",
+    "Destroying the encryption key so the ciphertext is unrecoverable",
+    "Physically shredding the drive"
+   ],
+   "answer": 2,
+   "explanation": "When data is encrypted at rest, destroying the key renders the remaining ciphertext useless. It is fast and works for cloud volumes you cannot physically destroy.",
+   "source": "SY0-801 objective 1.3 (secure disposal)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0062",
+   "q": "Why is degaussing ineffective for solid-state drives?",
+   "choices": [
+    "SSDs are always encrypted",
+    "SSDs cannot be removed from servers",
+    "SSDs store data magnetically in a stronger field",
+    "Flash memory does not retain data magnetically"
+   ],
+   "answer": 3,
+   "explanation": "Degaussing erases magnetic media. Flash stores charge in cells, so the drive must be cryptographically erased, overwritten or physically destroyed instead.",
+   "source": "SY0-801 objective 1.3 (secure disposal)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0063",
+   "q": "Who is accountable for the classification and protection level of a data set?",
+   "choices": [
+    "The data owner in the business",
+    "The network administrator",
+    "The vendor hosting the system",
+    "The data custodian who runs the backups"
+   ],
+   "answer": 0,
+   "explanation": "The owner, usually a business manager, decides classification and who may access the data. The custodian implements the controls the owner requires.",
+   "source": "SY0-801 objective 1.3 (data roles)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0064",
+   "q": "A company collects only the customer fields it needs for delivery and deletes them after 90 days. Which two privacy principles is it applying?",
+   "choices": [
+    "Segmentation and least privilege",
+    "Data minimisation and retention limits",
+    "Encryption and hashing",
+    "Federation and single sign-on"
+   ],
+   "answer": 1,
+   "explanation": "Collecting the minimum needed is minimisation, and deleting it when no longer needed applies a retention limit. Both reduce the impact of a breach.",
+   "source": "SY0-801 objective 1.3 (privacy)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0065",
+   "q": "What distinguishes pseudonymisation from anonymisation?",
+   "choices": [
+    "Anonymised data is always encrypted",
+    "Pseudonymisation applies only to images",
+    "Pseudonymised data can be re-linked with additional data; anonymised cannot",
+    "They are identical"
+   ],
+   "answer": 2,
+   "explanation": "Pseudonymised records keep a mapping that allows re-identification, so they remain personal data. True anonymisation removes the link permanently.",
+   "source": "SY0-801 objective 1.3 (privacy)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0066",
+   "q": "In a Zero Trust design, which component decides whether a request is allowed?",
+   "choices": [
+    "The DNS resolver",
+    "The load balancer",
+    "The policy enforcement point",
+    "The policy engine, using identity, device and context signals"
+   ],
+   "answer": 3,
+   "explanation": "The policy engine evaluates the signals and returns a decision; the enforcement point applies it to the traffic. Confusing the two is a common exam trap.",
+   "source": "SY0-801 objective 1.1 (Zero Trust)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0067",
+   "q": "Which signal is most useful for continuous verification of a remote worker?",
+   "choices": [
+    "Device posture such as patch level and disk encryption",
+    "Their office location",
+    "The browser they prefer",
+    "Their job title"
+   ],
+   "answer": 0,
+   "explanation": "Device health tells the policy engine whether the endpoint is trustworthy right now. Job title and preferences are static and prove nothing about current risk.",
+   "source": "SY0-801 objective 1.1 (Zero Trust)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0068",
+   "q": "What is the purpose of a mantrap at a secure entrance?",
+   "choices": [
+    "To slow network traffic",
+    "To admit one person at a time and prevent tailgating",
+    "To record temperature",
+    "To store badges"
+   ],
+   "answer": 1,
+   "explanation": "A mantrap holds a person between two doors until the first closes, which stops unauthorised people following staff through.",
+   "source": "SY0-801 objective 1.1 (physical controls)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0069",
+   "q": "Which fire suppression system is appropriate for a server room?",
+   "choices": [
+    "Water mist",
+    "Wet pipe sprinklers",
+    "Clean agent gas that leaves no residue",
+    "Dry chemical powder"
+   ],
+   "answer": 2,
+   "explanation": "Clean agents extinguish fire without water or powder residue that would destroy electronics. Water-based systems cause more damage than the fire itself.",
+   "source": "SY0-801 objective 1.1 (physical controls)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0070",
+   "q": "A door must open freely from inside during a power failure to allow evacuation. Which configuration is this?",
+   "choices": [
+    "Fail-open network",
+    "Fail-closed",
+    "Fail-secure",
+    "Fail-safe"
+   ],
+   "answer": 3,
+   "explanation": "Fail-safe releases the lock on power loss so people can leave. Fail-secure keeps the door locked, which suits a vault but traps occupants in a fire.",
+   "source": "SY0-801 objective 1.1 (physical controls)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0071",
+   "q": "What does a tamper-evident seal on a server chassis provide?",
+   "choices": [
+    "Detection that the case was opened",
+    "Prevention of theft",
+    "Cooling efficiency",
+    "Encryption of the drives"
+   ],
+   "answer": 0,
+   "explanation": "The seal makes unauthorised physical access visible after the fact. It detects rather than prevents, and it does not encrypt anything.",
+   "source": "SY0-801 objective 1.1 (physical controls)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0072",
+   "q": "Which system should be the authoritative record of which configuration items exist and how they relate?",
+   "choices": [
+    "The password vault",
+    "The CMDB",
+    "The SIEM",
+    "The DLP console"
+   ],
+   "answer": 1,
+   "explanation": "A configuration management database records assets, versions and dependencies, which makes impact analysis and drift detection possible.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0073",
+   "q": "Automated configuration drift detection compares production hosts to a baseline. What does a finding mean?",
+   "choices": [
+    "The baseline is wrong",
+    "The host is compromised",
+    "The host differs from the approved configuration",
+    "The host needs a reboot"
+   ],
+   "answer": 2,
+   "explanation": "Drift means the actual state no longer matches the approved state. It may be benign or an attack, but it always needs an owner to explain it.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0074",
+   "q": "Why does an immutable infrastructure model reduce configuration risk?",
+   "choices": [
+    "Firewalls are disabled",
+    "Logging is centralised",
+    "Servers are patched in place",
+    "Instances are rebuilt from a known image instead of modified"
+   ],
+   "answer": 3,
+   "explanation": "Rebuilding from a vetted image removes configuration drift and unrecorded manual changes, and rollback is simply a redeploy of the previous image.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0075",
+   "q": "What is the security advantage of a blue-green deployment?",
+   "choices": [
+    "The previous environment stays available for immediate rollback",
+    "It encrypts the application",
+    "It eliminates downtime permanently",
+    "It removes the need for testing"
+   ],
+   "answer": 0,
+   "explanation": "Traffic moves to the new environment only after checks pass, and switching back is instant because the old one is still running.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0076",
+   "q": "A feature flag turns on an unreviewed code path in production. What control gap does this create?",
+   "choices": [
+    "It requires a new certificate",
+    "It bypasses the change review for that path",
+    "It slows the application",
+    "It breaks encryption"
+   ],
+   "answer": 1,
+   "explanation": "Code ships once and is enabled later, so the enabled behaviour may never have been security reviewed. Flag changes need the same approval discipline as deployments.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0077",
+   "q": "Why is a hardcoded API key in a mobile app a serious problem?",
+   "choices": [
+    "It prevents updates",
+    "It slows the app",
+    "Anyone who extracts the binary can use the key",
+    "It breaks push notifications"
+   ],
+   "answer": 2,
+   "explanation": "Mobile binaries can be unpacked, so an embedded secret is effectively public. Secrets belong in a backend that the app calls, or in a keystore with server-side validation.",
+   "source": "SY0-801 objective 1.3 (secrets management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0078",
+   "q": "What does envelope encryption use a key encryption key for?",
+   "choices": [
+    "Hashing passwords",
+    "Signing certificates",
+    "Encrypting the data directly",
+    "Protecting the per-object data keys"
+   ],
+   "answer": 3,
+   "explanation": "Each object gets its own data key; the KEK in the KMS wraps those data keys. Rotating the KEK then does not require re-encrypting every object.",
+   "source": "SY0-801 objective 1.3 (key management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0079",
+   "q": "A package installer is signed by the vendor and the OS refuses to run it after the binary is modified. What property does this enforce?",
+   "choices": [
+    "Code integrity",
+    "Availability",
+    "Non-repudiation of delivery",
+    "Confidentiality"
+   ],
+   "answer": 0,
+   "explanation": "The signature is checked against the binary, so any modification breaks verification and the install is blocked. This is code signing protecting integrity.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0080",
+   "q": "What is the first step when creating a digital signature over a large file?",
+   "choices": [
+    "Encrypt the whole file with the private key",
+    "Hash the file, then sign the hash",
+    "Compress the file, then sign it",
+    "Upload the file to a CA"
+   ],
+   "answer": 1,
+   "explanation": "Signing a fixed-length hash is fast and standard. Encrypting a large file with a private key is not how signatures work.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0081",
+   "q": "Why does mutual TLS strengthen service-to-service communication?",
+   "choices": [
+    "It removes the need for authentication",
+    "It encrypts only headers",
+    "Both sides present certificates, so each verifies the other",
+    "It compresses traffic"
+   ],
+   "answer": 2,
+   "explanation": "Ordinary TLS authenticates the server only. With mTLS the client also proves its identity with a certificate, which stops an attacker posing as an internal service.",
+   "source": "SY0-801 objective 1.3 (PKI)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0082",
+   "q": "Which practice most reduces risk from stolen SSH keys?",
+   "choices": [
+    "Storing keys in the repository",
+    "Using the default port 22",
+    "Sharing one key across the team",
+    "Per-user keys with passphrases, rotated and revoked on exit"
+   ],
+   "answer": 3,
+   "explanation": "Unique keys make revocation precise: removing a leaver's key does not disturb anyone else. Shared keys force you to rotate for everyone and hide who did what.",
+   "source": "SY0-801 objective 1.3 (key management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0083",
+   "q": "What does HMAC add to a plain hash?",
+   "choices": [
+    "A secret key, so the digest also proves the sender knew the key",
+    "Compression",
+    "Encryption of the payload",
+    "A timestamp"
+   ],
+   "answer": 0,
+   "explanation": "HMAC mixes a shared secret into the hash, so an attacker without the key cannot produce a valid digest for altered data.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0084",
+   "q": "Why is AES in ECB mode unsuitable for protecting structured data?",
+   "choices": [
+    "It is too slow",
+    "Identical plaintext blocks produce identical ciphertext blocks",
+    "It cannot be used with 256-bit keys",
+    "It requires a TPM"
+   ],
+   "answer": 1,
+   "explanation": "ECB encrypts each block independently, so patterns survive encryption and can leak structure. AEAD modes such as GCM also add integrity.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0085",
+   "q": "What is the risk of reusing an IV or nonce with a stream cipher?",
+   "choices": [
+    "The algorithm becomes asymmetric",
+    "The key is deleted",
+    "The keystream repeats and reveals plaintext relationships",
+    "The ciphertext becomes too long"
+   ],
+   "answer": 2,
+   "explanation": "Reusing a nonce regenerates the same keystream, and XORing two ciphertexts then exposes the difference between the plaintexts.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0086",
+   "q": "A service still negotiates TLS 1.0. What is the recommended action?",
+   "choices": [
+    "Add a second cipher",
+    "Compress the traffic",
+    "Keep it for compatibility",
+    "Require TLS 1.2 or 1.3 and disable older versions"
+   ],
+   "answer": 3,
+   "explanation": "TLS 1.0 and 1.1 rely on deprecated primitives and are prohibited by current standards. Enforce 1.2 as a minimum and prefer 1.3.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0087",
+   "q": "What does crypto agility mean for an organisation?",
+   "choices": [
+    "Being able to swap algorithms and keys quickly when one is broken",
+    "Encrypting only the most sensitive data",
+    "Storing keys on paper",
+    "Using the fastest cipher available"
+   ],
+   "answer": 0,
+   "explanation": "Agility means the design isolates cryptography so a deprecated algorithm or a new threat, such as quantum attack, can be replaced without redesigning the system.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0088",
+   "q": "Which technology protects data while it is being processed in memory?",
+   "choices": [
+    "Full disk encryption",
+    "Confidential computing with a secure enclave",
+    "TLS",
+    "Tokenization"
+   ],
+   "answer": 1,
+   "explanation": "Secure enclaves isolate computations from the host operating system, which addresses the in-use state. Disk encryption and TLS cover other states.",
+   "source": "SY0-801 objective 1.3 (data protection)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0089",
+   "q": "What is data remanence?",
+   "choices": [
+    "Data in transit",
+    "Data in a cache only",
+    "Data left behind after deletion attempts",
+    "Data copied to a backup"
+   ],
+   "answer": 2,
+   "explanation": "Remanence is residual data that survives a delete or format. Sanitisation standards exist because overwriting or destroying media is the only reliable answer.",
+   "source": "SY0-801 objective 1.3 (secure disposal)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0090",
+   "q": "Logs are written to WORM storage. What does this protect against?",
+   "choices": [
+    "Slow query performance",
+    "Log rotation",
+    "Log volume growth",
+    "An attacker deleting or altering evidence"
+   ],
+   "answer": 3,
+   "explanation": "Write-once storage keeps the record intact even if an intruder gains admin rights, which is why it matters for investigations and compliance.",
+   "source": "SY0-801 objective 1.3 (data protection)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0091",
+   "q": "Why must backups be encrypted and access-controlled?",
+   "choices": [
+    "Because a backup is a complete copy of the data with the same sensitivity",
+    "To speed up restores",
+    "To satisfy browser warnings",
+    "To save space"
+   ],
+   "answer": 0,
+   "explanation": "A backup holds the same regulated data as production, often with weaker monitoring. Unprotected backups are a favourite target for ransomware theft.",
+   "source": "SY0-801 objective 1.3 (data protection)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0092",
+   "q": "Which control prevents a departed employee's badge from opening the office door?",
+   "choices": [
+    "Re-imaging the reception PC",
+    "Disabling the badge in the access control system",
+    "Changing the Wi-Fi password",
+    "Rotating the VPN certificate"
+   ],
+   "answer": 1,
+   "explanation": "Physical access is revoked in the access control system, in the same offboarding run as logical accounts. Other steps do not affect that door.",
+   "source": "SY0-801 objective 1.1 (physical controls)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0093",
+   "q": "An organisation wants to prove who approved a firewall rule change six months ago. What must the process have captured?",
+   "choices": [
+    "The vendor support case",
+    "The rule syntax",
+    "Approver identity, timestamp and the change record",
+    "The firewall model"
+   ],
+   "answer": 2,
+   "explanation": "Accountability requires an identified approver and a timestamped record linked to the change. The technical details alone prove nothing about authorisation.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0094",
+   "q": "Which statement about the data custodian role is correct?",
+   "choices": [
+    "They audit the owner",
+    "They set the retention period",
+    "They decide who may access the data",
+    "They implement and maintain the controls the owner specifies"
+   ],
+   "answer": 3,
+   "explanation": "Custodians, typically IT or operations, run backups, access provisioning and encryption per the owner's requirements. Policy decisions stay with the owner.",
+   "source": "SY0-801 objective 1.3 (data roles)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0095",
+   "q": "A regulation requires that personal data of EU residents stay within the EU. Which control enforces this?",
+   "choices": [
+    "Regional data residency controls and contractual restrictions",
+    "Password complexity",
+    "Antivirus updates",
+    "File compression"
+   ],
+   "answer": 0,
+   "explanation": "Residency is enforced by choosing regions, restricting replication and documenting processing locations in contracts. Technical encryption does not change where data is stored.",
+   "source": "SY0-801 objective 1.3 (data protection)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0096",
+   "q": "What is the security purpose of input validation on a web form?",
+   "choices": [
+    "To reduce database size",
+    "To reject malformed or malicious input before it reaches a trusted system",
+    "To improve page speed",
+    "To encrypt the submission"
+   ],
+   "answer": 1,
+   "explanation": "Validation on the server side stops injection and malformed data entering the application. Client-side checks alone are cosmetic because they can be bypassed.",
+   "source": "SY0-801 objective 1.1 (security principles)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0097",
+   "q": "Which principle explains why an administrator should use a separate privileged account?",
+   "choices": [
+    "Non-repudiation",
+    "Obfuscation",
+    "Least privilege",
+    "Availability"
+   ],
+   "answer": 2,
+   "explanation": "Day-to-day work with a standard account limits exposure to phishing and malware. Elevation happens only for the task that needs it.",
+   "source": "SY0-801 objective 1.1 (security principles)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0098",
+   "q": "What is the main purpose of a gap analysis against a framework such as ISO 27001?",
+   "choices": [
+    "To calculate insurance premiums",
+    "To replace the risk register",
+    "To certify the organisation immediately",
+    "To identify where current controls fall short of the framework"
+   ],
+   "answer": 3,
+   "explanation": "The analysis compares the current state with the framework's requirements so remediation can be planned and prioritised.",
+   "source": "SY0-801 objective 1.1 (governance)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0099",
+   "q": "An organisation stores hashes of files to detect unauthorised modification. Which attack does this detect?",
+   "choices": [
+    "A file replaced with a trojaned version",
+    "A phishing email",
+    "A password guessing attempt",
+    "A network scan"
+   ],
+   "answer": 0,
+   "explanation": "The stored hash no longer matches when the file changes, so tampering is exposed. Phishing and scans happen outside the file contents.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0100",
+   "q": "Which option best describes why a certificate authority must protect its private key above all else?",
+   "choices": [
+    "It holds the organisation's backups",
+    "It is used to sign every certificate it issues",
+    "It encrypts customer traffic",
+    "It stores user passwords"
+   ],
+   "answer": 1,
+   "explanation": "Anyone holding the CA key can mint trusted certificates for any domain, which is why CA keys live in HSMs under strict controls.",
+   "source": "SY0-801 objective 1.3 (PKI)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0101",
+   "q": "A team needs to confirm that a downloaded ISO matches the publisher's published digest. What are they verifying?",
+   "choices": [
+    "Authorisation",
+    "Confidentiality",
+    "Integrity",
+    "Availability"
+   ],
+   "answer": 2,
+   "explanation": "Recomputing the hash and comparing it proves the file was not altered in transit. It does not prove the publisher is trustworthy by itself.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0102",
+   "q": "Which practice best protects secrets used by a CI pipeline?",
+   "choices": [
+    "Emailing them to the build engineer",
+    "Writing them in the pipeline log",
+    "Committing them encrypted in the repo",
+    "Storing them in a secrets manager and injecting at run time"
+   ],
+   "answer": 3,
+   "explanation": "A managed secret store issues short-lived, audited credentials at run time, so nothing sensitive lives in source control or logs.",
+   "source": "SY0-801 objective 1.3 (secrets management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0103",
+   "q": "What is the purpose of a key ceremony?",
+   "choices": [
+    "A documented, witnessed process for generating and activating keys",
+    "A backup rotation schedule",
+    "A type of penetration test",
+    "A celebration after an audit"
+   ],
+   "answer": 0,
+   "explanation": "A ceremony records who generated which key, when, and under what controls, so the organisation can prove the key material was never exposed.",
+   "source": "SY0-801 objective 1.3 (key management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0104",
+   "q": "Which control type is a security guard patrolling a car park?",
+   "choices": [
+    "Managerial",
+    "Physical",
+    "Technical",
+    "Directive"
+   ],
+   "answer": 1,
+   "explanation": "A guard is a person controlling a physical space, so the control is physical. A written patrol policy would be managerial.",
+   "source": "SY0-801 objective 1.1 (control categories)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0105",
+   "q": "Which statement about directive controls is correct?",
+   "choices": [
+    "They detect intrusions",
+    "They enforce rules technically",
+    "They tell people how they must behave",
+    "They repair damage after an incident"
+   ],
+   "answer": 2,
+   "explanation": "Directive controls, such as policies, signage and standards, set expected behaviour. Enforcement and detection come from other control types.",
+   "source": "SY0-801 objective 1.1 (control types)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0106",
+   "q": "Why does segregation of duties reduce fraud risk?",
+   "choices": [
+    "It removes the need for audits",
+    "It increases password length",
+    "It spreads cost",
+    "No single person can both commit and conceal an action"
+   ],
+   "answer": 3,
+   "explanation": "Splitting a transaction across people means one person cannot authorise, execute and record the same action, which is what conceals fraud.",
+   "source": "SY0-801 objective 1.1 (security principles)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0107",
+   "q": "An application must fail closed if the authentication service is unreachable. What does this mean?",
+   "choices": [
+    "Users are denied access",
+    "Users get read-only access",
+    "Users are sent to a backup server",
+    "Users are granted access"
+   ],
+   "answer": 0,
+   "explanation": "Fail closed denies access when a decision cannot be made, which is the safe default for authentication. Fail open would let everyone in during an outage.",
+   "source": "SY0-801 objective 1.1 (security principles)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0108",
+   "q": "What is the primary reason to document a rollback plan for a change?",
+   "choices": [
+    "To satisfy the vendor",
+    "To restore service quickly if the change causes harm",
+    "To reduce testing",
+    "To record the change cost"
+   ],
+   "answer": 1,
+   "explanation": "A tested rollback bounds the impact of a failed change: the team knows exactly how to return to the last known good state.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0109",
+   "q": "Which element is essential for an exception to an encryption standard to be defensible?",
+   "choices": [
+    "An announcement to staff",
+    "Verbal approval from a colleague",
+    "Documented risk acceptance with an owner and expiry",
+    "A larger key size"
+   ],
+   "answer": 2,
+   "explanation": "Exceptions must be written, owned, time-bound and reviewed, otherwise the standard effectively no longer exists.",
+   "source": "SY0-801 objective 1.2 (change management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0110",
+   "q": "Which of these best describes a hybrid key management model?",
+   "choices": [
+    "Keys shared with the vendor",
+    "Keys stored in the source repository",
+    "Keys stored only on paper",
+    "Some keys in a cloud KMS and some in an on-premises HSM"
+   ],
+   "answer": 3,
+   "explanation": "Hybrid models keep sensitive keys on-premises while using cloud services for less sensitive material, usually for regulatory reasons.",
+   "source": "SY0-801 objective 1.3 (key management)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0111",
+   "q": "What does a certificate signing request contain?",
+   "choices": [
+    "The subject's public key and identity details, signed with the matching private key",
+    "The subject's private key",
+    "The CA's root certificate",
+    "The full certificate chain"
+   ],
+   "answer": 0,
+   "explanation": "The CSR carries the public key and requested identity, and the signature proves the requester holds the private key. The private key itself never leaves the subject.",
+   "source": "SY0-801 objective 1.3 (PKI)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0112",
+   "q": "Why is a 4-digit PIN alone unsuitable for protecting a hardware token?",
+   "choices": [
+    "It is hard to remember",
+    "The small keyspace allows exhaustive guessing without a lockout",
+    "It cannot be encrypted",
+    "Tokens do not accept PINs"
+   ],
+   "answer": 1,
+   "explanation": "Ten thousand combinations is trivial to brute force, so tokens combine the PIN with a device lockout and a second factor.",
+   "source": "SY0-801 objective 1.3 (cryptography)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0113",
+   "q": "An organisation wants to limit what a compromised cloud role can do. Which design choice helps most?",
+   "choices": [
+    "Disable logging to reduce noise",
+    "Attach a broad admin policy and monitor",
+    "Grant only the specific actions the workload uses",
+    "Use the root account"
+   ],
+   "answer": 2,
+   "explanation": "Scoped permissions cap the damage a stolen credential can cause, which is least privilege applied to cloud identity.",
+   "source": "SY0-801 objective 1.1 (security principles)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0114",
+   "q": "Which statement about a compensating control is accurate?",
+   "choices": [
+    "It is always cheaper than the primary control",
+    "It applies only to physical security",
+    "It removes the need to fix the original weakness",
+    "It provides an alternative safeguard when the primary control cannot be applied"
+   ],
+   "answer": 3,
+   "explanation": "A compensating control substitutes for an unavailable safeguard, ideally until the real control can be implemented. It should be documented and reviewed.",
+   "source": "SY0-801 objective 1.1 (control types)",
    "sh": "ok",
    "dom": "d1"
   }
