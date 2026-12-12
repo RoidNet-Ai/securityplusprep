@@ -103,7 +103,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 8),
-        Icon(Icons.local_shipping, size: 56, color: theme.colorScheme.primary),
+        // A shield, not the truck icon left over from another app's template.
+        Icon(Icons.shield_outlined, size: 56, color: theme.colorScheme.primary),
         const SizedBox(height: 16),
         Text(context.tr('welcomeTitle'), style: theme.textTheme.headlineSmall),
         const SizedBox(height: 8),
