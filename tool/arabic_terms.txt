@@ -31,3 +31,7 @@ IKE IPsec NAT-T L2TP PPTP GRE OpenVPN kpasswd kadmin MongoDB MSSQL H.323 SCCP RT
 Active Directory TACACS+
 ESP AH BlueKeep STARTTLS IKEv2 v1 v2c 2.x 3.x
 x
+rsync IPP LPD AFP RFC MySQL MariaDB PostgreSQL pg_hba.conf
+pg macOS IMAP4 hba conf
+WireGuard ChaCha20 Curve25519 HSRP VRRP TNS WinRM SQL Browser Slammer remoting
+hba.conf L2TP/IPsec Microsoft
