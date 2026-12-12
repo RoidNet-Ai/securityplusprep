@@ -250,9 +250,19 @@ class _QuizPageState extends ConsumerState<QuizPage> {
               minHeight: 4,
             ),
             Expanded(
-              child: ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
+              // A short question should not leave a dead gap above the Check
+              // button: the block centres when it fits and scrolls when it does
+              // not.
+              child: LayoutBuilder(
+                builder: (context, viewport) => SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: ConstrainedBox(
+                    constraints:
+                        BoxConstraints(minHeight: viewport.maxHeight - 32),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
                   Text(
                     context.tr('questionOf', {
                       'current': '${_index + 1}',
@@ -334,8 +344,11 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                     _ExplanationCard(
                         correct: q.isCorrect(_currentSelection(q)),
                         question: q),
+                      ],
                   ],
-                ],
+                    ),
+                  ),
+                ),
               ),
             ),
             SafeArea(
