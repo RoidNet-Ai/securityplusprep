@@ -39,7 +39,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
-          target: google_apis
+          target: default   # AOSP image: no Pixel Launcher to throw "isn't responding" dialogs
           arch: x86_64
           profile: pixel_6
           disable-animations: true
