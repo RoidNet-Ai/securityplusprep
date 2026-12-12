@@ -5441,6 +5441,561 @@
    "source": "SY0-801 objective 4.6 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0203",
+   "q": "Which asset management step comes first when securing devices on a network?",
+   "choices": [
+    "Changing logo colors",
+    "Maintaining an accurate inventory",
+    "Buying new firewalls",
+    "Writing a retirement plan"
+   ],
+   "answer": 1,
+   "explanation": "You cannot protect what you do not know exists, so inventory of hardware, software, and data is the base of every other control.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0204",
+   "q": "Which tag type on equipment allows quick scanning to match devices to the inventory?",
+   "choices": [
+    "Sticker without ID",
+    "Handwritten note",
+    "Barcode or RFID asset tag",
+    "Paint color"
+   ],
+   "answer": 2,
+   "explanation": "Tags tied to inventory records make audits and loss detection faster and reduce errors in tracking.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0205",
+   "q": "Which process ensures retired hardware is wiped before disposal or resale?",
+   "choices": [
+    "Quick restart",
+    "Disk defragmentation",
+    "OS update",
+    "Secure decommissioning"
+   ],
+   "answer": 3,
+   "explanation": "Decommissioning includes sanitization, record updates, and certificate of destruction, so data does not leave with the device.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0206",
+   "q": "Which document proves that a drive was destroyed by a vendor?",
+   "choices": [
+    "Certificate of destruction",
+    "Purchase order",
+    "Service ticket",
+    "Warranty card"
+   ],
+   "answer": 0,
+   "explanation": "A certificate records the media, method, and date of destruction, which supports compliance and audit.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0207",
+   "q": "Which term refers to a device owned by the employee but used for work?",
+   "choices": [
+    "Kiosk",
+    "BYOD",
+    "COPE",
+    "CYOD"
+   ],
+   "answer": 1,
+   "explanation": "Bring your own device offers flexibility but needs controls such as MDM and clear policies on data ownership.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0208",
+   "q": "Which mobile deployment model gives employees a company owned device for personal use too?",
+   "choices": [
+    "Kiosk only",
+    "Unmanaged",
+    "COPE",
+    "BYOD"
+   ],
+   "answer": 2,
+   "explanation": "Corporate owned, personally enabled devices give the company control over configuration while allowing limited personal use.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0209",
+   "q": "Which feature on mobile devices allows the location of a lost phone to be tracked and a remote wipe issued?",
+   "choices": [
+    "Sideloading",
+    "Rooting",
+    "Tethering",
+    "Mobile device management"
+   ],
+   "answer": 3,
+   "explanation": "MDM provides inventory, policy enforcement, locate, lock, and wipe actions for enrolled devices.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0210",
+   "q": "Which practice lets users install apps from outside the official store, increasing risk?",
+   "choices": [
+    "Sideloading",
+    "App vetting",
+    "Code signing",
+    "Containerization"
+   ],
+   "answer": 0,
+   "explanation": "Sideloaded apps bypass store review, and so are a common source of malware unless blocked by policy.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0211",
+   "q": "Which wireless survey tool shows signal strength and coverage to find dead zones and rogue access points?",
+   "choices": [
+    "Vulnerability scanner",
+    "Site survey with heat map",
+    "Packet generator",
+    "Hash cracker"
+   ],
+   "answer": 1,
+   "explanation": "A site survey maps coverage and interference and helps position access points and detect unauthorized devices.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0212",
+   "q": "Which network device is added without approval and connects to the internal network?",
+   "choices": [
+    "Firewall",
+    "Repeater",
+    "Rogue access point",
+    "Managed switch"
+   ],
+   "answer": 2,
+   "explanation": "Rogue devices create backdoors around the perimeter. Wireless scans and switch port controls help find and block them.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0213",
+   "q": "Which security baseline measure ensures only authorized software is installed?",
+   "choices": [
+    "Disk partitioning",
+    "Screen resolution",
+    "Font settings",
+    "Application allow listing"
+   ],
+   "answer": 3,
+   "explanation": "Allow lists block unknown programs, which controls both malware and unlicensed or risky software.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0214",
+   "q": "Which tool collects and manages logs from servers, with retention, search, and alerting?",
+   "choices": [
+    "Centralized log management",
+    "Local file only",
+    "Email inbox",
+    "Browser cache"
+   ],
+   "answer": 0,
+   "explanation": "Central logs stop attackers from erasing local evidence and let analysts search across systems.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0215",
+   "q": "Which log protection stops attackers from changing log entries after a compromise?",
+   "choices": [
+    "Plain text on the same host",
+    "Write-once storage or forwarding to a remote collector",
+    "Local admin edit rights",
+    "Shorter retention"
+   ],
+   "answer": 1,
+   "explanation": "Logs held on a separate protected system are much harder for an attacker to alter or delete.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0216",
+   "q": "Which type of log shows web server requests, including client addresses and response codes?",
+   "choices": [
+    "Print log",
+    "Install log",
+    "Access log",
+    "Boot log"
+   ],
+   "answer": 2,
+   "explanation": "Web access logs help find scanning, injection attempts, and abnormal behavior, such as many requests with error codes.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0217",
+   "q": "Which log source would reveal DNS queries made by a compromised host to a command server?",
+   "choices": [
+    "Print server logs",
+    "Badge logs",
+    "HVAC logs",
+    "DNS logs"
+   ],
+   "answer": 3,
+   "explanation": "DNS logs show requested domain names, which can expose malware beaconing or data exfiltration over DNS.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0218",
+   "q": "Which indicator in firewall logs suggests port scanning from a single source?",
+   "choices": [
+    "Many connection attempts to varied ports",
+    "One allowed web request",
+    "Single DNS lookup",
+    "One VPN logon"
+   ],
+   "answer": 0,
+   "explanation": "Scans probe many ports or hosts in a short time, which creates a distinctive pattern of denied connections.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0219",
+   "q": "Which security activity reviews privileged account usage logs for unusual actions?",
+   "choices": [
+    "Asset tagging",
+    "Privileged activity monitoring",
+    "Backup rotation",
+    "Patch testing"
+   ],
+   "answer": 1,
+   "explanation": "Admin activity is high risk, so unusual times, commands, or targets are reviewed and investigated.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0220",
+   "q": "Which automation example reduces response time by isolating a host that triggers a high severity alert?",
+   "choices": [
+    "Monthly meeting",
+    "Printed checklist only",
+    "Automated containment playbook",
+    "Manual email chain"
+   ],
+   "answer": 2,
+   "explanation": "Automation executes containment within seconds when criteria are met, while analysts review and decide follow up steps.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0221",
+   "q": "Which scripting use helps with consistent deployment of settings to many servers?",
+   "choices": [
+    "Manual edits",
+    "Ad hoc fixes",
+    "Verbal instructions",
+    "Configuration automation"
+   ],
+   "answer": 3,
+   "explanation": "Automated configuration reduces human error and drift, and it records exactly what was applied.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0222",
+   "q": "Which concern arises when automation uses a powerful shared account?",
+   "choices": [
+    "Excess privilege and weak accountability",
+    "Faster logons",
+    "Better audits",
+    "Fewer logs"
+   ],
+   "answer": 0,
+   "explanation": "Automation accounts should have least privilege and separate identities, so a compromise or mistake does not affect everything.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0223",
+   "q": "Which term describes an approval step in an automated workflow where a person reviews before action?",
+   "choices": [
+    "Fire and forget",
+    "Human in the loop",
+    "Fully autonomous",
+    "Zero touch"
+   ],
+   "answer": 1,
+   "explanation": "Human review is kept for high impact actions so mistakes in automation do not cause outages or data loss.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0224",
+   "q": "Which key benefit does ticketing integration with security tools provide?",
+   "choices": [
+    "Lower electricity cost",
+    "Longer passwords",
+    "Tracked work and measurable response times",
+    "Fewer logs"
+   ],
+   "answer": 2,
+   "explanation": "Integrated tickets assign owners, track status, and create metrics for audit and improvement.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0225",
+   "q": "Which strategy limits the effect of vulnerable third party libraries discovered later?",
+   "choices": [
+    "Ignoring updates",
+    "Writing code without libraries",
+    "Disabling backups",
+    "Maintaining an SBOM and dependency scanning"
+   ],
+   "answer": 3,
+   "explanation": "Knowing the components lets teams find and patch affected systems quickly when a new flaw is announced.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0226",
+   "q": "Which vulnerability scan setting decreases the chance of crashing fragile systems?",
+   "choices": [
+    "Using safe checks and scheduled windows",
+    "Maximum aggression",
+    "Scanning at peak load",
+    "Disabling authentication"
+   ],
+   "answer": 0,
+   "explanation": "Scanners can disrupt old or industrial systems, so teams tune checks and schedule them to limit risk.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0227",
+   "q": "Which action follows a high severity finding on a production server?",
+   "choices": [
+    "Switch off logging",
+    "Prioritize remediation and track to closure",
+    "Delete the report",
+    "Wait for next year"
+   ],
+   "answer": 1,
+   "explanation": "Findings need owners, deadlines, and validation. Severity and exposure determine the target timeframe.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0228",
+   "q": "Which report format best helps technical teams fix findings?",
+   "choices": [
+    "Marketing brochure",
+    "Network cable list",
+    "Detailed findings with affected hosts and remediation steps",
+    "One line summary"
+   ],
+   "answer": 2,
+   "explanation": "Actionable reports include evidence and clear steps so engineers can reproduce and fix issues.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0229",
+   "q": "Which term describes an alert showing a real attack that was correctly identified?",
+   "choices": [
+    "False positive",
+    "False negative",
+    "True negative",
+    "True positive"
+   ],
+   "answer": 3,
+   "explanation": "A true positive means detection and reality agree that malicious activity occurred, and it warrants response.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0230",
+   "q": "Which metric measures how long an attacker is in the environment before being discovered?",
+   "choices": [
+    "Dwell time",
+    "Uptime",
+    "Latency",
+    "Throughput"
+   ],
+   "answer": 0,
+   "explanation": "Dwell time is a key detection metric. Shorter dwell time limits damage and cost of a breach.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0231",
+   "q": "Which email gateway feature removes or rewrites suspicious links to check them at click time?",
+   "choices": [
+    "Reverse DNS",
+    "URL rewriting and time of click analysis",
+    "SMTP relay",
+    "MX priority"
+   ],
+   "answer": 1,
+   "explanation": "Rewriting lets the gateway evaluate a link when the user clicks, which catches sites that turn malicious after delivery.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0232",
+   "q": "Which control prevents sending sensitive data in email by scanning outgoing messages?",
+   "choices": [
+    "Reverse proxy",
+    "Spanning tree",
+    "Email DLP",
+    "SPF only"
+   ],
+   "answer": 2,
+   "explanation": "Email DLP detects patterns such as account numbers and can block, encrypt, or require approval before sending.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0233",
+   "q": "Which encrypted email standard uses certificates to sign and encrypt messages?",
+   "choices": [
+    "SMTP",
+    "IMAP",
+    "POP3",
+    "S/MIME"
+   ],
+   "answer": 3,
+   "explanation": "S/MIME uses certificates for signing and encryption, which provides authenticity and confidentiality of message content.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0234",
+   "q": "Which protocol would help secure mail transfer between servers using TLS?",
+   "choices": [
+    "STARTTLS",
+    "Telnet",
+    "FTP",
+    "TFTP"
+   ],
+   "answer": 0,
+   "explanation": "STARTTLS upgrades a plain connection to encrypted if both sides support it, which protects mail in transit between servers.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0235",
+   "q": "Which action should security take after a user reports clicking a phishing link?",
+   "choices": [
+    "Delete the report",
+    "Reset credentials, review sessions, and check for compromise",
+    "Ignore if nothing happened",
+    "Wait a week"
+   ],
+   "answer": 1,
+   "explanation": "Treat it as possible compromise. Revoke sessions, reset passwords, check mailbox rules, and scan the endpoint for follow up activity.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0236",
+   "q": "Which mailbox change after a compromise should responders look for first?",
+   "choices": [
+    "Larger font",
+    "Different signature color",
+    "Hidden forwarding or inbox rules",
+    "New wallpaper"
+   ],
+   "answer": 2,
+   "explanation": "Attackers often create forwarding rules to keep access to mail after a password reset, so rules must be reviewed.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0237",
+   "q": "Which control stops use of an old protocol that cannot support MFA?",
+   "choices": [
+    "Allowing IMAP",
+    "Enabling basic auth",
+    "Removing logs",
+    "Blocking legacy authentication"
+   ],
+   "answer": 3,
+   "explanation": "Legacy protocols send credentials without modern checks, so blocking them closes a bypass path around multifactor.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0238",
+   "q": "Which procedure confirms a new employee receives only the access their role needs?",
+   "choices": [
+    "Role-based onboarding checklist",
+    "Copying a coworker's account",
+    "Giving admin by default",
+    "Open permissions"
+   ],
+   "answer": 0,
+   "explanation": "Standard role templates apply least privilege consistently and reduce errors made by copying another user's rights.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0239",
+   "q": "Which process verifies a former employee's accounts are disabled everywhere?",
+   "choices": [
+    "Spam test",
+    "Access review during offboarding",
+    "Backup restore",
+    "Password reuse check"
+   ],
+   "answer": 1,
+   "explanation": "Checking all systems, including SaaS and shared accounts, avoids orphaned accounts that could be abused.",
+   "source": "SY0-801 objective 4.1 (security operations and asset management)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }
