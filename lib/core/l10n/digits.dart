@@ -13,6 +13,8 @@ String toArabicDigits(String s) {
       buf.write(_arabic[i]);
     } else if (c == '.') {
       buf.write('\u066B'); // ٫ Arabic decimal separator
+    } else if (c == '%') {
+      buf.write('\u066A'); // ٪ Arabic percent sign
     } else {
       buf.write(c);
     }
