@@ -1,7 +1,5 @@
 // Every locale block must cover every key, with no silent EN fallback:
 // a missing key would render English inside a non-English UI unnoticed.
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:securityplusprep/core/l10n/strings.dart';
@@ -38,7 +36,9 @@ void main() {
       final v = e.value.replaceAll(RegExp(r'\{\w+\}'), '');
       if (latin.hasMatch(v)) bad.add('${e.key}: ${v.substring(0, v.length.clamp(0, 60))}');
     }
-    expect(bad, isEmpty, reason: 'Latin letters in Arabic stri
+    expect(bad, isEmpty, reason: 'Latin letters in Arabic strings: $bad');
+  });
+
   // Arabic orthography: hamza belongs on the alif in these words. The list is
   // the set of wrong spellings found in this app; a bare alif here is a
   // spelling error, not a style choice.
@@ -52,13 +52,14 @@ void main() {
       'اجابة', 'اداة', 'الاجهزة', 'الانظمة', 'الادوات', 'الاسباب',
     ];
     const letters = r'[\u0621-\u063A\u0641-\u064A]';
-    final patterns = [
-      for (final w in bad) RegExp('(?<!$letters)${RegExp.escape(w)}(?!$letters)'),
+    final patterns = <RegExp>[
+      for (final w in bad)
+        RegExp('(?<!' + letters + ')' + RegExp.escape(w) + '(?!' + letters + ')'),
     ];
     final sources = <String, String>{
-      'strings': {
-        for (final e in Strings.debugTable['ar']!.entries) e.key: e.value,
-      }.toString(),
+      'strings': [
+        for (final e in Strings.debugTable['ar']!.entries) '${e.key}: ${e.value}',
+      ].join('\n'),
       'ar.json': File('assets/questions/i18n/ar.json').readAsStringSync(),
     };
     for (final s in sources.entries) {
@@ -71,7 +72,5 @@ void main() {
       expect(hits, isEmpty,
           reason: '${s.key}: bare alif where hamza is needed: ${hits.take(12).toList()}');
     }
-  });
-ngs: $bad');
   });
 }
