@@ -7,6 +7,7 @@ import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
 import 'features/about/disclaimer_page.dart';
+import 'features/glossary/glossary_page.dart';
 import 'features/guide/guide_pages.dart';
 import 'features/exam/exam_page.dart';
 import 'features/home/home_page.dart';
@@ -69,6 +70,11 @@ final _router = GoRouter(
     GoRoute(
       path: '/guides',
       builder: (_, _) => const StudyGuidesPage(),
+    ),
+    GoRoute(
+      path: '/glossary',
+      builder: (_, state) =>
+          GlossaryPage(initialQuery: state.extra as String? ?? ''),
     ),
     GoRoute(
       path: '/disclaimer',

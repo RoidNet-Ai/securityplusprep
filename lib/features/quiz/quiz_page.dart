@@ -215,6 +215,11 @@ class _QuizPageState extends ConsumerState<QuizPage> {
           title: Text(config.title),
           actions: [
             IconButton(
+              tooltip: context.tr('glossaryTitle'),
+              icon: const Icon(Icons.abc),
+              onPressed: () => context.push('/glossary'),
+            ),
+            IconButton(
               icon: Icon(bookmarked ? Icons.bookmark : Icons.bookmark_border),
               onPressed: () =>
                   ref.read(progressProvider.notifier).toggleBookmark(q.id),

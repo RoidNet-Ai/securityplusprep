@@ -1,0 +1,617 @@
+[
+ {
+  "term": "SIEM",
+  "expansion": "Security information and event management",
+  "ar": "إدارة معلومات الأمن والأحداث"
+ },
+ {
+  "term": "SOAR",
+  "expansion": "Security orchestration, automation and response",
+  "ar": "التنسيق والأتمتة والاستجابة الأمنية"
+ },
+ {
+  "term": "EDR",
+  "expansion": "Endpoint detection and response",
+  "ar": "كشف الاستجابة على الأجهزة"
+ },
+ {
+  "term": "XDR",
+  "expansion": "Extended detection and response",
+  "ar": "الكشف والاستجابة الموسع"
+ },
+ {
+  "term": "IDS",
+  "expansion": "Intrusion detection system",
+  "ar": "نظام كشف التطفل"
+ },
+ {
+  "term": "IPS",
+  "expansion": "Intrusion prevention system",
+  "ar": "نظام منع التطفل"
+ },
+ {
+  "term": "WAF",
+  "expansion": "Web application firewall",
+  "ar": "جدار حماية تطبيقات الويب"
+ },
+ {
+  "term": "DLP",
+  "expansion": "Data loss prevention",
+  "ar": "منع فقدان البيانات"
+ },
+ {
+  "term": "CASB",
+  "expansion": "Cloud access security broker",
+  "ar": "وسيط أمان الوصول السحابي"
+ },
+ {
+  "term": "CSPM",
+  "expansion": "Cloud security posture management",
+  "ar": "إدارة وضع الأمان السحابي"
+ },
+ {
+  "term": "SASE",
+  "expansion": "Secure access service edge",
+  "ar": "حافة خدمة الوصول الآمن"
+ },
+ {
+  "term": "ZTNA",
+  "expansion": "Zero trust network access",
+  "ar": "الوصول الشبكي الصفري"
+ },
+ {
+  "term": "NGFW",
+  "expansion": "Next-generation firewall",
+  "ar": "جدار النار المتقدم"
+ },
+ {
+  "term": "SWG",
+  "expansion": "Secure web gateway",
+  "ar": "البوابة الآمنة للويب"
+ },
+ {
+  "term": "MFA",
+  "expansion": "Multifactor authentication",
+  "ar": "المصادقة متعددة العوامل"
+ },
+ {
+  "term": "SSO",
+  "expansion": "Single sign-on",
+  "ar": "الدخول الموحد"
+ },
+ {
+  "term": "RBAC",
+  "expansion": "Role-based access control",
+  "ar": "التحكم القائم على الأدوار"
+ },
+ {
+  "term": "ABAC",
+  "expansion": "Attribute-based access control",
+  "ar": "التحكم القائم على الخصائص"
+ },
+ {
+  "term": "PAM",
+  "expansion": "Privileged access management",
+  "ar": "إدارة الوصول المميز"
+ },
+ {
+  "term": "JIT",
+  "expansion": "Just-in-time access",
+  "ar": "الوصول في اللحظة"
+ },
+ {
+  "term": "TOTP",
+  "expansion": "Time-based one-time password",
+  "ar": "كلمة مرور مؤقتة قائمة على الوقت"
+ },
+ {
+  "term": "HOTP",
+  "expansion": "HMAC-based one-time password",
+  "ar": "كلمة مرور مؤقتة قائمة على رمز المصادقة"
+ },
+ {
+  "term": "FIDO2",
+  "expansion": "Fast identity online 2",
+  "ar": "معيار المصادقة بالمفاتيح"
+ },
+ {
+  "term": "SAML",
+  "expansion": "Security assertion markup language",
+  "ar": "لغة تأكيد الأمان"
+ },
+ {
+  "term": "OIDC",
+  "expansion": "OpenID Connect",
+  "ar": "طبقة الهوية فوق التفويض"
+ },
+ {
+  "term": "LDAP",
+  "expansion": "Lightweight directory access protocol",
+  "ar": "بروتوكول الدليل الخفيف"
+ },
+ {
+  "term": "PKI",
+  "expansion": "Public key infrastructure",
+  "ar": "البنية العامة للمفاتيح"
+ },
+ {
+  "term": "CA",
+  "expansion": "Certificate authority",
+  "ar": "سلطة الشهادات"
+ },
+ {
+  "term": "CRL",
+  "expansion": "Certificate revocation list",
+  "ar": "قائمة إلغاء الشهادات"
+ },
+ {
+  "term": "OCSP",
+  "expansion": "Online certificate status protocol",
+  "ar": "بروتوكول حالة الشهادة"
+ },
+ {
+  "term": "CSR",
+  "expansion": "Certificate signing request",
+  "ar": "طلب توقيع الشهادة"
+ },
+ {
+  "term": "SAN",
+  "expansion": "Subject alternative name",
+  "ar": "الاسم البديل في الشهادة"
+ },
+ {
+  "term": "AES",
+  "expansion": "Advanced Encryption Standard",
+  "ar": "معيار التشفير المتقدم"
+ },
+ {
+  "term": "RSA",
+  "expansion": "Rivest-Shamir-Adleman",
+  "ar": "خوارزمية تشفير غير متماثل"
+ },
+ {
+  "term": "ECC",
+  "expansion": "Elliptic curve cryptography",
+  "ar": "التشفير المنحني"
+ },
+ {
+  "term": "ECDSA",
+  "expansion": "Elliptic curve digital signature algorithm",
+  "ar": "التوقيع الرقمي المنحني"
+ },
+ {
+  "term": "HMAC",
+  "expansion": "Hash-based message authentication code",
+  "ar": "رمز مصادقة الرسالة"
+ },
+ {
+  "term": "PFS",
+  "expansion": "Perfect forward secrecy",
+  "ar": "السرية الأمامية التامة"
+ },
+ {
+  "term": "TPM",
+  "expansion": "Trusted Platform Module",
+  "ar": "وحدة المنصة الموثوقة"
+ },
+ {
+  "term": "HSM",
+  "expansion": "Hardware security module",
+  "ar": "وحدة أمان الأجهزة"
+ },
+ {
+  "term": "TEE",
+  "expansion": "Trusted execution environment",
+  "ar": "بيئة التنفيذ الموثوقة"
+ },
+ {
+  "term": "KMS",
+  "expansion": "Key management service",
+  "ar": "خدمة إدارة المفاتيح"
+ },
+ {
+  "term": "DMARC",
+  "expansion": "Domain-based message authentication, reporting and conformance",
+  "ar": "سياسة مصادقة البريد والتقارير"
+ },
+ {
+  "term": "DKIM",
+  "expansion": "DomainKeys identified mail",
+  "ar": "توقيع البريد بالنطاق"
+ },
+ {
+  "term": "SPF",
+  "expansion": "Sender policy framework",
+  "ar": "إطار سياسة المرسل"
+ },
+ {
+  "term": "BEC",
+  "expansion": "Business email compromise",
+  "ar": "انتحال البريد التجاري"
+ },
+ {
+  "term": "SSRF",
+  "expansion": "Server-side request forgery",
+  "ar": "تزوير الطلبات من الخادم"
+ },
+ {
+  "term": "XSS",
+  "expansion": "Cross-site scripting",
+  "ar": "البرمجة النصية عبر المواقع"
+ },
+ {
+  "term": "CSRF",
+  "expansion": "Cross-site request forgery",
+  "ar": "تزوير الطلبات عبر المواقع"
+ },
+ {
+  "term": "XXE",
+  "expansion": "XML external entity",
+  "ar": "كيان لغة التوصيف الخارجي"
+ },
+ {
+  "term": "SQLi",
+  "expansion": "SQL injection",
+  "ar": "حقن قواعد البيانات"
+ },
+ {
+  "term": "RCE",
+  "expansion": "Remote code execution",
+  "ar": "تنفيذ الشيفرة عن بعد"
+ },
+ {
+  "term": "LFI",
+  "expansion": "Local file inclusion",
+  "ar": "تضمين الملف المحلي"
+ },
+ {
+  "term": "DDoS",
+  "expansion": "Distributed denial of service",
+  "ar": "حرمان الخدمة الموزع"
+ },
+ {
+  "term": "C2",
+  "expansion": "Command and control",
+  "ar": "قناة التحكم"
+ },
+ {
+  "term": "IOC",
+  "expansion": "Indicator of compromise",
+  "ar": "مؤشر الاختراق"
+ },
+ {
+  "term": "TTP",
+  "expansion": "Tactics, techniques and procedures",
+  "ar": "التكتيكات والتقنيات والإجراءات"
+ },
+ {
+  "term": "OSINT",
+  "expansion": "Open source intelligence",
+  "ar": "الاستخبارات من المصادر المفتوحة"
+ },
+ {
+  "term": "ATT&CK",
+  "expansion": "Adversarial tactics, techniques and common knowledge",
+  "ar": "قاعدة معرفة تقنيات المهاجمين"
+ },
+ {
+  "term": "CVE",
+  "expansion": "Common Vulnerabilities and Exposures",
+  "ar": "معرف الثغرات الشائع"
+ },
+ {
+  "term": "CVSS",
+  "expansion": "Common Vulnerability Scoring System",
+  "ar": "نظام تسجيل خطورة الثغرات"
+ },
+ {
+  "term": "CWE",
+  "expansion": "Common Weakness Enumeration",
+  "ar": "تصنيف أنواع الضعف"
+ },
+ {
+  "term": "EPSS",
+  "expansion": "Exploit prediction scoring system",
+  "ar": "مؤشر التنبؤ بالاستغلال"
+ },
+ {
+  "term": "SBOM",
+  "expansion": "Software bill of materials",
+  "ar": "قائمة مكونات البرمجيات"
+ },
+ {
+  "term": "SAST",
+  "expansion": "Static application security testing",
+  "ar": "فحص التطبيقات الساكن"
+ },
+ {
+  "term": "DAST",
+  "expansion": "Dynamic application security testing",
+  "ar": "فحص التطبيقات الديناميكي"
+ },
+ {
+  "term": "SCA",
+  "expansion": "Software composition analysis",
+  "ar": "تحليل تركيب البرمجيات"
+ },
+ {
+  "term": "RTO",
+  "expansion": "Recovery time objective",
+  "ar": "هدف زمن الاستعادة"
+ },
+ {
+  "term": "RPO",
+  "expansion": "Recovery point objective",
+  "ar": "هدف نقطة الاستعادة"
+ },
+ {
+  "term": "MTTR",
+  "expansion": "Mean time to repair",
+  "ar": "متوسط زمن الإصلاح"
+ },
+ {
+  "term": "MTBF",
+  "expansion": "Mean time between failures",
+  "ar": "متوسط الزمن بين الأعطال"
+ },
+ {
+  "term": "MTTD",
+  "expansion": "Mean time to detect",
+  "ar": "متوسط زمن الكشف"
+ },
+ {
+  "term": "SLE",
+  "expansion": "Single loss expectancy",
+  "ar": "التوقع المنفرد للخسارة"
+ },
+ {
+  "term": "ALE",
+  "expansion": "Annualized loss expectancy",
+  "ar": "الخسارة السنوية المتوقعة"
+ },
+ {
+  "term": "ARO",
+  "expansion": "Annualized rate of occurrence",
+  "ar": "معدل الحدوث السنوي"
+ },
+ {
+  "term": "BIA",
+  "expansion": "Business impact analysis",
+  "ar": "تحليل أثر العمل"
+ },
+ {
+  "term": "BCP",
+  "expansion": "Business continuity plan",
+  "ar": "خطة استمرارية العمل"
+ },
+ {
+  "term": "DRP",
+  "expansion": "Disaster recovery plan",
+  "ar": "خطة التعافي من الكوارث"
+ },
+ {
+  "term": "RAID",
+  "expansion": "Redundant array of independent disks",
+  "ar": "مصفوفة الأقراص الزائدة"
+ },
+ {
+  "term": "UPS",
+  "expansion": "Uninterruptible power supply",
+  "ar": "مزود الطاقة غير المنقطع"
+ },
+ {
+  "term": "NAC",
+  "expansion": "Network access control",
+  "ar": "التحكم بالوصول الشبكي"
+ },
+ {
+  "term": "VLAN",
+  "expansion": "Virtual local area network",
+  "ar": "الشبكة المحلية الافتراضية"
+ },
+ {
+  "term": "VPN",
+  "expansion": "Virtual private network",
+  "ar": "الشبكة الافتراضية الخاصة"
+ },
+ {
+  "term": "SD-WAN",
+  "expansion": "Software-defined wide area network",
+  "ar": "الشبكة الواسعة المعرفة برمجياً"
+ },
+ {
+  "term": "DMZ",
+  "expansion": "Demilitarized zone",
+  "ar": "المنطقة المنزوعة"
+ },
+ {
+  "term": "NAT",
+  "expansion": "Network address translation",
+  "ar": "ترجمة عناوين الشبكة"
+ },
+ {
+  "term": "DHCP",
+  "expansion": "Dynamic Host Configuration Protocol",
+  "ar": "بروتوكول التهيئة الديناميكية"
+ },
+ {
+  "term": "DNS",
+  "expansion": "Domain Name System",
+  "ar": "نظام أسماء النطاقات"
+ },
+ {
+  "term": "DNSSEC",
+  "expansion": "DNS Security Extensions",
+  "ar": "تأمين أسماء النطاقات"
+ },
+ {
+  "term": "NTP",
+  "expansion": "Network Time Protocol",
+  "ar": "بروتوكول وقت الشبكة"
+ },
+ {
+  "term": "SNMP",
+  "expansion": "Simple Network Management Protocol",
+  "ar": "بروتوكول إدارة الشبكة البسيط"
+ },
+ {
+  "term": "SMB",
+  "expansion": "Server Message Block",
+  "ar": "بروتوكول مشاركة الملفات"
+ },
+ {
+  "term": "SSH",
+  "expansion": "Secure Shell",
+  "ar": "الوصول الآمن عن بعد"
+ },
+ {
+  "term": "RDP",
+  "expansion": "Remote Desktop Protocol",
+  "ar": "بروتوكول سطح المكتب البعيد"
+ },
+ {
+  "term": "TLS",
+  "expansion": "Transport Layer Security",
+  "ar": "أمان طبقة النقل"
+ },
+ {
+  "term": "IPsec",
+  "expansion": "Internet Protocol Security",
+  "ar": "أمن بروتوكول الإنترنت"
+ },
+ {
+  "term": "MDM",
+  "expansion": "Mobile device management",
+  "ar": "إدارة الأجهزة المحمولة"
+ },
+ {
+  "term": "BYOD",
+  "expansion": "Bring your own device",
+  "ar": "جهازك الخاص"
+ },
+ {
+  "term": "IoT",
+  "expansion": "Internet of Things",
+  "ar": "إنترنت الأشياء"
+ },
+ {
+  "term": "ICS",
+  "expansion": "Industrial control system",
+  "ar": "نظام التحكم الصناعي"
+ },
+ {
+  "term": "SCADA",
+  "expansion": "Supervisory control and data acquisition",
+  "ar": "التحكم الإشرافي وجمع البيانات"
+ },
+ {
+  "term": "PII",
+  "expansion": "Personally identifiable information",
+  "ar": "البيانات الشخصية المعرفة"
+ },
+ {
+  "term": "PHI",
+  "expansion": "Protected health information",
+  "ar": "البيانات الصحية المحمية"
+ },
+ {
+  "term": "GDPR",
+  "expansion": "General Data Protection Regulation",
+  "ar": "لائحة حماية البيانات الأوروبية"
+ },
+ {
+  "term": "HIPAA",
+  "expansion": "Health Insurance Portability and Accountability Act",
+  "ar": "قانون حماية البيانات الصحية"
+ },
+ {
+  "term": "PCI DSS",
+  "expansion": "Payment Card Industry Data Security Standard",
+  "ar": "معيار أمان بيانات البطاقات"
+ },
+ {
+  "term": "SOC",
+  "expansion": "Security operations center",
+  "ar": "مركز العمليات الأمنية"
+ },
+ {
+  "term": "CSP",
+  "expansion": "Cloud service provider",
+  "ar": "مزود الخدمة السحابية"
+ },
+ {
+  "term": "IaaS",
+  "expansion": "Infrastructure as a service",
+  "ar": "البنية التحتية كخدمة"
+ },
+ {
+  "term": "PaaS",
+  "expansion": "Platform as a service",
+  "ar": "المنصة كخدمة"
+ },
+ {
+  "term": "SaaS",
+  "expansion": "Software as a service",
+  "ar": "البرمجية كخدمة"
+ },
+ {
+  "term": "IaC",
+  "expansion": "Infrastructure as code",
+  "ar": "البنية كشيفرة"
+ },
+ {
+  "term": "CI/CD",
+  "expansion": "Continuous integration and continuous delivery",
+  "ar": "التكامل والتسليم المستمر"
+ },
+ {
+  "term": "SDLC",
+  "expansion": "Software development life cycle",
+  "ar": "دورة حياة تطوير البرمجيات"
+ },
+ {
+  "term": "AUP",
+  "expansion": "Acceptable use policy",
+  "ar": "سياسة الاستخدام المقبول"
+ },
+ {
+  "term": "SLA",
+  "expansion": "Service level agreement",
+  "ar": "اتفاق مستوى الخدمة"
+ },
+ {
+  "term": "MOU",
+  "expansion": "Memorandum of understanding",
+  "ar": "مذكرة تفاهم"
+ },
+ {
+  "term": "NDA",
+  "expansion": "Non-disclosure agreement",
+  "ar": "اتفاق عدم إفصاح"
+ },
+ {
+  "term": "IR",
+  "expansion": "Incident response",
+  "ar": "الاستجابة للحوادث"
+ },
+ {
+  "term": "DFIR",
+  "expansion": "Digital forensics and incident response",
+  "ar": "التحقيق الجنائي الرقمي والاستجابة"
+ },
+ {
+  "term": "UEBA",
+  "expansion": "User and entity behavior analytics",
+  "ar": "تحليل سلوك المستخدم والكيان"
+ },
+ {
+  "term": "HIDS",
+  "expansion": "Host intrusion detection system",
+  "ar": "كشف التطفل على المضيف"
+ },
+ {
+  "term": "NIDS",
+  "expansion": "Network intrusion detection system",
+  "ar": "كشف التطفل على الشبكة"
+ }
+]

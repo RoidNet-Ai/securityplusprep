@@ -37,6 +37,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/questions/
+    - assets/glossary.json
     - assets/questions/i18n/
     - assets/fonts/Almarai-OFL.txt
   fonts:
