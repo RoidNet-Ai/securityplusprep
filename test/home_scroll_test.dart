@@ -38,7 +38,15 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [prefsProvider.overrideWithValue(prefs)],
-        child: const CdlPrepApp(),
+        // Pump the page itself rather than the whole app: the app shell decides
+      // which route to show from stored state, and a test that guesses wrong
+      // measures a screen it did not mean to.
+      child: MaterialApp(
+        locale: const Locale('en'),
+        supportedLocales: const [Locale('en')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: const HomePage(),
+      ),
       ),
     );
     // The bank loads from an asset, so give the first frame time to arrive
