@@ -61,6 +61,12 @@ android {
             manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
         }
         release {
+            // The manifest placeholder defaults to Google's test publisher ID.
+            // A release built without the real one ships an app that serves test
+            // ads and reports no revenue, and nothing fails loudly. Gate it below.
+            System.getenv("ADMOB_APP_ID_ANDROID")?.takeIf { it.isNotEmpty() }?.let {
+                manifestPlaceholders["admobAppId"] = it
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -76,6 +82,23 @@ android {
         }
     }
 }
+
+// A release APK or bundle must carry the real AdMob app ID. Google's test
+// publisher ID (…3940256099942544) serves test ads and reports no revenue, so a
+// build that would ship it fails here instead of shipping quietly.
+val requireAdmobAppIdForRelease by tasks.registering {
+    doLast {
+        val id = System.getenv("ADMOB_APP_ID_ANDROID")?.trim().orEmpty()
+        if (id.isEmpty() || id.contains("3940256099942544") || !id.startsWith("ca-app-pub-")) {
+            throw GradleException(
+                "ADMOB_APP_ID_ANDROID is missing or is Google's test publisher ID. " +
+                    "A release build needs the real AdMob app ID from the AdMob console.")
+        }
+    }
+}
+
+tasks.matching { it.name == "assembleRelease" || it.name == "bundleRelease" }
+    .configureEach { dependsOn(requireAdmobAppIdForRelease) }
 
 kotlin {
     compilerOptions {

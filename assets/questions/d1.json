@@ -6290,6 +6290,312 @@
    "explanation": "Managerial controls are the decisions and processes, technical ones are enforced by a system, operational ones are performed by people, and physical ones act on the space.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "dom": "d1"
+  },
+  {
+   "id": "sq-130",
+   "type": "sequence",
+   "q": "A new web server needs a certificate from the internal CA. Put the issuance steps in order.",
+   "choices": [
+    "Generate the key pair",
+    "Create the certificate signing request",
+    "The CA validates the request",
+    "The CA issues the certificate",
+    "The certificate is deployed on the server"
+   ],
+   "explanation": "The private key is generated on the server and never leaves it, the CSR carries the public key and identity, the CA validates before signing, and the issued certificate is only useful once deployed.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "sq-131",
+   "type": "sequence",
+   "q": "Put a zero trust deployment in the order the model is usually adopted.",
+   "choices": [
+    "Identify the protect surface",
+    "Map the transaction flows",
+    "Build the architecture around the surface",
+    "Write the policy for each flow",
+    "Monitor and maintain the policy"
+   ],
+   "explanation": "Zero trust starts from what must be protected rather than from the network, then follows the flows that touch it, and the policy only means something once it is enforced and watched.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "sq-132",
+   "type": "sequence",
+   "q": "Put the AAA steps in the order they happen.",
+   "choices": [
+    "Identification",
+    "Authentication",
+    "Authorization",
+    "Accounting"
+   ],
+   "explanation": "A subject claims an identity, proves it, is then granted rights, and the use of those rights is recorded. Authorisation before authentication would grant rights to an unproven claim.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "sq-133",
+   "type": "sequence",
+   "q": "Put the boot chain in the order it is verified.",
+   "choices": [
+    "Hardware root of trust",
+    "Bootloader verification",
+    "Operating system kernel verification",
+    "Driver and service verification",
+    "Application launch"
+   ],
+   "explanation": "Each stage verifies the next before handing over, which is what makes tampering below the operating system detectable rather than invisible.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "sq-134",
+   "type": "sequence",
+   "q": "A server holding regulated data is retired. Put the steps in order.",
+   "choices": [
+    "Identify the data on the system",
+    "Back up what must be kept",
+    "Sanitise the storage",
+    "Verify the sanitisation",
+    "Release the hardware"
+   ],
+   "explanation": "You cannot sanitise what you have not inventoried, the backup comes before destruction, and the verification step is what turns a claim of erasure into evidence.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-150",
+   "type": "match",
+   "q": "Match each security concept to what it protects.",
+   "pairs": [
+    [
+     "Confidentiality",
+     "Data is readable only by those allowed to read it"
+    ],
+    [
+     "Integrity",
+     "Data is unchanged and the change would be detected"
+    ],
+    [
+     "Availability",
+     "Data and services are there when needed"
+    ],
+    [
+     "Non-repudiation",
+     "The actor cannot later deny the action"
+    ],
+    [
+     "Authentication",
+     "The claimed identity is proven"
+    ]
+   ],
+   "explanation": "The concepts pull against each other: a control that adds confidentiality can cost availability, which is why risk decisions weigh them together rather than one at a time.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-151",
+   "type": "match",
+   "q": "Match each control category to an example.",
+   "pairs": [
+    [
+     "Preventive",
+     "A firewall rule that blocks the port"
+    ],
+    [
+     "Detective",
+     "Log monitoring that raises an alert"
+    ],
+    [
+     "Corrective",
+     "Restoring a host from a clean backup"
+    ],
+    [
+     "Deterrent",
+     "A warning banner before login"
+    ],
+    [
+     "Compensating",
+     "A second control where the first cannot be applied"
+    ]
+   ],
+   "explanation": "A preventive control that fails silently is worse than a detective one that works, which is why mature designs pair them.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-152",
+   "type": "match",
+   "q": "Match each control type to an example.",
+   "pairs": [
+    [
+     "Technical",
+     "Disk encryption"
+    ],
+    [
+     "Administrative",
+     "A written acceptable use policy"
+    ],
+    [
+     "Physical",
+     "A locked server room door"
+    ],
+    [
+     "Operational",
+     "A daily backup job someone runs and checks"
+    ]
+   ],
+   "explanation": "Most incidents need all four: a policy with no lock, or a lock with nobody checking the backup, is a control that exists on paper.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-153",
+   "type": "match",
+   "q": "Match each authentication factor to an example.",
+   "pairs": [
+    [
+     "Something you know",
+     "A passphrase"
+    ],
+    [
+     "Something you have",
+     "A hardware token"
+    ],
+    [
+     "Something you are",
+     "A fingerprint"
+    ],
+    [
+     "Somewhere you are",
+     "A source network location"
+    ],
+    [
+     "Something you do",
+     "A typing rhythm"
+    ]
+   ],
+   "explanation": "Multi-factor means two different categories. Two passwords are two of the same factor and fall to one phish.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-154",
+   "type": "match",
+   "q": "Match each PKI component to its role.",
+   "pairs": [
+    [
+     "Certificate authority",
+     "Signs certificates and vouches for the binding"
+    ],
+    [
+     "Registration authority",
+     "Verifies the identity before the CA signs"
+    ],
+    [
+     "Certificate repository",
+     "Publishes issued certificates for lookup"
+    ],
+    [
+     "CRL and OCSP responder",
+     "Say whether a certificate is revoked"
+    ],
+    [
+     "Certificate template",
+     "Defines what a certificate may be used for"
+    ]
+   ],
+   "explanation": "Revocation is the part people forget: without a working CRL or OCSP path, a stolen key stays trusted until the certificate expires on its own.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-155",
+   "type": "match",
+   "q": "Match each cloud deployment model to its description.",
+   "pairs": [
+    [
+     "Public",
+     "Shared provider infrastructure open to any customer"
+    ],
+    [
+     "Private",
+     "Used by one organisation only"
+    ],
+    [
+     "Hybrid",
+     "Some workloads in the cloud, some kept on premises"
+    ],
+    [
+     "Community",
+     "Shared by organisations with a common requirement"
+    ]
+   ],
+   "explanation": "The deployment model decides who shares the underlying risk, which is why the same control can be acceptable in one model and not in another.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-156",
+   "type": "match",
+   "q": "Match each virtualisation term to its meaning.",
+   "pairs": [
+    [
+     "Type 1 hypervisor",
+     "Runs directly on the hardware"
+    ],
+    [
+     "Type 2 hypervisor",
+     "Runs as an application on a host operating system"
+    ],
+    [
+     "Container",
+     "Shares the host kernel and isolates the process"
+    ],
+    [
+     "VM sprawl",
+     "Unmanaged virtual machines nobody tracks"
+    ],
+    [
+     "Snapshot",
+     "A point-in-time state that can be reverted to"
+    ]
+   ],
+   "explanation": "Containers share the kernel, so a kernel escape crosses the boundary that a hypervisor would have held, and sprawl is the reason inventory matters more than the platform.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-157",
+   "type": "match",
+   "q": "Match each data role to its responsibility.",
+   "pairs": [
+    [
+     "Data owner",
+     "Decides the classification and who may use the data"
+    ],
+    [
+     "Data controller",
+     "Determines why and how the data is processed"
+    ],
+    [
+     "Data processor",
+     "Processes the data on the controller's instruction"
+    ],
+    [
+     "Data custodian",
+     "Keeps the data and its controls running"
+    ],
+    [
+     "Data steward",
+     "Applies the classification rules day to day"
+    ]
+   ],
+   "explanation": "The roles answer different questions: who decides, who is accountable under the regulation, who operates the controls, and who keeps the labels correct.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
   }
  ]
 }
