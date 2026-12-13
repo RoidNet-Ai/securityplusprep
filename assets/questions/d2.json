@@ -7792,6 +7792,36 @@
    "source": "CompTIA SY0-801 objectives 2.4 (network attacks: DHCP starvation and rogue servers)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0407",
+   "q": "An analyst has a malware sample and needs to identify the family by matching strings and byte patterns against written rules. Which rule language is used for that?",
+   "choices": [
+    "YARA",
+    "Sigma",
+    "SPL",
+    "KQL"
+   ],
+   "answer": 0,
+   "explanation": "YARA rules describe patterns in files, such as strings and byte sequences, and are used to classify and detect malware samples. Sigma describes log-based detection, and SPL and KQL are query languages for log platforms.",
+   "source": "CompTIA SY0-801 objectives 2.4 (indicators of malicious activity; malware identification with YARA)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0408",
+   "q": "A detector flags one in a thousand events, and only one in a hundred flagged events is a real problem. What does that mean for the analyst?",
+   "choices": [
+    "Most alerts are false positives, so the detector needs tuning or enrichment before it is trusted",
+    "The detector has a high true positive rate, so every alert is worth escalating",
+    "The base rate does not matter once the alert fires",
+    "The detector should be disabled"
+   ],
+   "answer": 0,
+   "explanation": "When the condition being detected is rare, even a fairly accurate detector produces mostly false positives, because the many healthy events dominate. That is why alert volume is judged against the base rate and why tuning and enrichment come before escalation.",
+   "source": "CompTIA SY0-801 objectives 2.4 and 4.4 (alert tuning, false positive and false negative rates)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }

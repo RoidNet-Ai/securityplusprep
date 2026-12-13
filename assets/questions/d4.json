@@ -8421,6 +8421,51 @@
    "source": "CompTIA SY0-801 objectives 4.5 (credential access techniques: DCSync)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0364",
+   "q": "A detection team wants rules that describe suspicious behaviour in log data and can be converted for several SIEM platforms. Which rule format is written for that?",
+   "choices": [
+    "Sigma",
+    "YARA",
+    "STIX",
+    "OpenIOC"
+   ],
+   "answer": 0,
+   "explanation": "Sigma rules describe log-based detections in a vendor-neutral form that can be converted to the query language of several SIEMs. YARA matches file content, and STIX describes threat intelligence rather than detection logic.",
+   "source": "CompTIA SY0-801 objectives 4.3 (detection engineering; Sigma rule format)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0365",
+   "q": "A critical vulnerability must be patched within 15 days while a low one may wait a quarter. What is the 15 days an example of?",
+   "choices": [
+    "A remediation window set by the risk rating",
+    "A recovery time objective",
+    "A mean time to failure",
+    "A service level agreement with the vendor"
+   ],
+   "answer": 0,
+   "explanation": "A remediation window is the time allowed to fix a finding, graded by severity and exposure. An RTO is about restoring a service after an outage, and an SLA is a contractual commitment to a customer.",
+   "source": "CompTIA SY0-801 objectives 4.3 (vulnerability remediation and timelines)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0366",
+   "q": "A security programme reports the percentage of endpoints with current agents and the number of critical findings older than 30 days. What are these?",
+   "choices": [
+    "Key risk indicators, because they measure exposure that is trending",
+    "Key performance indicators of team throughput",
+    "Service level objectives for the tooling",
+    "Audit findings"
+   ],
+   "answer": 0,
+   "explanation": "Indicators that measure how much risk is accumulating, such as ageing critical findings or coverage gaps, are key risk indicators. Performance indicators measure how much work the team completes.",
+   "source": "CompTIA SY0-801 objectives 5.1 (risk reporting: KRIs and KPIs)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

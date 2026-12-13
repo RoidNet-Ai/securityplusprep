@@ -5019,6 +5019,36 @@
    "source": "CompTIA SY0-801 objectives 5.4 (contracts and agreements: MOA, SLA, BPA, NDA)",
    "sh": "ok",
    "dom": "d5"
+  },
+  {
+   "id": "d5q-0284",
+   "q": "Before signing with a new payroll provider, a company must establish how that provider protects its data. Which artefact is the usual first step?",
+   "choices": [
+    "A vendor security assessment questionnaire, with the provider's audit report requested",
+    "A penetration test of the provider's network",
+    "A copy of the provider's marketing security page",
+    "A background check on the provider's staff"
+   ],
+   "answer": 0,
+   "explanation": "Due diligence starts with a structured questionnaire covering controls, data handling and incident process, supported by the provider's independent audit report. Testing their network is not yours to do without an agreement that allows it.",
+   "source": "CompTIA SY0-801 objectives 5.3 (third-party risk and vendor due diligence)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0285",
+   "q": "An EU controller wants to send personal data to a processor in a country without an adequacy decision. What does the GDPR require?",
+   "choices": [
+    "Appropriate safeguards such as standard contractual clauses, after a transfer impact assessment",
+    "Nothing beyond a signed non-disclosure agreement",
+    "That the data be encrypted in transit only",
+    "That the processor be inside the EU"
+   ],
+   "answer": 0,
+   "explanation": "A transfer outside the EU needs a lawful transfer mechanism, in practice standard contractual clauses or binding corporate rules, and a transfer impact assessment of the destination's law, which is the gap the Schrems II ruling exposed.",
+   "source": "CompTIA SY0-801 objectives 5.1 (data protection and cross-border transfer); GDPR Chapter V, Schrems II (C-311/18)",
+   "sh": "ok",
+   "dom": "d5"
   }
  ]
 }

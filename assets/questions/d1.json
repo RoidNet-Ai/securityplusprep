@@ -6310,6 +6310,36 @@
    "source": "CompTIA SY0-801 objectives 1.2 (identity and access management: token handling); OWASP JSON Web Token guidance",
    "sh": "ok",
    "dom": "d1"
+  },
+  {
+   "id": "d1q-0351",
+   "q": "A signed contract must later be provable as sent by one party and unaltered. Which property provides that?",
+   "choices": [
+    "Non-repudiation",
+    "Confidentiality",
+    "Availability",
+    "Least privilege"
+   ],
+   "answer": 0,
+   "explanation": "Non-repudiation is the property that a party cannot later deny an action: a digital signature over the document, with a trusted timestamp, ties the content to the signer's key.",
+   "source": "CompTIA SY0-801 objectives 1.2 (the CIA triad and its extensions); NIST SP 800-57 Part 1",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0352",
+   "q": "If a door controller loses power, the door locks. Which design principle does that follow?",
+   "choices": [
+    "Fail secure",
+    "Fail open",
+    "Fail safe for availability",
+    "Failover to a hot site"
+   ],
+   "answer": 0,
+   "explanation": "A fail-secure design defaults to denying access when the control fails, protecting the asset. Fail open defaults to allowing access, which is chosen only where life safety requires an exit.",
+   "source": "CompTIA SY0-801 objectives 1.2 (resilience and security control failure modes)",
+   "sh": "ok",
+   "dom": "d1"
   }
  ]
 }

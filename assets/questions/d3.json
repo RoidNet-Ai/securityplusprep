@@ -6895,6 +6895,21 @@
    "source": "CompTIA SY0-801 objectives 3.2 (secure network designs: service mesh and mTLS)",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0264",
+   "q": "Logs from every host must arrive at one place, and an attacker who reaches a host must not be able to alter what is already stored. What does the design need?",
+   "choices": [
+    "Centralised logging with write-once storage and integrity checks",
+    "Local logs on each host with a longer retention",
+    "A syslog server inside the same subnet as the hosts",
+    "Log rotation on each host"
+   ],
+   "answer": 0,
+   "explanation": "Centralising moves the record off the host, and write-once storage with integrity checking keeps it from being rewritten after the fact. Local retention and rotation leave the evidence where the attacker already is.",
+   "source": "CompTIA SY0-801 objectives 3.3 (log architecture, integrity and retention); NIST SP 800-92",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }
