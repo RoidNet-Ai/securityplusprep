@@ -9,6 +9,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:securityplusprep/core/billing/billing.dart';
 import 'package:securityplusprep/core/config/app_config.dart';
 import 'package:securityplusprep/core/l10n/strings.dart';
 
@@ -39,5 +40,32 @@ void main() {
     expect(src.contains('AppConfig.freeMocksPerDay'), isTrue,
         reason: 'the quiz page no longer reads AppConfig.freeMocksPerDay, so the '
             'paywall sentence and the enforced limit can drift apart');
+  });
+
+  test('the read-aloud bullet names a capability the gate enforces', () {
+    // The fourth bullet claims read aloud. That is only a fair claim if a free
+    // user is actually stopped there, so this holds the three sentences to the
+    // gate in lib/core/tts/read_aloud.dart and to the rule that decides it.
+    final gating = BillingState(configured: true);
+    expect(gating.gating, isTrue,
+        reason: 'a configured store with no entitlement has to gate');
+    expect(gating.copyWith(pro: true).gating, isFalse,
+        reason: 'a pro user must not meet the paywall');
+    expect(const BillingState().gating, isFalse,
+        reason: 'a build with no store key gates nothing, so the bullet would be '
+            'selling a wall that is not there');
+
+    final readAloud = File('lib/core/tts/read_aloud.dart').readAsStringSync();
+    expect(readAloud.contains('billing.gating'), isTrue,
+        reason: 'read aloud no longer consults the gate, so the bullet claims a '
+            'benefit nothing enforces');
+
+    for (final locale in ['en', 'es', 'ar']) {
+      final text = Strings(locale).t('paywallB4');
+      expect(text.trim(), isNotEmpty, reason: '$locale paywallB4 is empty');
+    }
+    expect(Strings('en').t('paywallB4').toLowerCase(), contains('read aloud'));
+    expect(Strings('es').t('paywallB4').toLowerCase(), contains('voz alta'));
+    expect(Strings('ar').t('paywallB4'), contains('صوتية'));
   });
 }
