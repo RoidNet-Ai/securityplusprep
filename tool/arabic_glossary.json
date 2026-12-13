@@ -44,10 +44,10 @@
   },
   {
    "en": "adoption",
-   "canonical": "اعتماد",
+   "canonical": "اعتماد تطبيقات",
    "variants": [],
    "strict": false,
-   "why": "113 items use اعتماد. تبني in the bank is the verb 'build', not adoption, so it is not a variant."
+   "why": "Phrase only. Bare اعتماد is a homograph here: بيانات اعتماد is credentials, الاعتماديات is dependencies, اعتمادها is certification, الاعتماد والتوثيق is approval. A stem match on اعتماد counted 113 items with nothing to do with adoption; reading them caught it."
   },
   {
    "en": "vulnerability",
@@ -73,13 +73,11 @@
    "why": "No occurrence of هاش today; kept so it cannot creep in."
   },
   {
-   "en": "encryption",
-   "canonical": "تشفير",
-   "variants": [
-    "تعمية"
-   ],
+   "en": "obscurity",
+   "canonical": "تعمية",
+   "variants": [],
    "strict": false,
-   "why": "Doubtful: تعمية in the bank means obscurity, which is the right word there. A human must decide before this becomes strict."
+   "why": "Read both items: the English word is obscurity in each, so تعمية is right. This entry was labelled encryption, which was the glossary being wrong."
   },
   {
    "en": "firewall",
@@ -87,8 +85,8 @@
    "variants": [
     "الجدار الناري"
    ],
-   "strict": false,
-   "why": "Doubtful: both renderings are current in Arabic security writing, and the bank mixes them 5 to 1. The owner should pick."
+   "strict": true,
+   "why": "Decided by the owner: جدار الحماية is the standard Arabic IT rendering."
   },
   {
    "en": "phishing",
@@ -98,6 +96,20 @@
    ],
    "strict": false,
    "why": "Article and spelling variants of one word; reported only."
+  },
+  {
+   "en": "encryption",
+   "canonical": "تشفير",
+   "variants": [],
+   "strict": false,
+   "why": "Canonical تشفير. The 11 ترميز items were read one by one and are tokenization or output encoding, not encryption; the 2 تعمية items are the obscurity pair above. Both belong to other concepts, so neither is a variant here."
+  },
+  {
+   "en": "credentials",
+   "canonical": "بيانات اعتماد",
+   "variants": [],
+   "strict": false,
+   "why": "The homograph that made the adoption row meaningless. Documented so a later edit does not collapse it into اعتماد alone."
   }
  ]
 }
