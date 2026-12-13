@@ -98,4 +98,18 @@ void main() {
             'localizeDigits (or be marked no-digit-ok with a reason): '
             '${offenders.take(5).join(' | ')}');
   });
+
+  test('a price keeps the store code and localises the amount', () {
+    // Ruling of 2026-12-13: the amount is ours to present, the currency code is
+    // the store's and stays exactly as it returned it. Both cases are pinned
+    // because a currency amount and a protocol name have the same shape, and only
+    // the code list separates them: USD 1.15 converts, TLS 1.2 must not.
+    expect(localizeDigits('USD 1.15', 'ar'), 'USD ١٫١٥');
+    expect(localizeDigits('59.99', 'ar'), '٥٩٫٩٩');
+    expect(localizeDigits('TRY 149.00', 'ar'), 'TRY ١٤٩٫٠٠');
+    expect(localizeDigits('TLS 1.2', 'ar'), 'TLS 1.2');
+    expect(localizeDigits('SHA-256', 'ar'), 'SHA-256');
+    expect(localizeDigits('USD 1.15', 'en'), 'USD 1.15');
+    expect(localizeDigits('USD 1.15', 'es'), 'USD 1.15');
+  });
 }

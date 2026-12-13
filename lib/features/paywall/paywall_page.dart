@@ -71,12 +71,24 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     if (mounted) context.pop();
   }
 
-  String _perWeek(BuildContext context, StorePlan p) => context.tr('perWeek', {
-        'price': '${p.currency} ${(p.price / 52).toStringAsFixed(2)}'
-      });
+  /// The per-week and per-month notes are amounts like the card prices, so they
+  /// follow the reader's digits while the currency code stays as the store
+  /// returned it (the rule lives in digits.dart, with a test over both cases).
+  String _perWeek(BuildContext context, StorePlan p) {
+    final lang = Localizations.localeOf(context).languageCode;
+    return context.tr('perWeek', {
+      'price': localizeDigits(
+          '${p.currency} ${(p.price / 52).toStringAsFixed(2)}', lang),
+    });
+  }
 
-  String _perMonth(BuildContext context, StorePlan p) => context.tr('perMonth',
-      {'price': '${p.currency} ${(p.price / 12).toStringAsFixed(2)}'});
+  String _perMonth(BuildContext context, StorePlan p) {
+    final lang = Localizations.localeOf(context).languageCode;
+    return context.tr('perMonth', {
+      'price': localizeDigits(
+          '${p.currency} ${(p.price / 12).toStringAsFixed(2)}', lang),
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

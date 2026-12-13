@@ -55,7 +55,44 @@ bool _betweenDigits(List<String> chars, int i) {
 
 bool _isDigit(String c) => _latin.contains(c) || _arabic.contains(c);
 
+/// ISO 4217 codes, which is the only way to tell "USD 1.15" from "TLS 1.2": the
+/// shape is identical, and the difference is whether the three letters name a
+/// currency or a protocol. A closed list is the honest test, because a currency
+/// code is a closed set and a protocol name is not.
+const _currencyCodes = <String>{
+  'AED', 'ARS', 'AUD', 'BHD', 'BRL', 'CAD', 'CHF', 'CLP', 'CNY', 'COP', 'CZK',
+  'DKK', 'DZD', 'EGP', 'EUR', 'GBP', 'HKD', 'HUF', 'IDR', 'ILS', 'INR', 'IQD',
+  'ISK', 'JOD', 'JPY', 'KES', 'KRW', 'KWD', 'LYD', 'MAD', 'MXN', 'MYR', 'NGN',
+  'NOK', 'NZD', 'OMR', 'PEN', 'PHP', 'PKR', 'PLN', 'QAR', 'RON', 'RUB', 'SAR',
+  'SEK', 'SGD', 'THB', 'TND', 'TRY', 'UAH', 'USD', 'VND', 'ZAR',
+};
+
+/// A currency code followed by an amount, as a store formats a price: "USD 1.15".
+/// The code is the store's and stays exactly as returned; the amount is ours to
+/// present and follows the reader's digits. Rewriting a price into words, or a
+/// code into Arabic, is how a paywall ends up disagreeing with the charge.
+final _currencyAmount = RegExp(r'\b([A-Z]{3})([ \t]+)(\d+(?:\.\d+)?)\b');
+
+/// True when the match is a currency code and an amount rather than a name.
+bool _isCurrencyAmount(RegExpMatch m) => _currencyCodes.contains(m.group(1));
+
 String toArabicDigits(String s) {
+  final buf = StringBuffer();
+  var last = 0;
+  for (final m in _currencyAmount.allMatches(s)) {
+    if (!_isCurrencyAmount(m)) continue;
+    buf.write(_convertRuns(s.substring(last, m.start)));
+    buf.write(m.group(1)!);
+    buf.write(m.group(2)!);
+    buf.write(_convertProse(m.group(3)!));
+    last = m.end;
+  }
+  buf.write(_convertRuns(s.substring(last)));
+  return buf.toString();
+}
+
+/// The body of the conversion, before the currency-code rule has had its say.
+String _convertRuns(String s) {
   final buf = StringBuffer();
   var last = 0;
   for (final match in _latinRun.allMatches(s)) {
