@@ -759,8 +759,134 @@ sp-068
 sp-087
 sp-168
 sp-186
-
-total distinct items read: 696
-bank size: 2172
 coverage: 32.0%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[vuln-1] 18
+d1q-0211
+d1q-0227
+d1q-0279
+d1q-0315
+d1q-0316
+d1q-0321
+d2q-0017
+d2q-0035
+d2q-0055
+d2q-0070
+d2q-0076
+d2q-0078
+d2q-0155
+d2q-0203
+d2q-0216
+d2q-0218
+d2q-0221
+d2q-0231
+coverage: 32.9%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[vuln-2] 18
+d2q-0264
+d2q-0271
+d2q-0274
+d2q-0278
+d2q-0299
+d2q-0306
+d2q-0314
+d2q-0316
+d2q-0319
+d2q-0320
+d2q-0350
+d2q-0352
+d2q-0367
+d2q-0369
+d2q-0370
+d2q-0371
+d2q-0379
+d3q-0007
+coverage: 33.8%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[vuln-3] 18
+d3q-0055
+d3q-0070
+d3q-0088
+d3q-0103
+d3q-0107
+d3q-0139
+d3q-0143
+d3q-0144
+d3q-0163
+d3q-0222
+d3q-0225
+d3q-0250
+d4q-0005
+d4q-0006
+d4q-0008
+d4q-0010
+d4q-0011
+d4q-0012
+coverage: 34.7%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[vuln-4] 18
+d4q-0047
+d4q-0051
+d4q-0085
+d4q-0089
+d4q-0106
+d4q-0108
+d4q-0118
+d4q-0123
+d4q-0138
+d4q-0139
+d4q-0141
+d4q-0144
+d4q-0148
+d4q-0162
+d4q-0216
+d4q-0218
+d4q-0225
+d4q-0226
+coverage: 35.5%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[vuln-5] 18
+d4q-0235
+d4q-0256
+d4q-0276
+d4q-0279
+d4q-0286
+d4q-0293
+d4q-0302
+d4q-0304
+d4q-0306
+d4q-0307
+d4q-0311
+d4q-0313
+d4q-0332
+d4q-0344
+d5q-0137
+d5q-0182
+d5q-0203
+df-111
+coverage: 36.4%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[vuln-6] 18
+df-120
+pb-025
+pb-068
+pb-082
+pb-083
+pt-053
+pt-060
+rm-159
+rm-160
+rm-161
+rm-162
+rm-163
+rm-164
+sp-077
+sp-086
+sp-102
+sp-113
+sp-127
+
+total distinct items read: 810
+bank size: 2172
+coverage: 37.3%
 # clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
