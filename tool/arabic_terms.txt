@@ -58,3 +58,4 @@ Credential Guard
 ACME Let WORM LAPS Grover Responder s
 Encrypt
 NotPetya
+FWaaS SWG ZTNA

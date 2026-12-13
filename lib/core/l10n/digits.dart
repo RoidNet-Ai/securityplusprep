@@ -73,7 +73,7 @@ String toArabicDigits(String s) {
 /// converter, which is the point: a test with its own idea of a name can pass
 /// while the app renders something else.
 String withoutLatinNames(String s) =>
-    s.replaceAllMapped(_latinRun, (m) => _isProtected(m.group(0)!) ? ' ' : m.group(0)!);
+    s.replaceAllMapped(_latinRun, (m) => _isProtected(m.group(0)!) ? '' : m.group(0)!);
 
 /// Digits for the current language: Arabic-Indic in Arabic, unchanged
 /// elsewhere.

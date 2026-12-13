@@ -678,8 +678,23 @@ d3q-0105
 d3q-0128
 d3q-0159
 d3q-0161
-
-total distinct items read: 623
-bank size: 2172
 coverage: 28.7%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[cloud-2] 12
+d3q-0167
+d3q-0176
+d4q-0093
+d4q-0303
+d5q-0127
+d5q-0158
+pb-081
+sp-017
+sp-035
+sp-153
+sp-156
+sp-169
+
+total distinct items read: 636
+bank size: 2172
+coverage: 29.3%
 # clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
