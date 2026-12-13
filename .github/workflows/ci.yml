@@ -40,6 +40,31 @@ jobs:
       # Every test in the tree runs on every push. A fixed list silently leaves
       # a new guard unexecuted, which is worse than a red build.
       - run: flutter test test/
+      # The AdMob gate guards assembleRelease and bundleRelease only, so the real
+      # merged release manifest can be produced without an app id. That file is
+      # what the Data Safety permission and component list is read from.
+      - name: Merged release manifest
+        run: |
+          flutter build apk --release --config-only
+          cd android
+          if [ -x ./gradlew ]; then G=./gradlew; else G=gradle; fi
+          task=$("$G" :app:tasks --all -q | grep -oE 'process[A-Za-z]*Manifest' | grep -i release | sort -u | head -1)
+          if [ -z "$task" ]; then
+            echo "no release manifest task found; manifest tasks on offer:"
+            "$G" :app:tasks --all | grep -i manifest | head -20
+            exit 1
+          fi
+          echo "merged-manifest task: $task"
+          "$G" ":app:$task"
+          echo "merged manifest files produced:"
+          find app/build/intermediates -name AndroidManifest.xml
+      - name: Upload merged release manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: securityplusprep-release-manifest
+          path: android/app/build/intermediates/**/AndroidManifest.xml
+          if-no-files-found: error
+
       - run: flutter build apk --release --target-platform android-arm64
         env:
           ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
