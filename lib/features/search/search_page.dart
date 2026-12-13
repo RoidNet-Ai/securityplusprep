@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/data/question_repository.dart';
+import '../../core/l10n/direction.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../quiz/session.dart';
@@ -84,8 +85,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                       Card(
                         child: ListTile(
                           title: Text(q.question,
-                              maxLines: 2, overflow: TextOverflow.ellipsis),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              textDirection: directionFor(q.question)),
                           subtitle: Text(q.source,
+                              textDirection: directionFor(q.source),
                               style: Theme.of(context).textTheme.labelSmall),
                           trailing: const Icon(Icons.chevron_right),
                           onTap: () => context.push('/quiz',

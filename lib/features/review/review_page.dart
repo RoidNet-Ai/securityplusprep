@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/data/question_repository.dart';
+import '../../core/l10n/direction.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
@@ -101,8 +102,12 @@ class _QuestionList extends ConsumerWidget {
         for (final q in questions)
           Card(
             child: ListTile(
-              title: Text(q.question, maxLines: 2, overflow: TextOverflow.ellipsis),
+              title: Text(q.question,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textDirection: directionFor(q.question)),
               subtitle: Text(q.source,
+                  textDirection: directionFor(q.source),
                   style: Theme.of(context).textTheme.labelSmall),
               trailing: IconButton(
                 tooltip: context.tr('bookmarkRemove'),
