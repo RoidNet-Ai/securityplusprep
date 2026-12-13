@@ -46,6 +46,11 @@ class AppConfig {
   /// Domain share of the paper, in manifest order: 16/24/19/27/14.
   static const List<double> domainWeights = [0.16, 0.24, 0.19, 0.27, 0.14];
 
+  /// The challenge badge rule, stated in the tile's copy in three languages:
+  /// a challenge run at this score, this many times.
+  static const int badgeScorePct = 90;
+  static const int badgeRuns = 2;
+
   // Smart practice sizes. Each tile names its number in three languages, so the
   // count lives here and a test keeps those sentences honest: change a size and
   // the sentence that quotes it has to change with it.

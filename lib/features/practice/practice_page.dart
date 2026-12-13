@@ -236,10 +236,10 @@ class _SmartModes extends ConsumerWidget {
               (e) =>
                   e.categoryId == 'challenge' &&
                   e.total > 0 &&
-                  e.correct / e.total >= 0.9,
+                  e.correct / e.total >= AppConfig.badgeScorePct / 100,
             )
             .length >=
-        2;
+        AppConfig.badgeRuns;
 
     Widget tile(IconData icon, String title, String sub, VoidCallback onTap) {
       return Card(
