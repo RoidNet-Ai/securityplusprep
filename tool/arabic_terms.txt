@@ -57,3 +57,4 @@ Credential Guard
 # says Argon2 has removed the word the candidate needs.
 ACME Let WORM LAPS Grover Responder s
 Encrypt
+NotPetya
