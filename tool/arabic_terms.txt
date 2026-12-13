@@ -46,3 +46,7 @@ SOAR JIT PAM MAM BYOD IPS ATT Log4Shell HOTP OpenID Connect OAuth SAML DAC STIX 
 FIDO2 ATT&CK CK
 FDE PSK WEP ECDSA TOTP AUP AAA AV PCI IR IaaS SaaS DB
 TDE DRM UPS SDN RTOS RFC
+# Domain 5 governance names: Arabic security writing keeps these in Latin.
+DSS DPIA MTD MTTD SP SOX SOW NDA CSF CAB OWASP ISA GLBA FedRAMP FERPA COPPA CISO
+# The list's own name: OWASP Top 10.
+Top
