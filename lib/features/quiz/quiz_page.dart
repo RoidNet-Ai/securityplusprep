@@ -496,9 +496,9 @@ class _ExplanationCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            Text(context.tr('explanation'),
-                style: Theme.of(context).textTheme.labelLarge),
-            const SizedBox(height: 4),
+            // No "Explanation" label above the text: the verdict line above
+            // already says what this is, and a heading between the verdict and
+            // the sentence just adds one more thing to read at eleven at night.
             ExplanationText(question),
             const SizedBox(height: 10),
             // Long objective references wrap instead of clipping at the edge.
