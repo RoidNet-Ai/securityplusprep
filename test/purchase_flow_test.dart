@@ -95,6 +95,11 @@ Map<String, Object> _seeded({bool pro = false}) => {
 /// the Pro row. No debug hook, so the store's own plans are what render.
 Future<SharedPreferences> _openPaywall(
     WidgetTester tester, FakeStore store) async {
+  // The default test surface is 800x600, which puts the paywall's button and
+  // terms below the fold; a lazy ListView never builds them there. Use a phone.
+  tester.view.physicalSize = const Size(1080, 2400);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(ProviderScope(
     overrides: [
@@ -136,6 +141,9 @@ void main() {
 
   testWidgets('the entitlement survives a relaunch', (tester) async {
     final store = FakeStore(owns: true);
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues(_seeded(pro: true));
     final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(ProviderScope(
