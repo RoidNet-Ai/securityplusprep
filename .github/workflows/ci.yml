@@ -50,19 +50,16 @@ jobs:
           flutter build apk --release --config-only || true
           cd android
           if [ -x ./gradlew ]; then G=./gradlew; else G=gradle; fi
-          echo "gradle: $G"; [ -f local.properties ] && echo "local.properties written"
-          # Maven Central answers 429 to shared runner IPs; that is a throttle,
-          # not a build error, so retry before giving up.
-          ok=0
-          for i in 1 2 3 4; do
-            echo "attempt $i: $G :app:processReleaseManifest"
-            if "$G" :app:processReleaseManifest; then ok=1; break; fi
-            echo "attempt $i failed, waiting $((i * 20))s"
-            sleep $((i * 20))
-          done
-          if [ "$ok" != 1 ]; then echo "processReleaseManifest failed on all attempts"; exit 1; fi
+          echo "attempt 1 of 2: $G :app:processReleaseManifest"
+          if ! "$G" :app:processReleaseManifest; then
+            echo "first attempt failed, waiting 30s, then running it once more"
+            sleep 30
+            echo "attempt 2 of 2, retry after a failed first attempt, not a clean build"
+            "$G" :app:processReleaseManifest
+          fi
+          cd "${GITHUB_WORKSPACE:-..}"
           echo "merged manifest files produced:"
-          find app/build/intermediates -name AndroidManifest.xml
+          find build/app/intermediates -name AndroidManifest.xml
 
       - name: Upload merged release manifest
         uses: actions/upload-artifact@v4
