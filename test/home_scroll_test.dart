@@ -3,6 +3,9 @@
 // same override the screenshot test uses, asserts the seed is real, scrolls to
 // the bottom and reads the last row. A test that asserts only the top of the
 // page says nothing about the rest of it, which is the rule in README.
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,10 +39,28 @@ void main() {
     // nothing.
     final categories = await tester.runAsync(() => repo.categories()) ?? [];
     final all = await tester.runAsync(() => repo.allQuestions()) ?? [];
-    expect(categories.length, 5,
-        reason: 'the manifest changed: update this test with the new row count');
-    expect(all.length, 2203,
-        reason: 'the bank changed: update this test with the new question count');
+    // Read the expected numbers out of the bank rather than typing them here.
+    // A count typed into this file has to be edited on every content batch, and
+    // a test that needs maintenance for a reason unrelated to what it checks
+    // stops being run. What this proves is that the repository loaded the bank
+    // that is on disk, whatever its size.
+    final manifest = jsonDecode(
+        File('assets/questions/manifest.json').readAsStringSync()) as Map;
+    var banked = 0;
+    for (final c in manifest['categories'] as List) {
+      final id = (c as Map)['id'] as String;
+      banked += ((jsonDecode(File('assets/questions/$id.json').readAsStringSync())
+              as Map)['questions'] as List)
+          .length;
+    }
+    expect(banked, greaterThan(1000),
+        reason: 'the bank files did not load, so this test would pass over '
+            'nothing');
+    expect(categories.length, (manifest['categories'] as List).length,
+        reason: 'the repository dropped or invented a category row');
+    expect(all.length, banked,
+        reason: 'the repository loaded ${all.length} questions and the bank '
+            'files hold $banked');
 
     await tester.pumpWidget(
       ProviderScope(
