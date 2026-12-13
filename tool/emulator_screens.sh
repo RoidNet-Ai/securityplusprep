@@ -76,6 +76,21 @@ dismiss_system_dialogs() {
   done
 }
 
+# Bottom-nav taps by position: a label like "التدريب" also appears inside the
+# home page ("مزيد من التدريب"), so text matching can hit a heading instead of
+# the tab. The device is always 1080x2400 here.
+NAV_Y=2090
+nav_home_ltr() { adb shell input tap 113 $NAV_Y; sleep 3; }
+nav_practice_ltr() { adb shell input tap 324 $NAV_Y; sleep 3; }
+nav_exam_ltr() { adb shell input tap 538 $NAV_Y; sleep 3; }
+nav_review_ltr() { adb shell input tap 751 $NAV_Y; sleep 3; }
+nav_settings_ltr() { adb shell input tap 961 $NAV_Y; sleep 3; }
+nav_home_rtl() { adb shell input tap 961 $NAV_Y; sleep 3; }
+nav_practice_rtl() { adb shell input tap 751 $NAV_Y; sleep 3; }
+nav_exam_rtl() { adb shell input tap 538 $NAV_Y; sleep 3; }
+nav_review_rtl() { adb shell input tap 324 $NAV_Y; sleep 3; }
+nav_settings_rtl() { adb shell input tap 113 $NAV_Y; sleep 3; }
+
 # Is a string on screen right now? Used to confirm a tap really landed.
 ui_has() {
   local needle="$1" xml=/tmp/ui_has.xml
@@ -129,6 +144,12 @@ fi
 
 adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
 launch en
+if tap_text "Your stats"; then sleep 2; shot 21_stats_en; adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; fi
+if tap_text "Search"; then sleep 2; shot 22_search_en; adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; fi
+nav_practice_ltr; shot 23_practice_en
+nav_exam_ltr; shot 24_exam_en
+nav_review_ltr; shot 25_review_en
+nav_home_ltr
 if tap_text "Settings"; then shot 04_settings_en; fi
 if tap_text "Acronym glossary"; then
   sleep 2
@@ -176,10 +197,11 @@ if tap_text "الإعدادات"; then
     if tap_text "الإعدادات"; then sleep 2; shot 13_settings_ar_light; fi
     # Every other tab once on the light canvas: a table or a chart that reads
     # on dark ground can vanish on cream.
-    if tap_text "التدريب"; then sleep 3; shot 17_practice_ar_light; fi
-    if tap_text "الاختبار"; then sleep 3; shot 18_exam_ar_light; fi
-    if tap_text "المراجعة"; then sleep 3; shot 19_review_ar_light; fi
-    if tap_text "الإحصاءات"; then sleep 3; shot 20_stats_ar_light; fi
+    nav_practice_rtl; shot 17_practice_ar_light
+    nav_exam_rtl; shot 18_exam_ar_light
+    nav_review_rtl; shot 19_review_ar_light
+    nav_home_rtl
+    if tap_text "إحصاءاتك"; then sleep 2; shot 20_stats_ar_light; adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; fi
   fi
 fi
 

@@ -51,10 +51,12 @@ class HomePage extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
+            tooltip: context.tr('homeQuickSearch'),
             onPressed: () => context.push('/search'),
           ),
           IconButton(
             icon: const Icon(Icons.bar_chart),
+            tooltip: context.tr('statsTitle'),
             onPressed: () => context.push('/stats'),
           ),
         ],
