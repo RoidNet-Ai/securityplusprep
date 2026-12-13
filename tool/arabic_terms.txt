@@ -66,3 +66,5 @@ Syslog Windows sudo systemd AZ RMM GDPR
 CT SOCKS
 PFS ECDHE bcrypt PBKDF2 Argon2
 DDoS
+TOCTOU SSRF
+PHI PII BYOD C2
