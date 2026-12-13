@@ -37,7 +37,7 @@ the ones to check first in a new batch:
 | --- | --- | --- |
 | hash | تجزئة | 44 |
 | access control | التحكم بالوصول | 15 |
-| firewall | see the glossary entry | 7 |
+| firewall | جدار الحماية (strict) | 7 |
 | symmetric | التشفير المتناظر | 11 |
 
 Those four are the fragile clusters. If a batch introduces a second Arabic word
