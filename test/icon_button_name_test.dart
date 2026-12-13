@@ -1,7 +1,9 @@
-// An icon with no name is invisible to a screen reader and unaddressable to an
-// automated tap. Every IconButton must carry a tooltip, which Flutter turns
-// into its accessibility label, and the walk below checks the built widget
-// tree rather than trusting the source to have kept it.
+// A control whose only content is an icon is invisible to a screen reader and
+// unaddressable to an automated tap unless it carries a name. IconButton is
+// only one way to write one: an InkWell around an Icon is the other, and a
+// sweep that reads only IconButton misses it. This checks both, at runtime on
+// every screen, and the checker itself is tested with a silent control and a
+// named one.
 import 'dart:convert';
 import 'dart:io';
 
@@ -25,6 +27,55 @@ String _inner(String text, int start) {
     }
   }
   return text.substring(start + 1);
+}
+
+bool _isControl(Element e) =>
+    e.widget is InkWell ||
+    e.widget is GestureDetector ||
+    e.widget is IconButton;
+
+/// Every control on screen that shows only an icon and has no name: no tooltip,
+/// no semantics label, no text in its subtree.
+List<String> unnamedControls(WidgetTester tester) {
+  final offenders = <String>[];
+  final controls = tester.allElements.where(_isControl).toList();
+  for (final e in controls) {
+    // A control inside another control is part of that control's target.
+    var parent = e.parent;
+    var nested = false;
+    while (parent != null) {
+      if (_isControl(parent)) {
+        nested = true;
+        break;
+      }
+      parent = parent.parent;
+    }
+    if (nested) {
+      continue;
+    }
+
+    var hasIcon = false;
+    var hasText = false;
+    void visit(Element node) {
+      if (node.widget is Icon) hasIcon = true;
+      if (node.widget is Text || node.widget is RichText) hasText = true;
+      node.visitChildren(visit);
+    }
+
+    e.visitChildren(visit);
+    if (!hasIcon || hasText) {
+      continue;
+    }
+
+    final button = e.widget is IconButton ? e.widget as IconButton : null;
+    final tooltip = (button?.tooltip ?? '').trim();
+    final finder = find.byElementPredicate((x) => x == e);
+    final label = tester.getSemantics(finder).label.trim();
+    if (tooltip.isEmpty && label.isEmpty) {
+      offenders.add('${e.widget.runtimeType} around an icon, no name');
+    }
+  }
+  return offenders;
 }
 
 void main() {
@@ -52,7 +103,28 @@ void main() {
         reason: 'IconButton with no tooltip: ${offenders.join(', ')}');
   });
 
-  testWidgets('every icon button on every screen has an accessible name',
+  testWidgets('the checker catches a silent control and passes a named one',
+      (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: Column(children: [
+          InkWell(onTap: () {}, child: const Icon(Icons.close)),
+          Tooltip(
+            message: 'Add',
+            child: InkWell(onTap: () {}, child: const Icon(Icons.add)),
+          ),
+          InkWell(onTap: () {}, child: const Text('Open')),
+        ]),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(unnamedControls(tester), hasLength(1),
+        reason: 'the silent icon is caught, the named and the text ones pass');
+    handle.dispose();
+  });
+
+  testWidgets('every icon-only control on every screen has a name',
       (tester) async {
     tester.view.physicalSize = const Size(900, 3600);
     tester.view.devicePixelRatio = 2;
@@ -90,26 +162,15 @@ void main() {
     ]) {
       appRouter.go(route);
       await tester.pumpAndSettle();
-      for (final element in find.byType(IconButton).evaluate().toList()) {
-        seen++;
-        final button = element.widget as IconButton;
-        // Flutter turns a tooltip into the button's accessibility label, so a
-        // tooltip is the name. A Semantics wrapper counts too.
-        final named = (button.tooltip ?? '').trim().isNotEmpty ||
-            tester.getSemantics(find.byWidget(button)).label.trim().isNotEmpty;
-        if (!named) {
-          final icon = find.descendant(
-              of: find.byWidget(button), matching: find.byType(Icon));
-          final which = icon.evaluate().isEmpty
-              ? 'unknown icon'
-              : (icon.evaluate().first.widget as Icon).icon.toString();
-          unnamed.add('$route: $which');
-        }
+      seen += tester.allElements.where(_isControl).length;
+      for (final bad in unnamedControls(tester)) {
+        unnamed.add('$route $bad');
       }
     }
     handle.dispose();
-    expect(seen, greaterThan(0), reason: 'the walk found icon buttons');
+    expect(seen, greaterThan(0), reason: 'the walk found controls');
     expect(unnamed, isEmpty,
-        reason: 'icon buttons with no accessible name: ${unnamed.join(', ')}');
+        reason:
+            'icon-only controls with no accessible name: ${unnamed.join(', ')}');
   });
 }
