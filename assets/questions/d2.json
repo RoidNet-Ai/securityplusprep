@@ -7438,6 +7438,585 @@
    "explanation": "All four attack the person rather than the system, which is why the controls are verification habits: check the sender through another channel, question the scenario, challenge the door, and shield the screen.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "dom": "d2"
+  },
+  {
+   "id": "sq-120",
+   "type": "sequence",
+   "q": "A compromise is confirmed on a production server. Put the incident response phases in the order NIST SP 800-61 lists them.",
+   "choices": [
+    "Preparation",
+    "Detection and analysis",
+    "Containment, eradication and recovery",
+    "Post-incident activity"
+   ],
+   "explanation": "The four phases run preparation first, then detection and analysis, then containment with eradication and recovery, and finally post-incident activity. Preparation is the phase that makes the rest possible, which is why it comes first rather than last.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-121",
+   "type": "sequence",
+   "q": "You are collecting evidence from a running machine. Put the sources in order of volatility, most volatile first.",
+   "choices": [
+    "CPU registers and cache",
+    "Memory contents",
+    "Network state and ARP cache",
+    "Disk storage",
+    "Backups and archival media"
+   ],
+   "explanation": "RFC 3227 orders evidence by how quickly it changes: registers and cache, then memory, then network state, then disk, then backups and archival media. Collect the most volatile first because it is gone soonest.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-122",
+   "type": "sequence",
+   "q": "Put the vulnerability management cycle in the order that keeps remediation honest.",
+   "choices": [
+    "Inventory the assets",
+    "Scan for vulnerabilities",
+    "Prioritise by risk",
+    "Remediate",
+    "Verify the remediation"
+   ],
+   "explanation": "You cannot scan what you have not inventoried, prioritising before scanning means guessing, and remediation without verification leaves you believing a fix that may not have applied.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-123",
+   "type": "sequence",
+   "q": "Malware is confirmed on a workstation. Put the containment and recovery steps in order.",
+   "choices": [
+    "Isolate the host from the network",
+    "Capture volatile evidence",
+    "Remove the malware",
+    "Restore from a known-good backup",
+    "Confirm the host is clean and return it to service"
+   ],
+   "explanation": "Isolation first stops the spread. Volatile evidence is captured before anything is changed, then the malware is removed, the host is restored from a known-good image, and it returns to service only after a clean confirmation.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-124",
+   "type": "sequence",
+   "q": "Users report a phishing campaign. Put the response in order.",
+   "choices": [
+    "The user reports the message",
+    "An analyst validates the indicators",
+    "Block the sender and the URL",
+    "Reset credentials for anyone who submitted them",
+    "Brief staff on the campaign"
+   ],
+   "explanation": "Validation comes before blocking so you do not block on a false report, credentials are reset before staff are briefed because the account is the exposure, and the briefing closes the loop for the next campaign.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-125",
+   "type": "sequence",
+   "q": "Put the steps of a threat hunt in order.",
+   "choices": [
+    "Form a hypothesis",
+    "Collect and query telemetry",
+    "Investigate the anomalies found",
+    "Contain and remediate what is confirmed",
+    "Record new detections for the next hunt"
+   ],
+   "explanation": "A hunt starts from a hypothesis rather than an alert, tests it against telemetry, investigates what stands out, acts only on what is confirmed, and ends by turning the finding into a detection.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-126",
+   "type": "sequence",
+   "q": "A critical remote code execution vulnerability is published. Put the response in order.",
+   "choices": [
+    "Identify the affected assets",
+    "Apply compensating controls",
+    "Test the patch in a lab",
+    "Deploy the patch to production",
+    "Verify the version on every host"
+   ],
+   "explanation": "Compensating controls buy time while the patch is tested, testing precedes production deployment, and verification is what proves every host actually received it.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-127",
+   "type": "sequence",
+   "q": "A volumetric attack is degrading a public service. Put the response in order.",
+   "choices": [
+    "Detect the traffic anomaly",
+    "Confirm it against the normal baseline",
+    "Apply filtering or rate limiting at the edge",
+    "Absorb or scale the remaining load",
+    "Review capacity and filtering rules"
+   ],
+   "explanation": "Confirming against a baseline separates an attack from a legitimate spike. Edge filtering removes what can be removed cheaply, scaling absorbs the rest, and the review turns the event into a capacity and rule change.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-128",
+   "type": "sequence",
+   "q": "An attacker has code execution through a web shell. Put the likely escalation path in order.",
+   "choices": [
+    "Gain initial code execution",
+    "Enumerate the host for weaknesses",
+    "Escalate to a higher-privileged account",
+    "Establish persistence",
+    "Move laterally to other hosts"
+   ],
+   "explanation": "Execution is only the entry. The attacker then enumerates, escalates to a useful account, plants persistence so the access survives, and only then moves to other systems.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-129",
+   "type": "sequence",
+   "q": "Put a STRIDE threat modelling session in order.",
+   "choices": [
+    "Draw the data flow diagram",
+    "Apply STRIDE to each element",
+    "Rate likelihood and impact",
+    "Choose mitigations",
+    "Track the mitigations to closure"
+   ],
+   "explanation": "The diagram defines the elements to reason about, STRIDE is applied per element, the findings are rated so effort follows risk, and the work ends only when the mitigations are tracked to closure.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-135",
+   "type": "match",
+   "q": "Match each threat actor to the motivation that usually drives it.",
+   "pairs": [
+    [
+     "Script kiddie",
+     "Notoriety and proving a tool works"
+    ],
+    [
+     "Hacktivist",
+     "Ideology or a political message"
+    ],
+    [
+     "Insider",
+     "Access plus financial gain or grievance"
+    ],
+    [
+     "Nation-state",
+     "Espionage with long, quiet access"
+    ],
+    [
+     "Organised crime",
+     "Revenue from extortion or stolen data"
+    ]
+   ],
+   "explanation": "Motivation predicts behaviour: a nation-state tolerates a long dwell time for intelligence, while organised crime wants a fast return, and an insider already holds the access the others must earn.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-136",
+   "type": "match",
+   "q": "Match each malware type to what it does.",
+   "pairs": [
+    [
+     "Virus",
+     "Attaches itself to a host file and runs with it"
+    ],
+    [
+     "Worm",
+     "Spreads across the network without user action"
+    ],
+    [
+     "Trojan",
+     "Hides inside software the user wanted"
+    ],
+    [
+     "Ransomware",
+     "Encrypts data and demands payment"
+    ],
+    [
+     "Rootkit",
+     "Hides itself at a privileged level"
+    ],
+    [
+     "Spyware",
+     "Collects the user's activity quietly"
+    ]
+   ],
+   "explanation": "The distinctions matter for response: a worm needs network containment, a rootkit needs a rebuild rather than a scan, and ransomware needs the backup path proven before the event.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-137",
+   "type": "match",
+   "q": "Match each social engineering attack to the channel it uses.",
+   "pairs": [
+    [
+     "Phishing",
+     "Email"
+    ],
+    [
+     "Vishing",
+     "A phone call"
+    ],
+    [
+     "Smishing",
+     "A text message"
+    ],
+    [
+     "Pretexting",
+     "An invented scenario told to the target"
+    ],
+    [
+     "Tailgating",
+     "Following someone through a controlled door"
+    ]
+   ],
+   "explanation": "Four of the five attack the person rather than the system, so the controls are habits: verify the sender on another channel, question the scenario, and challenge the door.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-138",
+   "type": "match",
+   "q": "Match each web attack to the flaw it exploits.",
+   "pairs": [
+    [
+     "SQL injection",
+     "Unescaped input reaching a database query"
+    ],
+    [
+     "Cross-site scripting",
+     "Untrusted input rendered into a browser"
+    ],
+    [
+     "Cross-site request forgery",
+     "A browser sends a request the user never intended"
+    ],
+    [
+     "Directory traversal",
+     "Path input escaping the intended directory"
+    ],
+    [
+     "Server-side request forgery",
+     "The server is made to fetch an attacker-chosen URL"
+    ]
+   ],
+   "explanation": "Injection and traversal are input reaching somewhere it should not, XSS moves the trust to the browser, and SSRF abuses the server's own network position.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-139",
+   "type": "match",
+   "q": "Match each password attack to its method.",
+   "pairs": [
+    [
+     "Brute force",
+     "Trying every combination"
+    ],
+    [
+     "Dictionary attack",
+     "Trying a list of likely passwords"
+    ],
+    [
+     "Credential stuffing",
+     "Replaying credentials stolen from another breach"
+    ],
+    [
+     "Password spraying",
+     "One common password across many accounts"
+    ],
+    [
+     "Rainbow table",
+     "Looking up precomputed hashes"
+    ]
+   ],
+   "explanation": "Spraying and stuffing both stay under lockout thresholds by spreading attempts across accounts, which is why rate limiting per account alone does not stop them.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-140",
+   "type": "match",
+   "q": "Match each indicator to what it suggests.",
+   "pairs": [
+    [
+     "Regular beaconing to an unfamiliar host",
+     "A command and control channel"
+    ],
+    [
+     "A new local administrator account",
+     "Persistence and escalation"
+    ],
+    [
+     "A hash mismatch on a system binary",
+     "Tampering"
+    ],
+    [
+     "A spike in failed logons",
+     "Brute force or spraying"
+    ],
+    [
+     "A large outbound transfer at night",
+     "Data exfiltration"
+    ]
+   ],
+   "explanation": "Each indicator is weak alone and strong together: a new admin account plus beaconing plus a nightly transfer describes an intrusion that a single alert would not.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-141",
+   "type": "match",
+   "q": "Match each finding to the factor that should drive its priority.",
+   "pairs": [
+    [
+     "CVSS base score",
+     "Technical severity of the flaw"
+    ],
+    [
+     "EPSS score",
+     "Likelihood the flaw is exploited"
+    ],
+    [
+     "CISA KEV listing",
+     "Exploitation already observed in the wild"
+    ],
+    [
+     "Asset criticality",
+     "Business impact if the asset falls"
+    ]
+   ],
+   "explanation": "Severity alone misleads. A high base score on an isolated lab host and a medium score on an internet-facing payment server are not the same risk, and KEV is the tie-breaker.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-142",
+   "type": "match",
+   "q": "Match each exposure to the control that removes it.",
+   "pairs": [
+    [
+     "Remote desktop open to the internet",
+     "Restrict it to a VPN or bastion host"
+    ],
+    [
+     "Default administrative credentials",
+     "Change them and disable the default account"
+    ],
+    [
+     "Standing excess privileges",
+     "Least privilege with just-in-time elevation"
+    ],
+    [
+     "Unused network services",
+     "Disable them and close the ports"
+    ],
+    [
+     "Unpatched operating system",
+     "Patch management with verification"
+    ]
+   ],
+   "explanation": "Every pair removes the exposure rather than watching it, which is the difference between a mitigation and a detection.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-143",
+   "type": "match",
+   "q": "Match each physical threat to its control.",
+   "pairs": [
+    [
+     "Tailgating",
+     "A mantrap or turnstile"
+    ],
+    [
+     "Shoulder surfing",
+     "A privacy screen"
+    ],
+    [
+     "Dumpster diving",
+     "Cross-cut shredding"
+    ],
+    [
+     "Badge cloning",
+     "Multi-factor or biometric entry"
+    ]
+   ],
+   "explanation": "Physical controls fail the same way logical ones do, through convenience: a propped door and a shared badge defeat the lock just as a shared password defeats the login.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-144",
+   "type": "match",
+   "q": "Match each network attack to its mitigation.",
+   "pairs": [
+    [
+     "ARP spoofing",
+     "Dynamic ARP inspection"
+    ],
+    [
+     "VLAN hopping",
+     "Disable trunk negotiation on access ports"
+    ],
+    [
+     "DNS cache poisoning",
+     "DNSSEC"
+    ],
+    [
+     "On-path interception",
+     "TLS with certificate validation"
+    ],
+    [
+     "Rogue access point",
+     "Wireless intrusion detection"
+    ]
+   ],
+   "explanation": "Each mitigation works at the layer the attack abuses, which is why an application firewall does nothing for ARP spoofing.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-145",
+   "type": "match",
+   "q": "Match each intelligence source to what it provides.",
+   "pairs": [
+    [
+     "OSINT",
+     "Public reporting and social media"
+    ],
+    [
+     "An ISAC",
+     "Sector-specific sharing among peers"
+    ],
+    [
+     "A vendor feed",
+     "Vulnerability and malware detail"
+    ],
+    [
+     "Dark web monitoring",
+     "Credentials and data offered for sale"
+    ]
+   ],
+   "explanation": "Sources differ in timeliness and in trust. An ISAC often knows about a sector campaign before it is public, and dark web monitoring is the only one that tells you a credential is already circulating.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-146",
+   "type": "match",
+   "q": "Match each malware artifact to the question it answers.",
+   "pairs": [
+    [
+     "File hash",
+     "What this file is and whether it is known"
+    ],
+    [
+     "Strings output",
+     "Which URLs and commands are embedded"
+    ],
+    [
+     "Sandbox report",
+     "What the sample did when it ran"
+    ],
+    [
+     "YARA rule",
+     "A pattern that detects the family elsewhere"
+    ]
+   ],
+   "explanation": "Analysis moves from identity to content to behaviour, and the YARA rule is how the last step becomes a detection for the rest of the estate.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-147",
+   "type": "match",
+   "q": "Match each application control to its purpose.",
+   "pairs": [
+    [
+     "Allowlisting",
+     "Permit only approved executables"
+    ],
+    [
+     "Blocklisting",
+     "Deny known-bad hashes"
+    ],
+    [
+     "Code signing",
+     "Verify the publisher before execution"
+    ],
+    [
+     "Sandboxing",
+     "Limit what the program may touch"
+    ]
+   ],
+   "explanation": "Allowlisting fails closed and blocklisting fails open, which is why the first is the stronger control and the harder one to run.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-148",
+   "type": "match",
+   "q": "Match each data state to its control.",
+   "pairs": [
+    [
+     "Data at rest",
+     "Encryption on the volume"
+    ],
+    [
+     "Data in transit",
+     "TLS between endpoints"
+    ],
+    [
+     "Data in use",
+     "Access controls and memory protection"
+    ],
+    [
+     "Data in archive",
+     "Retention rules with encrypted backups"
+    ]
+   ],
+   "explanation": "The same data needs a different control in each state, and a gap in any one of them is enough to expose it.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-149",
+   "type": "match",
+   "q": "Match each vulnerability class to an example.",
+   "pairs": [
+    [
+     "Injection",
+     "Untrusted input executed as code"
+    ],
+    [
+     "Buffer overflow",
+     "A write past the end of a buffer"
+    ],
+    [
+     "Race condition",
+     "A timing gap between check and use"
+    ],
+    [
+     "Memory leak",
+     "Memory that is never released until the process fails"
+    ],
+    [
+     "Insecure deserialisation",
+     "A crafted object that runs code when rebuilt"
+    ]
+   ],
+   "explanation": "These are the classes that turn a data problem into code execution, which is why they carry the highest severity when reachable.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
   }
  ]
 }
