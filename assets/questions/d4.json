@@ -7676,6 +7676,51 @@
    "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "sq-106",
+   "type": "sequence",
+   "q": "Put these evidence sources in the order of volatility, most volatile first.",
+   "choices": [
+    "CPU registers and cache",
+    "RAM",
+    "Swap and temporary files",
+    "Disk",
+    "Backups and archives"
+   ],
+   "explanation": "The order of volatility collects what disappears first, first. Registers and cache are gone in an instant, RAM and swap on shutdown, the disk survives a reboot, and backups outlive the machine.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-106",
+   "type": "match",
+   "q": "Match each port to the service that listens on it.",
+   "pairs": [
+    [
+     "22",
+     "SSH"
+    ],
+    [
+     "53",
+     "DNS"
+    ],
+    [
+     "443",
+     "HTTPS"
+    ],
+    [
+     "445",
+     "SMB"
+    ],
+    [
+     "3389",
+     "RDP"
+    ]
+   ],
+   "explanation": "These are the pairings a candidate is expected to know cold: 22 SSH, 53 DNS, 443 HTTPS, 445 SMB and 3389 RDP. Each is also a common target, which is why the port and the hardening advice travel together.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
   }
  ]
 }

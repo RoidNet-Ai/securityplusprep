@@ -6135,6 +6135,50 @@
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
+  },
+  {
+   "id": "sq-104",
+   "type": "sequence",
+   "q": "Put the AAA steps in the order they happen when a user signs in.",
+   "choices": [
+    "Identification",
+    "Authentication",
+    "Authorization",
+    "Accounting"
+   ],
+   "explanation": "AAA runs in that order: the subject claims an identity, proves it, is granted rights, and only then is the activity recorded. Accounting comes last, which is why a failed logon can appear in the logs before any access is granted.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-104",
+   "type": "match",
+   "q": "Match each control type to the example that fits it.",
+   "pairs": [
+    [
+     "Preventive",
+     "A badge reader that only admits authorised staff"
+    ],
+    [
+     "Detective",
+     "A motion sensor that raises an alarm"
+    ],
+    [
+     "Corrective",
+     "Restoring a system from a verified backup"
+    ],
+    [
+     "Deterrent",
+     "Warning signage at the perimeter fence"
+    ],
+    [
+     "Compensating",
+     "Monitoring while a patch cannot be installed"
+    ]
+   ],
+   "explanation": "The type is decided by what the control does: it stops, notices, repairs, discourages, or stands in for a control that cannot be used. A badge reader is preventive even though it also logs, because its purpose is to stop entry.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
   }
  ]
 }

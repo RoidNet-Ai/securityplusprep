@@ -7287,6 +7287,49 @@
    "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "sq-105",
+   "type": "sequence",
+   "q": "Put the stages of the cyber kill chain in order.",
+   "choices": [
+    "Reconnaissance",
+    "Weaponization",
+    "Delivery",
+    "Exploitation",
+    "Installation",
+    "Command and control",
+    "Actions on objectives"
+   ],
+   "explanation": "The kill chain runs from research, through building and delivering the weapon, to exploiting it, installing a foothold, calling home and finally acting on the objective. Defenders look for a chance to break the chain at any stage.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-105",
+   "type": "match",
+   "q": "Match each web attack to the fix that actually stops it.",
+   "pairs": [
+    [
+     "SQL injection",
+     "Parameterised queries, so input is data and never code"
+    ],
+    [
+     "Cross-site scripting",
+     "Output encoding and a content security policy"
+    ],
+    [
+     "Cross-site request forgery",
+     "Anti-forgery tokens and SameSite cookies"
+    ],
+    [
+     "Path traversal",
+     "Canonicalise the path and reject ../ sequences"
+    ]
+   ],
+   "explanation": "Each fix removes the mechanism rather than the symptom: parameterised queries separate code from data, encoding keeps script from running, tokens prove intent, and canonicalisation keeps the request inside the document root.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
   }
  ]
 }
