@@ -129,6 +129,8 @@ void main() {
 /// GOLDENS=1 flutter test test/item_visual_test.dart --update-goldens when you
 /// want to refresh the reference images on purpose.
 Future<void> _golden(WidgetTester tester, String path) async {
-  if (Platform.environment['GOLDENS'] != '1') return;
+  if (!autoUpdateGoldenFiles && Platform.environment['GOLDENS'] != '1') {
+    return;
+  }
   await expectLater(find.byType(MaterialApp), matchesGoldenFile(path));
 }

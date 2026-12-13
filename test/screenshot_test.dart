@@ -148,10 +148,17 @@ void main() {
     final general = (await tester.runAsync(() => repo.questionsFor('d1')))!;
     final hazmat = (await tester.runAsync(() => repo.questionsFor('d4')))!;
 
-    Future<void> shot(String name) => expectLater(
-          find.byType(MaterialApp),
-          matchesGoldenFile('screenshots/$_lang/$name.png'),
-        );
+    // The images are generated, not compared: this file is the store screenshot
+    // generator, and comparing pixels across Flutter versions fails on text
+    // metrics alone. Regenerating (--update-goldens) always writes them, and
+    // GOLDENS=1 asks for a real comparison.
+    Future<void> shot(String name) async {
+      if (!autoUpdateGoldenFiles && Platform.environment['GOLDENS'] != '1') {
+        return;
+      }
+      await expectLater(find.byType(MaterialApp),
+          matchesGoldenFile('screenshots/$_lang/$name.png'));
+    }
 
     Future<void> answered(List<Question> qs, String cat, bool right) async {
       final q = qs.first;
