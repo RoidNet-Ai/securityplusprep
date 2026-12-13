@@ -63,6 +63,23 @@ int bankCount([String dir = 'assets/questions']) {
   return total;
 }
 
+
+/// How each language spells a number of domains in the art. The art states the
+/// domain count as a word, so the digit parse above walks straight past it: a
+/// domain could be added and the listing image would still say "Four domains".
+const Map<String, Map<int, String>> _domainWords = {
+  'en': {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six'},
+  'es': {1: 'uno', 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco', 6: 'seis'},
+  'ar': {1: 'الواحد', 2: 'الاثنين', 3: 'الثلاثة', 4: 'الأربعة', 5: 'الخمسة', 6: 'الستة'},
+};
+
+/// The marker each language uses for "domains" on the art line.
+const Map<String, String> _domainMarkers = {
+  'en': 'domains',
+  'es': 'dominios',
+  'ar': 'المجالات',
+};
+
 void main() {
   test('every question count in the store art equals the bank', () {
     final script = File('store/make_store_graphics.py');
@@ -98,5 +115,49 @@ void main() {
             'sit next to a stale one rather than hide it');
     expect(claims.where((c) => c.$2 != 1092).length, 2,
         reason: 'two of the four planted claims are stale and must be reported');
+  });
+
+  test('the art names the number of domains the manifest ships', () {
+    // The art says "Four domains" in words, which the digit parse cannot see.
+    // This reads the manifest and checks the word, in each language the art
+    // ships, and refuses a line that names a different number.
+    final manifest = jsonDecode(
+        File('assets/questions/manifest.json').readAsStringSync()) as Map;
+    final domains = (manifest['categories'] as List).length;
+    final lines = File('store/make_store_graphics.py')
+        .readAsLinesSync()
+        .where((l) => _domainMarkers.values.any(l.contains))
+        .toList();
+    expect(lines, isNotEmpty,
+        reason: 'the art no longer states a domain count at all, so this test '
+            'has to move with the copy rather than pass over nothing');
+
+    for (final locale in _domainWords.keys) {
+      final expected = _domainWords[locale]![domains];
+      expect(expected, isNotNull,
+          reason: 'the manifest ships $domains domains and this test has no word '
+              'for that number in $locale; add one');
+      final localeLines = lines.where((l) => _domainMarkers[locale]!.isNotEmpty &&
+          l.contains(_domainMarkers[locale]!)).toList();
+      expect(localeLines, isNotEmpty,
+          reason: 'no art line states the domain count in $locale');
+      for (final line in localeLines) {
+        // Words are matched whole. A substring test called "dos" a match inside
+        // "todos", which is a false failure on a correct Spanish line, so the
+        // Latin languages are matched on word boundaries and Arabic on the word
+        // itself.
+        final named = <int>[];
+        for (final entry in _domainWords[locale]!.entries) {
+          final pattern = locale == 'ar'
+              ? RegExp(RegExp.escape(entry.value))
+              : RegExp('\\b${RegExp.escape(entry.value)}\\b',
+                  caseSensitive: false);
+          if (pattern.hasMatch(line)) named.add(entry.key);
+        }
+        expect(named, [domains],
+            reason: 'the manifest ships $domains domains, so the $locale line '
+                'should name exactly that number and nothing else: $line');
+      }
+    }
   });
 }
