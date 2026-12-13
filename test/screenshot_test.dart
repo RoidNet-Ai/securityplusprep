@@ -1,7 +1,14 @@
-// Screenshot generator. Run with:
+// Screenshot GENERATOR, not a test: it writes the store screenshots and
+// compares nothing. Run with:
 //   flutter test test/screenshot_test.dart --update-goldens
-// Goldens land in test/screenshots/*.png and are uploaded by CI.
-// NOT part of the default test run (goldens are generated, not compared).
+// Images land in test/screenshots/*.png and are uploaded by CI.
+//
+// It does run inside `flutter test`, and it passes whatever those images
+// contain, so a screen regression will NOT turn the suite red. That is
+// deliberate: golden pixels fail on a Flutter version bump or a font fallback
+// change, and a lane nobody can act on teaches everyone to ignore red. Guards
+// for what a screen must say live in tests that assert text, such as
+// test/placeholder_render_test.dart.
 
 import 'dart:convert';
 import 'dart:io';
