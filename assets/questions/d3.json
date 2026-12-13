@@ -6561,26 +6561,26 @@
    "pairs": [
     [
      "RAID 0",
-     "None, any single failure loses the array"
+     "No redundancy: any single disk failure loses the array"
     ],
     [
      "RAID 1",
-     "One disk"
+     "One disk, because the other holds an identical copy"
     ],
     [
      "RAID 5",
-     "One disk"
+     "One disk, because parity is spread across the set"
     ],
     [
      "RAID 6",
-     "Two disks"
+     "Two disks, because two parities are stored"
     ],
     [
      "RAID 10",
-     "One disk per mirror pair"
+     "One disk per mirrored pair"
     ]
    ],
-   "explanation": "RAID is availability, not backup: it survives a disk failing, not a deletion, a ransomware encryption or a lost site.",
+   "explanation": "RAID is availability, not backup: it survives a disk failing, not a deletion, a ransomware encryption or a lost site. The levels differ in how much redundancy they carry, which is what decides how many disks can fail.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "dom": "d3"
   },
