@@ -50,7 +50,8 @@ def canonical_pattern(canonical):
         if word.startswith('ال') and len(word) > 3:
             word = word[2:]
         if word.endswith('ة'):
-            escaped = re.escape(word[:-1]) + '(?:ة|ات)'
+            # ة becomes ت when the word is in construct state: سلامة -> سلامتها
+            escaped = re.escape(word[:-1]) + '(?:ة|ت|ات)'
         else:
             escaped = re.escape(word)
         words.append('(?:ال)?' + escaped)

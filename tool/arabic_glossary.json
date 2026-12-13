@@ -161,7 +161,11 @@
    ],
    "strict": true,
    "why": "CIA availability and uptime maths both use this. Two items had drifted to التوفر; the verb forms (يتوفر، تتوفر) are ordinary Arabic and are not variants. Narrowed to the noun. \"availab\" also matched \"available\", the adjective.",
-   "match": "\\bavailabilit"
+   "match": "\\bavailabilit",
+   "also": [
+    "توفر",
+    "التوفر"
+   ]
   },
   {
    "en": "integrity",
@@ -209,7 +213,10 @@
    "variants": [],
    "strict": false,
    "why": "Changed from التشفير المتماثل on the user-facing decision that symmetric is المتناظر in standard Arabic technical usage. That frees المتماثل for homomorphic. No variants listed, because التشفير المتماثل is now the canonical for homomorphic and a variant list would flag the right answer.",
-   "match": "\\bsymmetric"
+   "match": "\\bsymmetric",
+   "also": [
+    "متناظر"
+   ]
   },
   {
    "en": "homomorphic encryption",
