@@ -19,6 +19,12 @@ import 'package:securityplusprep/core/state/app_state.dart';
 
 void main() {
   testWidgets('the home list is walked to its last card', (tester) async {
+    // A phone-sized surface, so the home list is certainly taller than the
+    // viewport. On the default 800x600 test surface the list can fit, and a
+    // test of the fold then measures a page with no fold.
+    tester.view.physicalSize = const Size(800, 1400);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({
       'progress_v1': jsonEncode({
         'onboarded': true,
@@ -41,15 +47,21 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
 
-    final scrollables = find.byType(Scrollable);
-    expect(scrollables, findsWidgets,
+    final states =
+        tester.stateList<ScrollableState>(find.byType(Scrollable)).toList();
+    expect(states, isNotEmpty,
         reason: 'the home screen rendered no scroll view, so this test is '
             'looking at the wrong screen and would pass over nothing');
-    final position = tester.state<ScrollableState>(scrollables.first).position;
-
-    expect(position.maxScrollExtent, greaterThan(0),
-        reason: 'the home page has no content below the fold, so there is '
-            'nothing for this test to walk; if the layout changed, rewrite it');
+    // Take the scroll view that actually has content below the fold rather than
+    // whichever one the tree lists first.
+    final scrollable = states
+        .where((s) => s.position.maxScrollExtent > 0)
+        .toList();
+    expect(scrollable, isNotEmpty,
+        reason: 'no scroll view on this screen has content below the fold, so '
+            'there is nothing for this test to walk; if the layout changed, '
+            'rewrite it');
+    final position = scrollable.first.position;
 
     Set<String?> texts() => tester
         .widgetList<Text>(find.byType(Text))
