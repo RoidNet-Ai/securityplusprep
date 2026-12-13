@@ -32,6 +32,10 @@ jobs:
       - run: flutter pub get
       - name: Locale content gate
         run: python3 tools/l10n_content_gate.py
+      - name: Bank gates (answer key, question-count claims)
+        run: |
+          python3 tool/answer_key_gate.py
+          python3 tool/count_claims_gate.py
       - run: flutter analyze
       # Every test in the tree runs on every push. A fixed list silently leaves
       # a new guard unexecuted, which is worse than a red build.
