@@ -1,9 +1,22 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Semantic colors. The raw brand constants are brightness-agnostic;
 /// anything drawn as text or an icon MUST go through [AppColors.correct],
 /// [AppColors.wrong] or [AppColors.warning], which return a shade that
 /// meets WCAG AA (>= 4.5:1) against the current theme's surfaces.
+/// Status bar style that follows the colour actually drawn behind it.
+SystemUiOverlayStyle appBarOverlayStyle(Color surface) {
+  final onLight = ThemeData.estimateBrightnessForColor(surface) == Brightness.light;
+  return (onLight ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light).copyWith(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: onLight ? Brightness.dark : Brightness.light,
+    statusBarBrightness: onLight ? Brightness.light : Brightness.dark,
+    systemNavigationBarColor: surface,
+    systemNavigationBarIconBrightness: onLight ? Brightness.dark : Brightness.light,
+  );
+}
+
 class AppColors {
   static const Color seed = Color(0xFF00D1FF); // electric cyan
   static const Color slate = Color(0xFF0E131A); // dark slate canvas
@@ -134,6 +147,10 @@ class AppTheme {
         backgroundColor: scheme.surface,
         foregroundColor: scheme.onSurface,
         shape: Border(bottom: BorderSide(color: scheme.outline)),
+        // Status bar icons must follow the colour actually drawn behind them.
+        // A transparent or guessed app bar colour makes Flutter treat the bar
+        // as dark and paint light icons, which vanish on a light canvas.
+        systemOverlayStyle: appBarOverlayStyle(scheme.surface),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
