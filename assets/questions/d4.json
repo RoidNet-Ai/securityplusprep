@@ -8169,6 +8169,302 @@
    "explanation": "The model decides who owns the risk and how far the organisation may reach into the device, which is why it is a policy decision before it is a technical one.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "dom": "d4"
+  },
+  {
+   "id": "mq-186",
+   "type": "match",
+   "q": "Match each monitoring approach to what it sees.",
+   "pairs": [
+    [
+     "Agent-based monitoring",
+     "Everything on the host, but only where the agent runs"
+    ],
+    [
+     "Agentless monitoring",
+     "The host from outside, with no software to maintain"
+    ],
+    [
+     "Network-based detection",
+     "Traffic crossing a sensor"
+    ],
+    [
+     "Host-based detection",
+     "Processes, files and calls on one machine"
+    ],
+    [
+     "Log-based detection",
+     "What systems chose to record"
+    ]
+   ],
+   "explanation": "Each approach has a blind spot the others cover: an agent that is uninstalled and a sensor on the wrong span both look like silence.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-187",
+   "type": "match",
+   "q": "Match each endpoint control to its function.",
+   "pairs": [
+    [
+     "Endpoint detection and response",
+     "Records behaviour and allows a response on the host"
+    ],
+    [
+     "Endpoint protection platform",
+     "Blocks known malicious files and processes"
+    ],
+    [
+     "Application allowlisting",
+     "Permits only approved executables"
+    ],
+    [
+     "Full disk encryption",
+     "Protects data if the device is lost"
+    ],
+    [
+     "Patch agent",
+     "Keeps the installed software current"
+    ]
+   ],
+   "explanation": "Blocking, recording and permitting are different jobs, and an estate with only the first has no way to answer what happened.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-188",
+   "type": "match",
+   "q": "Match each scripting practice to the risk it creates.",
+   "pairs": [
+    [
+     "Unreviewed automation",
+     "A wrong step repeated at scale"
+    ],
+    [
+     "Hardcoded credentials",
+     "A secret spread to every copy of the script"
+    ],
+    [
+     "Running as an administrator",
+     "Any script bug becomes a system-wide change"
+    ],
+    [
+     "Unquoted variables",
+     "Input that turns into a command"
+    ],
+    [
+     "Changes made without logging",
+     "No record of what was altered"
+    ]
+   ],
+   "explanation": "Automation makes a process consistent, not correct, so the review of the script is the control that matters most.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-189",
+   "type": "match",
+   "q": "Match each SIEM component to its role.",
+   "pairs": [
+    [
+     "Collector",
+     "Receives events from the sources"
+    ],
+    [
+     "Parser",
+     "Turns each event into fields"
+    ],
+    [
+     "Correlation engine",
+     "Applies rules across events"
+    ],
+    [
+     "Dashboard",
+     "Shows the current state to a human"
+    ],
+    [
+     "Alert",
+     "Interrupts someone when a rule matches"
+    ]
+   ],
+   "explanation": "A rule is only as good as the parsing under it: a field the parser never extracted cannot be correlated, and the alert silently never fires.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-190",
+   "type": "match",
+   "q": "Match each operational document to its use.",
+   "pairs": [
+    [
+     "Incident response playbook",
+     "The steps for one specific incident type"
+    ],
+    [
+     "Disaster recovery runbook",
+     "The order systems are brought back in"
+    ],
+    [
+     "Onboarding checklist",
+     "The access and equipment a new starter gets"
+    ],
+    [
+     "Change plan",
+     "What will change, when, and how it is undone"
+    ]
+   ],
+   "explanation": "A playbook is written before the incident because the moment you need it is the moment nobody has time to write it.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-191",
+   "type": "match",
+   "q": "Match each backup protection to the threat it answers.",
+   "pairs": [
+    [
+     "Immutable storage",
+     "Ransomware that encrypts the backups too"
+    ],
+    [
+     "An offline copy",
+     "Malware that reaches every connected system"
+    ],
+    [
+     "Encryption of the backup",
+     "Theft of the media"
+    ],
+    [
+     "A tested restore",
+     "Silent corruption nobody noticed"
+    ],
+    [
+     "The 3-2-1 rule",
+     "Loss of a whole site"
+    ]
+   ],
+   "explanation": "An untested backup is a hope, and the only backup that counts is the one restored under pressure before the incident.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-192",
+   "type": "match",
+   "q": "Match each identity control to its purpose.",
+   "pairs": [
+    [
+     "Single sign-on",
+     "One authentication for many applications"
+    ],
+    [
+     "Multi-factor authentication",
+     "A stolen password is not enough"
+    ],
+    [
+     "Privileged access management",
+     "Checks out administrative rights when needed"
+    ],
+    [
+     "Just-in-time access",
+     "Rights exist only for the task window"
+    ],
+    [
+     "Session recording",
+     "A record of what was done with privilege"
+    ]
+   ],
+   "explanation": "The strongest of these removes standing privilege rather than watching it, which is why it is the one attackers argue against hardest.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-193",
+   "type": "match",
+   "q": "Match each network defence to what it protects.",
+   "pairs": [
+    [
+     "Web application firewall",
+     "The web application from crafted requests"
+    ],
+    [
+     "Network access control",
+     "The network from unknown devices"
+    ],
+    [
+     "Forward proxy",
+     "Outbound web access from users"
+    ],
+    [
+     "Data loss prevention",
+     "Data leaving with the wrong content"
+    ],
+    [
+     "Cloud access security broker",
+     "Use of cloud services outside policy"
+    ]
+   ],
+   "explanation": "Placement decides value: a control that sees traffic after it is decrypted protects something different from one that sees it encrypted.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-194",
+   "type": "match",
+   "q": "Match each evidence type to what it proves.",
+   "pairs": [
+    [
+     "Log entry",
+     "That a system recorded an action"
+    ],
+    [
+     "Packet capture",
+     "What crossed the wire"
+    ],
+    [
+     "Memory image",
+     "What was running at the time"
+    ],
+    [
+     "Screenshot",
+     "What the screen showed"
+    ],
+    [
+     "Witness statement",
+     "What a person observed"
+    ]
+   ],
+   "explanation": "Each one is weak alone and stronger corroborated, which is why an investigation collects several rather than the most convenient.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-195",
+   "type": "match",
+   "q": "Match each operational task to how often it runs.",
+   "pairs": [
+    [
+     "Log review",
+     "Continuously or daily"
+    ],
+    [
+     "Patch staging",
+     "On the vendor's release cycle"
+    ],
+    [
+     "Access review",
+     "Periodically, such as quarterly"
+    ],
+    [
+     "Disaster recovery test",
+     "At least annually"
+    ],
+    [
+     "Vulnerability scan of the estate",
+     "Weekly to monthly, by risk"
+    ]
+   ],
+   "explanation": "Frequency follows how fast the exposure changes: logs change every second and an access list changes when someone joins or leaves.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
   }
  ]
 }
