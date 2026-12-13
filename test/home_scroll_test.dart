@@ -14,8 +14,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:securityplusprep/app.dart';
 import 'package:securityplusprep/core/state/app_state.dart';
+import 'package:securityplusprep/features/home/home_page.dart';
 
 void main() {
   testWidgets('the home list is walked to its last card', (tester) async {
@@ -38,15 +38,15 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [prefsProvider.overrideWithValue(prefs)],
-        // Pump the page itself rather than the whole app: the app shell decides
-      // which route to show from stored state, and a test that guesses wrong
-      // measures a screen it did not mean to.
-      child: MaterialApp(
-        locale: const Locale('en'),
-        supportedLocales: const [Locale('en')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        home: const HomePage(),
-      ),
+        // Pump the page itself rather than the whole app: the app shell
+        // decides which route to show from stored state, and a test that
+        // guesses wrong measures a screen it did not mean to.
+        child: MaterialApp(
+          locale: const Locale('en'),
+          supportedLocales: const [Locale('en')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: const HomePage(),
+        ),
       ),
     );
     // The bank loads from an asset, so give the first frame time to arrive
