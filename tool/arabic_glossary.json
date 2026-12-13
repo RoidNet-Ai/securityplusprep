@@ -43,8 +43,8 @@
     "الماسح الضوئي"
    ],
    "strict": true,
-   "why": "المساحات is spaces. Three items said spaces where the English said scanners.",
-   "match": "scann",
+   "why": "Canonical الماسحات for the scanner as a thing. The first pattern was \"scann\", which also matched the activity (\"compliance scanning\", \"configuration scanning\") where فحص is the right Arabic word, so 28 items were reported as gaps that were not gaps. The noun is what the term names.",
+   "match": "\\bscanners?\\b",
    "also": [
     "ماسح"
    ]
@@ -62,8 +62,8 @@
    "canonical": "ثغرة",
    "variants": [],
    "strict": false,
-   "why": "نقاط الضعف is weakness, a different concept (CWE vs CVE), so it is not a variant. Listed here so nobody merges them later.",
-   "match": "vulnerab"
+   "why": "نقاط الضعف is weakness, a different concept (CWE vs CVE), so it is not a variant. Listed here so nobody merges them later. Narrowed to the noun. \"vulnerab\" also matched \"vulnerable\", the adjective.",
+   "match": "\\bvulnerabilit"
   },
   {
    "en": "exploit",
@@ -94,8 +94,8 @@
    "canonical": "تعمية",
    "variants": [],
    "strict": false,
-   "why": "Read both items: the English word is obscurity in each, so تعمية is right. This entry was labelled encryption, which was the glossary being wrong.",
-   "match": "obscur"
+   "why": "Read both items: the English word is obscurity in each, so تعمية is right. This entry was labelled encryption, which was the glossary being wrong. Narrowed to the noun. \"obscur\" also matched \"obscure\", the adjective.",
+   "match": "\\bobscurit"
   },
   {
    "en": "firewall",
@@ -158,8 +158,8 @@
     "التوفر"
    ],
    "strict": true,
-   "why": "CIA availability and uptime maths both use this. Two items had drifted to التوفر; the verb forms (يتوفر، تتوفر) are ordinary Arabic and are not variants.",
-   "match": "availab"
+   "why": "CIA availability and uptime maths both use this. Two items had drifted to التوفر; the verb forms (يتوفر، تتوفر) are ordinary Arabic and are not variants. Narrowed to the noun. \"availab\" also matched \"available\", the adjective.",
+   "match": "\\bavailabilit"
   },
   {
    "en": "integrity",
@@ -179,8 +179,8 @@
     "التخويل"
    ],
    "strict": false,
-   "why": "Canonical التصريح, same one-word rule. التفويض was the other rendering for authorization; it stays in the language for delegation, which is a different concept, so this entry reports rather than enforces and the English-side coverage check enforces the concept.",
-   "match": "authoriz"
+   "why": "Canonical التصريح, same one-word rule. التفويض was the other rendering for authorization; it stays in the language for delegation, which is a different concept, so this entry reports rather than enforces and the English-side coverage check enforces the concept. Narrowed to the noun. The first pattern \"authoriz\" also matched \"authorized\" and \"unauthorized\", the adjective, where the Arabic correctly says مصرح or غير مصرح; twenty items were reported as gaps that were not gaps.",
+   "match": "\\bauthori[sz]ation\\b"
   },
   {
    "en": "tokenization",

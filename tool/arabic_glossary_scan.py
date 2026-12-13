@@ -70,6 +70,7 @@ def main() -> int:
 
     print(f"{'term':26} {'canonical':20} {'items':>6} {'listed':>7} {'unbound':>8} {'coverage':>9}")
     listed_items = set()
+    listed_soft = set()
     unbound = []
     coverage_gaps = {}
     for e in glossary['entries']:
@@ -79,7 +80,10 @@ def main() -> int:
         listed = set()
         for var in e['variants']:
             listed.update(k for k, v in bank.items() if var in v)
-        listed_items |= listed
+        if e.get('strict'):
+            listed_items |= listed
+        else:
+            listed_soft |= listed
 
         # A head word that never stands alone must always be followed by the
         # rest of the phrase.
@@ -122,7 +126,10 @@ def main() -> int:
         print(f"{e['en']:26} {canon:20} {items:6} {len(listed):7} {len(bad_heads):8} "
               f"{len(gaps):9}")
 
-    print(f"\nitems using a listed wrong wording: {len(listed_items)}")
+    print(f"\nitems using a listed wrong wording (strict, fails the build): "
+          f"{len(listed_items)}")
+    print(f"items using a listed wording on a term that is reported rather than "
+          f"enforced: {len(listed_soft)}")
     for line in listed_items and sorted(listed_items)[:12]:
         pass
     if listed_items:
