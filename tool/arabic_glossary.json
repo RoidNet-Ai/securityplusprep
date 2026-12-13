@@ -44,7 +44,10 @@
    ],
    "strict": true,
    "why": "المساحات is spaces. Three items said spaces where the English said scanners.",
-   "match": "scann"
+   "match": "scann",
+   "also": [
+    "ماسح"
+   ]
   },
   {
    "en": "adoption",
@@ -68,16 +71,22 @@
    "variants": [],
    "strict": false,
    "why": "مستغل appears as the adjective 'exploited', which is correct.",
-   "match": "exploit"
+   "match": "exploit",
+   "also": [
+    "يستغل",
+    "استغل"
+   ]
   },
   {
    "en": "hash",
    "canonical": "تجزئة",
    "variants": [
-    "هاش"
+    "بصمة",
+    "بصمات",
+    "البصمة"
    ],
    "strict": false,
-   "why": "No occurrence of هاش today; kept so it cannot creep in.",
+   "why": "Canonical تجزئة for the hash, function and value alike, on the rule that one English word gets one Arabic word so the student can carry the mapping into an English exam. بصمة is correct Arabic for a hash too, which is exactly why it had to go: two keys for one lock. It stays only where the English says fingerprint, so this entry is reported rather than enforced; the English-side coverage check is what enforces it, because it never fires on a fingerprint item.",
    "match": "\\bhash|\\bdigest"
   },
   {
@@ -103,6 +112,9 @@
    "then": [
     " الحماية",
     " حماية"
+   ],
+   "also": [
+    "جدار حماية"
    ]
   },
   {
@@ -121,7 +133,15 @@
    "variants": [],
    "strict": false,
    "why": "Canonical تشفير. The 11 ترميز items were read one by one and are tokenization or output encoding, not encryption; the 2 تعمية items are the obscurity pair above. Both belong to other concepts, so neither is a variant here.",
-   "match": "encrypt"
+   "match": "encrypt",
+   "also": [
+    "يشفّر",
+    "يشفر",
+    "تشفّر",
+    "مشفّر",
+    "مشفر",
+    "مشفرة"
+   ]
   },
   {
    "en": "credentials",
@@ -155,10 +175,11 @@
    "en": "authorization",
    "canonical": "التصريح",
    "variants": [
+    "التفويض",
     "التخويل"
    ],
    "strict": false,
-   "why": "Recorded, not enforced. The bank splits authorization between التصريح (4 authorization items) and التفويض (5), and both read correctly, so the choice belongs to a native reader. التفويض is left out of the variant list because it also carries delegation in 5 more items, which would make the count lie. التخويل is listed so a third word cannot creep in.",
+   "why": "Canonical التصريح, same one-word rule. التفويض was the other rendering for authorization; it stays in the language for delegation, which is a different concept, so this entry reports rather than enforces and the English-side coverage check enforces the concept.",
    "match": "authoriz"
   },
   {
@@ -167,7 +188,10 @@
    "variants": [],
    "strict": false,
    "why": "Bare الترميز carries both encoding (11 items) and tokenization in this bank, so a reader can conflate them. sp-061 already says الترميز بالرموز, which disambiguates without changing the word; new items should use that phrase. Recorded, not enforced.",
-   "match": "tokeni[sz]"
+   "match": "tokeni[sz]",
+   "also": [
+    "الترميز بالرموز"
+   ]
   },
   {
    "en": "access control",
@@ -183,7 +207,7 @@
    "variants": [],
    "strict": false,
    "why": "Changed from التشفير المتماثل on the user-facing decision that symmetric is المتناظر in standard Arabic technical usage. That frees المتماثل for homomorphic. No variants listed, because التشفير المتماثل is now the canonical for homomorphic and a variant list would flag the right answer.",
-   "match": "symmetric"
+   "match": "\\bsymmetric"
   },
   {
    "en": "homomorphic encryption",

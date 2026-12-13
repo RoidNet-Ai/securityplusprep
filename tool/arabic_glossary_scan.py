@@ -43,7 +43,13 @@ def _canonical_pattern(canonical):
     for w in canonical.split():
         if w.startswith('ال') and len(w) > 3:
             w = w[2:]
-        words.append('(?:ال)?' + re.escape(w))
+        escaped = re.escape(w)
+        # A feminine noun has a plural that does not contain the singular:
+        # تجزئة is written تجزئات in the plural, ثغرة becomes ثغرات. Without
+        # this the check calls a correct plural a missing term.
+        if w.endswith('ة'):
+            escaped = re.escape(w[:-1]) + '(?:ة|ات)'
+        words.append('(?:ال)?' + escaped)
     return re.compile(r'\s+'.join(words))
 
 
@@ -102,9 +108,15 @@ def main() -> int:
         if pattern:
             rx = re.compile(pattern, re.I)
             canon_rx = _canonical_pattern(canon)
+            # Morphological variants of the same root (the verb of a noun, the
+            # singular of a plural) are the same word, not a different one.
+            also_rx = [re.compile(p) for p in e.get('also', [])]
             for k, v in bank.items():
-                if k in english and rx.search(english[k]) and not canon_rx.search(v):
-                    gaps.append(k)
+                if k not in english or not rx.search(english[k]):
+                    continue
+                if canon_rx.search(v) or any(p.search(v) for p in also_rx):
+                    continue
+                gaps.append(k)
         coverage_gaps[e['en']] = gaps
 
         print(f"{e['en']:26} {canon:20} {items:6} {len(listed):7} {len(bad_heads):8} "
