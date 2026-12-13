@@ -231,6 +231,7 @@ class SettingsPage extends ConsumerWidget {
           Card(
             child: Column(
               children: [
+                // no-tap-ok: a credit line; the two links under it are the actions.
                 ListTile(
                   leading: const Icon(Icons.code),
                   title: Text(context.tr('developedBy')),

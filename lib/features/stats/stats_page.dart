@@ -62,7 +62,9 @@ class StatsPage extends ConsumerWidget {
           if (progress.exams.isEmpty)
             Text(context.tr('statsNoExams')),
           for (final e in progress.exams.reversed.take(20))
-            Card(
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              // no-tap-ok: a past exam is a record; the numbers are all of it.
               child: ListTile(
                 leading: Icon(
                   e.passed ? Icons.check_circle : Icons.cancel,

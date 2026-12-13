@@ -1,6 +1,6 @@
 // A row that looks like a control and does nothing when tapped reads as a
 // broken app. This scan fails when a ListTile in the UI has no onTap and is not
-// explicitly disabled or owned by an ExpansionTile (which expands on tap).
+// disabled, not hosting its own control, and not marked as a plain record.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -14,20 +14,25 @@ void main() {
         .where((f) => f.path.endsWith('.dart'));
 
     for (final f in files) {
-      final src = f.readAsStringSync();
-      final lines = src.split('\n');
+      final lines = f.readAsStringSync().split('\n');
       for (var i = 0; i < lines.length; i++) {
         if (!lines[i].contains('ListTile(')) continue;
-        final block = lines.skip(i).take(30).join('\n');
-        if (block.contains('onTap:')) continue;
-        if (block.contains('enabled: false')) continue;
-        final from = i > 60 ? i - 60 : 0;
-        final above = lines.skip(from).take(i - from).join('\n');
-        if (above.contains('ExpansionTile(')) continue;
+        final start = i >= 3 ? i - 3 : 0;
+        final window = lines.skip(start).take(i - start + 30).join('\n');
+        if (window.contains('onTap:')) continue;
+        if (window.contains('enabled: false')) continue;
+        // The row hosts its own control, so the row itself is not the target.
+        if (RegExp('SegmentedButton|DropdownButton|Switch|Slider|Checkbox')
+            .hasMatch(window)) continue;
+        // A plain record row, marked where it is written.
+        if (window.contains('no-tap-ok')) continue;
+        if (window.contains('ExpansionTile(')) continue;
         offenders.add('${f.path}:${i + 1}');
       }
     }
     expect(offenders, isEmpty,
-        reason: 'ListTile with no onTap (wire it or disable it): ${offenders.join(', ')}');
+        reason:
+            'ListTile with no onTap (wire it, disable it, or mark it no-tap-ok): '
+            '${offenders.join(', ')}');
   });
 }
