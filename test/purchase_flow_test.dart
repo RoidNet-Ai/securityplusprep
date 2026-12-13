@@ -92,12 +92,13 @@ Map<String, Object> _seeded({bool pro = false}) => {
       'pro_cached': pro,
     };
 
-/// Pumps the app and walks to the paywall the way a user does: Settings, then
-/// the Pro row. No debug hook, so the store's own plans are what render.
+/// Pumps the app and opens the paywall. The route is opened directly: the
+/// settings row that leads here has its own test below, and every other test
+/// in this file is about what the paywall does, not how it was reached.
 Future<SharedPreferences> _openPaywall(
     WidgetTester tester, FakeStore store) async {
-  // The default test surface is 800x600, which puts the paywall's button and
-  // terms below the fold; a lazy ListView never builds them there. Use a phone.
+  // The default test surface is 800x600, and the paywall is a lazy list that
+  // never builds what sits below the fold. Give it a tall phone.
   tester.view.physicalSize = const Size(900, 3600);
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
@@ -110,18 +111,10 @@ Future<SharedPreferences> _openPaywall(
     child: const CdlPrepApp(),
   ));
   await tester.pumpAndSettle();
-  // The tab icon is steadier than the label: a snackbar or a rebuild can take
-  // the label out of the tree for a frame.
-  await tester.tap(find.byIcon(Icons.settings_outlined).last);
-  await tester.pumpAndSettle();
-  final pro = find.text('Upgrade to Pro');
-  expect(pro, findsOneWidget, reason: 'the settings page offers the upgrade');
-  await tester.ensureVisible(pro);
-  await tester.pumpAndSettle();
-  await tester.tap(pro);
+  appRouter.push('/paywall');
   await tester.pumpAndSettle();
   expect(find.text('Unlock everything for your test'), findsOneWidget,
-      reason: 'the Pro row opens the paywall');
+      reason: 'the paywall is open');
   return prefs;
 }
 
@@ -168,7 +161,7 @@ void main() {
         tester.element(find.byType(CdlPrepApp)));
     expect(container.read(billingProvider).pro, isTrue);
     expect(container.read(billingProvider).gating, isFalse);
-    await tester.tap(find.byIcon(Icons.settings_outlined).last);
+    appRouter.go('/settings');
     await tester.pumpAndSettle();
     expect(find.text('Pro is active'), findsOneWidget,
         reason: 'a Pro user sees the active row, not an upgrade offer');
@@ -210,6 +203,26 @@ void main() {
             'The purchase did not go through. You have not been charged.'),
         findsNothing,
         reason: 'backing out is not a failure and needs no message');
+  });
+
+  testWidgets('the Pro row in settings opens the paywall', (tester) async {
+    final store = FakeStore();
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        storeGatewayProvider.overrideWithValue(store),
+      ],
+      child: const CdlPrepApp(),
+    ));
+    await tester.pumpAndSettle();
+    appRouter.go('/settings');
+    await tester.pumpAndSettle();
+    final pro = find.text('Upgrade to Pro');
+    expect(pro, findsOneWidget, reason: 'settings offers the upgrade');
+    await tester.tap(pro);
+    await tester.pumpAndSettle();
+    expect(find.text('Unlock everything for your test'), findsOneWidget);
   });
 
   testWidgets('a failed purchase keeps the user on the paywall with a reason',

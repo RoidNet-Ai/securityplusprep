@@ -93,6 +93,10 @@ final _router = GoRouter(
   ],
 );
 
+/// The app's router, exposed so a test can open a screen without depending on
+/// a tap that a rebuild can move out from under it.
+GoRouter get appRouter => _router;
+
 class CdlPrepApp extends ConsumerWidget {
   const CdlPrepApp({super.key});
 
