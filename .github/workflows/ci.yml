@@ -65,7 +65,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: securityplusprep-release-manifest
-          path: android/app/build/intermediates/**/AndroidManifest.xml
+          path: build/app/intermediates/**/AndroidManifest.xml
           if-no-files-found: error
 
       - name: flutter build apk --release --target-platform android-arm64
