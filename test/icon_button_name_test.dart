@@ -55,8 +55,13 @@ List<String> unnamedControls(WidgetTester tester) {
 
     var hasIcon = false;
     var hasText = false;
+    // An Icon paints itself through a Text, so the walk must stop at the icon
+    // rather than count its own glyph as a label.
     void visit(Element node) {
-      if (node.widget is Icon) hasIcon = true;
+      if (node.widget is Icon) {
+        hasIcon = true;
+        return;
+      }
       if (node.widget is Text || node.widget is RichText) hasText = true;
       node.visitChildren(visit);
     }
@@ -80,6 +85,7 @@ List<String> unnamedControls(WidgetTester tester) {
     }
 
     void deep(Element n) {
+      if (n.widget is Icon) return;
       named(n);
       n.visitChildren(deep);
     }
