@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/digits.dart';
 import '../../core/config/app_config.dart';
+import '../../core/exam/full_mock.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/plural.dart';
 import '../../core/l10n/strings.dart';
@@ -38,6 +39,33 @@ class ExamPage extends ConsumerWidget {
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 16),
+          if (all.isNotEmpty) ...[
+            _ExamTile(
+              title: context.tr('examFullMock'),
+              count: AppConfig.fullMockQuestionCount,
+              timeSec: AppConfig.fullMockDurationSec,
+              icon: Icons.workspace_premium_outlined,
+              onTap: () {
+                final paper = buildFullMock(categories: cats, all: all);
+                if (paper.isEmpty) return;
+                context.push('/quiz',
+                    extra: QuizConfig(
+                      title: context.tr('examFullMock'),
+                      questions: paper,
+                      mode: QuizMode.exam,
+                      categoryId: 'fullmock',
+                      timeLimitSec: AppConfig.fullMockDurationSec,
+                    ));
+              },
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 4, right: 4, bottom: 12),
+              child: Text(
+                context.tr('examFullMockNote'),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+          ],
           if (all.isNotEmpty)
             _ExamTile(
               title: context.tr('examAllMixed'),

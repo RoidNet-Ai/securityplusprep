@@ -131,6 +131,9 @@ class Strings {
       'examMinutes': '~{n} min',
       'examStart': 'Start exam',
       'examAllMixed': 'All categories mixed',
+      'examFullMock': 'Full-length mock',
+      'examFullMockNote':
+          'The real paper is up to 90 questions in 90 minutes. This mock is that length and that clock, split across the five domains the way the exam splits them.',
 
       // Results
       'resultsPassed': 'You passed',
@@ -407,6 +410,9 @@ Every question still carries its own explanation and source reference. A short s
       'examMinutes': '~{n} min',
       'examStart': 'Empezar examen',
       'examAllMixed': 'Todas las categorías mezcladas',
+      'examFullMock': 'Simulacro completo',
+      'examFullMockNote':
+          'El examen real tiene hasta 90 preguntas en 90 minutos. Este simulacro usa esa duración y ese reloj, repartido entre los cinco dominios como en el examen.',
       'resultsPassed': 'Aprobaste',
       'resultsFailed': 'Sigue practicando',
       'resultsScore': '{correct} / {total} correctas',
@@ -667,6 +673,9 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'examMinutes': 'نحو {q}',
       'examStart': 'ابدأ الاختبار',
       'examAllMixed': 'كل الأقسام مختلطة',
+      'examFullMock': 'المحاكاة الكاملة',
+      'examFullMockNote':
+          'الورقة الحقيقية تصل إلى 90 سؤالًا في 90 دقيقة. هذه المحاكاة بالطول والمدة نفسيهما، موزعة على المجالات الخمسة كما يوزعها الاختبار.',
       'resultsPassed': 'لقد نجحت',
       'resultsFailed': 'واصل التدريب',
       'resultsScore': '{correct} / {total} صحيحة',

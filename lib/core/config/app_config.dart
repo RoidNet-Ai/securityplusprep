@@ -29,6 +29,17 @@ class AppConfig {
   static const double passScore = 0.83; // 750/900 scaled, like the real SY0-801
   static const int examTimePerQuestionSec = 60;
 
+  /// The published shape of the real paper: a maximum of 90 questions in 90
+  /// minutes, a mix of multiple-choice and performance-based questions
+  /// (comptia.org/en-us/certifications/security/v8/). The short mocks stay for
+  /// daily practice; this one is the paper a student has to sit before the
+  /// exam, so it carries the real length and the real clock.
+  static const int fullMockQuestionCount = 90;
+  static const int fullMockDurationSec = 90 * 60;
+
+  /// Domain share of the paper, in manifest order: 16/24/19/27/14.
+  static const List<double> domainWeights = [0.16, 0.24, 0.19, 0.27, 0.14];
+
   // Daily goal options (questions/day)
   static const List<int> dailyGoalOptions = [10, 20, 30];
   static const int defaultDailyGoal = 20;
