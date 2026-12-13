@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/ads/banner_ad_bar.dart';
 import '../../core/data/question_repository.dart';
+import '../../core/l10n/plural.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
@@ -206,7 +207,10 @@ class _WeakDomainCard extends ConsumerWidget {
                     Text(
                       practised
                           ? context.tr('weakestAccuracy', {'pct': '$pct'})
-                          : context.tn('questionsCount', m.total),
+                          : context.tr('questionsCount', {
+                              'q': countPhrase(m.total, countQuestions,
+                                  Localizations.localeOf(context).languageCode),
+                            }),
                       style: theme.textTheme.bodyMedium
                           ?.copyWith(color: scheme.onSurfaceVariant),
                     ),
@@ -309,7 +313,10 @@ class _DomainRow extends ConsumerWidget {
                     Text(
                         empty
                             ? context.tr('comingSoon')
-                            : context.tn('questionsCount', qs.length),
+                            : context.tr('questionsCount', {
+                                'q': countPhrase(qs.length, countQuestions,
+                                    Localizations.localeOf(context).languageCode),
+                              }),
                         style: theme.textTheme.bodySmall
                             ?.copyWith(color: scheme.onSurfaceVariant)),
                   ],

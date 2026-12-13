@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/config/app_config.dart';
 import '../../core/data/question_repository.dart';
+import '../../core/l10n/plural.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../quiz/session.dart';
@@ -109,8 +110,13 @@ class _ExamTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final countStr = context.tn('examQuestions', count);
-    final minStr = context.tn('examMinutes', (timeSec / 60).round());
+    final lang = Localizations.localeOf(context).languageCode;
+    final countStr = context.tr('examQuestions', {
+      'q': countPhrase(count, countQuestions, lang),
+    });
+    final minStr = context.tr('examMinutes', {
+      'q': countPhrase((timeSec / 60).round(), countMinutes, lang),
+    });
     return Card(
       child: ListTile(
         leading:

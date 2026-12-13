@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/config/app_config.dart';
 import '../../core/billing/billing.dart';
+import '../../core/l10n/plural.dart';
 import '../../core/l10n/strings.dart';
 import '../paywall/paywall_page.dart';
 import '../../core/state/app_state.dart';
@@ -102,8 +103,11 @@ class SettingsPage extends ConsumerWidget {
                   leading: const Icon(Icons.flag_outlined),
                   title: Text(context.tr('settingsDailyGoal')),
                   subtitle: Text(
-                    context.tn(
-                        'settingsDailyGoalSub', progress.dailyGoal),
+                    context.tr('settingsDailyGoalSub', {
+                      'n': '${progress.dailyGoal}',
+                      'q': countPhrase(progress.dailyGoal, countQuestions,
+                          Localizations.localeOf(context).languageCode),
+                    }),
                   ),
                   trailing: DropdownButton<int>(
                     value: progress.dailyGoal,

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/ads/banner_ad_bar.dart';
 import '../../core/data/question_repository.dart';
+import '../../core/l10n/plural.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
@@ -87,9 +88,12 @@ class _PracticeTile extends ConsumerWidget {
       child: ExpansionTile(
         title: Text(context.cat(category.id, category.title)),
         subtitle: Text(
-          context.tn('practiceTileSub', questions.length, {
+          context.tr('practiceTileSub', {
+            'n': '${questions.length}',
             'a': '$answered',
             'm': '${missed.length}',
+            'q': countPhrase(questions.length, countQuestions,
+                Localizations.localeOf(context).languageCode),
           }),
         ),
         childrenPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 12),

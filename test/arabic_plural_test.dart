@@ -57,24 +57,24 @@ void main() {
     expect(countPhrase(45, countMinutes, 'ar'), '٤٥ دقيقة');
   });
 
-  test('the Arabic string table picks a form for each count', () {
+  test('the Arabic table takes the count as an inflected phrase', () {
+    // The table holds the sentence; the count arrives already carrying its
+    // noun, so the sentence never has to know how Arabic counts.
     final ar = Strings('ar');
-    expect(ar.tn('questionsCount', 1), 'سؤال واحد');
-    expect(ar.tn('questionsCount', 2), 'سؤالان');
-    expect(ar.tn('questionsCount', 3), '٣ أسئلة');
-    expect(ar.tn('questionsCount', 11), '١١ سؤالًا');
-    expect(ar.tn('questionsCount', 100), '١٠٠ سؤال');
-    expect(ar.tn('examQuestions', 3), '٣ أسئلة');
-    expect(ar.tn('examMinutes', 2), 'دقيقتان');
-    expect(ar.tn('examMinutes', 45), 'نحو ٤٥ دقيقة');
-    expect(ar.tn('settingsDailyGoalSub', 1), 'سؤال واحد يوميًا');
-    expect(ar.tn('settingsDailyGoalSub', 3), '٣ أسئلة يوميًا');
-    expect(ar.tn('homeOfBank', 400, {'done': '40', 'total': '400'}),
-        'أجبت عن ٤٠ من ٤٠٠ سؤال');
-    expect(ar.tn('practiceTileSub', 11, {'a': '2', 'm': '1'}),
+    String q(int n) => countPhrase(n, countQuestions, 'ar');
+    expect(ar.t('questionsCount', {'q': q(1)}), 'سؤال واحد');
+    expect(ar.t('questionsCount', {'q': q(3)}), '٣ أسئلة');
+    expect(ar.t('questionsCount', {'q': q(11)}), '١١ سؤالًا');
+    expect(ar.t('questionsCount', {'q': q(100)}), '١٠٠ سؤال');
+    expect(ar.t('examMinutes', {'q': countPhrase(45, countMinutes, 'ar')}),
+        'نحو ٤٥ دقيقة');
+    expect(ar.t('settingsDailyGoalSub', {'q': q(3)}), '٣ أسئلة يوميًا');
+    expect(ar.t('practiceTileSub', {'q': q(11), 'n': '11', 'a': '2', 'm': '1'}),
         '١١ سؤالًا  ·  أُنجز ٢/١١  ·  ١ خاطئة');
-    // A language with no variants falls back to its one string.
-    expect(Strings('en').tn('questionsCount', 3), '3 questions');
+    expect(ar.t('homeOfBank', {'done': '40', 'q': q(400)}),
+        'أجبت عن ٤٠ من ٤٠٠ سؤال');
+    // English keeps its own template and its own {n}.
+    expect(Strings('en').t('questionsCount', {'n': '3'}), '3 questions');
   });
 
   test('English keeps its own forms', () {
