@@ -6175,6 +6175,66 @@
    "explanation": "The roles answer different questions: who decides, who is accountable under the regulation, who operates the controls, and who keeps the labels correct.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "dom": "d1"
+  },
+  {
+   "id": "d1q-0342",
+   "q": "A legacy clinical system cannot support multi-factor authentication and cannot be replaced this year, so the team puts a network access control appliance in front of it that requires a device certificate before traffic reaches the server VLAN. Which control type is the appliance?",
+   "choices": [
+    "Directive",
+    "Compensating",
+    "Deterrent",
+    "Detective"
+   ],
+   "answer": 1,
+   "explanation": "A compensating control stands in for a control the system cannot provide. A directive control states a requirement, a deterrent discourages an attacker, and a detective control would only report what happened.",
+   "source": "SY0-801 objective 1.1 (control types)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0343",
+   "q": "Which AAA function records what an authenticated user did during a session?",
+   "choices": [
+    "Authentication",
+    "Authorization",
+    "Attestation",
+    "Accounting"
+   ],
+   "answer": 3,
+   "explanation": "Accounting logs the activity: what was accessed, when and for how long. Authentication establishes identity and authorization decides what that identity may do.",
+   "source": "SY0-801 objective 1.2 (AAA)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0344",
+   "q": "In a zero trust architecture, which component enforces the decision made for each request?",
+   "choices": [
+    "The policy engine",
+    "The certificate authority",
+    "The policy enforcement point",
+    "The identity provider's directory"
+   ],
+   "answer": 2,
+   "explanation": "The policy engine decides and the policy enforcement point applies that decision to the traffic, usually sitting in front of the resource. The other two supply decisions or credentials, not enforcement.",
+   "source": "SY0-801 objective 1.2 (zero trust)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0345",
+   "q": "A password database stores hashes produced by PBKDF2 with a per-user salt and a high iteration count. Which attack does the iteration count slow down most directly?",
+   "choices": [
+    "Offline brute force against a stolen hash dump",
+    "Online guessing against the login form",
+    "Credential stuffing with breached password pairs",
+    "Session hijacking of an active cookie"
+   ],
+   "answer": 0,
+   "explanation": "Iterations multiply the work for each candidate guess, which only matters when the attacker has the hashes and can guess as fast as the hardware allows. Online guessing is limited by the login path, and the other two do not involve the hash at all.",
+   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
+   "sh": "ok",
+   "dom": "d1"
   }
  ]
 }

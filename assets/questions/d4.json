@@ -8241,6 +8241,66 @@
    "explanation": "Frequency follows how fast the exposure changes: logs change every second and an access list changes when someone joins or leaves.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0352",
+   "q": "Which backup arrangement best protects against ransomware encrypting the production copies?",
+   "choices": [
+    "Three copies on the same storage array",
+    "One full backup each night on a mapped drive",
+    "One copy offline or immutable, one offsite, one online",
+    "Snapshots kept on the same volume as the data"
+   ],
+   "answer": 2,
+   "explanation": "The 3-2-1 pattern only helps when at least one copy cannot be reached or altered by the infection. Copies on the same array, a mapped drive or the same volume are all reachable from the host that is encrypting.",
+   "source": "SY0-801 objective 4.5 (backup strategies)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0353",
+   "q": "An analyst suspects a workstation is compromised but wants to watch the attacker's activity. Which EDR action fits?",
+   "choices": [
+    "Network contain the host and keep collecting telemetry",
+    "Wipe and reimage the host immediately",
+    "Disable the EDR agent to stop alerts",
+    "Move the host to the server VLAN for monitoring"
+   ],
+   "answer": 0,
+   "explanation": "Containment cuts the host off from the network while the agent keeps recording, so the investigation keeps its evidence. Reimaging destroys it, disabling the agent removes the visibility, and moving the host spreads the risk.",
+   "source": "SY0-801 objective 4.7 (endpoint detection and response)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0354",
+   "q": "Which item must a change request carry so that a failed deployment can be reversed?",
+   "choices": [
+    "A list of every affected user",
+    "A tested rollback plan",
+    "The vendor's release notes",
+    "A second approver's phone number"
+   ],
+   "answer": 1,
+   "explanation": "A rollback plan that has been tested is what makes the change reversible. The other items may accompany a request but none of them returns the system to its previous state.",
+   "source": "SY0-801 objective 4.4 (change management)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0355",
+   "q": "Which exercise tests an incident response plan without touching production systems?",
+   "choices": [
+    "A full failover test",
+    "A penetration test",
+    "A vulnerability scan",
+    "A tabletop exercise"
+   ],
+   "answer": 3,
+   "explanation": "A tabletop walks the team through a scenario and the plan on paper. The others act on real systems, which is a different and riskier kind of test.",
+   "source": "SY0-801 objective 4.8 (incident response testing)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

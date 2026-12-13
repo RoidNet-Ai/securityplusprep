@@ -7612,6 +7612,81 @@
    "explanation": "These are the classes that turn a data problem into code execution, which is why they carry the highest severity when reachable.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0395",
+   "q": "An attacker tries one common password against thousands of accounts, staying under the lockout threshold on each. Which attack is this?",
+   "choices": [
+    "Credential stuffing",
+    "Brute force",
+    "Password spraying",
+    "Rainbow table"
+   ],
+   "answer": 2,
+   "explanation": "Spraying uses one or a few passwords across many accounts so no single account trips a lockout. Credential stuffing uses known breached pairs, and a rainbow table attacks stored hashes rather than the login form.",
+   "source": "SY0-801 objective 2.4 (password attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0396",
+   "q": "Employees receive text messages claiming a parcel is held and linking to a page that asks for card details. Which attack is this?",
+   "choices": [
+    "Smishing",
+    "Vishing",
+    "Pharming",
+    "Whaling"
+   ],
+   "answer": 0,
+   "explanation": "Smishing is phishing delivered by SMS. Vishing is the voice equivalent, pharming redirects to a lookalike site without a message, and whaling targets senior executives.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0397",
+   "q": "Users reach a convincing copy of the bank's login page even though they type the correct address, after the local resolver was compromised. Which attack is this?",
+   "choices": [
+    "Smishing",
+    "Pharming",
+    "Shoulder surfing",
+    "Tailgating"
+   ],
+   "answer": 1,
+   "explanation": "Pharming manipulates name resolution so a correct address lands on an attacker's page. There is no lure message to click, which is what separates it from smishing.",
+   "source": "SY0-801 objective 2.2 (social engineering)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0398",
+   "q": "A host keeps contacting an external command server after the user logs out, and its files do not appear in a directory listing. Which malware characteristic fits best?",
+   "choices": [
+    "Logic bomb",
+    "Worm",
+    "Adware",
+    "Rootkit"
+   ],
+   "answer": 3,
+   "explanation": "Hiding its own files and processes from the operating system while keeping a channel out is the signature of a rootkit. A logic bomb waits for a trigger, a worm spreads on its own, and adware shows advertising.",
+   "source": "SY0-801 objective 2.4 (malware)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0399",
+   "q": "Which condition makes a reflected denial of service attack effective?",
+   "choices": [
+    "A network that drops all fragmented packets",
+    "A protocol that replies with a much larger response than the request",
+    "A server that only accepts TLS 1.3",
+    "A client that validates DNSSEC"
+   ],
+   "answer": 1,
+   "explanation": "Reflection amplifies: a small spoofed request with the victim's address produces a large reply aimed at the victim. Dropping fragments, requiring modern TLS and validating DNSSEC all reduce the effect rather than cause it.",
+   "source": "SY0-801 objective 2.4 (denial of service)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }

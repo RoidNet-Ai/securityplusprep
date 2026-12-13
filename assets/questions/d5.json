@@ -4929,6 +4929,51 @@
    "explanation": "A questionnaire is self-reported and a SOC 2 report is tested; treating the first as the second is the most common vendor risk mistake.",
    "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "dom": "d5"
+  },
+  {
+   "id": "d5q-0278",
+   "q": "Which risk value remains once the planned controls are in place?",
+   "choices": [
+    "Residual risk",
+    "Inherent risk",
+    "Risk appetite",
+    "Risk transfer"
+   ],
+   "answer": 0,
+   "explanation": "Residual risk is what is left after treatment. Inherent risk is the exposure before controls, appetite is the level the organisation is willing to accept, and transfer moves part of the loss to another party.",
+   "source": "SY0-801 objective 5.1 (risk management)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0279",
+   "q": "Which clause lets an organisation inspect a supplier's security controls and records?",
+   "choices": [
+    "Service credit",
+    "Right to audit",
+    "Most favoured customer",
+    "Non-disclosure"
+   ],
+   "answer": 1,
+   "explanation": "A right-to-audit clause gives the customer contractual access to evidence, either directly or through an agreed report. Service credits price a failure, and the other two clauses cover pricing and confidentiality.",
+   "source": "SY0-801 objective 5.3 (third-party agreements)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0280",
+   "q": "Who should decide the classification level of a new data set?",
+   "choices": [
+    "The database administrator",
+    "The help desk",
+    "The data owner",
+    "The network team"
+   ],
+   "answer": 2,
+   "explanation": "The owner is accountable for the data and therefore sets its classification and the handling rules that follow. The others implement or support the handling, but the decision belongs to the owner.",
+   "source": "SY0-801 objective 5.1 (data classification)",
+   "sh": "ok",
+   "dom": "d5"
   }
  ]
 }

@@ -6745,6 +6745,66 @@
    "explanation": "Only anonymisation removes the data from scope, and only if re-identification is genuinely impossible; the others still hold personal data under most regimes.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0254",
+   "q": "Which statement about a cloud security group and a network ACL is correct?",
+   "choices": [
+    "The security group is stateful and the network ACL is stateless",
+    "Both are stateless and evaluated in reverse order",
+    "The network ACL is stateful and the security group is stateless",
+    "Both are stateful and apply only to outbound traffic"
+   ],
+   "answer": 0,
+   "explanation": "A security group remembers connections, so a reply to an allowed request is allowed without a rule. A network ACL evaluates each direction separately and needs both rules written.",
+   "source": "SY0-801 objective 3.2 (firewall types)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0255",
+   "q": "Which cookie attribute stops a browser from sending the cookie on a request started by another site?",
+   "choices": [
+    "Secure",
+    "HttpOnly",
+    "Domain",
+    "SameSite"
+   ],
+   "answer": 3,
+   "explanation": "SameSite limits the cookie to same-site requests, which blunts cross-site request forgery. Secure restricts the cookie to HTTPS, HttpOnly hides it from scripts, and Domain widens where it is sent.",
+   "source": "SY0-801 objective 3.2 (web application hardening)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0256",
+   "q": "A mobile app refuses to connect when the server presents a certificate that chains to a different authority than the one built into the app, even though the certificate is valid. Which technique is this?",
+   "choices": [
+    "OCSP stapling",
+    "Certificate pinning",
+    "HSTS preloading",
+    "Mutual TLS"
+   ],
+   "answer": 1,
+   "explanation": "Pinning fixes the expected certificate or authority inside the app, so a valid certificate from another authority is refused. Stapling and HSTS change how validation happens, and mutual TLS authenticates the client too.",
+   "source": "SY0-801 objective 3.4 (certificate management)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0257",
+   "q": "Which placement of a public web server follows the screened subnet design?",
+   "choices": [
+    "In a subnet between two firewalls, separated from the internal network",
+    "On the internal network behind one firewall",
+    "On the same host as the database server",
+    "In the management VLAN with the hypervisors"
+   ],
+   "answer": 0,
+   "explanation": "A screened subnet, also called a DMZ, puts internet-facing hosts in their own segment so a compromise does not start inside the internal network. The other placements put the exposed host next to the assets it should be separated from.",
+   "source": "SY0-801 objective 3.2 (network segmentation)",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }

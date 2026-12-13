@@ -22,7 +22,12 @@ void main() {
             'nothing');
 
     final log = <String>{};
-    final idLine = RegExp(r'^[a-z]{2,3}-\d{3,4}$');
+    // The log holds two id schemes: the pre-rename one (sq-146, sp-001) and the
+    // current per-domain one (d1q-0342, which carries a digit inside the prefix).
+    // The old pattern only matched the first, so a current-scheme id written into
+    // the log was invisible to this gate and the item stayed unaudited while the
+    // log looked like it covered it.
+    final idLine = RegExp(r'^[a-z][a-z0-9]*-\d{3,4}$');
     for (final line in File('tool/arabic_read_log.txt').readAsLinesSync()) {
       final t = line.trim();
       if (idLine.hasMatch(t)) log.add(t);

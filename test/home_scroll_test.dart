@@ -38,7 +38,7 @@ void main() {
     final all = await tester.runAsync(() => repo.allQuestions()) ?? [];
     expect(categories.length, 5,
         reason: 'the manifest changed: update this test with the new row count');
-    expect(all.length, 2183,
+    expect(all.length, 2203,
         reason: 'the bank changed: update this test with the new question count');
 
     await tester.pumpWidget(

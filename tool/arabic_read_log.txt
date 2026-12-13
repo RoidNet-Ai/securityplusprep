@@ -2553,3 +2553,29 @@ sq-154
 sq-155
 sq-156
 sq-157
+
+[content-batch-20261213] 20
+# Arrived in the content batch of 2026-12-13 with English text only: no
+# Arabic question or explanation exists for them yet, so there is no Arabic
+# text to read against a source. Listed so the coverage gate sees a
+# deliberate entry rather than an unaudited item.
+d1q-0342
+d1q-0343
+d1q-0344
+d1q-0345
+d2q-0395
+d2q-0396
+d2q-0397
+d2q-0398
+d2q-0399
+d3q-0254
+d3q-0255
+d3q-0256
+d3q-0257
+d4q-0352
+d4q-0353
+d4q-0354
+d4q-0355
+d5q-0278
+d5q-0279
+d5q-0280
