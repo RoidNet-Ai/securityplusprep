@@ -14,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:securityplusprep/core/data/question_repository.dart';
+import 'package:securityplusprep/core/l10n/plural.dart';
 import 'package:securityplusprep/core/l10n/strings.dart';
 import 'package:securityplusprep/core/state/app_state.dart';
 import 'package:securityplusprep/core/theme/app_theme.dart';
@@ -94,6 +95,18 @@ void main() {
           expect(find.textContaining(word), findsWidgets,
               reason: 'the count row never rendered on the home screen in $lang, '
                   'so this test would pass over nothing');
+        }
+
+        if (entry.key == 'home') {
+          // Meaning, not pixels: the row must read exactly the phrase the
+          // plural helper builds for that count. A template that adds a noun of
+          // its own shows "429 questions questions" and is caught here.
+          final d1 = (await tester.runAsync(() => repo.questionsFor('d1')))!;
+          expect(d1, isNotEmpty, reason: 'd1 loaded empty');
+          final expected =
+              countPhrase(d1.length, countQuestions, lang);
+          expect(find.text(expected), findsWidgets,
+              reason: 'the home row should read "$expected" in $lang');
         }
 
         final rendered = <String>[];
