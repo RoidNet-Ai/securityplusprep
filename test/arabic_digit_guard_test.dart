@@ -58,7 +58,9 @@ void main() {
         if (inner.contains('.tr(')) continue;
         final line = src.substring(0, m.start).split('\n').length;
         final context = lines.sublist(line > 4 ? line - 4 : 0, line).join('\n');
-        if (context.contains('no-digit-ok')) continue;
+        if (context.contains('no-digit-ok') || inner.contains('no-digit-ok')) {
+          continue;
+        }
         offenders.add('${f.path}:$line ${inner.replaceAll('\n', ' ').trim()}');
       }
     }

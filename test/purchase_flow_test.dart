@@ -24,8 +24,7 @@ const _plans = [
       kind: BillingConfig.yearly,
       priceString: r'$59.99',
       price: 59.99,
-      currency: r'$',
-      hasIntroOffer: true),
+      currency: r'$'),
   StorePlan(
       id: 'p.lifetime', kind: BillingConfig.lifetime, priceString: r'$149.99', price: 149.99, currency: r'$'),
 ];
@@ -163,7 +162,9 @@ void main() {
     final store = FakeStore(owns: false, restoreFinds: true);
     final prefs = await _openPaywall(tester, store);
 
-    await tester.tap(find.text('Restore purchases').last);
+    final restore = find.text('Restore purchases');
+    expect(restore, findsWidgets, reason: 'the paywall offers restore');
+    await tester.tap(restore.last);
     await tester.pumpAndSettle();
 
     expect(store.restores, 1);
