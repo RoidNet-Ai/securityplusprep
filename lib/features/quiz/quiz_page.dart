@@ -219,7 +219,12 @@ class _QuizPageState extends ConsumerState<QuizPage> {
           actions: [
             IconButton(
               tooltip: context.tr('glossaryTitle'),
-              icon: const Icon(Icons.abc),
+              // A book, not the letters "abc": the letters read as a text-size
+              // control, and one person who has stared at this screen for hours
+              // read them that way. The open book stays for the source link, so
+              // this is the closed one and the two are not mistaken for each
+              // other.
+              icon: const Icon(Icons.book_outlined),
               onPressed: () => context.push('/glossary'),
             ),
             IconButton(

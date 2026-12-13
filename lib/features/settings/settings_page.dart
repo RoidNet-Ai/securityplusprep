@@ -221,7 +221,7 @@ class SettingsPage extends ConsumerWidget {
                   onTap: () => context.push('/guides'),
                 ),
                 ListTile(
-                  leading: const Icon(Icons.abc),
+                  leading: const Icon(Icons.book_outlined),
                   title: Text(context.tr('glossaryTitle')),
                   onTap: () => context.push('/glossary'),
                 ),
