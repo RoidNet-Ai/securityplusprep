@@ -62,3 +62,4 @@ FWaaS SWG ZTNA
 SAE
 Kerberoasting
 SPN
+Syslog Windows sudo systemd AZ RMM GDPR
