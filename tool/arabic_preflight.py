@@ -72,6 +72,17 @@ def main() -> int:
             fail('glossary canonical used',
                  f'the bank never uses "{canonical}" for "{entry["en"]}"')
 
+    # The one analyze failure this project has hit from a new file: importing
+    # package:flutter/material.dart, which is deprecated here in favour of
+    # material_ui, and which fails the build on an info-level finding. Flutter
+    # is not installed in the agent sandbox, so analyze cannot be run before a
+    # push; this catches the case that actually happened.
+    import pathlib
+    for path in list(pathlib.Path('lib').rglob('*.dart')) + list(pathlib.Path('test').rglob('*.dart')):
+        text = path.read_text(encoding='utf-8')
+        if "package:flutter/material.dart" in text or "flutter_localizations" in text:
+            fail('deprecated import', f'{path}: import material_ui instead')
+
     for check, detail in failures[:40]:
         print(f'{check}: {detail}')
     if failures:
