@@ -6355,6 +6355,51 @@
    "source": "CompTIA SY0-801 objectives 1.3 (public key infrastructure and certificate lifecycle management)",
    "sh": "ok",
    "dom": "d1"
+  },
+  {
+   "id": "d1q-0354",
+   "q": "A sign-in must resist a proxy that relays the real site to the user and steals the session. Which credential type is built to stop that?",
+   "choices": [
+    "A WebAuthn credential bound to the site's origin",
+    "A TOTP code from an authenticator app",
+    "A one-time code sent by SMS",
+    "A password with a long random value"
+   ],
+   "answer": 0,
+   "explanation": "WebAuthn signs a challenge with a key bound to the relying party's origin, so a phishing proxy on another origin cannot produce a valid assertion. Codes, whether generated or sent, can be relayed by the proxy.",
+   "source": "CompTIA SY0-801 objectives 1.1 (phishing-resistant authentication); W3C Web Authentication",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0355",
+   "q": "A policy review asks for password rules that follow current NIST guidance. Which change does that call for?",
+   "choices": [
+    "Require a longer minimum length and stop forcing periodic rotation",
+    "Require a special character from every class and rotate every 60 days",
+    "Cap the length at 12 characters so it is easy to type",
+    "Require the user's department name in the password"
+   ],
+   "answer": 0,
+   "explanation": "NIST SP 800-63B favours length over composition rules and advises against forced periodic rotation, because rotation pushes people toward predictable increments. Composition rules and short caps work against both goals.",
+   "source": "CompTIA SY0-801 objectives 1.1 (password policies); NIST SP 800-63B section 5.1.1",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0356",
+   "q": "Users are approving push notifications they did not request, and one approval let an attacker in. Which control makes that harder?",
+   "choices": [
+    "Number matching, where the user must type the number shown on the sign-in screen",
+    "A longer push notification timeout",
+    "Allowing push approval from any device on the account",
+    "Reducing the password length requirement"
+   ],
+   "answer": 0,
+   "explanation": "Number matching requires the person approving to see the number on the screen they are signing in from, which defeats an approval prompted by an attacker. Fatigue attacks rely on the prompt being approvable without looking at the origin.",
+   "source": "CompTIA SY0-801 objectives 1.1 (MFA fatigue and number matching)",
+   "sh": "ok",
+   "dom": "d1"
   }
  ]
 }

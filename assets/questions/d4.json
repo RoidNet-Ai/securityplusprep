@@ -8511,6 +8511,21 @@
    "source": "CompTIA SY0-801 objectives 3.1 (supply chain controls: internal artefact repositories)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0370",
+   "q": "A domain resolves to a different set of addresses every few minutes, all of them proxies, and the name never changes. Which technique is that?",
+   "choices": [
+    "Fast flux",
+    "A domain generation algorithm",
+    "DNS cache poisoning",
+    "A sinkhole"
+   ],
+   "answer": 0,
+   "explanation": "Fast flux keeps the name stable and rotates the addresses through a pool of compromised hosts, so blocking one address achieves nothing and the hosting is hard to trace. A DGA changes the name instead.",
+   "source": "CompTIA SY0-801 objectives 4.5 (indicators of compromise: fast flux)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

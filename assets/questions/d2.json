@@ -7852,6 +7852,81 @@
    "source": "CompTIA SY0-801 objectives 2.4 (application control: allowlisting and denylisting)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0411",
+   "q": "Malware on a Windows host reads another process's memory to recover cached credentials. Which target is it after?",
+   "choices": [
+    "The LSASS process",
+    "The page file's free space",
+    "The DNS client cache",
+    "The print spooler"
+   ],
+   "answer": 0,
+   "explanation": "The Local Security Authority Subsystem Service holds credential material for the session, which is why dumping it is the standard step after gaining a foothold. Tools need a handle to that process, which is what endpoint detection watches for.",
+   "source": "CompTIA SY0-801 objectives 2.2 and 2.4 (credential access: LSASS dumping)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0412",
+   "q": "An attacker with administrative access to a domain controller copies the directory database file to extract every account hash. Which file is it?",
+   "choices": [
+    "NTDS.dit",
+    "The SAM hive on a workstation",
+    "The Group Policy template store",
+    "The SYSVOL share"
+   ],
+   "answer": 0,
+   "explanation": "NTDS.dit is the Active Directory database on a domain controller, so a copy of it is a copy of every account's hash. The SAM hive holds only local accounts on the machine it came from.",
+   "source": "CompTIA SY0-801 objectives 2.2 (credential access against directory services)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0413",
+   "q": "Malware resolves a new random domain every few hours, and the list can be predicted by the operator in advance. What is that technique?",
+   "choices": [
+    "A domain generation algorithm",
+    "Fast flux DNS",
+    "DNS tunnelling",
+    "A sinkhole"
+   ],
+   "answer": 0,
+   "explanation": "A domain generation algorithm derives many candidate names from a seed, so blocking the observed names does not help and the implant tries the next. Fast flux keeps one name and rotates the addresses behind it.",
+   "source": "CompTIA SY0-801 objectives 2.4 (command and control techniques: DGA)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0414",
+   "q": "Traffic to the internet looks like ordinary pings, but the payloads carry a command channel. Which technique is that?",
+   "choices": [
+    "ICMP tunnelling",
+    "DNS tunnelling",
+    "A reverse shell over HTTPS",
+    "Port knocking"
+   ],
+   "answer": 0,
+   "explanation": "ICMP tunnelling hides data inside echo request and reply payloads, which many networks allow outbound. A detector looks at payload size, frequency and entropy rather than at the protocol alone.",
+   "source": "CompTIA SY0-801 objectives 2.4 (exfiltration and command and control over allowed protocols)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0415",
+   "q": "After encrypting a victim's files, an attacker also steals them and threatens to publish unless paid. What is that called?",
+   "choices": [
+    "Double extortion",
+    "A logic bomb",
+    "A watering hole attack",
+    "A denial of service"
+   ],
+   "answer": 0,
+   "explanation": "Double extortion adds the threat of disclosure to the encryption, so restoring from backup no longer removes the attacker's leverage. That is why exfiltration has to be detected and reported, not just the encryption.",
+   "source": "CompTIA SY0-801 objectives 2.3 (ransomware and extortion tactics)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }
