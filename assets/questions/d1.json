@@ -6295,6 +6295,21 @@
    "source": "CompTIA SY0-801 objectives 1.1 (authentication factors, passwordless and FIDO2); FIDO Alliance passkey specification",
    "sh": "ok",
    "dom": "d1"
+  },
+  {
+   "id": "d1q-0350",
+   "q": "A web application accepts a signed token from a browser and trusts the permissions written inside it. Which flaw matters most here?",
+   "choices": [
+    "The token's signature is not verified, so a client can edit the claims",
+    "The token is too long for a cookie",
+    "The token uses base64 encoding",
+    "The token expires after an hour"
+   ],
+   "answer": 0,
+   "explanation": "A JSON Web Token carries its claims in clear text, so the signature is the only thing that makes it trustworthy. If the application reads the claims without verifying the signature, a client can rewrite its own role.",
+   "source": "CompTIA SY0-801 objectives 1.2 (identity and access management: token handling); OWASP JSON Web Token guidance",
+   "sh": "ok",
+   "dom": "d1"
   }
  ]
 }

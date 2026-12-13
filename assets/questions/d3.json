@@ -6865,6 +6865,36 @@
    "source": "CompTIA SY0-801 objectives 3.1 (secure application development and deployment); container image scanning",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0262",
+   "q": "A user plugs a second switch into two wall ports, and a switching loop forms. Which control stops the loop from taking the network down?",
+   "choices": [
+    "Spanning Tree Protocol with BPDU guard on the access ports",
+    "Port mirroring on the uplink",
+    "DHCP snooping on the VLAN",
+    "Dynamic ARP inspection on the VLAN"
+   ],
+   "answer": 0,
+   "explanation": "Spanning Tree blocks the redundant path, and BPDU guard disables an access port that receives a bridge protocol data unit, which is what an unauthorised switch sends. The other controls defend against address spoofing, not loops.",
+   "source": "CompTIA SY0-801 objectives 3.2 (network segmentation and switching controls: loop prevention)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0263",
+   "q": "Every service in a cluster must prove its identity to the others and encrypt traffic between them, without changing the application code. What provides that?",
+   "choices": [
+    "A service mesh that injects mutual TLS proxies alongside each service",
+    "A web application firewall in front of the cluster",
+    "Network policies in the cluster",
+    "A VPN between the nodes"
+   ],
+   "answer": 0,
+   "explanation": "A service mesh runs a proxy beside each service and gives it a certificate, so calls between services are mutually authenticated and encrypted. Network policies restrict which pods may talk, but they do not authenticate or encrypt.",
+   "source": "CompTIA SY0-801 objectives 3.2 (secure network designs: service mesh and mTLS)",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }

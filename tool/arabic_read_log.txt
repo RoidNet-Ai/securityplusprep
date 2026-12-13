@@ -2610,3 +2610,19 @@ d3q-0261
 d4q-0358
 d4q-0359
 d4q-0360
+
+[content-batch-20261213d] 10
+# Fourth batch of 2026-12-13, English text only: no Arabic question or
+# explanation exists for them yet, so there is no Arabic text to read
+# against a source. Listed so the coverage gate sees a deliberate
+# entry rather than an unaudited item.
+d1q-0350
+d2q-0403
+d2q-0404
+d2q-0405
+d2q-0406
+d3q-0262
+d3q-0263
+d4q-0361
+d4q-0362
+d4q-0363

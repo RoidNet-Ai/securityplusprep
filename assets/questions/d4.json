@@ -8376,6 +8376,51 @@
    "source": "CompTIA SY0-801 objectives 4.3 (testing and analysis: SAST, DAST, IAST, SCA)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0361",
+   "q": "A vulnerability manager wants to prioritise the flaws that are known to be exploited in the wild, from an authoritative list. Which source is that?",
+   "choices": [
+    "The CISA Known Exploited Vulnerabilities catalogue",
+    "The NVD entry for each CVE",
+    "The vendor's CVSS vector",
+    "A CWE category description"
+   ],
+   "answer": 0,
+   "explanation": "CISA's KEV catalogue lists vulnerabilities with confirmed exploitation in the wild, which is what makes it a prioritisation input rather than a severity scale. NVD and CVSS describe severity; CWE describes the weakness class.",
+   "source": "CompTIA SY0-801 objectives 4.3 (threat intelligence sources and vulnerability prioritisation); CISA KEV catalogue",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0362",
+   "q": "An intrusion was carried out with tools already installed on the host, such as a signed system binary used to download a payload. Which term describes that technique?",
+   "choices": [
+    "Living off the land with a LOLBin",
+    "A rootkit",
+    "A logic bomb",
+    "A bootkit"
+   ],
+   "answer": 0,
+   "explanation": "Living off the land uses the operating system's own signed tools to act, so nothing new is dropped and signature-based detection has little to match. A rootkit hides the attacker's presence rather than using existing binaries.",
+   "source": "CompTIA SY0-801 objectives 4.5 (indicators of compromise and evasion techniques); MITRE ATT&CK signed binary proxy execution",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0363",
+   "q": "An attacker with a foothold on one host replicates directory credentials by requesting account hashes from a domain controller over the replication protocol. What is this called?",
+   "choices": [
+    "DCSync",
+    "Kerberoasting",
+    "A golden ticket",
+    "Pass the hash"
+   ],
+   "answer": 0,
+   "explanation": "DCSync impersonates a domain controller's replication request so the attacker receives password hashes without running code on the domain controller. Kerberoasting requests service tickets to crack offline; a golden ticket forges a ticket-granting ticket.",
+   "source": "CompTIA SY0-801 objectives 4.5 (credential access techniques: DCSync)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

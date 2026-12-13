@@ -7732,6 +7732,66 @@
    "source": "CompTIA SY0-801 objectives 2.3 (vulnerability classification and prioritisation); FIRST EPSS documentation",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0403",
+   "q": "An XML parser expands nested entities until the process runs out of memory. What is this attack called?",
+   "choices": [
+    "An XML bomb",
+    "An XML external entity injection",
+    "A cross-site scripting attack",
+    "A buffer overflow"
+   ],
+   "answer": 0,
+   "explanation": "An XML bomb, or billion laughs, nests entity definitions so each expands into many more, exhausting memory. An XXE attack reads local files or makes server-side requests instead of consuming resources.",
+   "source": "CompTIA SY0-801 objectives 2.2 (application attacks: XML bombs and XXE); OWASP XML External Entity Prevention",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0404",
+   "q": "User input is placed into a template that the server then renders, and the reader's expression is executed. Which vulnerability is that?",
+   "choices": [
+    "Server-side template injection",
+    "Cross-site request forgery",
+    "Insecure direct object reference",
+    "Open redirect"
+   ],
+   "answer": 0,
+   "explanation": "Server-side template injection happens when user input becomes part of the template itself rather than data passed to it, so template syntax in the input is evaluated on the server and can lead to command execution.",
+   "source": "CompTIA SY0-801 objectives 2.2 (injection attacks, including server-side template injection)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0405",
+   "q": "Native code reconstructs an object from bytes supplied by a client. Which attack does that enable?",
+   "choices": [
+    "Insecure deserialization, which can run attacker-supplied code",
+    "A downgrade attack on the transport",
+    "A replay of a captured session cookie",
+    "A denial of service by flooding the socket"
+   ],
+   "answer": 0,
+   "explanation": "When untrusted bytes are deserialised into objects, the attacker can shape the object graph and, in many runtimes, trigger code execution through magic methods or gadget chains. Accept a data format instead of serialised objects.",
+   "source": "CompTIA SY0-801 objectives 2.2 (insecure deserialization); OWASP Deserialization Cheat Sheet",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0406",
+   "q": "An attacker floods a LAN with DHCP requests using fabricated MAC addresses until the server's pool is empty. What does the attacker gain?",
+   "choices": [
+    "The ability to answer the next client's request as a rogue DHCP server",
+    "Encrypted copies of the other clients' traffic",
+    "Administrative access to the switch",
+    "A copy of the domain controller's database"
+   ],
+   "answer": 0,
+   "explanation": "DHCP starvation exhausts the real pool so a later client accepts a lease from the attacker's own DHCP server, which hands out a gateway address the attacker controls. That is the setup for a man-in-the-middle.",
+   "source": "CompTIA SY0-801 objectives 2.4 (network attacks: DHCP starvation and rogue servers)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }
