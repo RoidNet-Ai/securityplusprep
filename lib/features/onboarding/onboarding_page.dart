@@ -110,6 +110,28 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         Text(context.tr('welcomeTitle'), style: theme.textTheme.headlineSmall),
         const SizedBox(height: 8),
         Text(context.tr('welcomeSub'), style: theme.textTheme.bodyMedium),
+        // The shell is translated; the content is not. Say so here, on the
+        // first screen a new user sees, instead of only above the quiz.
+        if (Localizations.localeOf(context).languageCode != 'en')
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surfaceContainerHighest,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Row(children: [
+                Icon(Icons.translate,
+                    size: 20, color: theme.colorScheme.primary),
+                const SizedBox(width: 10),
+                Expanded(
+                    child: Text(context.tr('questionsEnglishNote'),
+                        style: theme.textTheme.bodySmall)),
+              ]),
+            ),
+          ),
+
         const SizedBox(height: 16),
         for (final k in ['welcomeB1', 'welcomeB2', 'welcomeB3'])
           Padding(

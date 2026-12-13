@@ -301,7 +301,7 @@ How to study: know which document does what - policies set rules, standards set 
 
 Watch for: third-party questions (vendor reviews, agreements) and privacy concepts (PII vs PHI, data owner vs custodian).''',
 
-      'questionsEnglishNote': 'Questions are in English, like the real test. Explanations are translated.',
+      'questionsEnglishNote': 'Questions and explanations are in English, as on the real exam. Only the app itself is in your language.',
       'settingsWhatsNew': '''What's new''',
       'whatsNewTitle': '''What's new''',
       'whatsNewBody': '''The bank is now organised by the five official Security+ V8 exam domains: General Security Concepts; Threats, Vulnerabilities, and Attacks; Security Architecture; Security Operations; and Security Program Management and Oversight.
@@ -562,7 +562,7 @@ Como estudiar: sabe que hace cada documento - las politicas ponen reglas, los es
 
 Atencion a: preguntas de terceros (revisiones de proveedores, acuerdos) y conceptos de privacidad (PII contra PHI, propietario contra custodio de datos).''',
 
-      'questionsEnglishNote': 'Las preguntas están en inglés, como el examen real. Las explicaciones están traducidas.',
+      'questionsEnglishNote': 'Las preguntas y las explicaciones están en inglés, como en el examen real. Solo la aplicación está en tu idioma.',
       'settingsWhatsNew': '''Novedades''',
       'whatsNewTitle': '''Novedades''',
       'whatsNewBody': '''El banco ahora sigue los cinco dominios oficiales del examen Security+ V8: Conceptos generales de seguridad; Amenazas, vulnerabilidades y ataques; Arquitectura de seguridad; Operaciones de seguridad; y Gestion de programas y supervision.
@@ -824,7 +824,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
 طريقة الدراسة: اعرف وظيفة كل وثيقة: السياسات تضع القواعد والمعايير تضع المتطلبات والاجراءات تضع الخطوات، في المخاطر، تدرب على الحساب (التوقع المنفرد للخسارة، والخسارة السنوية المتوقعة، ومعدل الحدوث السنوي) حتى يصبح اليًا، واحفظ الاستجابات للمخاطر: القبول والتجنب والنقل والتخفيف.
 
 انتبه إلى: أسئلة الأطراف الثالثة (مراجعات الموردين والاتفاقيات) ومفاهيم الخصوصية (البيانات الشخصية مقابل البيانات الصحية المحمية، ومالك البيانات مقابل أمينها).''',
-      'questionsEnglishNote': 'الأسئلة بالإنجليزية، مثل الاختبار الحقيقي، الشروح مترجمة.',
+      'questionsEnglishNote': 'الأسئلة والشروح بالإنجليزية، كما في الاختبار الحقيقي. التطبيق وحده بلغتك.',
       'settingsWhatsNew': '''ما الجديد''',
       'whatsNewTitle': '''ما الجديد''',
       'whatsNewBody': '''أصبح بنك الأسئلة منظمًا بحسب المجالات الخمسة الرسمية لامتحان سيكيوريتي بلس الإصدار الثامن: المفاهيم الأمنية العامة؛ التهديدات والثغرات والهجمات؛ البنية الأمنية؛ العمليات الأمنية؛ وادارة البرامج والاشراف.
