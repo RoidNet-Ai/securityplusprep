@@ -45,19 +45,25 @@ jobs:
       # what the Data Safety permission and component list is read from.
       - name: Merged release manifest
         run: |
-          flutter build apk --release --config-only
+          set -u
+          # Writes android/local.properties and injects the Gradle wrapper.
+          flutter build apk --release --config-only || true
           cd android
           if [ -x ./gradlew ]; then G=./gradlew; else G=gradle; fi
-          task=$("$G" :app:tasks --all -q | grep -oE 'process[A-Za-z]*Manifest' | grep -i release | sort -u | head -1)
-          if [ -z "$task" ]; then
-            echo "no release manifest task found; manifest tasks on offer:"
-            "$G" :app:tasks --all | grep -i manifest | head -20
-            exit 1
-          fi
-          echo "merged-manifest task: $task"
-          "$G" ":app:$task"
+          echo "gradle: $G"; [ -f local.properties ] && echo "local.properties written"
+          # Maven Central answers 429 to shared runner IPs; that is a throttle,
+          # not a build error, so retry before giving up.
+          ok=0
+          for i in 1 2 3 4; do
+            echo "attempt $i: $G :app:processReleaseManifest"
+            if "$G" :app:processReleaseManifest; then ok=1; break; fi
+            echo "attempt $i failed, waiting $((i * 20))s"
+            sleep $((i * 20))
+          done
+          if [ "$ok" != 1 ]; then echo "processReleaseManifest failed on all attempts"; exit 1; fi
           echo "merged manifest files produced:"
           find app/build/intermediates -name AndroidManifest.xml
+
       - name: Upload merged release manifest
         uses: actions/upload-artifact@v4
         with:
