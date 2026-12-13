@@ -151,6 +151,23 @@
    "variants": [],
    "strict": false,
    "why": "Recorded, not enforced. The bank says ضبط الوصول in 12 items and التحكم بالوصول in 3, with ضوابط الوصول in 2 more. All three read correctly; ضبط الوصول is the majority and the one to prefer in new items. Leaving the variants list empty keeps the scan honest about a split that is a style call."
+  },
+  {
+   "en": "symmetric encryption",
+   "canonical": "التشفير المتناظر",
+   "variants": [],
+   "strict": false,
+   "why": "Changed from التشفير المتماثل on the user-facing decision that symmetric is المتناظر in standard Arabic technical usage. That frees المتماثل for homomorphic. No variants listed, because التشفير المتماثل is now the canonical for homomorphic and a variant list would flag the right answer."
+  },
+  {
+   "en": "homomorphic encryption",
+   "canonical": "التشفير المتماثل",
+   "variants": [
+    "المتماثلة الشكل",
+    "المتجانس"
+   ],
+   "strict": true,
+   "why": "One word for it after three were in use. المخططات المتماثلة الشكل and التشفير المتجانس are retired; strict so neither comes back."
   }
  ]
 }
