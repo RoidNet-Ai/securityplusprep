@@ -68,7 +68,14 @@ jobs:
           path: android/app/build/intermediates/**/AndroidManifest.xml
           if-no-files-found: error
 
-      - run: flutter build apk --release --target-platform android-arm64
+      - name: flutter build apk --release --target-platform android-arm64
+        run: |
+          if ! flutter build apk --release --target-platform android-arm64; then
+            echo "first attempt failed, waiting 30s, then running it once more"
+            sleep 30
+            echo "attempt 2 of 2, retry after a failed first attempt, not a clean build"
+            flutter build apk --release --target-platform android-arm64
+          fi
         env:
           ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
       - uses: actions/upload-artifact@v4
