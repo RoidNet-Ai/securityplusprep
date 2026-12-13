@@ -344,20 +344,6 @@
    "dom": "d4"
   },
   {
-   "id": "sp-076",
-   "q": "Which email authentication standard tells receivers what to do with messages failing SPF and DKIM checks?",
-   "choices": [
-    "POP3",
-    "SNMP",
-    "S/MIME",
-    "DMARC"
-   ],
-   "answer": 3,
-   "explanation": "DMARC builds on SPF and DKIM, publishing a policy (none/quarantine/reject) for failed messages plus reporting.",
-   "source": "SY0-801 objective 4.1 (mitigating controls); RFC 7489",
-   "dom": "d4"
-  },
-  {
    "id": "sp-077",
    "q": "What does the CVSS score communicate about a vulnerability?",
    "choices": [
@@ -2543,21 +2529,6 @@
    ],
    "answer": 3,
    "explanation": "Static analysis inspects code for patterns such as unsanitised input, while dynamic testing runs the application.",
-   "source": "SY0-801 domain 4 (Security Operations)",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
-   "id": "d4q-0014",
-   "q": "Which testing technique sends malformed input to find crashes?",
-   "choices": [
-    "Fuzzing",
-    "Code review",
-    "Threat modelling",
-    "Port scanning"
-   ],
-   "answer": 0,
-   "explanation": "Fuzzing generates unexpected input at scale, which exposes parsing and bounds errors that manual review misses.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"

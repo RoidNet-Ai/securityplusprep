@@ -4,7 +4,7 @@ Every item below was removed from the bank on 2026-12-13 as a near-duplicate, wi
 its full text kept here. Nothing is deleted without a trace: if a merge turns out
 wrong, the question can be put back from this file rather than rewritten.
 
-Bank before: 2,301. Bank after: 2,198. Removed: 103, in two passes.
+Bank before: 2,301. Bank after: 2,183. Removed: 118, in three passes.
 
 Two rules were used, both checked against the list by reading it rather than
 inferred: a template family (the same stem once digits are masked) keeps two items,
@@ -128,3 +128,34 @@ managerial-control questions about awareness training and about a written policy
 | `d5q-0103` | `sp-010` | Which document describes what users may and may not do with company systems and data? |
 | `d5q-0196` | `d5q-0070` | Which term describes a risk that remains after the organization has accepted it and applied controls? |
 | `sp-073` | `sp-047` | What does 'non-repudiation' provide? |
+
+## Third pass, pairs with no shared source line
+
+The first two passes grouped on a shared source reference, which hid pairs whose
+source metadata differs. This pass compared stems only, so it also found the
+pair the search screen was showing side by side: two questions asking how
+symmetric and asymmetric encryption differ.
+
+| removed | kept | the question as it was |
+| --- | --- | --- |
+| `d1q-0045` | `sp-139` | What does perfect forward secrecy provide in a TLS session? |
+| `d1q-0047` | `sp-012` | Which control category does security awareness training belong to? |
+| `d2q-0379` | `d2q-0271` | Which actor uses prebuilt tools without understanding how they work? |
+| `d3q-0199` | `pt-028` | Which protocol assigns IP addresses automatically to clients? |
+| `d3q-0203` | `pt-031` | Which port does DNS use for standard queries? |
+| `d4q-0014` | `d5q-0141` | Which testing technique sends malformed input to find crashes? |
+| `d5q-0098` | `sp-138` | Which policy sets how long records are kept and when they are destroyed? |
+| `d5q-0128` | `d3q-0243` | Which technique replaces sensitive values with random tokens while keeping a secure mapping elsewhere? |
+| `d5q-0129` | `d3q-0244` | Which technique hides parts of data, for example showing only the last four digits of a card? |
+| `mq-107` | `mq-153` | Match each authentication factor category to an example. |
+| `pt-035` | `pt-070` | Which port does LDAPS (LDAP over TLS) use? |
+| `pt-042` | `pt-075` | Which port does the PostgreSQL database use by default? |
+| `pt-044` | `pt-074` | Which port does the MySQL database listen on by default? |
+| `sp-076` | `sp-025` | Which email authentication standard tells receivers what to do with messages failing SPF and DKIM checks? |
+
+One more from the same class, found by reading the regenerated Arabic search
+screenshot: two questions asking how symmetric and asymmetric encryption differ.
+
+| removed | kept | the question as it was |
+| --- | --- | --- |
+| `sp-103` | `sp-096` | What is the primary difference between symmetric and asymmetric encryption? |

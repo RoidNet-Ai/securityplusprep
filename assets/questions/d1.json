@@ -242,20 +242,6 @@
    "dom": "d1"
   },
   {
-   "id": "sp-103",
-   "q": "What is the primary difference between symmetric and asymmetric encryption?",
-   "choices": [
-    "Symmetric encryption provides non-repudiation, while asymmetric encryption provides only confidentiality",
-    "Symmetric encryption uses one shared key for both operations, while asymmetric uses a public and private key pair",
-    "Symmetric encryption works only on data at rest, while asymmetric encryption works only on data in transit over networks",
-    "Symmetric encryption is always slower than asymmetric encryption because of its longer key schedules"
-   ],
-   "answer": 1,
-   "explanation": "One shared secret key vs. a mathematically linked public/private pair is the defining distinction.",
-   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d1"
-  },
-  {
    "id": "sp-116",
    "q": "What is the function of a certificate authority (CA) in PKI?",
    "choices": [
@@ -1383,21 +1369,6 @@
    "dom": "d1"
   },
   {
-   "id": "d1q-0045",
-   "q": "What does perfect forward secrecy provide in a TLS session?",
-   "choices": [
-    "Automatic certificate renewal",
-    "Faster handshakes",
-    "A stolen long-term key cannot decrypt past sessions",
-    "Stronger passwords"
-   ],
-   "answer": 2,
-   "explanation": "With ephemeral key agreement, each session has its own key, so compromise of the server's long-term key does not expose recorded traffic.",
-   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
    "id": "d1q-0046",
    "q": "A legacy application still depends on SHA-1 signatures. What is the main concern?",
    "choices": [
@@ -1409,21 +1380,6 @@
    "answer": 3,
    "explanation": "Chosen-prefix collisions against SHA-1 are practical, so an attacker can produce two documents with the same hash. Migration to SHA-256 or stronger is required.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "d1q-0047",
-   "q": "Which control category does security awareness training belong to?",
-   "choices": [
-    "Managerial",
-    "Corrective",
-    "Technical",
-    "Physical"
-   ],
-   "answer": 0,
-   "explanation": "Training is a managerial control because it shapes behaviour through policy and instruction. It is not a device, a barrier or a repair action.",
-   "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
   },
@@ -5862,36 +5818,6 @@
     "Renew or revoke it"
    ],
    "explanation": "The subject generates the key pair and proves possession of the private key in the CSR, the CA validates the identity and issues, the certificate is deployed, and it ends by renewal or revocation.",
-   "source": "SY0-801 domain 1 (General Security Concepts)",
-   "dom": "d1"
-  },
-  {
-   "id": "mq-107",
-   "type": "match",
-   "q": "Match each authentication factor category to an example.",
-   "pairs": [
-    [
-     "Knowledge",
-     "A password or PIN"
-    ],
-    [
-     "Possession",
-     "A hardware token or phone"
-    ],
-    [
-     "Inherence",
-     "A fingerprint"
-    ],
-    [
-     "Location",
-     "An IP range the user normally signs in from"
-    ],
-    [
-     "Behaviour",
-     "A typing rhythm"
-    ]
-   ],
-   "explanation": "Two factors must come from different categories. A password and a PIN are both knowledge, which is why they are one factor however different they look.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "dom": "d1"
   },

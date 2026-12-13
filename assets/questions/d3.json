@@ -897,21 +897,6 @@
    "dom": "d3"
   },
   {
-   "id": "pt-035",
-   "q": "Which port does LDAPS (LDAP over TLS) use?",
-   "choices": [
-    "636",
-    "389",
-    "3268",
-    "88"
-   ],
-   "answer": 0,
-   "explanation": "LDAPS is TCP 636. 389 is plaintext LDAP/StartTLS, 3268 global catalog, 88 Kerberos.",
-   "source": "IANA service name registry",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
    "id": "pt-036",
    "q": "SNMP managers receive traps from agents on which port?",
    "choices": [
@@ -986,20 +971,6 @@
    "dom": "d3"
   },
   {
-   "id": "pt-042",
-   "q": "Which port does the PostgreSQL database use by default?",
-   "choices": [
-    "1433",
-    "27017",
-    "5432",
-    "3306"
-   ],
-   "answer": 2,
-   "explanation": "PostgreSQL defaults to TCP 5432; MySQL 3306, MSSQL 1433, MongoDB 27017.",
-   "source": "IANA service name registry; PostgreSQL documentation",
-   "dom": "d3"
-  },
-  {
    "id": "pt-043",
    "q": "Which port does the IPsec IKE (Internet Key Exchange) protocol use?",
    "choices": [
@@ -1011,20 +982,6 @@
    "answer": 3,
    "explanation": "IKE negotiates IPsec security associations on UDP 500; NAT-T adds UDP 4500. 1701 is L2TP, 1194 OpenVPN, 5060 SIP.",
    "source": "IANA service name registry; RFC 7296",
-   "dom": "d3"
-  },
-  {
-   "id": "pt-044",
-   "q": "Which port does the MySQL database listen on by default?",
-   "choices": [
-    "3306",
-    "5432",
-    "1433",
-    "1521"
-   ],
-   "answer": 0,
-   "explanation": "MySQL defaults to TCP 3306; 5432 PostgreSQL, 1433 MSSQL, 1521 Oracle.",
-   "source": "IANA service name registry; MySQL documentation",
    "dom": "d3"
   },
   {
@@ -5438,21 +5395,6 @@
    "dom": "d3"
   },
   {
-   "id": "d3q-0199",
-   "q": "Which protocol assigns IP addresses automatically to clients?",
-   "choices": [
-    "SNMP",
-    "DHCP",
-    "DNS",
-    "NTP"
-   ],
-   "answer": 1,
-   "explanation": "DHCP leases addresses and settings. Rogue servers are a risk, which switch features like DHCP snooping guard against.",
-   "source": "SY0-801 domain 3 (Security Architecture)",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
    "id": "d3q-0200",
    "q": "Which protocol maps IP addresses to MAC addresses on a local network?",
    "choices": [
@@ -5493,21 +5435,6 @@
    ],
    "answer": 0,
    "explanation": "LDAPS uses 636, and plain LDAP uses 389. Encrypting directory queries protects credentials and data.",
-   "source": "SY0-801 domain 3 (Security Architecture)",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "d3q-0203",
-   "q": "Which port does DNS use for standard queries?",
-   "choices": [
-    "161",
-    "53",
-    "67",
-    "123"
-   ],
-   "answer": 1,
-   "explanation": "DNS uses port 53 over UDP, and TCP for large responses and zone transfers.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"

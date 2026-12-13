@@ -6674,21 +6674,6 @@
    "dom": "d2"
   },
   {
-   "id": "d2q-0379",
-   "q": "Which actor uses prebuilt tools without understanding how they work?",
-   "choices": [
-    "State-sponsored actor",
-    "Crime syndicate",
-    "Competitor",
-    "Unskilled attacker"
-   ],
-   "answer": 3,
-   "explanation": "Unskilled attackers run available tools and scripts, so they are low in sophistication but still dangerous to unpatched or poorly configured systems.",
-   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "d2q-0380",
    "q": "Which attribute separates an insider from an outsider threat actor?",
    "choices": [

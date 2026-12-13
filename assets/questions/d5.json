@@ -1899,21 +1899,6 @@
    "dom": "d5"
   },
   {
-   "id": "d5q-0098",
-   "q": "Which policy sets how long records are kept and when they are destroyed?",
-   "choices": [
-    "Change management policy",
-    "Password policy",
-    "Data retention policy",
-    "Acceptable use policy"
-   ],
-   "answer": 2,
-   "explanation": "A retention policy ties record types to keep periods driven by law and business need, then to approved destruction methods.",
-   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
    "id": "d5q-0099",
    "q": "Which training approach gives employees a fake phishing email to measure how many click?",
    "choices": [
@@ -2329,36 +2314,6 @@
    ],
    "answer": 3,
    "explanation": "Data stored in a country is subject to that country's laws, which affects cloud region choice.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "d5q-0128",
-   "q": "Which technique replaces sensitive values with random tokens while keeping a secure mapping elsewhere?",
-   "choices": [
-    "Tokenization",
-    "Hashing with salt only",
-    "Steganography",
-    "Defragmentation"
-   ],
-   "answer": 0,
-   "explanation": "Tokenization removes the real value from a system, so card data in an application database is not actual card data.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "d5q-0129",
-   "q": "Which technique hides parts of data, for example showing only the last four digits of a card?",
-   "choices": [
-    "Key stretching",
-    "Data masking",
-    "Tokenization",
-    "Salting"
-   ],
-   "answer": 1,
-   "explanation": "Masking obscures portions of data for display or testing while leaving it usable in format.",
    "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
