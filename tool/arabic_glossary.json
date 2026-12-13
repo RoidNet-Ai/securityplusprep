@@ -144,6 +144,13 @@
    "variants": [],
    "strict": false,
    "why": "Bare الترميز carries both encoding (11 items) and tokenization in this bank, so a reader can conflate them. sp-061 already says الترميز بالرموز, which disambiguates without changing the word; new items should use that phrase. Recorded, not enforced."
+  },
+  {
+   "en": "access control",
+   "canonical": "ضبط الوصول",
+   "variants": [],
+   "strict": false,
+   "why": "Recorded, not enforced. The bank says ضبط الوصول in 12 items and التحكم بالوصول in 3, with ضوابط الوصول in 2 more. All three read correctly; ضبط الوصول is the majority and the one to prefer in new items. Leaving the variants list empty keeps the scan honest about a split that is a style call."
   }
  ]
 }
