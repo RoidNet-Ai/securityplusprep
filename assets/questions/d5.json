@@ -4982,6 +4982,342 @@
    "explanation": "RTO is planned inside MTD, and RPO drives how often data is copied. MTBF describes the equipment, the other three describe what the business needs.",
    "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "dom": "d5"
+  },
+  {
+   "id": "sq-151",
+   "type": "sequence",
+   "q": "Put a risk assessment in the order that produces a decision.",
+   "choices": [
+    "Identify the assets",
+    "Identify the threats to them",
+    "Assess the vulnerabilities",
+    "Determine the risk for each pair",
+    "Select and apply the controls"
+   ],
+   "explanation": "Risk is the product of a threat meeting a vulnerability on an asset. Skipping the asset inventory produces a list of threats with no owner and no budget.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-152",
+   "type": "sequence",
+   "q": "Put the documents in order from the broadest to the most specific.",
+   "choices": [
+    "Policy",
+    "Standard",
+    "Procedure",
+    "Guideline"
+   ],
+   "explanation": "A policy states intent, a standard makes it measurable, a procedure says how, and a guideline advises. A procedure with no policy behind it is a habit nobody agreed to.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-153",
+   "type": "sequence",
+   "q": "An external audit is scheduled. Put the preparation in order.",
+   "choices": [
+    "Define the scope of the audit",
+    "Gather the evidence for each control",
+    "Interview the control owners",
+    "Report the findings",
+    "Agree the remediation plan"
+   ],
+   "explanation": "Scope first keeps the evidence bounded, and the remediation plan is what turns findings into work with dates rather than a document nobody opens.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-154",
+   "type": "sequence",
+   "q": "A vendor will receive company data. Put the due diligence in order.",
+   "choices": [
+    "Classify the data to be shared",
+    "Assess the vendor's security controls",
+    "Negotiate the terms and the data processing agreement",
+    "Approve or reject the vendor",
+    "Review the relationship annually"
+   ],
+   "explanation": "The classification decides how much scrutiny the vendor earns. Approval before the agreement is signed is the only order that gives you leverage.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-155",
+   "type": "sequence",
+   "q": "A breach is confirmed. Put the communications in order.",
+   "choices": [
+    "Notify the internal response team",
+    "Assess the legal and regulatory position",
+    "Notify affected customers",
+    "Make a public statement if required",
+    "Hold the post-incident review"
+   ],
+   "explanation": "Legal assessment comes before any external words, because what is said publicly becomes the record the regulator reads.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-156",
+   "type": "sequence",
+   "q": "Personal data may have been exposed. Put the decision path in order.",
+   "choices": [
+    "Contain the exposure",
+    "Determine which data and whose",
+    "Consult legal on the obligation",
+    "Notify the regulator within the required window",
+    "Notify the affected individuals"
+   ],
+   "explanation": "The clock usually starts at awareness, not at certainty, which is why legal is consulted early rather than after the investigation closes.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-157",
+   "type": "sequence",
+   "q": "A security awareness programme is being built. Put it in order.",
+   "choices": [
+    "Measure the current baseline",
+    "Define the behaviours to change",
+    "Deliver the training",
+    "Run phishing simulations",
+    "Measure again and adjust"
+   ],
+   "explanation": "A programme without a baseline cannot show improvement, and a phishing simulation that is not followed by coaching teaches people to fear the report button.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-178",
+   "type": "match",
+   "q": "Match each governance document to its purpose.",
+   "pairs": [
+    [
+     "Policy",
+     "States the intent and the requirement"
+    ],
+    [
+     "Standard",
+     "Sets the measurable specification"
+    ],
+    [
+     "Procedure",
+     "Describes the steps to follow"
+    ],
+    [
+     "Guideline",
+     "Recommends an approach without requiring it"
+    ],
+    [
+     "Baseline",
+     "Defines the minimum configuration for a system"
+    ]
+   ],
+   "explanation": "Only two of the five are auditable in the same way: a standard and a baseline can be tested against a host, a guideline cannot.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-179",
+   "type": "match",
+   "q": "Match each risk governance term to its meaning.",
+   "pairs": [
+    [
+     "Risk register",
+     "The list of risks with owners and status"
+    ],
+    [
+     "Risk appetite",
+     "How much risk the organisation chooses to take"
+    ],
+    [
+     "Risk tolerance",
+     "How far from the appetite it may drift before acting"
+    ],
+    [
+     "Exception",
+     "A documented, time-limited departure from a standard"
+    ],
+    [
+     "Exception expiry",
+     "The date the departure must be reviewed or closed"
+    ]
+   ],
+   "explanation": "An exception without an expiry is a permanent change nobody approved. The register is what turns a set of opinions into something that can be reviewed.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-180",
+   "type": "match",
+   "q": "Match each framework or regulation to what it focuses on.",
+   "pairs": [
+    [
+     "ISO 27001",
+     "A certifiable management system for information security"
+    ],
+    [
+     "NIST CSF",
+     "A voluntary framework of functions and outcomes"
+    ],
+    [
+     "SOC 2",
+     "Assurance over controls relevant to service delivery"
+    ],
+    [
+     "PCI DSS",
+     "Cardholder data handling requirements"
+    ],
+    [
+     "GDPR",
+     "Personal data protection and its lawful basis"
+    ]
+   ],
+   "explanation": "Certification, attestation and regulation are different promises: ISO certifies a system, SOC 2 attests to controls over a period, and GDPR is law.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-181",
+   "type": "match",
+   "q": "Match each agreement to what it covers.",
+   "pairs": [
+    [
+     "SLA",
+     "The service level the provider commits to"
+    ],
+    [
+     "MOU",
+     "A statement of intent between parties"
+    ],
+    [
+     "BPA",
+     "How two organisations will work together"
+    ],
+    [
+     "NDA",
+     "What may not be disclosed"
+    ],
+    [
+     "MSA",
+     "The master terms covering later orders"
+    ]
+   ],
+   "explanation": "An SLA without a remedy is a description, and an NDA without a definition of confidential information is a document that argues with itself.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-182",
+   "type": "match",
+   "q": "Match each assessment to what it does.",
+   "pairs": [
+    [
+     "Audit",
+     "Checks evidence against a stated standard"
+    ],
+    [
+     "Penetration test",
+     "Actively tries to break in, with authorisation"
+    ],
+    [
+     "Vulnerability scan",
+     "Enumerates known weaknesses without exploiting them"
+    ],
+    [
+     "Tabletop exercise",
+     "Walks the team through a scenario"
+    ],
+    [
+     "Gap analysis",
+     "Compares the current state to a target framework"
+    ]
+   ],
+   "explanation": "A scan is not a test and a test is not an audit: each answers a different question, and the report of one cannot be submitted as the other.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-183",
+   "type": "match",
+   "q": "Match each privacy principle to an example.",
+   "pairs": [
+    [
+     "Minimisation",
+     "Collect only the fields the purpose needs"
+    ],
+    [
+     "Purpose limitation",
+     "Use the data only for what it was collected for"
+    ],
+    [
+     "Retention limit",
+     "Delete the data when the purpose ends"
+    ],
+    [
+     "Consent",
+     "Record the permission the subject gave"
+    ],
+    [
+     "Right to erasure",
+     "Remove the subject's data on a valid request"
+    ]
+   ],
+   "explanation": "Minimisation is the cheapest control in the list, because data never collected cannot leak, be subpoenaed, or be kept too long.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-184",
+   "type": "match",
+   "q": "Match each awareness metric to what it tells you.",
+   "pairs": [
+    [
+     "Click rate",
+     "How many people take the bait"
+    ],
+    [
+     "Report rate",
+     "How many report the attempt"
+    ],
+    [
+     "Completion rate",
+     "How much of the training was finished"
+    ],
+    [
+     "Repeat clickers",
+     "Who needs coaching rather than another course"
+    ]
+   ],
+   "explanation": "Report rate matters more than click rate: an organisation that clicks and reports is safer than one that clicks and stays quiet.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-185",
+   "type": "match",
+   "q": "Match each third-party risk artefact to its purpose.",
+   "pairs": [
+    [
+     "SOC 2 report",
+     "Independent evidence over the vendor's controls"
+    ],
+    [
+     "Security questionnaire",
+     "The vendor's own answers, on your questions"
+    ],
+    [
+     "Right-to-audit clause",
+     "Permission to check the vendor yourself"
+    ],
+    [
+     "Insurance certificate",
+     "Evidence of cover if something goes wrong"
+    ]
+   ],
+   "explanation": "A questionnaire is self-reported and a SOC 2 report is tested; treating the first as the second is the most common vendor risk mistake.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
   }
  ]
 }
