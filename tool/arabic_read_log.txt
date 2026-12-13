@@ -1142,8 +1142,31 @@ pb-036
 pb-079
 pb-092
 pb-114
-
-total distinct items read: 1045
-bank size: 2172
 coverage: 48.1%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[monitoring-6] 20
+pb-124
+pt-019
+pt-026
+pt-036
+pt-096
+pt-111
+sp-005
+sp-021
+sp-049
+sp-055
+sp-079
+sp-089
+sp-092
+sp-130
+sp-140
+sp-143
+sp-158
+sp-160
+sp-162
+sp-176
+
+total distinct items read: 1066
+bank size: 2172
+coverage: 49.1%
 # clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
