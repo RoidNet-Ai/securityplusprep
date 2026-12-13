@@ -111,10 +111,22 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
 
     await pump(tester, _match, prefs);
+    // Every left term is on screen, and every row has its picker. The meanings
+    // live inside those pickers, so they are opened rather than looked for.
     for (final pair in _match.pairs) {
       expect(find.text(pair[0]), findsWidgets, reason: 'term ${pair[0]}');
-      expect(find.text(pair[1]), findsWidgets, reason: 'meaning ${pair[1]}');
     }
+    final pickers = find.byType(DropdownButton<int>);
+    expect(pickers, findsNWidgets(_match.pairs.length),
+        reason: 'one picker per term');
+    await tester.tap(pickers.first);
+    await tester.pumpAndSettle();
+    for (final pair in _match.pairs) {
+      expect(find.text(pair[1]), findsWidgets,
+          reason: 'meaning ${pair[1]} is offered');
+    }
+    await tester.tap(find.text(_match.pairs.first[1]).last);
+    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull,
         reason: 'the editor does not overflow');
     await _golden(tester, 'itemtypes/match.png');
