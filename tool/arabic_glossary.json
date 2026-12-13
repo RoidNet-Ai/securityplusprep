@@ -110,6 +110,24 @@
    "variants": [],
    "strict": false,
    "why": "The homograph that made the adoption row meaningless. Documented so a later edit does not collapse it into اعتماد alone."
+  },
+  {
+   "en": "availability",
+   "canonical": "التوافر",
+   "variants": [
+    "التوفر"
+   ],
+   "strict": true,
+   "why": "CIA availability and uptime maths both use this. Two items had drifted to التوفر; the verb forms (يتوفر، تتوفر) are ordinary Arabic and are not variants."
+  },
+  {
+   "en": "integrity",
+   "canonical": "السلامة",
+   "variants": [
+    "النزاهة"
+   ],
+   "strict": true,
+   "why": "The bank chose السلامة throughout (32 English integrity items, zero النزاهة). Recorded so it stays one word. Note: السلامة also renders safety in a few items; context separates them, and picking a different word for safety is a style call left open."
   }
  ]
 }
