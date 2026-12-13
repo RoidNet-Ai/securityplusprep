@@ -1320,8 +1320,37 @@ d4q-0086
 d4q-0091
 d4q-0111
 d4q-0190
-
-total distinct items read: 1211
-bank size: 2172
 coverage: 55.8%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[physical-3] 26
+d4q-0209
+d4q-0237
+d4q-0248
+d4q-0249
+d4q-0297
+d4q-0298
+d4q-0328
+d4q-0338
+d5q-0023
+d5q-0055
+d5q-0105
+d5q-0120
+d5q-0121
+d5q-0123
+d5q-0143
+d5q-0153
+d5q-0175
+d5q-0223
+d5q-0241
+df-115
+pb-007
+pb-029
+pb-047
+pb-052
+pt-012
+pt-030
+
+total distinct items read: 1238
+bank size: 2172
+coverage: 57.0%
 # clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
