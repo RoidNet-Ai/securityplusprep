@@ -885,8 +885,92 @@ sp-086
 sp-102
 sp-113
 sp-127
-
-total distinct items read: 810
-bank size: 2172
 coverage: 37.3%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[identity-1] 18
+ai-112
+d1q-0005
+d1q-0006
+d1q-0081
+d1q-0111
+d1q-0150
+d1q-0247
+d1q-0248
+d1q-0326
+d2q-0045
+d2q-0083
+d2q-0096
+d2q-0110
+d2q-0219
+d2q-0224
+d2q-0242
+d2q-0243
+d2q-0286
+coverage: 38.2%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[identity-2] 18
+d2q-0291
+d2q-0302
+d2q-0329
+d3q-0010
+d3q-0062
+d3q-0075
+d3q-0100
+d3q-0108
+d3q-0118
+d3q-0201
+d3q-0204
+d3q-0242
+d4q-0027
+d4q-0029
+d4q-0031
+d4q-0058
+d4q-0077
+d4q-0082
+coverage: 39.0%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[identity-3] 18
+d4q-0150
+d4q-0161
+d4q-0164
+d4q-0169
+d4q-0172
+d4q-0173
+d4q-0175
+d4q-0185
+d4q-0187
+d4q-0188
+d4q-0193
+d4q-0196
+d4q-0200
+d4q-0201
+d4q-0222
+d4q-0238
+d4q-0329
+d4q-0337
+coverage: 39.9%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[identity-4] 18
+d5q-0047
+d5q-0090
+d5q-0096
+d5q-0115
+d5q-0147
+d5q-0151
+df-107
+pb-006
+pb-010
+pb-035
+pb-059
+pb-096
+pb-104
+pb-122
+pt-001
+pt-007
+pt-008
+pt-015
+
+total distinct items read: 886
+bank size: 2172
+coverage: 40.8%
 # clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
