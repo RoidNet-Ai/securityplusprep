@@ -21,15 +21,9 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter analyze
-      # The content gates (answer spread, longest-answer bias, copy and count
-      # consistency, source tags, Arabic strings and orthography) must run on
-      # every push, not only by hand.
-      - run: >-
-          flutter test test/widget_test.dart test/answer_distribution_test.dart
-          test/longest_bias_test.dart test/copy_consistency_test.dart
-          test/source_tags_test.dart test/strings_full_table_test.dart
-          test/no_adfree_claims_test.dart test/item_types_test.dart
-          test/locale_switch_test.dart
+      # Every test in the tree runs on every push. A fixed list silently leaves
+      # a new guard unexecuted, which is worse than a red build.
+      - run: flutter test test/
       - run: flutter build apk --release --target-platform android-arm64
       - uses: actions/upload-artifact@v4
         with:
