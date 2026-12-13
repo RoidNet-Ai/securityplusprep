@@ -235,7 +235,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   onPressed: billing.loading
                       ? null
                       : () async {
-                          if (sel == null) {
+                          final chosen = sel;
+                          if (chosen == null) {
                             // Debug screenshot run: no store here, so the
                             // button reloads the real offering instead.
                             await ref
@@ -243,9 +244,12 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                                 .refreshOfferings();
                             return;
                           }
-                          final ok =
-                              await ref.read(billingProvider.notifier).buy(sel);
-                          if (ok && context.mounted && context.canPop()) context.pop();
+                          final ok = await ref
+                              .read(billingProvider.notifier)
+                              .buy(chosen);
+                          if (ok && context.mounted && context.canPop()) {
+                            context.pop();
+                          }
                         },
                   child: Text(
                     _kind(sel) == BillingConfig.yearly &&
