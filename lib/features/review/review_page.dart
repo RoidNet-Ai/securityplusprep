@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/data/question_repository.dart';
+import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
@@ -27,8 +28,14 @@ class ReviewPage extends ConsumerWidget {
         appBar: AppBar(
           title: Text(context.tr('tabReview')),
           bottom: TabBar(tabs: [
-            Tab(text: '${context.tr('reviewMissed')} (${missed.length})'),
-            Tab(text: '${context.tr('reviewBookmarks')} (${bookmarked.length})'),
+            Tab(
+                text: localizeDigits(
+                    '${context.tr('reviewMissed')} (${missed.length})',
+                    Localizations.localeOf(context).languageCode)),
+            Tab(
+                text: localizeDigits(
+                    '${context.tr('reviewBookmarks')} (${bookmarked.length})',
+                    Localizations.localeOf(context).languageCode)),
           ]),
         ),
         body: TabBarView(children: [
@@ -57,10 +64,22 @@ class _QuestionList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (questions.isEmpty) {
+      // An empty tab with nothing to do is a dead end: offer the way to fill it.
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
-          child: Text(emptyText, textAlign: TextAlign.center),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(emptyText, textAlign: TextAlign.center),
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.play_arrow),
+                label: Text(context.tr('practiceStart')),
+                onPressed: () => context.go('/practice'),
+              ),
+            ],
+          ),
         ),
       );
     }

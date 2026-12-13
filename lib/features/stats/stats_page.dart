@@ -35,7 +35,8 @@ class StatsPage extends ConsumerWidget {
               Expanded(
                 child: _StatCard(
                   label: context.tr('statsAnswered'),
-                  value: '${progress.answeredCount}/${all.length}',
+                  value: localizeDigits('${progress.answeredCount}/${all.length}',
+                      Localizations.localeOf(context).languageCode),
                 ),
               ),
               const SizedBox(width: 8),
@@ -97,8 +98,9 @@ class StatsPage extends ConsumerWidget {
                         ? context.tr('smartChallenge')
                         : catTitle(e.categoryId)),
                 subtitle: Text(e.dateIso.substring(0, 10)),
-                trailing: Text(
-                    '${e.correct}/${e.total}  ·  ${context.tr(e.passed ? 'statsPassed' : 'statsFailed')}'),
+                trailing: Text(localizeDigits(
+                    '${e.correct}/${e.total}  ·  ${context.tr(e.passed ? 'statsPassed' : 'statsFailed')}',
+                    Localizations.localeOf(context).languageCode)),
               ),
             ),
         ],

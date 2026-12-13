@@ -655,7 +655,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'examTitle': 'محاكي الاختبار',
       'examSubtitle': 'بوقت محدد ودون عرض الإجابات حتى النهاية، درجة النجاح: {pct}٪، مثل الاختبار الحقيقي.',
       'examQuestions': '{n} سؤالًا',
-      'examMinutes': '~{n} دقيقة',
+      'examMinutes': 'نحو {n} دقيقة',
       'examStart': 'ابدأ الاختبار',
       'examAllMixed': 'كل الأقسام مختلطة',
       'resultsPassed': 'لقد نجحت',
