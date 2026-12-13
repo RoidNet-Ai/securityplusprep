@@ -16,6 +16,7 @@ import 'dart:io';
 import 'package:securityplusprep/features/exam/exam_page.dart';
 import 'package:securityplusprep/features/home/home_page.dart';
 import 'package:securityplusprep/features/quiz/quiz_page.dart';
+import 'package:securityplusprep/features/paywall/paywall_page.dart';
 import 'package:securityplusprep/features/quiz/session.dart';
 import 'package:securityplusprep/features/stats/stats_page.dart';
 import 'package:securityplusprep/features/practice/practice_page.dart';
@@ -198,6 +199,16 @@ void main() {
       await _pumpScreen(tester, QuizPage(config: quiz), prefs);
       await answered(qs, 'd1', false);
       await shot('02_quiz');
+      // The paywall is the one screen that sells and it had no frame at all: it
+      // appeared only in device captures, so a change to it could not be looked
+      // at before it shipped. This is the state it shows when the store does not
+      // answer, which is also what a build with no RevenueCat key renders and
+      // what a user offline sees.
+      await _pumpScreen(
+          tester,
+          const PaywallPage(args: PaywallArgs(source: PaywallSource.limit)),
+          prefs);
+      await shot('03_paywall');
       await _pumpScreen(tester, const ExamPage(), prefs);
       await shot('04_exam');
       await _pumpScreen(tester, const StatsPage(), prefs);
