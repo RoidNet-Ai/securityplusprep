@@ -9,10 +9,9 @@
 // the screen: it pumps the widget that renders bank text and reads what the
 // user would actually see. If a second render site for bank strings appears
 // without the converter, the data test stays green and this one goes red.
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:securityplusprep/core/l10n/explanation_text.dart';
 import 'package:securityplusprep/core/models/question.dart';
