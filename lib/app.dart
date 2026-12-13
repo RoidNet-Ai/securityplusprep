@@ -14,6 +14,7 @@ import 'features/home/home_page.dart';
 import 'features/onboarding/onboarding_page.dart';
 import 'features/paywall/paywall_page.dart';
 import 'core/billing/billing.dart';
+import 'core/debug/shot_mode.dart';
 import 'features/practice/practice_page.dart';
 import 'features/quiz/quiz_page.dart';
 import 'features/quiz/results_page.dart';
@@ -132,6 +133,7 @@ class _FirstRunGate extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
+    final shotRoute = debugShotRoute;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       // The builder context sits above the Router, so
       // GoRouter.of(context) throws here; use the instance.
@@ -145,6 +147,13 @@ class _FirstRunGate extends ConsumerWidget {
           loc != '/disclaimer' &&
           loc != '/onboarding') {
         router.go('/disclaimer');
+      } else if (progress.onboarded &&
+          progress.disclaimerAccepted &&
+          shotRoute != null) {
+        // Debug screenshot run: open the requested screen once, then forget it
+        // so the normal back stack behaves.
+        debugShotRoute = null;
+        router.push(shotRoute);
       }
     });
     return child;

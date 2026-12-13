@@ -1,9 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 import '../../core/billing/billing.dart';
+import '../../core/debug/shot_mode.dart';
+import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 
@@ -33,6 +36,18 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     BillingConfig.yearly,
     BillingConfig.lifetime,
   ];
+
+  /// Debug-only placeholder prices. An emulator has no Play Store, so no
+  /// offering ever loads there; these let a screenshot show the real plan
+  /// cards. They are never used outside a debug screenshot run.
+  static const _demoPrices = {
+    BillingConfig.weekly: '4.99',
+    BillingConfig.monthly: '12.99',
+    BillingConfig.yearly: '59.99',
+    BillingConfig.lifetime: '149.99',
+  };
+
+  bool get _demo => kDebugMode && debugShotDemoPaywall;
 
   String? _kind(Package p) {
     final id = p.storeProduct.identifier;
@@ -106,6 +121,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       _selected = _defaultKind(pk);
     }
     final sel = pk[_selected];
+    final demo = _demo && pk.isEmpty;
+    final langCode = Localizations.localeOf(context).languageCode;
     final headline = switch (widget.args.source) {
       PaywallSource.limit => context.tr('paywallLimitTitle'),
       PaywallSource.result => context.tr('paywallResultTitle'),
@@ -156,7 +173,23 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   ),
                 ),
               const SizedBox(height: 16),
-              if (pk.isEmpty)
+              if (demo)
+                for (final k in _order)
+                  _PlanCard(
+                    selected: _selected == k,
+                    onTap: () => setState(() => _selected = k),
+                    title: context.tr('plan_$k'),
+                    price: '\$${localizeDigits(_demoPrices[k]!, langCode)}',
+                    note: switch (k) {
+                      BillingConfig.lifetime => context.tr('planLifetimeNote'),
+                      BillingConfig.weekly => context.tr('planRenewsWeekly'),
+                      _ => context.tr('planRenewsMonthly'),
+                    },
+                    badge: k == BillingConfig.yearly
+                        ? context.tr('planRecommended')
+                        : null,
+                  )
+              else if (pk.isEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 24),
                   child: Center(
@@ -197,11 +230,19 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                           : null,
                     ),
               const SizedBox(height: 12),
-              if (sel != null)
+              if (sel != null || demo)
                 FilledButton(
                   onPressed: billing.loading
                       ? null
                       : () async {
+                          if (sel == null) {
+                            // Debug screenshot run: no store here, so the
+                            // button reloads the real offering instead.
+                            await ref
+                                .read(billingProvider.notifier)
+                                .refreshOfferings();
+                            return;
+                          }
                           final ok =
                               await ref.read(billingProvider.notifier).buy(sel);
                           if (ok && context.mounted && context.canPop()) context.pop();

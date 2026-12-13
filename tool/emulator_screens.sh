@@ -39,6 +39,16 @@ seed_progress() {
   adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
 }
 
+launch_route() {
+  local locale="$1" theme="$2" route="$3"
+  adb shell am start -S -W -n "$PKG/.MainActivity" --ez shot true \
+    --es shot_locale "$locale" --es shot_theme "$theme" --es shot_route "$route" \
+    >/dev/null 2>&1 || true
+  sleep 9
+  wait_focus
+  sleep 3
+}
+
 launch() {
   local locale="${1:-en}"
   # -S stops any running copy first, so the extras are applied to a fresh start.
@@ -149,6 +159,17 @@ if tap_text "الإعدادات"; then
     if tap_text "الإعدادات"; then sleep 2; shot 13_settings_ar_light; fi
   fi
 fi
+
+# ---- Purchase screen: the paywall a locked item opens ----------------------
+# An emulator has no Play Store, so the plan cards here carry placeholder
+# prices from a debug-only path. The layout, copy and tap targets are the real
+# ones; the numbers are not.
+launch_route en dark /paywall
+shot 14_paywall_en
+launch_route ar dark /paywall
+shot 15_paywall_ar
+launch_route ar light /paywall
+shot 16_paywall_ar_light
 
 echo "--- screens ---"
 ls -l "$OUT"
