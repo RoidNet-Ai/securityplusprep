@@ -645,8 +645,20 @@ d2q-0330
 d2q-0344
 d4q-0168
 d5q-0048
-
-total distinct items read: 594
-bank size: 2172
 coverage: 27.3%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[social-engineering-2] 9
+d5q-0053
+d5q-0270
+df-119
+pb-053
+pb-074
+pb-108
+sp-003
+sp-043
+sp-122
+
+total distinct items read: 604
+bank size: 2172
+coverage: 27.8%
 # clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
