@@ -20,8 +20,8 @@ String? get debugShotRoute => kDebugMode ? _shotRoute : null;
 bool _shotDemoPaywall = false;
 bool get debugShotDemoPaywall => kDebugMode && _shotDemoPaywall;
 
-/// Test-only reset for the two values above.
-@visibleForTesting
+/// The only writer for the two values above: the launch extras and the
+/// first-run gate both go through it.
 void setShotRoute(String? route) {
   _shotRoute = route;
   _shotDemoPaywall = route == '/paywall';
