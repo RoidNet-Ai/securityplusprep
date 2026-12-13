@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -147,12 +148,14 @@ class _FirstRunGate extends ConsumerWidget {
           loc != '/disclaimer' &&
           loc != '/onboarding') {
         router.go('/disclaimer');
-      } else if (progress.onboarded &&
+      } else if (kDebugMode &&
+          progress.onboarded &&
           progress.disclaimerAccepted &&
           shotRoute != null) {
         // Debug screenshot run: open the requested screen once, then forget it
-        // so the normal back stack behaves.
-        debugShotRoute = null;
+        // so the normal back stack behaves. The kDebugMode guard is the rule,
+        // not the flag: a release build never registers this route.
+        setShotRoute(null);
         router.push(shotRoute);
       }
     });

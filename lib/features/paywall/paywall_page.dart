@@ -37,17 +37,20 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     BillingConfig.lifetime,
   ];
 
-  /// Debug-only placeholder prices. An emulator has no Play Store, so no
-  /// offering ever loads there; these let a screenshot show the real plan
-  /// cards. They are never used outside a debug screenshot run.
-  static const _demoPrices = {
-    BillingConfig.weekly: '4.99',
-    BillingConfig.monthly: '12.99',
-    BillingConfig.yearly: '59.99',
-    BillingConfig.lifetime: '149.99',
-  };
+  /// Placeholder prices for a debug screenshot run: an emulator has no Play
+  /// Store, so no offering ever loads there. kDebugMode is a const false in a
+  /// release build, so the map is empty there and no fake price can render.
+  static const Map<String, String> _demoPrices = kDebugMode
+      ? {
+          BillingConfig.weekly: '4.99',
+          BillingConfig.monthly: '12.99',
+          BillingConfig.yearly: '59.99',
+          BillingConfig.lifetime: '149.99',
+        }
+      : <String, String>{};
 
-  bool get _demo => kDebugMode && debugShotDemoPaywall;
+  bool get _demo =>
+      kDebugMode && debugShotDemoPaywall && _demoPrices.isNotEmpty;
 
   String? _kind(Package p) {
     final id = p.storeProduct.identifier;

@@ -10,12 +10,22 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// catch is enough.
 
 /// Route a debug screenshot run should open once it is past onboarding.
-/// Null in every normal launch; release builds never set it.
-String? debugShotRoute;
+/// Null in every normal launch, and null in release builds even if something
+/// managed to set the backing field: the getter is the only way to read it.
+String? _shotRoute;
+String? get debugShotRoute => kDebugMode ? _shotRoute : null;
 
 /// True when this launch is a debug screenshot run that opens the paywall, so
 /// the paywall can show placeholder plan cards without a store.
-bool debugShotDemoPaywall = false;
+bool _shotDemoPaywall = false;
+bool get debugShotDemoPaywall => kDebugMode && _shotDemoPaywall;
+
+/// Test-only reset for the two values above.
+@visibleForTesting
+void setShotRoute(String? route) {
+  _shotRoute = route;
+  _shotDemoPaywall = route == '/paywall';
+}
 Future<void> applyShotExtras(SharedPreferences prefs) async {
   if (!kDebugMode) return;
   try {
@@ -23,8 +33,7 @@ Future<void> applyShotExtras(SharedPreferences prefs) async {
     final extras = await channel.invokeMapMethod<String, Object?>('extras');
     if (extras == null || extras['shot'] != true) return;
     final locale = (extras['shot_locale'] as String?) ?? 'en';
-    debugShotRoute = extras['shot_route'] as String?;
-    debugShotDemoPaywall = debugShotRoute == '/paywall';
+    setShotRoute(extras['shot_route'] as String?);
     await prefs.setString(
       'progress_v1',
       jsonEncode({

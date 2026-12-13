@@ -22,8 +22,7 @@ Future<void> _boot(WidgetTester tester, String locale) async {
     }),
   });
   final prefs = await SharedPreferences.getInstance();
-  debugShotRoute = '/paywall';
-  debugShotDemoPaywall = true;
+  setShotRoute('/paywall');
   await tester.pumpWidget(
     ProviderScope(
       overrides: [prefsProvider.overrideWithValue(prefs)],
@@ -35,8 +34,7 @@ Future<void> _boot(WidgetTester tester, String locale) async {
 
 void main() {
   tearDown(() {
-    debugShotRoute = null;
-    debugShotDemoPaywall = false;
+    setShotRoute(null);
   });
 
   testWidgets('shot route opens the paywall with plan cards', (tester) async {
