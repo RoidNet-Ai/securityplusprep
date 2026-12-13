@@ -50,3 +50,5 @@ TDE DRM UPS SDN RTOS RFC
 DSS DPIA MTD MTTD SP SOX SOW NDA CSF CAB OWASP ISA GLBA FedRAMP FERPA COPPA CISO
 # The list's own name: OWASP Top 10.
 Top
+# Windows feature names stay in Latin, the way Active Directory and Kerberos do.
+Credential Guard
