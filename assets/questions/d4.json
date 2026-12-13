@@ -8526,6 +8526,51 @@
    "source": "CompTIA SY0-801 objectives 4.5 (indicators of compromise: fast flux)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0371",
+   "q": "An analyst needs the command line that was used when a process started on a Windows host. Which control records it?",
+   "choices": [
+    "Process creation auditing with command-line logging, or Sysmon event 1",
+    "The Security log's logon events alone",
+    "File integrity monitoring",
+    "A memory dump taken after the incident"
+   ],
+   "answer": 0,
+   "explanation": "Event 4688 records process creation and, with command-line auditing enabled, the arguments as well; Sysmon event 1 records the same with richer detail. Logon events say who signed in, not what they ran.",
+   "source": "CompTIA SY0-801 objectives 4.4 (host logging and process auditing)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0372",
+   "q": "A forensic report must stand up in a disciplinary hearing. Which element matters most for that?",
+   "choices": [
+    "A documented chain of custody and a reproducible method for every finding",
+    "A confident conclusion written in plain language",
+    "Screenshots of every tool window",
+    "The investigator's years of experience"
+   ],
+   "answer": 0,
+   "explanation": "A report is only as good as the record that the evidence was collected and handled without alteration and that the method can be repeated. A conclusion without that record is an opinion.",
+   "source": "CompTIA SY0-801 objectives 4.8 (forensic reporting and evidence handling)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0373",
+   "q": "At the scene, an investigator photographs a laptop and seals it in a bag. What has to be recorded on the evidence label?",
+   "choices": [
+    "Who collected it, when and where, and an identifying number that ties the item to the log",
+    "The investigator's opinion of what happened",
+    "The suspect's name only",
+    "The model of the laptop"
+   ],
+   "answer": 0,
+   "explanation": "The label and the custody log together have to show that the item collected is the item examined, which needs the collector, the time, the place and a unique identifier that follows it through every transfer.",
+   "source": "CompTIA SY0-801 objectives 4.8 (chain of custody)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

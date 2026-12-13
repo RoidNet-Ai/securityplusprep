@@ -6400,6 +6400,36 @@
    "source": "CompTIA SY0-801 objectives 1.1 (MFA fatigue and number matching)",
    "sh": "ok",
    "dom": "d1"
+  },
+  {
+   "id": "d1q-0357",
+   "q": "A domain uses characters from another alphabet so it looks identical to a bank's name in the address bar. What is this attack called?",
+   "choices": [
+    "A homograph attack using internationalised domain names",
+    "A typosquatting attack",
+    "A domain fronting attack",
+    "A subdomain takeover"
+   ],
+   "answer": 0,
+   "explanation": "A homograph registers a name with characters that render like the real one in another script, so the address bar looks right. Typosquatting relies on a typing mistake, and the two are caught by different checks.",
+   "source": "CompTIA SY0-801 objectives 1.3 (domain and URL obfuscation); ICANN IDN homograph guidance",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0358",
+   "q": "A file's name is crafted so that the extension shown is not the one the operating system uses. Which character makes that work?",
+   "choices": [
+    "A right-to-left override character in the filename",
+    "A space before the extension",
+    "A trailing dot",
+    "An uppercase extension"
+   ],
+   "answer": 0,
+   "explanation": "A right-to-left override reverses how the following characters are displayed, so an executable can appear to end in a document extension. Displaying the real extension and stripping control characters from names prevents it.",
+   "source": "CompTIA SY0-801 objectives 1.3 (file and name obfuscation; Unicode control characters)",
+   "sh": "ok",
+   "dom": "d1"
   }
  ]
 }

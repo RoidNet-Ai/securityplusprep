@@ -5094,6 +5094,51 @@
    "source": "CompTIA SY0-801 objectives 5.1 (policy controls for credentials); NIST SP 800-63B breached-password check",
    "sh": "ok",
    "dom": "d5"
+  },
+  {
+   "id": "d5q-0289",
+   "q": "A plan must keep the organisation's most critical functions running during a long disruption, with named successors for key roles. Which plan is that?",
+   "choices": [
+    "A continuity of operations plan",
+    "A disaster recovery plan",
+    "An incident response plan",
+    "A business impact analysis"
+   ],
+   "answer": 0,
+   "explanation": "A COOP plan covers how essential functions continue and who holds each role when the usual person is unavailable. A DR plan restores technology, and the BIA is the analysis that says which functions matter most.",
+   "source": "CompTIA SY0-801 objectives 5.2 (continuity of operations and succession planning)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0290",
+   "q": "During an incident the spokesperson gives a statement that contradicts what the technical team said an hour earlier. Which plan prevents that?",
+   "choices": [
+    "A crisis communication plan that names who speaks and how facts are approved",
+    "A wider distribution list for the incident channel",
+    "A non-disclosure agreement with the press",
+    "A social media monitoring tool"
+   ],
+   "answer": 0,
+   "explanation": "One named voice, and one route for facts to be approved before they are spoken, is what keeps public statements consistent. More recipients and monitoring tools do not settle who is allowed to speak.",
+   "source": "CompTIA SY0-801 objectives 5.2 (crisis communication and incident communications)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0291",
+   "q": "The incident lead is on leave and nobody is authorised to approve the emergency spend. Which element was missing from the plan?",
+   "choices": [
+    "A documented delegation of authority with named alternates",
+    "A larger incident response budget",
+    "A longer retention period for the logs",
+    "A second incident response vendor"
+   ],
+   "answer": 0,
+   "explanation": "A delegation of authority names who may approve what when the usual approver is unavailable, so a decision does not wait for one person. Budget size and vendors do not answer who may authorise.",
+   "source": "CompTIA SY0-801 objectives 5.2 (delegation of authority in incident planning)",
+   "sh": "ok",
+   "dom": "d5"
   }
  ]
 }

@@ -7927,6 +7927,21 @@
    "source": "CompTIA SY0-801 objectives 2.3 (ransomware and extortion tactics)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0416",
+   "q": "An email attachment runs script when the user double-clicks it, and it is not an Office document. Which two formats are commonly used for that?",
+   "choices": [
+    "HTA and LNK files",
+    "PDF and DOCX files",
+    "CSV and TXT files",
+    "PNG and JPG files"
+   ],
+   "answer": 0,
+   "explanation": "An HTA file runs script when opened, and an LNK file can carry a command line in its target, so both deliver a payload with a double-click. That is why those extensions are blocked at the gateway and detonated in the mail sandbox.",
+   "source": "CompTIA SY0-801 objectives 2.2 (malicious file types and delivery)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }

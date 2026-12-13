@@ -6940,6 +6940,21 @@
    "source": "CompTIA SY0-801 objectives 3.1 (supply chain security: provenance and SLSA)",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0267",
+   "q": "Logs from many Windows hosts must reach one collector, and their timestamps must be comparable across the fleet. What does the design need besides forwarding?",
+   "choices": [
+    "Synchronised time from a common source on every host",
+    "A larger local log buffer on each host",
+    "Longer file names for the log files",
+    "A separate collector per subnet"
+   ],
+   "answer": 0,
+   "explanation": "Correlating events across hosts depends on their clocks agreeing, so every host synchronises to a common time source. Without it, a timeline built from several hosts is wrong in the order of its events.",
+   "source": "CompTIA SY0-801 objectives 3.3 (log architecture and time synchronisation)",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }
