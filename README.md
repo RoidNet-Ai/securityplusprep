@@ -52,6 +52,22 @@ able to carry it to the English term on the paper.
 - **Latin terms stay Latin** where a candidate would say them that way, and
   every such term has to be in `tool/arabic_terms.txt` or the bank guard fails.
 
+## Test rules
+
+- A test that walks a scrolling screen scrolls it and asserts at the bottom. A
+  lazy list never builds what is below the fold, so an assertion about the top
+  of the page says nothing about the rest of it.
+- A test that cannot find its subject fails loudly. `if (!file.existsSync())
+  return;` reports green over an empty subject, and so does a loop over a list
+  that happens to be empty: assert the list is not empty first.
+- A test that names a string the screen never renders is describing the app
+  rather than reading it. Ask the string table, or ask the widget, but do not
+  guess the text.
+- Seed the data a screen needs before asserting on it. `test/home_scroll_test`
+  was withdrawn because the home list cannot be populated in the test harness
+  without the question repository: it failed every run, which blocks the build
+  and proves nothing. Re-add it when the harness can seed the bank.
+
 Run `python3 tool/arabic_preflight.py` before pushing: it mirrors the bank
 guards, so a bank edit does not need a CI run to know it passes. The Dart tests
 remain the authority.
