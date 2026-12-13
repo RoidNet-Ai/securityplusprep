@@ -6786,26 +6786,26 @@
   {
    "id": "mq-159",
    "type": "match",
-   "q": "Match each cloud service model to what the customer still manages.",
+   "q": "Match each architecture boundary term to what it is.",
    "pairs": [
     [
-     "IaaS",
-     "Operating system, runtime, application and data"
+     "DMZ",
+     "A segment between the internet and the internal network"
     ],
     [
-     "PaaS",
-     "Application and data"
+     "Bastion host",
+     "A hardened host used to reach internal systems"
     ],
     [
-     "SaaS",
-     "Data and user access"
+     "Air gap",
+     "A physical separation with no network path"
     ],
     [
-     "FaaS",
-     "Function code and its permissions"
+     "Honeynet",
+     "A decoy network built to be attacked and observed"
     ]
    ],
-   "explanation": "The shared responsibility line moves with the model, and every model still leaves the customer responsible for data and identity.",
+   "explanation": "The first three exist to keep something unreachable; the honeynet is the opposite, a boundary built to be crossed on purpose and watched while it happens.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "dom": "d3"
   },

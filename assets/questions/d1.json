@@ -6398,30 +6398,26 @@
   {
    "id": "mq-151",
    "type": "match",
-   "q": "Match each control category to an example.",
+   "q": "Match each risk response to what it does.",
    "pairs": [
     [
-     "Preventive",
-     "A firewall rule that blocks the port"
+     "Avoid",
+     "Remove the activity that carries the risk"
     ],
     [
-     "Detective",
-     "Log monitoring that raises an alert"
+     "Mitigate",
+     "Reduce likelihood or impact with a control"
     ],
     [
-     "Corrective",
-     "Restoring a host from a clean backup"
+     "Transfer",
+     "Move the financial exposure to a third party"
     ],
     [
-     "Deterrent",
-     "A warning banner before login"
-    ],
-    [
-     "Compensating",
-     "A second control where the first cannot be applied"
+     "Accept",
+     "Record the risk and carry it deliberately"
     ]
    ],
-   "explanation": "A preventive control that fails silently is worse than a detective one that works, which is why mature designs pair them.",
+   "explanation": "Acceptance is a decision with a name on it, not the absence of a decision. Transfer moves the cost, never the reputation, which is why insurance does not make an incident acceptable.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "dom": "d1"
   },
