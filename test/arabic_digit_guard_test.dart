@@ -56,7 +56,8 @@ void main() {
     expect(toArabicDigits('انتهى النص.'), 'انتهى النص.');
     expect(toArabicDigits('٤.٥ من ١٠.'), '٤٫٥ من ١٠.');
     expect(localizeDigits('4.5', 'ar').codeUnits[1], 0x66B);
-    expect(withoutLatinNames('SHA-256 عند المنفذ 443'), ' عند المنفذ 443');
+    // The name is replaced by a space, so the original space after it stays.
+    expect(withoutLatinNames('SHA-256 عند المنفذ 443'), '  عند المنفذ 443');
   });
 
   test('every interpolated number in a visible string goes through a converter',

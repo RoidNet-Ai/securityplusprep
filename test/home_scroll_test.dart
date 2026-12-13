@@ -45,16 +45,13 @@ void main() {
             'default surface; if it is already built, this test is no longer '
             'checking a scroll and should be rewritten');
 
-    await tester.scrollUntilVisible(
-      lastCard,
-      200,
-      scrollable: find.descendant(
-        of: find.byType(ListView),
-        matching: find.byType(Scrollable),
-      ).first,
-      maxScrolls: 40,
-    );
-    await tester.pumpAndSettle();
+    // Drag the list itself rather than hunting for the Scrollable: the finder
+    // for it is brittle, and the point of the test is the bottom of the page,
+    // not the widget tree above it.
+    for (var i = 0; i < 20 && lastCard.evaluate().isEmpty; i++) {
+      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.pumpAndSettle();
+    }
 
     expect(lastCard, findsOneWidget,
         reason: 'the bottom of the home list must be reachable and rendered');

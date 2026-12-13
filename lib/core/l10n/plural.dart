@@ -119,13 +119,19 @@ const countMinutes = CountNoun(
 /// A count and its noun as one phrase: "٣ أسئلة", "سؤال واحد", "١١ سؤالًا",
 /// "3 questions".
 String countPhrase(int n, CountNoun noun, String languageCode) {
+  final digits = localizeDigits('$n', languageCode);
+  if (languageCode != 'ar') {
+    // English and Spanish carry the noun form in their own words: "1
+    // question" and "3 questions", not the Arabic forms.
+    final singular = n.abs() == 1;
+    if (languageCode == 'es') {
+      return singular ? noun.oneEs : '$digits ${noun.otherEs}';
+    }
+    return singular ? noun.oneEn : '$digits ${noun.otherEn}';
+  }
   final category = pluralCategory(n, languageCode);
   final form = noun.form(category);
-  if (languageCode != 'ar') {
-    final digits = localizeDigits('$n', languageCode);
-    return n.abs() == 1 ? form : '$digits $form';
-  }
   // Arabic: one and two are carried by the word, the rest take the numeral.
   if (category == 'zero' || category == 'one' || category == 'two') return form;
-  return '${localizeDigits('$n', languageCode)} $form';
+  return '$digits $form';
 }
