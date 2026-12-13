@@ -112,8 +112,14 @@ Future<SharedPreferences> _openPaywall(
   await tester.pumpAndSettle();
   await tester.tap(find.text('Settings').last);
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Upgrade to Pro'));
+  final pro = find.text('Upgrade to Pro');
+  expect(pro, findsOneWidget, reason: 'the settings page offers the upgrade');
+  await tester.ensureVisible(pro);
   await tester.pumpAndSettle();
+  await tester.tap(pro);
+  await tester.pumpAndSettle();
+  expect(find.text('Unlock everything for your test'), findsOneWidget,
+      reason: 'the Pro row opens the paywall');
   return prefs;
 }
 
@@ -177,8 +183,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(store.restores, 1);
-    expect(prefs.getBool('pro_cached'), isTrue);
-    expect(find.text('Purchases restored'), findsOneWidget);
+    expect(prefs.getBool('pro_cached'), isTrue,
+        reason: 'a restored purchase is written where a relaunch reads it');
+    expect(find.text('Unlock everything for your test'), findsNothing,
+        reason: 'the paywall closes itself once the entitlement is active');
   });
 
   testWidgets('a cancelled purchase changes nothing and says nothing',
