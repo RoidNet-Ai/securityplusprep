@@ -6265,6 +6265,36 @@
    "source": "CompTIA SY0-801 objectives 1.3 (covert channels and other threat actor techniques)",
    "sh": "ok",
    "dom": "d1"
+  },
+  {
+   "id": "d1q-0348",
+   "q": "No single administrator may know the whole encryption key that protects the backup vault. What does the design require?",
+   "choices": [
+    "Split knowledge, so each holder has only a fragment of the key",
+    "Dual control, so two people must both be present to use one key",
+    "Key escrow with the vendor",
+    "A longer key length"
+   ],
+   "answer": 0,
+   "explanation": "Split knowledge divides the secret itself between holders, so no one person can reconstruct it. Dual control is the companion control: two people must both act for the operation to happen. The question asks about knowing the key, which is split knowledge.",
+   "source": "CompTIA SY0-801 objectives 1.4 (key management practices: split knowledge, dual control)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0349",
+   "q": "A user signs in to a laptop with a fingerprint, and the same credential also signs them in on their phone without re-enrolling. Which technology makes that work?",
+   "choices": [
+    "A passkey, a FIDO2 credential that the platform can sync between the user's devices",
+    "A TOTP secret stored on the laptop",
+    "A smart card with a client certificate",
+    "A hardware security key bound to one device"
+   ],
+   "answer": 0,
+   "explanation": "A passkey is a FIDO2 credential whose private key is held by the platform and can be synced through the user's account, so the same credential works on several devices. A hardware key is bound to the device it is plugged into.",
+   "source": "CompTIA SY0-801 objectives 1.1 (authentication factors, passwordless and FIDO2); FIDO Alliance passkey specification",
+   "sh": "ok",
+   "dom": "d1"
   }
  ]
 }

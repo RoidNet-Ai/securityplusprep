@@ -6820,6 +6820,51 @@
    "source": "CompTIA SY0-801 objectives 3.2 (secure network designs: port security, 802.1X)",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0259",
+   "q": "A team defines its cloud network in Terraform and wants misconfigurations caught before anything is created. Where does that check belong?",
+   "choices": [
+    "In the pipeline, scanning the plan or the templates before apply",
+    "In a quarterly external penetration test",
+    "In the runtime intrusion detection system",
+    "In the annual risk assessment"
+   ],
+   "answer": 0,
+   "explanation": "Infrastructure as code can be scanned before it is applied, so a public bucket or an open security group is caught at the pull request rather than after it exists. A penetration test finds it months later, if at all.",
+   "source": "CompTIA SY0-801 objectives 3.1 (secure deployment, infrastructure as code); NIST SP 800-204D",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0260",
+   "q": "An organisation keeps one account that can restore access if the identity provider itself fails. How should that account be controlled?",
+   "choices": [
+    "A break-glass account, sealed with its credentials stored offline and its use alerted on",
+    "A shared administrator account with the password in the team wiki",
+    "A service account with a non-expiring key",
+    "The identity provider's own emergency account"
+   ],
+   "answer": 0,
+   "explanation": "A break-glass account exists to be used when the normal path is gone, so it is kept out of daily use, its credentials are stored offline under physical control, and any use raises an alert and is reviewed afterwards.",
+   "source": "CompTIA SY0-801 objectives 3.1 (resilience and recovery: break-glass procedures)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0261",
+   "q": "A build pipeline should stop a container image that carries a known vulnerable library before it reaches the registry. Which control does that?",
+   "choices": [
+    "An image scan in the pipeline that fails the build on a policy violation",
+    "A host-based antivirus agent on the cluster nodes",
+    "A web application firewall in front of the service",
+    "Runtime file integrity monitoring"
+   ],
+   "answer": 0,
+   "explanation": "Scanning the image in the pipeline catches the vulnerable package while the artefact can still be rebuilt. The controls listed after it act on the running system, which is later and more expensive.",
+   "source": "CompTIA SY0-801 objectives 3.1 (secure application development and deployment); container image scanning",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }

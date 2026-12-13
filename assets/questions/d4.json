@@ -8331,6 +8331,51 @@
    "source": "CompTIA SY0-801 objectives 4.8 (incident response: order of volatility)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0358",
+   "q": "Legal asks the security team for every email and document that mentions a contract, in a form that can be produced in court. Which process covers that collection?",
+   "choices": [
+    "eDiscovery, including preservation of the data before collection",
+    "A forensic image of the mail server",
+    "A vulnerability scan of the mail gateway",
+    "A data loss prevention policy review"
+   ],
+   "answer": 0,
+   "explanation": "eDiscovery is the process of identifying, preserving, collecting and producing electronically stored information for legal proceedings, and preservation has to happen before anything is examined or deleted.",
+   "source": "CompTIA SY0-801 objectives 4.8 (incident response and investigations: eDiscovery)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0359",
+   "q": "After a ransomware incident, which document records what happened, what the team did and what will change?",
+   "choices": [
+    "An after-action report",
+    "A chain of custody form",
+    "A risk register entry",
+    "A memorandum of understanding"
+   ],
+   "answer": 0,
+   "explanation": "The after-action report is the review that follows the incident: timeline, decisions, what worked, what failed, and the corrective actions with owners. A chain of custody records who held evidence, not what was learned.",
+   "source": "CompTIA SY0-801 objectives 4.8 (post-incident activity: lessons learned and after-action reporting)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0360",
+   "q": "A tester wants runtime feedback on which lines of code a test actually exercises while the application runs under test automation. Which tool class does that?",
+   "choices": [
+    "Interactive application security testing (IAST)",
+    "Static application security testing (SAST)",
+    "Dynamic application security testing (DAST)",
+    "Software composition analysis (SCA)"
+   ],
+   "answer": 0,
+   "explanation": "IAST instruments the running application, so it sees both the code paths taken and the requests that reached them. SAST reads source without running it, DAST probes a running app without seeing the code, and SCA looks at dependencies.",
+   "source": "CompTIA SY0-801 objectives 4.3 (testing and analysis: SAST, DAST, IAST, SCA)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

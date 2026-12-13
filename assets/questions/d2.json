@@ -7717,6 +7717,21 @@
    "source": "CompTIA SY0-801 objectives 2.5 (file and directory permissions)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0402",
+   "q": "A vulnerability team must decide which of 400 open findings to fix first, using an estimate of how likely each is to be exploited in the next 30 days. Which score is built for that?",
+   "choices": [
+    "EPSS",
+    "CVSS base score",
+    "CWE identifier",
+    "The vendor's severity rating"
+   ],
+   "answer": 0,
+   "explanation": "EPSS estimates the probability that a vulnerability will be exploited in the wild in the near term, from observed activity. CVSS base score measures the severity of a flaw in isolation and says nothing about whether anyone is exploiting it.",
+   "source": "CompTIA SY0-801 objectives 2.3 (vulnerability classification and prioritisation); FIRST EPSS documentation",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }
