@@ -251,9 +251,11 @@ class _QuizPageState extends ConsumerState<QuizPage> {
               minHeight: 4,
             ),
             Expanded(
-              // A short question should not leave a dead gap above the Check
-              // button: the block centres when it fits and scrolls when it does
-              // not.
+              // The stem starts at the top of the reading area and the options
+              // follow it. Centring a short question left a fifth of the screen
+              // empty above it, which read as a missing question rather than as
+              // space, and the action button is pinned below the scroll area
+              // anyway, so there was no gap for centring to close.
               child: LayoutBuilder(
                 builder: (context, viewport) => SingleChildScrollView(
                   padding: const EdgeInsets.all(16),
@@ -261,7 +263,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                     constraints:
                         BoxConstraints(minHeight: viewport.maxHeight - 32),
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                   Text(
