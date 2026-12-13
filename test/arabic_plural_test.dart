@@ -80,8 +80,12 @@ void main() {
         '١١ سؤالًا  ·  أُنجز ٢/١١  ·  ١ خاطئة');
     expect(ar.t('homeOfBank', {'done': '40', 'q': q(400)}),
         'أجبت عن ٤٠ من ٤٠٠ سؤال');
-    // English keeps its own template and its own {n}.
-    expect(Strings('en').t('questionsCount', {'n': '3'}), '3 questions');
+    // English takes the same argument the call sites pass. This test used to
+    // pass {n} because the English template said {n}, which is exactly how the
+    // screen came to render "{n} questions": the test agreed with the template
+    // instead of with the caller.
+    expect(Strings('en').t('questionsCount', {'q': countPhrase(3, countQuestions, 'en')}),
+        '3 questions');
   });
 
   test('English keeps its own forms', () {
