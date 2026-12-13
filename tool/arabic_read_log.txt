@@ -1,0 +1,187 @@
+# Arabic items read in full against the English source, by cluster.
+# One id per line after the cluster header. Coverage is the point: a claim
+# that the whole bank was read needs a list, not a count.
+
+[risk-treatment] 20
+d1q-0055
+d1q-0169
+d1q-0216
+d4q-0195
+d5q-0003
+d5q-0007
+d5q-0008
+d5q-0027
+d5q-0061
+d5q-0062
+d5q-0063
+d5q-0080
+d5q-0110
+d5q-0188
+d5q-0192
+d5q-0193
+d5q-0194
+d5q-0196
+d5q-0271
+sp-185
+[incident-response] 14
+d2q-0093
+d4q-0105
+d4q-0146
+d4q-0251
+d4q-0255
+d4q-0280
+d5q-0172
+mq-102
+pb-054
+pb-125
+sp-033
+sp-062
+sp-159
+sq-101
+[attestation] 4
+d4q-0114
+d5q-0179
+pb-098
+sp-154
+[control-word] 23
+d1q-0016
+d1q-0025
+d1q-0295
+d2q-0029
+d2q-0238
+d2q-0292
+d2q-0322
+d2q-0339
+d3q-0008
+d3q-0031
+d3q-0069
+d4q-0032
+d4q-0099
+d4q-0182
+d5q-0119
+pb-003
+pb-021
+pb-028
+pb-043
+pb-091
+pb-123
+pt-081
+sp-134
+[authorization] 9
+d2q-0322
+d2q-0345
+d4q-0171
+d4q-0183
+d4q-0184
+d5q-0133
+d5q-0174
+d5q-0236
+pt-027
+[policy] 8
+d1q-0003
+d1q-0025
+d1q-0047
+d1q-0054
+d1q-0066
+d1q-0067
+d1q-0094
+d1q-0104
+[cia-word] 20
+d1q-0028
+d1q-0030
+d1q-0079
+d1q-0084
+d1q-0273
+d2q-0355
+d2q-0383
+d3q-0046
+d3q-0133
+d5q-0016
+rm-128
+rm-129
+rm-130
+rm-131
+rm-132
+rm-133
+sp-009
+sp-047
+sp-126
+sp-129
+[validation-sample] 10
+d1q-0037
+d1q-0041
+d1q-0060
+d1q-0077
+d1q-0096
+d1q-0122
+d1q-0171
+d1q-0255
+d1q-0325
+sp-152
+[adoption-sample] 12
+d1q-0022
+d1q-0072
+d1q-0102
+d1q-0129
+d2q-0018
+d3q-0040
+d3q-0114
+d4q-0009
+d4q-0315
+d5q-0156
+d5q-0227
+pt-069
+[mitigation-word] 1
+d5q-0026
+[encryption-verb] 5
+d1q-0029
+d1q-0030
+d1q-0032
+d1q-0071
+d1q-0259
+[random-sample-40] 40
+d1q-0078
+d1q-0079
+d1q-0114
+d1q-0170
+d1q-0173
+d1q-0201
+d1q-0236
+d1q-0332
+d2q-0084
+d2q-0211
+d2q-0347
+d2q-0354
+d2q-0358
+d2q-0394
+d3q-0121
+d3q-0218
+d4q-0054
+d4q-0117
+d4q-0198
+d5q-0008
+d5q-0012
+d5q-0068
+d5q-0125
+d5q-0164
+d5q-0234
+d5q-0250
+df-101
+df-108
+pb-016
+pb-077
+pb-080
+pt-003
+pt-033
+pt-088
+rm-114
+sp-023
+sp-037
+sp-052
+sp-110
+sp-171
+
+total distinct items read: 161
+bank size: 2172
+coverage: 7.4%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
