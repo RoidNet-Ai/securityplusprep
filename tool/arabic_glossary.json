@@ -137,6 +137,13 @@
    ],
    "strict": false,
    "why": "Recorded, not enforced. The bank splits authorization between التصريح (4 authorization items) and التفويض (5), and both read correctly, so the choice belongs to a native reader. التفويض is left out of the variant list because it also carries delegation in 5 more items, which would make the count lie. التخويل is listed so a third word cannot creep in."
+  },
+  {
+   "en": "tokenization",
+   "canonical": "الترميز بالرموز",
+   "variants": [],
+   "strict": false,
+   "why": "Bare الترميز carries both encoding (11 items) and tokenization in this bank, so a reader can conflate them. sp-061 already says الترميز بالرموز, which disambiguates without changing the word; new items should use that phrase. Recorded, not enforced."
   }
  ]
 }
