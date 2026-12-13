@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/digits.dart';
@@ -49,6 +50,26 @@ class StatsPage extends ConsumerWidget {
               ),
             ],
           ),
+          if (progress.totalAttempts == 0) ...[
+            const SizedBox(height: 16),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(context.tr('statsNoAnswers'),
+                        style: Theme.of(context).textTheme.bodyMedium),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      onPressed: () => context.go('/practice'),
+                      child: Text(context.tr('practiceStart')),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           Text(context.tr('statsByCategory'),
               style: Theme.of(context).textTheme.titleMedium),
@@ -139,12 +160,16 @@ class _CategoryStatTile extends ConsumerWidget {
                     Localizations.localeOf(context).languageCode)),
               ],
             ),
-            const SizedBox(height: 6),
-            LinearProgressIndicator(
-              value: acc,
-              minHeight: 6,
-              borderRadius: BorderRadius.circular(3),
-            ),
+            // An empty track for a category nobody has touched is noise: the
+            // dash above already says there is nothing to show yet.
+            if (attempts > 0) ...[
+              const SizedBox(height: 6),
+              LinearProgressIndicator(
+                value: acc,
+                minHeight: 6,
+                borderRadius: BorderRadius.circular(3),
+              ),
+            ],
           ],
         ),
       ),

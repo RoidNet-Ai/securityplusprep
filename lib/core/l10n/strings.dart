@@ -159,6 +159,8 @@ class Strings {
       'statsAccuracy': 'Accuracy',
       'statsByCategory': 'Accuracy by category',
       'statsExams': 'Exam history',
+      'statsNoAnswers':
+          'No answers recorded yet. One short drill fills this in.',
       'statsNoExams': 'No exams taken yet.',
       'statsPassed': 'Passed',
       'statsFailed': 'Failed',
@@ -421,6 +423,8 @@ Every question still carries its own explanation and source reference. A short s
       'statsAccuracy': 'Precisión',
       'statsByCategory': 'Precisión por categoría',
       'statsExams': 'Historial de exámenes',
+      'statsNoAnswers':
+          'Aún no hay respuestas registradas. Un repaso corto lo llena.',
       'statsNoExams': 'Aún no has hecho exámenes.',
       'statsPassed': 'Aprobado',
       'statsFailed': 'No aprobado',
@@ -673,6 +677,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'statsAccuracy': 'الدقة',
       'statsByCategory': 'الدقة حسب القسم',
       'statsExams': 'سجل الاختبارات',
+      'statsNoAnswers': 'لم تُسجّل أي إجابة بعد، تدريب قصير يملأ هذه الصفحة.',
       'statsNoExams': 'لم تؤدِّ أي اختبار بعد.',
       'statsPassed': 'نجاح',
       'statsFailed': 'رسوب',
