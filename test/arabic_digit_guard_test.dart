@@ -54,7 +54,8 @@ void main() {
     // An IP address or CIDR block is an identifier, not a number.
     expect(toArabicDigits('10.0.0.0/8 و172.16.0.0/12'), '10.0.0.0/8 و172.16.0.0/12');
     expect(toArabicDigits('المنفذ 443 و10.0.0.0/8'), 'المنفذ ٤٤٣ و10.0.0.0/8');
-    expect(withoutLatinNames('10.0.0.0/8 عند المنفذ 443'), ' عند المنفذ 443');
+    // The literal is replaced by a space, so the space after it stays.
+    expect(withoutLatinNames('10.0.0.0/8 عند المنفذ 443'), '  عند المنفذ 443');
     // A full stop is the decimal separator only between two digits. Converting
     // every full stop made each Arabic sentence end with ٫ instead of a stop.
     expect(toArabicDigits('انتهى النص.'), 'انتهى النص.');
