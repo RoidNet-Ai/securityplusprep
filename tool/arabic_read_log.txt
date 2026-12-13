@@ -1,7 +1,6 @@
 # Arabic items read in full against the English source, by cluster.
 # One id per line after the cluster header. Coverage is the point: a claim
 # that the whole bank was read needs a list, not a count.
-
 [risk-treatment] 20
 d1q-0055
 d1q-0169
@@ -180,8 +179,121 @@ sp-037
 sp-052
 sp-110
 sp-171
-
-total distinct items read: 161
-bank size: 2172
 coverage: 7.4%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[crypto] 110
+d1q-0016
+d1q-0026
+d1q-0027
+d1q-0028
+d1q-0029
+d1q-0030
+d1q-0031
+d1q-0032
+d1q-0046
+d1q-0057
+d1q-0058
+d1q-0061
+d1q-0062
+d1q-0071
+d1q-0078
+d1q-0080
+d1q-0083
+d1q-0084
+d1q-0085
+d1q-0087
+d1q-0088
+d1q-0094
+d1q-0095
+d1q-0099
+d1q-0101
+d1q-0115
+d1q-0116
+d1q-0118
+d1q-0121
+d1q-0127
+d1q-0130
+d1q-0139
+d1q-0146
+d1q-0151
+d1q-0152
+d1q-0172
+d1q-0178
+d1q-0205
+d1q-0231
+d1q-0232
+d1q-0234
+d1q-0236
+d1q-0238
+d1q-0239
+d1q-0243
+d1q-0244
+d1q-0253
+d1q-0258
+d1q-0259
+d1q-0260
+d1q-0261
+d1q-0263
+d1q-0264
+d1q-0265
+d1q-0266
+d1q-0268
+d1q-0271
+d1q-0272
+d1q-0284
+d2q-0034
+d2q-0063
+d2q-0068
+d2q-0069
+d2q-0094
+d2q-0098
+d2q-0118
+d2q-0123
+d2q-0132
+d2q-0133
+d2q-0137
+d2q-0140
+d2q-0170
+d2q-0183
+d2q-0232
+d2q-0244
+d2q-0245
+d2q-0247
+d2q-0337
+d2q-0346
+d3q-0020
+d3q-0030
+d3q-0053
+d3q-0058
+d3q-0078
+d3q-0102
+d3q-0112
+d3q-0123
+d3q-0125
+d3q-0145
+d3q-0146
+d3q-0155
+d3q-0160
+d3q-0166
+d3q-0171
+d3q-0186
+d3q-0187
+d3q-0190
+d3q-0202
+d3q-0205
+d3q-0206
+d3q-0208
+d3q-0237
+d3q-0247
+d4q-0003
+d4q-0022
+d4q-0043
+d4q-0056
+d4q-0076
+d4q-0113
+d4q-0114
+
+total distinct items read: 260
+bank size: 2172
+coverage: 12.0%
 # clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
