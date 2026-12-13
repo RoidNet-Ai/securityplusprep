@@ -6,6 +6,7 @@
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/material.dart' show Icons;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -110,7 +111,9 @@ Future<SharedPreferences> _openPaywall(
     child: const CdlPrepApp(),
   ));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Settings').last);
+  // The tab icon is steadier than the label: a snackbar or a rebuild can take
+  // the label out of the tree for a frame.
+  await tester.tap(find.byIcon(Icons.settings_outlined).last);
   await tester.pumpAndSettle();
   final pro = find.text('Upgrade to Pro');
   expect(pro, findsOneWidget, reason: 'the settings page offers the upgrade');
@@ -166,7 +169,7 @@ void main() {
         tester.element(find.byType(CdlPrepApp)));
     expect(container.read(billingProvider).pro, isTrue);
     expect(container.read(billingProvider).gating, isFalse);
-    await tester.tap(find.text('Settings').last);
+    await tester.tap(find.byIcon(Icons.settings_outlined).last);
     await tester.pumpAndSettle();
     expect(find.text('Pro is active'), findsOneWidget,
         reason: 'a Pro user sees the active row, not an upgrade offer');
