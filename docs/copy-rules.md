@@ -51,3 +51,21 @@ string was correct; the layout was not.
 text itself. Use it for stems, options, explanations and source lines. The mirror
 case needs the same care: Arabic body text on an English screen, which is what the
 glossary shows, must be laid out right to left there.
+
+## What the paywall may not say, and what it now says
+
+The fourth paywall bullet names read-aloud, not the absence of ads. That is a
+deliberate substitution made on 2026-12-13 and it should not be "restored": a
+request came in to advertise "No ads" as a Pro benefit, and `test/no_adfree_claims_test.dart`
+bans that phrase in nine languages because Play policy forbids selling the removal
+of ads as a paid benefit in these apps. The policy rule wins over the copy idea.
+Read aloud is the better line anyway, because `lib/core/tts/read_aloud.dart`
+enforces it: a free user who taps it reaches the paywall before any speech call.
+
+## Committing when the commit depends on a test
+
+Do not chain a commit onto a test through a pipe. `flutter test ... | tail` returns
+the status of `tail`, which is always happy, so a failing suite can commit and push
+a red tree. That happened on 2026-12-13 in the sibling app: an ad-removal phrase
+went in, the gate fired, the pipe swallowed it, and the commit landed. Run the
+suite as its own command and read its exit status, or `set -o pipefail` first.
