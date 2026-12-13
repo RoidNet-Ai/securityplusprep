@@ -106,15 +106,17 @@
     "جدار نار"
    ],
    "strict": true,
-   "why": "Canonical جدار الحماية. The first variant list only had الجدار الناري, so seven items that said جدار النار or جدار نار passed the scan for days: a guard only catches the wording you list, so the list now carries every form seen in the bank.",
+   "why": "Canonical جدار الحماية. The first variant list only had الجدار الناري, so seven items that said جدار النار or جدار نار passed the scan for days: a guard only catches the wording you list, so the list now carries every form seen in the bank. The head list now carries جدران as well: six items said الجدران النارية, and the plural does not contain the singular letters, so the singular head missed them.",
    "match": "firewall",
-   "head": "جدار",
    "then": [
     " الحماية",
     " حماية"
    ],
    "also": [
-    "جدار حماية"
+    "جدران الحماية"
+   ],
+   "heads": [
+    "جدار"
    ]
   },
   {
