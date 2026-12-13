@@ -39,11 +39,11 @@ seed_progress() {
   adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
 }
 
-launch_route() {
-  local locale="$1" theme="$2" route="$3"
+launch_with() {
+  local locale="$1" theme="$2" route="${3:-}"
   adb shell am start -S -W -n "$PKG/.MainActivity" --ez shot true \
-    --es shot_locale "$locale" --es shot_theme "$theme" --es shot_route "$route" \
-    >/dev/null 2>&1 || true
+    --es shot_locale "$locale" --es shot_theme "$theme" \
+    ${route:+--es shot_route "$route"} >/dev/null 2>&1 || true
   sleep 9
   wait_focus
   sleep 3
@@ -131,26 +131,30 @@ adb shell settings put global window_animation_scale 0 >/dev/null 2>&1 || true
 adb shell settings put global transition_animation_scale 0 >/dev/null 2>&1 || true
 adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
 
-# ---- English pass: home, a question, the review card, settings -------------
+# ---- English pass: home, a question, then one shot per tab ----------------
+# Pushed routes (quiz, search, stats, glossary) have no bottom navigation, so
+# the walk never depends on BACK: it relaunches the app to reach home again.
 launch en
 shot 01_home_en
 
-# The big card's title is not tappable; its button is the way into a quiz.
 if tap_text "Drill this domain"; then
   sleep 3
   shot 02_quiz_en
   if tap_text "A strong BIOS"; then sleep 1; shot 03_answer_en; fi
 fi
 
-adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
 launch en
-if tap_text "Your stats"; then sleep 2; shot 21_stats_en; adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; fi
-if tap_text "Search"; then sleep 2; shot 22_search_en; adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; fi
 nav_practice_ltr; shot 23_practice_en
 nav_exam_ltr; shot 24_exam_en
 nav_review_ltr; shot 25_review_en
 nav_home_ltr
-if tap_text "Settings"; then shot 04_settings_en; fi
+if tap_text "Your stats"; then sleep 2; shot 21_stats_en; fi
+
+launch en
+if tap_text "Search"; then sleep 2; shot 22_search_en; fi
+
+launch en
+nav_settings_ltr; shot 04_settings_en
 if tap_text "Acronym glossary"; then
   sleep 2
   adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true  # close the keyboard
@@ -163,57 +167,49 @@ launch ar
 shot 06_home_ar
 if tap_text "تدرب على هذا المجال"; then sleep 3; shot 07_quiz_ar; fi
 
-adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
 launch ar
-if tap_text "الإعدادات"; then
-  shot 08_settings_ar
-  # Light theme: the status bar icons must stay readable on the light canvas.
-  if tap_text "فاتح"; then
-    sleep 2
-    shot 09_settings_ar_light
-    # The whole walk again on the light canvas: a table that reads well on dark
-    # ground can collapse on cream, so every claimed screen is checked in both.
-    if tap_text "قاموس الاختصارات"; then
-      sleep 2
-      adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
-      sleep 1
-      shot 10_glossary_ar_light
-    fi
-    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
-    sleep 2
-    shot 11_home_ar_light
-    tap_text "تدرب على هذا المجال" || true
-    sleep 3
-    if ! ui_has "تحقق"; then
-      adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
-      sleep 1
-      tap_text "تدرب على هذا المجال" || true
-      sleep 3
-    fi
-    shot 12_quiz_ar_light
-    if ! ui_has "تحقق"; then echo "WARN: quiz did not open for the light shot"; fi
-    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
-    sleep 2
-    if tap_text "الإعدادات"; then sleep 2; shot 13_settings_ar_light; fi
-    # Every other tab once on the light canvas: a table or a chart that reads
-    # on dark ground can vanish on cream.
-    nav_practice_rtl; shot 17_practice_ar_light
-    nav_exam_rtl; shot 18_exam_ar_light
-    nav_review_rtl; shot 19_review_ar_light
-    nav_home_rtl
-    if tap_text "إحصاءاتك"; then sleep 2; shot 20_stats_ar_light; adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; fi
-  fi
+nav_settings_rtl; shot 08_settings_ar
+
+# ---- Light theme: every claimed screen once on the light canvas -----------
+launch_with ar light
+nav_settings_rtl; shot 09_settings_ar_light
+if tap_text "قاموس الاختصارات"; then
+  sleep 2
+  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+  sleep 1
+  shot 10_glossary_ar_light
 fi
+
+launch_with ar light
+shot 11_home_ar_light
+tap_text "تدرب على هذا المجال" || true
+sleep 3
+if ! ui_has "تحقق"; then
+  tap_text "تدرب على هذا المجال" || true
+  sleep 3
+fi
+shot 12_quiz_ar_light
+if ! ui_has "تحقق"; then echo "WARN: quiz did not open for the light shot"; fi
+
+launch_with ar light
+nav_practice_rtl; shot 17_practice_ar_light
+nav_exam_rtl; shot 18_exam_ar_light
+nav_review_rtl; shot 19_review_ar_light
+nav_home_rtl
+if tap_text "إحصاءاتك"; then sleep 2; shot 20_stats_ar_light; fi
+
+launch_with ar light
+nav_settings_rtl; shot 13_settings_ar_light
 
 # ---- Purchase screen: the paywall a locked item opens ----------------------
 # An emulator has no Play Store, so the plan cards here carry placeholder
 # prices from a debug-only path. The layout, copy and tap targets are the real
 # ones; the numbers are not.
-launch_route en dark /paywall
+launch_with en dark /paywall
 shot 14_paywall_en
-launch_route ar dark /paywall
+launch_with ar dark /paywall
 shot 15_paywall_ar
-launch_route ar light /paywall
+launch_with ar light /paywall
 shot 16_paywall_ar_light
 
 echo "--- screens ---"
