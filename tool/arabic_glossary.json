@@ -1,0 +1,103 @@
+{
+ "note": "One agreed Arabic rendering per security term. The scan tool reads this file. strict=true means the test fails when a variant appears; strict=false means the variant is reported and a human decides.",
+ "entries": [
+  {
+   "en": "IaaS",
+   "canonical": "IaaS",
+   "variants": [
+    "البنية كخدمة",
+    "البنية التحتية كخدمة"
+   ],
+   "strict": true,
+   "why": "The bank writes the service models as Latin acronyms (SaaS 6, PaaS 3). One Arabic spelling among them reads as a different product."
+  },
+  {
+   "en": "PaaS",
+   "canonical": "PaaS",
+   "variants": [
+    "المنصة كخدمة",
+    "النظام الأساسي كخدمة"
+   ],
+   "strict": true,
+   "why": "Same as IaaS."
+  },
+  {
+   "en": "SaaS",
+   "canonical": "SaaS",
+   "variants": [
+    "البرمجية كخدمة",
+    "البرمجيات كخدمة",
+    "التطبيقات كخدمة"
+   ],
+   "strict": true,
+   "why": "Same as IaaS, and 'cloud' is not a synonym for SaaS: see the service-model scan."
+  },
+  {
+   "en": "scanner",
+   "canonical": "الماسحات",
+   "variants": [
+    "المساحات",
+    "الماسح الضوئي"
+   ],
+   "strict": true,
+   "why": "المساحات is spaces. Three items said spaces where the English said scanners."
+  },
+  {
+   "en": "adoption",
+   "canonical": "اعتماد",
+   "variants": [],
+   "strict": false,
+   "why": "113 items use اعتماد. تبني in the bank is the verb 'build', not adoption, so it is not a variant."
+  },
+  {
+   "en": "vulnerability",
+   "canonical": "ثغرة",
+   "variants": [],
+   "strict": false,
+   "why": "نقاط الضعف is weakness, a different concept (CWE vs CVE), so it is not a variant. Listed here so nobody merges them later."
+  },
+  {
+   "en": "exploit",
+   "canonical": "استغلال",
+   "variants": [],
+   "strict": false,
+   "why": "مستغل appears as the adjective 'exploited', which is correct."
+  },
+  {
+   "en": "hash",
+   "canonical": "تجزئة",
+   "variants": [
+    "هاش"
+   ],
+   "strict": false,
+   "why": "No occurrence of هاش today; kept so it cannot creep in."
+  },
+  {
+   "en": "encryption",
+   "canonical": "تشفير",
+   "variants": [
+    "تعمية"
+   ],
+   "strict": false,
+   "why": "Doubtful: تعمية in the bank means obscurity, which is the right word there. A human must decide before this becomes strict."
+  },
+  {
+   "en": "firewall",
+   "canonical": "جدار الحماية",
+   "variants": [
+    "الجدار الناري"
+   ],
+   "strict": false,
+   "why": "Doubtful: both renderings are current in Arabic security writing, and the bank mixes them 5 to 1. The owner should pick."
+  },
+  {
+   "en": "phishing",
+   "canonical": "تصيد",
+   "variants": [
+    "تصيّد"
+   ],
+   "strict": false,
+   "why": "Article and spelling variants of one word; reported only."
+  }
+ ]
+}
