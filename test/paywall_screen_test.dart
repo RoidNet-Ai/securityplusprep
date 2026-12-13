@@ -11,8 +11,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:securityplusprep/app.dart';
 import 'package:securityplusprep/core/debug/shot_mode.dart';
 import 'package:securityplusprep/core/billing/billing.dart';
-import 'package:securityplusprep/core/billing/store.dart';
 import 'package:securityplusprep/core/state/app_state.dart';
+
+import 'support/fake_store.dart';
 
 Future<void> _boot(WidgetTester tester, String locale) async {
   // The default test surface is 800x600, which puts the paywall's button and
@@ -35,7 +36,7 @@ Future<void> _boot(WidgetTester tester, String locale) async {
     ProviderScope(
       overrides: [
         prefsProvider.overrideWithValue(prefs),
-        storeGatewayProvider.overrideWithValue(_FakeStore()),
+        storeGatewayProvider.overrideWithValue(const FakeStore()),
       ],
       child: const CdlPrepApp(),
     ),
@@ -43,45 +44,6 @@ Future<void> _boot(WidgetTester tester, String locale) async {
   await tester.pumpAndSettle();
 }
 
-
-/// A store the test owns: four plans at fixed prices, no network, no account.
-/// This is what the frame and the purchase path are rendered from, now that the
-/// paywall no longer carries a debug branch that invented prices.
-class _FakeStore implements StoreGateway {
-  @override
-  bool get configured => true;
-
-  @override
-  Future<void> configure() async {}
-
-  @override
-  Future<bool> hasEntitlement() async => false;
-
-  @override
-  Future<StoreOfferings?> loadOfferings() async => const StoreOfferings(plans: [
-        StorePlan(
-            id: 'pro_weekly', kind: BillingConfig.weekly,
-            priceString: r'$4.99', price: 4.99, currency: 'USD'),
-        StorePlan(
-            id: 'pro_monthly', kind: BillingConfig.monthly,
-            priceString: r'$12.99', price: 12.99, currency: 'USD'),
-        StorePlan(
-            id: 'pro_yearly', kind: BillingConfig.yearly,
-            priceString: r'$59.99', price: 59.99, currency: 'USD'),
-        StorePlan(
-            id: 'pro_lifetime', kind: BillingConfig.lifetime,
-            priceString: r'$149.99', price: 149.99, currency: 'USD'),
-      ]);
-
-  @override
-  Future<PurchaseOutcome> buy(StorePlan plan) async => PurchaseOutcome.success;
-
-  @override
-  Future<bool> restore() async => false;
-
-  @override
-  void onEntitlementChanged(void Function(bool pro) listener) {}
-}
 
 void main() {
   tearDown(() {

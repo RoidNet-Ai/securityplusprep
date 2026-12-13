@@ -16,7 +16,11 @@ import 'dart:io';
 import 'package:securityplusprep/features/exam/exam_page.dart';
 import 'package:securityplusprep/features/home/home_page.dart';
 import 'package:securityplusprep/features/quiz/quiz_page.dart';
+import 'package:securityplusprep/core/billing/billing.dart';
+import 'package:securityplusprep/core/billing/store.dart';
 import 'package:securityplusprep/features/paywall/paywall_page.dart';
+
+import 'support/fake_store.dart';
 import 'package:securityplusprep/features/quiz/session.dart';
 import 'package:securityplusprep/features/stats/stats_page.dart';
 import 'package:securityplusprep/features/practice/practice_page.dart';
@@ -68,10 +72,18 @@ final _repo = QuestionRepository(shuffleSeed: 7);
 Future<void> _pumpScreen(
   WidgetTester tester,
   Widget child,
-  SharedPreferences prefs,
-) async {
+  SharedPreferences prefs, {
+  // When true the screen is handed the test store, so a paywall can be captured
+  // in its selling state from prices the test supplies rather than from a debug
+  // branch inside the widget.
+  bool withStore = false,
+}) async {
   // Phone logical size (390x844 dp) at 3x so store-frame text reads
   // like a real phone, not a tablet.
+  // Tear the previous frame down before building the next one. Riverpod keeps a
+  // notifier across pumps in the same test, so a frame that changes the billing
+  // state would otherwise render from the state the last frame left behind.
+  await tester.pumpWidget(const SizedBox.shrink());
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3.0;
   addTearDown(tester.view.reset);
@@ -80,6 +92,16 @@ Future<void> _pumpScreen(
       overrides: [
         prefsProvider.overrideWithValue(prefs),
         questionRepositoryProvider.overrideWithValue(_repo),
+        // Always present, so the override count never changes between pumps:
+        // Riverpod refuses a ProviderScope whose override list grows or shrinks.
+        // The state is the test's, not RevenueCat's, because a build with no key
+        // never gets far enough to load an offering.
+        billingProvider.overrideWith(() => FakeBilling(BillingState(
+              configured: withStore,
+              current: withStore ? const StoreOfferings(plans: FakeStore.plans) : null,
+            ))),
+        storeGatewayProvider
+            .overrideWithValue(withStore ? const FakeStore() : const EmptyStore()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -209,6 +231,15 @@ void main() {
           const PaywallPage(args: PaywallArgs(source: PaywallSource.limit)),
           prefs);
       await shot('03_paywall');
+      // The same screen with an offering, supplied by the test rather than by the
+      // widget: the selling state has to be on record too, and the only honest way
+      // to draw prices in a test is to hand the screen a store.
+      await _pumpScreen(
+          tester,
+          const PaywallPage(args: PaywallArgs(source: PaywallSource.limit)),
+          prefs,
+          withStore: true);
+      await shot('03b_paywall_plans');
       await _pumpScreen(tester, const ExamPage(), prefs);
       await shot('04_exam');
       await _pumpScreen(tester, const StatsPage(), prefs);
