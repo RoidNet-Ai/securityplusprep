@@ -20,13 +20,17 @@ final _hasLetter = RegExp(r'[A-Za-z]');
 
 String _convertProse(String s) {
   final buf = StringBuffer();
-  for (final rune in s.runes) {
-    final c = String.fromCharCode(rune);
+  final chars = s.split('');
+  for (var n = 0; n < chars.length; n++) {
+    final c = chars[n];
     final i = _latin.indexOf(c);
     if (i >= 0) {
       buf.write(_arabic[i]);
-    } else if (c == '.') {
-      buf.write('\u066B'); // ٫ Arabic decimal separator
+    } else if (c == '.' && _betweenDigits(chars, n)) {
+      // A full stop between two digits is the decimal separator (٫). A full
+      // stop anywhere else is the end of a sentence and stays a full stop;
+      // converting it made every Arabic sentence end with ٫.
+      buf.write('\u066B');
     } else if (c == '%') {
       buf.write('\u066A'); // ٪ Arabic percent sign
     } else {
@@ -35,6 +39,13 @@ String _convertProse(String s) {
   }
   return buf.toString();
 }
+
+bool _betweenDigits(List<String> chars, int i) {
+  if (i == 0 || i == chars.length - 1) return false;
+  return _isDigit(chars[i - 1]) && _isDigit(chars[i + 1]);
+}
+
+bool _isDigit(String c) => _latin.contains(c) || _arabic.contains(c);
 
 String toArabicDigits(String s) {
   final buf = StringBuffer();

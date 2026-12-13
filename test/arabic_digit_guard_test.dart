@@ -51,6 +51,11 @@ void main() {
     expect(toArabicDigits('المنفذ 443 مفتوح'), 'المنفذ ٤٤٣ مفتوح');
     expect(toArabicDigits('النسبة 83%'), 'النسبة ٨٣٪');
     expect(localizeDigits('0/2172', 'ar'), '٠/٢١٧٢');
+    // A full stop is the decimal separator only between two digits. Converting
+    // every full stop made each Arabic sentence end with ٫ instead of a stop.
+    expect(toArabicDigits('انتهى النص.'), 'انتهى النص.');
+    expect(toArabicDigits('٤.٥ من ١٠.'), '٤٫٥ من ١٠.');
+    expect(localizeDigits('4.5', 'ar').codeUnits[1], 0x66B);
     expect(withoutLatinNames('SHA-256 عند المنفذ 443'), ' عند المنفذ 443');
   });
 
