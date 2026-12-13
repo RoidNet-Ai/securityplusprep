@@ -143,6 +143,12 @@ adb shell settings put global window_animation_scale 0 >/dev/null 2>&1 || true
 adb shell settings put global transition_animation_scale 0 >/dev/null 2>&1 || true
 adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
 
+# ---- Capturing --------------------------------------------------------------
+# The lane has a 25 minute cap and the whole walk has to fit inside it. The
+# frames that prove something go first and the pretty screens can be the part
+# that gets cut: a step that can silently not happen, behind a limit nobody
+# sees, is the same as a step that does not exist. The run on 121e951 was
+# cancelled while capturing frame 26 and the clock frames were never taken.
 # ---- Exam clock: the constant at t=0, then the wiring under a short clock ----
 # These two frames are the load-bearing ones, so they run first: the lane has a
 # 25 minute cap and a run that reached frame 26 never got here at all. Frame 1
