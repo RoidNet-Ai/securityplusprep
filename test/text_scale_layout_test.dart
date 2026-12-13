@@ -48,6 +48,11 @@ Future<void> _pumpQuiz(WidgetTester tester, double scale) async {
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3.0;
   addTearDown(tester.view.reset);
+  // The scale the reader set in the phone's accessibility settings, arriving the
+  // way it really arrives: through the platform, not through a MediaQuery this
+  // test builds and can therefore get wrong.
+  tester.platformDispatcher.textScaleFactorTestValue = scale;
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
   final router = GoRouter(routes: [
     GoRoute(
@@ -66,16 +71,12 @@ Future<void> _pumpQuiz(WidgetTester tester, double scale) async {
   ]);
   await tester.pumpWidget(ProviderScope(
     overrides: [prefsProvider.overrideWithValue(prefs)],
-    child: MediaQuery(
-      // What the phone reports when the reader has set a larger text size.
-      data: MediaQueryData(textScaler: TextScaler.linear(scale)),
-      child: MaterialApp.router(
+    child: MaterialApp.router(
         theme: AppTheme.build(Brightness.light),
         locale: const Locale('en'),
         supportedLocales: const [Locale('en'), Locale('es'), Locale('ar')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        routerConfig: router,
-      ),
+      routerConfig: router,
     ),
   ));
   await tester.pump();
@@ -105,20 +106,36 @@ void main() {
       // the phone and the paragraph: what is drawn is the size the theme asked
       // for, times the scale the reader set.
       final (stemBase, stemSize) = _drawnFontSize(tester, _stem);
-      final (_, optionSize) = _drawnFontSize(tester, _choices[1]);
       expect((stemSize - stemBase * scale).abs(), lessThan(0.01),
           reason: 'the stem is drawn at $stemSize where the scale of $scale '
               'asks for ${stemBase * scale}, so something clamped it');
-      expect(optionSize, greaterThan(stemBase),
-          reason: 'the option text is not scaling with the reader\'s setting');
 
-      // The option is on the screen and its text fits in the row it is given.
+      // A long stem at a large scale pushes the options below the fold, which is
+      // what the scroll is for. Scroll to them rather than assuming they are
+      // already built.
       final option = find.text(_choices[1]);
-      expect(option, findsOneWidget);
+      await tester.scrollUntilVisible(option, 120,
+          scrollable: find.byType(Scrollable).first);
+      await tester.pump();
+      expect(option, findsOneWidget,
+          reason: 'the option never came into view at text scale $scale');
+
+      // The option scales too, measured against its own base size rather than
+      // against the stem's: option text is legitimately smaller than a stem.
+      final (optionBase, optionSize) = _drawnFontSize(tester, _choices[1]);
+      expect((optionSize - optionBase * scale).abs(), lessThan(0.01),
+          reason: 'the option is drawn at $optionSize where the scale of $scale '
+              'asks for ${optionBase * scale}');
+
+      // Its text fits in the box it is given rather than being clipped.
       final box = tester.getRect(option);
       expect(box.height, greaterThanOrEqualTo(optionSize),
           reason: 'the option text is squeezed into a box shorter than its '
               'scaled line height');
+
+      // The action button is still laid out after the scroll.
+      expect(find.byType(FilledButton), findsWidgets,
+          reason: 'the action button is gone at text scale $scale');
 
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 5));
