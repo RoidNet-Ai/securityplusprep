@@ -969,8 +969,34 @@ pt-001
 pt-007
 pt-008
 pt-015
-
-total distinct items read: 886
-bank size: 2172
 coverage: 40.8%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[identity-5] 18
+pt-038
+pt-041
+pt-048
+pt-051
+pt-070
+pt-077
+pt-104
+pt-105
+sp-002
+sp-016
+sp-018
+sp-019
+sp-024
+sp-031
+sp-073
+sp-078
+sp-083
+sp-084
+coverage: 41.7%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[identity-6] 2
+sp-093
+sp-104
+
+total distinct items read: 908
+bank size: 2172
+coverage: 41.8%
 # clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6

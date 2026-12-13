@@ -60,3 +60,5 @@ Encrypt
 NotPetya
 FWaaS SWG ZTNA
 SAE
+Kerberoasting
+SPN
