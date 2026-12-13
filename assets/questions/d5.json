@@ -5001,14 +5001,15 @@
   {
    "id": "sq-152",
    "type": "sequence",
-   "q": "Put the documents in order from the broadest to the most specific.",
+   "q": "Put the steps of a business impact analysis in order.",
    "choices": [
-    "Policy",
-    "Standard",
-    "Procedure",
-    "Guideline"
+    "Identify the critical business processes",
+    "Determine their dependencies",
+    "Set the maximum tolerable downtime",
+    "Assess the impact of each outage",
+    "Report the findings and the recovery targets"
    ],
-   "explanation": "A policy states intent, a standard makes it measurable, a procedure says how, and a guideline advises. A procedure with no policy behind it is a habit nobody agreed to.",
+   "explanation": "The BIA decides the targets the recovery plan is built to meet. Setting a recovery time before you know the dependencies is how a plan ends up promising something the estate cannot deliver.",
    "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "dom": "d5"
   },

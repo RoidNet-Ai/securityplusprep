@@ -6324,14 +6324,15 @@
   {
    "id": "sq-132",
    "type": "sequence",
-   "q": "Put the AAA steps in the order they happen.",
+   "q": "A symmetric key is due for rotation. Put the steps in order.",
    "choices": [
-    "Identification",
-    "Authentication",
-    "Authorization",
-    "Accounting"
+    "Generate the new key",
+    "Distribute the new key to the parties that need it",
+    "Re-encrypt or re-wrap the data with it",
+    "Confirm every system is using the new key",
+    "Retire the old key"
    ],
-   "explanation": "A subject claims an identity, proves it, is then granted rights, and the use of those rights is recorded. Authorisation before authentication would grant rights to an unproven claim.",
+   "explanation": "Rotation is only complete when nothing still depends on the old key: generate, distribute, move the data, confirm, then retire. Retiring first is how data becomes unreadable.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "dom": "d1"
   },
@@ -6424,26 +6425,26 @@
   {
    "id": "mq-152",
    "type": "match",
-   "q": "Match each control type to an example.",
+   "q": "Match each zero trust component to its function.",
    "pairs": [
     [
-     "Technical",
-     "Disk encryption"
+     "Policy engine",
+     "Decides whether a request is allowed"
     ],
     [
-     "Administrative",
-     "A written acceptable use policy"
+     "Policy administrator",
+     "Establishes or shuts down the connection"
     ],
     [
-     "Physical",
-     "A locked server room door"
+     "Policy enforcement point",
+     "Sits in the path and applies the decision"
     ],
     [
-     "Operational",
-     "A daily backup job someone runs and checks"
+     "Identity provider",
+     "Authenticates the subject making the request"
     ]
    ],
-   "explanation": "Most incidents need all four: a policy with no lock, or a lock with nobody checking the backup, is a control that exists on paper.",
+   "explanation": "The decision, the connection and the enforcement are separate parts on purpose: a system that decides and enforces in the same place cannot show you why it allowed something.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "dom": "d1"
   },
