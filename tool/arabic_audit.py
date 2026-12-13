@@ -45,8 +45,21 @@ def ui_strings(path='lib/core/l10n/strings.dart'):
     text = open(path, encoding='utf-8').read()
     bad_tanween = text.count('\u0627\u064B')
     bad_comma = text.count('\u066B ') + text.count("\u066B'")
+    # A sentence ends with a full stop, and the decimal separator only ever
+    # sits between two digits.
+    bad_trail = len(re.findall('\u060C[\'\"]{1,3},?[ \t]*$', text, re.M))
+    stray = 0
+    for i, ch in enumerate(text):
+        if ch != '\u066B':
+            continue
+        prev = text[i - 1] if i else ''
+        nxt = text[i + 1] if i + 1 < len(text) else ''
+        if not (prev.isdigit() and nxt.isdigit()):
+            stray += 1
     print(f"{'ui_tanween':16} {bad_tanween:5}  lib/core/l10n/strings.dart")
     print(f"{'ui_comma':16} {bad_comma:5}  lib/core/l10n/strings.dart")
+    print(f"{'ui_trailcomma':16} {bad_trail:5}  lib/core/l10n/strings.dart")
+    print(f"{'ui_decimal':16} {stray:5}  lib/core/l10n/strings.dart")
 
 def main(path='assets/questions/i18n/ar.json'):
     data = json.load(open(path))
