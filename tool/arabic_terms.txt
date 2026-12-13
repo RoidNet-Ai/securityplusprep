@@ -52,3 +52,8 @@ DSS DPIA MTD MTTD SP SOX SOW NDA CSF CAB OWASP ISA GLBA FedRAMP FERPA COPPA CISO
 Top
 # Windows feature names stay in Latin, the way Active Directory and Kerberos do.
 Credential Guard
+# Restored names from the translation-later items, plus the ones that came
+# back with them: an explanation that says "slow functions" where the exam
+# says Argon2 has removed the word the candidate needs.
+ACME Let WORM LAPS Grover Responder s
+Encrypt
