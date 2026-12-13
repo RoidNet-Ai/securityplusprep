@@ -1,12 +1,19 @@
 name: CI (analyze, test, debug-signed build)
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: Which lane is running this build (keeps two pushers from cancelling each other)
+        required: false
+        default: default
 
-# Scoped by actor: a second actor pushing to this repo must not cancel the run
-# that proves someone else's commit, while one actor's own successive pushes
-# still cancel their own older runs.
+# Two people dispatch builds in this repo with the same GitHub token, so
+# github.actor is identical for both and cannot separate them. The lane input
+# does: each dispatcher names its lane, and only a dispatcher repeating its own
+# lane cancels its own older run.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.actor }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.lane || github.actor }}
   cancel-in-progress: true
 
 jobs:
