@@ -143,6 +143,24 @@ adb shell settings put global window_animation_scale 0 >/dev/null 2>&1 || true
 adb shell settings put global transition_animation_scale 0 >/dev/null 2>&1 || true
 adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
 
+# ---- Exam clock: the constant at t=0, then the wiring under a short clock ----
+# These two frames are the load-bearing ones, so they run first: the lane has a
+# 25 minute cap and a run that reached frame 26 never got here at all. Frame 1
+# proves the clock starts at the configured limit; frame 2 proves the countdown
+# decrements and the paper submits itself, using the debug-only prefs override so
+# the run does not need ninety real minutes. Neither frame proves the
+# full-length sit.
+seed_progress en
+launch_with en light /exam
+if tap_text "Full-length mock"; then sleep 4; shot 30_fullmock_t0_en; fi
+
+seed_progress_shortclock en 12
+launch_with en light /exam
+if tap_text "Full-length mock"; then sleep 22; shot 31_fullmock_autosubmit_en; fi
+
+# Back to the plain seed the rest of the walk expects.
+seed_progress en
+
 # ---- English pass: home, a question, then one shot per tab ----------------
 # Pushed routes (quiz, search, stats, glossary) have no bottom navigation, so
 # the walk never depends on BACK: it relaunches the app to reach home again.
@@ -242,19 +260,6 @@ shot 27_home_es
 if tap_text "Practicar este dominio"; then sleep 3; shot 28_quiz_es; fi
 
 
-# ---- Exam clock: the constant at t=0, then the wiring under a short clock ----
-# Frame 1 proves the clock starts at the configured limit: the full-mock tile is
-# opened and the paper is captured with its countdown at the top. Frame 2 proves
-# the countdown decrements and the paper submits itself, using the debug-only
-# prefs override so the run does not need ninety real minutes. Neither frame
-# proves the full-length sit.
-seed_progress en
-launch_with en light /exam
-if tap_text "Full-length mock"; then sleep 4; shot 30_fullmock_t0_en; fi
-
-seed_progress_shortclock en 12
-launch_with en light /exam
-if tap_text "Full-length mock"; then sleep 22; shot 31_fullmock_autosubmit_en; fi
 
 echo "--- screens ---"
 ls -l "$OUT"
