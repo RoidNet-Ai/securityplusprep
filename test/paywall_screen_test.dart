@@ -15,8 +15,8 @@ import 'package:securityplusprep/core/state/app_state.dart';
 Future<void> _boot(WidgetTester tester, String locale) async {
   // The default test surface is 800x600, which puts the paywall's button and
   // terms below the fold; a lazy ListView never builds them there. Use a phone.
-  tester.view.physicalSize = const Size(1080, 2400);
-  tester.view.devicePixelRatio = 3;
+  tester.view.physicalSize = const Size(900, 3600);
+  tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({
     'progress_v1': jsonEncode({
