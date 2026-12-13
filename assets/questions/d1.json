@@ -6340,6 +6340,21 @@
    "source": "CompTIA SY0-801 objectives 1.2 (resilience and security control failure modes)",
    "sh": "ok",
    "dom": "d1"
+  },
+  {
+   "id": "d1q-0353",
+   "q": "A public website's certificate expires every 90 days and the team keeps missing renewals. What removes the human step?",
+   "choices": [
+    "Automated certificate management, where the server requests and installs the renewal itself",
+    "A longer validity period bought from the CA",
+    "A wildcard certificate covering every host",
+    "Certificate pinning in the browser"
+   ],
+   "answer": 0,
+   "explanation": "Automated issuance and installation, in the ACME style, renews the certificate before it expires and reloads the service, so the 90-day lifetime stops being a risk. Longer validity and wildcards change how often the problem recurs, not whether a person must act.",
+   "source": "CompTIA SY0-801 objectives 1.3 (public key infrastructure and certificate lifecycle management)",
+   "sh": "ok",
+   "dom": "d1"
   }
  ]
 }

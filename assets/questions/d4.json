@@ -8466,6 +8466,51 @@
    "source": "CompTIA SY0-801 objectives 5.1 (risk reporting: KRIs and KPIs)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0367",
+   "q": "A developer committed a cloud access key six months ago and deleted it in a later commit. What has to happen now?",
+   "choices": [
+    "Scan the repository's history, revoke the key, and rotate anything it could reach",
+    "Nothing, the file is gone from the current branch",
+    "Only remove the key from the current file",
+    "Add the key pattern to a linter for future commits"
+   ],
+   "answer": 0,
+   "explanation": "Git keeps every commit, so the key is still in the history and anyone with a clone has it. The key has to be revoked and its access reviewed; a linter helps the future and does nothing about the past.",
+   "source": "CompTIA SY0-801 objectives 4.1 (secure coding practices: secret handling and repository history)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0368",
+   "q": "A team wants a secret to be caught on the developer's machine before it is ever committed. Which control does that?",
+   "choices": [
+    "A pre-commit hook that scans the staged changes and refuses the commit",
+    "A nightly scan of the default branch",
+    "A pull request review checklist",
+    "An annual code audit"
+   ],
+   "answer": 0,
+   "explanation": "A pre-commit hook runs on the developer's machine before the commit exists, so the secret never enters the history. Later scans find it after it is already committed and needs revoking.",
+   "source": "CompTIA SY0-801 objectives 4.1 (secure coding: pre-commit controls and secret scanning)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0369",
+   "q": "A build must fetch dependencies only from an internal repository that has already vetted them, not from the public registry. What does that control prevent?",
+   "choices": [
+    "A malicious or typosquatted package being pulled straight from the public registry",
+    "Slow builds caused by large downloads",
+    "License violations in the dependencies",
+    "Breakages from a major version upgrade"
+   ],
+   "answer": 0,
+   "explanation": "Pointing the build at an internal artefact repository means a package must pass the vetting that put it there, which blocks typosquatting and a compromised upstream release. Speed, licensing and version stability are separate concerns.",
+   "source": "CompTIA SY0-801 objectives 3.1 (supply chain controls: internal artefact repositories)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

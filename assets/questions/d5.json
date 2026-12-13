@@ -5049,6 +5049,36 @@
    "source": "CompTIA SY0-801 objectives 5.1 (data protection and cross-border transfer); GDPR Chapter V, Schrems II (C-311/18)",
    "sh": "ok",
    "dom": "d5"
+  },
+  {
+   "id": "d5q-0286",
+   "q": "One employee both raises purchase orders and approves payments for the same vendor. Which analysis flags that arrangement?",
+   "choices": [
+    "A separation of duties matrix showing a toxic combination of roles",
+    "A risk register review",
+    "A vulnerability scan of the finance system",
+    "A business impact analysis"
+   ],
+   "answer": 0,
+   "explanation": "A separation of duties matrix maps roles to permissions and shows where one person holds a pair that should never sit together, which is a toxic combination. It is a design review of access, not a scan.",
+   "source": "CompTIA SY0-801 objectives 5.3 (access reviews and separation of duties)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0287",
+   "q": "A quarterly review finds accounts that have not signed in for 120 days, some belonging to people who left. What does the review need to do?",
+   "choices": [
+    "Disable the dormant accounts, confirm the departures, and remove their access",
+    "Reset the passwords on those accounts",
+    "Add the accounts to a monitoring watch list",
+    "Increase the password length requirement"
+   ],
+   "answer": 0,
+   "explanation": "Dormant accounts are the ones an attacker uses because nobody is watching them, so the review disables them and removes access for the people who have left. Resetting a password leaves the account available.",
+   "source": "CompTIA SY0-801 objectives 5.3 (account lifecycle and access review)",
+   "sh": "ok",
+   "dom": "d5"
   }
  ]
 }

@@ -7822,6 +7822,36 @@
    "source": "CompTIA SY0-801 objectives 2.4 and 4.4 (alert tuning, false positive and false negative rates)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0409",
+   "q": "Email attachments must be opened and observed in an isolated environment before a user receives them. Which control does that?",
+   "choices": [
+    "Sandbox detonation of attachments at the mail gateway",
+    "A signature-based antivirus scan on the endpoint",
+    "A data loss prevention rule on outbound mail",
+    "DMARC enforcement on the domain"
+   ],
+   "answer": 0,
+   "explanation": "Detonation runs the attachment in an instrumented sandbox and watches what it does, which catches behaviour that no signature matches. Endpoint antivirus matches known code after the file has already arrived.",
+   "source": "CompTIA SY0-801 objectives 2.4 (malware mitigation: sandboxing and detonation)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0410",
+   "q": "A workstation may run only the applications on an approved list, and anything else is blocked by default. Which model is that?",
+   "choices": [
+    "Allowlisting",
+    "Denylisting",
+    "Signature-based detection",
+    "Heuristic detection"
+   ],
+   "answer": 0,
+   "explanation": "Allowlisting permits only what is named and denies everything else, so unknown software cannot run. A denylist blocks what is known bad and lets everything else through, which is what a new variant exploits.",
+   "source": "CompTIA SY0-801 objectives 2.4 (application control: allowlisting and denylisting)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }

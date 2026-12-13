@@ -6910,6 +6910,36 @@
    "source": "CompTIA SY0-801 objectives 3.3 (log architecture, integrity and retention); NIST SP 800-92",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0265",
+   "q": "Before a container image is deployed, the cluster must verify that it was signed by the build system and not altered since. Which mechanism does that?",
+   "choices": [
+    "Verifying the image signature against a trusted public key at admission",
+    "Scanning the image for vulnerabilities at build time",
+    "Signing the container's network traffic with mTLS",
+    "Hashing the image tag in the deployment file"
+   ],
+   "answer": 0,
+   "explanation": "A signature check at admission ties the running image to the build system's key, so an image pushed by anyone else is refused. Scanning finds known flaws but does not prove who built the image, and a tag can be moved.",
+   "source": "CompTIA SY0-801 objectives 3.1 (supply chain integrity: image signing and admission control)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0266",
+   "q": "A customer must be able to show how a software artefact was built, from which source commit and by which builder. Which supply chain concept is that?",
+   "choices": [
+    "Build provenance",
+    "A software bill of materials",
+    "A vulnerability disclosure policy",
+    "Code obfuscation"
+   ],
+   "answer": 0,
+   "explanation": "Provenance is the signed record of how an artefact was produced: the source, the build definition and the builder. An SBOM lists the components inside it, which is a different question.",
+   "source": "CompTIA SY0-801 objectives 3.1 (supply chain security: provenance and SLSA)",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }
