@@ -98,7 +98,10 @@ final latinDigit = RegExp(r'[0-9]');
 
   test('Arabic explanations carry no Latin digits once rendered', () {
     final file = File('assets/questions/i18n/ar.json');
-    if (!file.existsSync()) return;
+    // A missing subject must fail, not skip: a test that returns early here
+    // passes over nothing and reports green.
+    expect(file.existsSync(), isTrue,
+        reason: 'the Arabic bank moved; this guard is looking at nothing');
     final map = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
     final bad = <String>[];
     for (final e in map.entries) {
@@ -111,7 +114,8 @@ final latinDigit = RegExp(r'[0-9]');
 
   test('glossary Arabic meanings carry no Latin digits', () {
     final file = File('assets/glossary.json');
-    if (!file.existsSync()) return;
+    expect(file.existsSync(), isTrue,
+        reason: 'the glossary asset moved; this guard is looking at nothing');
     final list = jsonDecode(file.readAsStringSync()) as List<dynamic>;
     final bad = <String>[];
     for (final e in list) {

@@ -15,6 +15,13 @@ void main() {
       .expand((l) => l.trim().split(RegExp(r'\s+')))
       .toSet();
 
+  test('the bank and the term list are not empty', () {
+    // Every other test here loops over these two, so an empty one makes them
+    // all pass without checking anything.
+    expect(bank, isNotEmpty, reason: 'the Arabic bank is empty');
+    expect(allowed, isNotEmpty, reason: 'the Latin term list is empty');
+  });
+
   final arabic = RegExp(r'[\u0600-\u06FF]');
   final latinWord = RegExp(r'[A-Za-z][A-Za-z0-9\-\.\+/]*');
   final placeholder = RegExp(r'TODO|TBD|XXX|\?\?|\{[^}]*\}|<[^>]*>|lorem',

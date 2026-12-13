@@ -17,7 +17,9 @@ Map<String, dynamic> _json(String path) =>
   for (final c in manifest['categories'] as List<dynamic>) {
     final id = (c as Map<String, dynamic>)['id'] as String;
     final f = File('assets/questions/$id.json');
-    if (!f.existsSync()) continue;
+    expect(f.existsSync(), isTrue,
+        reason: 'the manifest lists category $id but the bank file is missing, '
+            'so this section was silently skipped');
     final qs = _json(f.path)['questions'] as List<dynamic>;
     if (qs.length < 10) continue;
     total += qs.length;
@@ -39,7 +41,9 @@ void main() {
 
   test('store text question and section counts match the bank', () {
     final bank = _visibleBank();
-    if (!Directory('fastlane/metadata').existsSync()) return;
+    expect(Directory('fastlane/metadata').existsSync(), isTrue,
+        reason: 'the store metadata folder moved; this guard is looking at '
+            'nothing and would pass over an empty subject');
     final files = Directory('fastlane/metadata')
         .listSync(recursive: true)
         .whereType<File>()
@@ -67,7 +71,9 @@ void main() {
   test('listing mentions ads only when the app can show them', () {
     final cfg = File('lib/core/config/app_config.dart').readAsStringSync();
     final adsOn = RegExp(r'adsEnabled\s*=\s*true').hasMatch(cfg);
-    if (!Directory('fastlane/metadata').existsSync()) return;
+    expect(Directory('fastlane/metadata').existsSync(), isTrue,
+        reason: 'the store metadata folder moved; this guard is looking at '
+            'nothing and would pass over an empty subject');
     for (final f in Directory('fastlane/metadata')
         .listSync(recursive: true)
         .whereType<File>()

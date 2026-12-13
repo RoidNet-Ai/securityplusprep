@@ -29,6 +29,9 @@ void main() {
           .where((f) => exts.any(f.path.endsWith)));
     }
     if (File('README.md').existsSync()) files.add(File('README.md'));
+    // A scan over an empty file list reports green without reading anything.
+    expect(files, isNotEmpty,
+        reason: 'no files were scanned, so the claim guard proved nothing');
     for (final f in files) {
       final m = banned.firstMatch(f.readAsStringSync());
       expect(m, isNull, reason: '${f.path} contains "${m?.group(0)}"');
