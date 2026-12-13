@@ -109,7 +109,13 @@ void main() {
     for (final c in categories) {
       final title = Strings('en').t('cat_${c.id}');
       final shown = title == 'cat_${c.id}' ? c.title : title;
-      expect(find.text(shown), findsOneWidget,
+      // findsWidgets, not findsOneWidget: the weakest-area card at the top of the
+      // page names one of these domains too, so a count of exactly one depends on
+      // whether that card is still built at this scroll offset. That is an
+      // accident of the list's length, not the property under test, which is that
+      // the row is still there after the scroll. Dropping the two duplicate quick
+      // actions shortened the page enough to keep the card alive and expose it.
+      expect(find.text(shown), findsWidgets,
           reason: 'domain row "${c.title}" is missing after the scroll');
     }
   });

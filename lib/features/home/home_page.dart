@@ -76,51 +76,30 @@ class HomePage extends ConsumerWidget {
           for (final c in cats) _DomainRow(category: c),
           Divider(color: theme.colorScheme.outline),
           const SizedBox(height: 20),
-          Text(context.tr('homeMore').toUpperCase(),
-              style: theme.textTheme.labelSmall
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: _MoreButton(
-                  icon: Icons.timer_outlined,
-                  label: context.tr('homeQuickExam'),
-                  onTap: () => context.push('/exam'),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _MoreButton(
-                  icon: Icons.replay_outlined,
-                  label: context.tr('homeQuickMissed'),
-                  onTap: () => context.push('/review'),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _MoreButton(
-                  icon: Icons.wb_sunny_outlined,
-                  label: context.tr('homeQuickDaily'),
-                  onTap: () {
-                    if (all.isEmpty) return;
-                    // Same question all day: index from the calendar date.
-                    final now = DateTime.now();
-                    final day = DateTime(now.year, now.month, now.day)
-                            .millisecondsSinceEpoch ~/
-                        86400000;
-                    final q = all[(day * 7919) % all.length];
-                    context.push('/quiz',
-                        extra: QuizConfig(
-                          title: context.tr('homeQuickDaily'),
-                          questions: [q],
-                          mode: QuizMode.practice,
-                          categoryId: 'daily',
-                        ));
-                  },
-                ),
-              ),
-            ],
+          // One thing after the domain list, not three. The exam simulator and the
+          // missed questions list are both bottom-navigation destinations on this
+          // same screen, so those two buttons offered a second way to two places the
+          // user is already standing in front of. Question of the day is the only
+          // one with no other way in. Same change as the sibling app.
+          _MoreButton(
+            icon: Icons.wb_sunny_outlined,
+            label: context.tr('homeQuickDaily'),
+            onTap: () {
+              if (all.isEmpty) return;
+              // Same question all day: index from the calendar date.
+              final now = DateTime.now();
+              final day = DateTime(now.year, now.month, now.day)
+                      .millisecondsSinceEpoch ~/
+                  86400000;
+              final q = all[(day * 7919) % all.length];
+              context.push('/quiz',
+                  extra: QuizConfig(
+                    title: context.tr('homeQuickDaily'),
+                    questions: [q],
+                    mode: QuizMode.practice,
+                    categoryId: 'daily',
+                  ));
+            },
           ),
         ],
       ),
