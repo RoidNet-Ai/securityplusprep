@@ -50,8 +50,19 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       body: _searching
           ? const Center(child: CircularProgressIndicator())
           : _results.isEmpty
+              // A blank page before the first keystroke reads as a broken
+              // screen; say what the field searches.
               ? Center(
-                  child: Text(_query.length < 2 ? '' : context.tr('searchEmpty')),
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(
+                      _query.length < 2
+                          ? context.tr('searchHint')
+                          : context.tr('searchEmpty'),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ),
                 )
               : ListView(
                   padding: const EdgeInsets.all(16),
