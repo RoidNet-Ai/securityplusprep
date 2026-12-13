@@ -64,9 +64,11 @@ able to carry it to the English term on the paper.
   rather than reading it. Ask the string table, or ask the widget, but do not
   guess the text.
 - Seed the data a screen needs before asserting on it. `test/home_scroll_test`
-  was withdrawn because the home list cannot be populated in the test harness
-  without the question repository: it failed every run, which blocks the build
-  and proves nothing. Re-add it when the harness can seed the bank.
+  seeds the bank through `questionRepositoryProvider` with a fixed shuffle
+  seed, asserts the loaded row and question counts first so an empty seed fails
+  loudly, then scrolls a 390x640 dp viewport to the bottom and reads the last
+  row. It asserts the last row is not built before the scroll, and it was
+  checked by disabling the scroll: it fails.
 
 Run `python3 tool/arabic_preflight.py` before pushing: it mirrors the bank
 guards, so a bank edit does not need a CI run to know it passes. The Dart tests

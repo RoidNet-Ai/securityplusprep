@@ -1,0 +1,95 @@
+// The home list is a lazy ListView, so nothing below the fold is built until
+// the user scrolls to it. This test seeds the question repository through the
+// same override the screenshot test uses, asserts the seed is real, scrolls to
+// the bottom and reads the last row. A test that asserts only the top of the
+// page says nothing about the rest of it, which is the rule in README.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:securityplusprep/core/data/question_repository.dart';
+import 'package:securityplusprep/core/l10n/strings.dart';
+import 'package:securityplusprep/core/state/app_state.dart';
+import 'package:securityplusprep/core/theme/app_theme.dart';
+import 'package:securityplusprep/features/home/home_page.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('the home list builds its last row after a scroll',
+      (tester) async {
+    // Seeded, so the shuffle is deterministic and the bank is the real one.
+    final repo = QuestionRepository(shuffleSeed: 7);
+    SharedPreferences.setMockInitialValues({'onboarded': true});
+    final prefs = await SharedPreferences.getInstance();
+
+    // A 390x640 dp phone, not the 390x844 the screenshots use: at the taller
+    // size the whole home list fits on screen and there is nothing below the
+    // fold to prove.
+    tester.view.physicalSize = const Size(1170, 1920);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.reset);
+
+    // The seed has to be real before anything below means something: an empty
+    // bank renders a home page with no rows and this test would pass over
+    // nothing.
+    final categories = await tester.runAsync(() => repo.categories()) ?? [];
+    final all = await tester.runAsync(() => repo.allQuestions()) ?? [];
+    expect(categories.length, 5,
+        reason: 'the manifest changed: update this test with the new row count');
+    expect(all.length, 2301,
+        reason: 'the bank changed: update this test with the new question count');
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          prefsProvider.overrideWithValue(prefs),
+          questionRepositoryProvider.overrideWithValue(repo),
+        ],
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.forLocale(AppTheme.build(Brightness.light), const Locale('en')),
+          locale: const Locale('en'),
+          supportedLocales: const [Locale('en'), Locale('es'), Locale('ar')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: const HomePage(),
+        ),
+      ),
+    );
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 600)));
+    await tester.pumpAndSettle();
+
+    // The label is read from the string table, not guessed.
+    final lastRowLabel = Strings('en').t('homeQuickDaily');
+    expect(lastRowLabel, isNotEmpty, reason: 'the string table has no daily label');
+
+    // One row per category is in the tree at the top of the page.
+    expect(find.byType(ListView), findsOneWidget);
+    final list = find.byType(ListView);
+    final lastRowBefore = find.text(lastRowLabel);
+    expect(lastRowBefore, findsNothing,
+        reason: 'the last row is already built at this size, so this test is not '
+            'proving anything about lazy building: shrink the view or add rows');
+
+    // Scroll to the bottom, in steps, until the list stops moving.
+    for (var i = 0; i < 12; i++) {
+      final before = tester.getRect(list).top;
+      await tester.drag(list, const Offset(0, -400));
+      await tester.pumpAndSettle();
+      if (tester.getRect(list).top == before) break;
+    }
+
+    expect(find.text(lastRowLabel), findsOneWidget,
+        reason: 'the last row of the home list never built after scrolling to '
+            'the bottom');
+    // And the domain rows above it are still there, not replaced by it.
+    for (final c in categories) {
+      final title = Strings('en').t('cat_${c.id}');
+      final shown = title == 'cat_${c.id}' ? c.title : title;
+      expect(find.text(shown), findsOneWidget,
+          reason: 'domain row "${c.title}" is missing after the scroll');
+    }
+  });
+}
