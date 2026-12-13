@@ -30,7 +30,7 @@ class Question {
   /// For 'match' items: [left, right] rows in the correct pairing.
   final List<List<String>> pairs;
 
-  /// Human-readable source reference, e.g. "49 CFR §395.3(a)".
+  /// Human-readable source reference, e.g. "SY0-801 domain 3".
   final String source;
 
   /// True for the small dev fixture shipped before the full bank is ready.
