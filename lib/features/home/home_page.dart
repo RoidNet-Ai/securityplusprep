@@ -169,7 +169,12 @@ class _WeakDomainCard extends ConsumerWidget {
     final pct = t.$1 == 0 ? 0 : (t.$2 / t.$1 * 100).round();
     final m = _mastery(qs, progress);
 
-    return Container(
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(3),
+        onTap: qs.isEmpty ? null : () => _startDrill(context, ref, chosen, qs),
+        child: Container(
       decoration: BoxDecoration(
         color: scheme.surfaceContainer,
         borderRadius: BorderRadius.circular(3),
@@ -215,6 +220,8 @@ class _WeakDomainCard extends ConsumerWidget {
               ),
             ),
           ],
+        ),
+      ),
         ),
       ),
     );

@@ -90,6 +90,13 @@ class _QuestionList extends ConsumerWidget {
                 onPressed: () =>
                     ref.read(progressProvider.notifier).toggleBookmark(q.id),
               ),
+              onTap: () => context.push('/quiz',
+                  extra: QuizConfig(
+                    title: context.tr('tabReview'),
+                    questions: [q],
+                    mode: QuizMode.practice,
+                    categoryId: 'review',
+                  )),
             ),
           ),
         if (footnote != null) ...[
