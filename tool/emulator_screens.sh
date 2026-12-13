@@ -76,6 +76,14 @@ dismiss_system_dialogs() {
   done
 }
 
+# Is a string on screen right now? Used to confirm a tap really landed.
+ui_has() {
+  local needle="$1" xml=/tmp/ui_has.xml
+  adb shell uiautomator dump /sdcard/ui_has.xml >/dev/null 2>&1
+  adb pull /sdcard/ui_has.xml "$xml" >/dev/null 2>&1
+  grep -q "$needle" "$xml"
+}
+
 tap_text() {
   local needle="$1" xml=/tmp/ui.xml
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
@@ -153,7 +161,16 @@ if tap_text "الإعدادات"; then
     adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
     sleep 2
     shot 11_home_ar_light
-    if tap_text "تدرب على هذا المجال"; then sleep 3; shot 12_quiz_ar_light; fi
+    tap_text "تدرب على هذا المجال" || true
+    sleep 3
+    if ! ui_has "تحقق"; then
+      adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+      sleep 1
+      tap_text "تدرب على هذا المجال" || true
+      sleep 3
+    fi
+    shot 12_quiz_ar_light
+    if ! ui_has "تحقق"; then echo "WARN: quiz did not open for the light shot"; fi
     adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
     sleep 2
     if tap_text "الإعدادات"; then sleep 2; shot 13_settings_ar_light; fi
