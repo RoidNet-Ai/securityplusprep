@@ -25,3 +25,16 @@ in the same commit, or do not add it. One of these was already wrong when it was
 found, the bank size in the what-is-new note, which said 600 while the bank held
 1,107 in all three languages; the rest were right by luck rather than by
 construction, which is why they have tests now.
+
+## 4. A check that only failed because something moved
+
+Five faults in one day were found by a render or a run, never by reading a diff,
+and each was invisible because nothing that could fail pointed at it: a string
+table the tests read from the same place the screen does, a generator that
+compares nothing, a seeding helper whose broken output nobody opened, a guide body
+pasted into the wrong language's slot, and a plugin call that threw only when a
+layout change brought its row into view.
+
+The rule that follows: when a screen or a script changes, look at what it
+produces, and when a test is meant to guard something, break the thing once and
+watch it go red. A guard nobody has seen fail is a comment with a schedule.
