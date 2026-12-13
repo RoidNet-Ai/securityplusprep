@@ -105,6 +105,7 @@ class _QuestionList extends ConsumerWidget {
               subtitle: Text(q.source,
                   style: Theme.of(context).textTheme.labelSmall),
               trailing: IconButton(
+                tooltip: context.tr('bookmarkRemove'),
                 icon: const Icon(Icons.bookmark_remove_outlined),
                 onPressed: () =>
                     ref.read(progressProvider.notifier).toggleBookmark(q.id),

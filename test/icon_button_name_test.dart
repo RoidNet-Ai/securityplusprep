@@ -90,13 +90,16 @@ void main() {
     ]) {
       appRouter.go(route);
       await tester.pumpAndSettle();
-      for (final finder in find.byType(IconButton).evaluate().toList()) {
+      for (final element in find.byType(IconButton).evaluate().toList()) {
         seen++;
-        final label = tester.getSemantics(find.byWidget(finder.widget)).label;
-        if (label.trim().isEmpty) {
+        final button = element.widget as IconButton;
+        // Flutter turns a tooltip into the button's accessibility label, so a
+        // tooltip is the name. A Semantics wrapper counts too.
+        final named = (button.tooltip ?? '').trim().isNotEmpty ||
+            tester.getSemantics(find.byWidget(button)).label.trim().isNotEmpty;
+        if (!named) {
           final icon = find.descendant(
-              of: find.byWidget(finder.widget),
-              matching: find.byType(Icon));
+              of: find.byWidget(button), matching: find.byType(Icon));
           final which = icon.evaluate().isEmpty
               ? 'unknown icon'
               : (icon.evaluate().first.widget as Icon).icon.toString();

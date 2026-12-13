@@ -222,6 +222,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
               onPressed: () => context.push('/glossary'),
             ),
             IconButton(
+              tooltip: context.tr(bookmarked ? 'bookmarkRemove' : 'bookmarkAdd'),
               icon: Icon(bookmarked ? Icons.bookmark : Icons.bookmark_border),
               onPressed: () =>
                   ref.read(progressProvider.notifier).toggleBookmark(q.id),
