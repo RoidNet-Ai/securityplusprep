@@ -192,6 +192,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                     note: switch (k) {
                       BillingConfig.lifetime => context.tr('planLifetimeNote'),
                       BillingConfig.weekly => context.tr('planRenewsWeekly'),
+                      BillingConfig.yearly => context.tr('planRenewsYearly'),
                       _ => context.tr('planRenewsMonthly'),
                     },
                     badge: k == BillingConfig.yearly
@@ -319,6 +320,13 @@ class _PlanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    // On the selected card the ground is the primary container, so everything
+    // on it has to come from that pair: primary-on-primaryContainer is the
+    // same colour twice and disappears.
+    final fg = selected ? cs.onPrimaryContainer : cs.onSurface;
+    final fgSoft = selected
+        ? cs.onPrimaryContainer.withValues(alpha: 0.8)
+        : cs.onSurfaceVariant;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
@@ -335,8 +343,11 @@ class _PlanCard extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             child: Row(
               children: [
-                Icon(selected ? Icons.radio_button_checked : Icons.radio_button_off,
-                    color: cs.primary),
+                Icon(
+                    selected
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_off,
+                    color: selected ? cs.onPrimaryContainer : cs.primary),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -345,29 +356,44 @@ class _PlanCard extends StatelessWidget {
                       Row(children: [
                         Flexible(
                             child: Text(title,
-                                style: Theme.of(context).textTheme.titleMedium)),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium
+                                    ?.copyWith(color: fg))),
                         if (badge != null) ...[
                           const SizedBox(width: 8),
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
-                                color: cs.primary,
+                                color: selected
+                                    ? cs.onPrimaryContainer
+                                    : cs.primary,
                                 borderRadius: BorderRadius.circular(8)),
                             child: Text(badge!,
                                 style: TextStyle(
-                                    color: cs.onPrimary,
+                                    color: selected
+                                        ? cs.primaryContainer
+                                        : cs.onPrimary,
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold)),
                           ),
                         ],
                       ]),
                       const SizedBox(height: 2),
-                      Text(note, style: Theme.of(context).textTheme.bodySmall),
+                      Text(note,
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(color: fgSoft)),
                     ],
                   ),
                 ),
-                Text(price, style: Theme.of(context).textTheme.titleMedium),
+                Text(price,
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(color: fg)),
               ],
             ),
           ),
