@@ -187,7 +187,16 @@ nav_home_ltr
 if tap_text "Your stats"; then sleep 2; shot 21_stats_en; fi
 
 launch en
-if tap_text "Search"; then sleep 2; shot 22_search_en; fi
+if tap_text "Search"; then
+  sleep 2
+  shot 22_search_en
+  # The empty state above proves nothing about direction: a screen with no text
+  # in it cannot show which way text runs. Typing a query puts English stems in
+  # the results list, which is the layout the direction fix is about.
+  adb shell input text "which"
+  sleep 3
+  shot 32_search_results_en
+fi
 
 launch en
 nav_settings_ltr; shot 04_settings_en
@@ -233,6 +242,18 @@ nav_exam_rtl; shot 18_exam_ar_light
 nav_review_rtl; shot 19_review_ar_light
 nav_home_rtl
 if tap_text "إحصاءاتك"; then sleep 2; shot 20_stats_ar_light; fi
+
+# The same search inside the Arabic screen. This is the frame that shows whether
+# an English stem keeps its own direction when it is listed in an Arabic layout,
+# and it is the one screen the direction fix could not be shown on before: the
+# walk captured search in English only, and only the empty state.
+launch_with ar light
+if tap_text "بحث"; then
+  sleep 2
+  adb shell input text "which"
+  sleep 3
+  shot 33_search_results_ar_light
+fi
 
 launch_with ar light
 nav_settings_rtl; shot 13_settings_ar_light
