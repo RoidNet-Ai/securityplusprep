@@ -71,6 +71,21 @@ class SettingsPage extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(Icons.language),
                   title: Text(context.tr('settingsLanguage')),
+                  // The language is changed here as well as at first launch, so
+                  // the notice that the questions stay in English belongs here
+                  // too: otherwise a reader who switches later only finds out
+                  // when they open a quiz.
+                  subtitle:
+                      Localizations.localeOf(context).languageCode == 'en'
+                          ? null
+                          : Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: Text(
+                                  context.tr('questionsEnglishNote'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall),
+                            ),
                   trailing: DropdownButton<String>(
                     value: progress.localeCode,
                     underline: const SizedBox.shrink(),
