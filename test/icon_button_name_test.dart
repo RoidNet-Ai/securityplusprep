@@ -85,9 +85,14 @@ List<String> unnamedControls(WidgetTester tester) {
     }
 
     e.visitChildren(deep);
+    // Only the wrappers immediately around the control count. Walking to the
+    // root would pick up the route's own semantics and make every silent
+    // control look named, which is the trap this guard exists to avoid.
+    var hops = 0;
     e.visitAncestorElements((ancestor) {
       named(ancestor);
-      return true;
+      hops++;
+      return hops < 3;
     });
     if (!labelled) {
       offenders.add('${e.widget.runtimeType} around an icon, no name');
