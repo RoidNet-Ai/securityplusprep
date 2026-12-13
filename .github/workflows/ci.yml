@@ -41,6 +41,8 @@ jobs:
       # a new guard unexecuted, which is worse than a red build.
       - run: flutter test test/
       - run: flutter build apk --release --target-platform android-arm64
+        env:
+          ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
       - uses: actions/upload-artifact@v4
         with:
           name: securityplusprep-ci-apk
