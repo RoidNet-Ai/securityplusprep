@@ -6631,6 +6631,463 @@
    "explanation": "Every one of these exists to limit how far an intruder can move after the first host falls, and the last is the only one that does not depend on a rule being correct.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "dom": "d3"
+  },
+  {
+   "id": "sq-135",
+   "type": "sequence",
+   "q": "A flat network is being segmented. Put the design steps in order.",
+   "choices": [
+    "Identify the data flows between systems",
+    "Group assets by trust level",
+    "Define the zones",
+    "Write the rules between zones",
+    "Test the rules and monitor the denials"
+   ],
+   "explanation": "Segmentation follows the flows rather than the org chart: you learn what talks to what, group by trust, then write the rules, and the denials you see in testing are what proves the rules are doing something.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "sq-136",
+   "type": "sequence",
+   "q": "Put the TLS handshake in the order it happens.",
+   "choices": [
+    "The client sends a hello with supported ciphers",
+    "The server replies with its certificate",
+    "The client validates the certificate chain",
+    "The two sides derive a shared session key",
+    "Encrypted traffic flows"
+   ],
+   "explanation": "The certificate is what binds the server's key to its name, and the session key is derived only after that validation. Skipping the validation step is what makes an interception invisible.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "sq-137",
+   "type": "sequence",
+   "q": "Put the layers of a defence-in-depth design in the order traffic meets them.",
+   "choices": [
+    "Perimeter firewall",
+    "DMZ with the public service",
+    "Internal segmentation",
+    "Host firewall",
+    "Application-level control"
+   ],
+   "explanation": "Each layer assumes the one before it failed, which is the whole point: a perimeter that is trusted to be perfect is a single control with extra cost.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "sq-138",
+   "type": "sequence",
+   "q": "Put the data classification lifecycle in order.",
+   "choices": [
+    "Classify the data",
+    "Label it",
+    "Handle it according to policy",
+    "Store it with the controls its class requires",
+    "Declassify or destroy it"
+   ],
+   "explanation": "A label nobody enforces is decoration. The class has to drive handling and storage, and destruction is part of the lifecycle rather than an afterthought.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "sq-139",
+   "type": "sequence",
+   "q": "A disaster is declared. Put the recovery site activation in order.",
+   "choices": [
+    "Declare the disaster",
+    "Notify the recovery team and users",
+    "Activate the recovery site",
+    "Restore the critical systems first",
+    "Validate the systems and return to normal operation"
+   ],
+   "explanation": "The declaration is the decision that spends money, notification precedes activation so people are not working blind, and validation is what stops a half-restored service being called recovered.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "sq-140",
+   "type": "sequence",
+   "q": "A new VLAN is being designed for a group of servers. Put the steps in order.",
+   "choices": [
+    "Define the VLANs by function",
+    "Assign the access ports",
+    "Configure the trunks between switches",
+    "Apply the ACLs between VLANs",
+    "Verify isolation and logging"
+   ],
+   "explanation": "VLANs alone isolate broadcast domains, not trust. The inter-VLAN ACL is the control, and verification is the only thing that shows it is applied where you think.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "sq-141",
+   "type": "sequence",
+   "q": "Put a high-availability failover in the order it happens.",
+   "choices": [
+    "The primary node fails",
+    "The health check fails",
+    "The secondary takes over the address",
+    "Clients reconnect to the secondary",
+    "An alert is raised and the failure is investigated"
+   ],
+   "explanation": "Failover is designed to be invisible to users and loud to operators. A failover nobody is told about is how an estate ends up running on its secondary for a year.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "sq-142",
+   "type": "sequence",
+   "q": "Put the secure development lifecycle in order for a new service.",
+   "choices": [
+    "Write the security requirements",
+    "Design and threat model",
+    "Implement",
+    "Test including security testing",
+    "Deploy",
+    "Monitor in production"
+   ],
+   "explanation": "Threat modelling at design time changes what gets built; the same finding after deployment is a change request with a budget.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-158",
+   "type": "match",
+   "q": "Match each architecture approach to what it does.",
+   "pairs": [
+    [
+     "Network segmentation",
+     "Divides the network into zones with rules between them"
+    ],
+    [
+     "Microsegmentation",
+     "Applies policy per workload rather than per subnet"
+    ],
+    [
+     "Zero trust",
+     "Authenticates and authorises every request"
+    ],
+    [
+     "Software-defined networking",
+     "Centralises control of forwarding decisions"
+    ],
+    [
+     "SASE",
+     "Combines network and security services at the edge"
+    ]
+   ],
+   "explanation": "Each one moves the boundary closer to the workload, which is why they compose: segmentation without identity still trusts anything inside a zone.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-159",
+   "type": "match",
+   "q": "Match each cloud service model to what the customer still manages.",
+   "pairs": [
+    [
+     "IaaS",
+     "Operating system, runtime, application and data"
+    ],
+    [
+     "PaaS",
+     "Application and data"
+    ],
+    [
+     "SaaS",
+     "Data and user access"
+    ],
+    [
+     "FaaS",
+     "Function code and its permissions"
+    ]
+   ],
+   "explanation": "The shared responsibility line moves with the model, and every model still leaves the customer responsible for data and identity.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-160",
+   "type": "match",
+   "q": "Match each resilience term to its meaning.",
+   "pairs": [
+    [
+     "High availability",
+     "Service continues through a component failure"
+    ],
+    [
+     "Fault tolerance",
+     "Service continues with no interruption at all"
+    ],
+    [
+     "Load balancing",
+     "Distributes requests across healthy nodes"
+    ],
+    [
+     "Clustering",
+     "Nodes present one service identity"
+    ],
+    [
+     "Geographic dispersion",
+     "Copies sit far enough apart to survive one event"
+    ]
+   ],
+   "explanation": "Availability tolerates a short interruption, fault tolerance does not, and dispersion is the only one of the five that survives losing a building.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-161",
+   "type": "match",
+   "q": "Match each recovery site to its readiness.",
+   "pairs": [
+    [
+     "Hot site",
+     "Fully equipped and ready to take over immediately"
+    ],
+    [
+     "Warm site",
+     "Equipped but needs data restored and configuration"
+    ],
+    [
+     "Cold site",
+     "Space, power and network only"
+    ],
+    [
+     "Reciprocal agreement",
+     "Another organisation lends capacity"
+    ]
+   ],
+   "explanation": "Readiness trades cost against recovery time, and the reciprocal agreement is the one that fails exactly when the neighbour has the same disaster.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-162",
+   "type": "match",
+   "q": "Match each RAID level to what it provides.",
+   "pairs": [
+    [
+     "RAID 0",
+     "Striping with no redundancy"
+    ],
+    [
+     "RAID 1",
+     "Mirroring"
+    ],
+    [
+     "RAID 5",
+     "Striping with single parity"
+    ],
+    [
+     "RAID 6",
+     "Striping with double parity"
+    ],
+    [
+     "RAID 10",
+     "Mirrored stripes"
+    ]
+   ],
+   "explanation": "RAID protects against a disk failing, not against a site failing, and it is not a backup: a deletion is mirrored as faithfully as a write.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-163",
+   "type": "match",
+   "q": "Match each backup type to what it captures.",
+   "pairs": [
+    [
+     "Full",
+     "Everything, every time"
+    ],
+    [
+     "Incremental",
+     "Everything changed since the last backup of any kind"
+    ],
+    [
+     "Differential",
+     "Everything changed since the last full backup"
+    ],
+    [
+     "Snapshot",
+     "A point-in-time state of the volume"
+    ]
+   ],
+   "explanation": "Restoring a chain of incrementals is slower and more fragile than a differential plus one full, which is the trade the schedule encodes.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-164",
+   "type": "match",
+   "q": "Match each network device to its function.",
+   "pairs": [
+    [
+     "Switch",
+     "Forwards frames inside a network segment"
+    ],
+    [
+     "Router",
+     "Forwards packets between networks"
+    ],
+    [
+     "Load balancer",
+     "Distributes requests across servers"
+    ],
+    [
+     "Reverse proxy",
+     "Fronts servers and terminates client connections"
+    ],
+    [
+     "Web application firewall",
+     "Inspects HTTP requests for attacks"
+    ]
+   ],
+   "explanation": "Each device sees a different layer, which is why a WAF does nothing about ARP spoofing and a switch does nothing about an injection attempt.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-165",
+   "type": "match",
+   "q": "Match each deployment pattern to its description.",
+   "pairs": [
+    [
+     "Blue-green",
+     "Two identical environments, traffic switched between them"
+    ],
+    [
+     "Canary",
+     "A small share of traffic goes to the new version first"
+    ],
+    [
+     "Rolling",
+     "Instances are replaced in batches"
+    ],
+    [
+     "In-place",
+     "The running version is replaced on the same hosts"
+    ]
+   ],
+   "explanation": "Blue-green and canary both make rollback cheap, and in-place is the pattern where rollback is a redeploy and therefore a decision made under pressure.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-166",
+   "type": "match",
+   "q": "Match each cryptographic placement to its purpose.",
+   "pairs": [
+    [
+     "TLS termination at the load balancer",
+     "Decrypt once at the edge and re-encrypt inward"
+    ],
+    [
+     "Mutual TLS between services",
+     "Both sides prove identity to each other"
+    ],
+    [
+     "VPN concentrator",
+     "Encrypted tunnel for remote users"
+    ],
+    [
+     "Hardware security module",
+     "Keys live in hardware and never leave it"
+    ]
+   ],
+   "explanation": "Where the decryption happens is where the plaintext is exposed, which is why terminating at the edge needs a trusted internal segment.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-167",
+   "type": "match",
+   "q": "Match each hardware trust component to its use.",
+   "pairs": [
+    [
+     "TPM",
+     "Stores keys and measurements on the motherboard"
+    ],
+    [
+     "HSM",
+     "Performs cryptography for an application or a CA"
+    ],
+    [
+     "Secure enclave",
+     "Isolates code and data inside the processor"
+    ],
+    [
+     "Measured boot",
+     "Records hashes of each boot stage"
+    ]
+   ],
+   "explanation": "Measured boot records what happened, secure boot enforces what may run; the two are often confused and only one of them stops the boot.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-168",
+   "type": "match",
+   "q": "Match each architecture principle to what it means.",
+   "pairs": [
+    [
+     "Least privilege",
+     "Only the access the task needs"
+    ],
+    [
+     "Defence in depth",
+     "More than one control between the attacker and the asset"
+    ],
+    [
+     "Separation of duties",
+     "No one person can complete a sensitive action alone"
+    ],
+    [
+     "Fail secure",
+     "A failure leaves the asset closed, not open"
+    ],
+    [
+     "Least functionality",
+     "Only the services the system needs are installed"
+    ]
+   ],
+   "explanation": "These are principles rather than products: each one survives a change of vendor, and each one fails quietly when it is assumed rather than checked.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-169",
+   "type": "match",
+   "q": "Match each data protection technique to an example.",
+   "pairs": [
+    [
+     "Tokenization",
+     "A surrogate value stands in for the card number"
+    ],
+    [
+     "Masking",
+     "Only the last four digits are shown"
+    ],
+    [
+     "Pseudonymisation",
+     "Direct identifiers are replaced with a keyed alias"
+    ],
+    [
+     "Anonymisation",
+     "Identifiers are removed so the subject cannot be re-identified"
+    ],
+    [
+     "Encryption at rest",
+     "The volume is unreadable without the key"
+    ]
+   ],
+   "explanation": "Only anonymisation removes the data from scope, and only if re-identification is genuinely impossible; the others still hold personal data under most regimes.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
   }
  ]
 }
