@@ -193,7 +193,7 @@
    "canonical": "الترميز بالرموز",
    "variants": [],
    "strict": false,
-   "why": "Bare الترميز carries both encoding (11 items) and tokenization in this bank, so a reader can conflate them. sp-061 already says الترميز بالرموز, which disambiguates without changing the word; new items should use that phrase. Recorded, not enforced.",
+   "why": "Canonical الترميز بالرموز at the first mention in an explanation, bare الترميز after it. Full term first, short form after, is how Arabic technical writing works and what a student needs. Where the phrase made a sentence clumsy the sentence was rewritten, not the term.",
    "match": "tokeni[sz]",
    "also": [
     "الترميز بالرموز"
@@ -201,10 +201,10 @@
   },
   {
    "en": "access control",
-   "canonical": "ضبط الوصول",
+   "canonical": "التحكم بالوصول",
    "variants": [],
    "strict": false,
-   "why": "Recorded, not enforced. The bank says ضبط الوصول in 12 items and التحكم بالوصول in 3, with ضوابط الوصول in 2 more. All three read correctly; ضبط الوصول is the majority and the one to prefer in new items. Leaving the variants list empty keeps the scan honest about a split that is a style call.",
+   "why": "Canonical التحكم بالوصول, decided by the bank itself: its compounds already said قائمة التحكم بالوصول and قوائم التحكم, so ضبط الوصول on its own was a second word for one term. The longer form inside a compound is the authority when a split like this appears.",
    "match": "access control"
   },
   {
