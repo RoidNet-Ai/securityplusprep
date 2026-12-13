@@ -157,6 +157,12 @@ if tap_text "الإعدادات"; then
     adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
     sleep 2
     if tap_text "الإعدادات"; then sleep 2; shot 13_settings_ar_light; fi
+    # Every other tab once on the light canvas: a table or a chart that reads
+    # on dark ground can vanish on cream.
+    if tap_text "التدريب"; then sleep 3; shot 17_practice_ar_light; fi
+    if tap_text "الاختبار"; then sleep 3; shot 18_exam_ar_light; fi
+    if tap_text "المراجعة"; then sleep 3; shot 19_review_ar_light; fi
+    if tap_text "الإحصاءات"; then sleep 3; shot 20_stats_ar_light; fi
   fi
 fi
 
