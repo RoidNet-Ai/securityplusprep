@@ -19,3 +19,39 @@ python3 store/make_frames.py
 AdMob / RevenueCat are keyless placeholders: real ids arrive via
 `--dart-define` at build time. Product ids: `com.roidnet.securityplusprep.pro_weekly`,
 `.pro_monthly`, `.pro_yearly`, `.pro_lifetime`.
+
+## Arabic release standard
+
+The Arabic is a key back to the English, not a translation in its own right.
+The exam is sat in English, so a student who learns the Arabic word has to be
+able to carry it to the English term on the paper.
+
+- **One English word, one Arabic word.** If the English says hash, the Arabic
+  says تجزئة everywhere, for the function and the value alike. بصمة is correct
+  Arabic for a hash too, and that is exactly why it had to go: two Arabic words
+  for one English term is two keys for one lock. A second rendering is only
+  allowed where the English word differs, so بصمة survives for fingerprint.
+  The same rule settled authorization: التصريح for authorization, and التفويض
+  only for delegation.
+- **Terminology lives in `tool/arabic_glossary.json`,** and `python3
+  tool/arabic_glossary_scan.py` reports three things: listed wrong wordings, a
+  bound phrase that broke (جدار must be followed by حماية), and items whose
+  English names the term while the Arabic never uses the agreed word. The third
+  is the one that cannot go out of date, because it needs no list of mistakes.
+- **A guard only catches the wording you list.** A list of known-wrong spellings
+  reads zero for as long as it is blind. Prefer a rule that defines the one
+  right shape and fails on everything else.
+- **Numerals.** Arabic prose uses ٠١٢٣٤٥٦٧٨٩, ٫ for the decimal separator and ٪
+  for percent. A numeral inside a Latin name stays Latin: SHA-256, TLS 1.2,
+  802.1X. A full stop is a decimal separator only between two digits; everywhere
+  else it ends the sentence.
+- **Counts inflect.** Arabic takes a different noun form for zero, one, two,
+  3-10, 11-99 and 100 and up, so a string that puts a number in front of a fixed
+  noun is wrong at most values. Use `countPhrase` from
+  `lib/core/l10n/plural.dart`, and never patch one case by hand.
+- **Latin terms stay Latin** where a candidate would say them that way, and
+  every such term has to be in `tool/arabic_terms.txt` or the bank guard fails.
+
+Run `python3 tool/arabic_preflight.py` before pushing: it mirrors the bank
+guards, so a bank edit does not need a CI run to know it passes. The Dart tests
+remain the authority.
