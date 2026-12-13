@@ -159,10 +159,12 @@ void main() {
     // generator, and comparing pixels across Flutter versions fails on text
     // metrics alone. Regenerating (--update-goldens) always writes them, and
     // GOLDENS=1 asks for a real comparison.
+    var compared = 0;
     Future<void> shot(String name) async {
       if (!autoUpdateGoldenFiles && Platform.environment['GOLDENS'] != '1') {
         return;
       }
+      compared++;
       await expectLater(find.byType(MaterialApp),
           matchesGoldenFile('screenshots/$_lang/$name.png'));
     }
@@ -246,6 +248,14 @@ void main() {
           prefs);
       await answered(dq, 'daily', true);
       await shot('11_daily');
+
+      // Rendering the frames is the job here; comparing them is not, unless GOLDENS=1 or
+      // --update-goldens. A plain run used to report green having examined no pixel at all, which
+      // is how three reports came to rest on this file. Say so instead.
+      if (compared == 0) {
+        markTestSkipped('store screenshot generator: frames rendered, none compared '
+            '(pass GOLDENS=1 to compare them, --update-goldens to rewrite them)');
+      }
     }
   });
 }
