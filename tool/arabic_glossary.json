@@ -62,8 +62,8 @@
    "canonical": "ثغرة",
    "variants": [],
    "strict": false,
-   "why": "نقاط الضعف is weakness, a different concept (CWE vs CVE), so it is not a variant. Listed here so nobody merges them later. Narrowed to the noun. \"vulnerab\" also matched \"vulnerable\", the adjective. The proper name \"Common Vulnerabilities and Exposures\" is CVE, not the concept, so the pattern no longer matches inside it; the scan was flagging d4q-0139 and d4q-0140 for naming CVE.",
-   "match": "\\bvulnerabilit(?!ies and Exposures)"
+   "why": "نقاط الضعف is weakness, a different concept (CWE vs CVE), so it is not a variant. Listed here so nobody merges them later. Narrowed to the noun. \"vulnerab\" also matched \"vulnerable\", the adjective. Two proper names are CVE and CVSS, not the concept: \"Common Vulnerabilities and Exposures\" and \"Common Vulnerability Scoring System\". The pattern skips both, because the scan was flagging d4q-0139 and d4q-0140 for naming them.",
+   "match": "\\bvulnerabilit(?!(?:ies and Exposures|y Scoring System))"
   },
   {
    "en": "exploit",
