@@ -31,6 +31,22 @@ BANK = 'assets/questions/i18n/ar.json'
 EN_DIR = 'assets/questions'
 
 
+def _canonical_pattern(canonical):
+    """The canonical wording as a pattern that tolerates the article.
+
+    "بيانات اعتماد" is written "بيانات الاعتماد" whenever the phrase is
+    definite, and a plain substring test misses every one of those. The first
+    version of this check reported 52 credential items; 42 of them were the
+    article, not the bank.
+    """
+    words = []
+    for w in canonical.split():
+        if w.startswith('ال') and len(w) > 3:
+            w = w[2:]
+        words.append('(?:ال)?' + re.escape(w))
+    return re.compile(r'\s+'.join(words))
+
+
 def load_english():
     import glob
     out = {}
@@ -85,8 +101,9 @@ def main() -> int:
         pattern = e.get('match')
         if pattern:
             rx = re.compile(pattern, re.I)
+            canon_rx = _canonical_pattern(canon)
             for k, v in bank.items():
-                if k in english and rx.search(english[k]) and canon not in v:
+                if k in english and rx.search(english[k]) and not canon_rx.search(v):
                     gaps.append(k)
         coverage_gaps[e['en']] = gaps
 
