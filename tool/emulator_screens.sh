@@ -126,7 +126,17 @@ if tap_text "تدرب على هذا المجال"; then sleep 3; shot 07_quiz_ar
 
 adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
 launch ar
-if tap_text "الإعدادات"; then shot 08_settings_ar; fi
+if tap_text "الإعدادات"; then
+  shot 08_settings_ar
+  # Light theme: the status bar icons must stay readable on the light canvas.
+  if tap_text "فاتح"; then
+    sleep 2
+    shot 09_settings_ar_light
+    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+    sleep 2
+    shot 10_home_ar_light
+  fi
+fi
 
 echo "--- screens ---"
 ls -l "$OUT"
