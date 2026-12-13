@@ -7821,6 +7821,354 @@
    "explanation": "A gap at any of these steps is what opposing counsel attacks, however good the analysis was.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "dom": "d4"
+  },
+  {
+   "id": "sq-143",
+   "type": "sequence",
+   "q": "An alert fires at 02:00. Put the triage steps in order.",
+   "choices": [
+    "The alert is detected",
+    "An analyst validates it is real",
+    "The severity is classified",
+    "An owner is assigned",
+    "It is escalated if the severity requires it"
+   ],
+   "explanation": "Validation before classification is what keeps a false positive from consuming an escalation, and an owner with a name is what stops an alert sitting in a queue.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "sq-144",
+   "type": "sequence",
+   "q": "A laptop is seized for forensics. Put the imaging steps in order.",
+   "choices": [
+    "Photograph the scene as found",
+    "Connect the drive through a write blocker",
+    "Image the drive",
+    "Hash the image",
+    "Verify the hash against the source"
+   ],
+   "explanation": "The write blocker is what makes the copy defensible, and the hash is what proves the copy is the original. Without both, the image is just a file.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "sq-145",
+   "type": "sequence",
+   "q": "You are asked to prove what happened during an incident. Put the log investigation in order.",
+   "choices": [
+    "Define the question to answer",
+    "Collect logs from the relevant sources",
+    "Normalise the timestamps and formats",
+    "Correlate events across sources",
+    "Document the findings with the evidence"
+   ],
+   "explanation": "Starting from a question keeps the collection bounded; normalising time first is what makes correlation possible at all, because clocks disagree.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "sq-146",
+   "type": "sequence",
+   "q": "A new server is being built to the corporate baseline. Put the steps in order.",
+   "choices": [
+    "Install the minimal operating system",
+    "Apply the baseline configuration",
+    "Patch to the current level",
+    "Enable logging and forwarding",
+    "Validate the host against the baseline"
+   ],
+   "explanation": "Minimal install first means there is less to disable later, and validation is the step that turns a checklist into evidence.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "sq-147",
+   "type": "sequence",
+   "q": "An account is suspected of compromise. Put the response in order.",
+   "choices": [
+    "Verify the user's identity out of band",
+    "Revoke the active sessions",
+    "Reset the credentials",
+    "Require MFA re-enrolment",
+    "Review the access logs for the account"
+   ],
+   "explanation": "Revoking sessions before resetting the password closes the window where the attacker keeps a live token, and the log review is how you learn what they touched.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "sq-148",
+   "type": "sequence",
+   "q": "A detection is producing too many false positives. Put the tuning in order.",
+   "choices": [
+    "Collect a baseline of normal activity",
+    "Write or adjust the correlation rule",
+    "Test the rule against historical data",
+    "Deploy the rule",
+    "Review the false positive rate afterwards"
+   ],
+   "explanation": "A rule written without a baseline is a guess, and testing against history is the cheapest way to see what it would have fired on last month.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "sq-149",
+   "type": "sequence",
+   "q": "An endpoint raises a high-confidence malware alert. Put the response in order.",
+   "choices": [
+    "Confirm the alert on the endpoint",
+    "Isolate the host from the network",
+    "Collect the triage package",
+    "Remediate the host",
+    "Release the host from isolation"
+   ],
+   "explanation": "Isolation protects the network, the triage package preserves what isolation would otherwise destroy, and release is a decision that follows remediation rather than a step in the tool.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "sq-150",
+   "type": "sequence",
+   "q": "Evidence is being handed to law enforcement. Put the custody steps in order.",
+   "choices": [
+    "Seize the item",
+    "Tag and bag it",
+    "Record it in the custody log",
+    "Store it in a controlled location",
+    "Transfer it with signatures on both sides"
+   ],
+   "explanation": "Chain of custody is a record of every hand the evidence passed through. A gap in it is what makes the evidence arguable rather than usable.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-170",
+   "type": "match",
+   "q": "Match each log source to what it shows.",
+   "pairs": [
+    [
+     "Firewall logs",
+     "Connections allowed and denied at the perimeter"
+    ],
+    [
+     "Authentication logs",
+     "Who signed in, from where, and whether it worked"
+    ],
+    [
+     "DNS logs",
+     "Names the estate resolved and when"
+    ],
+    [
+     "Endpoint telemetry",
+     "Processes, file writes and network calls on a host"
+    ],
+    [
+     "Application logs",
+     "What the service itself recorded about a request"
+    ]
+   ],
+   "explanation": "No single source tells the story: a DNS query followed by a perimeter connection followed by a process launch is one event seen from three places.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-171",
+   "type": "match",
+   "q": "Match each incident response role to its responsibility.",
+   "pairs": [
+    [
+     "Incident commander",
+     "Owns the response and the decisions in it"
+    ],
+    [
+     "Analyst",
+     "Investigates and confirms what happened"
+    ],
+    [
+     "Communications lead",
+     "Speaks to users, customers and press"
+    ],
+    [
+     "Legal counsel",
+     "Advises on obligations and disclosure"
+    ],
+    [
+     "System owner",
+     "Decides on changes to the affected system"
+    ]
+   ],
+   "explanation": "The commander decides, the analyst knows, and the other three exist because a technical response alone answers the wrong questions.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-172",
+   "type": "match",
+   "q": "Match each forensic artefact to where it lives.",
+   "pairs": [
+    [
+     "Memory image",
+     "Running processes and network connections"
+    ],
+    [
+     "Disk image",
+     "Files, deleted data and slack space"
+    ],
+    [
+     "Registry hive",
+     "Configuration and recent user activity on Windows"
+    ],
+    [
+     "Prefetch files",
+     "Programs that were executed"
+    ],
+    [
+     "Master file table",
+     "Where files sit on an NTFS volume"
+    ]
+   ],
+   "explanation": "Memory is gone at power-off and disk survives, which is why the order of collection follows volatility rather than convenience.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-173",
+   "type": "match",
+   "q": "Match each hardening action to the exposure it removes.",
+   "pairs": [
+    [
+     "Disable SMBv1",
+     "A protocol with no safe configuration"
+    ],
+    [
+     "Remove standing local administrator rights",
+     "Lateral movement with stolen credentials"
+    ],
+    [
+     "Disable LLMNR and NetBIOS",
+     "Credential capture by name resolution poisoning"
+    ],
+    [
+     "Enable attack surface reduction rules",
+     "Common script and macro behaviours"
+    ],
+    [
+     "Patch the browser and its plugins",
+     "Known exploited client-side flaws"
+    ]
+   ],
+   "explanation": "Every one of these removes capability rather than watching for it, and the first three cost nothing but a change request.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-174",
+   "type": "match",
+   "q": "Match each automation use to the problem it solves.",
+   "pairs": [
+    [
+     "A SOAR playbook",
+     "Repeats the same response steps the same way"
+    ],
+    [
+     "Scripted provisioning",
+     "Builds hosts consistently from one definition"
+    ],
+    [
+     "A scheduled scan",
+     "Runs the check whether or not anyone remembers"
+    ],
+    [
+     "A CI pipeline",
+     "Tests every change before it reaches production"
+    ]
+   ],
+   "explanation": "Automation makes a process consistent, not correct: an automated wrong step is wrong at scale and faster.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-175",
+   "type": "match",
+   "q": "Match each recovery metric to what it measures.",
+   "pairs": [
+    [
+     "Recovery time objective",
+     "How long the service may be down"
+    ],
+    [
+     "Recovery point objective",
+     "How much data loss is acceptable"
+    ],
+    [
+     "Mean time to repair",
+     "How long repairs actually take"
+    ],
+    [
+     "Mean time between failures",
+     "How often the component fails"
+    ]
+   ],
+   "explanation": "The objectives are decisions made before the incident; the means are measurements of what happened, and confusing them is how a target becomes an excuse.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-176",
+   "type": "match",
+   "q": "Match each access control model to how it decides.",
+   "pairs": [
+    [
+     "Role-based",
+     "By the role the user holds"
+    ],
+    [
+     "Attribute-based",
+     "By attributes of the user, resource and context"
+    ],
+    [
+     "Mandatory",
+     "By a label comparison the user cannot change"
+    ],
+    [
+     "Discretionary",
+     "By the owner of the resource"
+    ],
+    [
+     "Rule-based",
+     "By a rule written for the situation"
+    ]
+   ],
+   "explanation": "Discretionary puts the decision in the hands of whoever owns the file, which is exactly why it scales badly and leaks quietly.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-177",
+   "type": "match",
+   "q": "Match each mobile deployment model to its description.",
+   "pairs": [
+    [
+     "BYOD",
+     "The user's own device, with the organisation's data on it"
+    ],
+    [
+     "COPE",
+     "Organisation-owned, personal use permitted"
+    ],
+    [
+     "CYOD",
+     "The user chooses from a list the organisation approves"
+    ],
+    [
+     "MDM enrolment",
+     "The device is registered and policy is enforced on it"
+    ]
+   ],
+   "explanation": "The model decides who owns the risk and how far the organisation may reach into the device, which is why it is a policy decision before it is a technical one.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
   }
  ]
 }
