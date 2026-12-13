@@ -615,8 +615,38 @@ pb-015
 pb-071
 pb-078
 pb-101
-
-total distinct items read: 568
-bank size: 2172
 coverage: 26.2%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[malware-4] 6
+pb-111
+pt-066
+pt-098
+sp-022
+sp-099
+sp-190
+coverage: 26.5%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[social-engineering-1] 18
+ai-110
+d1q-0184
+d2q-0008
+d2q-0009
+d2q-0010
+d2q-0013
+d2q-0014
+d2q-0032
+d2q-0039
+d2q-0259
+d2q-0260
+d2q-0268
+d2q-0308
+d2q-0315
+d2q-0330
+d2q-0344
+d4q-0168
+d5q-0048
+
+total distinct items read: 594
+bank size: 2172
+coverage: 27.3%
 # clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
