@@ -40,24 +40,31 @@ class ExamPage extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
           if (all.isNotEmpty) ...[
-            _ExamTile(
-              title: context.tr('examFullMock'),
-              count: AppConfig.fullMockQuestionCount,
-              timeSec: AppConfig.fullMockDurationSec,
-              icon: Icons.workspace_premium_outlined,
-              onTap: () {
-                final paper = buildFullMock(categories: cats, all: all);
-                if (paper.isEmpty) return;
-                context.push('/quiz',
-                    extra: QuizConfig(
-                      title: context.tr('examFullMock'),
-                      questions: paper,
-                      mode: QuizMode.exam,
-                      categoryId: 'fullmock',
-                      timeLimitSec: AppConfig.fullMockDurationSec,
-                    ));
-              },
-            ),
+            // The tile shows the paper that will actually be sat, not the
+            // configured length: a bank that cannot fill the paper used to be
+            // labelled with the target anyway, and that number is a promise
+            // about what the student gets. The same paper is what the tap
+            // starts, so the label cannot disagree with the run.
+            Builder(builder: (context) {
+              final paper = buildFullMock(categories: cats, all: all);
+              return _ExamTile(
+                title: context.tr('examFullMock'),
+                count: paper.length,
+                timeSec: AppConfig.fullMockDurationSec,
+                icon: Icons.workspace_premium_outlined,
+                onTap: () {
+                  if (paper.isEmpty) return;
+                  context.push('/quiz',
+                      extra: QuizConfig(
+                        title: context.tr('examFullMock'),
+                        questions: paper,
+                        mode: QuizMode.exam,
+                        categoryId: 'fullmock',
+                        timeLimitSec: AppConfig.fullMockDurationSec,
+                      ));
+                },
+              );
+            }),
             Padding(
               padding: const EdgeInsets.only(left: 4, right: 4, bottom: 12),
               child: Text(
