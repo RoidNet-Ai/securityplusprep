@@ -2248,36 +2248,6 @@
    "dom": "d4"
   },
   {
-   "id": "rm-160",
-   "q": "A scan checked 500 hosts and found 25 missing a patch. What percent of hosts are unpatched?",
-   "choices": [
-    "5%",
-    "475%",
-    "0.5%",
-    "25%"
-   ],
-   "answer": 0,
-   "explanation": "Percent unpatched = 25 / 500 x 100 = 5%.",
-   "source": "SY0-801 domain 4 (Security Operations); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
-   "id": "rm-161",
-   "q": "A scan checked 1000 hosts and found 40 missing a patch. What percent of hosts are unpatched?",
-   "choices": [
-    "0.4%",
-    "4%",
-    "40%",
-    "960%"
-   ],
-   "answer": 1,
-   "explanation": "Percent unpatched = 40 / 1000 x 100 = 4%.",
-   "source": "SY0-801 domain 4 (Security Operations); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
    "id": "rm-162",
    "q": "A scan checked 250 hosts and found 5 missing a patch. What percent of hosts are unpatched?",
    "choices": [
@@ -2288,36 +2258,6 @@
    ],
    "answer": 2,
    "explanation": "Percent unpatched = 5 / 250 x 100 = 2%.",
-   "source": "SY0-801 domain 4 (Security Operations); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
-   "id": "rm-163",
-   "q": "A scan checked 400 hosts and found 20 missing a patch. What percent of hosts are unpatched?",
-   "choices": [
-    "0.5%",
-    "380%",
-    "20%",
-    "5%"
-   ],
-   "answer": 3,
-   "explanation": "Percent unpatched = 20 / 400 x 100 = 5%.",
-   "source": "SY0-801 domain 4 (Security Operations); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
-   "id": "rm-164",
-   "q": "A scan checked 800 hosts and found 16 missing a patch. What percent of hosts are unpatched?",
-   "choices": [
-    "2%",
-    "16%",
-    "784%",
-    "0.2%"
-   ],
-   "answer": 0,
-   "explanation": "Percent unpatched = 16 / 800 x 100 = 2%.",
    "source": "SY0-801 domain 4 (Security Operations); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d4"

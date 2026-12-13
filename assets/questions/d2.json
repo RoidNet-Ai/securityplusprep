@@ -1154,66 +1154,6 @@
    "dom": "d2"
   },
   {
-   "id": "rm-153",
-   "q": "An attacker guesses 1,000 passwords per second. How many seconds to try 10,000 guesses?",
-   "choices": [
-    "5 seconds",
-    "1000 seconds",
-    "10 seconds",
-    "100 seconds"
-   ],
-   "answer": 2,
-   "explanation": "Seconds = guesses / rate = 10,000 / 1,000 = 10.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "rm-154",
-   "q": "An attacker guesses 10,000 passwords per second. How many seconds to try 50,000 guesses?",
-   "choices": [
-    "2.5 seconds",
-    "10000 seconds",
-    "50 seconds",
-    "5 seconds"
-   ],
-   "answer": 3,
-   "explanation": "Seconds = guesses / rate = 50,000 / 10,000 = 5.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "rm-155",
-   "q": "An attacker guesses 100,000 passwords per second. How many seconds to try 1,000,000 guesses?",
-   "choices": [
-    "10 seconds",
-    "5 seconds",
-    "100 seconds",
-    "100000 seconds"
-   ],
-   "answer": 0,
-   "explanation": "Seconds = guesses / rate = 1,000,000 / 100,000 = 10.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "rm-156",
-   "q": "An attacker guesses 2,000 passwords per second. How many seconds to try 8,000 guesses?",
-   "choices": [
-    "2000 seconds",
-    "4 seconds",
-    "40 seconds",
-    "2 seconds"
-   ],
-   "answer": 1,
-   "explanation": "Seconds = guesses / rate = 8,000 / 2,000 = 4.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "rm-157",
    "q": "An attacker guesses 600 passwords per second. How many seconds to try 1,200 guesses?",
    "choices": [
@@ -4904,21 +4844,6 @@
    "dom": "d2"
   },
   {
-   "id": "d2q-0236",
-   "q": "Which malware hides its presence by modifying the operating system at a low level?",
-   "choices": [
-    "Rootkit",
-    "Adware",
-    "Worm",
-    "Macro virus"
-   ],
-   "answer": 0,
-   "explanation": "Rootkits conceal files, processes, and connections, so detection often needs offline scans or integrity checks from trusted media.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "d2q-0237",
    "q": "Which malware records keystrokes to capture credentials?",
    "choices": [
@@ -5125,21 +5050,6 @@
    "answer": 2,
    "explanation": "An evil twin uses the same network name with a stronger signal to lure clients. Certificate validation and VPNs reduce risk.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "d2q-0251",
-   "q": "Which attack steals data from a Bluetooth device without permission?",
-   "choices": [
-    "Bluejacking",
-    "Wardriving",
-    "Jamming",
-    "Bluesnarfing"
-   ],
-   "answer": 3,
-   "explanation": "Bluesnarfing takes information such as contacts from a device. Bluejacking only sends unsolicited messages.",
-   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
   },

@@ -617,156 +617,6 @@
    "dom": "d1"
   },
   {
-   "id": "rm-135",
-   "q": "How many possible keys exist in a 8-bit keyspace?",
-   "choices": [
-    "2 x 8",
-    "8^2",
-    "2^4",
-    "2^8"
-   ],
-   "answer": 3,
-   "explanation": "Each added bit doubles the possibilities, so 8 bits give 2 raised to the power 8.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-136",
-   "q": "How many possible keys exist in a 10-bit keyspace?",
-   "choices": [
-    "2^10",
-    "10^2",
-    "2^5",
-    "2 x 10"
-   ],
-   "answer": 0,
-   "explanation": "Each added bit doubles the possibilities, so 10 bits give 2 raised to the power 10.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-137",
-   "q": "How many possible keys exist in a 16-bit keyspace?",
-   "choices": [
-    "2 x 16",
-    "2^16",
-    "2^8",
-    "16^2"
-   ],
-   "answer": 1,
-   "explanation": "Each added bit doubles the possibilities, so 16 bits give 2 raised to the power 16.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-138",
-   "q": "How many possible keys exist in a 20-bit keyspace?",
-   "choices": [
-    "2 x 20",
-    "2^10",
-    "2^20",
-    "20^2"
-   ],
-   "answer": 2,
-   "explanation": "Each added bit doubles the possibilities, so 20 bits give 2 raised to the power 20.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-139",
-   "q": "How many possible keys exist in a 24-bit keyspace?",
-   "choices": [
-    "24^2",
-    "2^12",
-    "2 x 24",
-    "2^24"
-   ],
-   "answer": 3,
-   "explanation": "Each added bit doubles the possibilities, so 24 bits give 2 raised to the power 24.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-140",
-   "q": "How many possible keys exist in a 32-bit keyspace?",
-   "choices": [
-    "2^32",
-    "2^16",
-    "32^2",
-    "2 x 32"
-   ],
-   "answer": 0,
-   "explanation": "Each added bit doubles the possibilities, so 32 bits give 2 raised to the power 32.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-141",
-   "q": "How many possible keys exist in a 40-bit keyspace?",
-   "choices": [
-    "40^2",
-    "2^40",
-    "2 x 40",
-    "2^20"
-   ],
-   "answer": 1,
-   "explanation": "Each added bit doubles the possibilities, so 40 bits give 2 raised to the power 40.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-142",
-   "q": "How many possible keys exist in a 56-bit keyspace?",
-   "choices": [
-    "56^2",
-    "2^28",
-    "2^56",
-    "2 x 56"
-   ],
-   "answer": 2,
-   "explanation": "Each added bit doubles the possibilities, so 56 bits give 2 raised to the power 56.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-143",
-   "q": "How many possible keys exist in a 64-bit keyspace?",
-   "choices": [
-    "64^2",
-    "2 x 64",
-    "2^32",
-    "2^64"
-   ],
-   "answer": 3,
-   "explanation": "Each added bit doubles the possibilities, so 64 bits give 2 raised to the power 64.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-144",
-   "q": "How many possible keys exist in a 128-bit keyspace?",
-   "choices": [
-    "2^128",
-    "2 x 128",
-    "128^2",
-    "2^64"
-   ],
-   "answer": 0,
-   "explanation": "Each added bit doubles the possibilities, so 128 bits give 2 raised to the power 128.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
    "id": "rm-145",
    "q": "If a key is lengthened by 1 bit, the number of possible keys changes by what factor?",
    "choices": [
@@ -812,66 +662,6 @@
    "dom": "d1"
   },
   {
-   "id": "rm-148",
-   "q": "How many possible passwords exist with 6 characters drawn from 10 options (digits)?",
-   "choices": [
-    "10^6 (1,000,000)",
-    "10^5 (100,000)",
-    "6^10 (60,466,176)",
-    "10 x 6 (60)"
-   ],
-   "answer": 0,
-   "explanation": "Combinations = options raised to the length: 10^6 = 1,000,000.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-149",
-   "q": "How many possible passwords exist with 4 characters drawn from 10 options (digits)?",
-   "choices": [
-    "10^3 (1,000)",
-    "10^4 (10,000)",
-    "10 x 4 (40)",
-    "4^10 (1,048,576)"
-   ],
-   "answer": 1,
-   "explanation": "Combinations = options raised to the length: 10^4 = 10,000.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-150",
-   "q": "How many possible passwords exist with 5 characters drawn from 26 options (lowercase letters)?",
-   "choices": [
-    "5^26 (1,490,116,119,384,765,625)",
-    "26^4 (456,976)",
-    "26^5 (11,881,376)",
-    "26 x 5 (130)"
-   ],
-   "answer": 2,
-   "explanation": "Combinations = options raised to the length: 26^5 = 11,881,376.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-151",
-   "q": "How many possible passwords exist with 6 characters drawn from 26 options (lowercase letters)?",
-   "choices": [
-    "26^5 (11,881,376)",
-    "26 x 6 (156)",
-    "6^26 (170,581,728,179,578,208,256)",
-    "26^6 (308,915,776)"
-   ],
-   "answer": 3,
-   "explanation": "Combinations = options raised to the length: 26^6 = 308,915,776.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-63B-4 (pages.nist.gov/800-63-4): memorized secrets; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
    "id": "rm-152",
    "q": "How many possible passwords exist with 8 characters drawn from 52 options (upper and lowercase letters)?",
    "choices": [
@@ -887,21 +677,6 @@
    "dom": "d1"
   },
   {
-   "id": "rm-175",
-   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 5 users shares a unique key?",
-   "choices": [
-    "5",
-    "10",
-    "25",
-    "20"
-   ],
-   "answer": 1,
-   "explanation": "Pairs = n x (n - 1) / 2 = 5 x 4 / 2 = 10 keys.",
-   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
    "id": "rm-176",
    "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 4 users shares a unique key?",
    "choices": [
@@ -912,21 +687,6 @@
    ],
    "answer": 2,
    "explanation": "Pairs = n x (n - 1) / 2 = 4 x 3 / 2 = 6 keys.",
-   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-177",
-   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 6 users shares a unique key?",
-   "choices": [
-    "30",
-    "36",
-    "6",
-    "15"
-   ],
-   "answer": 3,
-   "explanation": "Pairs = n x (n - 1) / 2 = 6 x 5 / 2 = 15 keys.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
@@ -947,21 +707,6 @@
    "dom": "d1"
   },
   {
-   "id": "rm-179",
-   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 8 users shares a unique key?",
-   "choices": [
-    "8",
-    "28",
-    "64",
-    "56"
-   ],
-   "answer": 1,
-   "explanation": "Pairs = n x (n - 1) / 2 = 8 x 7 / 2 = 28 keys.",
-   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
    "id": "rm-180",
    "q": "With public-key cryptography, how many key pairs are needed for 4 users to each have their own?",
    "choices": [
@@ -972,36 +717,6 @@
    ],
    "answer": 2,
    "explanation": "Each user needs one key pair, so 4 users need 4 pairs.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-181",
-   "q": "With public-key cryptography, how many key pairs are needed for 6 users to each have their own?",
-   "choices": [
-    "12",
-    "15",
-    "36",
-    "6"
-   ],
-   "answer": 3,
-   "explanation": "Each user needs one key pair, so 6 users need 6 pairs.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-182",
-   "q": "With public-key cryptography, how many key pairs are needed for 8 users to each have their own?",
-   "choices": [
-    "8",
-    "64",
-    "28",
-    "16"
-   ],
-   "answer": 0,
-   "explanation": "Each user needs one key pair, so 8 users need 8 pairs.",
    "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"

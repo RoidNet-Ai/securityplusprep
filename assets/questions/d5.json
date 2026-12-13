@@ -354,21 +354,6 @@
    "dom": "d5"
   },
   {
-   "id": "rm-101",
-   "q": "An asset is worth $100,000 and a threat would destroy 30% of it. What is the single loss expectancy (SLE)?",
-   "choices": [
-    "$3000",
-    "$60000",
-    "$30000",
-    "$100000"
-   ],
-   "answer": 2,
-   "explanation": "SLE = asset value x exposure factor = 100,000 x 0.3 = 30000 dollars.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
    "id": "rm-102",
    "q": "An asset is worth $50,000 and a threat would destroy 20% of it. What is the single loss expectancy (SLE)?",
    "choices": [
@@ -379,36 +364,6 @@
    ],
    "answer": 3,
    "explanation": "SLE = asset value x exposure factor = 50,000 x 0.2 = 10000 dollars.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-103",
-   "q": "An asset is worth $80,000 and a threat would destroy 25% of it. What is the single loss expectancy (SLE)?",
-   "choices": [
-    "$20000",
-    "$80000",
-    "$40000",
-    "$2000"
-   ],
-   "answer": 0,
-   "explanation": "SLE = asset value x exposure factor = 80,000 x 0.25 = 20000 dollars.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-104",
-   "q": "An asset is worth $120,000 and a threat would destroy 10% of it. What is the single loss expectancy (SLE)?",
-   "choices": [
-    "$1200",
-    "$12000",
-    "$24000",
-    "$120000"
-   ],
-   "answer": 1,
-   "explanation": "SLE = asset value x exposure factor = 120,000 x 0.1 = 12000 dollars.",
    "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
@@ -429,36 +384,6 @@
    "dom": "d5"
   },
   {
-   "id": "rm-106",
-   "q": "An asset is worth $40,000 and a threat would destroy 75% of it. What is the single loss expectancy (SLE)?",
-   "choices": [
-    "$60000",
-    "$3000",
-    "$40000",
-    "$30000"
-   ],
-   "answer": 3,
-   "explanation": "SLE = asset value x exposure factor = 40,000 x 0.75 = 30000 dollars.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-107",
-   "q": "A risk has an SLE of $20,000 and happens 2 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-   "choices": [
-    "$40000",
-    "$20000",
-    "$80000",
-    "$20002"
-   ],
-   "answer": 0,
-   "explanation": "ALE = SLE x ARO = 20,000 x 2 = 40000 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
    "id": "rm-108",
    "q": "A risk has an SLE of $15,000 and happens 0.1 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
    "choices": [
@@ -474,51 +399,6 @@
    "dom": "d5"
   },
   {
-   "id": "rm-109",
-   "q": "A risk has an SLE of $50,000 and happens 0.25 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-   "choices": [
-    "$50000",
-    "$25000",
-    "$12500",
-    "$50000.25"
-   ],
-   "answer": 2,
-   "explanation": "ALE = SLE x ARO = 50,000 x 0.25 = 12500 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-110",
-   "q": "A risk has an SLE of $8,000 and happens 3 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-   "choices": [
-    "$8003",
-    "$8000",
-    "$48000",
-    "$24000"
-   ],
-   "answer": 3,
-   "explanation": "ALE = SLE x ARO = 8,000 x 3 = 24000 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-111",
-   "q": "A risk has an SLE of $100,000 and happens 0.05 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-   "choices": [
-    "$5000",
-    "$100000",
-    "$10000",
-    "$100000.05"
-   ],
-   "answer": 0,
-   "explanation": "ALE = SLE x ARO = 100,000 x 0.05 = 5000 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
    "id": "rm-112",
    "q": "A risk has an SLE of $12,000 and happens 4 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
    "choices": [
@@ -529,36 +409,6 @@
    ],
    "answer": 1,
    "explanation": "ALE = SLE x ARO = 12,000 x 4 = 48000 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-113",
-   "q": "A risk has an SLE of $40,000 and happens 0.2 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-   "choices": [
-    "$40000",
-    "$40000.2",
-    "$8000",
-    "$16000"
-   ],
-   "answer": 2,
-   "explanation": "ALE = SLE x ARO = 40,000 x 0.2 = 8000 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-114",
-   "q": "A control costs $8,000 per year and removes an ALE of $20,000. Is it cost effective on money alone?",
-   "choices": [
-    "Only if the SLE is zero",
-    "No, the control costs less than the loss it prevents",
-    "It cannot be compared",
-    "Yes, the control costs less than the loss it prevents"
-   ],
-   "answer": 3,
-   "explanation": "Compare yearly cost (8,000) with the ALE removed (20,000); the control is cost effective when it costs less.",
    "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
@@ -594,66 +444,6 @@
    "dom": "d5"
   },
   {
-   "id": "rm-117",
-   "q": "A control costs $12,000 per year and removes an ALE of $9,000. Is it cost effective on money alone?",
-   "choices": [
-    "It cannot be compared",
-    "Yes, the control costs more than the loss it prevents",
-    "No, the control costs more than the loss it prevents",
-    "Only if the SLE is zero"
-   ],
-   "answer": 2,
-   "explanation": "Compare yearly cost (12,000) with the ALE removed (9,000); the control is cost effective when it costs less.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-118",
-   "q": "A control costs $10,000 per year and removes an ALE of $40,000. Is it cost effective on money alone?",
-   "choices": [
-    "Only if the SLE is zero",
-    "No, the control costs less than the loss it prevents",
-    "It cannot be compared",
-    "Yes, the control costs less than the loss it prevents"
-   ],
-   "answer": 3,
-   "explanation": "Compare yearly cost (10,000) with the ALE removed (40,000); the control is cost effective when it costs less.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-119",
-   "q": "A control costs $9,000 per year and removes an ALE of $6,000. Is it cost effective on money alone?",
-   "choices": [
-    "No, the control costs more than the loss it prevents",
-    "Yes, the control costs more than the loss it prevents",
-    "It cannot be compared",
-    "Only if the SLE is zero"
-   ],
-   "answer": 0,
-   "explanation": "Compare yearly cost (9,000) with the ALE removed (6,000); the control is cost effective when it costs less.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-120",
-   "q": "ALE before a control is $50,000. After the control it is $10,000. What is the annual loss reduction?",
-   "choices": [
-    "$10000",
-    "$40000",
-    "$60000",
-    "$50000"
-   ],
-   "answer": 1,
-   "explanation": "Reduction = before - after = 50,000 - 10,000 = 40,000 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
    "id": "rm-121",
    "q": "ALE before a control is $30,000. After the control it is $12,000. What is the annual loss reduction?",
    "choices": [
@@ -679,21 +469,6 @@
    ],
    "answer": 3,
    "explanation": "Reduction = before - after = 80,000 - 20,000 = 60,000 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-123",
-   "q": "ALE before a control is $25,000. After the control it is $5,000. What is the annual loss reduction?",
-   "choices": [
-    "$20000",
-    "$25000",
-    "$30000",
-    "$5000"
-   ],
-   "answer": 0,
-   "explanation": "Reduction = before - after = 25,000 - 5,000 = 20,000 dollars per year.",
    "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
@@ -1074,21 +849,6 @@
    "dom": "d5"
   },
   {
-   "id": "d5q-0022",
-   "q": "Which standard applies to organisations handling payment card data?",
-   "choices": [
-    "GDPR",
-    "ISO 9001",
-    "PCI DSS",
-    "HIPAA"
-   ],
-   "answer": 2,
-   "explanation": "PCI DSS sets technical and operational requirements for cardholder data environments.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
    "id": "d5q-0023",
    "q": "Which law governs protected health information in the United States?",
    "choices": [
@@ -1160,21 +920,6 @@
    "answer": 3,
    "explanation": "Cross-border transfers need a lawful mechanism such as standard contractual clauses, plus a transfer risk assessment.",
    "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "d5q-0028",
-   "q": "Which audit type is performed by the organisation's own staff?",
-   "choices": [
-    "Internal audit",
-    "External audit",
-    "Certification audit",
-    "Regulatory inspection"
-   ],
-   "answer": 0,
-   "explanation": "Internal audit provides early assurance and is usually independent of the teams being audited.",
-   "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
   },

@@ -2408,21 +2408,6 @@
    "dom": "d3"
   },
   {
-   "id": "rm-124",
-   "q": "A system ran 8760 hours in a year and failed 4 time(s). What is its MTBF in hours?",
-   "choices": [
-    "35040 hours",
-    "1095 hours",
-    "2194 hours",
-    "2190 hours"
-   ],
-   "answer": 3,
-   "explanation": "MTBF = operating time / number of failures = 8760 / 4 = 2190 hours.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
    "id": "rm-125",
    "q": "A system ran 8760 hours in a year and failed 2 time(s). What is its MTBF in hours?",
    "choices": [
@@ -2453,21 +2438,6 @@
    "dom": "d3"
   },
   {
-   "id": "rm-127",
-   "q": "A system ran 8760 hours in a year and failed 8 time(s). What is its MTBF in hours?",
-   "choices": [
-    "547.5 hours",
-    "70080 hours",
-    "1095 hours",
-    "1103 hours"
-   ],
-   "answer": 2,
-   "explanation": "MTBF = operating time / number of failures = 8760 / 8 = 1095 hours.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
    "id": "rm-128",
    "q": "A server has an MTBF of 900 hours and an MTTR of 100 hours. What is its availability, rounded to a whole percent?",
    "choices": [
@@ -2478,51 +2448,6 @@
    ],
    "answer": 3,
    "explanation": "Availability = MTBF / (MTBF + MTTR) = 900 / 1000 = about 90%.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "rm-129",
-   "q": "A server has an MTBF of 950 hours and an MTTR of 50 hours. What is its availability, rounded to a whole percent?",
-   "choices": [
-    "95%",
-    "90%",
-    "5%",
-    "85%"
-   ],
-   "answer": 0,
-   "explanation": "Availability = MTBF / (MTBF + MTTR) = 950 / 1000 = about 95%.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "rm-130",
-   "q": "A server has an MTBF of 480 hours and an MTTR of 20 hours. What is its availability, rounded to a whole percent?",
-   "choices": [
-    "86%",
-    "96%",
-    "91%",
-    "4%"
-   ],
-   "answer": 1,
-   "explanation": "Availability = MTBF / (MTBF + MTTR) = 480 / 500 = about 96%.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "rm-131",
-   "q": "A server has an MTBF of 1900 hours and an MTTR of 100 hours. What is its availability, rounded to a whole percent?",
-   "choices": [
-    "85%",
-    "90%",
-    "95%",
-    "5%"
-   ],
-   "answer": 2,
-   "explanation": "Availability = MTBF / (MTBF + MTTR) = 1900 / 2000 = about 95%.",
    "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d3"
@@ -2543,21 +2468,6 @@
    "dom": "d3"
   },
   {
-   "id": "rm-133",
-   "q": "A server has an MTBF of 990 hours and an MTTR of 10 hours. What is its availability, rounded to a whole percent?",
-   "choices": [
-    "99%",
-    "94%",
-    "1%",
-    "89%"
-   ],
-   "answer": 0,
-   "explanation": "Availability = MTBF / (MTBF + MTTR) = 990 / 1000 = about 99%.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
    "id": "rm-165",
    "q": "An outage starts at 9:00 and the RTO is 4 hours. By what time must service be restored?",
    "choices": [
@@ -2568,36 +2478,6 @@
    ],
    "answer": 1,
    "explanation": "RTO is the maximum acceptable downtime: 9:00 + 4 hours = 13:00.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "rm-166",
-   "q": "An outage starts at 13:00 and the RTO is 2 hours. By what time must service be restored?",
-   "choices": [
-    "17:00",
-    "14:00",
-    "15:00",
-    "16:00"
-   ],
-   "answer": 2,
-   "explanation": "RTO is the maximum acceptable downtime: 13:00 + 2 hours = 15:00.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "rm-167",
-   "q": "An outage starts at 6:00 and the RTO is 8 hours. By what time must service be restored?",
-   "choices": [
-    "13:00",
-    "22:00",
-    "15:00",
-    "14:00"
-   ],
-   "answer": 3,
-   "explanation": "RTO is the maximum acceptable downtime: 6:00 + 8 hours = 14:00.",
    "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d3"
@@ -2618,51 +2498,6 @@
    "dom": "d3"
   },
   {
-   "id": "rm-169",
-   "q": "An outage starts at 15:00 and the RTO is 3 hours. By what time must service be restored?",
-   "choices": [
-    "17:00",
-    "18:00",
-    "21:00",
-    "19:00"
-   ],
-   "answer": 1,
-   "explanation": "RTO is the maximum acceptable downtime: 15:00 + 3 hours = 18:00.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "rm-170",
-   "q": "Backups run every 4 hours. In the worst case, how many hours of data can be lost?",
-   "choices": [
-    "8 hours",
-    "5 hours",
-    "4 hours",
-    "2 hours"
-   ],
-   "answer": 2,
-   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 4 hours.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "rm-171",
-   "q": "Backups run every 12 hours. In the worst case, how many hours of data can be lost?",
-   "choices": [
-    "6 hours",
-    "13 hours",
-    "24 hours",
-    "12 hours"
-   ],
-   "answer": 3,
-   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 12 hours.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
    "id": "rm-172",
    "q": "Backups run every 2 hours. In the worst case, how many hours of data can be lost?",
    "choices": [
@@ -2673,21 +2508,6 @@
    ],
    "answer": 0,
    "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 2 hours.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "rm-173",
-   "q": "Backups run every 6 hours. In the worst case, how many hours of data can be lost?",
-   "choices": [
-    "3 hours",
-    "6 hours",
-    "7 hours",
-    "12 hours"
-   ],
-   "answer": 1,
-   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 6 hours.",
    "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d3"
@@ -4928,21 +4748,6 @@
    "dom": "d3"
   },
   {
-   "id": "d3q-0149",
-   "q": "Which RAID level uses striping with single parity and survives one disk failure?",
-   "choices": [
-    "RAID 0",
-    "RAID 1",
-    "RAID 10 with no mirrors",
-    "RAID 5"
-   ],
-   "answer": 3,
-   "explanation": "RAID 5 spreads data and parity across at least three drives, and one drive can fail without loss, with a rebuild afterward.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery)",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
    "id": "d3q-0150",
    "q": "Which site type is fully equipped with current data and ready to take over almost immediately?",
    "choices": [
@@ -4968,21 +4773,6 @@
    ],
    "answer": 1,
    "explanation": "A cold site provides a facility only, so hardware and data must be moved in, which is cheap but slow.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery)",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "d3q-0152",
-   "q": "Which backup type copies only data changed since the last backup of any kind?",
-   "choices": [
-    "Differential backup",
-    "Snapshot copy only",
-    "Incremental backup",
-    "Full backup"
-   ],
-   "answer": 2,
-   "explanation": "Incrementals are small and fast, but a restore needs the last full plus every incremental in sequence.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
