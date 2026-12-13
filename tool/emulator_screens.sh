@@ -212,5 +212,23 @@ shot 15_paywall_ar
 launch_with ar light /paywall
 shot 16_paywall_ar_light
 
+# ---- The content language notice ------------------------------------------
+# Two frames per language: the welcome screen, which is the first screen a new
+# user sees and only appears when onboarding is not complete, and a question
+# with the notice above it. pm clear wipes the seeded progress so the welcome
+# really is the first screen, not a re-render.
+for loc in ar es; do
+  adb shell pm clear "$PKG" >/dev/null 2>&1 || true
+  launch_with "$loc" dark
+  shot "26_welcome_${loc}"
+done
+
+# Spanish has never been walked before: home, then a question with the notice.
+seed_progress es
+launch_with es dark
+shot 27_home_es
+if tap_text "Practicar este dominio"; then sleep 3; shot 28_quiz_es; fi
+
+
 echo "--- screens ---"
 ls -l "$OUT"

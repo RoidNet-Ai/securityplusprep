@@ -7330,6 +7330,114 @@
    "explanation": "Each fix removes the mechanism rather than the symptom: parameterised queries separate code from data, encoding keeps script from running, tokens prove intent, and canonicalisation keeps the request inside the document root.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "dom": "d2"
+  },
+  {
+   "id": "sq-109",
+   "type": "sequence",
+   "q": "Put the steps of a SQL injection attack in order.",
+   "choices": [
+    "Find an input that reaches the query",
+    "Confirm injection with a quote that breaks the query",
+    "Enumerate the schema",
+    "Extract or change data"
+   ],
+   "explanation": "A quote that turns the query into an error is the classic confirmation. Only then does the attacker enumerate structure and pull data, which is why input handling and least-privilege database accounts matter.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-110",
+   "type": "sequence",
+   "q": "Put the stages of a phishing-delivered trojan in order.",
+   "choices": [
+    "The email arrives with an attachment",
+    "The user opens it",
+    "The payload drops on the host",
+    "Persistence is installed",
+    "Command and control is established",
+    "Data is exfiltrated"
+   ],
+   "explanation": "Each stage gives the defender a chance to break the chain: mail filtering, user reporting, endpoint detection, persistence monitoring, egress control and data loss prevention.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-110",
+   "type": "match",
+   "q": "Match each threat actor to its usual motivation.",
+   "pairs": [
+    [
+     "Hacktivist",
+     "Ideology and publicity for a cause"
+    ],
+    [
+     "Nation state",
+     "Espionage or strategic advantage"
+    ],
+    [
+     "Malicious insider",
+     "Revenge or financial gain from access already held"
+    ],
+    [
+     "Unskilled attacker",
+     "Notoriety, using tools written by others"
+    ]
+   ],
+   "explanation": "Motivation shapes what an actor does and how quiet they are: a nation state avoids publicity, a hacktivist seeks it, and an insider needs no intrusion at all.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-111",
+   "type": "match",
+   "q": "Match each attack to the indicator that would show it.",
+   "pairs": [
+    [
+     "Port scan",
+     "Many denied connections from one source"
+    ],
+    [
+     "Credential stuffing",
+     "High login success across many accounts with few tries each"
+    ],
+    [
+     "Beaconing",
+     "Regular interval callbacks to one destination"
+    ],
+    [
+     "DNS tunneling",
+     "Unusually long or frequent queries to one domain"
+    ]
+   ],
+   "explanation": "The indicator follows the mechanism: a scan is volume of failures, stuffing is success spread thin, beaconing is rhythm, and tunneling is payload hidden in queries.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-112",
+   "type": "match",
+   "q": "Match each social engineering technique to what it exploits.",
+   "pairs": [
+    [
+     "Phishing",
+     "Urgency and a sender that looks right"
+    ],
+    [
+     "Pretexting",
+     "A fabricated scenario the target accepts"
+    ],
+    [
+     "Tailgating",
+     "Politeness at a controlled door"
+    ],
+    [
+     "Shoulder surfing",
+     "An unshielded screen in a public place"
+    ]
+   ],
+   "explanation": "All four attack the person rather than the system, which is why the controls are verification habits: check the sender through another channel, question the scenario, challenge the door, and shield the screen.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
   }
  ]
 }

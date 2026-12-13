@@ -6501,6 +6501,136 @@
    "source": "SY0-801 objective 3.3 (data protection)",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "sq-111",
+   "type": "sequence",
+   "q": "Put the steps of a TLS 1.2 handshake in order.",
+   "choices": [
+    "Client hello",
+    "Server hello with its certificate",
+    "Client verifies the certificate and sends key material",
+    "Both sides derive the session keys",
+    "Encrypted application data flows"
+   ],
+   "explanation": "The certificate is what lets the client know it is talking to the right server, and everything after that point is protected by keys both sides derived separately.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "sq-112",
+   "type": "sequence",
+   "q": "Put these in the order a request passes through a segmented web design.",
+   "choices": [
+    "Perimeter firewall",
+    "Web application firewall",
+    "Load balancer",
+    "Application server",
+    "Database"
+   ],
+   "explanation": "Each layer only accepts traffic from the one in front of it, so a compromise of the application tier does not by itself open the database.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-113",
+   "type": "match",
+   "q": "Match each cloud service model to what the customer still manages.",
+   "pairs": [
+    [
+     "IaaS",
+     "The operating system, runtime, applications and data"
+    ],
+    [
+     "PaaS",
+     "The applications and data"
+    ],
+    [
+     "SaaS",
+     "The data and who may reach it"
+    ]
+   ],
+   "explanation": "The shared responsibility line moves with the model, but the customer never stops being accountable for the data and the access to it.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-114",
+   "type": "match",
+   "q": "Match each RAID level to how many disk failures it survives.",
+   "pairs": [
+    [
+     "RAID 0",
+     "None, any single failure loses the array"
+    ],
+    [
+     "RAID 1",
+     "One disk"
+    ],
+    [
+     "RAID 5",
+     "One disk"
+    ],
+    [
+     "RAID 6",
+     "Two disks"
+    ],
+    [
+     "RAID 10",
+     "One disk per mirror pair"
+    ]
+   ],
+   "explanation": "RAID is availability, not backup: it survives a disk failing, not a deletion, a ransomware encryption or a lost site.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-115",
+   "type": "match",
+   "q": "Match each recovery site type to its state.",
+   "pairs": [
+    [
+     "Hot site",
+     "A live replica, fastest and most expensive"
+    ],
+    [
+     "Warm site",
+     "Hardware in place, data still to be restored"
+    ],
+    [
+     "Cold site",
+     "A facility only"
+    ]
+   ],
+   "explanation": "The cost of a site tracks how much work is left at failover, which is why the RTO decides the choice rather than the budget alone.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
+  },
+  {
+   "id": "mq-116",
+   "type": "match",
+   "q": "Match each segmentation idea to what it achieves.",
+   "pairs": [
+    [
+     "VLAN",
+     "Isolation at layer 2 on shared switches"
+    ],
+    [
+     "Microsegmentation",
+     "Policy per workload, east-west included"
+    ],
+    [
+     "DMZ",
+     "A buffer zone for public facing services"
+    ],
+    [
+     "Air gap",
+     "No network path at all"
+    ]
+   ],
+   "explanation": "Every one of these exists to limit how far an intruder can move after the first host falls, and the last is the only one that does not depend on a rule being correct.",
+   "source": "SY0-801 domain 3 (Security Architecture)",
+   "dom": "d3"
   }
  ]
 }

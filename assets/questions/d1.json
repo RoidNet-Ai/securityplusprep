@@ -6179,6 +6179,117 @@
    "explanation": "The type is decided by what the control does: it stops, notices, repairs, discourages, or stands in for a control that cannot be used. A badge reader is preventive even though it also logs, because its purpose is to stop entry.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "dom": "d1"
+  },
+  {
+   "id": "sq-107",
+   "type": "sequence",
+   "q": "Put these documents in order of authority, strongest first.",
+   "choices": [
+    "Policy",
+    "Standard",
+    "Procedure",
+    "Guideline"
+   ],
+   "explanation": "A policy states management's intent and is mandatory. A standard turns it into required settings, a procedure gives the ordered steps, and a guideline is advice that leaves room for judgement.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "sq-108",
+   "type": "sequence",
+   "q": "Put the certificate lifecycle steps in order.",
+   "choices": [
+    "Generate the key pair and CSR",
+    "The CA validates the request",
+    "The CA issues the certificate",
+    "Deploy the certificate",
+    "Renew or revoke it"
+   ],
+   "explanation": "The subject generates the key pair and proves possession of the private key in the CSR, the CA validates the identity and issues, the certificate is deployed, and it ends by renewal or revocation.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-107",
+   "type": "match",
+   "q": "Match each authentication factor category to an example.",
+   "pairs": [
+    [
+     "Knowledge",
+     "A password or PIN"
+    ],
+    [
+     "Possession",
+     "A hardware token or phone"
+    ],
+    [
+     "Inherence",
+     "A fingerprint"
+    ],
+    [
+     "Location",
+     "An IP range the user normally signs in from"
+    ],
+    [
+     "Behaviour",
+     "A typing rhythm"
+    ]
+   ],
+   "explanation": "Two factors must come from different categories. A password and a PIN are both knowledge, which is why they are one factor however different they look.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-108",
+   "type": "match",
+   "q": "Match each hashing property to what it means.",
+   "pairs": [
+    [
+     "Preimage resistance",
+     "You cannot find an input that produces a given digest"
+    ],
+    [
+     "Collision resistance",
+     "You cannot find two inputs with the same digest"
+    ],
+    [
+     "Salting",
+     "A unique value is added before hashing"
+    ],
+    [
+     "Key stretching",
+     "Each guess is made deliberately expensive"
+    ]
+   ],
+   "explanation": "Preimage and collision resistance are properties of the function; salting and stretching are things you do around it to make offline cracking expensive.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
+  },
+  {
+   "id": "mq-109",
+   "type": "match",
+   "q": "Match each control category to an example.",
+   "pairs": [
+    [
+     "Managerial",
+     "A written risk assessment process"
+    ],
+    [
+     "Technical",
+     "A firewall rule"
+    ],
+    [
+     "Operational",
+     "A backup job a person runs each night"
+    ],
+    [
+     "Physical",
+     "A locked door"
+    ]
+   ],
+   "explanation": "Managerial controls are the decisions and processes, technical ones are enforced by a system, operational ones are performed by people, and physical ones act on the space.",
+   "source": "SY0-801 domain 1 (General Security Concepts)",
+   "dom": "d1"
   }
  ]
 }

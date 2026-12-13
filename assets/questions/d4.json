@@ -7721,6 +7721,106 @@
    "explanation": "These are the pairings a candidate is expected to know cold: 22 SSH, 53 DNS, 443 HTTPS, 445 SMB and 3389 RDP. Each is also a common target, which is why the port and the hardening advice travel together.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "dom": "d4"
+  },
+  {
+   "id": "sq-113",
+   "type": "sequence",
+   "q": "Put the containment steps for a ransomware host in order.",
+   "choices": [
+    "Isolate the host from the network",
+    "Preserve memory and logs",
+    "Establish the scope",
+    "Eradicate and rebuild",
+    "Restore from a clean backup"
+   ],
+   "explanation": "Isolation first stops the spread, evidence preservation keeps the investigation possible, and restoration waits until the scope is known and the cause removed.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "sq-114",
+   "type": "sequence",
+   "q": "Put these log review steps in the order an analyst works them.",
+   "choices": [
+    "Fix the time window",
+    "Pull authentication logs",
+    "Pull network flow records",
+    "Correlate with endpoint telemetry",
+    "Document the findings"
+   ],
+   "explanation": "The window bounds the work, authentication shows who got in, flow shows where they went, endpoint telemetry shows what ran, and documentation is what makes the conclusion defensible.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "sq-115",
+   "type": "sequence",
+   "q": "Put the patch deployment path in order.",
+   "choices": [
+    "Test in a staging ring",
+    "Deploy to a pilot group",
+    "Roll out broadly",
+    "Verify with a scan"
+   ],
+   "explanation": "Each ring catches a different class of failure before the next audience meets it, and the closing scan is what proves the patch actually landed.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-117",
+   "type": "match",
+   "q": "Match each log source to the question it answers.",
+   "pairs": [
+    [
+     "Authentication log",
+     "Who signed in, and who failed"
+    ],
+    [
+     "Firewall log",
+     "What was allowed or denied"
+    ],
+    [
+     "DNS log",
+     "What names were looked up"
+    ],
+    [
+     "EDR telemetry",
+     "What process ran on the host"
+    ]
+   ],
+   "explanation": "An investigation is these four stitched into one timeline, which is why accurate time and central storage matter more than any single source.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
+  },
+  {
+   "id": "mq-118",
+   "type": "match",
+   "q": "Match each evidence handling step to its purpose.",
+   "pairs": [
+    [
+     "Identify",
+     "Record what the evidence is and where it was"
+    ],
+    [
+     "Collect",
+     "Acquire it without altering it"
+    ],
+    [
+     "Preserve",
+     "Keep the chain of custody intact"
+    ],
+    [
+     "Transport",
+     "Move and store it securely"
+    ],
+    [
+     "Present",
+     "Report it so its integrity can be shown"
+    ]
+   ],
+   "explanation": "A gap at any of these steps is what opposing counsel attacks, however good the analysis was.",
+   "source": "SY0-801 domain 4 (Security Operations)",
+   "dom": "d4"
   }
  ]
 }

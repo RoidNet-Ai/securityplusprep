@@ -4912,6 +4912,76 @@
    "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
+  },
+  {
+   "id": "sq-116",
+   "type": "sequence",
+   "q": "Put the risk management steps in order.",
+   "choices": [
+    "Identify assets and threats",
+    "Assess likelihood and impact",
+    "Choose a treatment",
+    "Monitor and review"
+   ],
+   "explanation": "Treatment follows assessment, and the last step is what keeps the register honest: a risk treated once and never reviewed drifts back to where it started.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-119",
+   "type": "match",
+   "q": "Match each agreement to what it does.",
+   "pairs": [
+    [
+     "SLA",
+     "Measurable service levels with remedies if missed"
+    ],
+    [
+     "MOU",
+     "A statement of shared intent, usually less binding"
+    ],
+    [
+     "MSA",
+     "Standing terms for an ongoing relationship"
+    ],
+    [
+     "SOW",
+     "The scope of one engagement"
+    ],
+    [
+     "NDA",
+     "A duty not to disclose specified information"
+    ]
+   ],
+   "explanation": "The MSA holds the terms, the SOW holds the work, the SLA holds the numbers, and the NDA protects what is shared while the others are negotiated.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-120",
+   "type": "match",
+   "q": "Match each continuity term to its meaning.",
+   "pairs": [
+    [
+     "RTO",
+     "How long recovery may take"
+    ],
+    [
+     "RPO",
+     "How much data loss is acceptable"
+    ],
+    [
+     "MTD",
+     "The longest outage the business can survive"
+    ],
+    [
+     "MTBF",
+     "The expected time between failures"
+    ]
+   ],
+   "explanation": "RTO is planned inside MTD, and RPO drives how often data is copied. MTBF describes the equipment, the other three describe what the business needs.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
   }
  ]
 }
