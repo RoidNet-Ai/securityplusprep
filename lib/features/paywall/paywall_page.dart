@@ -252,7 +252,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                           }
                         },
                   child: Text(
-                    _kind(sel) == BillingConfig.yearly &&
+                    sel != null &&
+                            _kind(sel) == BillingConfig.yearly &&
                             sel.storeProduct.introductoryPrice != null
                         ? context.tr('ctaTrial')
                         : context.tr('ctaContinue'),
