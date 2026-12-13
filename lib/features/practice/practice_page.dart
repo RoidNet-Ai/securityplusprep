@@ -205,7 +205,7 @@ class _SmartModes extends ConsumerWidget {
         final rb = (progress.correct[b.id] ?? 0) / progress.attempts[b.id]!;
         return ra.compareTo(rb);
       });
-      return scored.take(20).toList()..shuffle();
+      return scored.take(AppConfig.hardestCount).toList()..shuffle();
     }
 
     // Challenge: 20 timed questions from the user's weak spots (missed or
@@ -219,13 +219,13 @@ class _SmartModes extends ConsumerWidget {
                       0.7))
             q,
       ]..shuffle();
-      final out = weak.take(20).toList();
-      if (out.length < 20) {
+      final out = weak.take(AppConfig.challengeCount).toList();
+      if (out.length < AppConfig.challengeCount) {
         final unseen = [
           for (final q in all)
             if ((progress.attempts[q.id] ?? 0) == 0) q,
         ]..shuffle();
-        out.addAll(unseen.take(20 - out.length));
+        out.addAll(unseen.take(AppConfig.challengeCount - out.length));
       }
       return out..shuffle();
     }
@@ -265,7 +265,8 @@ class _SmartModes extends ConsumerWidget {
           Icons.shuffle,
           context.tr('smartRandom'),
           context.tr('smartRandomSub'),
-          () => _go(context, context.tr('smartRandom'), _take(all, 20)),
+          () => _go(context, context.tr('smartRandom'),
+              _take(all, AppConfig.randomMixCount)),
         ),
         const SizedBox(height: 8),
         tile(
@@ -287,7 +288,7 @@ class _SmartModes extends ConsumerWidget {
                 for (final q in all)
                   if (q.type == 'sequence' || q.type == 'match') q
               ],
-              10,
+              AppConfig.pbqDrillCount,
             ),
           ),
         ),
@@ -314,7 +315,8 @@ class _SmartModes extends ConsumerWidget {
             challenge(),
             mode: QuizMode.exam,
             categoryId: 'challenge',
-            timeLimitSec: 20 * AppConfig.examTimePerQuestionSec,
+            timeLimitSec:
+                AppConfig.challengeCount * AppConfig.examTimePerQuestionSec,
           ),
         ),
         const SizedBox(height: 8),
@@ -325,9 +327,10 @@ class _SmartModes extends ConsumerWidget {
           () => _go(
             context,
             context.tr('smartDiagnostic'),
-            _take(all, 30),
+            _take(all, AppConfig.diagnosticCount),
             mode: QuizMode.exam,
-            timeLimitSec: 30 * AppConfig.examTimePerQuestionSec,
+            timeLimitSec:
+                AppConfig.diagnosticCount * AppConfig.examTimePerQuestionSec,
           ),
         ),
         const SizedBox(height: 16),
