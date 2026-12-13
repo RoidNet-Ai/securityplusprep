@@ -41,15 +41,14 @@ List<String> unnamedControls(WidgetTester tester) {
   final controls = tester.allElements.where(_isControl).toList();
   for (final e in controls) {
     // A control inside another control is part of that control's target.
-    var parent = e.parent;
     var nested = false;
-    while (parent != null) {
-      if (_isControl(parent)) {
+    e.visitAncestorElements((ancestor) {
+      if (_isControl(ancestor)) {
         nested = true;
-        break;
+        return false;
       }
-      parent = parent.parent;
-    }
+      return true;
+    });
     if (nested) {
       continue;
     }
