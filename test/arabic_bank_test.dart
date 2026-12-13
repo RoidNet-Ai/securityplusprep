@@ -29,6 +29,7 @@ void main() {
   final endsSentence = RegExp(r'[.!?\u061F]$');
 
   test('every Arabic explanation is Arabic, not a placeholder', () {
+    expect(bank, isNotEmpty, reason: 'the Arabic bank is the subject of this test; without it the loop below examines nothing');
     final bad = <String>[];
     for (final e in bank.entries) {
       final t = (e.value as String).trim();
@@ -39,6 +40,7 @@ void main() {
   });
 
   test('no untranslated English left in the Arabic bank', () {
+    expect(bank, isNotEmpty, reason: 'the Arabic bank is the subject of this test; without it the loop below examines nothing');
     final bad = <String>[];
     for (final e in bank.entries) {
       for (final m in latinWord.allMatches(e.value as String)) {
@@ -53,6 +55,7 @@ void main() {
   });
 
   test('every explanation ends like a sentence', () {
+    expect(bank, isNotEmpty, reason: 'the Arabic bank is the subject of this test; without it the loop below examines nothing');
     final bad = <String>[];
     for (final e in bank.entries) {
       if (!endsSentence.hasMatch((e.value as String).trim())) {
@@ -63,6 +66,7 @@ void main() {
   });
 
   test('no doubled spaces and no word repeated across a clause seam', () {
+    expect(bank, isNotEmpty, reason: 'the Arabic bank is the subject of this test; without it the loop below examines nothing');
     final bad = <String>[];
     for (final e in bank.entries) {
       final t = e.value as String;

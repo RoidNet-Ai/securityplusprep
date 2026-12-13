@@ -17,6 +17,8 @@ void main() {
   });
 
   test('the decimal separator only sits between digits', () {
+    expect(src, isNotEmpty,
+        reason: 'the strings source is the subject of this test; an empty read would pass it');
     final bad = <String>[];
     for (var i = 0; i < src.length; i++) {
       if (src[i] != '\u066B') continue;

@@ -18,8 +18,11 @@ void main() {
   final entries = (glossary['entries'] as List<dynamic>).cast<Map<String, dynamic>>();
 
   test('every strict term uses its one agreed rendering', () {
+    final strict = entries.where((e) => e['strict'] == true);
+    expect(strict, isNotEmpty,
+        reason: 'the glossary is the subject of this test; no strict term would pass it');
     final offenders = <String>[];
-    for (final e in entries.where((e) => e['strict'] == true)) {
+    for (final e in strict) {
       for (final variant in (e['variants'] as List<dynamic>).cast<String>()) {
         for (final item in bank.entries) {
           if ((item.value as String).contains(variant)) {

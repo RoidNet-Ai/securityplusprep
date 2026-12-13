@@ -34,6 +34,7 @@ void main() {
   // stripped before the check; digits and punctuation are fine.
   test('Arabic strings carry no Latin letters', () {
     final ar = Strings.debugTable['ar']!;
+    expect(ar, isNotEmpty, reason: 'the Arabic table is the subject of this test');
     final latin = RegExp(r'[A-Za-z]');
     final bad = <String>[];
     for (final e in ar.entries) {
@@ -47,6 +48,8 @@ void main() {
   // the set of wrong spellings found in this app; a bare alif here is a
   // spelling error, not a style choice.
   test('Arabic strings use hamza where the word needs it', () {
+    expect(Strings.debugTable['ar']!.entries, isNotEmpty,
+        reason: 'the Arabic table is the subject of this test; no entries would pass it');
     const bad = [
       'الامنية', 'الامان', 'الامنة', 'ادارة', 'الادارة', 'اداري', 'ادلة',
       'الادلة', 'اسئلة', 'الاسئلة', 'اساس', 'الاساس', 'اكبر', 'الاكبر',
@@ -88,6 +91,7 @@ final latinDigit = RegExp(r'[0-9]');
 
   test('Arabic strings carry no Latin digits', () {
     final ar = Strings.debugTable['ar']!;
+    expect(ar, isNotEmpty, reason: 'the Arabic table is the subject of this test');
     final bad = <String>[];
     for (final e in ar.entries) {
       final rendered = localizeDigits(e.value, 'ar');
@@ -130,6 +134,7 @@ final latinDigit = RegExp(r'[0-9]');
   // bank and the glossary follow the same rule, so the screens must too.
   test('Arabic strings use standard tanween and the Arabic comma', () {
     final ar = Strings.debugTable['ar']!;
+    expect(ar, isNotEmpty, reason: 'the Arabic table is the subject of this test');
     final bad = <String>[];
     for (final e in ar.entries) {
       final v = e.value;
@@ -145,6 +150,7 @@ final latinDigit = RegExp(r'[0-9]');
   // the Latin %. A Latin one next to Arabic-Indic digits reads as a typo.
   test('Arabic strings carry no Latin percent sign', () {
     final ar = Strings.debugTable['ar']!;
+    expect(ar, isNotEmpty, reason: 'the Arabic table is the subject of this test');
     final bad = [
       for (final e in ar.entries)
         if (e.value.contains('%')) e.key

@@ -14,6 +14,8 @@ void main() {
         .listSync(recursive: true)
         .whereType<File>()
         .where((f) => f.path.endsWith('.dart'));
+    expect(files, isNotEmpty,
+        reason: 'lib/ is the subject of this test; an empty listing would pass every check below');
 
     for (final f in files) {
       final lines = f.readAsStringSync().split('\n');
