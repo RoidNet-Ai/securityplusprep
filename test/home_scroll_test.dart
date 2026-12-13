@@ -16,6 +16,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:securityplusprep/app.dart';
+import 'package:securityplusprep/core/l10n/strings.dart';
 import 'package:securityplusprep/core/state/app_state.dart';
 
 void main() {
@@ -38,8 +39,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    const lastDomain = 'Security Program Management and Oversight';
-    final lastCard = find.text(lastDomain);
+    // The label comes from the string table, not the manifest title, so ask the
+    // table rather than hard-coding a title that can drift from it.
+    final lastCard = find.text(Strings('en').t('cat_d5'));
     expect(lastCard, findsNothing,
         reason: 'the last domain card is expected below the fold on the '
             'default surface; if it is already built, this test is no longer '

@@ -21,6 +21,8 @@ void main() {
     expect(pluralCategory(11, 'ar'), 'many');
     expect(pluralCategory(99, 'ar'), 'many');
     expect(pluralCategory(100, 'ar'), 'other');
+    expect(pluralCategory(101, 'ar'), 'other');
+    expect(pluralCategory(102, 'ar'), 'other');
     expect(pluralCategory(103, 'ar'), 'few');
     expect(pluralCategory(111, 'ar'), 'many');
   });
@@ -42,6 +44,11 @@ void main() {
     expect(countPhrase(11, countQuestions, 'ar'), '١١ سؤالًا');
     expect(countPhrase(99, countQuestions, 'ar'), '٩٩ سؤالًا');
     expect(countPhrase(100, countQuestions, 'ar'), '١٠٠ سؤال');
+    // Only the number one is one: a remainder of one inside a hundred is not,
+    // and neither is a remainder of two the dual. 101 is other, 102 is other,
+    // 103 is few.
+    expect(countPhrase(101, countQuestions, 'ar'), '١٠١ سؤال');
+    expect(countPhrase(102, countQuestions, 'ar'), '١٠٢ سؤال');
     expect(countPhrase(103, countQuestions, 'ar'), '١٠٣ أسئلة');
   });
 
