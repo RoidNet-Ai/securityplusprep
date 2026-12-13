@@ -4,9 +4,26 @@ import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1080, 1920
-SH = "/tmp/shots4"
-OUT = "/tmp/store/out"
+# Inputs and outputs live in the repo, so anyone can regenerate the art.
+# Override with SHOTS=<dir> to use a real device capture set instead.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SH = os.environ.get("SHOTS") or os.path.join(ROOT, "test", "screenshots")
+OUT = os.environ.get("OUT") or os.path.join(ROOT, "store", "out")
 os.makedirs(OUT, exist_ok=True)
+
+
+def shot_path(shot, lang):
+    """Per-language screenshots, with a fallback so a missing answered frame
+    does not silently produce art from another language."""
+    for cand in (os.path.join(SH, lang, shot), os.path.join(SH, shot)):
+        if os.path.exists(cand):
+            return cand
+    alt = shot.replace("_answered", "")
+    for cand in (os.path.join(SH, lang, alt), os.path.join(SH, alt)):
+        if os.path.exists(cand):
+            print("WARN: using", cand, "for", shot)
+            return cand
+    raise FileNotFoundError(shot)
 NAVY = (8, 36, 94); BLUE = (21, 101, 192); BRIGHT = (41, 139, 255)
 AMBER = (255, 191, 59); WHITE = (255, 255, 255); INK = (14, 30, 60)
 GREEN = (27, 115, 64)
@@ -14,6 +31,7 @@ GREEN = (27, 115, 64)
 FONTS = {
     "en": ("/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf", "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"),
     "ar": ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+    "es": ("/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf", "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"),
 }
 
 def F(lang, size, heavy=True):
@@ -69,9 +87,9 @@ def shadow_rr(base, box, rad, alpha=120, blur=26, off=(0, 18)):
     ImageDraw.Draw(sh).rounded_rectangle([box[0] + off[0], box[1] + off[1], box[2] + off[0], box[3] + off[1]], rad, fill=(0, 10, 40, alpha))
     base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)))
 
-def phone(base, shot, pw=880, py=470, src_top=0, px=None):
+def phone(base, shot, lang="en", pw=880, py=470, src_top=0, px=None):
     """Screenshot in a dark bezel, cropped by the canvas bottom."""
-    s = Image.open(os.path.join(SH, shot)).convert("RGB")
+    s = Image.open(shot_path(shot, lang)).convert("RGB")
     s = s.crop((0, src_top, s.width, s.height))
     r = pw / s.width
     s = s.resize((pw, int(s.height * r)), Image.LANCZOS)
@@ -112,48 +130,53 @@ def save(base, name):
     p = os.path.join(OUT, name)
     base.convert("RGB").save(p, "PNG"); print("wrote", p)
 
-T = {
- "en": {
-  "h": [("Pass your", "Security+ exam"), ("Every answer", "explained"), ("Practice like", "exam day"), ("Track your", "readiness"), ("Real sources.", "Real prep.")],
-  "c1": [("2,202", "original questions"), ("Five domains", "all covered")],
-  "c2": [("SY0-801 V8", "objectives cited")],
-  "c3": [("750/900", "the real pass mark")],
-  "c4": [("74%", "accuracy"), ("75/90", "full mock passed")],
-  "t5": [("2,202", "original practice questions"), ("SY0-801", "a source for every answer"), ("Works offline", "no account needed"), ("Arabic and Spanish", "interface languages")],
-  "note": "Original practice questions. Not official exam questions. Questions are in English.",
-  "fg1": "Pass your Security+ exam", "fg2": "2,202 original questions",
- },
- "ar": {
-  "h": [("اجتز اختبار", "Security+ بثقة"), ("كل إجابة", "مع شرحها"), ("تدرّب كأنه", "يوم الامتحان"), ("تابع", "جاهزيتك"), ("مصادر حقيقية.", "تحضير حقيقي.")],
-  "c1": [("2,202", "سؤال تدريب أصلي"), ("المجالات الخمسة", "كلها مغطاة")],
-  "c2": [("SY0-801 V8", "أهداف الاختبار مذكورة")],
-  "c3": [("750/900", "درجة النجاح الحقيقية")],
-  "c4": [("74%", "نسبة الدقة"), ("75/90", "محاكاة كاملة ناجحة")],
-  "t5": [("2,202", "سؤال تدريب أصلي"), ("SY0-801", "مصدر لكل إجابة"), ("بدون إنترنت", "ولا حاجة لحساب"), ("العربية والإسبانية", "لغتا الواجهة")],
-  "note": "أسئلة تدريب أصلية وليست أسئلة الامتحان الرسمية. والأسئلة بالإنجليزية.",
-  "fg1": "اجتز اختبار Security+", "fg2": "2,202 سؤال تدريب أصلي",
- },
-}
+T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained'), ('Practice like', 'exam day'), ('Track your', 'readiness'), ('Real sources.', 'Real prep.')],
+        'c1': [('2,202', 'original questions'), ('Five domains', 'all covered')],
+        'c2': [('SY0-801 V8', 'objectives cited')],
+        'c3': [('750/900', 'the real pass mark')],
+        'c4': [('74%', 'accuracy'), ('75/90', 'full mock passed')],
+        't5': [('2,202', 'original practice questions'), ('SY0-801', 'a source for every answer'), ('Works offline', 'no account needed'), ('Arabic and Spanish', 'interface languages')],
+        'note': 'Original practice questions. Not official exam questions. Questions are in English.',
+        'fg1': 'Pass your Security+ exam',
+        'fg2': '2,202 original questions'},
+ 'ar': {'h': [('اجتز اختبار', 'Security+ بثقة'), ('كل إجابة', 'مع شرحها'), ('تدرّب كأنه', 'يوم الامتحان'), ('تابع', 'جاهزيتك'), ('مصادر حقيقية.', 'تحضير حقيقي.')],
+        'c1': [('2,202', 'سؤال تدريب أصلي'), ('المجالات الخمسة', 'كلها مغطاة')],
+        'c2': [('SY0-801 V8', 'أهداف الاختبار مذكورة')],
+        'c3': [('750/900', 'درجة النجاح الحقيقية')],
+        'c4': [('74%', 'نسبة الدقة'), ('75/90', 'محاكاة كاملة ناجحة')],
+        't5': [('2,202', 'سؤال تدريب أصلي'), ('SY0-801', 'مصدر لكل إجابة'), ('بدون إنترنت', 'ولا حاجة لحساب'), ('العربية والإسبانية', 'لغتا الواجهة')],
+        'note': 'أسئلة تدريب أصلية وليست أسئلة الامتحان الرسمية. والأسئلة بالإنجليزية.',
+        'fg1': 'اجتز اختبار Security+',
+        'fg2': '2,202 سؤال تدريب أصلي'},
+ 'es': {'h': [('Pasa tu', 'examen Security+'), ('Cada respuesta', 'explicada'), ('Practica como', 'el día del examen'), ('Sigue tu', 'preparación'), ('Fuentes reales.', 'Preparación real.')],
+        'c1': [('2,202', 'preguntas originales'), ('Cinco dominios', 'todos cubiertos')],
+        'c2': [('SY0-801 V8', 'objetivos citados')],
+        'c3': [('750/900', 'la nota real de aprobado')],
+        'c4': [('74%', 'de acierto'), ('75/90', 'simulacro aprobado')],
+        't5': [('2,202', 'preguntas originales'), ('SY0-801', 'una fuente por respuesta'), ('Sin conexión', 'sin cuenta')],
+        'note': 'Preguntas originales. No son preguntas oficiales. Las preguntas están en inglés.',
+        'fg1': 'Pasa tu examen Security+',
+        'fg2': '2,202 preguntas originales'}}
 
 def frames(lang):
     t = T[lang]; sfx = lang
     # 1 hook: home
     b = bg(); headline(b, t["h"][0], lang)
-    phone(b, "01_home.png", py=470)
+    phone(b, "01_home.png", lang, py=470)
     card(b, 0, 1250, *t["c1"][0], lang, accent=BLUE, bigsize=78)
     save(b, f"{sfx}_1_hook.png")
     # 2 explanation
     b = bg(); headline(b, t["h"][1], lang)
-    phone(b, "02_quiz_answered.png", py=450, src_top=285)
+    phone(b, "02_quiz_answered.png", lang, py=450, src_top=285)
     save(b, f"{sfx}_2_explained.png")
     # 3 exam
     b = bg(); headline(b, t["h"][2], lang)
-    phone(b, "04_exam.png", py=470, src_top=0)
+    phone(b, "04_exam.png", lang, py=470, src_top=0)
     card(b, 0, 1330, *t["c3"][0], lang, accent=BLUE, bigsize=70)
     save(b, f"{sfx}_3_exam.png")
     # 4 progress
     b = bg(); headline(b, t["h"][3], lang)
-    phone(b, "05_stats.png", py=470, src_top=0)
+    phone(b, "05_stats.png", lang, py=470, src_top=0)
     card(b, 0, 1180, *t["c4"][0], lang, accent=BLUE, bigsize=78)
     card(b, 0, 1580, *t["c4"][1], lang, accent=GREEN, bigsize=70)
     save(b, f"{sfx}_4_progress.png")
@@ -178,7 +201,7 @@ def feature(lang):
         d.line([(x, 0), (x, FH)], fill=tuple(int(NAVY[i] + (BRIGHT[i] - NAVY[i]) * u) for i in range(3)))
     img = img.convert("RGBA")
     # phone on the right (LTR) or left (AR)
-    s = Image.open(os.path.join(SH, "02_quiz_answered.png")).convert("RGB").crop((0, 285, 1170, 2532))
+    s = Image.open(shot_path("02_quiz_answered.png", lang)).convert("RGB").crop((0, 285, 1170, 2532))
     pw = 330; r = pw / s.width; s = s.resize((pw, int(s.height * r)), Image.LANCZOS)
     px = FW - 70 - pw - 14 if lang == "en" else 70 + 14
     py = 60
@@ -201,5 +224,5 @@ def feature(lang):
     save(img, f"{lang}_feature_graphic.png")
 
 if __name__ == "__main__":
-    for l in ("en", "ar"):
+    for l in ("en", "ar", "es"):
         frames(l); feature(l)

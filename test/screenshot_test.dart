@@ -108,12 +108,12 @@ void main() {
         ? all.where((q) => q.categoryId == catIds[1]).toList()
         : <Question>[];
     final demoAttempts = <String, int>{
-      for (final q in catA.take(14)) q.id: 1,
+      for (final q in catA.take(15)) q.id: 1,
       for (final q in catB.take(12)) q.id: 1,
     };
     final demoCorrect = <String, int>{
-      for (final q in catA.take(11)) q.id: 1,
-      for (final q in catB.take(4)) q.id: 1,
+      for (final q in catA.take(12)) q.id: 1,
+      for (final q in catB.take(8)) q.id: 1,
     };
     final demoMissed = {for (final q in catB.skip(4).take(2)) q.id: 0};
     SharedPreferences.setMockInitialValues({
@@ -125,10 +125,10 @@ void main() {
         'exams': <dynamic>[
           {
             'categoryId': 'mixed',
-            'correct': 42,
-            'total': 50,
+            'correct': 75,
+            'total': 90,
             'passed': true,
-            'secondsUsed': 1500,
+            'secondsUsed': 4200,
             'dateIso': today,
           },
         ],
