@@ -407,8 +407,29 @@ sp-015
 sp-027
 sp-045
 sp-125
-
-total distinct items read: 382
-bank size: 2172
 coverage: 17.6%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[network-1] 18
+d1q-0008
+d1q-0191
+d2q-0019
+d2q-0028
+d2q-0037
+d2q-0126
+d2q-0165
+d2q-0227
+d2q-0229
+d2q-0277
+d2q-0285
+d2q-0293
+d3q-0001
+d3q-0013
+d3q-0049
+d3q-0115
+d3q-0117
+d3q-0126
+
+total distinct items read: 401
+bank size: 2172
+coverage: 18.5%
 # clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6

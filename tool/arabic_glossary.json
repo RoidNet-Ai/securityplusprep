@@ -83,10 +83,12 @@
    "en": "firewall",
    "canonical": "جدار الحماية",
    "variants": [
-    "الجدار الناري"
+    "الجدار الناري",
+    "جدار النار",
+    "جدار نار"
    ],
    "strict": true,
-   "why": "Decided by the owner: جدار الحماية is the standard Arabic IT rendering."
+   "why": "Canonical جدار الحماية. The first variant list only had الجدار الناري, so seven items that said جدار النار or جدار نار passed the scan for days: a guard only catches the wording you list, so the list now carries every form seen in the bank."
   },
   {
    "en": "phishing",
