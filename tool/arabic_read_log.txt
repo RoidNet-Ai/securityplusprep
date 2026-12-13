@@ -575,8 +575,27 @@ d2q-0115
 d2q-0116
 d2q-0144
 d2q-0215
-
-total distinct items read: 532
-bank size: 2172
 coverage: 24.5%
+# clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
+[malware-2] 16
+d2q-0233
+d2q-0234
+d2q-0236
+d2q-0237
+d2q-0239
+d2q-0279
+d2q-0284
+d2q-0307
+d2q-0311
+d2q-0333
+d2q-0375
+d2q-0387
+d2q-0389
+d2q-0391
+d3q-0032
+d3q-0131
+
+total distinct items read: 549
+bank size: 2172
+coverage: 25.3%
 # clusters read before this log existed, counted but without ids: scanners 10, IaaS/PaaS/SaaS scan 10, CWE/CVE 5, service-model siblings 6
