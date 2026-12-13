@@ -87,8 +87,7 @@ class _PracticeTile extends ConsumerWidget {
       child: ExpansionTile(
         title: Text(context.cat(category.id, category.title)),
         subtitle: Text(
-          context.tr('practiceTileSub', {
-            'n': '${questions.length}',
+          context.tn('practiceTileSub', questions.length, {
             'a': '$answered',
             'm': '${missed.length}',
           }),

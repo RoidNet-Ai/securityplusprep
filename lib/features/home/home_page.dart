@@ -206,7 +206,7 @@ class _WeakDomainCard extends ConsumerWidget {
                     Text(
                       practised
                           ? context.tr('weakestAccuracy', {'pct': '$pct'})
-                          : context.tr('questionsCount', {'n': '${m.total}'}),
+                          : context.tn('questionsCount', m.total),
                       style: theme.textTheme.bodyMedium
                           ?.copyWith(color: scheme.onSurfaceVariant),
                     ),
@@ -309,7 +309,7 @@ class _DomainRow extends ConsumerWidget {
                     Text(
                         empty
                             ? context.tr('comingSoon')
-                            : context.tr('questionsCount', {'n': '${qs.length}'}),
+                            : context.tn('questionsCount', qs.length),
                         style: theme.textTheme.bodySmall
                             ?.copyWith(color: scheme.onSurfaceVariant)),
                   ],

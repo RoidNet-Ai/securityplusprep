@@ -102,9 +102,8 @@ class SettingsPage extends ConsumerWidget {
                   leading: const Icon(Icons.flag_outlined),
                   title: Text(context.tr('settingsDailyGoal')),
                   subtitle: Text(
-                    context.tr('settingsDailyGoalSub', {
-                      'n': '${progress.dailyGoal}',
-                    }),
+                    context.tn(
+                        'settingsDailyGoalSub', progress.dailyGoal),
                   ),
                   trailing: DropdownButton<int>(
                     value: progress.dailyGoal,

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/digits.dart';
+import '../../core/l10n/plural.dart';
 import '../../core/config/app_config.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/strings.dart';
@@ -249,8 +250,17 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              context.tr('goalPlan',
-                  {'n': '$_goal', 'total': '$total', 'days': '$days'}),
+              // Two counts in one sentence: each arrives already inflected,
+              // so the noun matches the number in Arabic.
+              context.tr('goalPlan', {
+                'n': '$_goal',
+                'total': '$total',
+                'days': '$days',
+                'q': countPhrase(
+                    _goal, countQuestions, Localizations.localeOf(context).languageCode),
+                'd': countPhrase(
+                    days, countDays, Localizations.localeOf(context).languageCode),
+              }),
               style: theme.textTheme.titleMedium,
             ),
           ),

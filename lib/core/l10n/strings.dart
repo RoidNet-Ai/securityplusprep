@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'digits.dart';
+import 'plural.dart';
 
 /// String table. All user-facing text goes through here so a locale
 /// (e.g. Spanish) can be added later by adding one more map.
@@ -19,6 +20,22 @@ class Strings {
     args.forEach((k, v) => value = value.replaceAll('{$k}', v));
     // Every numeral a user reads in Arabic is Arabic-Indic (fleet rule).
     return localizeDigits(value, code);
+  }
+
+  /// A string whose noun is governed by a count.
+  ///
+  /// Arabic inflects the noun with the number, so "3 questions" is not one
+  /// template with a number in front: ٣ أسئلة, ١١ سؤالًا, ١٠٠ سؤال, and سؤال
+  /// واحد for one, which drops the numeral because a lone ١ reads as the
+  /// letter alef. Each count-bearing string has a variant per CLDR category,
+  /// and this picks the one the number calls for. A key with no variant for
+  /// its category falls back to the base string, which is how the English and
+  /// Spanish tables work without any variants at all.
+  String tn(String key, int n, [Map<String, String> args = const {}]) {
+    final table = _table[code] ?? _table['en']!;
+    final variant = '$key.${pluralCategory(n, code)}';
+    final chosen = table.containsKey(variant) ? variant : key;
+    return t(chosen, {...args, 'n': '$n'});
   }
 
   static const Map<String, Map<String, String>> _table = {
@@ -597,12 +614,20 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'openFailed': 'تعذر فتح الرابط',
       'homeMore': 'مزيد من التدريب',
       'homeReadiness': 'الجاهزية',
+      // Arabic counts its nouns with the number, so the noun here is chosen
+      // by {total}: أسئلة for 3-10, سؤالًا for 11-99, سؤال for 100 and up.
       'homeOfBank': 'أجبت عن {done} من {total} سؤالًا',
+      'homeOfBank.few': 'أجبت عن {done} من {total} أسئلة',
+      'homeOfBank.other': 'أجبت عن {done} من {total} سؤال',
       'homeContinue': 'متابعة',
       'homeDailyGoal': 'الهدف اليومي',
       'homeDailyProgress': '{done} / {goal} اليوم',
       'homeStreak': 'سلسلة {n} يومًا',
-      'homeStreakOne': 'سلسلة يوم واحد',
+      'homeStreak.zero': 'لا سلسلة بعد',
+      'homeStreak.one': 'سلسلة يوم واحد',
+      'homeStreak.two': 'سلسلة يومين',
+      'homeStreak.few': 'سلسلة {n} أيام',
+      'homeStreak.other': 'سلسلة {n} يوم',
       'homeCategories': 'الدراسة حسب القسم',
       'homeQuickExam': 'محاكي الاختبار',
       'weakestTitle': 'أضعف مجال',
@@ -616,6 +641,11 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'smartChallengeSub': '٢٠ سؤالًا بوقت محدد من نقاط ضعفك',
       'smartChallengeBadge': 'نلت شارة التحدي: ٩٠٪ أو أكثر مرتين',
       'practiceTileSub': '{n} سؤالًا  ·  أُنجز {a}/{n}  ·  {m} خاطئة',
+      'practiceTileSub.zero': 'لا أسئلة  ·  أُنجز {a}/{n}  ·  {m} خاطئة',
+      'practiceTileSub.one': 'سؤال واحد  ·  أُنجز {a}/{n}  ·  {m} خاطئة',
+      'practiceTileSub.two': 'سؤالان  ·  أُنجز {a}/{n}  ·  {m} خاطئة',
+      'practiceTileSub.few': '{n} أسئلة  ·  أُنجز {a}/{n}  ·  {m} خاطئة',
+      'practiceTileSub.other': '{n} سؤال  ·  أُنجز {a}/{n}  ·  {m} خاطئة',
       'doneN': 'أُنجز {n}',
       'reminderSetting': 'تذكير الدراسة اليومي',
       'reminderOff': 'متوقف',
@@ -628,6 +658,11 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'comingSoon': 'قريبًا',
       'sampleTag': 'عيّنة',
       'questionsCount': '{n} سؤالًا',
+      'questionsCount.zero': 'لا أسئلة',
+      'questionsCount.one': 'سؤال واحد',
+      'questionsCount.two': 'سؤالان',
+      'questionsCount.few': '{n} أسئلة',
+      'questionsCount.other': '{n} سؤال',
       'practiceTitle': 'التدريب',
       'smartModes': 'أوضاع سريعة',
       'smartRandom': 'عشوائي ٢٠',
@@ -665,7 +700,16 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'examTitle': 'محاكي الاختبار',
       'examSubtitle': 'بوقت محدد ودون عرض الإجابات حتى النهاية، درجة النجاح: {pct}٪، مثل الاختبار الحقيقي.',
       'examQuestions': '{n} سؤالًا',
+      'examQuestions.zero': 'لا أسئلة',
+      'examQuestions.one': 'سؤال واحد',
+      'examQuestions.two': 'سؤالان',
+      'examQuestions.few': '{n} أسئلة',
+      'examQuestions.other': '{n} سؤال',
       'examMinutes': 'نحو {n} دقيقة',
+      'examMinutes.zero': 'لا دقائق',
+      'examMinutes.one': 'دقيقة واحدة',
+      'examMinutes.two': 'دقيقتان',
+      'examMinutes.few': 'نحو {n} دقائق',
       'examStart': 'ابدأ الاختبار',
       'examAllMixed': 'كل الأقسام مختلطة',
       'resultsPassed': 'لقد نجحت',
@@ -703,6 +747,11 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'themeDark': 'داكن',
       'settingsDailyGoal': 'الهدف اليومي',
       'settingsDailyGoalSub': '{n} سؤالًا يوميًا',
+      'settingsDailyGoalSub.zero': 'لا أسئلة يوميًا',
+      'settingsDailyGoalSub.one': 'سؤال واحد يوميًا',
+      'settingsDailyGoalSub.two': 'سؤالان يوميًا',
+      'settingsDailyGoalSub.few': '{n} أسئلة يوميًا',
+      'settingsDailyGoalSub.other': '{n} سؤال يوميًا',
       'settingsReset': 'مسح كل التقدم',
       'settingsResetConfirm': 'سيحذف هذا كل الإجابات والسلسلة ونتائج الاختبارات، هل أنت متأكد؟',
       'settingsResetYes': 'امسح كل شيء',
@@ -744,7 +793,9 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'date_none': 'لا موعد بعد',
       'goalTitle': 'اختر هدفًا يوميًا',
       'goalSub': 'عادة يومية صغيرة أفضل من مذاكرة اللحظة الأخيرة.',
-      'goalPlan': '{n} سؤالًا يوميًا تغطي كل الأسئلة وعددها {total} في نحو {days} يومًا.',
+      // Two counts in one sentence, so each arrives already inflected: {q} is
+      // "٣ أسئلة" or "سؤال واحد", {d} is "١٤ يومًا" or "يوم واحد".
+      'goalPlan': '{q} يوميًا تغطي كل الأسئلة وعددها {total} في نحو {d}.',
       'paywallTitle': 'افتح كل شيء لاختبارك',
       'paywallLimitTitle': 'استخدمت اختبار اليوم التجريبي المجاني',
       'paywallResultTitle': 'هل أنت جاهز للاختبار التجريبي التالي؟',
@@ -839,4 +890,9 @@ extension Tr on BuildContext {
 
   String tr(String key, [Map<String, String> args = const {}]) =>
       Strings.of(this).t(key, args);
+
+  /// A string whose noun is governed by [n]. Use this instead of tr whenever
+  /// the value contains a count, so the noun matches the number.
+  String tn(String key, int n, [Map<String, String> args = const {}]) =>
+      Strings.of(this).tn(key, n, args);
 }
