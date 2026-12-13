@@ -30,6 +30,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Locale content gate
+        run: python3 tools/l10n_content_gate.py
       - run: flutter analyze
       # Every test in the tree runs on every push. A fixed list silently leaves
       # a new guard unexecuted, which is worse than a red build.

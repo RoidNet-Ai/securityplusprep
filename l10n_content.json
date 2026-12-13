@@ -1,0 +1,80 @@
+{
+ "locales": [
+  "en",
+  "es",
+  "ar"
+ ],
+ "min_coverage": 1.0,
+ "known_gaps": {
+  "es": "todo-01M9Q98DEKQZHZ80YERFF3WX82: question banks and glossary are English only",
+  "ar": "todo-01M9Q98DEKQZHZ80YERFF3WX82: question banks are English only; glossary translated"
+ },
+ "sources": [
+  {
+   "kind": "json",
+   "path": "assets/questions/d*.json",
+   "neutral": [
+    "id",
+    "answer",
+    "category",
+    "icon",
+    "endorsement",
+    "subtitle"
+   ],
+   "fields": [
+    {
+     "name": "q",
+     "style": "single",
+     "language": "en"
+    },
+    {
+     "name": "choices",
+     "style": "single",
+     "language": "en"
+    },
+    {
+     "name": "explanation",
+     "style": "single",
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "kind": "json",
+   "path": "assets/glossary.json",
+   "neutral": [
+    "ar"
+   ],
+   "fields": [
+    {
+     "name": "term",
+     "style": "single",
+     "language": "en"
+    },
+    {
+     "name": "expansion",
+     "style": "single",
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "kind": "json",
+   "path": "assets/glossary.json",
+   "neutral": [
+    "term",
+    "expansion"
+   ],
+   "only_locales": [
+    "ar"
+   ],
+   "fields": [
+    {
+     "name": "ar",
+     "style": "single",
+     "language": "ar"
+    }
+   ]
+  }
+ ]
+}
