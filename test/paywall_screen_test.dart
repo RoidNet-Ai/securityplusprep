@@ -45,9 +45,23 @@ void main() {
     expect(find.text('Continue'), findsOneWidget);
     expect(find.text('\$59.99'), findsOneWidget,
         reason: 'yearly card shows a price');
-    expect(find.text('Plans could not be loaded. Check your connection and try again.'),
+    expect(
+        find.text(
+            'Plans could not be loaded. Check your connection and try again.'),
         findsNothing,
         reason: 'the empty state must not show when cards are rendered');
+    expect(find.text('Restore purchases'), findsNothing,
+        reason: 'no store is configured here, so restoring would do nothing');
+    expect(
+        find.text(
+            'Weekly, monthly and yearly plans renew automatically at the price '
+            'shown until you cancel. Payment is charged to your store account. '
+            'If it includes a free trial, you are charged when the trial ends '
+            'unless you cancel before. The store shows the trial length and the '
+            'charge date before you confirm. Manage or cancel any time in your '
+            'store account settings.'),
+        findsOneWidget,
+        reason: 'the terms describe the plan actually selected');
   });
 
   testWidgets('paywall prices use Arabic-Indic digits in Arabic',

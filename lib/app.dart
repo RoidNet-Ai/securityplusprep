@@ -155,7 +155,7 @@ class _FirstRunGate extends ConsumerWidget {
         // Debug screenshot run: open the requested screen once, then forget it
         // so the normal back stack behaves. The kDebugMode guard is the rule,
         // not the flag: a release build never registers this route.
-        setShotRoute(null);
+        clearShotRoute();
         router.push(shotRoute);
       }
     });

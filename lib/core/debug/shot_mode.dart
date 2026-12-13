@@ -20,11 +20,17 @@ String? get debugShotRoute => kDebugMode ? _shotRoute : null;
 bool _shotDemoPaywall = false;
 bool get debugShotDemoPaywall => kDebugMode && _shotDemoPaywall;
 
-/// The only writer for the two values above: the launch extras and the
-/// first-run gate both go through it.
+/// The only writer for the two values above: the launch extras set them, and
+/// the first-run gate clears the route once it has followed it. Clearing the
+/// route must not clear the paywall flag, or the paywall loses its placeholder
+/// cards the moment it opens.
 void setShotRoute(String? route) {
   _shotRoute = route;
   _shotDemoPaywall = route == '/paywall';
+}
+
+void clearShotRoute() {
+  _shotRoute = null;
 }
 Future<void> applyShotExtras(SharedPreferences prefs) async {
   if (!kDebugMode) return;

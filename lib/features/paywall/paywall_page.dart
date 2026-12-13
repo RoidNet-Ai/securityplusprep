@@ -125,7 +125,13 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     }
     final sel = pk[_selected];
     final demo = _demo && pk.isEmpty;
+    if (demo && !_demoPrices.containsKey(_selected)) {
+      _selected = BillingConfig.yearly;
+    }
     final langCode = Localizations.localeOf(context).languageCode;
+    // The plan the page is acting on: the store package when one loaded, the
+    // tapped card during a debug screenshot run, and nothing otherwise.
+    final activeKind = sel != null ? _kind(sel) : (demo ? _selected : null);
     final headline = switch (widget.args.source) {
       PaywallSource.limit => context.tr('paywallLimitTitle'),
       PaywallSource.result => context.tr('paywallResultTitle'),
@@ -256,7 +262,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                         },
                   child: Text(
                     sel != null &&
-                            _kind(sel) == BillingConfig.yearly &&
+                            activeKind == BillingConfig.yearly &&
                             sel.storeProduct.introductoryPrice != null
                         ? context.tr('ctaTrial')
                         : context.tr('ctaContinue'),
@@ -268,18 +274,24 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   child: Text(context.tr('purchaseFailed'),
                       style: TextStyle(color: theme.colorScheme.error)),
                 ),
-              TextButton(
-                onPressed: billing.loading
-                    ? null
-                    : () => ref.read(billingProvider.notifier).restore(),
-                child: Text(context.tr('restorePurchases')),
-              ),
-              Text(
-                sel != null && _kind(sel) != BillingConfig.lifetime
-                    ? context.tr('legalSub')
-                    : context.tr('legalOneOff'),
-                style: theme.textTheme.bodySmall,
-              ),
+              // With no store there is nothing to restore, so the button would
+              // do nothing at all: leave it out instead of leaving it dead.
+              if (billing.configured)
+                TextButton(
+                  onPressed: billing.loading
+                      ? null
+                      : () => ref.read(billingProvider.notifier).restore(),
+                  child: Text(context.tr('restorePurchases')),
+                ),
+              // The terms follow the plan actually selected. With none selected
+              // there is no payment to describe, so no line is shown.
+              if (activeKind != null)
+                Text(
+                  activeKind != BillingConfig.lifetime
+                      ? context.tr('legalSub')
+                      : context.tr('legalOneOff'),
+                  style: theme.textTheme.bodySmall,
+                ),
             ],
           ),
         ),
