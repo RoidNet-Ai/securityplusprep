@@ -276,6 +276,23 @@ class _SmartModes extends ConsumerWidget {
         ),
         const SizedBox(height: 8),
         tile(
+          Icons.account_tree_outlined,
+          context.tr('smartPbq'),
+          context.tr('smartPbqSub'),
+          () => _go(
+            context,
+            context.tr('smartPbq'),
+            _take(
+              [
+                for (final q in all)
+                  if (q.type == 'sequence' || q.type == 'match') q
+              ],
+              10,
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        tile(
           Icons.bookmark_outline,
           context.tr('smartSaved'),
           context.tr('smartSavedSub'),
