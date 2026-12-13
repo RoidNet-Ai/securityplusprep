@@ -25,15 +25,19 @@ void main() {
     expect(shot.contains('get debugShotDemoPaywall => kDebugMode &&'), isTrue);
   });
 
-  test('placeholder prices are empty in a release build', () {
+  test('the shipping paywall has no placeholder price path', () {
+    // It had one until 2026-12-13: a kDebugMode map of four invented prices so an
+    // emulator could screenshot a selling paywall. The frames it produced were
+    // evidence of a screen the app never shows, and a debug branch inside the
+    // shipping widget is one wrong flag away from rendering a fake price to a
+    // buyer. Prices now come only from the store gateway, and a test that wants
+    // plan cards supplies its own offering.
     final paywall = _read('lib/features/paywall/paywall_page.dart');
-    final decl = paywall.indexOf('_demoPrices = kDebugMode');
-    expect(decl, greaterThan(0),
-        reason: 'the demo price map must be defined through kDebugMode');
-    final demo = paywall.indexOf('bool get _demo =>');
-    expect(demo, greaterThan(0));
-    expect(paywall.substring(demo, demo + 120).contains('kDebugMode'), isTrue);
-    expect(paywall.substring(demo, demo + 160).contains('isNotEmpty'), isTrue,
-        reason: 'the demo path must also require a non-empty price map');
+    expect(paywall.contains('_demoPrices'), isFalse,
+        reason: 'a placeholder price map is back in the shipping paywall');
+    expect(paywall.contains('4.99'), isFalse,
+        reason: 'a hard-coded price is back in the shipping paywall');
+    expect(paywall.contains('priceString'), isTrue,
+        reason: 'the paywall has to read its prices from the store gateway');
   });
 }

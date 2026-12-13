@@ -1,11 +1,9 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/billing/billing.dart';
 import '../../core/billing/store.dart';
-import '../../core/debug/shot_mode.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
@@ -36,21 +34,6 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     BillingConfig.yearly,
     BillingConfig.lifetime,
   ];
-
-  /// Placeholder prices for a debug screenshot run: an emulator has no Play
-  /// Store, so no offering ever loads there. kDebugMode is a const false in a
-  /// release build, so the map is empty there and no fake price can render.
-  static const Map<String, String> _demoPrices = kDebugMode
-      ? {
-          BillingConfig.weekly: '4.99',
-          BillingConfig.monthly: '12.99',
-          BillingConfig.yearly: '59.99',
-          BillingConfig.lifetime: '149.99',
-        }
-      : <String, String>{};
-
-  bool get _demo =>
-      kDebugMode && debugShotDemoPaywall && _demoPrices.isNotEmpty;
 
   Map<String, StorePlan> _packages(StoreOfferings? o) {
     final out = <String, StorePlan>{};
@@ -110,14 +93,17 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       _selected = _defaultKind(pk);
     }
     final sel = pk[_selected];
-    final demo = _demo && pk.isEmpty;
-    if (demo && !_demoPrices.containsKey(_selected)) {
-      _selected = BillingConfig.yearly;
-    }
+    // The plan the page is acting on: the store package when one loaded, and
+    // nothing otherwise. A debug branch used to draw four invented prices here so
+    // an emulator could screenshot a selling paywall, and the frames it produced
+    // were evidence of something the app never shows. Deleted 2026-12-13: a frame
+    // that lies about the tree is worse than no frame.
+    final activeKind = sel?.kind;
+    // The store formats its own price; the app still owes the reader digits in
+    // the script they are reading. This used to happen only on the debug demo
+    // path, so a real Arabic screen showed Latin digits while every other number
+    // in the app was Arabic-Indic.
     final langCode = Localizations.localeOf(context).languageCode;
-    // The plan the page is acting on: the store package when one loaded, the
-    // tapped card during a debug screenshot run, and nothing otherwise.
-    final activeKind = sel != null ? sel.kind : (demo ? _selected : null);
     final headline = switch (widget.args.source) {
       PaywallSource.limit => context.tr('paywallLimitTitle'),
       PaywallSource.result => context.tr('paywallResultTitle'),
@@ -168,24 +154,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   ),
                 ),
               const SizedBox(height: 16),
-              if (demo)
-                for (final k in _order)
-                  _PlanCard(
-                    selected: _selected == k,
-                    onTap: () => setState(() => _selected = k),
-                    title: context.tr('plan_$k'),
-                    price: '\$${localizeDigits(_demoPrices[k]!, langCode)}',
-                    note: switch (k) {
-                      BillingConfig.lifetime => context.tr('planLifetimeNote'),
-                      BillingConfig.weekly => context.tr('planRenewsWeekly'),
-                      BillingConfig.yearly => context.tr('planRenewsYearly'),
-                      _ => context.tr('planRenewsMonthly'),
-                    },
-                    badge: k == BillingConfig.yearly
-                        ? context.tr('planRecommended')
-                        : null,
-                  )
-              else if (pk.isEmpty)
+              if (pk.isEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 24),
                   child: Center(
@@ -213,7 +182,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       selected: _selected == k,
                       onTap: () => setState(() => _selected = k),
                       title: context.tr('plan_$k'),
-                      price: pk[k]!.priceString,
+                      price: localizeDigits(pk[k]!.priceString, langCode),
                       note: switch (k) {
                         BillingConfig.yearly =>
                           '${_perWeek(context, pk[k]!)}  ·  ${_perMonth(context, pk[k]!)}',
@@ -226,31 +195,20 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                           : null,
                     ),
               const SizedBox(height: 12),
-              if (sel != null || demo)
+              if (sel != null)
                 FilledButton(
                   onPressed: billing.loading
                       ? null
                       : () async {
-                          final chosen = sel;
-                          if (chosen == null) {
-                            // Debug screenshot run: no store here, so the
-                            // button reloads the real offering instead.
-                            await ref
-                                .read(billingProvider.notifier)
-                                .refreshOfferings();
-                            return;
-                          }
                           final ok = await ref
                               .read(billingProvider.notifier)
-                              .buy(chosen);
+                              .buy(sel);
                           if (ok && context.mounted && context.canPop()) {
                             context.pop();
                           }
                         },
                   child: Text(
-                    sel != null &&
-                            activeKind == BillingConfig.yearly &&
-                            sel.hasIntroOffer
+                    activeKind == BillingConfig.yearly && sel.hasIntroOffer
                         ? context.tr('ctaTrial')
                         : context.tr('ctaContinue'),
                   ),
