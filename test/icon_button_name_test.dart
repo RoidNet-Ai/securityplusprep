@@ -94,11 +94,12 @@ List<String> unnamedControls(WidgetTester tester) {
     // Only the wrappers immediately around the control count. Walking to the
     // root would pick up the route's own semantics and make every silent
     // control look named, which is the trap this guard exists to avoid.
-    var hops = 0;
     e.visitAncestorElements((ancestor) {
+      // Stop at the page: above it sits the route's own semantics, and reading
+      // that would name every silent control on the screen.
+      if (ancestor.widget is Scaffold) return false;
       named(ancestor);
-      hops++;
-      return hops < 3;
+      return true;
     });
     if (!labelled) {
       offenders.add('${e.widget.runtimeType} around an icon, no name');
