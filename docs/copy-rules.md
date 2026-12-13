@@ -38,3 +38,16 @@ layout change brought its row into view.
 The rule that follows: when a screen or a script changes, look at what it
 produces, and when a test is meant to guard something, break the thing once and
 watch it go red. A guard nobody has seen fail is a comment with a schedule.
+
+## 5. Lay out a run of text in its own direction
+
+An English paragraph on an Arabic screen is laid out right to left unless it is
+told otherwise, and a neutral character at its end, a full stop, takes the
+paragraph's direction and lands on the left edge, which for that paragraph is the
+start of the line. The reader saw a sentence that began with a full stop. The
+string was correct; the layout was not.
+
+`directionFor(text)` in `lib/core/l10n/direction.dart` takes the direction from the
+text itself. Use it for stems, options, explanations and source lines. The mirror
+case needs the same care: Arabic body text on an English screen, which is what the
+glossary shows, must be laid out right to left there.

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/l10n/digits.dart';
+import '../../core/l10n/direction.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
@@ -280,7 +281,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                       Expanded(
                         child: Text(q.question,
                             style: Theme.of(context).textTheme.titleLarge,
-                            textDirection: TextDirection.ltr),
+                            textDirection: directionFor(q.question)),
                       ),
                       ReadAloudButton(
                         text: '${q.question}. ${[
@@ -447,7 +448,8 @@ class _ChoiceTile extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Expanded(child: Text(text, textDirection: TextDirection.ltr)),
+                Expanded(
+                    child: Text(text, textDirection: directionFor(text))),
                 if (icon != null) ...[
                   const SizedBox(width: 8),
                   Icon(icon,
@@ -519,10 +521,34 @@ class _ExplanationCard extends StatelessWidget {
                       color: Theme.of(context).colorScheme.onSurfaceVariant),
                   const SizedBox(width: 6),
                   Expanded(
-                    child: Text(
-                      '${context.tr('sourceLabel')}: ${question.source}',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant),
+                    // Label and reference are different scripts, so they are
+                    // laid out separately: joined into one string the colon
+                    // between them lands on the wrong side.
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('${context.tr('sourceLabel')}: ',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant)),
+                        Expanded(
+                          child: Text(
+                            question.source,
+                            textDirection: directionFor(question.source),
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   Icon(Icons.open_in_new,

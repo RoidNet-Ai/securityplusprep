@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/question.dart';
 import 'digits.dart';
+import 'direction.dart';
 
 /// Translated explanations by question id, per language. English is the
 /// source text stored in the question itself.
@@ -31,8 +32,12 @@ class ExplanationText extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final lang = Localizations.localeOf(context).languageCode;
     final map = ref.watch(explanationsProvider(lang)).value ?? const {};
+    final text = localizeDigits(map[question.id] ?? question.explanation, lang);
     return Text(
-      localizeDigits(map[question.id] ?? question.explanation, lang),
+      text,
+      // The explanation can be English on an Arabic screen. Laid out in the
+      // screen's direction, its final full stop jumps to the wrong edge.
+      textDirection: directionFor(text),
       style: style,
     );
   }
