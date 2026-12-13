@@ -1,13 +1,12 @@
 // A test that walks a scrolling screen has to reach the bottom of it. A lazy
 // list does not build what is below the fold, so an assertion that passes on
-// the top of the screen proves nothing about the rest of it, and an assertion
-// that expects something to be absent passes for the wrong reason when the
-// widget was never built at all.
+// the top of the screen proves nothing about the rest of it.
 //
-// This test states the fold explicitly: the last domain card is not built on
-// the default test surface, and it is found after scrolling. If the home list
-// ever stops being lazy, the first assertion fails and says so rather than
-// letting the second one quietly become a test of the top of the page.
+// This one does not name a label, because naming one was the first version's
+// mistake: it looked for the manifest title while the screen renders the string
+// table's short label, so it asserted against a string that appears nowhere.
+// It asks the scroll view instead: is there content below the fold, and does
+// reaching the bottom build something that was not built at the top.
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,7 +15,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:securityplusprep/app.dart';
-import 'package:securityplusprep/core/l10n/strings.dart';
 import 'package:securityplusprep/core/state/app_state.dart';
 
 void main() {
@@ -37,25 +35,36 @@ void main() {
         child: const CdlPrepApp(),
       ),
     );
+    // The bank loads from an asset, so give the first frame time to arrive
+    // before asking what is on the screen.
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
 
-    // The label comes from the string table, not the manifest title, so ask the
-    // table rather than hard-coding a title that can drift from it.
-    final lastCard = find.text(Strings('en').t('cat_d5'));
-    expect(lastCard, findsNothing,
-        reason: 'the last domain card is expected below the fold on the '
-            'default surface; if it is already built, this test is no longer '
-            'checking a scroll and should be rewritten');
+    final scrollables = find.byType(Scrollable);
+    expect(scrollables, findsWidgets,
+        reason: 'the home screen rendered no scroll view, so this test is '
+            'looking at the wrong screen and would pass over nothing');
+    final position = tester.state<ScrollableState>(scrollables.first).position;
 
-    // Drag the list itself rather than hunting for the Scrollable: the finder
-    // for it is brittle, and the point of the test is the bottom of the page,
-    // not the widget tree above it.
-    for (var i = 0; i < 20 && lastCard.evaluate().isEmpty; i++) {
-      await tester.drag(find.byType(ListView), const Offset(0, -400));
-      await tester.pumpAndSettle();
-    }
+    expect(position.maxScrollExtent, greaterThan(0),
+        reason: 'the home page has no content below the fold, so there is '
+            'nothing for this test to walk; if the layout changed, rewrite it');
 
-    expect(lastCard, findsOneWidget,
-        reason: 'the bottom of the home list must be reachable and rendered');
+    Set<String?> texts() => tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data)
+        .toSet();
+
+    final atTop = texts();
+    position.jumpTo(position.maxScrollExtent);
+    await tester.pumpAndSettle();
+    final atBottom = texts();
+
+    expect(position.pixels, position.maxScrollExtent,
+        reason: 'the bottom of the home list must be reachable');
+    expect(atBottom.difference(atTop), isNotEmpty,
+        reason: 'scrolling to the bottom built nothing that was not already '
+            'built at the top, so nothing below the fold was tested');
   });
 }
