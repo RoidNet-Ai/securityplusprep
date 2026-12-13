@@ -39,6 +39,21 @@ void main() {
     expect(localizeDigits('0/2172', 'es'), '0/2172');
   });
 
+  test('a numeral inside a Latin name stays Latin', () {
+    // The numeral rule is about Arabic prose, not about names. A candidate
+    // searches for SHA-256 and meets it on the paper; SHA-٢٥٦ is a translated
+    // app, not a written one. Both directions are pinned so a later change to
+    // the converter cannot quietly pick the other side.
+    expect(toArabicDigits('SHA-256'), 'SHA-256');
+    expect(toArabicDigits('TLS 1.2'), 'TLS 1.2');
+    expect(toArabicDigits('802.1X'), '802.1X');
+    expect(toArabicDigits('IPv4 and Base64'), 'IPv4 and Base64');
+    expect(toArabicDigits('المنفذ 443 مفتوح'), 'المنفذ ٤٤٣ مفتوح');
+    expect(toArabicDigits('النسبة 83%'), 'النسبة ٨٣٪');
+    expect(localizeDigits('0/2172', 'ar'), '٠/٢١٧٢');
+    expect(withoutLatinNames('SHA-256 عند المنفذ 443'), ' عند المنفذ 443');
+  });
+
   test('every interpolated number in a visible string goes through a converter',
       () {
     final offenders = <String>[];

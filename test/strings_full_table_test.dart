@@ -91,7 +91,7 @@ final latinDigit = RegExp(r'[0-9]');
     final bad = <String>[];
     for (final e in ar.entries) {
       final rendered = localizeDigits(e.value, 'ar');
-      if (latinDigit.hasMatch(rendered)) bad.add(e.key);
+      if (latinDigit.hasMatch(withoutLatinNames(rendered))) bad.add(e.key);
     }
     expect(bad, isEmpty, reason: 'Latin digits in Arabic strings: $bad');
   });
@@ -103,7 +103,7 @@ final latinDigit = RegExp(r'[0-9]');
     final bad = <String>[];
     for (final e in map.entries) {
       final rendered = localizeDigits('${e.value}', 'ar');
-      if (latinDigit.hasMatch(rendered)) bad.add(e.key);
+      if (latinDigit.hasMatch(withoutLatinNames(rendered))) bad.add(e.key);
     }
     expect(bad, isEmpty,
         reason: 'Latin digits in Arabic explanations: ${bad.take(10).toList()}');
@@ -116,7 +116,7 @@ final latinDigit = RegExp(r'[0-9]');
     final bad = <String>[];
     for (final e in list) {
       final ar = '${(e as Map<String, dynamic>)['ar'] ?? ''}';
-      if (latinDigit.hasMatch(localizeDigits(ar, 'ar'))) bad.add(ar);
+      if (latinDigit.hasMatch(withoutLatinNames(localizeDigits(ar, 'ar')))) bad.add(ar);
     }
     expect(bad, isEmpty, reason: 'Latin digits in glossary Arabic: $bad');
   });
