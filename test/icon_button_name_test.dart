@@ -68,9 +68,28 @@ List<String> unnamedControls(WidgetTester tester) {
 
     final button = e.widget is IconButton ? e.widget as IconButton : null;
     final tooltip = (button?.tooltip ?? '').trim();
-    final finder = find.byElementPredicate((x) => x == e);
-    final label = tester.getSemantics(finder).label.trim();
-    if (tooltip.isEmpty && label.isEmpty) {
+    // A name can come from the control's own subtree (a Tooltip, a Semantics
+    // label, a Text) or from a Semantics wrapper around it.
+    var labelled = tooltip.isNotEmpty;
+    void named(Element node) {
+      final w = node.widget;
+      if (w is Tooltip) labelled = true;
+      if (w is Semantics && (w.properties.label ?? '').trim().isNotEmpty) {
+        labelled = true;
+      }
+    }
+
+    void deep(Element n) {
+      named(n);
+      n.visitChildren(deep);
+    }
+
+    e.visitChildren(deep);
+    e.visitAncestorElements((ancestor) {
+      named(ancestor);
+      return true;
+    });
+    if (!labelled) {
       offenders.add('${e.widget.runtimeType} around an icon, no name');
     }
   }
