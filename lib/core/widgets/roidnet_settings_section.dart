@@ -149,6 +149,7 @@ class RoidnetSettingsSection extends StatelessWidget {
         subtitle: FutureBuilder<PackageInfo>(
           future: PackageInfo.fromPlatform(),
           builder: (c, snap) =>
+              // no-digit-ok: a version number stays Latin in every language.
               Text('${t('version')}: ${snap.data?.version ?? ''}'),
         ),
       ));

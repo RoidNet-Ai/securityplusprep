@@ -91,10 +91,12 @@ class ResultsPage extends ConsumerWidget {
                       const SizedBox(height: 8),
                       if (outcome.config.questions[i].type == 'mcq')
                         Text(
+                          // no-digit-ok: question text, not a count.
                           '✗ ${outcome.config.questions[i].choices[(outcome.answers[i] ?? const [0]).first]}',
                           style: TextStyle(color: AppColors.wrong(context)),
                         ),
                       Text(
+                        // no-digit-ok: question text, not a count.
                         '✓ ${outcome.config.questions[i].correctAnswerText}',
                         style: TextStyle(color: AppColors.correct(context)),
                       ),
