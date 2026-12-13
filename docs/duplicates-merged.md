@@ -4,7 +4,7 @@ Every item below was removed from the bank on 2026-12-13 as a near-duplicate, wi
 its full text kept here. Nothing is deleted without a trace: if a merge turns out
 wrong, the question can be put back from this file rather than rewritten.
 
-Bank before: 2,301. Bank after: 2,241. Removed: 60.
+Bank before: 2,301. Bank after: 2,198. Removed: 103, in two passes.
 
 Two rules were used, both checked against the list by reading it rather than
 inferred: a template family (the same stem once digits are masked) keeps two items,
@@ -75,3 +75,56 @@ there.
 | `rm-110` | `rm-108`, `rm-112` | template family capped at two |  |
 | `rm-155` | `rm-157`, `rm-158` | template family capped at two |  |
 | `rm-156` | `rm-157`, `rm-158` | template family capped at two |  |
+
+## Second pass, reworded duplicates
+
+Found by reading pairs that share a source reference and an identical correct answer
+text, then judged one by one. Each of these asked the same fact as the item it merged
+into. Pairs that share an answer but test different facts were kept, such as the two
+managerial-control questions about awareness training and about a written policy.
+
+| removed | kept | the question as it was |
+| --- | --- | --- |
+| `d1q-0234` | `d1q-0118` | Which key does a sender use to encrypt a message so only the recipient can read it? |
+| `d1q-0240` | `sp-151` | Which technique makes password cracking slower by repeating hashing many times? |
+| `d1q-0250` | `d1q-0039` | Which protocol provides real time certificate status checking instead of downloading a full list? |
+| `d2q-0003` | `d2q-0311` | What is the primary motivation of organised crime in cyber attacks? |
+| `d2q-0057` | `d2q-0233` | Which malware type spreads by itself across a network without user action? |
+| `d2q-0060` | `sp-030` | Malware that encrypts files and demands payment is best described as: |
+| `d2q-0097` | `sp-144` | Which vulnerability allows an attacker to force a victim's browser to submit an authenticated request? |
+| `d2q-0141` | `sp-160` | Which source of intelligence is publicly available information collected from the internet? |
+| `d2q-0149` | `d2q-0283` | Which policy tells receivers what to do when SPF or DKIM fails? |
+| `d2q-0232` | `sp-030` | Which malware type encrypts files and demands payment for the key? |
+| `d2q-0237` | `d2q-0062` | Which malware records keystrokes to capture credentials? |
+| `d2q-0239` | `d2q-0116` | Which malware type permanently destroys data instead of seeking payment? |
+| `d2q-0240` | `d2q-0025` | Which attack floods a server with traffic from many sources to make it unavailable? |
+| `d2q-0252` | `sp-034` | Which injection attack inserts database commands through an input field? |
+| `d2q-0254` | `sp-144` | Which attack tricks a logged in user's browser into sending an unwanted request to a site? |
+| `d2q-0258` | `d2q-0072` | Which attack sends crafted input to make a server fetch internal resources on the attacker's behalf? |
+| `d2q-0263` | `d2q-0012` | Which attack registers a domain that is a common misspelling of a popular site? |
+| `d2q-0265` | `d2q-0013` | Which physical attack follows an authorized person through a door without presenting credentials? |
+| `d2q-0282` | `d2q-0148` | Which email authentication method adds a cryptographic signature to messages? |
+| `d2q-0325` | `d2q-0029` | Which indicator suggests malware beaconing to a command server? |
+| `d2q-0333` | `d2q-0063` | Which malware technique is used to avoid detection by changing its code with each infection? |
+| `d2q-0335` | `d2q-0023` | Which attack takes advantage of a user's trust in an existing session by hijacking a session token? |
+| `d2q-0387` | `d2q-0311` | Which is the most common motivation of organized crime groups online? |
+| `d3q-0153` | `sp-056` | Which backup type copies all data changed since the last full backup? |
+| `d3q-0169` | `d3q-0028` | Which technique obscures production data for use in test environments while keeping its format? |
+| `d3q-0216` | `d3q-0007` | Which technology allows multiple operating systems to run on one physical machine? |
+| `d3q-0237` | `d3q-0186` | Which data state describes a file stored on a laptop drive? |
+| `d4q-0017` | `d4q-0321` | Which platform centralises logs and correlates events into alerts? |
+| `d4q-0119` | `d4q-0321` | Which tool collects logs from many sources and correlates events to raise alerts? |
+| `d4q-0146` | `d4q-0059` | Which activity is the first step of incident response in the common lifecycle? |
+| `d4q-0170` | `d4q-0028` | Which protocol provides centralized authentication, authorization, and accounting for network access, commonly for Wi-Fi and VPN? |
+| `d4q-0173` | `sp-018` | Which ticket based authentication protocol is used in Active Directory domains? |
+| `d4q-0175` | `d4q-0029` | Which standard allows users to sign in to many sites using one identity provider with XML assertions? |
+| `d4q-0230` | `d4q-0053` | Which metric measures how long an attacker is in the environment before being discovered? |
+| `d4q-0311` | `d4q-0138` | Which scan type is more likely to produce accurate patch level results? |
+| `d4q-0318` | `d4q-0121` | Which protocol is a standard for sending log messages from devices to a central collector? |
+| `d5q-0002` | `d5q-0107` | Which artifact gives step-by-step instructions for a routine task? |
+| `d5q-0013` | `d5q-0072` | Which study identifies critical business processes and their dependencies? |
+| `d5q-0089` | `d5q-0021` | Which regulation protects personal data of residents of the European Union? |
+| `d5q-0090` | `d5q-0023` | Which US law protects the privacy and security of protected health information? |
+| `d5q-0103` | `sp-010` | Which document describes what users may and may not do with company systems and data? |
+| `d5q-0196` | `d5q-0070` | Which term describes a risk that remains after the organization has accepted it and applied controls? |
+| `sp-073` | `sp-047` | What does 'non-repudiation' provide? |

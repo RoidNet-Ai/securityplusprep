@@ -2593,21 +2593,6 @@
    "dom": "d4"
   },
   {
-   "id": "d4q-0017",
-   "q": "Which platform centralises logs and correlates events into alerts?",
-   "choices": [
-    "SOAR",
-    "EDR",
-    "DLP",
-    "SIEM"
-   ],
-   "answer": 3,
-   "explanation": "A SIEM normalises and correlates log sources so related events become one actionable alert.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
    "id": "d4q-0018",
    "q": "Which technology automates response actions across security tools?",
    "choices": [
@@ -4123,21 +4108,6 @@
    "dom": "d4"
   },
   {
-   "id": "d4q-0119",
-   "q": "Which tool collects logs from many sources and correlates events to raise alerts?",
-   "choices": [
-    "NAC enforcing device posture checks",
-    "SIEM",
-    "DLP",
-    "WAF"
-   ],
-   "answer": 1,
-   "explanation": "A security information and event management platform aggregates and correlates log data so analysts can see patterns that single sources would not reveal.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
    "id": "d4q-0120",
    "q": "Which platform automates repetitive response steps such as blocking an IP and opening a ticket from a playbook?",
    "choices": [
@@ -4528,21 +4498,6 @@
    "dom": "d4"
   },
   {
-   "id": "d4q-0146",
-   "q": "Which activity is the first step of incident response in the common lifecycle?",
-   "choices": [
-    "Preparation",
-    "Eradication",
-    "Recovery",
-    "Lessons learned"
-   ],
-   "answer": 0,
-   "explanation": "Preparation builds the plan, team, tools, and training so that detection and response can begin properly when an incident happens.",
-   "source": "SY0-801 objective 4.7 (incident response)",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
    "id": "d4q-0147",
    "q": "In the incident lifecycle, which step stops the spread of an incident while preserving evidence?",
    "choices": [
@@ -4888,21 +4843,6 @@
    "dom": "d4"
   },
   {
-   "id": "d4q-0170",
-   "q": "Which protocol provides centralized authentication, authorization, and accounting for network access, commonly for Wi-Fi and VPN?",
-   "choices": [
-    "RADIUS",
-    "SMTP",
-    "NTP for time synchronization of switches",
-    "SNMP"
-   ],
-   "answer": 0,
-   "explanation": "RADIUS lets access points and VPN servers check credentials with a central server and log sessions.",
-   "source": "SY0-801 objective 4.5 (identity and access management)",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
    "id": "d4q-0171",
    "q": "Which Cisco developed protocol separates authentication, authorization, and accounting and is often used for device administration?",
    "choices": [
@@ -4933,21 +4873,6 @@
    "dom": "d4"
   },
   {
-   "id": "d4q-0173",
-   "q": "Which ticket based authentication protocol is used in Active Directory domains?",
-   "choices": [
-    "RADIUS",
-    "OAuth",
-    "SAML assertions between organizations",
-    "Kerberos"
-   ],
-   "answer": 3,
-   "explanation": "Kerberos uses a key distribution center that issues tickets, so passwords are not sent across the network on each request.",
-   "source": "SY0-801 domain 4 (Security Operations)",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
    "id": "d4q-0174",
    "q": "Which attack forges Kerberos tickets using the hash of a service account's password to impersonate it?",
    "choices": [
@@ -4959,21 +4884,6 @@
    "answer": 0,
    "explanation": "Silver tickets forge service tickets with a service account hash. Golden tickets forge ticket granting tickets with the krbtgt hash.",
    "source": "SY0-801 domain 4 (Security Operations)",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
-   "id": "d4q-0175",
-   "q": "Which standard allows users to sign in to many sites using one identity provider with XML assertions?",
-   "choices": [
-    "TACACS+",
-    "SAML",
-    "LDAP",
-    "RADIUS"
-   ],
-   "answer": 1,
-   "explanation": "SAML exchanges authentication assertions between an identity provider and service providers, which enables single sign on across organizations.",
-   "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
   },
@@ -5783,21 +5693,6 @@
    ],
    "answer": 3,
    "explanation": "A true positive means detection and reality agree that malicious activity occurred, and it warrants response.",
-   "source": "SY0-801 domain 4 (Security Operations)",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
-   "id": "d4q-0230",
-   "q": "Which metric measures how long an attacker is in the environment before being discovered?",
-   "choices": [
-    "Dwell time",
-    "Uptime",
-    "Latency",
-    "Throughput"
-   ],
-   "answer": 0,
-   "explanation": "Dwell time is a key detection metric. Shorter dwell time limits damage and cost of a breach.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -7003,21 +6898,6 @@
    "dom": "d4"
   },
   {
-   "id": "d4q-0311",
-   "q": "Which scan type is more likely to produce accurate patch level results?",
-   "choices": [
-    "Ping sweep",
-    "Credentialed scan",
-    "Unauthenticated external scan",
-    "Passive listening only"
-   ],
-   "answer": 1,
-   "explanation": "With credentials, a scanner reads installed software and settings directly, which gives fewer false positives than guessing from outside.",
-   "source": "SY0-801 objective 4.3 (vulnerability management)",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
    "id": "d4q-0312",
    "q": "Which approach to remediation fits a flaw that cannot be patched for six months?",
    "choices": [
@@ -7103,21 +6983,6 @@
    ],
    "answer": 3,
    "explanation": "The Simple Network Management Protocol lets a monitoring system poll devices or receive traps about interface status, load, and faults. Version 3 adds authentication and encryption.",
-   "source": "SY0-801 objective 4.4 (alerting and monitoring)",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
-   "id": "d4q-0318",
-   "q": "Which protocol is a standard for sending log messages from devices to a central collector?",
-   "choices": [
-    "Syslog",
-    "SNMP only",
-    "LDAP",
-    "NTP"
-   ],
-   "answer": 0,
-   "explanation": "Syslog forwards event messages with facility and severity fields to a collector, which supports log aggregation across many sources.",
    "source": "SY0-801 objective 4.4 (alerting and monitoring)",
    "sh": "ok",
    "dom": "d4"

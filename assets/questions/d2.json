@@ -1349,21 +1349,6 @@
    "dom": "d2"
   },
   {
-   "id": "d2q-0003",
-   "q": "What is the primary motivation of organised crime in cyber attacks?",
-   "choices": [
-    "Skill building",
-    "Publicity",
-    "Ideology",
-    "Financial gain"
-   ],
-   "answer": 3,
-   "explanation": "Criminal groups monetise access through ransomware, card fraud and data sale. Ideology and curiosity belong to other actor types.",
-   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "d2q-0004",
    "q": "A contractor copies the customer database onto a USB drive the week before their contract ends. Which actor category applies?",
    "choices": [
@@ -2159,21 +2144,6 @@
    "dom": "d2"
   },
   {
-   "id": "d2q-0057",
-   "q": "Which malware type spreads by itself across a network without user action?",
-   "choices": [
-    "Rootkit",
-    "Worm",
-    "Trojan",
-    "Logic bomb"
-   ],
-   "answer": 1,
-   "explanation": "Worms self-propagate by exploiting reachable hosts. A trojan needs a user to run it, and a rootkit only hides an existing intrusion.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "d2q-0058",
    "q": "Which malware hides its presence by modifying the operating system kernel?",
    "choices": [
@@ -2199,21 +2169,6 @@
    ],
    "answer": 3,
    "explanation": "A trojan disguises itself as wanted software. Unlike a worm it does not self-replicate; the user installs it themselves.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "d2q-0060",
-   "q": "Malware that encrypts files and demands payment is best described as:",
-   "choices": [
-    "Ransomware",
-    "Spyware",
-    "Rootkit",
-    "Logic bomb"
-   ],
-   "answer": 0,
-   "explanation": "Ransomware denies access to data and sells it back. Reliable offline backups and tested restores are the primary defence.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
@@ -2754,21 +2709,6 @@
    ],
    "answer": 0,
    "explanation": "The bot herder commands infected hosts for DDoS, spam, credential stuffing and proxying, which spreads the source of attacks.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "d2q-0097",
-   "q": "Which vulnerability allows an attacker to force a victim's browser to submit an authenticated request?",
-   "choices": [
-    "Directory traversal",
-    "Cross-site request forgery",
-    "Cross-site scripting",
-    "SQL injection in the web form"
-   ],
-   "answer": 1,
-   "explanation": "The browser attaches the session cookie automatically. Anti-CSRF tokens and SameSite cookies break the forged request.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
@@ -3419,21 +3359,6 @@
    "dom": "d2"
   },
   {
-   "id": "d2q-0141",
-   "q": "Which source of intelligence is publicly available information collected from the internet?",
-   "choices": [
-    "Proprietary feed",
-    "OSINT",
-    "HUMINT",
-    "SIGINT"
-   ],
-   "answer": 1,
-   "explanation": "OSINT includes advisories, forums, social media and public records, and it needs validation before use.",
-   "source": "SY0-801 objective 2.1 (threats and vulnerabilities)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "d2q-0142",
    "q": "Which format standardises sharing of threat indicators between platforms?",
    "choices": [
@@ -3534,21 +3459,6 @@
    ],
    "answer": 0,
    "explanation": "DKIM signs selected headers and the body, so a modified message fails verification at the receiver.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "d2q-0149",
-   "q": "Which policy tells receivers what to do when SPF or DKIM fails?",
-   "choices": [
-    "BIMI",
-    "DMARC",
-    "SPF record",
-    "DKIM"
-   ],
-   "answer": 1,
-   "explanation": "DMARC defines monitoring, quarantine or reject, and it also sends aggregate reports to the domain owner.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -4784,21 +4694,6 @@
    "dom": "d2"
   },
   {
-   "id": "d2q-0232",
-   "q": "Which malware type encrypts files and demands payment for the key?",
-   "choices": [
-    "Ransomware",
-    "Spyware",
-    "Adware",
-    "Rootkit"
-   ],
-   "answer": 0,
-   "explanation": "Ransomware locks data with encryption and extorts payment. Offline immutable backups and tested restores are the strongest defense.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "d2q-0233",
    "q": "Which malware replicates itself across a network without needing a host file or user action?",
    "choices": [
@@ -4844,21 +4739,6 @@
    "dom": "d2"
   },
   {
-   "id": "d2q-0237",
-   "q": "Which malware records keystrokes to capture credentials?",
-   "choices": [
-    "Botnet client",
-    "Keylogger",
-    "Ransomware",
-    "Wiper"
-   ],
-   "answer": 1,
-   "explanation": "Keyloggers can be software or hardware and are countered by MFA, endpoint protection, and inspection of physical ports.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "d2q-0238",
    "q": "Which term describes a network of compromised devices controlled remotely by an attacker?",
    "choices": [
@@ -4869,36 +4749,6 @@
    ],
    "answer": 2,
    "explanation": "Botnets are used for DDoS, spam, and credential stuffing, and are controlled through command and control servers.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "d2q-0239",
-   "q": "Which malware type permanently destroys data instead of seeking payment?",
-   "choices": [
-    "Ransomware",
-    "Adware",
-    "Spyware",
-    "Wiper"
-   ],
-   "answer": 3,
-   "explanation": "Wipers overwrite or destroy data and are used for sabotage, sometimes disguised as ransomware.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "d2q-0240",
-   "q": "Which attack floods a server with traffic from many sources to make it unavailable?",
-   "choices": [
-    "Distributed denial of service",
-    "Man in the middle",
-    "Cross site scripting",
-    "Privilege escalation"
-   ],
-   "answer": 0,
-   "explanation": "A DDoS overwhelms capacity using many sources, so defenses include scrubbing services, rate limiting, and content delivery networks.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
@@ -5054,21 +4904,6 @@
    "dom": "d2"
   },
   {
-   "id": "d2q-0252",
-   "q": "Which injection attack inserts database commands through an input field?",
-   "choices": [
-    "SQL injection",
-    "Cross site scripting",
-    "Directory traversal",
-    "Buffer overflow"
-   ],
-   "answer": 0,
-   "explanation": "SQL injection abuses unsanitized input. Parameterized queries and input validation are the primary fixes.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "d2q-0253",
    "q": "Which attack injects scripts into a page that other users then run in their browsers?",
    "choices": [
@@ -5079,21 +4914,6 @@
    ],
    "answer": 1,
    "explanation": "XSS runs attacker script in the victim's browser context. Output encoding and content security policies reduce it.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "d2q-0254",
-   "q": "Which attack tricks a logged in user's browser into sending an unwanted request to a site?",
-   "choices": [
-    "Buffer overflow",
-    "Clickjacking only",
-    "Cross-site request forgery",
-    "SQL injection"
-   ],
-   "answer": 2,
-   "explanation": "CSRF abuses an existing session, and anti forgery tokens or same site cookies prevent the forged request from being accepted.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
@@ -5140,21 +4960,6 @@
    "answer": 1,
    "explanation": "A time of check to time of use gap lets an attacker change a resource between validation and use, so atomic operations are needed.",
    "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "d2q-0258",
-   "q": "Which attack sends crafted input to make a server fetch internal resources on the attacker's behalf?",
-   "choices": [
-    "Bluejacking",
-    "Wardriving",
-    "Server-side request forgery",
-    "Clickjacking"
-   ],
-   "answer": 2,
-   "explanation": "SSRF abuses a server's trust to reach internal services such as cloud metadata. Allow lists and network egress limits mitigate it.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5219,21 +5024,6 @@
    "dom": "d2"
   },
   {
-   "id": "d2q-0263",
-   "q": "Which attack registers a domain that is a common misspelling of a popular site?",
-   "choices": [
-    "Pharming",
-    "Tailgating",
-    "Shoulder surfing",
-    "Typosquatting"
-   ],
-   "answer": 3,
-   "explanation": "Typosquatting catches users who mistype addresses. Defenders register lookalike domains and monitor for them.",
-   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "d2q-0264",
    "q": "Which attack compromises a website frequented by a target group to infect visitors?",
    "choices": [
@@ -5245,21 +5035,6 @@
    "answer": 0,
    "explanation": "Attackers compromise sites their targets visit, so keeping browsers patched and isolating browsing reduce the risk.",
    "source": "SY0-801 objective 2.3 (threat vectors and sources)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "d2q-0265",
-   "q": "Which physical attack follows an authorized person through a door without presenting credentials?",
-   "choices": [
-    "Skimming",
-    "Tailgating",
-    "Shoulder surfing",
-    "Dumpster diving"
-   ],
-   "answer": 1,
-   "explanation": "Tailgating defeats access control. Mantraps, badge checks, and staff awareness are the common defenses.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -5499,21 +5274,6 @@
    ],
    "answer": 1,
    "explanation": "SPF publishes allowed sending hosts in DNS, so receivers can detect spoofed senders that use the domain from other servers.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "d2q-0282",
-   "q": "Which email authentication method adds a cryptographic signature to messages?",
-   "choices": [
-    "MX",
-    "PTR",
-    "DKIM",
-    "SPF"
-   ],
-   "answer": 2,
-   "explanation": "DKIM signs headers and body with a private key, and receivers verify with the public key published in DNS.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -6149,21 +5909,6 @@
    "dom": "d2"
   },
   {
-   "id": "d2q-0325",
-   "q": "Which indicator suggests malware beaconing to a command server?",
-   "choices": [
-    "A print job",
-    "Regular small outbound connections at fixed intervals",
-    "One browser visit",
-    "A software update"
-   ],
-   "answer": 1,
-   "explanation": "Beacons phone home on a timer, so periodic traffic patterns in flow or DNS logs stand out against human activity.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "d2q-0326",
    "q": "Which indicator suggests a brute force attack against a service?",
    "choices": [
@@ -6269,21 +6014,6 @@
    "dom": "d2"
   },
   {
-   "id": "d2q-0333",
-   "q": "Which malware technique is used to avoid detection by changing its code with each infection?",
-   "choices": [
-    "Salting",
-    "Polymorphism",
-    "Encryption of logs",
-    "Compression"
-   ],
-   "answer": 1,
-   "explanation": "Polymorphic malware alters its signature, so behavior based detection is needed to catch it.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "d2q-0334",
    "q": "Which attack uses legitimate system tools such as PowerShell to avoid triggering antivirus?",
    "choices": [
@@ -6295,21 +6025,6 @@
    "answer": 2,
    "explanation": "Attackers use built in tools so there is no malicious binary to detect, which makes behavior monitoring important.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "d2q-0335",
-   "q": "Which attack takes advantage of a user's trust in an existing session by hijacking a session token?",
-   "choices": [
-    "Dictionary attack",
-    "SQL injection",
-    "Replay of backups",
-    "Session hijacking"
-   ],
-   "answer": 3,
-   "explanation": "Stolen tokens let attackers act as the user without a password, so secure cookies and short lifetimes limit this.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
   },
@@ -7074,21 +6789,6 @@
    ],
    "answer": 2,
    "explanation": "Ethical hackers act to improve security with permission or under disclosure rules, and they are distinct from malicious actors even when they use similar techniques.",
-   "source": "SY0-801 objective 2.2 (threat actors and motivations)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "d2q-0387",
-   "q": "Which is the most common motivation of organized crime groups online?",
-   "choices": [
-    "Political protest",
-    "Curiosity",
-    "Revenge on a former employer",
-    "Financial gain"
-   ],
-   "answer": 3,
-   "explanation": "Criminal groups operate like businesses, using ransomware, fraud, and stolen data sales to make money at scale.",
    "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"

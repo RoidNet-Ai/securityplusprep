@@ -549,21 +549,6 @@
    "dom": "d5"
   },
   {
-   "id": "d5q-0002",
-   "q": "Which artifact gives step-by-step instructions for a routine task?",
-   "choices": [
-    "Standard",
-    "Charter",
-    "Procedure",
-    "Policy document"
-   ],
-   "answer": 2,
-   "explanation": "Procedures tell staff exactly how to perform a task, which makes outcomes consistent and auditable.",
-   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
    "id": "d5q-0003",
    "q": "Which role approves the overall security strategy and accepts residual risk?",
    "choices": [
@@ -709,21 +694,6 @@
    ],
    "answer": 0,
    "explanation": "Qualitative analysis uses scales such as high, medium and low, which is faster when precise figures are unavailable.",
-   "source": "SY0-801 objective 5.2 (risk management)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "d5q-0013",
-   "q": "Which study identifies critical business processes and their dependencies?",
-   "choices": [
-    "Code review of the source",
-    "Business impact analysis",
-    "Gap analysis",
-    "Threat model"
-   ],
-   "answer": 1,
-   "explanation": "A BIA establishes which processes matter most and what they depend on, which drives recovery priorities.",
    "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
@@ -1824,36 +1794,6 @@
    "dom": "d5"
   },
   {
-   "id": "d5q-0089",
-   "q": "Which regulation protects personal data of residents of the European Union?",
-   "choices": [
-    "GLBA",
-    "GDPR",
-    "HIPAA",
-    "SOX"
-   ],
-   "answer": 1,
-   "explanation": "The General Data Protection Regulation sets rules for collecting and processing EU residents' personal data, including breach notification and data subject rights.",
-   "source": "SY0-801 objective 5.4 (security compliance)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "d5q-0090",
-   "q": "Which US law protects the privacy and security of protected health information?",
-   "choices": [
-    "FERPA",
-    "SOX",
-    "HIPAA",
-    "GLBA"
-   ],
-   "answer": 2,
-   "explanation": "HIPAA covers health information held by providers, plans, and their business associates, with privacy and security rules plus breach notification.",
-   "source": "SY0-801 objective 5.4 (security compliance)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
    "id": "d5q-0091",
    "q": "Which US law governs the accuracy of financial reporting by public companies?",
    "choices": [
@@ -2030,21 +1970,6 @@
    "answer": 2,
    "explanation": "External audits are done by independent assessors so the result carries credibility with regulators and customers.",
    "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "d5q-0103",
-   "q": "Which document describes what users may and may not do with company systems and data?",
-   "choices": [
-    "Business continuity plan",
-    "Incident response plan",
-    "Data classification scheme",
-    "Acceptable use policy"
-   ],
-   "answer": 3,
-   "explanation": "An AUP sets user behavior rules and is typically acknowledged at hire. It is the basis for disciplinary action.",
-   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
   },
@@ -3425,21 +3350,6 @@
    "answer": 3,
    "explanation": "By not holding the data, the company removes the exposure entirely, which is avoidance, and reduces its compliance scope.",
    "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "d5q-0196",
-   "q": "Which term describes a risk that remains after the organization has accepted it and applied controls?",
-   "choices": [
-    "Residual risk",
-    "Inherent risk",
-    "Control risk",
-    "Exposed risk"
-   ],
-   "answer": 0,
-   "explanation": "Residual risk must be within tolerance and approved by risk owners. Higher residual risk needs further treatment or formal acceptance.",
-   "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
   },

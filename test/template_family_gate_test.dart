@@ -22,7 +22,46 @@ String maskedStem(String stem) => stem
     .replaceAll(RegExp(r'\s+'), ' ')
     .trim();
 
+/// Families with more than two members, from a list of (id, stem) pairs. Split
+/// out so the rule itself can be tested without editing the bank.
+Map<String, List<String>> overfullFamilies(List<(String, String)> rows) {
+  final families = <String, List<String>>{};
+  for (final (id, stem) in rows) {
+    (families[maskedStem(stem)] ??= <String>[]).add(id);
+  }
+  return {
+    for (final e in families.entries)
+      if (e.value.length > 2) e.key: e.value
+  };
+}
+
 void main() {
+  test('a new family arriving with three members is caught', () {
+    // The gate counts families across the whole bank, so a family written for the
+    // first time with three members in one commit fails exactly like an old one
+    // that grew. This proves the rule fires on that shape, which is the case the
+    // next person to write questions will hit.
+    final rows = <(String, String)>[
+      ('new-1', 'A server has an MTBF of 100 hours and an MTTR of 4 hours. What is its availability?'),
+      ('new-2', 'A server has an MTBF of 500 hours and an MTTR of 9 hours. What is its availability?'),
+      ('new-3', 'A server has an MTBF of 900 hours and an MTTR of 1 hours. What is its availability?'),
+      ('ok-1', 'Which port does LDAPS use?'),
+      ('ok-2', 'Which port does LDAPS over TLS use?'),
+    ];
+    final over = overfullFamilies(rows);
+    expect(over, isNotEmpty,
+        reason: 'three new stems with only their numbers changed must fail');
+    expect(over.values.first, ['new-1', 'new-2', 'new-3']);
+  });
+
+  test('two members of a family are allowed', () {
+    final rows = <(String, String)>[
+      ('a', 'A server has an MTBF of 100 hours and an MTTR of 4 hours. What is its availability?'),
+      ('b', 'A server has an MTBF of 500 hours and an MTTR of 9 hours. What is its availability?'),
+    ];
+    expect(overfullFamilies(rows), isEmpty);
+  });
+
   test('no template family holds more than two questions', () {
     final families = <String, List<String>>{};
     for (final file in Directory('assets/questions').listSync()) {

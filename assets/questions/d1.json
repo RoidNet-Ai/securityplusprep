@@ -167,20 +167,6 @@
    "dom": "d1"
   },
   {
-   "id": "sp-073",
-   "q": "What does 'non-repudiation' provide?",
-   "choices": [
-    "Faster encryption",
-    "Anonymous communication",
-    "Deniability for senders",
-    "Proof of origin and delivery that a party cannot credibly deny"
-   ],
-   "answer": 3,
-   "explanation": "Digital signatures and logging give non-repudiation: evidence tying an action to an identity that cannot later be denied.",
-   "source": "SY0-801 objective 1.1 (security concepts and controls)",
-   "dom": "d1"
-  },
-  {
    "id": "sp-081",
    "q": "Hashing a password before storing it primarily protects...",
    "choices": [
@@ -4232,21 +4218,6 @@
    "dom": "d1"
   },
   {
-   "id": "d1q-0234",
-   "q": "Which key does a sender use to encrypt a message so only the recipient can read it?",
-   "choices": [
-    "The sender's private key",
-    "The sender's public key",
-    "The recipient's private key",
-    "The recipient's public key"
-   ],
-   "answer": 3,
-   "explanation": "Encrypting with the recipient's public key means only their private key can decrypt, which provides confidentiality.",
-   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
    "id": "d1q-0235",
    "q": "Which property does a digital signature provide in addition to integrity?",
    "choices": [
@@ -4317,21 +4288,6 @@
    ],
    "answer": 0,
    "explanation": "Unique salts mean identical passwords produce different hashes and precomputed tables are useless against them.",
-   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "d1q-0240",
-   "q": "Which technique makes password cracking slower by repeating hashing many times?",
-   "choices": [
-    "Key stretching with PBKDF2",
-    "Key stretching",
-    "Salting only",
-    "Data masking"
-   ],
-   "answer": 1,
-   "explanation": "Algorithms such as PBKDF2, bcrypt, and Argon2 add work per guess, which slows offline attacks.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -4467,21 +4423,6 @@
    ],
    "answer": 2,
    "explanation": "A CRL is published by the CA and checked by clients. Entries include the serial number and reason for revocation.",
-   "source": "SY0-801 objective 1.3 (cryptographic solutions)",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "d1q-0250",
-   "q": "Which protocol provides real time certificate status checking instead of downloading a full list?",
-   "choices": [
-    "SNMP",
-    "RADIUS",
-    "LDAP",
-    "OCSP"
-   ],
-   "answer": 3,
-   "explanation": "OCSP lets a client query the status of a single certificate. Stapling has the server include a signed response to improve privacy and speed.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"

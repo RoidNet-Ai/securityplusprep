@@ -4778,21 +4778,6 @@
    "dom": "d3"
   },
   {
-   "id": "d3q-0153",
-   "q": "Which backup type copies all data changed since the last full backup?",
-   "choices": [
-    "Incremental backup",
-    "Full backup",
-    "Image backup",
-    "Differential backup"
-   ],
-   "answer": 3,
-   "explanation": "Differentials grow each day but restore needs only the last full and the latest differential, which is simpler than many incrementals.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery)",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
    "id": "d3q-0154",
    "q": "Which rule suggests three copies of data on two media types with one copy offsite?",
    "choices": [
@@ -5014,21 +4999,6 @@
    "answer": 2,
    "explanation": "Splitting data across locations limits the harm of one location being breached, as used in some storage architectures.",
    "source": "SY0-801 domain 3 (Security Architecture)",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "d3q-0169",
-   "q": "Which technique obscures production data for use in test environments while keeping its format?",
-   "choices": [
-    "Data mining",
-    "Data archiving",
-    "Data tiering",
-    "Data masking"
-   ],
-   "answer": 3,
-   "explanation": "Masking creates realistic but safe values so developers can test without seeing real personal data.",
-   "source": "SY0-801 objective 3.3 (data protection)",
    "sh": "ok",
    "dom": "d3"
   },
@@ -5723,21 +5693,6 @@
    "dom": "d3"
   },
   {
-   "id": "d3q-0216",
-   "q": "Which technology allows multiple operating systems to run on one physical machine?",
-   "choices": [
-    "Proxy",
-    "Hub",
-    "Hypervisor",
-    "Firewall"
-   ],
-   "answer": 2,
-   "explanation": "A hypervisor manages virtual machines. Type 1 runs on hardware and type 2 runs on top of a host OS.",
-   "source": "SY0-801 domain 3 (Security Architecture)",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
    "id": "d3q-0217",
    "q": "Which hypervisor type runs directly on the hardware?",
    "choices": [
@@ -6033,21 +5988,6 @@
    ],
    "answer": 2,
    "explanation": "Structured data, such as rows with fixed fields, is easier to search and protect with field level controls than free form content.",
-   "source": "SY0-801 objective 3.3 (data protection)",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "d3q-0237",
-   "q": "Which data state describes a file stored on a laptop drive?",
-   "choices": [
-    "Data in transit",
-    "Data in use",
-    "Data in motion",
-    "Data at rest"
-   ],
-   "answer": 3,
-   "explanation": "At rest data sits in storage, so disk or file encryption protects it. In transit data is protected by transport encryption, and in use data is in memory.",
    "source": "SY0-801 objective 3.3 (data protection)",
    "sh": "ok",
    "dom": "d3"
