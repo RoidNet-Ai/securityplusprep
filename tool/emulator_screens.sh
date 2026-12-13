@@ -39,6 +39,20 @@ seed_progress() {
   adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
 }
 
+# Same seed, plus the debug-only exam clock override, so an emulator run can
+# prove the countdown and the auto-submit without sitting the full paper. The
+# app reads this key only under kDebugMode.
+seed_progress_shortclock() {
+  local locale="$1" seconds="$2"
+  seed_progress "$locale"
+  local xml
+  xml=$(printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n  <int name="flutter.debug_exam_clock_sec" value="%s" />\n</map>\n' "$seconds")
+  local b64
+  b64=$(printf '%s' "$xml" | base64 -w0)
+  adb shell "run-as $PKG sh -c 'echo $b64 | base64 -d | tail -n +2 >> shared_prefs/FlutterSharedPreferences.xml'" >/dev/null 2>&1 || true
+  adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
+}
+
 launch_with() {
   local locale="$1" theme="$2" route="${3:-}"
   adb shell am start -S -W -n "$PKG/.MainActivity" --ez shot true \
@@ -229,6 +243,20 @@ launch_with es dark
 shot 27_home_es
 if tap_text "Practicar este dominio"; then sleep 3; shot 28_quiz_es; fi
 
+
+# ---- Exam clock: the constant at t=0, then the wiring under a short clock ----
+# Frame 1 proves the clock starts at the configured limit: the full-mock tile is
+# opened and the paper is captured with its countdown at the top. Frame 2 proves
+# the countdown decrements and the paper submits itself, using the debug-only
+# prefs override so the run does not need ninety real minutes. Neither frame
+# proves the full-length sit.
+seed_progress en
+launch_with en light /exam
+if tap_text "Full-length mock"; then sleep 4; shot 30_fullmock_t0_en; fi
+
+seed_progress_shortclock en 12
+launch_with en light /exam
+if tap_text "Full-length mock"; then sleep 22; shot 31_fullmock_autosubmit_en; fi
 
 echo "--- screens ---"
 ls -l "$OUT"

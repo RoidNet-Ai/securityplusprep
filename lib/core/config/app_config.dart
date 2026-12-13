@@ -37,6 +37,12 @@ class AppConfig {
   static const int fullMockQuestionCount = 90;
   static const int fullMockDurationSec = 90 * 60;
 
+  /// Debug-only clock override, set from the seeded preferences so an emulator
+  /// run can prove the countdown and the auto-submit without sitting ninety
+  /// minutes. Always null in a release build: the guard is kDebugMode at the
+  /// only place it is read, and the release paper keeps the real clock.
+  static int? debugExamClockSec;
+
   /// Domain share of the paper, in manifest order: 16/24/19/27/14.
   static const List<double> domainWeights = [0.16, 0.24, 0.19, 0.27, 0.14];
 

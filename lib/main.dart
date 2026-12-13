@@ -16,6 +16,12 @@ import 'core/state/app_state.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
+  // Debug-only: an emulator run can shorten the exam clock through the seeded
+  // preferences, so the countdown and the auto-submit are provable on a device
+  // without sitting the full paper. A release build never sets this.
+  if (kDebugMode) {
+    AppConfig.debugExamClockSec = prefs.getInt('debug_exam_clock_sec');
+  }
 
   // Debug builds can be launched with intent extras for emulator screenshots.
   await applyShotExtras(prefs);

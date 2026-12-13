@@ -50,7 +50,8 @@ class ExamPage extends ConsumerWidget {
               return _ExamTile(
                 title: context.tr('examFullMock'),
                 count: paper.length,
-                timeSec: AppConfig.fullMockDurationSec,
+                timeSec: AppConfig.debugExamClockSec ??
+                    AppConfig.fullMockDurationSec,
                 icon: Icons.workspace_premium_outlined,
                 onTap: () {
                   if (paper.isEmpty) return;
@@ -60,7 +61,8 @@ class ExamPage extends ConsumerWidget {
                         questions: paper,
                         mode: QuizMode.exam,
                         categoryId: 'fullmock',
-                        timeLimitSec: AppConfig.fullMockDurationSec,
+                        timeLimitSec: AppConfig.debugExamClockSec ??
+                            AppConfig.fullMockDurationSec,
                       ));
                 },
               );
