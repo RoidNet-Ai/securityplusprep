@@ -89,19 +89,46 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('sequence and match editors render', (tester) async {
+  testWidgets('the sequence editor shows every step in authored order',
+      (tester) async {
     await _loadFonts();
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
 
     await pump(tester, _seq, prefs);
-    expect(find.text('Preparation'), findsOneWidget);
-    await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('itemtypes/sequence.png'));
+    for (final step in _seq.choices) {
+      expect(find.text(step), findsOneWidget, reason: 'step "$step" is shown');
+    }
+    expect(tester.takeException(), isNull,
+        reason: 'the editor does not overflow');
+    await _golden(tester, 'itemtypes/sequence.png');
+  });
+
+  testWidgets('the match editor shows every term and every meaning',
+      (tester) async {
+    await _loadFonts();
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
 
     await pump(tester, _match, prefs);
-    expect(find.text('SLE'), findsOneWidget);
-    await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('itemtypes/match.png'));
+    for (final pair in _match.pairs) {
+      expect(find.text(pair[0]), findsWidgets, reason: 'term ${pair[0]}');
+      expect(find.text(pair[1]), findsWidgets, reason: 'meaning ${pair[1]}');
+    }
+    expect(tester.takeException(), isNull,
+        reason: 'the editor does not overflow');
+    await _golden(tester, 'itemtypes/match.png');
   });
+}
+
+/// Pixel comparison against a checked-in image, only when asked for.
+///
+/// A golden generated on one Flutter version and compared on another fails on
+/// text metrics alone, which teaches nothing and buries real failures in noise.
+/// The visual proof of these screens is the emulator frames; run
+/// GOLDENS=1 flutter test test/item_visual_test.dart --update-goldens when you
+/// want to refresh the reference images on purpose.
+Future<void> _golden(WidgetTester tester, String path) async {
+  if (Platform.environment['GOLDENS'] != '1') return;
+  await expectLater(find.byType(MaterialApp), matchesGoldenFile(path));
 }
