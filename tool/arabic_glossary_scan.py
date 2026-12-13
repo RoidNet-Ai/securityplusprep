@@ -1,41 +1,118 @@
 #!/usr/bin/env python3
 """Scan the Arabic explanation bank against the agreed terminology.
 
-For each glossary entry: how many items use the canonical rendering, and how
-many use a variant. Nothing is changed here; the report is the product.
+Three checks, in order of how much they can be trusted.
+
+1. Variants: items that use a listed wrong wording. This can only catch a
+   mistake somebody already thought of, so it reads zero for as long as it is
+   blind. It is kept because a listed wording is cheap to check.
+
+2. Bound phrases: for a canonical that is a phrase whose head word never
+   stands alone (جدار must be جدار الحماية), every occurrence of the head has
+   to continue with the rest of the phrase. This needs no list of mistakes and
+   cannot go out of date, so it is the check to extend.
+
+3. Concept coverage: items whose English mentions the term but whose Arabic
+   never uses the canonical. This is the inverted form of check 1 and covers
+   every term, but it also flags honest paraphrases, so it reports rather than
+   fails. Read the count and decide per item.
+
+Usage: python3 tool/arabic_glossary_scan.py [bank.json]
+The optional bank path lets a past version of the bank be measured with the
+same rules, which is how the "how many would this have caught before" number
+is produced.
 """
 import json
+import re
 import sys
 
 GLOSSARY = 'tool/arabic_glossary.json'
 BANK = 'assets/questions/i18n/ar.json'
+EN_DIR = 'assets/questions'
+
+
+def load_english():
+    import glob
+    out = {}
+    for path in sorted(glob.glob(f'{EN_DIR}/d*.json')):
+        for q in json.load(open(path, encoding='utf-8')).get('questions', []):
+            out[q['id']] = q['explanation']
+    return out
 
 
 def main() -> int:
+    bank_path = sys.argv[1] if len(sys.argv) > 1 else BANK
     glossary = json.load(open(GLOSSARY, encoding='utf-8'))
-    bank = json.load(open(BANK, encoding='utf-8'))
-    print(f"{'term':14} {'canonical':22} {'items':>6} {'variants':>9}  detail")
-    total_variant_items = 0
-    strict_hits = []
+    bank = json.load(open(bank_path, encoding='utf-8'))
+    english = load_english()
+
+    print(f"{'term':26} {'canonical':20} {'items':>6} {'listed':>7} {'unbound':>8} {'coverage':>9}")
+    listed_items = set()
+    unbound = []
+    coverage_gaps = {}
     for e in glossary['entries']:
-        canon = sum(1 for v in bank.values() if e['canonical'] in v)
-        per_variant = []
-        variant_items = set()
+        canon = e['canonical']
+        items = sum(1 for v in bank.values() if canon in v)
+
+        listed = set()
         for var in e['variants']:
-            ids = [k for k, v in bank.items() if var in v]
-            if ids:
-                per_variant.append(f"{var}={len(ids)}")
-                variant_items.update(ids)
-        total_variant_items += len(variant_items)
-        if variant_items and e.get('strict'):
-            strict_hits.extend(sorted(variant_items))
-        print(f"{e['en']:14} {e['canonical']:22} {canon:6} {len(variant_items):9}  "
-              f"{', '.join(per_variant) if per_variant else '-'}"
-              f"{'  [STRICT]' if e.get('strict') else ''}")
-    print(f"\nitems using a non-canonical word: {total_variant_items}")
-    if strict_hits:
-        print(f"strict violations: {len(strict_hits)} -> {', '.join(strict_hits)}")
-    return 1 if strict_hits else 0
+            listed.update(k for k, v in bank.items() if var in v)
+        listed_items |= listed
+
+        # A head word that never stands alone must always be followed by the
+        # rest of the phrase.
+        bad_heads = []
+        head = e.get('head')
+        if head:
+            then = e['then']
+            then = then if isinstance(then, list) else [then]
+            for k, v in bank.items():
+                start = 0
+                while True:
+                    pos = v.find(head, start)
+                    if pos < 0:
+                        break
+                    rest = v[pos + len(head):]
+                    if not any(rest.startswith(t) for t in then):
+                        snippet = v[max(0, pos - 12):pos + len(head) + 18]
+                        bad_heads.append(f'{k}: …{snippet}…')
+                    start = pos + len(head)
+        unbound.extend(bad_heads)
+
+        # Items whose English uses the term but whose Arabic never uses the
+        # canonical wording.
+        gaps = []
+        pattern = e.get('match')
+        if pattern:
+            rx = re.compile(pattern, re.I)
+            for k, v in bank.items():
+                if k in english and rx.search(english[k]) and canon not in v:
+                    gaps.append(k)
+        coverage_gaps[e['en']] = gaps
+
+        print(f"{e['en']:26} {canon:20} {items:6} {len(listed):7} {len(bad_heads):8} "
+              f"{len(gaps):9}")
+
+    print(f"\nitems using a listed wrong wording: {len(listed_items)}")
+    for line in listed_items and sorted(listed_items)[:12]:
+        pass
+    if listed_items:
+        print('  ' + ', '.join(sorted(listed_items)[:12]))
+
+    print(f"items where a bound phrase broke: {len(unbound)}")
+    for line in unbound[:12]:
+        print(f'  {line}')
+
+    total_gaps = sum(len(v) for v in coverage_gaps.values())
+    print(f"items whose English names the term but whose Arabic never uses the "
+          f"canonical: {total_gaps}")
+    for term, gaps in sorted(coverage_gaps.items(), key=lambda kv: -len(kv[1])):
+        if gaps:
+            print(f'  {term}: {len(gaps)} -> {", ".join(gaps[:8])}')
+
+    # Only the first two checks fail the build: the third needs a human read.
+    failed = bool(listed_items or unbound)
+    return 1 if failed else 0
 
 
 if __name__ == '__main__':

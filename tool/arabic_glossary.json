@@ -9,7 +9,8 @@
     "البنية التحتية كخدمة"
    ],
    "strict": true,
-   "why": "The bank writes the service models as Latin acronyms (SaaS 6, PaaS 3). One Arabic spelling among them reads as a different product."
+   "why": "The bank writes the service models as Latin acronyms (SaaS 6, PaaS 3). One Arabic spelling among them reads as a different product.",
+   "match": "\\bIaaS\\b"
   },
   {
    "en": "PaaS",
@@ -19,7 +20,8 @@
     "النظام الأساسي كخدمة"
    ],
    "strict": true,
-   "why": "Same as IaaS."
+   "why": "Same as IaaS.",
+   "match": "\\bPaaS\\b"
   },
   {
    "en": "SaaS",
@@ -30,7 +32,8 @@
     "التطبيقات كخدمة"
    ],
    "strict": true,
-   "why": "Same as IaaS, and 'cloud' is not a synonym for SaaS: see the service-model scan."
+   "why": "Same as IaaS, and 'cloud' is not a synonym for SaaS: see the service-model scan.",
+   "match": "\\bSaaS\\b"
   },
   {
    "en": "scanner",
@@ -40,28 +43,32 @@
     "الماسح الضوئي"
    ],
    "strict": true,
-   "why": "المساحات is spaces. Three items said spaces where the English said scanners."
+   "why": "المساحات is spaces. Three items said spaces where the English said scanners.",
+   "match": "scann"
   },
   {
    "en": "adoption",
    "canonical": "اعتماد تطبيقات",
    "variants": [],
    "strict": false,
-   "why": "Phrase only. Bare اعتماد is a homograph here: بيانات اعتماد is credentials, الاعتماديات is dependencies, اعتمادها is certification, الاعتماد والتوثيق is approval. A stem match on اعتماد counted 113 items with nothing to do with adoption; reading them caught it."
+   "why": "Phrase only. Bare اعتماد is a homograph here: بيانات اعتماد is credentials, الاعتماديات is dependencies, اعتمادها is certification, الاعتماد والتوثيق is approval. A stem match on اعتماد counted 113 items with nothing to do with adoption; reading them caught it.",
+   "match": "adopt"
   },
   {
    "en": "vulnerability",
    "canonical": "ثغرة",
    "variants": [],
    "strict": false,
-   "why": "نقاط الضعف is weakness, a different concept (CWE vs CVE), so it is not a variant. Listed here so nobody merges them later."
+   "why": "نقاط الضعف is weakness, a different concept (CWE vs CVE), so it is not a variant. Listed here so nobody merges them later.",
+   "match": "vulnerab"
   },
   {
    "en": "exploit",
    "canonical": "استغلال",
    "variants": [],
    "strict": false,
-   "why": "مستغل appears as the adjective 'exploited', which is correct."
+   "why": "مستغل appears as the adjective 'exploited', which is correct.",
+   "match": "exploit"
   },
   {
    "en": "hash",
@@ -70,14 +77,16 @@
     "هاش"
    ],
    "strict": false,
-   "why": "No occurrence of هاش today; kept so it cannot creep in."
+   "why": "No occurrence of هاش today; kept so it cannot creep in.",
+   "match": "\\bhash|\\bdigest"
   },
   {
    "en": "obscurity",
    "canonical": "تعمية",
    "variants": [],
    "strict": false,
-   "why": "Read both items: the English word is obscurity in each, so تعمية is right. This entry was labelled encryption, which was the glossary being wrong."
+   "why": "Read both items: the English word is obscurity in each, so تعمية is right. This entry was labelled encryption, which was the glossary being wrong.",
+   "match": "obscur"
   },
   {
    "en": "firewall",
@@ -88,7 +97,13 @@
     "جدار نار"
    ],
    "strict": true,
-   "why": "Canonical جدار الحماية. The first variant list only had الجدار الناري, so seven items that said جدار النار or جدار نار passed the scan for days: a guard only catches the wording you list, so the list now carries every form seen in the bank."
+   "why": "Canonical جدار الحماية. The first variant list only had الجدار الناري, so seven items that said جدار النار or جدار نار passed the scan for days: a guard only catches the wording you list, so the list now carries every form seen in the bank.",
+   "match": "firewall",
+   "head": "جدار",
+   "then": [
+    " الحماية",
+    " حماية"
+   ]
   },
   {
    "en": "phishing",
@@ -97,21 +112,24 @@
     "تصيّد"
    ],
    "strict": false,
-   "why": "Article and spelling variants of one word; reported only."
+   "why": "Article and spelling variants of one word; reported only.",
+   "match": "phish"
   },
   {
    "en": "encryption",
    "canonical": "تشفير",
    "variants": [],
    "strict": false,
-   "why": "Canonical تشفير. The 11 ترميز items were read one by one and are tokenization or output encoding, not encryption; the 2 تعمية items are the obscurity pair above. Both belong to other concepts, so neither is a variant here."
+   "why": "Canonical تشفير. The 11 ترميز items were read one by one and are tokenization or output encoding, not encryption; the 2 تعمية items are the obscurity pair above. Both belong to other concepts, so neither is a variant here.",
+   "match": "encrypt"
   },
   {
    "en": "credentials",
    "canonical": "بيانات اعتماد",
    "variants": [],
    "strict": false,
-   "why": "The homograph that made the adoption row meaningless. Documented so a later edit does not collapse it into اعتماد alone."
+   "why": "The homograph that made the adoption row meaningless. Documented so a later edit does not collapse it into اعتماد alone.",
+   "match": "credential"
   },
   {
    "en": "availability",
@@ -120,7 +138,8 @@
     "التوفر"
    ],
    "strict": true,
-   "why": "CIA availability and uptime maths both use this. Two items had drifted to التوفر; the verb forms (يتوفر، تتوفر) are ordinary Arabic and are not variants."
+   "why": "CIA availability and uptime maths both use this. Two items had drifted to التوفر; the verb forms (يتوفر، تتوفر) are ordinary Arabic and are not variants.",
+   "match": "availab"
   },
   {
    "en": "integrity",
@@ -129,7 +148,8 @@
     "النزاهة"
    ],
    "strict": true,
-   "why": "The bank chose السلامة throughout (32 English integrity items, zero النزاهة). Recorded so it stays one word. Note: السلامة also renders safety in a few items; context separates them, and picking a different word for safety is a style call left open."
+   "why": "The bank chose السلامة throughout (32 English integrity items, zero النزاهة). Recorded so it stays one word. Note: السلامة also renders safety in a few items; context separates them, and picking a different word for safety is a style call left open.",
+   "match": "integrity"
   },
   {
    "en": "authorization",
@@ -138,28 +158,32 @@
     "التخويل"
    ],
    "strict": false,
-   "why": "Recorded, not enforced. The bank splits authorization between التصريح (4 authorization items) and التفويض (5), and both read correctly, so the choice belongs to a native reader. التفويض is left out of the variant list because it also carries delegation in 5 more items, which would make the count lie. التخويل is listed so a third word cannot creep in."
+   "why": "Recorded, not enforced. The bank splits authorization between التصريح (4 authorization items) and التفويض (5), and both read correctly, so the choice belongs to a native reader. التفويض is left out of the variant list because it also carries delegation in 5 more items, which would make the count lie. التخويل is listed so a third word cannot creep in.",
+   "match": "authoriz"
   },
   {
    "en": "tokenization",
    "canonical": "الترميز بالرموز",
    "variants": [],
    "strict": false,
-   "why": "Bare الترميز carries both encoding (11 items) and tokenization in this bank, so a reader can conflate them. sp-061 already says الترميز بالرموز, which disambiguates without changing the word; new items should use that phrase. Recorded, not enforced."
+   "why": "Bare الترميز carries both encoding (11 items) and tokenization in this bank, so a reader can conflate them. sp-061 already says الترميز بالرموز, which disambiguates without changing the word; new items should use that phrase. Recorded, not enforced.",
+   "match": "tokeni[sz]"
   },
   {
    "en": "access control",
    "canonical": "ضبط الوصول",
    "variants": [],
    "strict": false,
-   "why": "Recorded, not enforced. The bank says ضبط الوصول in 12 items and التحكم بالوصول in 3, with ضوابط الوصول in 2 more. All three read correctly; ضبط الوصول is the majority and the one to prefer in new items. Leaving the variants list empty keeps the scan honest about a split that is a style call."
+   "why": "Recorded, not enforced. The bank says ضبط الوصول in 12 items and التحكم بالوصول in 3, with ضوابط الوصول in 2 more. All three read correctly; ضبط الوصول is the majority and the one to prefer in new items. Leaving the variants list empty keeps the scan honest about a split that is a style call.",
+   "match": "access control"
   },
   {
    "en": "symmetric encryption",
    "canonical": "التشفير المتناظر",
    "variants": [],
    "strict": false,
-   "why": "Changed from التشفير المتماثل on the user-facing decision that symmetric is المتناظر in standard Arabic technical usage. That frees المتماثل for homomorphic. No variants listed, because التشفير المتماثل is now the canonical for homomorphic and a variant list would flag the right answer."
+   "why": "Changed from التشفير المتماثل on the user-facing decision that symmetric is المتناظر in standard Arabic technical usage. That frees المتماثل for homomorphic. No variants listed, because التشفير المتماثل is now the canonical for homomorphic and a variant list would flag the right answer.",
+   "match": "symmetric"
   },
   {
    "en": "homomorphic encryption",
@@ -169,7 +193,8 @@
     "المتجانس"
    ],
    "strict": true,
-   "why": "One word for it after three were in use. المخططات المتماثلة الشكل and التشفير المتجانس are retired; strict so neither comes back."
+   "why": "One word for it after three were in use. المخططات المتماثلة الشكل and التشفير المتجانس are retired; strict so neither comes back.",
+   "match": "homomorph"
   }
  ]
 }
