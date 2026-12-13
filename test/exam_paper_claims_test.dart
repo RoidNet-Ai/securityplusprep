@@ -56,6 +56,10 @@ void main() {
     for (final locale in ['en', 'es', 'ar']) {
       expect(Strings(locale).t('examFullMockNote'), contains(words![locale]!),
           reason: '$locale note does not say there are $domains domains');
+      // The what-is-new note names the same count, so it drifts the same way.
+      expect(Strings(locale).t('whatsNewBody'), contains(words[locale]!),
+          reason: '$locale what-is-new note does not say there are $domains '
+              'domains');
     }
   });
 }
