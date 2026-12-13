@@ -65,3 +65,4 @@ SPN
 Syslog Windows sudo systemd AZ RMM GDPR
 CT SOCKS
 PFS ECDHE bcrypt PBKDF2 Argon2
+DDoS
