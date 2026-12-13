@@ -7687,6 +7687,36 @@
    "source": "SY0-801 objective 2.4 (denial of service)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0400",
+   "q": "Malware on a workstation keeps resolving its command-and-control domain successfully. Which control stops that resolution without touching the workstation?",
+   "choices": [
+    "Point the internal resolver at a DNS sinkhole that answers the known bad names with a dead address",
+    "Clear the workstation's ARP cache",
+    "Disable NetBIOS on the workstation",
+    "Raise the TTL on the domain's records"
+   ],
+   "answer": 0,
+   "explanation": "A sinkhole answers queries for known malicious names with an address that goes nowhere, so the implant cannot reach its controller, and the queries themselves become an alert source.",
+   "source": "CompTIA SY0-801 objectives 2.4 (indicators of malicious activity, DNS sinkholes as a mitigation)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0401",
+   "q": "A share is published to a group with Full Control, but the NTFS permissions on its folder allow only Read. What does a member of that group actually get?",
+   "choices": [
+    "Read, because the effective permission is the most restrictive of the share and NTFS permissions",
+    "Full Control, because share permissions are evaluated first",
+    "Full Control, because NTFS only applies locally",
+    "Nothing, because the two permission models cannot be combined"
+   ],
+   "answer": 0,
+   "explanation": "When a resource is reached through a share, Windows applies the share permission and the NTFS permission and grants the narrower of the two. Full Control on the share plus Read on the folder is Read.",
+   "source": "CompTIA SY0-801 objectives 2.5 (file and directory permissions)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }

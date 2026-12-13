@@ -6805,6 +6805,21 @@
    "source": "SY0-801 objective 3.2 (network segmentation)",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0258",
+   "q": "A switch port must admit only devices that authenticate with a certificate before it carries any traffic. Which control does that?",
+   "choices": [
+    "IEEE 802.1X with EAP-TLS",
+    "Port mirroring to an IDS",
+    "A MAC address allow list on the port",
+    "DHCP snooping on the VLAN"
+   ],
+   "answer": 0,
+   "explanation": "802.1X holds the port in an unauthorized state until the supplicant authenticates; with EAP-TLS the device proves itself with a certificate, so a cloned MAC address alone does not get access.",
+   "source": "CompTIA SY0-801 objectives 3.2 (secure network designs: port security, 802.1X)",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }

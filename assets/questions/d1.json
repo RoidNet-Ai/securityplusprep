@@ -6235,6 +6235,36 @@
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
+  },
+  {
+   "id": "d1q-0346",
+   "q": "A server runs SELinux in enforcing mode. A process with the right file permissions is still denied access to a file. What decided the denial?",
+   "choices": [
+    "A mandatory access control policy that labels processes and files",
+    "The file's discretionary owner permissions",
+    "The filesystem's journal replay",
+    "The user's password age policy"
+   ],
+   "answer": 0,
+   "explanation": "SELinux and AppArmor enforce mandatory access control: every process and file carries a label, and the policy decides whether the label pair may interact, regardless of the traditional owner/group bits.",
+   "source": "CompTIA SY0-801 objectives 1.2 (security implications of proper hardening, including MAC); CLF-style reference: SELinux documentation",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0347",
+   "q": "Two departments share one database server, and the security team is told to prevent one department from inferring the other's data through timing of queries. What is this class of problem called?",
+   "choices": [
+    "A covert channel",
+    "A downgrade attack",
+    "A replay attack",
+    "A cross-site scripting flaw"
+   ],
+   "answer": 0,
+   "explanation": "A covert channel moves information through a path that was never intended for communication, such as timing or storage shared by two parties. Preventing it means controlling the shared resource, not the data itself.",
+   "source": "CompTIA SY0-801 objectives 1.3 (covert channels and other threat actor techniques)",
+   "sh": "ok",
+   "dom": "d1"
   }
  ]
 }

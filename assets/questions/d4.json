@@ -8301,6 +8301,36 @@
    "source": "SY0-801 objective 4.8 (incident response testing)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0356",
+   "q": "An analyst reads a syslog record with priority 3 for a router's interface. What does the 3 mean?",
+   "choices": [
+    "An error condition",
+    "An emergency the device cannot survive",
+    "An informational message",
+    "A debugging message"
+   ],
+   "answer": 0,
+   "explanation": "Syslog severities run 0 emergency, 1 alert, 2 critical, 3 error, 4 warning, 5 notice, 6 informational, 7 debug. A 3 is an error: something failed but the device is still running.",
+   "source": "CompTIA SY0-801 objectives 4.4 (log data and severity levels); RFC 5424 severity values",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0357",
+   "q": "After an incident, a workstation's volatile evidence must be captured in the right order. Which item is collected first?",
+   "choices": [
+    "The contents of RAM",
+    "The filesystem journal on disk",
+    "A full disk image",
+    "The archived logs on the log server"
+   ],
+   "answer": 0,
+   "explanation": "Order of volatility starts with the most perishable: CPU cache and RAM, then network state, then disk, then backups and archived logs. RAM goes before anything on disk.",
+   "source": "CompTIA SY0-801 objectives 4.8 (incident response: order of volatility)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

@@ -4974,6 +4974,51 @@
    "source": "SY0-801 objective 5.1 (data classification)",
    "sh": "ok",
    "dom": "d5"
+  },
+  {
+   "id": "d5q-0281",
+   "q": "A financial entity in the EU must show it can keep IT services running through disruption and report major incidents to regulators. Which regulation sets that duty?",
+   "choices": [
+    "DORA, the Digital Operational Resilience Act",
+    "PCI DSS 4.0",
+    "HIPAA",
+    "SOX section 404"
+   ],
+   "answer": 0,
+   "explanation": "DORA sets digital operational resilience requirements for EU financial entities, including ICT risk management, incident reporting to competent authorities, and testing of operational resilience.",
+   "source": "CompTIA SY0-801 objectives 5.1 (regulations, standards and frameworks); Regulation (EU) 2022/2554 (DORA)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0282",
+   "q": "A controller suffers a personal data breach that risks individuals' rights. Within what period must it notify the supervisory authority under the GDPR?",
+   "choices": [
+    "72 hours of becoming aware of the breach",
+    "24 hours of becoming aware of the breach",
+    "30 days of the end of the quarter",
+    "One calendar month from the incident"
+   ],
+   "answer": 0,
+   "explanation": "Article 33 requires notification to the supervisory authority without undue delay and where feasible within 72 hours of becoming aware, unless the breach is unlikely to result in a risk to rights and freedoms.",
+   "source": "CompTIA SY0-801 objectives 5.1 (data protection regulation); GDPR Article 33",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0283",
+   "q": "Two organisations agree to work together on incident response and share threat intelligence, without either taking on the other's obligations to customers. Which agreement records that?",
+   "choices": [
+    "A memorandum of agreement",
+    "A service level agreement",
+    "A business partners agreement for resale",
+    "A non-disclosure agreement"
+   ],
+   "answer": 0,
+   "explanation": "An MOA records a shared understanding between parties who cooperate on a defined activity, with no sale or resale of services. An SLA sets service levels and a BPA covers a partnership that sells or resells.",
+   "source": "CompTIA SY0-801 objectives 5.4 (contracts and agreements: MOA, SLA, BPA, NDA)",
+   "sh": "ok",
+   "dom": "d5"
   }
  ]
 }
