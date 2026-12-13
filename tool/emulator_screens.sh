@@ -132,9 +132,21 @@ if tap_text "الإعدادات"; then
   if tap_text "فاتح"; then
     sleep 2
     shot 09_settings_ar_light
+    # The whole walk again on the light canvas: a table that reads well on dark
+    # ground can collapse on cream, so every claimed screen is checked in both.
+    if tap_text "قاموس الاختصارات"; then
+      sleep 2
+      adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+      sleep 1
+      shot 10_glossary_ar_light
+    fi
     adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
     sleep 2
-    shot 10_home_ar_light
+    shot 11_home_ar_light
+    if tap_text "تدرب على هذا المجال"; then sleep 3; shot 12_quiz_ar_light; fi
+    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+    sleep 2
+    if tap_text "الإعدادات"; then sleep 2; shot 13_settings_ar_light; fi
   fi
 fi
 
