@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/billing/billing.dart';
 import '../../core/billing/store.dart';
 import '../../core/l10n/digits.dart';
+import '../../core/l10n/money.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 
@@ -71,24 +72,21 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     if (mounted) context.pop();
   }
 
-  /// The per-week and per-month notes are amounts like the card prices, so they
-  /// follow the reader's digits while the currency code stays as the store
-  /// returned it (the rule lives in digits.dart, with a test over both cases).
-  String _perWeek(BuildContext context, StorePlan p) {
-    final lang = Localizations.localeOf(context).languageCode;
-    return context.tr('perWeek', {
-      'price': localizeDigits(
-          '${p.currency} ${(p.price / 52).toStringAsFixed(2)}', lang),
-    });
+  /// The per-week and per-month notes are amounts the app works out itself, not
+  /// prices the store quoted, so they go through formatMoney: the currency decides
+  /// how many decimals there are, the reader's language decides the digits, and
+  /// the figure carries the approximate mark because the store's price is the
+  /// price the buyer is charged.
+  String _derived(BuildContext context, StorePlan p, int periods) {
+    final locale = Localizations.localeOf(context).toString();
+    return formatMoney(p.price / periods, p.currency, locale, approximate: true);
   }
 
-  String _perMonth(BuildContext context, StorePlan p) {
-    final lang = Localizations.localeOf(context).languageCode;
-    return context.tr('perMonth', {
-      'price': localizeDigits(
-          '${p.currency} ${(p.price / 12).toStringAsFixed(2)}', lang),
-    });
-  }
+  String _perWeek(BuildContext context, StorePlan p) =>
+      context.tr('perWeek', {'price': _derived(context, p, 52)});
+
+  String _perMonth(BuildContext context, StorePlan p) =>
+      context.tr('perMonth', {'price': _derived(context, p, 12)});
 
   @override
   Widget build(BuildContext context) {
