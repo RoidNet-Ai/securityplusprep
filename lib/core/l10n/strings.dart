@@ -273,44 +273,78 @@ class Strings {
       'cat_d4': 'Security Operations',
       'cat_d5': 'Program Management',
       'guide_d1_title': '''General Security Concepts (16%)''',
-      'guide_d1_body': '''This domain is the exam's foundation: security control types, change management and cryptographic solutions.
+      'guide_d1_body': '''هذا المجال أساس الاختبار: أنواع الضوابط الأمنية، وإدارة التغيير، والحلول التشفيرية.
 
-How to study: learn to name the control type (technical, managerial, operational, physical; preventive, detective, corrective) for any example. For crypto, know what each tool proves: hashing gives integrity, signatures give non-repudiation, certificates bind keys to identities.
+طريقة الدراسة:
+تعلم تسمية نوع الضابط لأي مثال: تقني أو إداري أو تشغيلي أو مادي، وقائي أو كاشف أو تصحيحي.
+في التشفير، اعرف ما يثبته كل أداة: التجزئة تعطي السلامة، والتوقيعات تعطي عدم الإنكار، والشهادات تربط المفاتيح بالهويات.
 
-Watch for: salting vs key stretching, symmetric vs asymmetric trade-offs, and why change management approvals come before deployment.''',
+انتبه إلى:
+الفرق بين تمليح التجزئة وإطالة المفتاح.
+المتماثل مقابل غير المتماثل.
+لماذا تسبق موافقات التغيير النشر.''',
       'guide_d2_title': '''Threats, Vulnerabilities, and Attacks (24%)''',
-      'guide_d2_body': '''The largest domain after operations: threat actors, attack vectors, indicators of malicious activity, vulnerabilities and AI risks.
+      'guide_d2_body': '''أكبر مجال بعد العمليات: جهات التهديد، ونواقل الهجوم، ومؤشرات النشاط الخبيث، والثغرات، ومخاطر الذكاء الاصطناعي.
 
-How to study: for every attack name, learn one line of 'how it works' and one line of 'how you would spot it'. Phishing variants, injection attacks, credential attacks and malware types are recall-heavy; indicators (beaconing, impossible travel, odd DNS) reward pattern recognition.
+طريقة الدراسة:
+لكل هجوم، احفظ سطرًا عن كيفية عمله وسطرًا عن كيفية اكتشافه.
+أنواع التصيد والحقن وهجمات بيانات الاعتماد والبرمجيات الخبيثة حفظ محض.
+المؤشرات (النداء المتكرر، السفر المستحيل، استعلامات أسماء النطاقات الغريبة) تكافئ تمييز الأنماط.
 
-Watch for: the difference between vulnerability classes (SQLi, XSS, SSRF, path traversal) and between threat actors' motivations.''',
+انتبه إلى:
+الفرق بين أصناف الثغرات: حقن قواعد البيانات، والبرمجة النصية عبر المواقع، وتزوير الطلبات من الخادم، واجتياز المسار.
+الفرق بينها وبين دوافع جهات التهديد.''',
       'guide_d3_title': '''Security Architecture (19%)''',
-      'guide_d3_body': '''Design-side security: architecture models, secure infrastructure, data protection, resilience and recovery. Most port and protocol questions live here.
+      'guide_d3_body': '''الأمان من جهة التصميم: نماذج البنية، والبنية التحتية الآمنة، وحماية البيانات، والمرونة والتعافي.
+معظم أسئلة المنافذ والبروتوكولات هنا.
 
-How to study: ports are pure memory - drill them daily in short sets. For design questions, ask what the scenario protects (confidentiality, availability, integrity) and pick the simplest control that does it.
+طريقة الدراسة:
+المنافذ حفظ محض، فدربها يوميًا في جولات قصيرة.
+في أسئلة التصميم، اسأل ما الذي يحميه السيناريو: السرية أم التوفر أم السلامة.
+ثم اختر أبسط ضابط يحققه.
 
-Watch for: RAID levels, backup types and site tiers (hot/warm/cold) - they differ only in cost versus recovery speed.''',
+انتبه إلى:
+مستويات مصفوفات الأقراص.
+أنواع النسخ الاحتياطي.
+مستويات المواقع (الساخن والدافئ والبارد): تختلف فقط في الكلفة مقابل سرعة التعافي.''',
       'guide_d4_title': '''Security Operations (27%)''',
-      'guide_d4_body': '''The biggest domain: hardening, monitoring, vulnerability management, identity and access, automation, incident response and investigations.
+      'guide_d4_body': '''أكبر مجال: التحصين، والمراقبة، وإدارة الثغرات، والهوية والوصول، والتشغيل الآلي، والاستجابة للحوادث، والتحقيقات.
 
-How to study: learn the incident response order cold (preparation, detection, containment, recovery, lessons learned) and practise reading log scenarios: what fired, what it means, what to do first. IAM questions reward the least-privilege answer.
+طريقة الدراسة:
+احفظ ترتيب الاستجابة للحوادث عن ظهر قلب: التحضير، ثم الكشف، ثم الاحتواء، ثم التعافي، ثم الدروس المستفادة.
+تدرب على قراءة سيناريوهات السجلات: ما الذي انطلق، وماذا يعني، وما أول خطوة.
+في أسئلة الهوية، تفوز غالبًا إجابة الامتياز الأدنى.
 
-Watch for: SIEM/EDR/SOAR roles, evidence handling (order of volatility, chain of custody) and vulnerability handling order: identify, prioritize, remediate, validate.''',
+انتبه إلى:
+أدوار إدارة معلومات الأمن.
+كشف الاستجابة على الأجهزة.
+التنسيق والأتمتة والاستجابة.
+التعامل مع الأدلة: ترتيب التطاير وسلسلة الحفظ.
+ترتيب معالجة الثغرات: تحديد، ثم أولوية، ثم معالجة، ثم تحقق.''',
       'guide_d5_title': '''Program Management and Oversight (14%)''',
-      'guide_d5_body': '''The business side: governance, risk, compliance, third-party risk, audits and security awareness.
+      'guide_d5_body': '''جانب الأعمال: الحوكمة، والمخاطر، والامتثال، ومخاطر الأطراف الثالثة، والتدقيق، والتوعية الأمنية.
 
-How to study: know which document does what - policies set rules, standards set requirements, procedures set steps. For risk, practise the math (SLE, ALE, ARO) until it is automatic, and learn the risk responses: accept, avoid, transfer, mitigate.
+طريقة الدراسة:
+اعرف وظيفة كل وثيقة: السياسات تضع القواعد، والمعايير تضع المتطلبات، والإجراءات تضع الخطوات.
+في المخاطر، تدرب على الحساب حتى يصبح آليًا: التوقع المنفرد للخسارة، والخسارة السنوية المتوقعة، ومعدل الحدوث السنوي.
+احفظ استجابات المخاطر: القبول، والتجنب، والنقل، والتخفيف.
 
-Watch for: third-party questions (vendor reviews, agreements) and privacy concepts (PII vs PHI, data owner vs custodian).''',
+انتبه إلى:
+أسئلة الأطراف الثالثة: مراجعات الموردين والاتفاقيات.
+مفاهيم الخصوصية: البيانات الشخصية مقابل البيانات الصحية المحمية، ومالك البيانات مقابل أمينها.''',
 
       'questionsEnglishNote': 'Questions and explanations are in English, as on the real exam. Only the app itself is in your language.',
       'settingsWhatsNew': '''What's new''',
       'whatsNewTitle': '''What's new''',
-      'whatsNewBody': '''The bank is now organised by the five official Security+ V8 exam domains: General Security Concepts; Threats, Vulnerabilities, and Attacks; Security Architecture; Security Operations; and Security Program Management and Oversight.
+      'whatsNewBody': '''أصبح بنك الأسئلة منظمًا بحسب المجالات الخمسة الرسمية لاختبار سيكيوريتي بلس الإصدار الثامن:
+المفاهيم الأمنية العامة، والتهديدات والثغرات والهجمات، والبنية الأمنية، والعمليات الأمنية، وإدارة البرامج والإشراف.
 
-New item types in practice: put incident response steps in order, and match terms to their meanings.
+أنواع جديدة من الأسئلة في التدريب:
+رتب خطوات الاستجابة للحوادث.
+طابق المصطلحات مع معانيها.
 
-Every question still carries its own explanation and source reference. A short study guide for each domain is under Settings > Study guides.''',
+كل سؤال ما زال يحمل شرحه ومرجعه المصدري.
+تجد دليل دراسة قصيرًا لكل مجال في الإعدادات ضمن أدلة الدراسة.''',
       'settingsGuides': '''Study guides''',
       'guidesTitle': '''Study guides''',
       'guidesSub': '''A short orientation for each question area before you start drilling.''',
@@ -744,7 +778,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'retry': 'إعادة المحاولة',
       'welcomeTitle': 'استعد لاختبار سيكيوريتي بلس',
       'welcomeSub': 'تدريب يتبع تقدمك، مع شرح لكل إجابة ومصدرها.',
-      'welcomeB1': 'أسئلة أصلية متوافقة مع أهداف امتحان كومبتيا العامة',
+      'welcomeB1': 'أسئلة أصلية متوافقة مع أهداف اختبار كومبتيا العامة',
       'welcomeB2': 'اختبارات تجريبية بوقت محدد ودرجة النجاح الحقيقية',
       'welcomeB3': 'تابع تقدمك ومواضيعك الضعيفة',
       'settingsLanguage': 'اللغة',
@@ -801,9 +835,9 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'cat_d4': 'العمليات الأمنية',
       'cat_d5': 'إدارة برامج الأمن',
       'guide_d1_title': '''المفاهيم الأمنية العامة (١٦٪)''',
-      'guide_d1_body': '''هذا المجال أساس الامتحان: أنواع الضوابط الأمنية وادارة التغيير والحلول التشفيرية.
+      'guide_d1_body': '''هذا المجال أساس الاختبار: أنواع الضوابط الأمنية وإدارة التغيير والحلول التشفيرية.
 
-طريقة الدراسة: تعلم تسمية نوع الضابط (تقني أو إداري أو تشغيلي أو مادي؛ وقائي أو كاشف أو تصحيحي) لاي مثال، في التشفير، اعرف ما يثبته كل أداة: التجزئة تعطي السلامة، والتوقيعات تعطي عدم الانكار، والشهادات تربط المفاتيح بالهويات.
+طريقة الدراسة: تعلم تسمية نوع الضابط (تقني أو إداري أو تشغيلي أو مادي؛ وقائي أو كاشف أو تصحيحي) لاي مثال، في التشفير، اعرف ما يثبته كل أداة: التجزئة تعطي السلامة، والتوقيعات تعطي عدم الإنكار، والشهادات تربط المفاتيح بالهويات.
 
 انتبه إلى: الفرق بين تمليح التجزئة واطالة المفتاح، والمتماثل مقابل غير المتماثل، ولماذا تسبق موافقات التغيير النشر.''',
       'guide_d2_title': '''التهديدات والثغرات والهجمات (٢٤٪)''',
@@ -817,9 +851,9 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
 
 طريقة الدراسة: المنافذ حفظ محض، فدربها يوميًا في جولات قصيرة، في أسئلة التصميم اسأل ما الذي يحميه السيناريو (السرية أم التوفر أم السلامة) واختر أبسط ضابط يحققه.
 
-انتبه إلى: مستويات مصفوفات الأقراص وانواع النسخ الاحتياطي ومستويات المواقع (الساخن والدافئ والبارد): تختلف فقط في الكلفة مقابل سرعة التعافي.''',
+انتبه إلى: مستويات مصفوفات الأقراص وأنواع النسخ الاحتياطي ومستويات المواقع (الساخن والدافئ والبارد): تختلف فقط في الكلفة مقابل سرعة التعافي.''',
       'guide_d4_title': '''العمليات الأمنية (٢٧٪)''',
-      'guide_d4_body': '''أكبر مجال: التحصين والمراقبة وادارة الثغرات والهوية والوصول والتشغيل الآلي والاستجابة للحوادث والتحقيقات.
+      'guide_d4_body': '''أكبر مجال: التحصين والمراقبة وإدارة الثغرات والهوية والوصول والتشغيل الآلي والاستجابة للحوادث والتحقيقات.
 
 طريقة الدراسة: احفظ ترتيب الاستجابة للحوادث عن ظهر قلب (التحضير ثم الكشف ثم الاحتواء ثم التعافي ثم الدروس المستفادة) وتدرب على قراءة سيناريوهات السجلات: ما الذي انطلق وماذا يعني وما أول خطوة، في أسئلة الهوية تفوز غالبًا إجابة الامتياز الأدنى.
 
@@ -833,7 +867,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'questionsEnglishNote': 'الأسئلة والشروح بالإنجليزية، كما في الاختبار الحقيقي. التطبيق وحده بلغتك.',
       'settingsWhatsNew': '''ما الجديد''',
       'whatsNewTitle': '''ما الجديد''',
-      'whatsNewBody': '''أصبح بنك الأسئلة منظمًا بحسب المجالات الخمسة الرسمية لامتحان سيكيوريتي بلس الإصدار الثامن: المفاهيم الأمنية العامة؛ التهديدات والثغرات والهجمات؛ البنية الأمنية؛ العمليات الأمنية؛ وادارة البرامج والاشراف.
+      'whatsNewBody': '''أصبح بنك الأسئلة منظمًا بحسب المجالات الخمسة الرسمية لاختبار سيكيوريتي بلس الإصدار الثامن: المفاهيم الأمنية العامة؛ التهديدات والثغرات والهجمات؛ البنية الأمنية؛ العمليات الأمنية؛ وإدارة البرامج والإشراف.
 
 أنواع جديدة من الأسئلة في التدريب: رتب خطوات الاستجابة للحوادث، وطابق المصطلحات مع معانيها.
 
