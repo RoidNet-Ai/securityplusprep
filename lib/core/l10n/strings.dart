@@ -153,6 +153,8 @@ class Strings {
 
       // Search
       'searchHint': 'Search questions, ports, acronyms...',
+      'searchPrompt':
+          'Type at least two letters to search the whole bank.',
       'searchEmpty': 'No matches. Try another word.',
 
       // Stats
@@ -422,6 +424,8 @@ Every question still carries its own explanation and source reference. A short s
       'reviewEmptyBookmarks': 'Aún no hay guardadas. Toca el icono de marcador en cualquier pregunta.',
       'reviewCleared': 'Se quita de falladas tras dos respuestas correctas seguidas',
       'searchHint': 'Busca preguntas, temas, reglas...',
+      'searchPrompt':
+          'Escribe al menos dos letras para buscar en todo el banco.',
       'searchEmpty': 'Sin resultados. Prueba con otra palabra.',
       'statsTitle': 'Tus datos',
       'statsAnswered': 'Respondidas',
@@ -679,6 +683,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'reviewEmptyBookmarks': 'لا توجد أسئلة محفوظة بعد، اضغط على أيقونة الحفظ في أي سؤال.',
       'reviewCleared': 'يُزال من الخاطئة بعد إجابتين صحيحتين متتاليتين',
       'searchHint': 'ابحث في الأسئلة والمنافذ والاختصارات…',
+      'searchPrompt': 'اكتب حرفين على الأقل للبحث في كل البنك.',
       'searchEmpty': 'لا نتائج، جرّب كلمة أخرى.',
       'statsTitle': 'إحصاءاتك',
       'statsAnswered': 'المُجاب عنها',

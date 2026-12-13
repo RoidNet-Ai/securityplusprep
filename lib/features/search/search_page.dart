@@ -57,7 +57,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                     padding: const EdgeInsets.all(24),
                     child: Text(
                       _query.length < 2
-                          ? context.tr('searchHint')
+                          ? context.tr('searchPrompt')
                           : context.tr('searchEmpty'),
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodyMedium,
