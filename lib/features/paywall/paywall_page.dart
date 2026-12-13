@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
 
 import '../../core/billing/billing.dart';
+import '../../core/billing/store.dart';
 import '../../core/debug/shot_mode.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
@@ -52,25 +52,16 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   bool get _demo =>
       kDebugMode && debugShotDemoPaywall && _demoPrices.isNotEmpty;
 
-  String? _kind(Package p) {
-    final id = p.storeProduct.identifier;
-    for (final k in _order) {
-      if (id.contains(k)) return k;
-    }
-    return null;
-  }
-
-  Map<String, Package> _packages(Offering? o) {
-    final out = <String, Package>{};
+  Map<String, StorePlan> _packages(StoreOfferings? o) {
+    final out = <String, StorePlan>{};
     if (o == null) return out;
-    for (final p in o.availablePackages) {
-      final k = _kind(p);
-      if (k != null) out[k] = p;
+    for (final p in o.plans) {
+      if (_order.contains(p.kind)) out[p.kind] = p;
     }
     return out;
   }
 
-  String _defaultKind(Map<String, Package> pk) {
+  String _defaultKind(Map<String, StorePlan> pk) {
     final w = ref.read(progressProvider).testWindow;
     if ((w == 'soon' || w == 'month') && pk.containsKey(BillingConfig.monthly)) {
       return BillingConfig.monthly;
@@ -87,7 +78,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     if (!widget.args.welcome &&
         !progress.welcomeShown &&
         billing.welcome != null &&
-        billing.welcome!.availablePackages.isNotEmpty) {
+        billing.welcome!.plans.isNotEmpty) {
       await notifier.markPaywall(welcome: true);
       if (!mounted) return;
       context.pushReplacement('/paywall',
@@ -97,17 +88,12 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     if (mounted) context.pop();
   }
 
-  String _perWeek(BuildContext context, Package p) {
-    final sp = p.storeProduct;
-    return context.tr('perWeek',
-        {'price': '${sp.currencyCode} ${(sp.price / 52).toStringAsFixed(2)}'});
-  }
+  String _perWeek(BuildContext context, StorePlan p) => context.tr('perWeek', {
+        'price': '${p.currency} ${(p.price / 52).toStringAsFixed(2)}'
+      });
 
-  String _perMonth(BuildContext context, Package p) {
-    final sp = p.storeProduct;
-    return context.tr('perMonth',
-        {'price': '${sp.currencyCode} ${(sp.price / 12).toStringAsFixed(2)}'});
-  }
+  String _perMonth(BuildContext context, StorePlan p) => context.tr('perMonth',
+      {'price': '${p.currency} ${(p.price / 12).toStringAsFixed(2)}'});
 
   @override
   Widget build(BuildContext context) {
@@ -131,7 +117,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     final langCode = Localizations.localeOf(context).languageCode;
     // The plan the page is acting on: the store package when one loaded, the
     // tapped card during a debug screenshot run, and nothing otherwise.
-    final activeKind = sel != null ? _kind(sel) : (demo ? _selected : null);
+    final activeKind = sel != null ? sel.kind : (demo ? _selected : null);
     final headline = switch (widget.args.source) {
       PaywallSource.limit => context.tr('paywallLimitTitle'),
       PaywallSource.result => context.tr('paywallResultTitle'),
@@ -227,7 +213,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       selected: _selected == k,
                       onTap: () => setState(() => _selected = k),
                       title: context.tr('plan_$k'),
-                      price: pk[k]!.storeProduct.priceString,
+                      price: pk[k]!.priceString,
                       note: switch (k) {
                         BillingConfig.yearly =>
                           '${_perWeek(context, pk[k]!)}  ·  ${_perMonth(context, pk[k]!)}',
@@ -264,7 +250,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   child: Text(
                     sel != null &&
                             activeKind == BillingConfig.yearly &&
-                            sel.storeProduct.introductoryPrice != null
+                            sel.hasIntroOffer
                         ? context.tr('ctaTrial')
                         : context.tr('ctaContinue'),
                   ),

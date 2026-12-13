@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:purchases_flutter/purchases_flutter.dart';
+import 'revenuecat_store.dart';
+import 'store.dart';
 
 import '../state/app_state.dart';
 
@@ -32,6 +33,9 @@ class BillingConfig {
   static const String monthly = 'pro_monthly';
   static const String yearly = 'pro_yearly';
   static const String lifetime = 'pro_lifetime';
+
+  /// The plan kinds the paywall orders and labels.
+  static const List<String> kinds = [weekly, monthly, yearly, lifetime];
 }
 
 class BillingState {
@@ -46,8 +50,8 @@ class BillingState {
 
   final bool configured;
   final bool pro;
-  final Offering? current;
-  final Offering? welcome;
+  final StoreOfferings? current;
+  final StoreOfferings? welcome;
   final bool loading;
   final String? error;
 
@@ -57,8 +61,8 @@ class BillingState {
   BillingState copyWith({
     bool? configured,
     bool? pro,
-    Offering? current,
-    Offering? welcome,
+    StoreOfferings? current,
+    StoreOfferings? welcome,
     bool? loading,
     String? error,
     bool clearError = false,
@@ -83,36 +87,36 @@ class BillingNotifier extends Notifier<BillingState> {
     return BillingState(pro: prefs.getBool(_proKey) ?? false);
   }
 
+  StoreGateway get _store => ref.read(storeGatewayProvider);
+
+  void _setPro(bool pro) {
+    ref.read(prefsProvider).setBool(_proKey, pro);
+    state = state.copyWith(pro: pro);
+  }
+
   Future<void> _init() async {
-    final key = BillingConfig.apiKey;
-    if (key.isEmpty) return;
     try {
-      await Purchases.configure(PurchasesConfiguration(key));
+      await _store.configure();
+      if (!_store.configured) return;
       state = state.copyWith(configured: true);
-      Purchases.addCustomerInfoUpdateListener(_apply);
-      _apply(await Purchases.getCustomerInfo());
+      _store.onEntitlementChanged(_setPro);
+      _setPro(await _store.hasEntitlement());
       await refreshOfferings();
     } catch (_) {
       state = state.copyWith(error: 'init');
     }
   }
 
-  /// Subscriptions and lifetime are decided by the "pro" entitlement, which
-  /// RevenueCat expires for auto-renewing subscriptions.
-  void _apply(CustomerInfo info) {
-    final pro = info.entitlements.active.containsKey(BillingConfig.entitlement);
-    ref.read(prefsProvider).setBool(_proKey, pro);
-    state = state.copyWith(pro: pro);
-  }
-
   Future<void> refreshOfferings() async {
     if (!state.configured) return;
     state = state.copyWith(loading: true, clearError: true);
     try {
-      final offerings = await Purchases.getOfferings();
+      final offerings = await _store.loadOfferings();
       state = state.copyWith(
-        current: offerings.current,
-        welcome: offerings.all[BillingConfig.welcomeOffering],
+        current: offerings,
+        welcome: offerings?.welcome == null
+            ? null
+            : StoreOfferings(plans: offerings!.welcome!),
         loading: false,
       );
     } catch (_) {
@@ -121,22 +125,20 @@ class BillingNotifier extends Notifier<BillingState> {
   }
 
   /// Returns true when the purchase unlocked pro.
-  Future<bool> buy(Package package) async {
+  Future<bool> buy(StorePlan plan) async {
     state = state.copyWith(loading: true, clearError: true);
-    try {
-      final result = await Purchases.purchase(PurchaseParams.package(package));
-      _apply(result.customerInfo);
-      state = state.copyWith(loading: false);
-      return state.pro;
-    } on PlatformException catch (e) {
-      final code = PurchasesErrorHelper.getErrorCode(e);
-      state = state.copyWith(
-        loading: false,
-        error: code == PurchasesErrorCode.purchaseCancelledError
-            ? null
-            : 'purchase',
-      );
-      return false;
+    final outcome = await _store.buy(plan);
+    switch (outcome) {
+      case PurchaseOutcome.success:
+        _setPro(await _store.hasEntitlement());
+        state = state.copyWith(loading: false);
+        return state.pro;
+      case PurchaseOutcome.cancelled:
+        state = state.copyWith(loading: false);
+        return false;
+      case PurchaseOutcome.failed:
+        state = state.copyWith(loading: false, error: 'purchase');
+        return false;
     }
   }
 
@@ -144,15 +146,21 @@ class BillingNotifier extends Notifier<BillingState> {
     if (!state.configured) return false;
     state = state.copyWith(loading: true, clearError: true);
     try {
-      _apply(await Purchases.restorePurchases());
+      final pro = await _store.restore();
+      _setPro(pro);
       state = state.copyWith(loading: false);
-      return state.pro;
-    } on PlatformException {
+      return pro;
+    } catch (_) {
       state = state.copyWith(loading: false, error: 'restore');
       return false;
     }
   }
 }
+
+/// Overridden with a fake in tests so the whole purchase path can run without
+/// a store, a device or an account.
+final storeGatewayProvider =
+    Provider<StoreGateway>((ref) => RevenueCatStore());
 
 final billingProvider =
     NotifierProvider<BillingNotifier, BillingState>(BillingNotifier.new);
