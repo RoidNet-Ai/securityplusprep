@@ -18,6 +18,14 @@ final _latinRun =
     RegExp(r'[A-Za-z0-9][A-Za-z0-9\-._/+]*(?:[ \t]+[A-Za-z0-9][A-Za-z0-9\-._/+]*)*');
 final _hasLetter = RegExp(r'[A-Za-z]');
 
+/// An IP address or CIDR block is an identifier, not a number: 10.0.0.0/8
+/// means nothing in Arabic-Indic digits. It has no letter for the name rule to
+/// catch, so it needs its own line in the exception list.
+final _technicalLiteral = RegExp(r'\d{1,3}(?:\.\d{1,3}){3}(?:/\d{1,2})?');
+
+bool _isProtected(String run) =>
+    _hasLetter.hasMatch(run) || _technicalLiteral.hasMatch(run);
+
 String _convertProse(String s) {
   final buf = StringBuffer();
   final chars = s.split('');
@@ -53,7 +61,7 @@ String toArabicDigits(String s) {
   for (final match in _latinRun.allMatches(s)) {
     buf.write(_convertProse(s.substring(last, match.start)));
     final run = match.group(0)!;
-    buf.write(_hasLetter.hasMatch(run) ? run : _convertProse(run));
+    buf.write(_isProtected(run) ? run : _convertProse(run));
     last = match.end;
   }
   buf.write(_convertProse(s.substring(last)));
@@ -65,7 +73,7 @@ String toArabicDigits(String s) {
 /// converter, which is the point: a test with its own idea of a name can pass
 /// while the app renders something else.
 String withoutLatinNames(String s) =>
-    s.replaceAllMapped(_latinRun, (m) => _hasLetter.hasMatch(m.group(0)!) ? ' ' : m.group(0)!);
+    s.replaceAllMapped(_latinRun, (m) => _isProtected(m.group(0)!) ? ' ' : m.group(0)!);
 
 /// Digits for the current language: Arabic-Indic in Arabic, unchanged
 /// elsewhere.

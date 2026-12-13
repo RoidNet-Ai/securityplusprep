@@ -2,8 +2,11 @@ name: CI (analyze, test, debug-signed build)
 
 on: workflow_dispatch
 
+# Scoped by actor: a second actor pushing to this repo must not cancel the run
+# that proves someone else's commit, while one actor's own successive pushes
+# still cancel their own older runs.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.actor }}
   cancel-in-progress: true
 
 jobs:
