@@ -100,7 +100,7 @@ void main() {
       final state = await AdsInit.start(
         configured: true,
         askConsent: () async => true,
-        prepareIos: () async {},
+        preparePlatform: () async {},
         initialize: () async => throw StateError('Missing application ID'),
       );
       expect(state, AdsState.initFailed);
@@ -113,7 +113,7 @@ void main() {
       final state = await AdsInit.start(
         configured: true,
         askConsent: () async => false,
-        prepareIos: () async {},
+        preparePlatform: () async {},
         initialize: () async {},
       );
       expect(state, AdsState.consentDenied);
@@ -124,7 +124,7 @@ void main() {
       final state = await AdsInit.start(
         configured: true,
         askConsent: () async => throw StateError('no network'),
-        prepareIos: () async {},
+        preparePlatform: () async {},
         initialize: () async {},
       );
       expect(state, AdsState.consentFailed);
@@ -135,7 +135,7 @@ void main() {
       final state = await AdsInit.start(
         configured: true,
         askConsent: () async => true,
-        prepareIos: () async {},
+        preparePlatform: () async {},
         initialize: () async {},
       );
       expect(state, AdsState.ready);

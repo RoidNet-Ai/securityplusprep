@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -36,11 +35,11 @@ class AdsInit {
   /// Starts the ads path. Never throws: an unconfigured, refused or failing
   /// build runs with ads off.
   ///
-  /// [askConsent], [prepareIos], [initialize] and [configured] are the seams
+  /// [askConsent], [preparePlatform], [initialize] and [configured] are the seams
   /// the tests drive a refusal and a success through.
   static Future<AdsState> start({
     Future<bool> Function()? askConsent,
-    Future<void> Function()? prepareIos,
+    Future<void> Function()? preparePlatform,
     Future<void> Function()? initialize,
     bool? configured,
   }) async {
@@ -65,7 +64,7 @@ class AdsInit {
       debugPrint(logLine);
       return state;
     }
-    await (prepareIos ?? _prepareIos)();
+    await (preparePlatform ?? _preparePlatform)();
     try {
       await (initialize ?? MobileAds.instance.initialize)();
     } catch (e) {
@@ -102,19 +101,12 @@ class AdsInit {
     return ConsentInformation.instance.canRequestAds();
   }
 
-  /// iOS asks for tracking permission before the SDK starts. If it is not
-  /// granted, only non-personalised ads are requested. A failure here is not a
-  /// failure of the ads path.
-  static Future<void> _prepareIos() async {
-    if (defaultTargetPlatform != TargetPlatform.iOS) return;
-    try {
-      var status = await AppTrackingTransparency.trackingAuthorizationStatus;
-      if (status == TrackingStatus.notDetermined) {
-        status = await AppTrackingTransparency.requestTrackingAuthorization();
-      }
-      AdConfig.nonPersonalized = status != TrackingStatus.authorized;
-    } catch (_) {
-      AdConfig.nonPersonalized = true;
-    }
+  /// Ads on iOS are non-personalised, always. No tracking permission is asked
+  /// for and no advertising identifier is used, so the app needs no prompt and
+  /// no tracking declaration. This is a deliberate behaviour change, not a
+  /// leftover: the tracking dependency and the plist string stay in place, so
+  /// turning tracking on later is one edit here rather than a hunt.
+  static Future<void> _preparePlatform() async {
+    AdConfig.nonPersonalized = defaultTargetPlatform == TargetPlatform.iOS;
   }
 }
