@@ -1181,7 +1181,7 @@
     "Email code"
    ],
    "answer": 1,
-   "explanation": "FIDO2 binds the assertion to the origin, so a lookalike site cannot relay it.",
+   "explanation": "FIDO2 binds the assertion to the origin, so a lookalike site cannot relay it. Security questions are knowledge anyone can research, SMS code can be relayed by a real-time phishing page, and Email code carries the same weakness as SMS.",
    "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
@@ -1616,7 +1616,7 @@
     "Grant admin"
    ],
    "answer": 2,
-   "explanation": "Narrow automation roles limit what a hijacked pipeline or playbook can change.",
+   "explanation": "Narrow automation roles limit what a hijacked pipeline or playbook can change. Share the role spreads one credential to more places, Disable logging for the automation role removes the record of what it did, and Grant admin gives the automation far more than the actions it uses.",
    "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
@@ -5681,7 +5681,7 @@
     "MAC filtering"
    ],
    "answer": 0,
-   "explanation": "File integrity monitoring hashes critical files and alerts when they change.",
+   "explanation": "File integrity monitoring hashes critical files and alerts when they change. A packet-filtering firewall sees flows rather than file contents, An email gateway covers mail rather than local system files, and MAC filtering admits or denies devices rather than watching files.",
    "source": "SY0-801 objective 4.8 (investigation data and artifacts); NIST Cybersecurity Framework 2.0 (nist.gov): Detect function",
    "sh": "ok",
    "dom": "d4"
@@ -5711,7 +5711,7 @@
     "Assign IP addresses"
    ],
    "answer": 2,
-   "explanation": "A SIEM aggregates logs from many sources, correlates events and raises alerts.",
+   "explanation": "A SIEM aggregates logs from many sources, correlates events and raises alerts. Encrypt files at rest is a storage control, Block spam at the gateway in every single case without any exception or tuning is a mail filter, and Assign IP addresses is DHCP.",
    "source": "SY0-801 objective 4.4 (alerting and monitoring); NIST Cybersecurity Framework 2.0 (nist.gov): Detect function",
    "sh": "ok",
    "dom": "d4"
@@ -5786,7 +5786,7 @@
     "Prioritize actively exploited and internet-facing systems first"
    ],
    "answer": 3,
-   "explanation": "Risk-based patching starts with exploited vulnerabilities and exposed assets.",
+   "explanation": "Risk-based patching starts with exploited vulnerabilities and exposed assets. Never patch production systems in every single case without any exception or tuning leaves known exploited flaws open, Patch everything once a year lets a critical fix wait months, and Patch only the newest servers ignores the exposed legacy systems attackers favour.",
    "source": "SY0-801 objective 4.3 (vulnerability management); CISA guidance (cisa.gov): Known Exploited Vulnerabilities catalog",
    "sh": "ok",
    "dom": "d4"

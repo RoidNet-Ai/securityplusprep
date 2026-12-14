@@ -3598,7 +3598,7 @@
     "One admin role"
    ],
    "answer": 2,
-   "explanation": "Account boundaries limit blast radius and make cost and permissions separable.",
+   "explanation": "Account boundaries limit blast radius and make cost and permissions separable. Shared keys remove the boundary between teams, No tagging of any cloud resource at all hides ownership without limiting reach, and One admin role gives every team the same power.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3628,7 +3628,7 @@
     "They need no owner"
    ],
    "answer": 0,
-   "explanation": "A compensating control only helps if its scope, owner and review are recorded.",
+   "explanation": "A compensating control only helps if its scope, owner and review are recorded. They are informal and never documented leaves nothing an auditor can rely on, They are permanent outlives the risk they were written for, and They need no owner leaves nobody accountable for keeping them effective.",
    "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
@@ -3688,7 +3688,7 @@
     "Keys need no rotation"
    ],
    "answer": 0,
-   "explanation": "Even with managed HSMs, the customer defines which principals may use a key.",
+   "explanation": "Even with managed HSMs, the customer defines which principals may use a key. AWS decides who may use keys is wrong because the customer defines key policy even in a managed service, Keys are public by default in the cloud describes a misconfiguration rather than the model, and Keys need no rotation ignores the rotation the customer schedules.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"

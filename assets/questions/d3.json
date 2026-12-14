@@ -251,7 +251,7 @@
     "3-2-1"
    ],
    "answer": 3,
-   "explanation": "The 3-2-1 rule protects against media failure and site loss at the same time.",
+   "explanation": "The 3-2-1 rule protects against media failure and site loss at the same time. 1-2-3 has the numbers in the wrong order, 2-1-3 keeps two copies on one medium, and 3-3-3 leaves every copy on the same medium type.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
@@ -1061,7 +1061,7 @@
     "More endpoints"
    ],
    "answer": 1,
-   "explanation": "Limits and bot signals stop automated replay of leaked credentials at scale.",
+   "explanation": "Limits and bot signals stop automated replay of leaked credentials at scale. Caching reduces load rather than replay, Longer URLs change nothing an attacker has to guess, and More endpoints widen the surface instead of limiting attempts.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1436,7 +1436,7 @@
     "Keys in runner"
    ],
    "answer": 2,
-   "explanation": "Isolating signing means a build compromise cannot produce trusted releases.",
+   "explanation": "Isolating signing means a build compromise cannot produce trusted releases. Shared token lets a compromised build use the signing credential directly, No approval removes the gate between a build and a release, and Keys in runner put the signing key on the machine the attacker already holds.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1571,7 +1571,7 @@
     "Per-tenant keys reduce blast radius"
    ],
    "answer": 3,
-   "explanation": "Separate keys mean a compromise in one tenant cannot decrypt another's data.",
+   "explanation": "Separate keys mean a compromise in one tenant cannot decrypt another's data. One global key means one compromise decrypts every tenant, No keys leaves the stored rows unprotected, and Public keys encrypt for a recipient rather than protect stored rows from an operator.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1616,7 +1616,7 @@
     "Shared password"
    ],
    "answer": 2,
-   "explanation": "Per-device identity means one compromised device does not unlock the fleet.",
+   "explanation": "Per-device identity means one compromised device does not unlock the fleet. No updates leaves known flaws in every device, Open ports give the fleet reachable services to attack, and Shared password turns one stolen device into the whole fleet.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -6280,7 +6280,7 @@
     "102"
    ],
    "answer": 0,
-   "explanation": "BACnet/IP uses UDP 47808; exposed building controllers are a known OT risk.",
+   "explanation": "BACnet/IP uses UDP 47808; exposed building controllers are a known OT risk. 502 is Modbus, 20000 is DNP3, and 102 is S7comm.",
    "source": "IANA service name registry",
    "sh": "ok",
    "dom": "d3"

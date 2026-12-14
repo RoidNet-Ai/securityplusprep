@@ -3911,7 +3911,7 @@
     "Script kiddie"
    ],
    "answer": 1,
-   "explanation": "Hacktivists attack to promote a cause, often using defacement, leaks, or DDoS.",
+   "explanation": "Hacktivists attack to promote a cause, often using defacement, leaks, or DDoS. Competitor steals for commercial advantage, Organized crime works for money rather than a cause, and Script kiddie seeks notoriety with ready-made tools.",
    "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"
