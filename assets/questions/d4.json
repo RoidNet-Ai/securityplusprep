@@ -5831,7 +5831,7 @@
     "They use too much memory in every single case without any exception or tuning"
    ],
    "answer": 2,
-   "explanation": "Default credentials appear in vendor manuals and attacker wordlists.",
+   "explanation": "Default credentials appear in vendor manuals and attacker wordlists. They block updates is not why vendor defaults are dangerous, They slow down the CPU describes performance rather than exposure, and They use too much memory in every single case without any exception or tuning is a performance claim with no basis.",
    "source": "SY0-801 domain 4 (Security Operations); NIST Cybersecurity Framework 2.0 (nist.gov): Protect function, configuration management",
    "sh": "ok",
    "dom": "d4"
@@ -5876,7 +5876,7 @@
     "Firewall rule count"
    ],
    "answer": 1,
-   "explanation": "MTTR measures the time from detection to containment or resolution.",
+   "explanation": "MTTR measures the time from detection to containment or resolution. Number of dashboards measures tooling rather than speed, Total log storage size in every single case without any exception or tuning measures retention rather than response, and Firewall rule count measures configuration size.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"

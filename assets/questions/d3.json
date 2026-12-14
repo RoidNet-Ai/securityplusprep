@@ -1376,7 +1376,7 @@
     "Firewall only"
    ],
    "answer": 2,
-   "explanation": "API integration sees in-app sharing that network devices never inspect.",
+   "explanation": "API integration sees in-app sharing that network devices never inspect. DNS cache records lookups rather than the data shared inside the app, Load balancer spreads requests without inspecting content, and Firewall only sees network flows that in-app sharing never crosses.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1406,7 +1406,7 @@
     "Anonymous pulls"
    ],
    "answer": 0,
-   "explanation": "Pinning with verification blocks silent substitution of a dependency.",
+   "explanation": "Pinning with verification blocks silent substitution of a dependency. Use latest tags lets a dependency change underneath you, Skip checksums removes the verification step, and Anonymous pulls leave no accountable identity on the download.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1496,7 +1496,7 @@
     "Shared key"
    ],
    "answer": 2,
-   "explanation": "Quotas per identity bound the damage one compromised client can cause.",
+   "explanation": "Quotas per identity bound the damage one compromised client can cause. No logging removes the evidence an abuse investigation needs, Open CORS lets any origin call the API from a browser, and Shared key gives every client the same credential so quotas cannot tell them apart.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -6145,7 +6145,7 @@
     "2049"
    ],
    "answer": 3,
-   "explanation": "NFSv4 runs over TCP 2049; earlier versions also used portmapper 111.",
+   "explanation": "NFSv4 runs over TCP 2049; earlier versions also used portmapper 111. 445 is SMB, 3260 is iSCSI, and 111 only covers portmapper for older NFS versions.",
    "source": "IANA service name registry",
    "sh": "ok",
    "dom": "d3"
@@ -6175,7 +6175,7 @@
     "8443"
    ],
    "answer": 1,
-   "explanation": "HTTP caching proxies commonly listen on TCP 3128 (Squid) or 8080.",
+   "explanation": "HTTP caching proxies commonly listen on TCP 3128 (Squid) or 8080. 9090 is a metrics and admin web port, 443 is HTTPS, and 8443 is an alternate HTTPS port.",
    "source": "IANA service name registry",
    "sh": "ok",
    "dom": "d3"
@@ -6265,7 +6265,7 @@
     "502"
    ],
    "answer": 3,
-   "explanation": "Modbus/TCP listens on TCP 502 and has no built-in authentication.",
+   "explanation": "Modbus/TCP listens on TCP 502 and has no built-in authentication. 47808 is BACnet, 20000 is DNP3, and 102 is S7comm.",
    "source": "IANA service name registry; CISA ICS guidance",
    "sh": "ok",
    "dom": "d3"
@@ -6370,7 +6370,7 @@
     "89"
    ],
    "answer": 2,
-   "explanation": "VRRP is IP protocol 112, used for first-hop gateway redundancy.",
+   "explanation": "VRRP is IP protocol 112, used for first-hop gateway redundancy. 47 is GRE, 50 is ESP, and 89 is OSPF.",
    "source": "SY0-801 objective 3.4 (resilience and recovery); IANA protocol numbers registry; RFC 5798",
    "sh": "ok",
    "dom": "d3"
@@ -6400,7 +6400,7 @@
     "4382 hours"
    ],
    "answer": 0,
-   "explanation": "MTBF = operating time / number of failures = 8760 / 2 = 4380 hours.",
+   "explanation": "MTBF = operating time / number of failures = 8760 / 2 = 4380 hours. 17520 hours multiplies by the failure count instead of dividing by it, 2190 hours assumes four failures, and 4382 hours adds the two failures to the answer.",
    "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d3"
@@ -6430,7 +6430,7 @@
     "14:00"
    ],
    "answer": 1,
-   "explanation": "RTO is the maximum acceptable downtime: 9:00 + 4 hours = 13:00.",
+   "explanation": "RTO is the maximum acceptable downtime: 9:00 + 4 hours = 13:00. 17:00 doubles the RTO to eight hours, 12:00 would be a three-hour RTO, and 14:00 would be five hours.",
    "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d3"
