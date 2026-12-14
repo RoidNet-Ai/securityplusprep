@@ -41,6 +41,7 @@ flutter:
     - assets/glossary.json
     - assets/questions/i18n/
     - assets/fonts/Almarai-OFL.txt
+    - assets/fonts/NOTICE.txt
   fonts:
     - family: Almarai
       fonts:
@@ -48,6 +49,9 @@ flutter:
           weight: 400
         - asset: assets/fonts/Almarai-Bold.ttf
           weight: 700
+    - family: Noto Sans
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
 
 flutter_launcher_icons:
   android: true

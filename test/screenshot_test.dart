@@ -40,19 +40,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 Future<void> _loadFonts() async {
   Future<ByteData> b(String path) =>
       Future.value(File(path).readAsBytesSync().buffer.asByteData());
-  final roboto = FontLoader('Roboto')
-    ..addFont(b('test/fonts/Roboto-Regular.ttf'))
-    ..addFont(b('test/fonts/Roboto-Medium.ttf'))
-    ..addFont(b('test/fonts/Roboto-Bold.ttf'));
-  await roboto.load();
+  // The faces the app itself ships, so a frame is a picture of this app rather
+  // than of a font stack chosen for the test.
   final almarai = FontLoader('Almarai')
     ..addFont(b('assets/fonts/Almarai-Regular.ttf'))
     ..addFont(b('assets/fonts/Almarai-Bold.ttf'));
   await almarai.load();
-  final naskh = FontLoader('NotoNaskh')
-    ..addFont(b('test/fonts/NotoNaskhArabic-Regular.ttf'))
-    ..addFont(b('test/fonts/NotoNaskhArabic-Bold.ttf'));
-  await naskh.load();
+  final noto = FontLoader('Noto Sans')
+    ..addFont(b('assets/fonts/NotoSans-Regular.ttf'));
+  await noto.load();
   final icons = File(
       '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
   if (icons.existsSync()) {

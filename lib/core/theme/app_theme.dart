@@ -50,14 +50,21 @@ class AppColors {
 }
 
 class AppTheme {
-  /// Arabic text always uses the bundled Almarai font (SIL OFL, shipped in
-  /// assets/fonts, never fetched at run time). Other languages keep the
-  /// platform font.
+  /// Every locale draws with a face the app carries: Almarai for Arabic and
+  /// Noto Sans for the Latin ones (both SIL OFL, shipped in assets/fonts,
+  /// never fetched at run time).
+  ///
+  /// This used to leave Latin locales on the platform font, which looked fine
+  /// on a phone and was wrong for the store set: an English frame drawn in the
+  /// device's own face cannot be reproduced on another machine, and a glyph the
+  /// platform happens to lack draws a box on a screen nobody inspected. Naming
+  /// both faces makes the frame a picture of this app rather than of a font
+  /// stack that varies by device.
   static ThemeData forLocale(ThemeData t, Locale locale) {
-    if (locale.languageCode != 'ar') return t;
+    final family = locale.languageCode == 'ar' ? 'Almarai' : 'Noto Sans';
     return t.copyWith(
-      textTheme: t.textTheme.apply(fontFamily: 'Almarai'),
-      primaryTextTheme: t.primaryTextTheme.apply(fontFamily: 'Almarai'),
+      textTheme: t.textTheme.apply(fontFamily: family),
+      primaryTextTheme: t.primaryTextTheme.apply(fontFamily: family),
     );
   }
 
