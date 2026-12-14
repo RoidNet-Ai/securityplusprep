@@ -1145,9 +1145,9 @@
    "id": "d2q-0071",
    "q": "Why should patch priority consider exposure as well as severity?",
    "choices": [
-    "Severity scores are usually wrong",
-    "Vendors prefer small patches",
-    "Exposure has no effect on risk",
+    "Severity scores are usually wrong because vendors rate their own products and rarely test real exploits",
+    "Vendors prefer small patches because they are cheaper to test, so priority follows the size of the change",
+    "Exposure has no effect on risk, because a flaw scores the same whether or not anything can reach the host",
     "A critical flaw on an unreachable host is less urgent than a moderate one exposed to the internet"
    ],
    "answer": 3,
@@ -7179,10 +7179,10 @@
    "id": "pb-117",
    "q": "A decommissioned app's DNS record still points to a released cloud IP that an attacker claimed, serving content under the company's subdomain. What failed?",
    "choices": [
-    "Load balancing",
-    "DNS caching",
+    "Load balancing: the pool still listed the released address and kept sending user traffic to it",
+    "DNS caching: resolvers held the old record past its TTL and served stale answers to every visitor",
     "Asset decommissioning: DNS records must be removed when cloud resources are released",
-    "TLS renewal"
+    "TLS renewal: the certificate for the subdomain expired and the attacker renewed it first"
    ],
    "answer": 2,
    "explanation": "Dangling DNS enables subdomain takeover; decommissioning must retire DNS entries with the resource.",
@@ -7946,9 +7946,9 @@
    "id": "sp-187",
    "q": "How does passive reconnaissance differ from active reconnaissance?",
    "choices": [
-    "Active uses only social media",
-    "There is no difference",
-    "Passive is illegal",
+    "Active uses only social media to gather employee names, and passive is the term for any search engine query",
+    "There is no difference, because both collect the same information from the same public sources in the same order",
+    "Passive is illegal without written consent, while active reconnaissance is always lawful because nothing is touched",
     "Passive gathers information without touching the target's systems; active interacts with them directly"
    ],
    "answer": 3,
@@ -7962,9 +7962,9 @@
    "q": "What is a TLS downgrade attack?",
    "choices": [
     "Forcing a connection to negotiate a weaker, older protocol or cipher the attacker can break",
-    "Redirecting DNS",
-    "Stealing the private key",
-    "A certificate expiry"
+    "Redirecting DNS so the client reaches an attacker's server that then speaks the same strong protocol",
+    "Stealing the private key from the server so the attacker can decrypt traffic without breaking a cipher",
+    "A certificate expiry that makes the browser refuse the connection before any handshake completes"
    ],
    "answer": 0,
    "explanation": "Downgrade attacks push both ends to weaker protocol versions; disabling legacy versions (TLS 1.0/1.1) prevents them.",
@@ -7991,10 +7991,10 @@
    "id": "sp-191",
    "q": "What does 'living off the land' (LotL) describe?",
    "choices": [
-    "Air-gapped malware",
-    "Offline attacks",
+    "Air-gapped malware that spreads between isolated networks on removable media and needs no internet access",
+    "Offline attacks that crack captured hashes on the attacker's own hardware without touching the network",
     "Attackers using legitimate built-in system tools (PowerShell, certutil) for malicious ends",
-    "Physical theft"
+    "Physical theft of a laptop or drive, which gives the attacker the data without any tooling at all"
    ],
    "answer": 2,
    "explanation": "LotL attacks abuse trusted admin tools, blending into normal activity and bypassing allowlist assumptions.",
@@ -8218,9 +8218,9 @@
    "q": "A signed application loads a malicious library placed in its own folder because the loader searches that folder before the system path. Which technique is this?",
    "choices": [
     "DLL search order hijacking",
-    "Process hollowing",
-    "DLL injection",
-    "A rootkit"
+    "Process hollowing starts a suspended process and swaps its image",
+    "DLL injection writes a library into a running process from outside",
+    "A rootkit hides the attacker's presence on an already infected host"
    ],
    "answer": 0,
    "explanation": "DLL search order hijacking plants a library where the loader looks first, so a legitimate signed binary loads the attacker's code. Process hollowing starts a suspended process and replaces its image in memory. DLL injection writes a library into a running process from outside. A rootkit hides the attacker's presence and does not depend on the loader's search order.",

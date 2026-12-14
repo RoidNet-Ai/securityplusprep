@@ -80,10 +80,10 @@
    "id": "ai-119",
    "q": "Which incident response step is specific to an AI data leak through prompts?",
    "choices": [
-    "Rename the model",
-    "Retrain the model on a clean dataset only",
+    "Rename the model so the leaked prompts no longer match its identifier, which ends the exposure right at the source",
+    "Retrain the model on a clean dataset only, so the data it memorised is overwritten and nothing else is needed afterwards",
     "Identify which prompts and data were exposed, revoke affected keys and notify according to policy and law",
-    "Rotate the API keys used by the model"
+    "Rotate the API keys used by the model so the old credentials stop working, which closes the leak at the door"
    ],
    "answer": 2,
    "explanation": "Scoping the exposure, revoking access and notifying as required are core response steps. Original question, not an exam item.",
@@ -8443,9 +8443,9 @@
    "id": "sp-192",
    "q": "What does UEBA (user and entity behavior analytics) add to a SOC?",
    "choices": [
-    "Email filtering",
-    "Patch management",
-    "Packet capture",
+    "Email filtering that quarantines messages before they reach the inbox and blocks known senders",
+    "Patch management that closes known flaws before an attacker can use them against a host",
+    "Packet capture that records traffic on the wire for later analysis of what crossed the network",
     "Baselines of normal user/entity behavior so anomalies like unusual logins stand out"
    ],
    "answer": 3,
@@ -8682,9 +8682,9 @@
    "q": "Which tool baselines each user's normal behaviour and scores deviations, instead of matching known signatures?",
    "choices": [
     "User and entity behaviour analytics",
-    "A signature-based IDS",
-    "An endpoint detection agent",
-    "A data loss prevention policy"
+    "A signature-based IDS matches known patterns and sees nothing new",
+    "An endpoint detection agent watches processes on one host",
+    "A data loss prevention policy enforces rules on content"
    ],
    "answer": 0,
    "explanation": "User and entity behaviour analytics learns a baseline per account and scores departures from it, which catches a stolen credential used in an unusual way. A signature-based IDS matches known patterns and sees nothing new. An endpoint detection agent watches processes on one host rather than account behaviour across systems. A data loss prevention policy enforces rules on content, not on how a user behaves.",

@@ -3936,9 +3936,9 @@
    "q": "A team wants to pin the certificate a site presents. Why is HTTP Public Key Pinning no longer the way to do it?",
    "choices": [
     "It was removed from browsers because a mistake in the pin could not be undone, and Certificate Transparency took over",
-    "It was never implemented by any browser",
-    "It only worked for wildcard certificates",
-    "It required a hardware security module"
+    "It was never implemented by any browser, so no certificate ever carried a pin and the header was ignored from the day it shipped",
+    "It only worked for wildcard certificates, so single-host certificates could not carry a pin at all and most sites were excluded",
+    "It required a hardware security module on every server to store the pin, which most operators did not have and would not buy"
    ],
    "answer": 0,
    "explanation": "HPKP could brick a site for the pin's lifetime if the operator lost the key or misconfigured it, so browsers removed it. Certificate Transparency logs and CAA records give the visibility without the irreversible failure mode.",
@@ -6839,10 +6839,10 @@
    "id": "sp-172",
    "q": "What is a screened subnet (DMZ)?",
    "choices": [
-    "An encrypted tunnel",
-    "The internal LAN",
+    "An encrypted tunnel between two sites that hides traffic from anyone on the path between them",
+    "The internal LAN where workstations and servers sit behind the firewall with full access to each other",
     "A buffer network between the internet and the internal LAN hosting public-facing services",
-    "A wireless guest network"
+    "A wireless guest network that gives visitors internet access without reaching internal systems"
    ],
    "answer": 2,
    "explanation": "A DMZ isolates public-facing servers so a compromise there does not expose the internal network directly.",
@@ -7006,12 +7006,12 @@
    "q": "A backup rotation keeps daily media for a week, weekly media for a month and monthly media for a year. Which rotation scheme is this?",
    "choices": [
     "Grandfather-father-son rotation",
-    "Tower of Hanoi rotation",
-    "Differential rotation",
-    "Continuous replication"
+    "Tower of Hanoi rotation cycles media at doubling intervals",
+    "Differential rotation copies changes since the last full",
+    "Continuous replication keeps a live copy of every change"
    ],
    "answer": 0,
-   "explanation": "Grandfather-father-son rotation groups media into daily, weekly and monthly tiers, so any one tier can be restored without touching the others. Tower of Hanoi rotation cycles a fixed set of media at doubling intervals, which is not the three-tier pattern here. Differential rotation is a backup type that copies changes since the last full, not a media rotation. Continuous replication keeps a live copy instead of rotating offline media.",
+   "explanation": "Grandfather-father-son rotation groups media into daily, weekly and monthly tiers, so any one tier can be restored without touching the others. Tower of Hanoi rotation cycles a fixed set of media at doubling intervals, which is not the three-tier pattern here. Differential rotation copies changes since the last full rather than rotating media. Continuous replication keeps a live copy instead of rotating offline media.",
    "source": "CompTIA SY0-801 objective 3.4 (resilience and recovery); NIST SP 800-34",
    "sh": "ok",
    "dom": "d3"
@@ -7021,9 +7021,9 @@
    "q": "Which technique adds calibrated noise to query results so an analyst cannot single out one person's record?",
    "choices": [
     "Differential privacy",
-    "Tokenization",
-    "Data masking",
-    "k-anonymity"
+    "Tokenization swaps a value for a surrogate key",
+    "Data masking replaces values in a copy of the data",
+    "k-anonymity groups records so each row matches k others"
    ],
    "answer": 0,
    "explanation": "Differential privacy adds noise drawn from a known distribution, so a result barely changes whether one person is in the data at all. Tokenization swaps a value for a surrogate key and leaves the aggregate exact. Data masking replaces values in a copy of the data, which still allows differencing two releases. k-anonymity groups records so each row matches at least k others, and it fails when an attacker holds enough outside detail.",

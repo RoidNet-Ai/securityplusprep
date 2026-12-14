@@ -5040,10 +5040,10 @@
    "id": "sp-180",
    "q": "How does PHI differ from PII?",
    "choices": [
-    "PHI is always public",
+    "PHI is always public because health data is published by providers, while PII stays private by law",
     "PHI is health-related personal data subject to rules like HIPAA; PII is any data identifying a person",
-    "PII only covers email addresses",
-    "There is no difference"
+    "PII only covers email addresses and phone numbers, while PHI covers any record a hospital keeps about a patient's care",
+    "There is no difference, because both terms describe any data that can be tied to one person"
    ],
    "answer": 1,
    "explanation": "PHI is a regulated subset of personal data about health; PII covers any information that can identify an individual.",
