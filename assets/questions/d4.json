@@ -2345,10 +2345,10 @@
    "id": "d4q-0155",
    "q": "Which action best protects evidence when seizing a running laptop that may have encryption?",
    "choices": [
-    "Run a disk cleanup",
+    "Run a disk cleanup, because the tool removes temporary files that hold data",
     "Capture memory and document state before powering off",
-    "Shut down immediately",
-    "Reinstall the OS"
+    "Shut down immediately, because a powered-off machine cannot be altered remotely",
+    "Reinstall the OS, because a fresh image removes any tooling the suspect left"
    ],
    "answer": 1,
    "explanation": "Powering off can lose keys and volatile data. Capturing live state first preserves what would otherwise be gone.",
@@ -5496,9 +5496,9 @@
    "q": "An analyst needs the command line that was used when a process started on a Windows host. Which control records it?",
    "choices": [
     "Process creation auditing with command-line logging, or Sysmon event 1",
-    "The Security log's logon events alone",
-    "File integrity monitoring",
-    "A memory dump taken after the incident"
+    "The Security log's logon events alone, because each logon records the process it launched",
+    "File integrity monitoring, because the agent records every binary that changes",
+    "A memory dump taken after the incident, because the process still holds its arguments"
    ],
    "answer": 0,
    "explanation": "Event 4688 records process creation and, with command-line auditing enabled, the arguments as well; Sysmon event 1 records the same with richer detail. Logon events say who signed in, not what they ran.",
@@ -5720,9 +5720,9 @@
    "id": "df-106",
    "q": "An EDR agent is installed on endpoints primarily to",
    "choices": [
-    "cache web pages",
-    "increase screen resolution",
-    "manage printers",
+    "cache web pages, because the agent stores the content it inspects locally",
+    "increase screen resolution, because the agent hooks the display driver",
+    "manage printers, because the agent registers every peripheral it finds",
     "record and respond to suspicious process and file activity"
    ],
    "answer": 3,
@@ -8459,9 +8459,9 @@
    "q": "In incident metrics, what do MTTD and MTTR measure?",
    "choices": [
     "Mean time to detect and mean time to respond/repair",
-    "Backup sizes",
-    "Uptime percentages",
-    "Budget and staffing"
+    "Backup sizes, because the metric tracks how much data each job copies",
+    "Uptime percentages, because the metric counts the minutes a service answers",
+    "Budget and staffing, because the metric compares spend against the plan"
    ],
    "answer": 0,
    "explanation": "MTTD measures how fast incidents are detected; MTTR how fast they are contained/repaired. Lower is better.",

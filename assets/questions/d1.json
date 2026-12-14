@@ -432,9 +432,9 @@
    "id": "sp-175",
    "q": "What does homomorphic encryption allow?",
    "choices": [
-    "Quantum-proof key exchange",
-    "Compression of ciphertext",
-    "Faster hashing",
+    "Quantum-proof key exchange, because the scheme resists a future quantum attack",
+    "Compression of ciphertext, because the encrypted form takes less space",
+    "Faster hashing, because the operation runs on dedicated hardware",
     "Computation on encrypted data without decrypting it first"
    ],
    "answer": 3,
@@ -1222,10 +1222,10 @@
    "id": "d1q-0037",
    "q": "A client validates that the server presents a certificate chaining to a trusted public CA. What does this prove?",
    "choices": [
-    "The server has no vulnerabilities",
-    "The server software is patched",
+    "The server has no vulnerabilities, because a public CA vets the code it runs",
+    "The server software is patched, because the CA checks the version at issue",
     "The certificate was issued to that domain by a trusted authority",
-    "The data is encrypted end to end"
+    "The data is encrypted end to end, because the certificate carries a cipher suite"
    ],
    "answer": 2,
    "explanation": "Chain validation confirms the CA vouched for the identity in the certificate. It says nothing about patch level or application security.",
@@ -1282,10 +1282,10 @@
    "id": "d1q-0041",
    "q": "Users report a certificate warning on an internal site that uses a self-signed certificate. What is the correct security response?",
    "choices": [
-    "Switch the site to HTTP",
-    "Tell users to click through the warning",
+    "Switch the site to HTTP, because the warning only appears when TLS is used",
+    "Tell users to click through the warning, because the site is known internally",
     "Deploy the internal CA root to trusted stores and issue a proper certificate",
-    "Disable certificate validation in the browser"
+    "Disable certificate validation in the browser, because the internal site is trusted"
    ],
    "answer": 2,
    "explanation": "A self-signed certificate cannot be validated, and training users to click through warnings destroys the value of the warning. An internal CA with a distributed root fixes it properly.",
@@ -2632,10 +2632,10 @@
    "id": "d1q-0133",
    "q": "Which change management record should exist before a firewall rule is removed?",
    "choices": [
-    "A chat message",
-    "No record is needed",
+    "A chat message, because the conversation records who agreed to the change",
+    "No record is needed, because removing a rule only reduces what is allowed",
     "An approved request with justification and rollback",
-    "A verbal agreement"
+    "A verbal agreement, because the team confirmed the change in the standup"
    ],
    "answer": 2,
    "explanation": "Removing a rule can expose a service, so the justification, approver and rollback path must be recorded.",
@@ -3112,10 +3112,10 @@
    "id": "d1q-0165",
    "q": "Which statement about certificate expiry is correct?",
    "choices": [
-    "Expiry is cosmetic",
-    "Expiry renews automatically",
+    "Expiry is cosmetic, because the key material stays the same after the date",
+    "Expiry renews automatically, because the CA reissues on the same key pair",
     "An expired certificate breaks trust even if nothing else changed",
-    "Expiry only affects old browsers"
+    "Expiry only affects old browsers, because current clients ignore the date field"
    ],
    "answer": 2,
    "explanation": "Clients reject expired certificates, so expiry monitoring is a routine operational control that prevents outages.",

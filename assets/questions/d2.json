@@ -875,9 +875,9 @@
    "id": "d2q-0051",
    "q": "An attacker uses a legitimate remote monitoring tool already installed on the endpoint. What does this achieve?",
    "choices": [
-    "It encrypts the disk",
-    "It patches the system",
-    "It increases bandwidth",
+    "It encrypts the disk, because the tool has a file encryption module bundled",
+    "It patches the system, because the agent receives updates from the vendor",
+    "It increases bandwidth, because the tool opens several connections at once",
     "It blends into approved software and evades blocklists"
    ],
    "answer": 3,
@@ -1250,10 +1250,10 @@
    "id": "d2q-0078",
    "q": "Why is a virtual machine escape considered a serious vulnerability?",
    "choices": [
-    "It disables backups",
-    "It expires certificates",
+    "It disables backups, because the hypervisor stops snapshotting the guest",
+    "It expires certificates, because the guest's clock drifts from the host's",
     "It breaks the isolation boundary between guest and host",
-    "It slows the hypervisor"
+    "It slows the hypervisor, because the escaped process competes for the same cores"
    ],
    "answer": 2,
    "explanation": "Escaping the guest gives access to the host and every other guest on it, which is why hypervisor patching and hardening matter.",
@@ -1281,9 +1281,9 @@
    "q": "What does an attacker achieve with a downgrade attack on TLS?",
    "choices": [
     "Forcing a weaker protocol version that can be broken",
-    "Faster encryption",
-    "A longer session key",
-    "A new certificate"
+    "Faster encryption, because the weaker cipher needs fewer rounds per block",
+    "A longer session key, because the client asks for the strongest option offered",
+    "A new certificate, because the server presents a fallback certificate"
    ],
    "answer": 0,
    "explanation": "If both sides allow old versions, the attacker can push the handshake to a weak suite. Enforcing a minimum version prevents it.",
@@ -1341,9 +1341,9 @@
    "q": "What is prompt injection in an AI system?",
    "choices": [
     "Untrusted input that overrides the model's instructions",
-    "A database query attack",
-    "A network flood",
-    "A certificate error"
+    "A database query attack, because the model reads from a query engine",
+    "A network flood, because the service is overwhelmed by repeated requests",
+    "A certificate error, because the model endpoint presents the wrong chain"
    ],
    "answer": 0,
    "explanation": "Content the model processes can contain instructions that hijack its behaviour, especially when it has access to tools or private data.",
@@ -7044,10 +7044,10 @@
    "id": "pb-094",
    "q": "Scenario: a security researcher shows your facility badges can be cloned with a $25 reader in an elevator. Which upgrade most directly defeats cloning at the door?",
    "choices": [
-    "A badge design with the employee photo in color",
+    "A badge design with the employee photo in color, because a guard can compare the face at the door",
     "Smart cards with cryptographic challenge-response plus a PIN at sensitive doors",
-    "Replacing door logs with a sign-in sheet",
-    "Longer badge ID numbers"
+    "Replacing door logs with a sign-in sheet, because a written record is harder to clone",
+    "Longer badge ID numbers, because a longer identifier is impractical to copy"
    ],
    "answer": 1,
    "explanation": "Contactless smart cards that perform a cryptographic challenge cannot be copied by replaying a static ID; adding a PIN gives a second factor. Longer IDs and photos do not stop electronic cloning.",
