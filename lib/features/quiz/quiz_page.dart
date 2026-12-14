@@ -13,6 +13,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/exam_content.dart';
 import '../../core/billing/billing.dart';
 import '../../core/l10n/explanation_text.dart';
 import '../../core/tts/read_aloud.dart';
@@ -284,9 +285,11 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        child: Text(q.question,
-                            style: Theme.of(context).textTheme.titleLarge,
-                            textDirection: directionFor(q.question)),
+                        child: ExamContent(
+                          child: Text(q.question,
+                              style: Theme.of(context).textTheme.titleLarge,
+                              textDirection: directionFor(q.question)),
+                        ),
                       ),
                       ReadAloudButton(
                         text: '${q.question}. ${[
@@ -339,20 +342,23 @@ class _QuizPageState extends ConsumerState<QuizPage> {
                     )
                   else
                     for (var i = 0; i < q.choices.length; i++)
-                      _ChoiceTile(
-                        text: q.choices[i],
-                        index: i,
-                        picked: _picked == i,
-                        checked: _checked,
-                        isCorrect: i == q.answerIndex,
-                        showResult: !isExam && _checked,
-                        onTap: () => _pick(i),
+                      ExamContent(
+                        child: _ChoiceTile(
+                          text: q.choices[i],
+                          index: i,
+                          picked: _picked == i,
+                          checked: _checked,
+                          isCorrect: i == q.answerIndex,
+                          showResult: !isExam && _checked,
+                          onTap: () => _pick(i),
+                        ),
                       ),
                   if (!isExam && _checked) ...[
                     const SizedBox(height: 16),
-                    _ExplanationCard(
-                        correct: q.isCorrect(_currentSelection(q)),
-                        question: q),
+                    ExamContent(
+                        child: _ExplanationCard(
+                            correct: q.isCorrect(_currentSelection(q)),
+                            question: q)),
                       ],
                   ],
                     ),
