@@ -86,8 +86,8 @@ jobs:
             adb shell input tap 886 2243; sleep 3; adb exec-out screencap -p > ads-shots/11_continue.png
             adb shell input tap 886 2243; sleep 3; adb exec-out screencap -p > ads-shots/12_continue2.png
             adb shell input tap 886 2243; sleep 3; adb exec-out screencap -p > ads-shots/13_continue3.png
-            adb shell input tap 540 1819; sleep 3; adb exec-out screencap -p > ads-shots/14_accept.png
-            adb shell input tap 886 2243; sleep 4; adb exec-out screencap -p > ads-shots/15_after.png
+            adb shell input tap 886 2243; sleep 3; adb exec-out screencap -p > ads-shots/14_build.png
+            adb shell input tap 540 1552; sleep 4; adb exec-out screencap -p > ads-shots/15_accept.png
             timeout 150 sh -c 'while ! adb logcat -d | grep -q "AdsInit: ready"; do sleep 3; done' || { echo "::error::the ads SDK never reached ready with the committed ids"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
             echo "the ads SDK reported ready"
             timeout 240 sh -c 'while ! adb logcat -d | grep -q "AdsInit: banner loaded"; do sleep 3; done' || { echo "::error::no creative was drawn: the banner never loaded"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
