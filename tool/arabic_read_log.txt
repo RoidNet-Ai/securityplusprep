@@ -2747,3 +2747,27 @@ d5q-0296
 pt-111
 pt-128
 rm-145
+
+[acronym-pass-20261214a] 15
+# First batch of the acronym pass. The audit class acronym_dropped names the
+# Arabic explanations whose English source names an acronym the Arabic never
+# writes. Each item below was read against its English explanation and the
+# acronym added in Latin where the sentence names the thing, in parentheses
+# where the Arabic already spells the term out. Fact and reason unchanged.
+# SIM and IT joined tool/arabic_terms.txt so the Latin-word audit stays quiet
+# about the acronyms this batch adds.
+d2q-0045
+d2q-0065
+d2q-0090
+d2q-0110
+d3q-0126
+d3q-0128
+d3q-0143
+d3q-0201
+d3q-0204
+d3q-0208
+d3q-0219
+d3q-0225
+d4q-0140
+d4q-0177
+d4q-0181
