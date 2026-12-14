@@ -1,2 +1,2 @@
+#include "AdMob.xcconfig"
 #include "Generated.xcconfig"
-ADMOB_APP_ID=ca-app-pub-3940256099942544~1458002511

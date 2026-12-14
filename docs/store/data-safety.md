@@ -1,6 +1,6 @@
 # Play Data Safety answers, and the rule that keeps them true
 
-ACTIVE: ads-off
+ACTIVE: ads-on
 
 `test/store_answers_match_code_test.dart` fails if `AppConfig.adsEnabled` in
 `lib/core/config/app_config.dart` does not match the ACTIVE line above. Flipping
@@ -11,7 +11,7 @@ Everything below was read from the merged release manifest in the CI artifact
 `securityplusprep-release-manifest` and from the source, not from pubspec.
 Declarations follow what the app does, not what the manifest can do.
 
-## Answers with ads off (the current state)
+## Answers with ads off
 
 Data collected or shared:
 
@@ -42,7 +42,7 @@ Security practices:
 - Data collection is optional beyond what the app needs: the app works offline
   and no account is required; only a purchase sends anything.
 
-## Answers with ads on (use these only after the flag flips)
+## Answers with ads on (the current state)
 
 Same as above, except:
 

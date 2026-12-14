@@ -12,6 +12,20 @@ if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
+// The AdMob application id, injected into the manifest through the same
+// placeholder mechanism the unit ids use. It is committed in
+// android/gradle.properties for every build type. A build whose id is missing
+// or is Google's test publisher fails here, because the alternative is an SDK
+// that refuses to initialise at runtime and an app that silently earns nothing.
+val admobAppId: String =
+    (project.findProperty("ADMOB_APP_ID_ANDROID") as String?)
+        ?.trim()
+        ?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") }
+        ?: throw GradleException(
+            "ADMOB_APP_ID_ANDROID is missing or points at Google's test publisher. " +
+                "Set the app's real AdMob application id in android/gradle.properties."
+        )
+
 android {
     namespace = "com.roidnet.securityplusprep"
     compileSdk = 37
@@ -39,10 +53,7 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        // AdMob app ID: Google test ID unless ADMOB_APP_ID_ANDROID is set in the build environment.
-        manifestPlaceholders["admobAppId"] =
-            System.getenv("ADMOB_APP_ID_ANDROID")?.takeIf { it.isNotEmpty() }
-                ?: "ca-app-pub-3940256099942544~3347511713"
+        manifestPlaceholders["admobAppId"] = admobAppId
     }
 
     signingConfigs {
@@ -57,16 +68,7 @@ android {
     }
 
     buildTypes {
-        debug {
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
-        }
         release {
-            // The manifest placeholder defaults to Google's test publisher ID.
-            // A release built without the real one ships an app that serves test
-            // ads and reports no revenue, and nothing fails loudly. Gate it below.
-            System.getenv("ADMOB_APP_ID_ANDROID")?.takeIf { it.isNotEmpty() }?.let {
-                manifestPlaceholders["admobAppId"] = it
-            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

@@ -14,7 +14,9 @@ class AppConfig {
   /// Free tier: full mock exams per day. Applies only when billing is
   /// configured (RevenueCat keys passed at build time).
   static const int freeMocksPerDay = 1;
-  static const bool adsEnabled = false; // off until real AdMob unit IDs land (release builds fall back to Google test IDs)
+  /// On. The real AdMob ids are committed in lib/core/ads/ad_config.dart, so
+  /// there is no test-id fallback left for a build to hide behind.
+  static const bool adsEnabled = true;
   static const bool iapEnabled = true;
 
   // Links (all external links carry UTM tracking).
