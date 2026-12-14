@@ -1061,7 +1061,7 @@
     "Inherent risk"
    ],
    "answer": 3,
-   "explanation": "Inherent risk describes the natural exposure with no controls. Comparing it with residual risk shows how much the controls actually help.",
+   "explanation": "Inherent risk describes the natural exposure with no controls. Comparing it with residual risk shows how much the controls actually help. Control risk is the chance the controls themselves fail, and Appetite risk is not the standard term; risk appetite is how much risk an organisation is willing to accept.",
    "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
@@ -1916,7 +1916,7 @@
     "Known environment test"
    ],
    "answer": 2,
-   "explanation": "An unknown environment, or black box, test simulates an outsider. Known environment tests give full details, which find more issues in less time.",
+   "explanation": "An unknown environment, or black box, test simulates an outsider. Known environment tests give full details, which find more issues in less time. Partially known test hands the tester some information in advance, and Credentialed scan uses valid accounts to look deeper than an outsider could.",
    "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
@@ -2141,7 +2141,7 @@
     "Right to rectification"
    ],
    "answer": 1,
-   "explanation": "The right to erasure, often called the right to be forgotten, lets individuals request deletion when certain grounds apply, with some legal exceptions.",
+   "explanation": "The right to erasure, often called the right to be forgotten, lets individuals request deletion when certain grounds apply, with some legal exceptions. Right to portability exports data to another provider, and Right to rectification corrects inaccurate data.",
    "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
@@ -2711,7 +2711,7 @@
     "5,000 dollars"
    ],
    "answer": 3,
-   "explanation": "The reduction in ALE is 20,000 dollars. Subtracting the 15,000 dollar cost leaves 5,000 dollars of annual benefit, so the control is worth buying.",
+   "explanation": "The reduction in ALE is 20,000 dollars. Subtracting the 15,000 dollar cost leaves 5,000 dollars of annual benefit, so the control is worth buying. 25,000 dollars subtracts the control cost from the full original ALE, and 15,000 dollars is the control's own cost rather than the benefit.",
    "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
@@ -5001,7 +5001,7 @@
     "$200,000"
    ],
    "answer": 2,
-   "explanation": "ALE = SLE x ARO = $50,000 x 2 = $100,000 per year. Comparing ALE with the annual cost of a safeguard shows whether the control is economically justified.",
+   "explanation": "ALE = SLE x ARO = $50,000 x 2 = $100,000 per year. Comparing ALE with the annual cost of a safeguard shows whether the control is economically justified. $25,000 would be a single loss halved, and $200,000 doubles the correct annual figure again.",
    "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"

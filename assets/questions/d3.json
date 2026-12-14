@@ -1856,7 +1856,7 @@
     "Full tunnel"
    ],
    "answer": 2,
-   "explanation": "Split tunneling reduces load but sends other traffic directly to the internet, so it gives less visibility and protection than a full tunnel.",
+   "explanation": "Split tunneling reduces load but sends other traffic directly to the internet, so it gives less visibility and protection than a full tunnel. Loopback keeps traffic on the local host, and Out of band uses a separate management path rather than deciding what enters the tunnel.",
    "source": "SY0-801 objective 3.2 (managing security architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1871,7 +1871,7 @@
     "ESP"
    ],
    "answer": 3,
-   "explanation": "Encapsulating Security Payload offers confidentiality, integrity, and authentication. AH gives integrity and authentication but no encryption.",
+   "explanation": "Encapsulating Security Payload offers confidentiality, integrity, and authentication. AH gives integrity and authentication but no encryption. IKE only negotiates keys and never carries the payload, and ARP resolves addresses rather than protecting traffic.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1991,7 +1991,7 @@
     "Fail-closed"
    ],
    "answer": 3,
-   "explanation": "Fail closed blocks access when the control breaks, which is safer for confidentiality. Fail open keeps access available, which favors safety or availability.",
+   "explanation": "Fail closed blocks access when the control breaks, which is safer for confidentiality. Fail open keeps access available, which favors safety or availability. Fail-over moves service to a standby system, and Fail-back returns it to the primary afterwards.",
    "source": "SY0-801 objective 3.2 (managing security architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -5845,7 +5845,7 @@
     "4500"
    ],
    "answer": 3,
-   "explanation": "NAT traversal moves IKE and ESP into UDP 4500 because NAT devices cannot track protocol-50 ESP flows. UDP 500 is plain IKE without NAT-T.",
+   "explanation": "NAT traversal moves IKE and ESP into UDP 4500 because NAT devices cannot track protocol-50 ESP flows. UDP 500 is plain IKE without NAT-T. 1701 is L2TP, not IPsec NAT-T, and 1194 is OpenVPN.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -5875,7 +5875,7 @@
     "1812"
    ],
    "answer": 1,
-   "explanation": "L2TP listens on UDP 1701 and is almost always paired with IPsec for encryption (L2TP/IPsec). TCP 1723 is PPTP, which is deprecated and insecure.",
+   "explanation": "L2TP listens on UDP 1701 and is almost always paired with IPsec for encryption (L2TP/IPsec). TCP 1723 is PPTP, which is deprecated and insecure. 500 is IKE, not L2TP, and 1812 is RADIUS authentication.",
    "source": "SY0-801 objective 3.2 (managing security architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -5920,7 +5920,7 @@
     "161"
    ],
    "answer": 0,
-   "explanation": "HSRP routers exchange hellos on UDP 1985 to elect the active default gateway. Its open-standard cousin VRRP uses IP protocol 112, not a UDP port.",
+   "explanation": "HSRP routers exchange hellos on UDP 1985 to elect the active default gateway. Its open-standard cousin VRRP uses IP protocol 112, not a UDP port. 520 is RIP routing, not HSRP, and 161 is SNMP.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
@@ -6025,7 +6025,7 @@
     "TCP 53"
    ],
    "answer": 3,
-   "explanation": "Standard queries use UDP 53, but zone transfers (AXFR) run over TCP 53 because they are large and must be reliable. Restrict AXFR to authorized secondaries.",
+   "explanation": "Standard queries use UDP 53, but zone transfers (AXFR) run over TCP 53 because they are large and must be reliable. Restrict AXFR to authorized secondaries. TCP 853 is DNS over TLS, and UDP 5353 is multicast DNS.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -6070,7 +6070,7 @@
     "749"
    ],
    "answer": 2,
-   "explanation": "The kpasswd service runs on TCP/UDP 464 while authentication (AS/TGS exchanges) uses 88. Both belong to a Kerberos realm's exposed surface on domain controllers.",
+   "explanation": "The kpasswd service runs on TCP/UDP 464 while authentication (AS/TGS exchanges) uses 88. Both belong to a Kerberos realm's exposed surface on domain controllers. 750 is the older Kerberos version 4 administration port, and 749 is kadmin.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -6505,7 +6505,7 @@
     "Incremental backup"
    ],
    "answer": 3,
-   "explanation": "Incremental backups capture changes since the last backup (full or incremental). Differential captures changes since the last full backup.",
+   "explanation": "Incremental backups capture changes since the last backup (full or incremental). Differential captures changes since the last full backup. Snapshot of the full volume copies everything at a moment rather than only changes, and Differential backup captures changes since the last full backup.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
@@ -6550,7 +6550,7 @@
     "MTBF"
    ],
    "answer": 2,
-   "explanation": "Recovery time objective (RTO) is how quickly service must be restored. Recovery point objective (RPO) is how much data loss is tolerable.",
+   "explanation": "Recovery time objective (RTO) is how quickly service must be restored. Recovery point objective (RPO) is how much data loss is tolerable. ALE is an annual loss figure rather than a time limit, and MTBF measures how long between failures rather than how long recovery may take.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"

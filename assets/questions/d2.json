@@ -146,7 +146,7 @@
     "Insider"
    ],
    "answer": 1,
-   "explanation": "Hacktivists act on ideology and seek publicity for a cause. Nation-state actors are usually quieter and motivated by espionage or disruption.",
+   "explanation": "Hacktivists act on ideology and seek publicity for a cause. Nation-state actors are usually quieter and motivated by espionage or disruption. Script kiddie uses ready-made tools for notoriety rather than a political cause, and Insider already holds legitimate access.",
    "source": "SY0-801 objective 2.2 (threat actors and motivations)",
    "sh": "ok",
    "dom": "d2"
@@ -5216,7 +5216,7 @@
     "RADIUS"
    ],
    "answer": 0,
-   "explanation": "Trusted Automated Exchange of Intelligence Information carries STIX content over HTTPS so organizations can publish and subscribe to feeds.",
+   "explanation": "Trusted Automated Exchange of Intelligence Information carries STIX content over HTTPS so organizations can publish and subscribe to feeds. NTP synchronises clocks, and RADIUS handles network access authentication.",
    "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
    "sh": "ok",
    "dom": "d2"
@@ -5246,7 +5246,7 @@
     "Red"
    ],
    "answer": 2,
-   "explanation": "The Traffic Light Protocol labels sharing limits. Clear, formerly white, can be shared freely, while red is limited to the named recipients only.",
+   "explanation": "The Traffic Light Protocol labels sharing limits. Clear, formerly white, can be shared freely, while red is limited to the named recipients only. Amber limits sharing to those who need it, and Amber plus strict restricts it further still.",
    "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
    "sh": "ok",
    "dom": "d2"
@@ -5741,7 +5741,7 @@
     "Tailgating"
    ],
    "answer": 1,
-   "explanation": "Pharming manipulates name resolution so a correct address lands on an attacker's page. There is no lure message to click, which is what separates it from smishing.",
+   "explanation": "Pharming manipulates name resolution so a correct address lands on an attacker's page. There is no lure message to click, which is what separates it from smishing. Shoulder surfing watches a screen or keypad, and Tailgating follows someone through a door.",
    "source": "SY0-801 objective 2.2 (social engineering)",
    "sh": "ok",
    "dom": "d2"
@@ -7275,7 +7275,7 @@
     "53"
    ],
    "answer": 1,
-   "explanation": "LLMNR answers name queries on UDP 5355 and will hand an attacker a crackable authentication hash via tools like Responder; hardened environments disable it and mDNS.",
+   "explanation": "LLMNR answers name queries on UDP 5355 and will hand an attacker a crackable authentication hash via tools like Responder; hardened environments disable it and mDNS. 5353 is multicast DNS, and 5357 is the Windows Web Services listener.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"

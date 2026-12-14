@@ -101,7 +101,7 @@
     "EDR"
    ],
    "answer": 3,
-   "explanation": "Endpoint detection and response records process behaviour and enables investigation and containment, which signature antivirus cannot do alone.",
+   "explanation": "Endpoint detection and response records process behaviour and enables investigation and containment, which signature antivirus cannot do alone. Host firewall filters connections but does not watch behaviour, and Disk encryption protects stored data rather than running processes.",
    "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
@@ -4226,7 +4226,7 @@
     "Clear"
    ],
    "answer": 2,
-   "explanation": "Under SP 800-88, purge uses methods such as cryptographic erase or degaussing so recovery is infeasible, while clear only protects against simple recovery.",
+   "explanation": "Under SP 800-88, purge uses methods such as cryptographic erase or degaussing so recovery is infeasible, while clear only protects against simple recovery. Delete only removes the pointer to the file, and Format leaves data recoverable with ordinary tools.",
    "source": "SY0-801 objective 4.2 (asset management); NIST SP 800-53 CM-8 system component inventory",
    "sh": "ok",
    "dom": "d4"
