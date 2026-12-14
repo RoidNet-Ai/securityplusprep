@@ -4839,7 +4839,7 @@
     "$42000"
    ],
    "answer": 2,
-   "explanation": "Reduction = before - after = 30,000 - 12,000 = 18,000 dollars per year.",
+   "explanation": "Reduction = before - after = 30,000 - 12,000 = 18,000 dollars per year. $30000 is the loss before the control, $12000 is the loss after it, and $42000 adds the two figures instead of subtracting them.",
    "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"

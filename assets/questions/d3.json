@@ -1016,7 +1016,7 @@
     "Shared long-lived host"
    ],
    "answer": 2,
-   "explanation": "Fresh isolated runners leave no state for one build to steal from the next.",
+   "explanation": "Fresh isolated runners leave no state for one build to steal from the next. Root build user gives a compromised shared runner administrative reach, Open egress lets a build reach anything it can route to, and Shared long-lived host keeps state between builds for the next one to read.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1091,7 +1091,7 @@
     "Each function needs its own role"
    ],
    "answer": 3,
-   "explanation": "Per-function roles limit the blast radius of a single vulnerable handler.",
+   "explanation": "Per-function roles limit the blast radius of a single vulnerable handler. One role for all lets one vulnerable handler reach everything that role can, Root role grants administrative reach to a function that needs none, and No role is not a valid configuration for a function that calls other services.",
    "source": "SY0-801 objective 3.1 (architecture models)",
    "sh": "ok",
    "dom": "d3"
@@ -1226,7 +1226,7 @@
     "One subnet"
    ],
    "answer": 0,
-   "explanation": "Spreading across AZs means one zone's failure does not remove all capacity.",
+   "explanation": "Spreading across AZs means one zone's failure does not remove all capacity. Single AZ is the failure the question asks about, Shared volume ties both copies to the same storage, and One subnet keeps every instance in one network segment.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1661,7 +1661,7 @@
     "Size checks"
    ],
    "answer": 1,
-   "explanation": "A signature fails if the image content changes, which blocks substitution.",
+   "explanation": "A signature fails if the image content changes, which blocks substitution. Name checks trust a label anyone with push access can reuse, Tags only can be moved to point at different content, and Size checks miss a substituted image of the same size.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -5628,7 +5628,7 @@
     "20"
    ],
    "answer": 0,
-   "explanation": "TFTP uses UDP 69 with no authentication, commonly for network-boot images.",
+   "explanation": "TFTP uses UDP 69 with no authentication, commonly for network-boot images. 68 is the DHCP client port, 67 is the DHCP server port, and 20 is FTP data.",
    "source": "SY0-801 objective 3.2 (managing security architecture)",
    "dom": "d3"
   },
@@ -6310,7 +6310,7 @@
     "502"
    ],
    "answer": 2,
-   "explanation": "S7comm uses TCP 102 (ISO-TSAP); the Stuxnet incident targeted S7 systems.",
+   "explanation": "S7comm uses TCP 102 (ISO-TSAP); the Stuxnet incident targeted S7 systems. 20000 is DNP3, 47808 is BACnet, and 502 is Modbus.",
    "source": "IANA service name registry",
    "sh": "ok",
    "dom": "d3"

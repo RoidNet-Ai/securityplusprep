@@ -3448,7 +3448,7 @@
     "Motion light"
    ],
    "answer": 0,
-   "explanation": "Bollards are a physical preventive control against vehicle-borne attack.",
+   "explanation": "Bollards are a physical preventive control against vehicle-borne attack. Badge reader controls who may pass through a door rather than what may reach the entrance, CCTV records an approach rather than stopping a vehicle, and Motion light only illuminates the area.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3703,7 +3703,7 @@
     "Share the key"
    ],
    "answer": 1,
-   "explanation": "Revocation removes trust immediately, while expiry could be months away.",
+   "explanation": "Revocation removes trust immediately, while expiry could be months away. Shorten the certificate lifetime for future users only affects certificates issued later, Rotate the CA root key on a schedule replaces the whole trust anchor rather than one certificate, and Share the key extends the exposure to whoever holds it.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -3733,7 +3733,7 @@
     "Use synthetic or masked data"
    ],
    "answer": 3,
-   "explanation": "Test systems are less controlled, so real data there multiplies exposure.",
+   "explanation": "Test systems are less controlled, so real data there multiplies exposure. Copy production data into the test environment is the exposure itself, Share credentials spreads access into a less controlled system, and Copy production data without changes is the same risk under another name.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3883,7 +3883,7 @@
     "It hides risk from the board entirely"
    ],
    "answer": 1,
-   "explanation": "The register makes accepted risk visible so it can be reviewed and closed.",
+   "explanation": "The register makes accepted risk visible so it can be reviewed and closed. It replaces policy would make the exception the rule, It is optional is wrong because an unrecorded exception cannot be reviewed, and It hides risk from the board entirely is the opposite of what the register is for.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3958,7 +3958,7 @@
     "Annual review"
    ],
    "answer": 2,
-   "explanation": "Push protection blocks the commit before the secret becomes public history.",
+   "explanation": "Push protection blocks the commit before the secret becomes public history. Private forks still copy the secret into another repository, No scanning of the image before deploy removes the only check before publication, and Annual review finds a leaked secret up to a year late.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"

@@ -3461,7 +3461,7 @@
     "Skimming"
    ],
    "answer": 0,
-   "explanation": "One crafted request affects every later visitor until the entry expires.",
+   "explanation": "One crafted request affects every later visitor until the entry expires. Clickjacking frames a page so a click does something other than it appears, Smishing by text message is a lure sent to a phone rather than a cached page, and Skimming copies card data at a reader.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"

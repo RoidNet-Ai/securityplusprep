@@ -5801,7 +5801,7 @@
     "speed up DNS"
    ],
    "answer": 0,
-   "explanation": "A honeypot is a decoy system that reveals attacker behavior when touched.",
+   "explanation": "A honeypot is a decoy system that reveals attacker behavior when touched. balance server load in every single case without any exception or tuning describes a load balancer, store backups describes a backup target, and speed up DNS describes a resolver cache.",
    "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
@@ -5816,7 +5816,7 @@
     "ETag"
    ],
    "answer": 1,
-   "explanation": "Framing restrictions stop the page being embedded in a malicious overlay.",
+   "explanation": "Framing restrictions stop the page being embedded in a malicious overlay. Accept-Encoding in every single case without any exception or tuning negotiates compression, Server header advertises software rather than restricting framing, and ETag identifies a cached version.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"

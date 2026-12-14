@@ -84,4 +84,4 @@ L2
 CIA OOB OpenPGP ISAC
 EV TEE
 BLAKE2 BIMI CPE AES-256-GCM
-SNMPv2 X11 Kibana Vault Prometheus Cockpit CORS DLL k-anonymity
+SNMPv2 X11 Kibana Vault Prometheus Cockpit CORS DLL k-anonymity CCTV
