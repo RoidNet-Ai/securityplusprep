@@ -20,10 +20,10 @@
    "id": "ai-111",
    "q": "Which policy element best governs employee use of AI tools?",
    "choices": [
-    "A visitor sign-in sheet",
-    "A parking policy",
+    "A visitor sign-in sheet, because it records who entered the building and when",
+    "A parking policy, because it governs where employees may leave vehicles on site",
     "An acceptable use policy naming approved tools and banned data types",
-    "A dress code"
+    "A dress code, because it sets the standard of appearance for client meetings"
    ],
    "answer": 2,
    "explanation": "Acceptable use rules define approved tools and what data may be shared. Original question, not an exam item.",
@@ -51,9 +51,9 @@
    "q": "Which data protection step applies when a company uses personal data to train a model?",
    "choices": [
     "Check privacy and compliance requirements, minimise data and document consent or legal basis",
-    "Publish the training set",
-    "Collect as much data as possible with no review",
-    "Remove all access controls on it"
+    "Publish the training set, because transparency about the data builds trust in the model's outputs",
+    "Collect as much data as possible with no review, because a larger corpus improves accuracy on every task",
+    "Remove all access controls on it, because the model needs to read every record at once during training"
    ],
    "answer": 0,
    "explanation": "Privacy rules and data minimisation apply to training data too. Original question, not an exam item.",
@@ -4161,9 +4161,9 @@
    "q": "An EU controller wants to send personal data to a processor in a country without an adequacy decision. What does the GDPR require?",
    "choices": [
     "Appropriate safeguards such as standard contractual clauses, after a transfer impact assessment",
-    "Nothing beyond a signed non-disclosure agreement",
-    "That the data be encrypted in transit only",
-    "That the processor be inside the EU"
+    "Nothing beyond a signed non-disclosure agreement, because the contract makes the processor liable for any misuse",
+    "That the data be encrypted in transit only, because encryption removes the legal risk of the transfer",
+    "That the processor be inside the EU, because only an EU establishment may process EU personal data"
    ],
    "answer": 0,
    "explanation": "A transfer outside the EU needs a lawful transfer mechanism, in practice standard contractual clauses or binding corporate rules, and a transfer impact assessment of the destination's law, which is the gap the Schrems II ruling exposed.",
@@ -5026,9 +5026,9 @@
    "q": "In data governance, what distinguishes the data owner from the data custodian?",
    "choices": [
     "The owner classifies and authorizes access; the custodian implements and maintains the controls",
-    "The custodian sets policy; the owner runs backups",
-    "The owner is always external",
-    "They are the same role"
+    "The custodian sets policy; the owner runs backups, because the two roles swap in small teams by design",
+    "The owner is always external, because classification is done by the regulator or an auditor",
+    "They are the same role, because one person usually holds both in a small organisation"
    ],
    "answer": 0,
    "explanation": "Owners (often business managers) decide classification and access; custodians (often IT) carry out the technical protection.",

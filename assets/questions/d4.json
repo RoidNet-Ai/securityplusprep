@@ -5526,9 +5526,9 @@
    "q": "At the scene, an investigator photographs a laptop and seals it in a bag. What has to be recorded on the evidence label?",
    "choices": [
     "Who collected it, when and where, and an identifying number that ties the item to the log",
-    "The investigator's opinion of what happened",
-    "The suspect's name only",
-    "The model of the laptop"
+    "The investigator's opinion of what happened, because the label carries the working theory of the case",
+    "The suspect's name only, because the label identifies who the evidence belongs to in the case",
+    "The model of the laptop, because the hardware identifies the exact device in the inventory"
    ],
    "answer": 0,
    "explanation": "The label and the custody log together have to show that the item collected is the item examined, which needs the collector, the time, the place and a unique identifier that follows it through every transfer.",
@@ -7484,9 +7484,9 @@
    "q": "DLP flags an engineer repeatedly uploading proprietary source code to a personal code repository days before their resignation. What is the best FIRST step?",
    "choices": [
     "Preserve evidence, restrict further exfiltration and involve HR/legal per the incident process",
-    "Block the engineer's account and close the alert",
-    "Wait for the exit interview before acting",
-    "Confront them publicly"
+    "Block the engineer's account and close the alert, because access is removed and the case is resolved",
+    "Wait for the exit interview before acting, because the conversation may explain the uploads without escalation",
+    "Confront them publicly, because a visible response deters other engineers from the same behaviour"
    ],
    "answer": 0,
    "explanation": "Insider exfiltration requires evidence preservation, containment and HR/legal involvement, not ad-hoc confrontation.",
@@ -7949,9 +7949,9 @@
    "q": "Which control BEST mitigates pass-the-hash attacks on Windows networks?",
    "choices": [
     "Limiting local admin rights, using LAPS and credential tiering",
-    "Disabling NTP",
-    "Enabling NetBIOS",
-    "Longer passwords"
+    "Disabling NTP, because clock drift is what makes the hash reusable across hosts",
+    "Enabling NetBIOS, because the hash travels over that protocol instead of SMB",
+    "Longer passwords, because a longer password changes the hash that is replayed"
    ],
    "answer": 0,
    "explanation": "Pass-the-hash reuses stolen password hashes; reducing local admin reuse, unique local passwords (LAPS) and tiered admin accounts break reuse paths.",

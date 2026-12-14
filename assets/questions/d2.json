@@ -831,9 +831,9 @@
    "q": "What is a supply chain risk in a software library pulled from a public repository?",
    "choices": [
     "A malicious or typosquatted package can run with your build privileges",
-    "The library may be slow",
-    "The licence may be unclear",
-    "The package may be large"
+    "The library may be slow, because unmaintained packages never receive performance fixes",
+    "The licence may be unclear, because a permissive header can still carry hidden terms",
+    "The package may be large, because a bigger dependency expands the attack surface"
    ],
    "answer": 0,
    "explanation": "Dependency confusion and malicious packages execute inside CI, where secrets and signing keys live. Pinning versions and verifying sources reduces the risk.",
@@ -1385,9 +1385,9 @@
    "id": "d2q-0087",
    "q": "What is model inversion?",
    "choices": [
-    "Reversing a hash",
-    "Decrypting a session key",
-    "Rewriting source code",
+    "Reversing a hash, because a weak algorithm lets the attacker recover the input",
+    "Decrypting a session key, because the key exchange can be replayed by an observer",
+    "Rewriting source code, because the model's weights reveal its logic in readable form",
     "Reconstructing training data or sensitive attributes from model output"
    ],
    "answer": 3,
@@ -6999,10 +6999,10 @@
    "id": "pb-078",
    "q": "Scenario: antivirus with signature scanning reports nothing, but EDR shows PowerShell downloading a payload into memory and never touching disk. How should detection focus change?",
    "choices": [
-    "Schedule daily full-disk scans instead",
-    "Block all PowerShell on every workstation",
+    "Schedule daily full-disk scans instead, because the payload will eventually be written somewhere",
+    "Block all PowerShell on every workstation, because the technique depends on it entirely for execution",
     "Alert on behavior: encoded commands, script block logging and memory injection patterns",
-    "Add more signature feeds to the antivirus"
+    "Add more signature feeds to the antivirus, because a newer signature catches the payload at the next scan"
    ],
    "answer": 2,
    "explanation": "Fileless malware lives in memory and abused built-in tools, so signatures miss it. Behavioral analytics, script block logging and AMSI-style inspection catch the execution patterns instead.",
@@ -7555,9 +7555,9 @@
    "q": "A WAF primarily protects against which class of attack?",
    "choices": [
     "SQL injection and cross-site scripting at the application layer",
-    "ARP poisoning",
-    "DNS cache poisoning",
-    "Rogue DHCP servers"
+    "ARP poisoning, because the WAF sees the layer two frames that carry the spoofed replies",
+    "DNS cache poisoning, because the WAF validates the resolver's answer before it is cached",
+    "Rogue DHCP servers, because the WAF authenticates the server before a lease is issued"
    ],
    "answer": 0,
    "explanation": "A web application firewall inspects HTTP traffic for application-layer attacks like SQLi and XSS; network-layer spoofing needs other controls.",
@@ -7931,10 +7931,10 @@
    "id": "sp-182",
    "q": "Why does sideloading apps on managed phones raise risk?",
    "choices": [
-    "It uses more data",
-    "It voids the warranty only",
+    "It uses more data, because sideloaded apps download their updates outside the store",
+    "It voids the warranty only, because the vendor refuses support on a modified device",
     "Apps bypass store vetting and may carry malware or excessive permissions",
-    "It slows the device"
+    "It slows the device, because the extra app runs outside the managed container"
    ],
    "answer": 2,
    "explanation": "Sideloaded apps skip official store review, so MDM policies typically block sideloading on managed devices.",

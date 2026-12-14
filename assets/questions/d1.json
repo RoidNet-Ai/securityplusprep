@@ -2003,9 +2003,9 @@
    "q": "Why must backups be encrypted and access-controlled?",
    "choices": [
     "Because a backup is a complete copy of the data with the same sensitivity",
-    "To speed up restores",
-    "To satisfy browser warnings",
-    "To save space"
+    "To speed up restores, because encrypted blocks decompress faster than raw disk blocks do",
+    "To satisfy browser warnings, because a restore served over HTTP is blocked without TLS",
+    "To save space, because ciphertext compresses better than the original files do"
    ],
    "answer": 0,
    "explanation": "A backup holds the same regulated data as production, often with weaker monitoring. Unprotected backups are a favourite target for ransomware theft.",
