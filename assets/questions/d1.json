@@ -3358,7 +3358,7 @@
     "NAT"
    ],
    "answer": 2,
-   "explanation": "Information rights management enforces permissions inside the file wherever it travels.",
+   "explanation": "Information rights management enforces permissions inside the file wherever it travels. QoS prioritises traffic and does not decide who may open a document. BGP routes traffic between networks and knows nothing about content. NAT rewrites addresses at the edge and leaves the file untouched.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3493,7 +3493,7 @@
     "Nonce and timestamp checks"
    ],
    "answer": 3,
-   "explanation": "Freshness checks make an old request unusable, which defeats simple capture and resend.",
+   "explanation": "Freshness checks make an old request unusable, which defeats simple capture and resend. Longer URLs for every API call adds bytes an attacker captures just as easily. More headers widen the request and add nothing that expires. Compression shrinks the payload and leaves it replayable.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3553,7 +3553,7 @@
     "They need retrospective review"
    ],
    "answer": 3,
-   "explanation": "Emergency paths allow speed but still require an approver, a record and a later review.",
+   "explanation": "Emergency paths allow speed but still require an approver, a record and a later review. They need no approval is the reading that turns an exception into an unauthorised change. They bypass logging for speed removes the trail an investigation would need. They skip documentation leaves nothing to review afterwards.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3568,7 +3568,7 @@
     "Assume success"
    ],
    "answer": 0,
-   "explanation": "An untested rollback is a hope, not a plan, and failures happen when it is needed most.",
+   "explanation": "An untested rollback is a hope, not a plan, and failures happen when it is needed most. Write it once leaves the steps to age against a system that keeps changing. Skip backups and hope removes the data the rollback would restore. Assume success plans for the outcome that needs no plan.",
    "source": "SY0-801 objective 1.2 (change management)",
    "sh": "ok",
    "dom": "d1"
@@ -4753,7 +4753,7 @@
     "Preventive"
    ],
    "answer": 2,
-   "explanation": "Corrective controls repair damage after an incident and return systems to a good state.",
+   "explanation": "Corrective controls repair damage after an incident and return systems to a good state. Detective controls find the damage but stop there. Deterrent controls discourage an attempt before it happens. Preventive controls block the attempt and cannot repair what already broke.",
    "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
@@ -5083,7 +5083,7 @@
     "Badges"
    ],
    "answer": 0,
-   "explanation": "Bollards are short sturdy posts that block vehicle approach while allowing pedestrians.",
+   "explanation": "Bollards are short sturdy posts that block vehicle approach while allowing pedestrians. Fences around the whole perimeter slow a person on foot and give way to a vehicle. Cameras record the impact and stop nothing. Badges control who enters a door and mean nothing to a truck.",
    "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"

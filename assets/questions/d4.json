@@ -1481,7 +1481,7 @@
     "It hides the source"
    ],
    "answer": 1,
-   "explanation": "Context speeds triage, but a person still decides whether the alert is a real incident.",
+   "explanation": "Context speeds triage, but a person still decides whether the alert is a real incident. It deletes alerts removes evidence rather than adding any. It replaces analyst judgement takes the decision away from the person accountable for it. It hides the source removes the provenance an analyst needs to trust the enrichment.",
    "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"

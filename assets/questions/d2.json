@@ -2351,7 +2351,7 @@
     "Long password"
    ],
    "answer": 2,
-   "explanation": "Tokens must be single-use and short-lived, otherwise a leaked link stays valid forever.",
+   "explanation": "Tokens must be single-use and short-lived, otherwise a leaked link stays valid forever. Weak cipher makes the token guessable, not reusable. Open port on the host exposes the service and says nothing about token lifetime. Long password protects the account, not the reset link.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -3206,7 +3206,7 @@
     "Malicious update"
    ],
    "answer": 3,
-   "explanation": "An attacker who controls the update channel distributes code to every installed device.",
+   "explanation": "An attacker who controls the update channel distributes code to every installed device. Smishing is a text message lure and delivers no code by itself. Bluejacking pushes unsolicited messages over the short-range radio to nearby devices. Skimming copies card data at a terminal.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -3311,7 +3311,7 @@
     "Salami slicing"
    ],
    "answer": 2,
-   "explanation": "Old base images carry known CVEs, so images need scanning and rebuilding on a schedule.",
+   "explanation": "Old base images carry known CVEs, so images need scanning and rebuilding on a schedule. Skimming of the payment card data steals card numbers at a terminal. Smurfing floods a victim with spoofed broadcast replies. Salami slicing takes small amounts many times over.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -3416,7 +3416,7 @@
     "Spraying"
    ],
    "answer": 1,
-   "explanation": "Public listings expose object names, which attackers use to locate backups and exports.",
+   "explanation": "Public listings expose object names, which attackers use to locate backups and exports. Skimming at the terminal steals card data and reads no bucket. Port scanning finds open services, not object names. Spraying tries one password across many accounts.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"

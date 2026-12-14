@@ -971,7 +971,7 @@
     "Runtime secret injection"
    ],
    "answer": 3,
-   "explanation": "Images are pullable by anyone with registry access, so secrets must arrive at run time.",
+   "explanation": "Images are pullable by anyone with registry access, so secrets must arrive at run time. Build-time baking writes the secret into a layer that never leaves the image. Image tags are labels and carry no secret handling. Layer caching speeds rebuilds and preserves whatever was in the cached layer.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1076,7 +1076,7 @@
     "Anonymous access"
    ],
    "answer": 2,
-   "explanation": "Every route needs an authoriser, otherwise one forgotten endpoint becomes an open door.",
+   "explanation": "Every route needs an authoriser, otherwise one forgotten endpoint becomes an open door. Disabled throttling removes a rate limit and leaves authentication untouched. Wildcard CORS lets any origin call the API from a browser. Anonymous access removes the check on purpose.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1541,7 +1541,7 @@
     "No scanning"
    ],
    "answer": 1,
-   "explanation": "Private registries with scanning keep vulnerable or tampered images out of deployments.",
+   "explanation": "Private registries with scanning keep vulnerable or tampered images out of deployments. Shared tokens spread one credential across teams and cannot be revoked per project. Public images put every puller in the build path. No scanning admits an image nobody inspected.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"

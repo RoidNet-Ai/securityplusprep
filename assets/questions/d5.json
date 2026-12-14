@@ -3521,7 +3521,7 @@
     "Only email addresses, because the mail system is hosted off site"
    ],
    "answer": 2,
-   "explanation": "If the company network is down, staff need personal or out of band ways to be reached.",
+   "explanation": "If the company network is down, staff need personal or out of band ways to be reached. Work phone extensions only, because the office lines are the first thing staff answer depends on the same switch and the same building. Social media handles, because the team is active on the same networks assumes a public post is a reliable page in an emergency. Only email addresses, because the mail system is hosted off site still fails if the identity provider or the mailbox is unreachable.",
    "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
