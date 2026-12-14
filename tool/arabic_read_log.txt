@@ -2793,3 +2793,24 @@ d5q-0157
 d5q-0239
 d5q-0240
 d5q-0268
+
+[acronym-pass-20261214c] 15
+# Third batch: V8, IP, IAM, CSP, FTP, SOC 2 Type II, SSID, RAID, C2, DMARC,
+# SPF, DKIM, IR, SHA-256, HTTP. Same method: read the English explanation,
+# then name the acronym in Latin where the Arabic names the thing, or in
+# parentheses where it spells the term out. IAM joined tool/arabic_terms.txt.
+mq-102
+mq-103
+pb-003
+pb-011
+pb-017
+pb-037
+pb-039
+pb-040
+pb-041
+pb-045
+pb-048
+pb-052
+pb-054
+pb-055
+pb-060
