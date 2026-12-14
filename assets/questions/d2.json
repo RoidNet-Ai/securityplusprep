@@ -126,9 +126,9 @@
    "q": "Why is an AI output filter alone not a complete defence against prompt injection?",
    "choices": [
     "Attackers can rephrase inputs, so layered controls such as privilege limits and monitoring are also needed",
-    "Prompt injection is only a hardware problem",
-    "Filters are illegal",
-    "Filters never work on text"
+    "Prompt injection is only a hardware problem, because it needs a physical device to reach the model",
+    "Filters are illegal in most jurisdictions, so providers cannot deploy them on customer input at all",
+    "Filters never work on text, because any pattern they match can be written in another language or script"
    ],
    "answer": 0,
    "explanation": "No single filter catches every variation, so use defence in depth. Original question, not an exam item.",
@@ -1550,9 +1550,9 @@
    "id": "d2q-0099",
    "q": "Why is an unquoted service path a privilege escalation risk on Windows?",
    "choices": [
-    "It slows the boot",
-    "It disables antivirus scanning",
-    "It changes the timezone",
+    "It slows the boot, because the service manager searches every candidate path in turn",
+    "It disables antivirus scanning, because the service loads before the scanner starts",
+    "It changes the timezone of the service, which confuses log timestamps during investigations",
     "A lower-privileged user can place a binary in a directory the service loads first"
    ],
    "answer": 3,
@@ -7194,9 +7194,9 @@
    "id": "pb-120",
    "q": "A security team finds attackers dumped Kerberos service tickets (Kerberoasting) and cracked a service account's weak password offline. What prevents this?",
    "choices": [
-    "More domain controllers",
-    "Disabling Kerberos",
-    "Shorter ticket lifetimes only",
+    "More domain controllers, so tickets are issued from several hosts at once across the site",
+    "Disabling Kerberos, so the domain falls back to NTLM for every authentication request",
+    "Shorter ticket lifetimes only, which narrows the window without changing the password",
     "Long random service-account passwords or group Managed Service Accounts (gMSA)"
    ],
    "answer": 3,
@@ -7976,10 +7976,10 @@
    "id": "sp-190",
    "q": "What characterizes fileless malware?",
    "choices": [
-    "It has no network traffic",
+    "It has no network traffic, so a network monitor never sees it at all from the perimeter",
     "It runs in memory using legitimate tools and leaves few or no files on disk",
-    "It only targets Linux",
-    "It cannot persist"
+    "It only targets Linux servers, because the technique depends on a POSIX shell and its tools",
+    "It cannot persist across a reboot, so it disappears when the host restarts"
    ],
    "answer": 1,
    "explanation": "Fileless malware lives in memory and abuses built-in tools (PowerShell, WMI), evading signature antivirus.",

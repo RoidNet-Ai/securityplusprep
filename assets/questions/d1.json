@@ -967,10 +967,10 @@
    "id": "d1q-0020",
    "q": "A change freeze is announced for the last two weeks of December. What is the security rationale?",
    "choices": [
-    "To reduce staff overtime",
+    "To reduce staff overtime, because approvals late in the year cost more to staff through the holidays",
     "To avoid risky changes during a period of low staffing and high business criticality",
-    "To force users to change passwords",
-    "To lower cloud costs"
+    "To force users to change passwords before the year-end audit begins in January with a clean slate",
+    "To lower cloud costs, because change windows are billed at the full on-demand rate"
    ],
    "answer": 1,
    "explanation": "Freezes protect the business when support staff are thin and transaction volume is high. Only emergency fixes are allowed, each with explicit approval.",

@@ -4206,9 +4206,9 @@
    "q": "A policy wants to stop users choosing passwords that are already known to attackers, without storing a huge list. Which check does that?",
    "choices": [
     "Comparing the new password against a breach corpus of known-compromised credentials",
-    "Requiring three character classes",
-    "Forcing a change every 30 days",
-    "Storing a password hint"
+    "Requiring three character classes, which produces predictable patterns attackers model",
+    "Forcing a change every 30 days, which pushes users toward seasonal patterns attackers already know",
+    "Storing a password hint, which narrows the search space for anyone who can read the hint"
    ],
    "answer": 0,
    "explanation": "A breach-corpus check refuses passwords that already appear in known leaks, which is the set attackers try first. Composition rules and forced rotation do not stop a password that is already on a list.",

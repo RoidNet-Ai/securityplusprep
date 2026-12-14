@@ -5796,12 +5796,12 @@
    "q": "A honeypot is used to",
    "choices": [
     "attract attackers and study their methods without risking real assets",
-    "balance server load",
-    "store backups",
-    "speed up DNS"
+    "balance server load, because decoy hosts absorb traffic that would reach production",
+    "store backups, because a decoy with no real data is a cheap archive target",
+    "speed up DNS, because a decoy resolver answers faster than the real one"
    ],
    "answer": 0,
-   "explanation": "A honeypot is a decoy system that reveals attacker behavior when touched. balance server load describes a load balancer, store backups describes a backup target, and speed up DNS describes a resolver cache.",
+   "explanation": "A honeypot is a decoy system that reveals attacker behavior when touched. balance server load describes a load balancer, store backups, because a decoy with no real data is a cheap archive target, describes a backup target, and speed up DNS describes a resolver cache.",
    "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
@@ -7393,10 +7393,10 @@
    "id": "pb-103",
    "q": "A company's Kubernetes dashboard is found reachable from the internet without authentication. What is the FIRST action?",
    "choices": [
-    "Increase replica counts",
-    "Add it to the CMDB",
+    "Increase replica counts, so the dashboard stays available under heavy load",
+    "Add it to the CMDB, so the asset is at least inventoried for later review by the team",
     "Remove public exposure and require authenticated, network-restricted access",
-    "Change the dashboard theme"
+    "Change the dashboard theme, so the exposed instance is harder to identify"
    ],
    "answer": 2,
    "explanation": "Exposed management interfaces must be taken off the public internet and placed behind authentication and network controls immediately.",
@@ -7438,10 +7438,10 @@
    "id": "pb-106",
    "q": "An audit finds a SQL Server instance listening on TCP 1433 with a public IP 'for vendor convenience'. What is the correct remediation?",
    "choices": [
-    "Rename the instance",
+    "Rename the instance, so the default name no longer advertises the version",
     "Remove public exposure; require access through a VPN or private endpoint",
-    "Change the port to 1434",
-    "Enable SQL Browser"
+    "Change the port to 1434, so the scanner's default rule no longer matches",
+    "Enable SQL Browser, so clients can find the instance without a fixed port"
    ],
    "answer": 1,
    "explanation": "Databases must never be internet-facing; access should traverse authenticated private connectivity.",
@@ -7528,9 +7528,9 @@
    "id": "pb-119",
    "q": "An attacker phished the backup admin's credentials and deleted all online backups before detonating ransomware. What backup property would have saved the company?",
    "choices": [
-    "More backup admins",
-    "Cloud-only backups",
-    "Faster backup jobs",
+    "More backup admins, so several people can run and verify the jobs each night",
+    "Cloud-only backups, because a provider account is harder to delete than a local copy",
+    "Faster backup jobs, so the window between copies is short enough to re-run them",
     "Immutable (WORM) or offline backups the admin credentials cannot alter"
    ],
    "answer": 3,
@@ -8353,10 +8353,10 @@
    "id": "sp-173",
    "q": "What does 802.1X provide on a wired or wireless network?",
    "choices": [
-    "Link encryption",
+    "Link encryption that protects one hop between two switches and never authenticates the user",
     "Port-based network access control requiring authentication before network access",
-    "VPN tunneling",
-    "Bandwidth shaping"
+    "VPN tunneling that carries traffic between sites once the device is already on the network",
+    "Bandwidth shaping that limits how much traffic a port may send but admits every device"
    ],
    "answer": 1,
    "explanation": "802.1X authenticates the device or user (typically via RADIUS/EAP) before the switch port grants network access.",
