@@ -4,20 +4,27 @@ ACTIVE: ads-on
 
 `test/store_answers_match_code_test.dart` fails if `AppConfig.adsEnabled` in
 `lib/core/config/app_config.dart` does not match the ACTIVE line above. Flipping
-ads on is therefore two edits in one commit: the flag, and this line plus the
+ads is therefore two edits in one commit: the flag, and this line plus the
 answers under it. A comment in a file is not a check; this is.
 
-Everything below was read from the merged release manifest in the CI artifact
-`securityplusprep-release-manifest` and from the source, not from pubspec.
-Declarations follow what the app does, not what the manifest can do.
+Ads are on at this head: `adsEnabled` is true, the SDK is initialised in
+`main()` behind Google's UMP consent form, and a banner is live. The set to
+enter in the console is **Answers with ads on**. The ads-off set is kept below
+only so a future flip back has something to point at; it is not the answer set
+today and must not be copied into the form.
 
-## Answers with ads off
+## Answers with ads on (IN FORCE NOW)
 
 Data collected or shared:
 
+- Advertising ID. Collected: yes. Shared: yes, with Google (AdMob) as an
+  advertising partner. Purpose: Advertising or marketing. Optional: yes, where
+  consent is required; the UMP consent form runs before the SDK starts.
 - Financial info > Purchase history. Collected: yes. Shared: no. Purpose: App
-  functionality. Optional: no. Processed ephemerally: no.
-  The app sells one subscription through RevenueCat with four products.
+  functionality. Optional: no.
+  The app sells one subscription through RevenueCat with four products
+  (`pro_weekly`, `pro_monthly`, `pro_yearly`, `pro_lifetime`). A build without
+  the RevenueCat key shows no paywall and sells nothing.
 - Device or other IDs > Device or other IDs. Collected: yes. Shared: no.
   Purpose: App functionality. Optional: no.
   An anonymous app user ID that RevenueCat creates so a purchase can be
@@ -28,40 +35,42 @@ Everything else:
 - Location, Personal info, Messages, Photos and videos, Audio, Files and docs,
   Calendar, Contacts, Health, Web browsing, App activity, App info and
   performance (crash logs, diagnostics), In-app search history: NOT collected.
-- Advertising ID: NOT collected. No advertising or marketing purpose is
-  declared. The ads library is linked and the permission is in the manifest, but
-  `adsEnabled` is false, so the SDK is never initialised and no ad request is
-  made.
 
 Security practices:
 
-- Data is encrypted in transit: yes (the billing traffic uses HTTPS).
-- Users can request that data be deleted: yes, in-app the subscription and its
-  identifiers can be removed by contacting the address in the listing; the
-  purchase record itself is held by Google Play under its own policy.
+- Data is encrypted in transit: yes (billing and ad traffic use HTTPS).
+- Users can request that data be deleted: yes. The purchase record itself is
+  held by Google Play under its own policy; the app's own data can be removed by
+  clearing it on the device, and info@roidnet.com answers deletion requests.
 - Data collection is optional beyond what the app needs: the app works offline
-  and no account is required; only a purchase sends anything.
+  and needs no account; only a purchase and an ad request send anything.
 
-## Answers with ads on (the current state)
+Apple's App Privacy, same state:
+
+- Identifiers > Device ID: collected, used for Third-Party Advertising.
+- Identifiers > User ID: collected, App Functionality (the RevenueCat app user ID).
+- Purchases > Purchase History: collected, App Functionality.
+- Tracking: yes. `ios/Runner/Info.plist` carries
+  `NSUserTrackingUsageDescription`, and the app asks for tracking permission.
+
+## Answers with ads off (NOT in force; only after the flag flips)
 
 Same as above, except:
 
-- Advertising ID. Collected: yes. Shared: yes, with Google (AdMob) as an
-  advertising partner. Purpose: Advertising or marketing. Optional: yes, where
-  consent is required.
-- Device or other IDs: unchanged.
-- Under Apple's App Privacy, the same flip adds Identifiers > Device ID for
-  Third-Party Advertising, and Tracking: yes, which is what the app's existing
-  App Tracking Transparency prompt is for. While ads are off, Tracking is no.
+- Advertising ID: NOT collected. No advertising or marketing purpose declared.
+- Under Apple's App Privacy, the flip removes Identifiers > Device ID for
+  Third-Party Advertising, and Tracking becomes no.
+- The ads library stays linked and the permissions stay in the merged manifest;
+  the SDK is simply never initialised, so no ad request is made.
 
 ## Permission by permission, and why it is declared
 
 | Permission | What uses it | Leaves the device |
 | --- | --- | --- |
 | com.android.vending.BILLING | RevenueCat and Play Billing for the subscription | Yes: purchase with Google, identifier with RevenueCat |
-| INTERNET | Billing, and opening external links in the browser | Yes, only for those |
+| INTERNET | Billing, ads, and opening external links in the browser | Yes, for those |
 | ACCESS_NETWORK_STATE | Billing and ads libraries checking connectivity | No |
-| AD_ID, ACCESS_ADSERVICES_AD_ID / _ATTRIBUTION / _TOPICS | Play Services Ads, linked but never initialised while `adsEnabled` is false | No while off; advertising ID when on |
+| AD_ID, ACCESS_ADSERVICES_AD_ID / _ATTRIBUTION / _TOPICS | Play Services Ads, live in this app because `adsEnabled` is true | The advertising ID |
 | POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, WAKE_LOCK, FOREGROUND_SERVICE | Local study reminders scheduled on the device | No |
 | VIBRATE | Haptics | No |
 | DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION | androidx.core internal, carried by every recent Flutter app | No |
