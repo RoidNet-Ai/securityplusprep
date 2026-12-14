@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Marketing frames (1080x1920) EN+AR + feature graphic (1024x500)."""
-import os, sys
+import hashlib
+import os
+import re
+import shutil, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1080, 1920
@@ -228,6 +231,49 @@ def feature(lang):
     d.rounded_rectangle([cx - 60, 150 + f1.size + 40 + f2.size + 40, cx + 60, 150 + f1.size + 40 + f2.size + 48], 4, fill=AMBER)
     save(img, f"{lang}_feature_graphic.png")
 
+# The feature graphic the store actually uploads is the copy under
+# fastlane/metadata/android/<play locale>/images/, not the one in store/out or
+# store/graphics. Nothing used to copy it there, so the shipping file kept an old
+# painted count while the generator's own output was current: on 2026-12-14 the
+# shipped spp image still said 2,202 against a bank of 2,305. The copy is now part
+# of the generator, and store/art_manifest.txt records the sha256 and the painted
+# count of every shipping path so test/art_manifest_test.dart can catch a stale
+# copy, a skipped copy step, or a bank move that the art did not follow.
+PLAY_LOCALE = {"en": "en-US", "ar": "ar", "es": "es-US"}
+SHIP = "fastlane/metadata/android/{locale}/images/featureGraphic.png"
+MANIFEST = "store/art_manifest.txt"
+
+AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
+def painted_count(lang):
+    """The question count the art actually paints, read back out of the string."""
+    raw = T[lang]["fg2"].translate(AR_DIGITS)
+    m = re.search(r"(\d[\d,]*)", raw)
+    return int(m.group(1).replace(",", "")) if m else None
+
+
+def ship():
+    rows = []
+    for l in ("en", "ar", "es"):
+        src = os.path.join(OUT, f"{l}_feature_graphic.png")
+        dst = SHIP.format(locale=PLAY_LOCALE[l])
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(src, dst)
+        digest = hashlib.sha256(open(dst, "rb").read()).hexdigest()
+        rows.append((dst, digest, painted_count(l)))
+        print("shipped", dst, digest[:12], painted_count(l))
+    with open(MANIFEST, "w", encoding="utf-8") as fh:
+        fh.write("# Feature graphics the store uploads, written by store/make_store_graphics.py.\n")
+        fh.write("# path<TAB>sha256<TAB>painted question count. test/art_manifest_test.dart\n")
+        fh.write("# fails when a shipping file does not match its hash or when the painted\n")
+        fh.write("# count is not the bank floored to the nearest hundred.\n")
+        for path, digest, count in rows:
+            fh.write(f"{path}\t{digest}\t{count}\n")
+    print("wrote", MANIFEST)
+
+
 if __name__ == "__main__":
     for l in ("en", "ar", "es"):
         frames(l); feature(l)
+    ship()

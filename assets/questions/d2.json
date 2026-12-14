@@ -1811,7 +1811,7 @@
     "Rootkit"
    ],
    "answer": 0,
-   "explanation": "Wipers masquerade as ransomware but the data is unrecoverable, so backups are the only defence.",
+   "explanation": "Wipers masquerade as ransomware but the data is unrecoverable, so backups are the only defence. Spyware steals information and Rootkit hides access, neither of which destroys data.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
@@ -7305,7 +7305,7 @@
     "2375"
    ],
    "answer": 3,
-   "explanation": "Docker's unauthenticated plain-HTTP API uses TCP 2375; 2376 is the TLS-protected port.",
+   "explanation": "Docker's unauthenticated plain-HTTP API uses TCP 2375; 2376 is the TLS-protected port. 6443 is the Kubernetes API server, and 10250 is the kubelet API.",
    "source": "SY0-801 objective 2.3 (threat vectors and sources); Docker documentation; IANA registry",
    "sh": "ok",
    "dom": "d2"

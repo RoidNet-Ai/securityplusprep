@@ -986,7 +986,7 @@
     "Deleting logs"
    ],
    "answer": 0,
-   "explanation": "Isolating the host stops spread and keeps volatile evidence intact, unlike rebooting or reimaging.",
+   "explanation": "Isolating the host stops spread and keeps volatile evidence intact, unlike rebooting or reimaging. Rebooting the host destroys volatile evidence, and Deleting logs destroys the record of what happened.",
    "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
@@ -5381,7 +5381,7 @@
     "Pass the hash"
    ],
    "answer": 0,
-   "explanation": "DCSync impersonates a domain controller's replication request so the attacker receives password hashes without running code on the domain controller. Kerberoasting requests service tickets to crack offline; a golden ticket forges a ticket-granting ticket.",
+   "explanation": "DCSync impersonates a domain controller's replication request so the attacker receives password hashes without running code on the domain controller. Kerberoasting requests service tickets to crack offline; a golden ticket forges a ticket-granting ticket. Pass the hash reuses a captured hash to authenticate as the victim rather than asking a domain controller for replication data.",
    "source": "CompTIA SY0-801 objectives 4.5 (credential access techniques: DCSync)",
    "sh": "ok",
    "dom": "d4"
@@ -5621,7 +5621,7 @@
     "A SIEM the internal team runs"
    ],
    "answer": 0,
-   "explanation": "Managed detection and response is the outsourced model: the provider's analysts hunt, triage and respond on the customer's behalf, which is what a team without 24/7 staff is buying. Endpoint detection and response is tooling on hosts, extended detection and response is tooling that correlates across sources, and an internal SIEM is run by your own staff; none of them supplies the analysts.",
+   "explanation": "Managed detection and response is the outsourced model: the provider's analysts hunt, triage and respond on the customer's behalf, which is what a team without 24/7 staff is buying. Endpoint detection and response is tooling on hosts, extended detection and response is tooling that correlates across sources, and an internal SIEM is run by your own staff; none of them supplies the analysts. A SIEM the internal team runs is operated by your own staff, so it supplies no analysts.",
    "source": "SY0-801 objective 4.7 (monitoring and detection); original wording",
    "sh": "ok",
    "dom": "d4"

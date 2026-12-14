@@ -658,7 +658,7 @@
     "12"
    ],
    "answer": 2,
-   "explanation": "Pairs = n x (n - 1) / 2 = 4 x 3 / 2 = 6 keys.",
+   "explanation": "Pairs = n x (n - 1) / 2 = 4 x 3 / 2 = 6 keys. 16 is four squared rather than the pair count, and 12 doubles the answer.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
@@ -2503,7 +2503,7 @@
     "Reissuance with the same key"
    ],
    "answer": 1,
-   "explanation": "Revocation is for compromise or misuse. Renewal extends validity, and export does not change trust.",
+   "explanation": "Revocation is for compromise or misuse. Renewal extends validity, and export does not change trust. Export to a backup copies the certificate without changing its status, and Reissuance with the same key leaves the old certificate valid.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -3373,7 +3373,7 @@
     "Network DLP"
    ],
    "answer": 3,
-   "explanation": "Network DLP sits at egress and inspects traffic, while endpoint and cloud DLP cover other channels.",
+   "explanation": "Network DLP sits at egress and inspects traffic, while endpoint and cloud DLP cover other channels. Endpoint DLP inspects data on the host rather than at egress, and Storage DLP inspects data at rest.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3763,7 +3763,7 @@
     "Detective"
    ],
    "answer": 1,
-   "explanation": "Suppression limits damage after a fire starts, which is corrective rather than preventive.",
+   "explanation": "Suppression limits damage after a fire starts, which is corrective rather than preventive. Directive controls instruct behaviour, and Detective controls detect an event rather than limit damage once it starts.",
    "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
@@ -4528,7 +4528,7 @@
     "SFTP"
    ],
    "answer": 3,
-   "explanation": "SFTP runs over SSH on port 22. FTPS is a different method that adds TLS to FTP.",
+   "explanation": "SFTP runs over SSH on port 22. FTPS is a different method that adds TLS to FTP. TFTP is unauthenticated trivial file transfer, and SNMPv2 manages devices rather than moving files.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"

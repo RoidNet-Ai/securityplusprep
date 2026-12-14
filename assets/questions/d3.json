@@ -266,7 +266,7 @@
     "Snapshot"
    ],
    "answer": 0,
-   "explanation": "Incremental backups are small and fast but need the full plus every increment to restore.",
+   "explanation": "Incremental backups are small and fast but need the full plus every increment to restore. Differential captures everything since the last full backup rather than only the last change, and Snapshot is a point-in-time copy of a volume rather than a change set.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
@@ -341,7 +341,7 @@
     "RPO"
    ],
    "answer": 1,
-   "explanation": "MTTR is repair time, and MTBF is the expected time between failures.",
+   "explanation": "MTTR is repair time, and MTBF is the expected time between failures. SLA is an agreement rather than a measured average, and RPO is the tolerable data loss, not the repair time.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
@@ -1136,7 +1136,7 @@
     "Wildcard records"
    ],
    "answer": 2,
-   "explanation": "Stale or wildcard records enable takeover and hijacking, so records are reviewed and signed.",
+   "explanation": "Stale or wildcard records enable takeover and hijacking, so records are reviewed and signed. Public zone transfers expose the zone contents without correcting a bad record, and No monitoring only means nobody notices the misconfiguration.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -2951,7 +2951,7 @@
     "161"
    ],
    "answer": 0,
-   "explanation": "LDAPS uses 636, and plain LDAP uses 389. Encrypting directory queries protects credentials and data.",
+   "explanation": "LDAPS uses 636, and plain LDAP uses 389. Encrypting directory queries protects credentials and data. 53 is DNS, and 161 is SNMP.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -2981,7 +2981,7 @@
     "IMAPS on 993"
    ],
    "answer": 3,
-   "explanation": "IMAPS wraps IMAP in TLS on 993. Plain IMAP on 143 sends data unencrypted unless STARTTLS is used.",
+   "explanation": "IMAPS wraps IMAP in TLS on 993. Plain IMAP on 143 sends data unencrypted unless STARTTLS is used. POP3 on 110 retrieves mail without TLS, and SMTP on 25 sends mail rather than retrieving it.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -3971,7 +3971,7 @@
     "A read-only root filesystem inside the pod"
    ],
    "answer": 0,
-   "explanation": "An admission controller sits in the deploy path and refuses objects that fail the policy, so an unsigned image never starts. A network policy governs traffic after the pod runs, a daily scanner reports rather than prevents, and a read-only filesystem limits what a running container can write.",
+   "explanation": "An admission controller sits in the deploy path and refuses objects that fail the policy, so an unsigned image never starts. A network policy governs traffic after the pod runs, a daily scanner reports rather than prevents, and a read-only filesystem limits what a running container can write. An image scanner that reports unsigned images daily finds them after the fact and blocks nothing.",
    "source": "SY0-801 objective 3.3 (securing applications and infrastructure); original wording",
    "sh": "ok",
    "dom": "d3"
@@ -5502,7 +5502,7 @@
     "67"
    ],
    "answer": 3,
-   "explanation": "The DHCP server listens on UDP 67; the client side uses UDP 68.",
+   "explanation": "The DHCP server listens on UDP 67; the client side uses UDP 68. 69 is the TFTP service, and 546 is DHCPv6 client traffic.",
    "source": "RoidNet original practice question",
    "dom": "d3"
   },
@@ -5572,7 +5572,7 @@
     "514"
    ],
    "answer": 0,
-   "explanation": "SNMP managers query agents on UDP 161; traps arrive on UDP 162.",
+   "explanation": "SNMP managers query agents on UDP 161; traps arrive on UDP 162. 160 is an obsolete SNMP trap port rather than the query port, and 514 is syslog.",
    "source": "RoidNet original practice question",
    "dom": "d3"
   },
@@ -5614,7 +5614,7 @@
     "636"
    ],
    "answer": 3,
-   "explanation": "LDAPS listens on TCP 636; the Global Catalog over TLS uses 3269.",
+   "explanation": "LDAPS listens on TCP 636; the Global Catalog over TLS uses 3269. 389 is plain LDAP, and 464 is the Kerberos password-change port.",
    "source": "RoidNet original practice question",
    "dom": "d3"
   },
@@ -5698,7 +5698,7 @@
     "3389"
    ],
    "answer": 1,
-   "explanation": "VNC display :0 listens on TCP 5900; the browser-based variant uses 5800.",
+   "explanation": "VNC display :0 listens on TCP 5900; the browser-based variant uses 5800. 6000 is an X11 display port, and 3389 is RDP.",
    "source": "RoidNet original practice question",
    "dom": "d3"
   },
@@ -5726,7 +5726,7 @@
     "631"
    ],
    "answer": 3,
-   "explanation": "IPP listens on TCP 631; the legacy LPD line-printer protocol uses 515.",
+   "explanation": "IPP listens on TCP 631; the legacy LPD line-printer protocol uses 515. 9100 is raw printing, and 548 is AFP over TCP.",
    "source": "RoidNet original practice question",
    "dom": "d3"
   },
@@ -6100,7 +6100,7 @@
     "5060"
    ],
    "answer": 0,
-   "explanation": "SIP over TLS (SIPS) listens on TCP 5061; 5060 is cleartext signaling.",
+   "explanation": "SIP over TLS (SIPS) listens on TCP 5061; 5060 is cleartext signaling. 5070 is not a SIP port, and 1720 is H.323 call signalling.",
    "source": "IANA service name registry; RFC 3261",
    "sh": "ok",
    "dom": "d3"
@@ -6220,7 +6220,7 @@
     "5601"
    ],
    "answer": 0,
-   "explanation": "Elasticsearch exposes its REST API on TCP 9200 (9300 is node-to-node transport).",
+   "explanation": "Elasticsearch exposes its REST API on TCP 9200 (9300 is node-to-node transport). 8080 is a common alternate HTTP port, and 5601 serves the Kibana interface.",
    "source": "IANA service name registry",
    "sh": "ok",
    "dom": "d3"
@@ -6325,7 +6325,7 @@
     "51"
    ],
    "answer": 3,
-   "explanation": "AH is IP protocol 51; ESP is 50 and encrypts.",
+   "explanation": "AH is IP protocol 51; ESP is 50 and encrypts. 47 is GRE and 89 is OSPF, neither of which provides IPsec integrity.",
    "source": "IANA protocol numbers registry; RFC 4302",
    "sh": "ok",
    "dom": "d3"
@@ -6415,7 +6415,7 @@
     "90%"
    ],
    "answer": 3,
-   "explanation": "Availability = MTBF / (MTBF + MTTR) = 900 / 1000 = about 90%.",
+   "explanation": "Availability = MTBF / (MTBF + MTTR) = 900 / 1000 = about 90%. 85% and 80% would each need a smaller MTBF or a larger MTTR than 900 and 100.",
    "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d3"
