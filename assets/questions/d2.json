@@ -7104,10 +7104,10 @@
    "id": "pb-100",
    "q": "Scenario: an attacker phishes a session cookie and replays it from another country to skip login entirely. Which design most directly limits replay?",
    "choices": [
-    "Longer session cookie values of 256 bits",
+    "Longer session cookie values of 256 bits, because a longer value cannot be guessed by the thief",
     "Short token lifetimes with re-authentication and device/IP binding where feasible",
-    "HttpOnly flags on all cookies",
-    "Base64-encoding the cookie contents"
+    "HttpOnly flags on all cookies, because the flag stops a script from reading the value",
+    "Base64-encoding the cookie contents, because encoding hides the session identifier"
    ],
    "answer": 1,
    "explanation": "Short-lived tokens plus re-authentication and binding to device or network context shrink the replay window and break stolen-cookie reuse. HttpOnly stops script theft but not replay, and encoding is not protection.",
@@ -7210,9 +7210,9 @@
    "q": "A pentester poisons LLMNR/NBT-NS responses on the LAN and captures authentication hashes. What is the standard remediation?",
    "choices": [
     "Disable LLMNR and NetBIOS name resolution where not required",
-    "Shorten hostnames",
-    "Enable IPv6",
-    "Renew DHCP leases"
+    "Shorten hostnames, because a shorter name gives the attacker less to spoof on the segment",
+    "Enable IPv6, because the newer stack does not carry the legacy broadcast name services",
+    "Renew DHCP leases, because a fresh lease invalidates the captured hash on the client"
    ],
    "answer": 0,
    "explanation": "Disabling these legacy broadcast name-resolution protocols removes the poisoning vector.",

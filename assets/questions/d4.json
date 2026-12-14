@@ -5466,9 +5466,9 @@
    "q": "A build must fetch dependencies only from an internal repository that has already vetted them, not from the public registry. What does that control prevent?",
    "choices": [
     "A malicious or typosquatted package being pulled straight from the public registry",
-    "Slow builds caused by large downloads",
-    "License violations in the dependencies",
-    "Breakages from a major version upgrade"
+    "Slow builds caused by large downloads, because the internal mirror caches every artifact near the build agents",
+    "License violations in the dependencies, because the mirror records which licence each artifact carries",
+    "Breakages from a major version upgrade, because the mirror pins each package to the version it vetted"
    ],
    "answer": 0,
    "explanation": "Pointing the build at an internal artefact repository means a package must pass the vetting that put it there, which blocks typosquatting and a compromised upstream release. Speed, licensing and version stability are separate concerns.",
@@ -5705,10 +5705,10 @@
    "id": "df-104",
    "q": "What is the primary purpose of a SIEM?",
    "choices": [
-    "Encrypt files at rest",
-    "Block spam at the gateway",
+    "Encrypt files at rest, because the log store holds the most sensitive records",
+    "Block spam at the gateway, because most incidents begin with a phishing message",
     "Centralize and correlate security events for detection and response",
-    "Assign IP addresses"
+    "Assign IP addresses, because each event needs a stable source address to correlate"
    ],
    "answer": 2,
    "explanation": "A SIEM aggregates logs from many sources, correlates events and raises alerts. Encrypt files at rest is a storage control, Block spam at the gateway is a mail filter, and Assign IP addresses is DHCP.",
@@ -7424,9 +7424,9 @@
    "q": "New office security cameras ship with default admin credentials and join the corporate LAN. What is the best deployment approach?",
    "choices": [
     "Change default credentials and place the cameras on a segmented IoT VLAN",
-    "Give each camera a public IP",
-    "Disable camera logging",
-    "Leave defaults for convenience"
+    "Give each camera a public IP, because remote staff need to reach the feed directly",
+    "Disable camera logging, because the video stream already records everything",
+    "Leave defaults for convenience, because the vendor patches the firmware on request"
    ],
    "answer": 0,
    "explanation": "Default credentials are trivially abused, and IoT devices belong on a segment isolated from corporate systems.",
@@ -7513,10 +7513,10 @@
    "id": "pb-118",
    "q": "A container scan shows most production containers running as root with host mounts. What is the best hardening step?",
    "choices": [
-    "Move to larger hosts",
-    "Add more containers",
+    "Move to larger hosts, because more capacity per node reduces the number of containers running",
+    "Add more containers, because spreading the workload narrows what each container can reach",
     "Run containers as non-root, drop capabilities and restrict host mounts",
-    "Encrypt the container names"
+    "Encrypt the container names, because a scanner cannot identify a workload it cannot name"
    ],
    "answer": 2,
    "explanation": "Non-root execution, dropped capabilities and limited mounts contain a container breakout's blast radius.",
@@ -7573,10 +7573,10 @@
    "id": "pb-125",
    "q": "After an incident, the team wants a repeatable, testable set of response steps for the next ransomware event. What should they build?",
    "choices": [
-    "A stricter password policy",
-    "A longer firewall ruleset",
+    "A stricter password policy, because most ransomware arrives through a weak credential",
+    "A longer firewall ruleset, because blocking more ports reduces the entry paths",
     "An incident response playbook, then exercise it with tabletop drills",
-    "A new org chart only"
+    "A new org chart only, because clear ownership is what makes a response repeatable"
    ],
    "answer": 2,
    "explanation": "Playbooks codify response steps and tabletop exercises validate them before a real incident.",
@@ -8293,10 +8293,10 @@
    "id": "sp-159",
    "q": "How does a runbook differ from a playbook in security operations?",
    "choices": [
-    "A runbook is automated code; a playbook is always a paper checklist",
+    "A runbook is automated code; a playbook is always a paper checklist, because one runs on the incident platform and the other in a binder",
     "A runbook is a step-by-step procedure for one specific task; a playbook is the broader strategy for an incident type",
-    "A runbook is written by vendors; a playbook is always written in house",
-    "A runbook only covers disaster recovery; a playbook only covers phishing"
+    "A runbook is written by vendors; a playbook is always written in house, because vendors ship procedures with their products",
+    "A runbook only covers disaster recovery; a playbook only covers phishing, because each incident type keeps its own document"
    ],
    "answer": 1,
    "explanation": "Playbooks describe the overall response strategy for an incident category, while runbooks give detailed, repeatable steps for individual tasks inside that response. Both can be manual or automated.",

@@ -560,10 +560,10 @@
    "id": "d5q-0038",
    "q": "Which statement about exceptions to policy is correct?",
    "choices": [
-    "They are permanent",
-    "They need no record",
+    "They are permanent, because the business need that justified them does not change",
+    "They need no record, because the decision is operational rather than governance",
     "They need approval, an expiry date and a compensating control",
-    "They are informal"
+    "They are informal, because a documented process would slow the exception down"
    ],
    "answer": 2,
    "explanation": "Time-bound, approved exceptions keep risk visible and force a decision when the exception expires.",
@@ -4326,9 +4326,9 @@
    "q": "A dataset of patients is released with names removed, but a combination of birth date, postcode and admission date still identifies individuals. Which technique addresses that?",
    "choices": [
     "k-anonymity, so each combination of attributes is shared by at least k records",
-    "Pseudonymisation of the names only",
-    "Encrypting the released file",
-    "Removing the postcode column"
+    "Pseudonymisation of the names only, because a consistent pseudonym stops the record being linked to a person",
+    "Encrypting the released file, because the analysts cannot read it without the key that stays with the controller",
+    "Removing the postcode column, because location is the field that narrows the population most sharply"
    ],
    "answer": 0,
    "explanation": "k-anonymity generalises or suppresses the quasi-identifiers until each combination covers at least k people, which is what stops a re-identification by joining with another dataset. Removing one column often leaves another combination that still identifies.",

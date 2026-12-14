@@ -448,9 +448,9 @@
    "q": "What is the purpose of a formal change management process?",
    "choices": [
     "To ensure changes are reviewed, approved, tested and can be rolled back",
-    "To assign blame after outages",
-    "To track staff hours",
-    "To slow down all work"
+    "To assign blame after outages, because the record shows who approved each change",
+    "To track staff hours, because the ticket carries the time each engineer spent",
+    "To slow down all work, because the approval queue naturally limits how much changes"
    ],
    "answer": 0,
    "explanation": "Change management requires documented approval, testing and rollback plans so changes do not introduce outages or vulnerabilities.",
@@ -1027,10 +1027,10 @@
    "id": "d1q-0024",
    "q": "Defence in depth means which of the following?",
    "choices": [
-    "Using one very strong control",
+    "Using one very strong control, because a single well-configured barrier is enough",
     "Layering independent controls so one failure does not expose the asset",
-    "Encrypting everything twice",
-    "Hiring more security staff"
+    "Encrypting everything twice, because two layers of the same control double the work",
+    "Hiring more security staff, because more analysts catch what the tooling misses"
    ],
    "answer": 1,
    "explanation": "Defence in depth assumes any single control can fail, so it stacks independent preventive, detective and corrective layers around the same asset.",
@@ -2063,9 +2063,9 @@
    "q": "A regulation requires that personal data of EU residents stay within the EU. Which control enforces this?",
    "choices": [
     "Regional data residency controls and contractual restrictions",
-    "Password complexity",
-    "Antivirus updates",
-    "File compression"
+    "Password complexity, because a stronger credential keeps foreign staff out of the data",
+    "Antivirus updates, because malware is what moves data across borders in practice",
+    "File compression, because compressed data cannot be attributed to a jurisdiction"
    ],
    "answer": 0,
    "explanation": "Residency is enforced by choosing regions, restricting replication and documenting processing locations in contracts. Technical encryption does not change where data is stored.",
