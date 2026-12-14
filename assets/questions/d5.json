@@ -4361,7 +4361,7 @@
     "Regulations forbid technical controls, so awareness is the only permitted measure"
    ],
    "answer": 1,
-   "explanation": "Training reduces phishing success and improves reporting of suspicious activity.",
+   "explanation": "Most breaches involve a human element like phishing or credential misuse, so training reduces how often phishing works and improves reporting. It replaces patching, because trained staff avoid the flaws that need patching confuses awareness with a technical fix, since only a patch closes a vulnerable service. It boosts wifi speed, because staff stop streaming during working hours is a bandwidth claim with no security effect. Regulations forbid technical controls, so awareness is the only permitted measure misstates the rules, which require technical controls rather than exclude them.",
    "source": "SY0-801 objective 5.6 (security awareness); CISA guidance (cisa.gov): phishing guidance; NIST Cybersecurity Framework 2.0 (nist.gov): awareness and training",
    "sh": "ok",
    "dom": "d5"

@@ -1031,7 +1031,7 @@
     "Egress filtering"
    ],
    "answer": 3,
-   "explanation": "Limiting outbound destinations blocks command-and-control and exfiltration paths.",
+   "explanation": "Limiting outbound destinations blocks command-and-control and exfiltration paths, because the workload cannot reach what the filter does not allow. Inbound rules only govern who may connect in, and the compromised workload is the one making the connection out. Open proxy gives the workload a route out through a relay, which is the exposure rather than the fix. Public IP makes the workload directly reachable, which adds a path in and leaves the path out open.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1121,7 +1121,7 @@
     "Open network"
    ],
    "answer": 1,
-   "explanation": "mTLS proves each side's identity, which blocks impersonation inside the network.",
+   "explanation": "mTLS proves each side's identity with its own certificate, which blocks impersonation inside the network. Plain HTTP encrypts nothing and authenticates nobody, so either side can claim any name. Shared API key proves only that the caller holds the key, and every service holding the same key is indistinguishable. Open network removes the boundary that limited who could reach the service at all.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1181,7 +1181,7 @@
     "Budget review"
    ],
    "answer": 1,
-   "explanation": "A full test exercises DNS, data, dependencies and people, which documents cannot.",
+   "explanation": "A full test exercises DNS, data, dependencies and people, which documents cannot. Vendor call reaches the supplier but never restores a service. Document review confirms the plan is written, not that it works. Budget review shows the plan is funded, not that it runs.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
@@ -1301,7 +1301,7 @@
     "No tagging"
    ],
    "answer": 1,
-   "explanation": "Catalog-level permissions decide which tables and columns a principal can query.",
+   "explanation": "Catalog-level permissions decide which tables and columns a principal can query, and encryption protects what leaves the lake. Shared keys give every consumer the same reach, so one leak exposes the whole lake. Open read access publishes the data to anyone who can reach the endpoint. No tagging leaves the data unclassified, so nothing can be restricted by sensitivity.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1346,7 +1346,7 @@
     "Allow direct internet access from the host"
    ],
    "answer": 0,
-   "explanation": "Recording sessions and requiring a second factor makes misuse visible and harder.",
+   "explanation": "Recording sessions and requiring a second factor makes misuse visible and harder, because each session is attributable and a stolen password alone is not enough. Shared password hides who did what, so every operator looks the same in the log. A shared administrator password for the jump host repeats that problem with higher privilege attached. Allow direct internet access from the host gives an attacker a route that skips the jump host entirely.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -2531,7 +2531,7 @@
     "Digital rights management"
    ],
    "answer": 3,
-   "explanation": "DRM embeds usage rules, such as no printing or expiry, that travel with the file.",
+   "explanation": "DRM embeds usage rules, such as no printing or expiry, that travel with the file, so the restriction survives after it leaves your hands. Disk defragmentation rearranges blocks on a disk and has no effect on a copy already sent. Port forwarding moves traffic to an internal host, which is a network route rather than a document rule. Load balancing spreads requests across servers, which changes nothing about copying a file.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -4776,7 +4776,7 @@
     "UDP 67 (server) and UDP 68 (client)"
    ],
    "answer": 3,
-   "explanation": "DHCPv4 servers listen on UDP 67 and clients on UDP 68. DHCPv6 uses UDP 546/547.",
+   "explanation": "DHCPv4 servers listen on UDP 67 and clients on UDP 68, so the broadcast reaches the server port and the reply reaches the client port. UDP 68 (server side) and UDP 67 (client side) reverses the two roles, which no client would answer. TCP 67 and 68 uses a transport DHCP never runs on, because the exchange is connectionless. UDP 53 and 54 borrows the DNS port and a neighbour that carries nothing for DHCP.",
    "source": "RFC 2131; IANA registry",
    "sh": "ok",
    "dom": "d3"
@@ -6235,7 +6235,7 @@
     "8080"
    ],
    "answer": 1,
-   "explanation": "The Kubernetes API server listens on TCP 6443 for authenticated HTTPS requests.",
+   "explanation": "The Kubernetes API server listens on TCP 6443 for authenticated HTTPS requests. 9090 is the metrics port a monitoring dashboard scrapes, not the API. 2379 belongs to the key-value store the control plane reads its state from. 8080 is a plain-HTTP development port, so it never carries the authenticated HTTPS traffic.",
    "source": "SY0-801 domain 3 (Security Architecture); Kubernetes documentation",
    "sh": "ok",
    "dom": "d3"

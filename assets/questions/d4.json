@@ -1556,7 +1556,7 @@
     "Checking the patch status of every endpoint"
    ],
    "answer": 2,
-   "explanation": "Historical flow and DNS data answers exposure questions quickly during scoping.",
+   "explanation": "Historical flow and DNS records answer exposure questions quickly during scoping, because they show which hosts actually reached the address. Reviewing the acceptable use policy for web access states what staff may do, not what any host did. Reviewing licences covers entitlements and contract counts, which say nothing about connections. Checking the patch status of every endpoint shows how exposed a host is, not whether it talked to the address.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -7534,7 +7534,7 @@
     "Immutable (WORM) or offline backups the admin credentials cannot alter"
    ],
    "answer": 3,
-   "explanation": "Immutable or air-gapped copies survive even fully compromised admin credentials.",
+   "explanation": "Immutable or air-gapped copies survive even fully compromised admin credentials, because the attacker cannot delete what the storage refuses to let anyone delete. More backup admins, so several people can run and verify the jobs each night multiplies the accounts an attacker can phish. Cloud-only backups, because a provider account is harder to delete than a local copy still ends at credentials the same attacker held. Faster backup jobs, so the window between copies is short enough to re-run them shortens the gap and leaves every copy deletable.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"

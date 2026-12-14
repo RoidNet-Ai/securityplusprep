@@ -2876,7 +2876,7 @@
     "Modified system files"
    ],
    "answer": 1,
-   "explanation": "Bulk reads are the signature of collection, and they often precede exfiltration.",
+   "explanation": "Bulk reads are the signature of collection, and they often precede exfiltration, so the evidence shows access rather than change. New admin account points to persistence or privilege escalation, which alters the system. Deleted backups point to destruction or to covering tracks. Modified system files are alteration, which is the other half of the contrast the question draws.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
