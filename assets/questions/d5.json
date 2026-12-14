@@ -4191,9 +4191,9 @@
    "q": "A quarterly review finds accounts that have not signed in for 120 days, some belonging to people who left. What does the review need to do?",
    "choices": [
     "Disable the dormant accounts, confirm the departures, and remove their access",
-    "Reset the passwords on those accounts",
-    "Add the accounts to a monitoring watch list",
-    "Increase the password length requirement"
+    "Reset the passwords on those accounts, because a fresh secret locks out the old owner",
+    "Add the accounts to a monitoring watch list, because the team can review their activity later",
+    "Increase the password length requirement, because a longer secret is harder to reuse"
    ],
    "answer": 0,
    "explanation": "Dormant accounts are the ones an attacker uses because nobody is watching them, so the review disables them and removes access for the people who have left. Resetting a password leaves the account available.",

@@ -1281,9 +1281,9 @@
    "q": "Which practice detects an attacker adding a new federated identity provider?",
    "choices": [
     "Alerting on identity provider configuration changes",
-    "Annual review",
-    "Password rotation",
-    "Antivirus scans"
+    "Annual review, because the yearly audit lists every provider in the tenant",
+    "Password rotation, because a new secret invalidates any token the attacker holds",
+    "Antivirus scans, because the agent watches for the tooling used to add one"
    ],
    "answer": 0,
    "explanation": "A rogue identity provider is a durable backdoor, so configuration changes must alert immediately.",
@@ -4251,9 +4251,9 @@
    "q": "Which problem does keeping end of life dates in the asset inventory help prevent?",
    "choices": [
     "Running software that no longer receives security updates",
-    "Buying too many monitors",
-    "Using too few licenses",
-    "Losing paper receipts"
+    "Buying too many monitors, because the inventory counts each screen it finds",
+    "Using too few licenses, because the count of installs is recorded per host",
+    "Losing paper receipts, because the record links each purchase to an asset"
    ],
    "answer": 0,
    "explanation": "Tracking support end dates lets teams plan replacement before products stop receiving patches and become permanent weak points.",
@@ -4881,9 +4881,9 @@
    "q": "Which benefit does a network management system provide for security monitoring?",
    "choices": [
     "Central visibility of device health and configuration changes",
-    "Automatic payroll processing",
-    "Better screen resolution",
-    "Lower cable costs"
+    "Automatic payroll processing, because the system knows which staff are on shift",
+    "Better screen resolution, because the console renders at the device's native size",
+    "Lower cable costs, because one console replaces a run to each rack"
    ],
    "answer": 0,
    "explanation": "Central views let teams notice unexpected outages and changes, which can indicate failure or tampering.",
@@ -5451,9 +5451,9 @@
    "q": "A team wants a secret to be caught on the developer's machine before it is ever committed. Which control does that?",
    "choices": [
     "A pre-commit hook that scans the staged changes and refuses the commit",
-    "A nightly scan of the default branch",
-    "A pull request review checklist",
-    "An annual code audit"
+    "A nightly scan of the default branch, because the pipeline sees every merged change",
+    "A pull request review checklist, because a reviewer reads the diff before merge",
+    "An annual code audit, because a thorough review catches what automation misses"
    ],
    "answer": 0,
    "explanation": "A pre-commit hook runs on the developer's machine before the commit exists, so the secret never enters the history. Later scans find it after it is already committed and needs revoking.",
@@ -5780,9 +5780,9 @@
    "id": "df-111",
    "q": "Which patching strategy best reduces exposure to known exploited vulnerabilities?",
    "choices": [
-    "Never patch production systems",
-    "Patch everything once a year",
-    "Patch only the newest servers",
+    "Never patch production systems, because change windows carry their own risk",
+    "Patch everything once a year, because a single window is easier to staff",
+    "Patch only the newest servers, because they carry the most traffic",
     "Prioritize actively exploited and internet-facing systems first"
    ],
    "answer": 3,
@@ -8339,9 +8339,9 @@
    "q": "What is protective DNS (PDNS) used for?",
    "choices": [
     "Blocking resolution of domains known or predicted to be malicious",
-    "Speeding up DNS lookups",
-    "Replacing internal DNS entirely",
-    "Encrypting all web traffic"
+    "Speeding up DNS lookups, because the resolver caches answers close to the user",
+    "Replacing internal DNS entirely, because the service answers for every internal name",
+    "Encrypting all web traffic, because the resolver terminates the client's connection"
    ],
    "answer": 0,
    "explanation": "Protective DNS filters name resolution, preventing clients from reaching malicious or unwanted domains.",

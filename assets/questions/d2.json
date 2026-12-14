@@ -800,10 +800,10 @@
    "id": "d2q-0046",
    "q": "Which vulnerability is described as a race condition?",
    "choices": [
-    "A certificate that expired",
-    "A firewall rule that allows all traffic",
+    "A certificate that expired, because the client refuses it after the date",
+    "A firewall rule that allows all traffic, because the rule set has no default deny",
     "Two operations act on shared state in an order the design did not expect",
-    "A password that never expires"
+    "A password that never expires, because the account stays usable indefinitely"
    ],
    "answer": 2,
    "explanation": "Concurrency lets an attacker slip an action between a check and its use, such as redeeming a coupon twice. Locking and atomic operations fix it.",
@@ -1670,9 +1670,9 @@
    "id": "d2q-0107",
    "q": "What is a watering hole attack's main advantage over mass phishing?",
    "choices": [
-    "It needs no infrastructure",
-    "It cannot be detected",
-    "It avoids email filters only",
+    "It needs no infrastructure, because the compromised site already exists",
+    "It cannot be detected, because the traffic goes to a site the staff trust",
+    "It avoids email filters only, because the lure never passes through the gateway",
     "It reaches a specific group through a site they already trust"
    ],
    "answer": 3,
@@ -6066,9 +6066,9 @@
    "q": "A TLS server accepts RSA key exchange, and an attacker with a captured session from an old server key can decrypt it. Which vulnerability is that?",
    "choices": [
     "DROWN, which exploits servers still accepting SSLv2 with RSA key exchange",
-    "BEAST, which attacks CBC IVs in TLS 1.0",
-    "CRIME, which attacks compression",
-    "FREAK, which forces export-grade RSA"
+    "BEAST, which attacks CBC IVs in TLS 1.0, because the initialisation vector repeats",
+    "CRIME, which attacks compression, because the compressed length leaks the plaintext",
+    "FREAK, which forces export-grade RSA, because the server accepts a weak key size"
    ],
    "answer": 0,
    "explanation": "DROWN uses an SSLv2 server sharing the same RSA key to decrypt TLS sessions, so the weak protocol on one host breaks the strong one on another.",
