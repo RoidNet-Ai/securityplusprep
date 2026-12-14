@@ -2788,7 +2788,7 @@
     "A fire extinguisher"
    ],
    "answer": 0,
-   "explanation": "The reader blocks unauthorised entry and records attempts, so it serves both purposes.",
+   "explanation": "The reader blocks unauthorised entry and records attempts, so it serves both purposes. A warning sign mounted beside the main door discourages some people and stops nobody. A backup generator is a recovery control that acts after a power loss. A fire extinguisher responds to a fire that has already started.",
    "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
@@ -3613,7 +3613,7 @@
     "Reproducible builds"
    ],
    "answer": 3,
-   "explanation": "Reproducibility lets you rebuild and compare, which exposes tampering in the pipeline.",
+   "explanation": "Reproducibility lets you rebuild and compare, which exposes tampering in the pipeline. Manual upload by a developer trusts the person uploading. Email approval records that someone agreed and says nothing about the artifact. Larger runners make the build faster and prove nothing about its source.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"

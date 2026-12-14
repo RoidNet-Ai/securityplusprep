@@ -71,7 +71,7 @@
     "Reviewing it once a decade applied to the network perimeter only, which does not touch how the model is attacked"
    ],
    "answer": 1,
-   "explanation": "Monitoring and alerting surface drift and abuse. Original question, not an exam item.",
+   "explanation": "Monitoring and alerting surface drift and abuse. Hiding the model from administrators removes the people who could notice a change. Disabling telemetry removes the very data the detection needs. Reviewing it once a decade applied to the network perimeter only, which does not touch how the model is attacked leaves the model unobserved for years and looks at the wrong layer.",
    "source": "SY0-801 domain 4 (Security Operations); original wording",
    "sh": "ok",
    "dom": "d4"
@@ -1451,7 +1451,7 @@
     "Templates can be scanned before deployment"
    ],
    "answer": 3,
-   "explanation": "Scanning templates catches public buckets and open security groups before they exist.",
+   "explanation": "Scanning templates catches public buckets and open security groups before they exist. Templates cannot be reviewed is false of code: a template is text, so it can be read and diffed. Review happens after deploy is the order that lets a bad resource be created first. Review is optional leaves the review to whoever remembers it.",
    "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
@@ -5846,7 +5846,7 @@
     "Separate tiered admin accounts used only for admin tasks"
    ],
    "answer": 3,
-   "explanation": "Tiered, dedicated admin accounts keep powerful credentials off everyday workstations.",
+   "explanation": "Tiered, dedicated admin accounts keep powerful credentials off everyday workstations. Domain admin for daily email puts the highest privilege on the mailbox that phishing targets. One shared admin account for the whole team erases who did what and widens who holds the credential. Writing credentials in a wiki publishes them to everyone with read access.",
    "source": "SY0-801 domain 4 (Security Operations); NIST Cybersecurity Framework 2.0 (nist.gov): identity management",
    "sh": "ok",
    "dom": "d4"
@@ -7459,7 +7459,7 @@
     "Give everyone the domain admin password"
    ],
    "answer": 2,
-   "explanation": "JIT elevation grants admin only for the task and window approved, with an audit trail.",
+   "explanation": "JIT elevation grants admin only for the task and window approved, with an audit trail. Deny all installs blocks the work the developers are hired to do. Grant permanent admin makes the exception the default. Give everyone the domain admin password removes every boundary at once.",
    "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"

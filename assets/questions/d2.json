@@ -3341,7 +3341,7 @@
     "A backup failure"
    ],
    "answer": 0,
-   "explanation": "Incomplete handshakes consume connection state, which is the signature of a SYN flood.",
+   "explanation": "Incomplete handshakes consume connection state, which is the signature of a SYN flood. A new user account points to persistence or privilege work, not to a flood. A longer log file is a symptom of any activity and does not separate a flood from load. A backup failure points to storage or to ransomware, not to connection state.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
@@ -4931,7 +4931,7 @@
     "Race condition"
    ],
    "answer": 1,
-   "explanation": "XXE abuses entity features in XML, so disabling external entities is the standard fix.",
+   "explanation": "XXE abuses entity features in XML, so disabling external entities is the standard fix. Port scanning maps open services and reads no files. Cross site request forgery makes a logged-in browser act and touches no parser. Race condition exploits timing between operations rather than the XML parser.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
@@ -7320,7 +7320,7 @@
     "69"
    ],
    "answer": 0,
-   "explanation": "IPMI RMCP runs on UDP 623; exposed BMCs allow full server takeover and need isolation.",
+   "explanation": "IPMI RMCP runs on UDP 623, and exposed BMCs allow full server takeover and need isolation. 161 is SNMP, which reports device state. 514 is syslog, which carries log messages. 69 is TFTP, which transfers files.",
    "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces); IANA service name registry; CISA guidance",
    "sh": "ok",
    "dom": "d2"

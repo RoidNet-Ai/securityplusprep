@@ -941,7 +941,7 @@
     "SSH"
    ],
    "answer": 1,
-   "explanation": "IPsec protects IP traffic between gateways and is the basis of most site-to-site VPNs.",
+   "explanation": "IPsec protects IP traffic between gateways and is the basis of most site-to-site VPNs. SNMP reports device state and encrypts nothing by default. TLS protects an application session, not the network layer. SSH gives an encrypted shell and file transfer, not a tunnel between sites.",
    "source": "SY0-801 objective 3.2 (managing security architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1211,7 +1211,7 @@
     "Warm standby replica"
    ],
    "answer": 3,
-   "explanation": "A running replica shortens the switchover compared with restoring from a nightly dump.",
+   "explanation": "A running replica shortens the switchover compared with restoring from a nightly dump. Cold backup only needs the media found and the hardware ready first. Nightly export loses every change since the export. Manual rebuild depends on a person following a runbook at the worst moment.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -3221,7 +3221,7 @@
     "Obscurity"
    ],
    "answer": 0,
-   "explanation": "Removing unneeded functions reduces attack surface and the number of patches to apply.",
+   "explanation": "Removing unneeded functions reduces attack surface and the number of patches to apply. Least privilege limits what an account may do, not which features exist. Defense in depth adds layers of control rather than removing features. Obscurity hides a weakness and leaves it installed.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -6205,7 +6205,7 @@
     "27017"
    ],
    "answer": 3,
-   "explanation": "MongoDB listens on TCP 27017; unsecured exposed instances are a common breach source.",
+   "explanation": "MongoDB listens on TCP 27017, and unsecured exposed instances are a common breach source. 9200 is the search engine's HTTP API port, which serves queries rather than documents. 1521 is Oracle's listener port. 3306 is MySQL's default port.",
    "source": "IANA service name registry",
    "sh": "ok",
    "dom": "d3"

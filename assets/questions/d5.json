@@ -3176,7 +3176,7 @@
     "Staff report mistakes quickly without fear of blame"
    ],
    "answer": 3,
-   "explanation": "People who report early limit damage, and a blame free approach encourages reporting.",
+   "explanation": "People who report early limit damage, and a blame free approach encourages reporting. Staff hide incidents, because a mistake feels like a personal failure is the sign of a culture that punishes rather than one that learns. Staff share passwords, because the team trusts each other with access trades a control for comfort. Staff avoid training, because the sessions take time from the queue leaves people unable to recognize the attempt.",
    "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"
@@ -5061,7 +5061,7 @@
     "Acceptance"
    ],
    "answer": 2,
-   "explanation": "Insurance shifts (transfers) part of the financial impact of a risk to a third party.",
+   "explanation": "Insurance shifts part of the financial impact of a risk to a third party, which is transference. Avoidance removes the activity that carries the risk. Mitigation lowers the likelihood or the impact and keeps the risk. Acceptance carries the loss knowingly and funds it yourself.",
    "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
