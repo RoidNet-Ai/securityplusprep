@@ -5139,6 +5139,21 @@
    "source": "CompTIA SY0-801 objectives 5.2 (delegation of authority in incident planning)",
    "sh": "ok",
    "dom": "d5"
+  },
+  {
+   "id": "d5q-0292",
+   "q": "Under the GDPR, a controller must be able to show which processing activities it carries out and why. Which record is that?",
+   "choices": [
+    "Records of processing activities",
+    "A legitimate interest assessment",
+    "A data protection impact assessment",
+    "A transfer impact assessment"
+   ],
+   "answer": 0,
+   "explanation": "Article 30 requires records of processing activities: the purposes, categories of data and subjects, recipients and retention. A DPIA assesses one high-risk processing operation, and a TIA assesses a transfer.",
+   "source": "CompTIA SY0-801 objectives 5.1 (data protection obligations); GDPR Article 30",
+   "sh": "ok",
+   "dom": "d5"
   }
  ]
 }

@@ -6430,6 +6430,51 @@
    "source": "CompTIA SY0-801 objectives 1.3 (file and name obfuscation; Unicode control characters)",
    "sh": "ok",
    "dom": "d1"
+  },
+  {
+   "id": "d1q-0359",
+   "q": "An administrator enables SSH agent forwarding to reach a second host through the first. What risk does that create?",
+   "choices": [
+    "Anyone with root on the intermediate host can use the forwarded agent to authenticate onward",
+    "The private key is copied to the intermediate host's disk",
+    "The session is no longer encrypted",
+    "The host key verification is skipped"
+   ],
+   "answer": 0,
+   "explanation": "Forwarding exposes the agent's socket on the intermediate host, and root there can use it to sign in anywhere the key is accepted. The key itself is not copied, which is why the risk is easy to miss.",
+   "source": "CompTIA SY0-801 objectives 1.4 (secure remote access and key handling)",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0360",
+   "q": "A server still accepts SSL 3.0, and an attacker can recover plaintext from a padded block by forcing many connection retries. Which attack is that?",
+   "choices": [
+    "POODLE",
+    "Heartbleed",
+    "DROWN",
+    "SWEET32"
+   ],
+   "answer": 0,
+   "explanation": "POODLE exploits SSL 3.0's padding to recover bytes one at a time with repeated attempts. The fix is to disable SSL 3.0 entirely; TLS fallback protection does not help once the version is offered.",
+   "source": "CompTIA SY0-801 objectives 1.4 (protocol vulnerabilities: POODLE); CVE-2014-3566",
+   "sh": "ok",
+   "dom": "d1"
+  },
+  {
+   "id": "d1q-0361",
+   "q": "A vulnerable library lets a client read more memory than it should from a TLS server, exposing keys and session data. Which vulnerability is that?",
+   "choices": [
+    "Heartbleed",
+    "POODLE",
+    "Logjam",
+    "BEAST"
+   ],
+   "answer": 0,
+   "explanation": "Heartbleed was a missing bounds check in OpenSSL's heartbeat extension, so a crafted request returned up to 64 KB of adjacent memory. Patching the library and rotating every key and certificate it protected is the response.",
+   "source": "CompTIA SY0-801 objectives 1.4 (vulnerability response: Heartbleed); CVE-2014-0160",
+   "sh": "ok",
+   "dom": "d1"
   }
  ]
 }

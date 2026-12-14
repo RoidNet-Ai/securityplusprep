@@ -7942,6 +7942,51 @@
    "source": "CompTIA SY0-801 objectives 2.2 (malicious file types and delivery)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0417",
+   "q": "A 64-bit block cipher in CBC mode is used in a long-lived session, and an attacker can recover plaintext through many requests. Which attack class is that?",
+   "choices": [
+    "SWEET32, a birthday attack on 64-bit block ciphers",
+    "A downgrade attack on the cipher suite",
+    "A replay of a captured session ticket",
+    "A padding oracle on the record layer"
+   ],
+   "answer": 0,
+   "explanation": "SWEET32 exploits the birthday bound on 64-bit blocks, so long sessions on a cipher such as 3DES leak plaintext. Disabling 64-bit block ciphers and limiting session length are the mitigations.",
+   "source": "CompTIA SY0-801 objectives 1.4 (weak cipher suites: SWEET32); CVE-2016-2183",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0418",
+   "q": "An adversary records encrypted traffic today, intending to decrypt it once a large-scale quantum computer exists. What is this called?",
+   "choices": [
+    "A harvest-now-decrypt-later attack",
+    "A downgrade attack",
+    "A known-plaintext attack",
+    "A side-channel attack"
+   ],
+   "answer": 0,
+   "explanation": "The data is collected now and attacked later, which is why long-lived secrets need post-quantum key exchange or hybrid schemes before the machine exists.",
+   "source": "CompTIA SY0-801 objectives 1.4 (cryptographic agility and post-quantum readiness); NIST IR 8547",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0419",
+   "q": "A TLS server accepts RSA key exchange, and an attacker with a captured session from an old server key can decrypt it. Which vulnerability is that?",
+   "choices": [
+    "DROWN, which exploits servers still accepting SSLv2 with RSA key exchange",
+    "BEAST, which attacks CBC IVs in TLS 1.0",
+    "CRIME, which attacks compression",
+    "FREAK, which forces export-grade RSA"
+   ],
+   "answer": 0,
+   "explanation": "DROWN uses an SSLv2 server sharing the same RSA key to decrypt TLS sessions, so the weak protocol on one host breaks the strong one on another.",
+   "source": "CompTIA SY0-801 objectives 1.4 (protocol vulnerabilities: DROWN); CVE-2016-0800",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }

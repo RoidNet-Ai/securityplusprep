@@ -6955,6 +6955,36 @@
    "source": "CompTIA SY0-801 objectives 3.3 (log architecture and time synchronisation)",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0268",
+   "q": "A proxy must inspect HTTPS traffic, so it presents its own certificate to clients. What does the client need for that to work without warnings?",
+   "choices": [
+    "The organisation's inspection CA installed in its trust store",
+    "A wildcard certificate for the proxy",
+    "Certificate pinning in the browser",
+    "An OCSP responder on the proxy"
+   ],
+   "answer": 0,
+   "explanation": "The proxy re-signs each connection with a certificate from an inspection CA, so clients must trust that CA. Pinning would break the inspection on purpose, which is why some applications are exempted instead.",
+   "source": "CompTIA SY0-801 objectives 3.2 (TLS inspection and the trust store)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0269",
+   "q": "Administrators must do their privileged work from a hardened machine that allows only approved tools and no internet browsing. What is that called?",
+   "choices": [
+    "A privileged access workstation",
+    "A jump host",
+    "A bastion in a public subnet",
+    "A VPN concentrator"
+   ],
+   "answer": 0,
+   "explanation": "A privileged access workstation is a locked-down device used only for administrative tasks, so a compromise of the admin's daily machine does not carry admin credentials. A jump host is a network path, not a hardened endpoint.",
+   "source": "CompTIA SY0-801 objectives 3.2 (administrative access design: PAW)",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }

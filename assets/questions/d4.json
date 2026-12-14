@@ -8571,6 +8571,21 @@
    "source": "CompTIA SY0-801 objectives 4.8 (chain of custody)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0374",
+   "q": "A support engineer needs temporary admin rights to fix an incident and should lose them automatically afterwards. Which model is that?",
+   "choices": [
+    "Just-in-time access with an approval and an expiry",
+    "Permanent role assignment with an audit review",
+    "Shared administrator credentials in a vault",
+    "A break-glass account kept sealed"
+   ],
+   "answer": 0,
+   "explanation": "Just-in-time access grants the role for a defined window after an approval and removes it on expiry, so standing privilege is not left behind. A review finds stale access later; it does not prevent it.",
+   "source": "CompTIA SY0-801 objectives 4.6 (privileged access management: just-in-time access)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }
