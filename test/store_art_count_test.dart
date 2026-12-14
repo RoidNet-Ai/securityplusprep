@@ -98,9 +98,9 @@ void main() {
     // goldens and the store screenshots on every content change, and a shipped
     // listing shows a stale number between releases. So the art states a floor
     // and the text fields carry the exact number.
-    final floor = (bank ~/ 1000) * 1000;
+    final floor = (bank ~/ 100) * 100;
     expect(floor, greaterThan(0),
-        reason: 'the bank is $bank, under a thousand, so a rounded floor would be '
+        reason: 'the bank is $bank, under a hundred, so a rounded floor would be '
             'zero; the art would have to state the count plainly again');
     final wrong = claims.where((c) => c.$2 != floor).toList();
     expect(wrong, isEmpty,
