@@ -6042,7 +6042,7 @@
    ],
    "answer": 0,
    "explanation": "SWEET32 exploits the birthday bound on 64-bit blocks, so long sessions on a cipher such as 3DES leak plaintext. Disabling 64-bit block ciphers and limiting session length are the mitigations.",
-   "source": "CompTIA SY0-801 objectives 1.4 (weak cipher suites: SWEET32); CVE-2016-2183",
+   "source": "CompTIA SY0-801 objectives 1.3 (weak cipher suites: SWEET32); CVE-2016-2183",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6057,7 +6057,7 @@
    ],
    "answer": 0,
    "explanation": "The data is collected now and attacked later, which is why long-lived secrets need post-quantum key exchange or hybrid schemes before the machine exists.",
-   "source": "CompTIA SY0-801 objectives 1.4 (cryptographic agility and post-quantum readiness); NIST IR 8547",
+   "source": "CompTIA SY0-801 objectives 1.3 (cryptographic agility and post-quantum readiness); NIST IR 8547",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6072,7 +6072,7 @@
    ],
    "answer": 0,
    "explanation": "DROWN uses an SSLv2 server sharing the same RSA key to decrypt TLS sessions, so the weak protocol on one host breaks the strong one on another.",
-   "source": "CompTIA SY0-801 objectives 1.4 (protocol vulnerabilities: DROWN); CVE-2016-0800",
+   "source": "CompTIA SY0-801 objectives 1.3 (protocol vulnerabilities: DROWN); CVE-2016-0800",
    "sh": "ok",
    "dom": "d2"
   },
@@ -6252,7 +6252,7 @@
    ],
    "answer": 0,
    "explanation": "A QR code is only a link, so a malicious one is quishing, and the victim scans it on a personal phone where corporate protections may not apply. Vishing uses a phone call, smishing uses an SMS message, and tailgating follows someone through a door; none of them needs the victim to scan a printed code.",
-   "source": "SY0-801 objective 2.4 (social engineering techniques); original wording",
+   "source": "SY0-801 objective 2.5 (social engineering attack indicators); original wording",
    "sh": "ok",
    "dom": "d2"
   },
@@ -8225,6 +8225,231 @@
    "answer": 0,
    "explanation": "DLL search order hijacking plants a library where the loader looks first, so a legitimate signed binary loads the attacker's code. Process hollowing starts a suspended process and replaces its image in memory. DLL injection writes a library into a running process from outside. A rootkit hides the attacker's presence and does not depend on the loader's search order.",
    "source": "CompTIA SY0-801 objective 2.4 (vulnerabilities and attack surfaces); MITRE ATT&CK T1574.001",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-201",
+   "q": "A lender's model declines an application and the applicant asks which factors drove the decision. The bank can produce only the model's weights and a confidence score. Which property is missing?",
+   "choices": [
+    "Explainability of the decision",
+    "Integrity of the training set",
+    "Availability of the scoring service",
+    "Confidentiality of the model file"
+   ],
+   "answer": 0,
+   "explanation": "Explainability of the decision is the ability to say why it came out as it did, which weights and a score do not give. Integrity of the training set is a property of the data, not an account of this decision. Availability of the scoring service concerns uptime, and confidentiality of the model file concerns who may read it.",
+   "source": "SY0-801 objective 2.6 (AI explainability); NIST AI RMF 1.0, explainable and interpretable",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-202",
+   "q": "A radiology team stops acting on an AI triage flag because nobody can say which image features raised it. Which failure does this describe?",
+   "choices": [
+    "A model that was never validated",
+    "A model that cannot be explained",
+    "A model trained on too little data",
+    "A model served from one region"
+   ],
+   "answer": 1,
+   "explanation": "A model that cannot be explained is the objection: no one can account for the flag, so the team discounts it. A model that was never validated is a process gap, a model trained on too little data is a sampling gap, and a model served from one region is a resilience choice.",
+   "source": "SY0-801 objective 2.6 (AI explainability); NIST AI RMF Playbook",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-203",
+   "q": "A regulator requires that each automated decision be accompanied by the main inputs that drove it. Which control meets this requirement?",
+   "choices": [
+    "Full retraining on newer data each quarter",
+    "Encryption of the training corpus",
+    "Post-hoc explanation of each decision",
+    "A larger context window per request"
+   ],
+   "answer": 2,
+   "explanation": "Post-hoc explanation of each decision states which inputs drove a given output, which is what the requirement asks for. Full retraining on newer data changes the model without explaining it, encryption of the training corpus protects the data rather than accounting for the decision, and a larger context window per request changes how much the model sees.",
+   "source": "SY0-801 objective 2.6 (AI explainability); NIST AI RMF 1.0",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-204",
+   "q": "An auditor asks a vendor to justify a model's output and receives only the training dataset and the architecture. What is the auditor unable to obtain?",
+   "choices": [
+    "Proof that the dataset was encrypted",
+    "The deployment region of the service",
+    "The licence of the model weights and its terms",
+    "An account of why the output was produced"
+   ],
+   "answer": 3,
+   "explanation": "An account of why the output was produced is explainability, and a dataset plus an architecture does not supply it. Proof that the dataset was encrypted is a storage question, the deployment region of the service is a residency question, and the licence of the model weights is a legal question.",
+   "source": "SY0-801 objective 2.6 (AI explainability); NIST AI RMF 1.0",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-205",
+   "q": "A bank adds a short plain-language reason to every AI credit decision so customers can judge it. Which risk does this reduce?",
+   "choices": [
+    "Decisions no one can account for",
+    "Keys stored beside the data",
+    "Traffic that is not encrypted",
+    "Accounts without multi-factor login"
+   ],
+   "answer": 0,
+   "explanation": "Decisions no one can account for is the explainability risk, and a stated reason addresses it directly. Keys stored beside the data is a key-management fault, traffic that is not encrypted is a transport fault, and accounts without multi-factor login is an authentication fault.",
+   "source": "SY0-801 objective 2.6 (AI explainability); NIST AI RMF Playbook",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-206",
+   "q": "An attacker adds noise no human can see to images so an AI classifier labels them as benign. Which technique is this?",
+   "choices": [
+    "Data poisoning of the training set before fine-tuning",
+    "An adversarial example that evades the model",
+    "Model inversion of the training data",
+    "Prompt injection through a document"
+   ],
+   "answer": 1,
+   "explanation": "An adversarial example that evades the model is an input altered at prediction time so the model misclassifies it, which is evasion. Data poisoning of the training set happens before training, model inversion of the training data reconstructs samples, and prompt injection through a document targets an instruction-following model.",
+   "source": "SY0-801 objective 2.6 (AI evasion); MITRE ATLAS AML.T0015 Evade AI Model",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-207",
+   "q": "A malware author changes a binary slightly until an ML detector scores it as clean at scan time. The training data was never touched. Which AI attack is this?",
+   "choices": [
+    "Poisoning of the model at training",
+    "Leakage of the model's prompt",
+    "Evasion of the model at inference",
+    "Exhaustion of the model's quota"
+   ],
+   "answer": 2,
+   "explanation": "Evasion of the model at inference is an input crafted so a trained model misjudges it, and untouched training data is the tell. Poisoning of the model at training requires influence over training data, leakage of the model's prompt exposes instructions, and exhaustion of the model's quota is a denial-of-service pattern.",
+   "source": "SY0-801 objective 2.6 (AI evasion); MITRE ATLAS AML.T0015",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-208",
+   "q": "A printed sticker on a stop sign makes a vision system read the sign as a speed limit. Which attack is this?",
+   "choices": [
+    "Insider tampering with the training labels",
+    "Replay of a recorded sensor feed from last week",
+    "A downgrade of the camera firmware",
+    "A physical adversarial patch against the model"
+   ],
+   "answer": 3,
+   "explanation": "A physical adversarial patch against the model is a crafted pattern that survives printing and misleads the classifier in the real world. Insider tampering with the training labels corrupts training data, replay of a recorded sensor feed substitutes old input, and a downgrade of the camera firmware is a software-integrity fault.",
+   "source": "SY0-801 objective 2.6 (AI evasion); MITRE ATLAS AML.T0015",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-209",
+   "q": "An analyst must classify an attack that manipulates the input at prediction time rather than the training data. Which label fits?",
+   "choices": [
+    "Evasion of the deployed model",
+    "Poisoning of the training pipeline",
+    "Theft of the model's weights",
+    "Abuse of the model's billing"
+   ],
+   "answer": 0,
+   "explanation": "Evasion of the deployed model acts on the input at prediction time, which is the case described. Poisoning of the training pipeline acts before training, theft of the model's weights is intellectual-property loss, and abuse of the model's billing is a cost attack.",
+   "source": "SY0-801 objective 2.6 (AI evasion); MITRE ATLAS AML.T0015",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-210",
+   "q": "A phishing-URL classifier is defeated by registering lookalike domains that it scores as benign. Which weakness did the attacker use?",
+   "choices": [
+    "Labels corrupted before training",
+    "Inputs crafted to evade the classifier",
+    "Weights extracted from the model by querying it",
+    "Prompts leaked from the system"
+   ],
+   "answer": 1,
+   "explanation": "Inputs crafted to evade the classifier is evasion: the domains are built to score benign at inference time. Labels corrupted before training is poisoning, weights extracted from the model is model theft, and prompts leaked from the system is instruction disclosure.",
+   "source": "SY0-801 objective 2.6 (AI evasion); MITRE ATLAS AML.T0015",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-211",
+   "q": "Staff paste customer records into a public chatbot to summarise them. Which AI risk does this create?",
+   "choices": [
+    "Prompt injection from the pasted text",
+    "Unbounded consumption of the model by automated retries",
+    "Sensitive information disclosure to a third party",
+    "Model poisoning through the chat window"
+   ],
+   "answer": 2,
+   "explanation": "Sensitive information disclosure to a third party is the risk: personal data leaves the organisation's control. Prompt injection from the pasted text is possible but secondary to the disclosure, unbounded consumption of the model concerns cost and rate, and model poisoning through the chat window requires the data to reach training.",
+   "source": "SY0-801 objective 2.6 (AI privacy); OWASP LLM02:2025 Sensitive Information Disclosure",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-212",
+   "q": "A model reproduces a customer's home address verbatim from its training data when asked. Which privacy failure is this?",
+   "choices": [
+    "Rate limiting that is too generous",
+    "A prompt that was not sanitised before it reached the model",
+    "A model that was not quantised",
+    "Memorised training data returned in output"
+   ],
+   "answer": 3,
+   "explanation": "Memorised training data returned in output is the failure: the model retained personal data and discloses it. Rate limiting that is too generous is a cost control, a prompt that was not sanitised is injection hygiene, and a model that was not quantised is an efficiency choice.",
+   "source": "SY0-801 objective 2.6 (AI privacy); OWASP LLM02:2025",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-213",
+   "q": "An attacker queries a model repeatedly to work out whether one person's record was in the training set. Which attack is this?",
+   "choices": [
+    "Membership inference against the model",
+    "Prompt injection into the model's system instructions",
+    "Poisoning of the model's training data",
+    "Jailbreaking of the model's guardrails"
+   ],
+   "answer": 0,
+   "explanation": "Membership inference against the model asks whether a given record was in the training set, which is exactly this query pattern. Prompt injection into the model alters its instructions, poisoning of the model's training data corrupts training, and jailbreaking of the model's guardrails removes a refusal.",
+   "source": "SY0-801 objective 2.6 (AI privacy); OWASP LLM02:2025",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-214",
+   "q": "A retrieval assistant answers from documents a user is not cleared to read because the index was built without permissions. Which risk is this?",
+   "choices": [
+    "Poisoned embeddings inserted by an attacker into the shared index",
+    "Over-permissive retrieval exposing restricted content",
+    "A prompt that leaks the system message",
+    "A model that answers too slowly"
+   ],
+   "answer": 1,
+   "explanation": "Over-permissive retrieval exposing restricted content is the failure: the index ignored access control and returned documents the user should not see. Poisoned embeddings inserted by an attacker corrupts retrieval, a prompt that leaks the system message exposes instructions, and a model that answers too slowly is latency.",
+   "source": "SY0-801 objective 2.6 (AI privacy); OWASP LLM08:2025 Vector and Embedding Weaknesses",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "ai-215",
+   "q": "One customer's chat session shows another customer's order details because the conversation context was shared between them. Which AI risk does this illustrate?",
+   "choices": [
+    "Bias in the model's ranking of candidates from one region",
+    "Evasion of the model's filters",
+    "Cross-session data leakage in the model",
+    "Hallucination in the model's answer"
+   ],
+   "answer": 2,
+   "explanation": "Cross-session data leakage in the model is the risk: one tenant's data surfaced in another tenant's session. Bias in the model's ranking is unfair treatment, evasion of the model's filters is an input attack, and hallucination in the model's answer is fabricated content.",
+   "source": "SY0-801 objective 2.6 (AI privacy); OWASP LLM02:2025",
    "sh": "ok",
    "dom": "d2"
   }

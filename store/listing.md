@@ -53,7 +53,7 @@ Default language on both stores: English (United States). Arabic is an additiona
 
 | Claim | Checked against |
 | --- | --- |
-| 2,313 questions | `assets/questions/*.json`, five section files (d1 422, d2 533, d3 459, d4 562, d5 337); `test/copy_consistency_test.dart` recomputes it from the bank on every run |
+| 2,328 questions | `assets/questions/*.json`, five section files (d1 422, d2 533, d3 459, d4 562, d5 337); `test/copy_consistency_test.dart` recomputes it from the bank on every run |
 | five sections | the five category files the app shows (each has more than 10 questions) |
 | SY0-801 only | the app carries Security+ SY0-801 and no other exam code |
 | works offline | the study bank ships in the app; nothing but the ad request and billing goes to the network |
