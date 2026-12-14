@@ -356,7 +356,7 @@
     "It has power but no systems, because the utility feed is already connected"
    ],
    "answer": 2,
-   "explanation": "A hot site mirrors production, so failover is fast and the standing cost is highest.",
+   "explanation": "A hot site mirrors production, so failover is fast and the standing cost is highest. It is a cold shell, because the space is wired and waiting for hardware to arrive describes the opposite: a cold site is the shell. It holds only backups, because the site keeps copies of the production data describes a backup site. It has power but no systems, because the utility feed is already connected describes a site with utilities and nothing else.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
@@ -956,7 +956,7 @@
     "Perimeter firewall"
    ],
    "answer": 2,
-   "explanation": "Policy between workloads limits lateral movement that a perimeter device never sees.",
+   "explanation": "Policy between workloads limits lateral movement that a perimeter device never sees. Proxy cache stores responses for web clients and inspects nothing between workloads. Load balancer spreads connections across servers, which is availability rather than policy. Perimeter firewall sees north-south traffic at the edge and never the east-west path.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1466,7 +1466,7 @@
     "No retention"
    ],
    "answer": 0,
-   "explanation": "Logs contain sensitive detail, so access must be scoped to the tenant that owns them.",
+   "explanation": "Logs contain sensitive detail, so access must be scoped to the tenant that owns them. One admin role gives every operator every tenant's logs. Public dashboards publish the detail to anyone with the link. No retention keeps nothing to investigate, which removes the reason to protect it and the evidence with it.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1526,7 +1526,7 @@
     "No monitoring"
    ],
    "answer": 0,
-   "explanation": "Snapshots that cannot be altered give a recovery point even if shares are encrypted.",
+   "explanation": "Snapshots that cannot be altered give a recovery point even if shares are encrypted. Open write access lets ransomware rewrite the very copies it would need to keep. One admin concentrates the credentials the ransomware is trying to steal. No monitoring removes the early warning that a share is being encrypted.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
@@ -1586,7 +1586,7 @@
     "Quarterly cost reviews by the finance team"
    ],
    "answer": 0,
-   "explanation": "Guardrails and inventory keep every account visible and inside policy from creation.",
+   "explanation": "Guardrails and inventory keep every account visible and inside policy from creation. Local admin only hands each team its own account and hides it from the centre. Tags applied manually by each team drift, because nothing enforces them. Quarterly cost reviews by the finance team look at spend after the fact and never at exposure.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -2666,7 +2666,7 @@
     "Generator fuel"
    ],
    "answer": 0,
-   "explanation": "A UPS bridges the gap until a generator starts, and protects against sags and surges.",
+   "explanation": "A UPS bridges the gap until a generator starts, and protects against sags and surges. Surge tap clamps a spike and holds no battery. Extension cord adds outlets and carries no stored energy. Generator fuel feeds the generator, which takes time to start.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"

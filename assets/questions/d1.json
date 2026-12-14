@@ -4273,7 +4273,7 @@
     "CBC with random IV"
    ],
    "answer": 1,
-   "explanation": "ECB leaks patterns, which is why images remain visible after encryption in that mode.",
+   "explanation": "ECB leaks patterns, which is why images remain visible after encryption in that mode. CTR with unique nonce turns the block cipher into a stream and hides repetition. GCM adds authentication to CTR, so identical blocks do not show. CBC with random IV chains each block to a random starting value.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -4888,7 +4888,7 @@
     "Attack surface reduction"
    ],
    "answer": 3,
-   "explanation": "Fewer exposed services, interfaces, and accounts mean fewer chances for exploitation.",
+   "explanation": "Fewer exposed services, interfaces, and accounts mean fewer chances for exploitation. Attack surface expansion adds entry points, which is the opposite of the goal. Open ports by default publishes a listener for anything that starts. Shadow IT adds systems nobody inventoried, so each one widens the surface.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"

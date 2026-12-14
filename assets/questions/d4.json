@@ -1526,7 +1526,7 @@
     "Rely on file names"
    ],
    "answer": 0,
-   "explanation": "Consistent time is what allows events from different sources to be ordered reliably.",
+   "explanation": "Consistent time is what allows events from different sources to be ordered reliably. Use local timezones keeps every host on its own offset, so the same instant carries different stamps. Disable time sync lets each clock drift at its own rate. Rely on file names orders nothing, since a name is chosen by whoever wrote the file.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -2846,7 +2846,7 @@
     "Complexity"
    ],
    "answer": 1,
-   "explanation": "History stores previous hashes so that users cannot cycle back to an older password.",
+   "explanation": "History stores previous hashes so that users cannot cycle back to an older password. Lockout duration limits repeated attempts and says nothing about reuse. Password age forces a change and does not stop the user picking the old one back. Complexity widens the character set and leaves reuse untouched.",
    "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"

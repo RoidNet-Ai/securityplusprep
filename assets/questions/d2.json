@@ -3356,7 +3356,7 @@
     "Spraying"
    ],
    "answer": 1,
-   "explanation": "Hosted links bypass attachment scanning, so URL reputation and sandboxing are needed.",
+   "explanation": "Hosted links bypass attachment scanning, so URL reputation and sandboxing are needed. Skimming at the checkout steals card data at a terminal and delivers nothing. Port scanning maps open services and carries no payload. Spraying tries one password across many accounts and needs no link.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -3476,7 +3476,7 @@
     "A calendar sync"
    ],
    "answer": 1,
-   "explanation": "Workstations rarely accept inbound sessions, so proxy traffic from one is anomalous.",
+   "explanation": "Workstations rarely accept inbound sessions, so proxy traffic from one is anomalous: the laptop opens outbound sessions it has no reason to open. A backup completion is a local job finishing and says nothing about sessions. A scheduled operating system update on the laptop runs on a known schedule and talks to the vendor. A calendar sync is one predictable connection to a known service.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -4256,7 +4256,7 @@
     "Honeypot"
    ],
    "answer": 1,
-   "explanation": "NAC enforces posture checks and can place noncompliant devices in a remediation VLAN.",
+   "explanation": "NAC enforces posture checks and can place noncompliant devices in a remediation VLAN. Load balancer distributes connections and checks health, not posture. Packet sniffer copies traffic for analysis and admits or blocks nothing. Honeypot is a decoy that records an attacker after the fact.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
@@ -7335,7 +7335,7 @@
     "5355"
    ],
    "answer": 1,
-   "explanation": "SSDP listens on UDP 1900; internet-exposed UPnP devices reflect and amplify traffic.",
+   "explanation": "SSDP listens on UDP 1900, and internet-exposed UPnP devices reflect and amplify traffic. 137 is NetBIOS name service, which names hosts rather than discovering devices. 5353 is mDNS, the local name resolution multicast. 5355 is LLMNR, the fallback name resolution Windows uses.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity); IANA service name registry; US-CERT alert TA14-017A",
    "sh": "ok",
    "dom": "d2"

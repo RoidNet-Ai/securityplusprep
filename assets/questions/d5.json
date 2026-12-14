@@ -2696,7 +2696,7 @@
     "60,000 dollars"
    ],
    "answer": 2,
-   "explanation": "ARO is 0.2 for one event in five years. 60,000 times 0.2 is 12,000 dollars per year.",
+   "explanation": "ARO is 0.2 for one event in five years, and 60,000 times 0.2 is 12,000 dollars per year. 300,000 dollars multiplies the single loss by five, which turns the frequency upside down. 5,000 dollars divides the single loss by twelve as if the event were monthly. 60,000 dollars is the single loss itself, not the annual figure.",
    "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
