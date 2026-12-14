@@ -83,7 +83,9 @@ jobs:
             adb exec-out screencap -p > ads-shots/01_welcome.png
             if adb logcat -d | grep -q "AdsInit: banner requesting"; then echo "::error::the banner was requested while the welcome screen was up, so the gate is one screen too early"; exit 1; fi
             echo "no ad was requested on the welcome screen"
-            for step in 1 2 3 4 5; do adb shell input tap 540 2250; sleep 3; adb exec-out screencap -p > ads-shots/1${step}_step.png; done
+            adb shell input tap 886 2241; sleep 3; adb exec-out screencap -p > ads-shots/11_continue.png
+            adb shell input tap 540 2241; sleep 3; adb exec-out screencap -p > ads-shots/12_accept.png
+            adb shell input tap 886 2241; sleep 3; adb exec-out screencap -p > ads-shots/13_after.png
             timeout 150 sh -c 'while ! adb logcat -d | grep -q "AdsInit: ready"; do sleep 3; done' || { echo "::error::the ads SDK never reached ready with the committed ids"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
             echo "the ads SDK reported ready"
             timeout 240 sh -c 'while ! adb logcat -d | grep -q "AdsInit: banner loaded"; do sleep 3; done' || { echo "::error::no creative was drawn: the banner never loaded"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
