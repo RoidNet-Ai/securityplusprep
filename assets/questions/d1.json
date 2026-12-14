@@ -508,9 +508,9 @@
    "q": "The server room door is regularly found propped open during hot days. Which risk does this primarily create?",
    "choices": [
     "Unauthorized physical access and tailgating into critical infrastructure",
-    "Slower network speeds",
-    "Static electricity",
-    "Higher cooling costs only"
+    "Slower network speeds, because warm air raises the temperature of the switching gear",
+    "Static electricity, because dry air in the room damages components on contact",
+    "Higher cooling costs only, because the cold aisle loses its separation from the room"
    ],
    "answer": 0,
    "explanation": "Physical access bypasses most logical controls; door props defeat access control entirely.",
@@ -2077,10 +2077,10 @@
    "id": "d1q-0096",
    "q": "What is the security purpose of input validation on a web form?",
    "choices": [
-    "To reduce database size",
+    "To reduce database size, because rejected rows never consume storage on the server",
     "To reject malformed or malicious input before it reaches a trusted system",
-    "To improve page speed",
-    "To encrypt the submission"
+    "To improve page speed, because validation runs before the template renders anything",
+    "To encrypt the submission, because the form hashes each field before it leaves the browser"
    ],
    "answer": 1,
    "explanation": "Validation on the server side stops injection and malformed data entering the application. Client-side checks alone are cosmetic because they can be bypassed.",
@@ -6316,9 +6316,9 @@
    "q": "A public website's certificate expires every 90 days and the team keeps missing renewals. What removes the human step?",
    "choices": [
     "Automated certificate management, where the server requests and installs the renewal itself",
-    "A longer validity period bought from the CA",
-    "A wildcard certificate covering every host",
-    "Certificate pinning in the browser"
+    "A longer validity period bought from the CA, so the renewal happens once every two years instead of quarterly",
+    "A wildcard certificate covering every host, so one renewal covers the whole estate at once",
+    "Certificate pinning in the browser, so clients refuse any certificate that changes"
    ],
    "answer": 0,
    "explanation": "Automated issuance and installation, in the ACME style, renews the certificate before it expires and reloads the service, so the 90-day lifetime stops being a risk. Longer validity and wildcards change how often the problem recurs, not whether a person must act.",

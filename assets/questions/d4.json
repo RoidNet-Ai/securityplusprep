@@ -5,10 +5,10 @@
    "id": "ai-105",
    "q": "Which control most directly reduces the chance that an AI assistant leaks personal data from its prompts?",
    "choices": [
-    "Increasing the screen timeout",
+    "Increasing the screen timeout, so the assistant stays signed in while the user steps away",
     "Data loss prevention and redacting sensitive fields before they reach the model",
-    "Enabling RAID on the server",
-    "Using a longer Wi-Fi passphrase"
+    "Enabling RAID on the server, so a failed disk does not take the assistant offline mid-session",
+    "Using a longer Wi-Fi passphrase, so the network carrying the prompts is harder to join"
    ],
    "answer": 1,
    "explanation": "Filtering or redacting sensitive data before it enters prompts limits exposure. Original question, not an exam item.",
@@ -7408,9 +7408,9 @@
    "id": "pb-104",
    "q": "A breach dump reveals an employee reused their work password on a compromised forum. MFA is not yet enabled. What should the security team do FIRST?",
    "choices": [
-    "Disable the account permanently",
-    "Nothing, if no alert fired",
-    "Send a warning email",
+    "Disable the account permanently, so the reused password can never be used against the domain again",
+    "Nothing, if no alert fired, because a password reuse with no detection is not an incident",
+    "Send a warning email, so the employee knows the password leaked and can change it",
     "Force a password reset and enable MFA, then review logs for unauthorized access"
    ],
    "answer": 3,
@@ -7498,10 +7498,10 @@
    "id": "pb-111",
    "q": "A facilities employee finds an unknown USB device plugged into a lobby kiosk. What should happen next?",
    "choices": [
-    "Plug it into a test PC to inspect",
+    "Plug it into a test PC to inspect, because an isolated machine cannot reach the corporate network",
     "Treat it as a suspicious device: isolate the kiosk and hand the device to security",
-    "Throw it away",
-    "Format it for reuse"
+    "Throw it away, so the device cannot be analysed but also cannot be used against the kiosk",
+    "Format it for reuse, because wiping it makes the device safe to hand to another employee"
    ],
    "answer": 1,
    "explanation": "Unknown USB devices may be malicious (rubber ducky, malware); they are evidence and must not be attached to any system.",
@@ -7558,10 +7558,10 @@
    "id": "pb-123",
    "q": "A departing employee is caught copying client data to a personal USB drive on their last week. Which control should have limited this?",
    "choices": [
-    "Stronger NDA",
+    "Stronger NDA, so the legal exposure of copying client data is clearer to the employee",
     "Endpoint DLP with USB device control plus prompt offboarding of access",
-    "Longer notice periods",
-    "Screen privacy filters"
+    "Longer notice periods, so the company has more weeks to notice a change in behaviour",
+    "Screen privacy filters, so a colleague cannot read client data over the employee's shoulder"
    ],
    "answer": 1,
    "explanation": "USB device control and DLP block or flag mass copies; offboarding revokes access at departure.",
@@ -8413,10 +8413,10 @@
    "id": "sp-184",
    "q": "What does just-in-time (JIT) privileged access provide?",
    "choices": [
-    "Permanent admin rights",
+    "Permanent admin rights, so the administrator never waits for an approval step",
     "Elevation only when needed, for a limited time, then automatic removal",
-    "Shared admin accounts",
-    "Faster logins"
+    "Shared admin accounts, so the team can cover each other during holidays and outages",
+    "Faster logins, because the session token is cached for the rest of the working day"
    ],
    "answer": 1,
    "explanation": "JIT grants privileged access on request for a bounded window, shrinking the standing-privilege attack surface.",

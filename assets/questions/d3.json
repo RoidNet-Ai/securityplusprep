@@ -6810,9 +6810,9 @@
    "q": "What does SASE (Secure Access Service Edge) combine?",
    "choices": [
     "SD-WAN networking with cloud-delivered security services like SWG, CASB and ZTNA",
-    "SIEM and SOAR platforms",
-    "VPN concentrators only",
-    "Antivirus and firewall appliances"
+    "SIEM and SOAR platforms, because both correlate events and automate the response to them",
+    "VPN concentrators only, because every remote user connects through one appliance per site",
+    "Antivirus and firewall appliances, because both are installed at the network edge"
    ],
    "answer": 0,
    "explanation": "SASE converges SD-WAN with cloud security functions (SWG, CASB, FWaaS, ZTNA) delivered as a service at the edge.",

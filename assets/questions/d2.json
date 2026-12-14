@@ -1715,10 +1715,10 @@
    "id": "d2q-0110",
    "q": "Which behaviour is characteristic of a credential harvester on a phishing page?",
    "choices": [
-    "A page that downloads a PDF",
-    "A page that plays audio",
+    "A page that downloads a PDF, because the document can carry a payload the browser executes",
+    "A page that plays audio, because the sound masks the notification the victim would hear",
     "A lookalike login page that forwards the victim to the real site after capture",
-    "A page that only shows an image"
+    "A page that only shows an image, because the image can hide a form the user types into"
    ],
    "answer": 2,
    "explanation": "Forwarding the victim to the genuine site hides the theft, which is why the URL and MFA prompts are the real signals.",
@@ -7134,9 +7134,9 @@
    "id": "pb-114",
    "q": "An attacker used the MSP's legitimate remote-management tool to move through client networks. What control best limits this abuse?",
    "choices": [
-    "Rename the tools",
-    "Disable logging",
-    "Ban all remote tools",
+    "Rename the tools, so the attacker's scripts no longer recognise the management agent",
+    "Disable logging, because the tool writes so much data that the team cannot review it",
+    "Ban all remote tools, because removing them takes away the path the attacker used",
     "Application allowlisting plus monitoring of remote-access tool usage"
    ],
    "answer": 3,
@@ -7596,9 +7596,9 @@
    "id": "sp-078",
    "q": "Why are service accounts a frequent attack target?",
    "choices": [
-    "They use quantum crypto",
-    "They cannot authenticate",
-    "They are always disabled",
+    "They use quantum crypto, because the keys are generated on a quantum-safe module",
+    "They cannot authenticate, because the account has no interactive logon right",
+    "They are always disabled, because the policy retires them after each single use",
     "They often have broad privileges, rarely rotate credentials and lack MFA"
    ],
    "answer": 3,
