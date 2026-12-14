@@ -1775,10 +1775,10 @@
    "id": "d4q-0115",
    "q": "Which statement about mobile application management is correct?",
    "choices": [
-    "It disables encryption",
+    "It disables encryption, because the console turns off the device cipher",
     "It controls corporate apps without full device control",
-    "It wipes the whole device",
-    "It needs rooting"
+    "It wipes the whole device, because the admin console holds the device key",
+    "It needs rooting, because the agent installs below the app sandbox"
    ],
    "answer": 1,
    "explanation": "MAM manages the app and its data, which is a better fit for BYOD than full device management.",
@@ -3425,10 +3425,10 @@
    "id": "d4q-0231",
    "q": "Which email gateway feature removes or rewrites suspicious links to check them at click time?",
    "choices": [
-    "Reverse DNS",
+    "Reverse DNS, because the record names the host the message came from",
     "URL rewriting and time of click analysis",
-    "SMTP relay",
-    "MX priority"
+    "SMTP relay, because the relay sees every message before the mailbox does",
+    "MX priority, because the lowest number picks the server that inspects mail"
    ],
    "answer": 1,
    "explanation": "Rewriting lets the gateway evaluate a link when the user clicks, which catches sites that turn malicious after delivery.",

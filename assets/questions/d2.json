@@ -680,10 +680,10 @@
    "id": "d2q-0038",
    "q": "What is the purpose of a man-in-the-middle attack on a public Wi-Fi network?",
    "choices": [
-    "To reset the router",
-    "To install antivirus",
+    "To reset the router, because the attacker reaches the admin page over the air",
+    "To install antivirus, because the client downloads a profile from the hotspot",
     "To intercept or alter traffic between the user and a service",
-    "To increase the user's bandwidth"
+    "To increase the user's bandwidth, because the attacker shares one uplink with the victim"
    ],
    "answer": 2,
    "explanation": "The attacker relays traffic so they can read or modify it. TLS with proper certificate validation is the main defence.",
@@ -1505,9 +1505,9 @@
    "id": "d2q-0095",
    "q": "Which indicator suggests data exfiltration rather than normal backup traffic?",
    "choices": [
-    "Nightly transfers to the approved backup target",
-    "A steady inbound rate",
-    "Periodic log rotation",
+    "Nightly transfers to the approved backup target, because the volume grows with the data set",
+    "A steady inbound rate, because the host pulls updates from the vendor on a fixed schedule",
+    "Periodic log rotation, because the files grow and the archive writes them to the volume",
     "Large outbound transfers to an unfamiliar cloud host outside backup windows"
    ],
    "answer": 3,

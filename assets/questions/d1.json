@@ -562,10 +562,10 @@
    "id": "df-116",
    "q": "Full-disk encryption on endpoints protects against which threat?",
    "choices": [
-    "Denial of service",
+    "Denial of service, because the cipher blocks writes to the disk",
     "Data exposure when a device is lost or stolen",
-    "Phishing emails",
-    "SQL injection"
+    "Phishing emails, because the mail client stores attachments encrypted",
+    "SQL injection, because the database files sit on the encrypted volume"
    ],
    "answer": 1,
    "explanation": "Encryption at rest keeps data unreadable without the key when the device is lost.",
@@ -713,9 +713,9 @@
    "q": "Which of the following is a managerial control?",
    "choices": [
     "A written acceptable-use policy approved by leadership",
-    "A web application firewall",
-    "A server-room lock",
-    "A SIEM correlation rule"
+    "A web application firewall, because the appliance filters requests by rule",
+    "A server-room lock, because the door keeps the hardware out of reach",
+    "A SIEM correlation rule, because the rule tells analysts what to chase"
    ],
    "answer": 0,
    "explanation": "Managerial (administrative) controls are policy, procedure and governance documents that direct behaviour. Firewalls, locks and SIEM rules are technical controls.",
@@ -1372,10 +1372,10 @@
    "id": "d1q-0049",
    "q": "Which statement about preventive and detective controls is correct?",
    "choices": [
-    "Detective controls are always technical",
-    "Detective controls stop an attack before it happens",
+    "Detective controls are always technical, because the alerts come from sensors and logs",
+    "Detective controls stop an attack before it happens, because the alert fires on the first attempt",
     "Preventive controls reduce likelihood, detective controls reduce detection time",
-    "They are interchangeable"
+    "They are interchangeable, because both exist to lower the risk of the same threat"
    ],
    "answer": 2,
    "explanation": "Prevention lowers the chance of success; detection shortens the time an attacker operates unnoticed. Good architectures need both.",
@@ -1477,10 +1477,10 @@
    "id": "d1q-0056",
    "q": "Which statement about a hardware root of trust is correct?",
    "choices": [
-    "It replaces antivirus software",
+    "It replaces antivirus software, because the chip checks every loaded file",
     "It verifies boot components against known good measurements",
-    "It encrypts all network traffic",
-    "It stores user passwords"
+    "It encrypts all network traffic, because the root holds the session keys",
+    "It stores user passwords, because the root keeps the credentials sealed"
    ],
    "answer": 1,
    "explanation": "A hardware root of trust measures the boot chain and refuses to unseal secrets if measurements change, which resists bootkits and firmware tampering.",
@@ -1867,9 +1867,9 @@
    "id": "d1q-0082",
    "q": "Which practice most reduces risk from stolen SSH keys?",
    "choices": [
-    "Storing keys in the repository",
-    "Using the default port 22",
-    "Sharing one key across the team",
+    "Storing keys in the repository, because the build pulls them from one place",
+    "Using the default port 22, because the firewall rule is already written for it",
+    "Sharing one key across the team, because the operations group rotates it together",
     "Per-user keys with passphrases, rotated and revoked on exit"
    ],
    "answer": 3,

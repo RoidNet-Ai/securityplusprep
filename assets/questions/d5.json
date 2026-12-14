@@ -1415,10 +1415,10 @@
    "id": "d5q-0097",
    "q": "Which action is required by many privacy laws when personal data is exposed in a breach?",
    "choices": [
-    "Publishing the source code",
+    "Publishing the source code, because openness shows the flaw was fixed",
     "Notifying affected people and regulators within a set time",
-    "Deleting all logs immediately",
-    "Paying a fine in advance"
+    "Deleting all logs immediately, because the record would expose the data again",
+    "Paying a fine in advance, because the regulator sets the amount by category"
    ],
    "answer": 1,
    "explanation": "Breach notification laws set deadlines, such as 72 hours to a regulator under GDPR, so the response plan must include a notification path.",
@@ -2735,10 +2735,10 @@
    "id": "d5q-0189",
    "q": "Which result would most strongly justify buying a control?",
    "choices": [
-    "Most popular brand",
+    "Most popular brand, because other buyers already tested the same control",
     "Reduction in ALE greater than annual cost of the control",
-    "Highest price of the vendor",
-    "Largest number of features"
+    "Highest price of the vendor, because a higher price signals a stronger control",
+    "Largest number of features, because more features cover more of the risk"
    ],
    "answer": 1,
    "explanation": "A control is worthwhile when the loss it prevents outweighs what it costs, also considering non financial impact.",
@@ -2886,9 +2886,9 @@
    "q": "A process has an RTO of 4 hours and a system takes 6 hours to restore. What is the problem?",
    "choices": [
     "Recovery takes longer than the business can tolerate",
-    "The RPO is too low",
-    "The system is too cheap",
-    "The risk is accepted"
+    "The RPO is too low, because the recovery point sits inside the outage",
+    "The system is too cheap, because the budget never covered a spare host",
+    "The risk is accepted, because the business signed off on the outage"
    ],
    "answer": 0,
    "explanation": "Restoration time exceeds the RTO, so either the recovery method must be faster, or leaders must formally accept the gap.",
@@ -3515,10 +3515,10 @@
    "id": "d5q-0242",
    "q": "Which information is crucial in a continuity plan's contact list?",
    "choices": [
-    "Work phone extensions only",
-    "Social media handles",
+    "Work phone extensions only, because the office lines are the first thing staff answer",
+    "Social media handles, because the team is active on the same networks",
     "Alternate contact methods outside the corporate network",
-    "Only email addresses"
+    "Only email addresses, because the mail system is hosted off site"
    ],
    "answer": 2,
    "explanation": "If the company network is down, staff need personal or out of band ways to be reached.",
@@ -4101,9 +4101,9 @@
    "q": "A financial entity in the EU must show it can keep IT services running through disruption and report major incidents to regulators. Which regulation sets that duty?",
    "choices": [
     "DORA, the Digital Operational Resilience Act",
-    "PCI DSS 4.0",
-    "HIPAA",
-    "SOX section 404"
+    "PCI DSS 4.0, because the standard covers resilience of payment systems",
+    "HIPAA, because the entity handles records that regulators inspect",
+    "SOX section 404, because the entity reports controls to its auditors"
    ],
    "answer": 0,
    "explanation": "DORA sets digital operational resilience requirements for EU financial entities, including ICT risk management, incident reporting to competent authorities, and testing of operational resilience.",
