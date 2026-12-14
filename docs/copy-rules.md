@@ -64,6 +64,23 @@ scan in `test/arabic_digit_guard_test.dart` is the half that catches the call
 site; a marker that exempts one must carry its reason on the same line as
 `no-digit-ok:`, and the scan rejects a bare marker.
 
+## 7. The Arabic bank holds ASCII digits on purpose
+
+The corpus is 2,182 Arabic explanations and 206 of them contain ASCII digits.
+That is the stored shape, not a defect: `ExplanationText` runs each explanation
+through `localizeDigits` before it reaches a `Text`, so a prose number renders
+Arabic-Indic while an identifier stays as written ("SHA-256", "NIST SP 800-88",
+"10.0.0.0/8"). The rule is the same one the string table follows: the data has to
+be able to hold a name and a number, and only the boundary can tell them apart.
+Migrating the corpus to Arabic-Indic would push that decision into the text,
+where nobody can audit it.
+
+The gate is `test/arabic_bank_digits_test.dart`, and it is deliberately narrow:
+it asserts the converter is still in the explanation path and that it converts a
+prose number while leaving a name alone. A corpus-wide pass/fail was written
+first and thrown away, because it flagged IP ranges, NIST SP 800-88 and RAID 1
+as defects: a gate that fails on correct data teaches everyone to ignore gates.
+
 ## What the paywall may not say, and what it now says
 
 The fourth paywall bullet names read-aloud, not the absence of ads. That is a
