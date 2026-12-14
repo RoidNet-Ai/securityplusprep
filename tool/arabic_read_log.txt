@@ -2738,3 +2738,12 @@ d4q-0377
 d4q-0378
 d5q-0295
 d5q-0296
+
+[explanation-rewrite-20261214] 3
+# Three Arabic explanations the audit flagged as too short to explain anything.
+# Each was rewritten against its English explanation on 2026-12-14: the fact is
+# unchanged, the reason added. Arabic read against the English source, item by
+# item, as the header above the log requires.
+pt-111
+pt-128
+rm-145

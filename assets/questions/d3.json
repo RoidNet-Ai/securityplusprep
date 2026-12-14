@@ -1855,7 +1855,7 @@
     "8080"
    ],
    "answer": 0,
-   "explanation": "SOCKS proxies conventionally use TCP 1080.",
+   "explanation": "SOCKS proxies conventionally listen on TCP port 1080. A proxy on a well-known port is easy to find, which is why the port is a convention and not a security control.",
    "source": "IANA service name registry",
    "sh": "ok",
    "dom": "d3"
@@ -2050,7 +2050,7 @@
     "112"
    ],
    "answer": 1,
-   "explanation": "OSPF runs directly over IP as protocol 89.",
+   "explanation": "OSPF runs directly over IP as protocol 89 rather than over TCP or UDP, so it is filtered by protocol number and not by port.",
    "source": "IANA protocol numbers registry; RFC 2328",
    "sh": "ok",
    "dom": "d3"

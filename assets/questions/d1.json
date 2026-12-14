@@ -598,7 +598,7 @@
     "1.5 times"
    ],
    "answer": 1,
-   "explanation": "Each added bit doubles the keyspace.",
+   "explanation": "Each added bit doubles the keyspace, so a five-bit key has thirty-two possible values and every extra bit doubles the work for anyone searching the whole space.",
    "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key length and key space; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"
