@@ -2261,7 +2261,7 @@
     "SPF"
    ],
    "answer": 3,
-   "explanation": "SPF lists authorised sending hosts. DKIM signs messages and DMARC ties the two to a policy for failures.",
+   "explanation": "SPF lists authorised sending hosts. DKIM signs messages and DMARC ties the two to a policy for failures. BIMI only displays a verified logo beside a message once DMARC passes, and it authorises no senders itself.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
@@ -4106,7 +4106,7 @@
     "DMARC"
    ],
    "answer": 3,
-   "explanation": "DMARC ties SPF and DKIM to the visible From domain and lets owners choose none, quarantine, or reject, with reporting.",
+   "explanation": "DMARC ties SPF and DKIM to the visible From domain and lets owners choose none, quarantine, or reject, with reporting. S/MIME encrypts and signs message content but publishes no instruction for receivers when SPF or DKIM fails.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -7470,7 +7470,7 @@
     "Spyware/Adware"
    ],
    "answer": 2,
-   "explanation": "Ransomware encrypts victim data and extorts payment. Spyware steals information, rootkits hide deep access, adware shows unwanted ads.",
+   "explanation": "Ransomware encrypts victim data and extorts payment. Spyware steals information, rootkits hide deep access, adware shows unwanted ads. Spyware/Adware describes two other behaviours, neither of which encrypts files for extortion.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"

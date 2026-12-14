@@ -71,7 +71,7 @@
     "Baseline"
    ],
    "answer": 1,
-   "explanation": "Policy is the high-level statement of intent. Standards, baselines and procedures implement it at increasing detail.",
+   "explanation": "Policy is the high-level statement of intent. Standards, baselines and procedures implement it at increasing detail. Runbook document gives the steps for one task, which is a procedure rather than a statement of intent.",
    "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
@@ -1526,7 +1526,7 @@
     "Procedure"
    ],
    "answer": 2,
-   "explanation": "A policy states what management requires and why. Standards, procedures, and guidelines then explain the details of meeting it.",
+   "explanation": "A policy states what management requires and why. Standards, procedures, and guidelines then explain the details of meeting it. Baseline is the minimum configuration a system must hold, which implements policy rather than setting direction.",
    "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"

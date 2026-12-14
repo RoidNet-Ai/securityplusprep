@@ -2126,7 +2126,7 @@
     "CWE"
    ],
    "answer": 1,
-   "explanation": "The Common Vulnerability Scoring System rates severity. CVE identifies a specific flaw and CWE names a weakness category.",
+   "explanation": "The Common Vulnerability Scoring System rates severity. CVE identifies a specific flaw and CWE names a weakness category. CPE naming of affected products identifies the platform a flaw affects rather than scoring its severity.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -2486,7 +2486,7 @@
     "Something you know"
    ],
    "answer": 2,
-   "explanation": "Biometrics are inherent characteristics. Passwords are something you know, and tokens are something you have.",
+   "explanation": "Biometrics are inherent characteristics. Passwords are something you know, and tokens are something you have. Somewhere you are covers location, which a fingerprint does not depend on.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -2726,7 +2726,7 @@
     "Accounting"
    ],
    "answer": 1,
-   "explanation": "Authentication proves who you are. Authorization decides what you can do, and accounting records what you did.",
+   "explanation": "Authentication proves who you are. Authorization decides what you can do, and accounting records what you did. Auditing of completed actions in logs is accounting, which records what happened after the fact.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -7639,7 +7639,7 @@
     "5%"
    ],
    "answer": 3,
-   "explanation": "Percent unpatched = 10 / 200 x 100 = 5%.",
+   "explanation": "Percent unpatched = 10 / 200 x 100 = 5%. 190% is the patched-host count read as a percentage, 10% is the unpatched count taken as the answer, and 0.5% comes from dividing one host by the total.",
    "source": "SY0-801 domain 4 (Security Operations); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d4"

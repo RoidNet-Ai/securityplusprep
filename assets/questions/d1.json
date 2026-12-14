@@ -41,7 +41,7 @@
     "Availability"
    ],
    "answer": 2,
-   "explanation": "Hashing detects changes to data, which supports integrity. Confidentiality needs encryption; non-repudiation additionally needs a private-key signature.",
+   "explanation": "Hashing detects changes to data, which supports integrity. Confidentiality needs encryption; non-repudiation additionally needs a private-key signature. Availability is about uptime, which hashing does not affect.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -146,7 +146,7 @@
     "MD5"
    ],
    "answer": 1,
-   "explanation": "ECDSA is the elliptic-curve digital signature algorithm. MD5 is a broken hash; RC4 and DES are obsolete symmetric ciphers.",
+   "explanation": "ECDSA is the elliptic-curve digital signature algorithm. MD5 is a broken hash; RC4 and DES are obsolete symmetric ciphers. AES-256-GCM is a symmetric cipher for encryption, not an asymmetric signature scheme.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST FIPS 186-5",
    "sh": "ok",
    "dom": "d1"
@@ -2413,7 +2413,7 @@
     "The recipient's public key"
    ],
    "answer": 3,
-   "explanation": "Encrypting with the recipient's public key means only their private key can decrypt it. The sender's private key is for signing.",
+   "explanation": "Encrypting with the recipient's public key means only their private key can decrypt it. The sender's private key is for signing. A group key lets every holder decrypt, which cannot single out one recipient.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -4108,7 +4108,7 @@
     "MD5"
    ],
    "answer": 0,
-   "explanation": "AES replaced DES, which has a small key and is no longer secure. RC4 is a stream cipher with known weaknesses.",
+   "explanation": "AES replaced DES, which has a small key and is no longer secure. RC4 is a stream cipher with known weaknesses. MD5 is a hash rather than a cipher, so it protects no data on its own.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -4183,7 +4183,7 @@
     "SHA-256"
    ],
    "answer": 2,
-   "explanation": "MD5 and SHA-1 have collision attacks. SHA-256 and SHA-3 are current choices for integrity.",
+   "explanation": "MD5 and SHA-1 have collision attacks. SHA-256 and SHA-3 are current choices for integrity. BLAKE2 is a modern hash with no practical collision attack, so it is not the broken choice here.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"

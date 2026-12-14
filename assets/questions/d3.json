@@ -4644,7 +4644,7 @@
     "DES"
    ],
    "answer": 0,
-   "explanation": "AES-256 is the strongest listed option and the standard for data at rest; DES and 3DES are deprecated.",
+   "explanation": "AES-256 is the strongest listed option and the standard for data at rest; DES and 3DES are deprecated. AES-128 is not broken, but it gives a shorter key than AES-256 when both are offered for data at rest.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "dom": "d3"
   },
@@ -4716,7 +4716,7 @@
     "22"
    ],
    "answer": 3,
-   "explanation": "SSH listens on TCP 22. Telnet (23) is its insecure predecessor; FTP uses 21 for control.",
+   "explanation": "SSH listens on TCP 22. Telnet (23) is its insecure predecessor; FTP uses 21 for control. 25 is SMTP for mail relay, not remote shell access.",
    "source": "IANA service name registry",
    "sh": "ok",
    "dom": "d3"
@@ -4986,7 +4986,7 @@
     "0-1023"
    ],
    "answer": 1,
-   "explanation": "IANA splits ports into well-known (0-1023), registered (1024-49151) and dynamic/private (49152-65535) used for ephemeral source ports.",
+   "explanation": "IANA splits ports into well-known (0-1023), registered (1024-49151) and dynamic/private (49152-65535) used for ephemeral source ports. 1024-49151 inclusive range is the registered range, not the ephemeral one.",
    "source": "RFC 6335",
    "sh": "ok",
    "dom": "d3"
@@ -5016,7 +5016,7 @@
     "TCP 179"
    ],
    "answer": 3,
-   "explanation": "BGP peers over TCP 179. RIP uses UDP 520; OSPF uses IP protocol 89; RADIUS auth uses UDP 1812.",
+   "explanation": "BGP peers over TCP 179. RIP uses UDP 520; OSPF uses IP protocol 89; RADIUS auth uses UDP 1812. TCP 89 is OSPF's IP protocol number rather than a TCP port BGP listens on.",
    "source": "RFC 4271; IANA registry",
    "sh": "ok",
    "dom": "d3"
@@ -5121,7 +5121,7 @@
     "53"
    ],
    "answer": 2,
-   "explanation": "DoH rides HTTPS on TCP 443, blending with web traffic. DNS over TLS (DoT) uses the dedicated TCP 853.",
+   "explanation": "DoH rides HTTPS on TCP 443, blending with web traffic. DNS over TLS (DoT) uses the dedicated TCP 853. 8443 only is an alternate HTTPS port some services offer, not the port DoH shares with ordinary web traffic.",
    "source": "RFC 8484",
    "sh": "ok",
    "dom": "d3"
@@ -5181,7 +5181,7 @@
     "389"
    ],
    "answer": 2,
-   "explanation": "Remote Desktop Protocol uses TCP/UDP 3389. 22 is SSH, 389 LDAP, 445 SMB.",
+   "explanation": "Remote Desktop Protocol uses TCP/UDP 3389. 22 is SSH, 389 LDAP, 445 SMB. 3390/tcp default is not an assigned RDP port, 22 is SSH, and 389 is LDAP.",
    "source": "IANA service name registry; Microsoft documentation",
    "sh": "ok",
    "dom": "d3"
@@ -5271,7 +5271,7 @@
     "3268"
    ],
    "answer": 1,
-   "explanation": "LDAP uses TCP/UDP 389 by default; 636 is LDAPS (TLS) and 3268 is the global catalog.",
+   "explanation": "LDAP uses TCP/UDP 389 by default; 636 is LDAPS (TLS) and 3268 is the global catalog. 1812 is RADIUS authentication, which authorises access rather than reading the directory.",
    "source": "IANA service name registry; RFC 4511",
    "dom": "d3"
   },
@@ -5327,7 +5327,7 @@
     "5900"
    ],
    "answer": 3,
-   "explanation": "VNC listens on TCP 5900 (display :0); RDP is 3389 and Telnet 23.",
+   "explanation": "VNC listens on TCP 5900 (display :0); RDP is 3389 and Telnet 23. 5800 is the Java-viewer port some VNC deployments expose rather than the default 5900, 3389 is RDP, and 23 is Telnet.",
    "source": "IANA service name registry; RFC 6143",
    "dom": "d3"
   },
@@ -5341,7 +5341,7 @@
     "88"
    ],
    "answer": 0,
-   "explanation": "The Active Directory global catalog uses TCP 3268 (3269 over TLS); plain LDAP is 389, LDAPS 636.",
+   "explanation": "The Active Directory global catalog uses TCP 3268 (3269 over TLS); plain LDAP is 389, LDAPS 636. 88 is Kerberos, not the global catalog.",
    "source": "IANA service name registry; Microsoft documentation",
    "dom": "d3"
   },
@@ -5544,7 +5544,7 @@
     "138"
    ],
    "answer": 2,
-   "explanation": "NetBIOS name resolution runs on UDP 137; datagrams use 138 and sessions use TCP 139.",
+   "explanation": "NetBIOS name resolution runs on UDP 137; datagrams use 138 and sessions use TCP 139. 135 is the RPC endpoint mapper, not a NetBIOS name service port.",
    "source": "RoidNet original practice question",
    "dom": "d3"
   },
@@ -5740,7 +5740,7 @@
     "20"
    ],
    "answer": 0,
-   "explanation": "FTP's control channel listens on TCP 21; data transfers use a separate channel (port 20 in active mode). SSH-based alternatives SFTP/SCP ride port 22.",
+   "explanation": "FTP's control channel listens on TCP 21; data transfers use a separate channel (port 20 in active mode). SSH-based alternatives SFTP/SCP ride port 22. 23 is Telnet, not FTP control.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -5800,7 +5800,7 @@
     "587"
    ],
    "answer": 0,
-   "explanation": "IMAP4 uses TCP 143 (optionally upgraded with STARTTLS) and 993 for implicit TLS. Port 587 is mail submission, not mailbox access.",
+   "explanation": "IMAP4 uses TCP 143 (optionally upgraded with STARTTLS) and 993 for implicit TLS. Port 587 is mail submission, not mailbox access. 110 is POP3, which downloads mail rather than leaving it on the server.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -5890,7 +5890,7 @@
     "4500"
    ],
    "answer": 2,
-   "explanation": "WireGuard defaults to UDP 51820 with modern cryptography (ChaCha20, Curve25519). OpenVPN traditionally uses 1194, and 4500 is IPsec NAT-T.",
+   "explanation": "WireGuard defaults to UDP 51820 with modern cryptography (ChaCha20, Curve25519). OpenVPN traditionally uses 1194, and 4500 is IPsec NAT-T. 51825 is not an assigned WireGuard port; it is the default with one digit changed.",
    "source": "SY0-801 objective 3.2 (managing security architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -6385,7 +6385,7 @@
     "853"
    ],
    "answer": 3,
-   "explanation": "DoT encrypts DNS inside TLS on port 853; DoH instead shares 443 with HTTPS.",
+   "explanation": "DoT encrypts DNS inside TLS on port 853; DoH instead shares 443 with HTTPS. 8853 is not the registered DoT port, 443 is where DoH shares HTTPS, and 53 is plain DNS.",
    "source": "IANA service name registry; RFC 7858",
    "sh": "ok",
    "dom": "d3"
@@ -6475,7 +6475,7 @@
     "WEP"
    ],
    "answer": 1,
-   "explanation": "WPA3 is the current standard with SAE replacing the PSK handshake and forward secrecy. WEP, WPA and TKIP are deprecated for known weaknesses.",
+   "explanation": "WPA3 is the current standard with SAE replacing the PSK handshake and forward secrecy. WEP, WPA and TKIP are deprecated for known weaknesses. WPA2 with TKIP keeps a deprecated cipher that WPA3 replaces, so it is not the choice for a new deployment.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
