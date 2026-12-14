@@ -1432,10 +1432,10 @@
    "id": "d1q-0053",
    "q": "After a change is deployed, what confirms it worked as intended?",
    "choices": [
-    "The change ticket being closed",
-    "The approval email",
+    "The change ticket being closed, because the closure records that the work is done",
+    "The approval email, because the approver signed off on the intended outcome",
     "Post-change verification and monitoring against expected results",
-    "The developer's opinion"
+    "The developer's opinion, because they know how the change was meant to behave"
    ],
    "answer": 2,
    "explanation": "Verification checks the intended outcome, and monitoring confirms nothing else broke. Closing a ticket records process, not outcome.",
@@ -2963,9 +2963,9 @@
    "q": "Which statement about a risk register is correct?",
    "choices": [
     "It records identified risks with owners, ratings and treatment",
-    "It lists every employee",
-    "It stores firewall rules",
-    "It replaces the incident log"
+    "It lists every employee, because each person owns the risks in their area",
+    "It stores firewall rules, because the rules are the controls that treat the risk",
+    "It replaces the incident log, because every incident is a risk that was realised"
    ],
    "answer": 0,
    "explanation": "The register is the working record of risk decisions, and each entry needs an owner and a treatment choice.",
@@ -3172,10 +3172,10 @@
    "id": "d1q-0169",
    "q": "Which statement about a compensating control and an exception is correct?",
    "choices": [
-    "A compensating control is permanent",
-    "An exception removes the risk",
+    "A compensating control is permanent, because it stays until the main control is rebuilt",
+    "An exception removes the risk, because the approving manager accepts it formally",
     "An exception should name the compensating control and its review date",
-    "An exception needs no documentation"
+    "An exception needs no documentation, because it is a temporary operational decision"
    ],
    "answer": 2,
    "explanation": "The exception records the accepted risk, and the compensating control states what protects the gap in the meantime.",
@@ -6406,9 +6406,9 @@
    "q": "An administrator enables SSH agent forwarding to reach a second host through the first. What risk does that create?",
    "choices": [
     "Anyone with root on the intermediate host can use the forwarded agent to authenticate onward",
-    "The private key is copied to the intermediate host's disk",
-    "The session is no longer encrypted",
-    "The host key verification is skipped"
+    "The private key is copied to the intermediate host's disk, because the agent writes it there for the second hop",
+    "The session is no longer encrypted, because the forwarding breaks the tunnel between the two hosts",
+    "The host key verification is skipped, because the agent answers for the second host as well"
    ],
    "answer": 0,
    "explanation": "Forwarding exposes the agent's socket on the intermediate host, and root there can use it to sign in anywhere the key is accepted. The key itself is not copied, which is why the risk is easy to miss.",

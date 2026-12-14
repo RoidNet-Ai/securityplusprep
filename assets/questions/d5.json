@@ -35,9 +35,9 @@
    "id": "ai-113",
    "q": "A team wants to confirm an AI feature resists malicious prompts before launch. What fits best?",
    "choices": [
-    "Waiting for customers to report problems",
-    "Skipping testing to save time",
-    "Turning off input validation",
+    "Waiting for customers to report problems, because real usage finds what tests miss",
+    "Skipping testing to save time, because the model was trained on safe examples",
+    "Turning off input validation, because the model rejects bad prompts itself",
     "Adversarial testing, sometimes called red teaming, of the prompts and tools"
    ],
    "answer": 3,
@@ -531,9 +531,9 @@
    "q": "Which statement about executive support for a security programme is correct?",
    "choices": [
     "It determines whether controls are funded and enforced",
-    "It is optional",
-    "It replaces policy",
-    "It is only symbolic"
+    "It is optional, because the security team can enforce controls without it",
+    "It replaces policy, because the executive's direction is the policy in practice",
+    "It is only symbolic, because the budget is set by the finance team either way"
    ],
    "answer": 0,
    "explanation": "Without visible sponsorship, exceptions multiply and controls are treated as optional by the rest of the business.",
@@ -4355,10 +4355,10 @@
    "id": "df-119",
    "q": "Why are security awareness trainings run for staff?",
    "choices": [
-    "It replaces patching",
+    "It replaces patching, because trained staff avoid the flaws that need patching",
     "Most breaches involve a human element like phishing or credential misuse",
-    "It boosts wifi speed",
-    "Regulations forbid technical controls"
+    "It boosts wifi speed, because staff stop streaming during working hours",
+    "Regulations forbid technical controls, so awareness is the only permitted measure"
    ],
    "answer": 1,
    "explanation": "Training reduces phishing success and improves reporting of suspicious activity.",

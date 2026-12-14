@@ -815,9 +815,9 @@
    "id": "d2q-0047",
    "q": "Which condition makes a buffer overflow exploitable?",
    "choices": [
-    "The program uses TLS",
-    "The program runs as a service",
-    "The disk is unencrypted",
+    "The program uses TLS, because the handshake copies input into a fixed buffer",
+    "The program runs as a service, because a service has more memory to overflow",
+    "The disk is unencrypted, because the overflow writes to the swap file",
     "Input longer than the buffer is written without bounds checking"
    ],
    "answer": 3,
@@ -1415,10 +1415,10 @@
    "id": "d2q-0089",
    "q": "Why is over-reliance on an AI assistant a security risk?",
    "choices": [
-    "It cannot read files",
+    "It cannot read files, because the assistant only answers from its training data",
     "Confident output can be wrong and is accepted without checking",
-    "It uses too much electricity",
-    "It types too quickly"
+    "It uses too much electricity, because the model runs on every request",
+    "It types too quickly, because staff stop reviewing what it produces"
    ],
    "answer": 1,
    "explanation": "Hallucinated detail, such as a wrong command or citation, becomes an incident when it is applied without verification.",
@@ -1535,10 +1535,10 @@
    "id": "d2q-0098",
    "q": "Which condition makes a pass-the-hash attack possible?",
    "choices": [
-    "MFA is enabled",
-    "The host is patched",
+    "MFA is enabled, because the second factor replaces the hash that is replayed",
+    "The host is patched, because a current build removes the cached credential store",
     "Reusable credential material is exposed to the attacker",
-    "The password is long"
+    "The password is long, because a longer password changes the hash on the wire"
    ],
    "answer": 2,
    "explanation": "The attacker replays a captured hash instead of cracking it. Credential Guard, tiering and avoiding local admin reuse limit it.",
@@ -5796,9 +5796,9 @@
    "q": "A share is published to a group with Full Control, but the NTFS permissions on its folder allow only Read. What does a member of that group actually get?",
    "choices": [
     "Read, because the effective permission is the most restrictive of the share and NTFS permissions",
-    "Full Control, because share permissions are evaluated first",
-    "Full Control, because NTFS only applies locally",
-    "Nothing, because the two permission models cannot be combined"
+    "Full Control, because share permissions are evaluated first and then apply to every folder beneath",
+    "Full Control, because NTFS only applies locally and the share decides what happens over the network",
+    "Nothing, because the two permission models cannot be combined on a folder shared over the network"
    ],
    "answer": 0,
    "explanation": "When a resource is reached through a share, Windows applies the share permission and the NTFS permission and grants the narrower of the two. Full Control on the share plus Read on the folder is Read.",
@@ -6171,9 +6171,9 @@
    "q": "A public mobile client uses the authorisation code flow, and the code could be intercepted by another app on the device. Which addition protects it?",
    "choices": [
     "PKCE, with a code verifier the client proves it knows at the token endpoint",
-    "A longer client secret stored in the app",
-    "A refresh token with a short lifetime",
-    "An implicit flow without a code"
+    "A longer client secret stored in the app, because the secret proves which application asks",
+    "A refresh token with a short lifetime, because a stolen code then expires before use",
+    "An implicit flow without a code, because nothing is left for the attacker to intercept"
    ],
    "answer": 0,
    "explanation": "PKCE binds the authorisation code to a verifier the client generated, so an intercepted code cannot be exchanged by another app. A public client cannot keep a secret, which is why a client secret is not the answer.",
@@ -7119,10 +7119,10 @@
    "id": "pb-108",
    "q": "A user with push-based MFA approved a login they did not initiate, and an attacker gained access. What MFA change best prevents this?",
    "choices": [
-    "Extend session lifetimes",
-    "Send more push prompts",
+    "Extend session lifetimes, because a longer session means fewer prompts to approve",
+    "Send more push prompts, because the user learns to check each one carefully",
     "Switch to number-matching or phishing-resistant MFA (FIDO2)",
-    "Remove MFA"
+    "Remove MFA, because the prompts are what the attacker abuses to get in"
    ],
    "answer": 2,
    "explanation": "MFA fatigue succeeds when a tap approves a login; number matching and FIDO2 resist this social engineering.",
@@ -7150,9 +7150,9 @@
    "q": "A finance officer receives a voice call that sounds exactly like the CFO requesting an urgent transfer. What verification step defeats this?",
    "choices": [
     "Verify the request out of band via a known channel before acting",
-    "Ask the caller more questions",
-    "Reply to the same call",
-    "Trust caller ID"
+    "Ask the caller more questions, because a deepfake cannot answer detail about the account",
+    "Reply to the same call, because a live conversation exposes the recording",
+    "Trust caller ID, because the number shows the CFO's own office line"
    ],
    "answer": 0,
    "explanation": "Deepfake audio defeats voice recognition; out-of-band verification through a known number or in person stops it.",
