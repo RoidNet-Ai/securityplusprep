@@ -1046,7 +1046,7 @@
     "Inherent risk"
    ],
    "answer": 2,
-   "explanation": "Residual risk is what is left after treatment. Inherent risk is the level before any controls exist.",
+   "explanation": "Residual risk is what is left after treatment. Inherent risk is the level before any controls exist. Transferred risk is shifted to someone else, such as an insurer, and Accepted threat is not a risk term at all.",
    "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
@@ -1571,7 +1571,7 @@
     "Policy"
    ],
    "answer": 1,
-   "explanation": "Guidelines suggest good practice and leave room for judgment, unlike standards, which are required.",
+   "explanation": "Guidelines suggest good practice and leave room for judgment, unlike standards, which are required. Regulation is imposed by an external authority, and Policy is mandatory inside the organisation.",
    "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
@@ -4764,7 +4764,7 @@
     "$10000"
    ],
    "answer": 3,
-   "explanation": "SLE = asset value x exposure factor = 50,000 x 0.2 = 10000 dollars.",
+   "explanation": "SLE = asset value x exposure factor = 50,000 x 0.2 = 10000 dollars. $50000 is the asset value before the exposure factor, and $20000 would need a 40% exposure factor.",
    "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
@@ -5016,7 +5016,7 @@
     "Residual risk"
    ],
    "answer": 3,
-   "explanation": "Residual risk remains after controls; inherent risk is the exposure before any controls. Management formally accepts residual risk that falls within the organization's risk appetite.",
+   "explanation": "Residual risk remains after controls; inherent risk is the exposure before any controls. Management formally accepts residual risk that falls within the organization's risk appetite. Control risk is the chance that a control fails, not the exposure left after it works.",
    "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"

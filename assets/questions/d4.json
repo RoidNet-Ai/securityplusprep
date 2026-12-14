@@ -431,7 +431,7 @@
     "Containment"
    ],
    "answer": 3,
-   "explanation": "Containment stops the spread before eradication and recovery begin, which protects unaffected systems.",
+   "explanation": "Containment stops the spread before eradication and recovery begin, which protects unaffected systems. Preparation happens before the incident, and Lessons learned happens after recovery.",
    "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
@@ -5396,7 +5396,7 @@
     "OpenIOC"
    ],
    "answer": 0,
-   "explanation": "Sigma rules describe log-based detections in a vendor-neutral form that can be converted to the query language of several SIEMs. YARA matches file content, and STIX describes threat intelligence rather than detection logic.",
+   "explanation": "Sigma rules describe log-based detections in a vendor-neutral form that can be converted to the query language of several SIEMs. YARA matches file content, and STIX describes threat intelligence rather than detection logic. OpenIOC is an older indicator format for compromised hosts rather than a rule language for log detections.",
    "source": "CompTIA SY0-801 objectives 4.3 (detection engineering; Sigma rule format)",
    "sh": "ok",
    "dom": "d4"
@@ -7699,7 +7699,7 @@
     "Kerberos"
    ],
    "answer": 3,
-   "explanation": "Kerberos authenticates with tickets issued by a KDC (AS and TGS). RADIUS and TACACS+ are AAA protocols for network access, and EAP is an authentication framework.",
+   "explanation": "Kerberos authenticates with tickets issued by a KDC (AS and TGS). RADIUS and TACACS+ are AAA protocols for network access, and EAP is an authentication framework. RADIUS/TACACS+ authorise network access rather than issuing tickets from a key distribution centre.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"

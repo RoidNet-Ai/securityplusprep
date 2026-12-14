@@ -5711,7 +5711,7 @@
     "Rainbow table"
    ],
    "answer": 2,
-   "explanation": "Spraying uses one or a few passwords across many accounts so no single account trips a lockout. Credential stuffing uses known breached pairs, and a rainbow table attacks stored hashes rather than the login form.",
+   "explanation": "Spraying uses one or a few passwords across many accounts so no single account trips a lockout. Credential stuffing uses known breached pairs, and a rainbow table attacks stored hashes rather than the login form. Brute force tries many passwords against one account, which is the pattern a lockout threshold catches.",
    "source": "SY0-801 objective 2.4 (password attacks)",
    "sh": "ok",
    "dom": "d2"

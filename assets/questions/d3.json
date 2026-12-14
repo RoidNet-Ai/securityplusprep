@@ -281,7 +281,7 @@
     "Full"
    ],
    "answer": 1,
-   "explanation": "A differential needs only the full plus the latest differential to restore, which simplifies recovery.",
+   "explanation": "A differential needs only the full plus the latest differential to restore, which simplifies recovery. Archival keeps a copy for retention rather than for restore, and Incremental captures only changes since the last backup of any kind, so it does not grow each day.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
@@ -3146,7 +3146,7 @@
     "Type 1"
    ],
    "answer": 3,
-   "explanation": "Bare metal hypervisors like ESXi offer better performance and a smaller attack surface than hosted ones.",
+   "explanation": "Bare metal hypervisors like ESXi offer better performance and a smaller attack surface than hosted ones. Type 2 runs on a host operating system rather than directly on the hardware, and Type 3 is not a recognised hypervisor type.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -5516,7 +5516,7 @@
     "465"
    ],
    "answer": 0,
-   "explanation": "POP3 over implicit TLS listens on TCP 995, the secure counterpart of cleartext 110. IMAP over TLS uses 993; remembering the 110/995 and 143/993 pairs separates the two retrieval protocols.",
+   "explanation": "POP3 over implicit TLS listens on TCP 995, the secure counterpart of cleartext 110. IMAP over TLS uses 993; remembering the 110/995 and 143/993 pairs separates the two retrieval protocols. 465 is SMTP submission over implicit TLS, not mail retrieval.",
    "source": "RoidNet original practice question",
    "dom": "d3"
   },
@@ -5558,7 +5558,7 @@
     "445"
    ],
    "answer": 3,
-   "explanation": "Modern SMB (2.x/3.x) runs directly over TCP 445, no NetBIOS needed; 445's exposure drove worms like WannaCry. Legacy NetBIOS used 137-139 and should stay disabled and blocked at boundaries.",
+   "explanation": "Modern SMB (2.x/3.x) runs directly over TCP 445, no NetBIOS needed; 445's exposure drove worms like WannaCry. Legacy NetBIOS used 137-139 and should stay disabled and blocked at boundaries. 389 is LDAP directory access, not file sharing.",
    "source": "RoidNet original practice question",
    "dom": "d3"
   },
@@ -5950,7 +5950,7 @@
     "5986"
    ],
    "answer": 2,
-   "explanation": "WinRM uses TCP 5985 for HTTP and 5986 for HTTPS. PowerShell remoting runs over WinRM, so these ports deserve the same hardening and monitoring as RDP's 3389.",
+   "explanation": "WinRM uses TCP 5985 for HTTP and 5986 for HTTPS. PowerShell remoting runs over WinRM, so these ports deserve the same hardening and monitoring as RDP's 3389. 5900 is the VNC display port, not a WinRM listener.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -6520,7 +6520,7 @@
     "PaaS"
    ],
    "answer": 0,
-   "explanation": "In IaaS the provider runs facilities, hardware and virtualization while the customer manages the OS, runtime and apps. PaaS hides the OS; SaaS hides everything below the application.",
+   "explanation": "In IaaS the provider runs facilities, hardware and virtualization while the customer manages the OS, runtime and apps. PaaS hides the OS; SaaS hides everything below the application. DaaS delivers desktops rather than a platform on which you manage the operating system.",
    "source": "SY0-801 objective 3.1 (architecture models)",
    "sh": "ok",
    "dom": "d3"
@@ -6580,7 +6580,7 @@
     "Active-active site"
    ],
    "answer": 0,
-   "explanation": "A warm site has hardware and links in place but not live data; restoration takes hours to days. Hot sites run near-real-time replicas; cold sites are empty space.",
+   "explanation": "A warm site has hardware and links in place but not live data; restoration takes hours to days. Hot sites run near-real-time replicas; cold sites are empty space. Active-active site runs both sites live rather than waiting for data to be restored.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
