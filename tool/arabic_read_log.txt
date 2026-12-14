@@ -2846,3 +2846,34 @@ pt-004
 pt-008
 pt-012
 pt-014
+
+[acronym-pass-20261214e] 25
+# Fifth batch, mostly the port questions: DHCP, SIM, TCP (SSH 22, SMB 445, FTP
+# 20, 465, 6514, 1521, 135, 1723, 9200, 2375), IP protocol numbers 50/51/112,
+# TLS (DoT, WinRM, the global catalog's SSL/TLS pair), L2, IMAP4, SSH, SIPS,
+# UDP (5355, 11211), API, HTTP. L2 joined tool/arabic_terms.txt.
+pb-091
+pb-116
+pt-017
+pt-025
+pt-029
+pt-030
+pt-058
+pt-060
+pt-064
+pt-081
+pt-082
+pt-086
+pt-087
+pt-089
+pt-090
+pt-093
+pt-094
+pt-095
+pt-097
+pt-101
+pt-104
+pt-107
+pt-113
+pt-116
+pt-117
