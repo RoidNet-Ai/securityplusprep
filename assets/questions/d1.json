@@ -2383,7 +2383,7 @@
     "RSA"
    ],
    "answer": 1,
-   "explanation": "SHA-256 produces a fixed-length digest. The others are ciphers for confidentiality.",
+   "explanation": "SHA-256 produces a fixed-length digest and runs one way, which is what makes it a hash. ChaCha20 is a stream cipher for confidentiality. AES is a block cipher, so it encrypts and decrypts with a key. RSA is a public-key cipher used for encryption and signatures, not a digest.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -3433,7 +3433,7 @@
     "Temperature monitoring with alerts"
    ],
    "answer": 3,
-   "explanation": "Environmental monitoring gives time to act before hardware shuts down or is damaged.",
+   "explanation": "Environmental monitoring gives time to act before hardware shuts down or is damaged. Longer password protects an account and does nothing about heat. Second firewall filters traffic and cannot see a rising temperature. Disk quotas configured on the file share limit stored bytes, which is unrelated to cooling.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3478,7 +3478,7 @@
     "Use MD5 without salt"
    ],
    "answer": 2,
-   "explanation": "Slow key-derivation functions with per-user salts make offline cracking expensive.",
+   "explanation": "Slow key-derivation functions with per-user salts make offline cracking expensive. Store plaintext hands every password to anyone who reads the table. Use reversible encryption means the key that protects the store also reveals every password in it. Use MD5 without salt lets one precomputed table crack every copy of the same password at once.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -3523,7 +3523,7 @@
     "Shared keys"
    ],
    "answer": 1,
-   "explanation": "Splitting administration from use means an attacker needs two roles to abuse a key.",
+   "explanation": "Splitting administration from use means an attacker needs two roles to abuse a key. No audit trail of who used the key removes the evidence that would catch the abuse, so it makes the risk worse. One admin for all concentrates both roles in a single account, which is the exposure itself. Shared keys widen who can use the key without widening who watches it.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3718,7 +3718,7 @@
     "It proves authorship"
    ],
    "answer": 2,
-   "explanation": "A hash shows modification, while a signature also binds the change to a key holder.",
+   "explanation": "A hash shows modification, while a signature also binds the change to a key holder. It encrypts all data on the volume at rest describes encryption, and a hash leaves the data readable. It replaces signatures drops the identity that a signature adds. It proves authorship claims the one thing a bare digest cannot show, because anyone can compute the same hash.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"

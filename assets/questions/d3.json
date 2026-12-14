@@ -1271,7 +1271,7 @@
     "Row and column level access"
    ],
    "answer": 3,
-   "explanation": "Fine-grained permissions let analysts query without seeing fields they should not.",
+   "explanation": "Fine-grained permissions let analysts query without seeing fields they should not, which is what a shared analytics environment needs. One shared account removes the per-person attribution that would show who read which field. Public dataset exposes every row to every reader. No audit removes the record that would reveal a misuse after the fact.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1451,7 +1451,7 @@
     "Cryptographic erase"
    ],
    "answer": 3,
-   "explanation": "Destroying the key makes the residual data unreadable without physical destruction.",
+   "explanation": "Destroying the key makes the residual data unreadable without physical destruction. File delete removes the pointer and leaves the blocks in place. Rename volume changes a label and touches no data. Unmount detaches the volume from the system while the ciphertext stays intact.",
    "source": "SY0-801 objective 3.3 (data protection)",
    "sh": "ok",
    "dom": "d3"
@@ -6340,7 +6340,7 @@
     "112"
    ],
    "answer": 0,
-   "explanation": "GRE is IP protocol 47; PPTP control runs on TCP 1723 while tunneled data rides GRE.",
+   "explanation": "GRE is IP protocol 47, and PPTP control runs on TCP 1723 while tunneled data rides GRE. 50 is ESP, the IPsec protocol that encrypts the payload. 51 is AH, the IPsec protocol that authenticates without encrypting. 112 is VRRP, a router redundancy protocol that carries no tunneled data.",
    "source": "SY0-801 objective 3.2 (managing security architecture); IANA protocol numbers registry; RFC 2784",
    "sh": "ok",
    "dom": "d3"

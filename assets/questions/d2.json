@@ -4196,7 +4196,7 @@
     "Using a longer SSID"
    ],
    "answer": 1,
-   "explanation": "WPS PIN has design flaws that allow brute force. Turning it off removes that path.",
+   "explanation": "WPS PIN has design flaws that allow brute force, so turning it off removes that path. Hiding the SSID only conceals the name and leaves WPS answering. Increasing signal power extends the range over which the PIN can be attacked. Using a longer SSID changes a name, and WPS does not depend on the name at all.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"

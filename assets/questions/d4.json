@@ -1136,7 +1136,7 @@
     "It only stores file hashes, because a hash is enough to match a known sample"
    ],
    "answer": 2,
-   "explanation": "Behavioural telemetry is what allows an analyst to reconstruct an attack on a host.",
+   "explanation": "Behavioural telemetry is what allows an analyst to reconstruct an attack on a host. It replaces network monitoring, because the agent sees the traffic each host sends covers one host's view and cannot replace the network's. It needs no central storage, because the agent keeps its record on the endpoint loses the record when the endpoint is wiped, which is exactly when it is needed. It only stores file hashes, because a hash is enough to match a known sample misses behaviour, since a hash says nothing about what a process did.",
    "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
@@ -1271,7 +1271,7 @@
     "Permissions come from the role a user holds"
    ],
    "answer": 3,
-   "explanation": "RBAC ties access to job function, which makes reviews and provisioning predictable.",
+   "explanation": "RBAC ties access to job function, which makes reviews and provisioning predictable. Permissions are set per request describes attribute or request-time evaluation, not a role. Roles cannot be audited is false of a role model, where each assignment is a reviewable record. Roles are per device confuses a role with a device posture check.",
    "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
@@ -2816,7 +2816,7 @@
     "Lack of accountability"
    ],
    "answer": 3,
-   "explanation": "Shared accounts hide who did what, which breaks audit trails and non-repudiation.",
+   "explanation": "Shared accounts hide who did what, which breaks audit trails and non-repudiation. Faster logon for shared administrators describes convenience, and sharing an account does not make a logon faster. Better auditing is the opposite of what happens, because one account name produces one actor in the log. Stronger passwords are not produced by sharing either, since the account keeps one secret that more people must know.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -5696,7 +5696,7 @@
     "The web server access log"
    ],
    "answer": 1,
-   "explanation": "SSH login attempts are recorded in the authentication log or the systemd journal.",
+   "explanation": "SSH login attempts are recorded in the authentication log or the systemd journal. The DNS resolver cache holds name lookups, which say nothing about a login. The DHCP lease table records which host held which address, not who tried to sign in. The web server access log records HTTP requests, so an SSH attempt never appears there.",
    "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
@@ -5741,7 +5741,7 @@
     "Single sign-on banners"
    ],
    "answer": 0,
-   "explanation": "MFA requires a second factor, so a stolen password alone is not enough to sign in.",
+   "explanation": "MFA requires a second factor, so a stolen password alone is not enough to sign in. A longer password only makes the secret harder to guess, and a phished one is already known. A password hint is a reminder of the secret, which helps the attacker as much as the user. Single sign-on banners tell users where they are signing in and add no second check.",
    "source": "SY0-801 domain 4 (Security Operations); CISA guidance (cisa.gov): MFA guidance",
    "sh": "ok",
    "dom": "d4"
@@ -5861,7 +5861,7 @@
     "A faster CPU"
    ],
    "answer": 0,
-   "explanation": "Baselines define approved settings; deviations from them are visible and fixable.",
+   "explanation": "Baselines define approved settings, so deviations from them are visible and fixable. Automatic compliance with every law goes further than a baseline can, since a baseline records settings rather than legal obligations. Free penetration testing is a different exercise, because a baseline compares configuration and never attacks anything. A faster CPU is a performance effect with no security comparison in it.",
    "source": "SY0-801 domain 4 (Security Operations); NIST Cybersecurity Framework 2.0 (nist.gov): configuration management",
    "sh": "ok",
    "dom": "d4"
