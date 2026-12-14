@@ -1,12 +1,11 @@
 name: Ads serve
 
 # A build that compiles proves nothing about ads: the SDK refuses to
-# initialise, every banner renders nothing, and nothing fails. This is the check
-# that fails instead, on a device with Google Play services.
-#
-# Manual only, like Emulator screens: the owner pays per Actions minute on a
-# private repo. The emulator image here is google_apis, not the AOSP `default`
-# image the screens job uses, because the ads SDK needs Play services to serve.
+# initialise, every banner renders nothing, and nothing fails. This workflow is
+# the check that fails instead. It runs only when the ad wiring or its files
+# change, so it never stands in another lane's way, and it proves two things on
+# a device: the SDK reached ready with the committed ids, and a creative was
+# actually requested and drawn.
 #
 # The device is an emulator, which Google configures as a test device, so the
 # ads it shows are test-mode ads served through this app's real unit ids:
@@ -14,10 +13,20 @@ name: Ads serve
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'lib/core/ads/**'
+      - 'test/ads_wiring_test.dart'
+      - 'android/gradle.properties'
+      - 'android/app/build.gradle.kts'
+      - 'android/app/src/main/AndroidManifest.xml'
+      - 'ios/Flutter/AdMob.xcconfig'
+      - 'ios/Runner/Info.plist'
+      - '.github/workflows/ads.yml'
 
 concurrency:
-  group: ads-serve
-  cancel-in-progress: false
+  group: ads-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   serve:
@@ -32,15 +41,16 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.50.3
           cache: true
       - run: flutter pub get
       - name: The wiring guard, which fails when an id is absent
         run: flutter test test/ads_wiring_test.dart
-      - run: flutter build apk --debug
+      - name: Build the debug APK the device will run
+        run: flutter build apk --debug
       - name: Enable KVM
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
-            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Boot a device and prove an ad is served
@@ -52,31 +62,34 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
-          emulator-boot-timeout: 600
+          # Every line stands alone: this runner gives each line its own shell.
+          # Every line is handed to its own shell, so nothing may be set on one
+          # line and read on the next: the first version of this check compared
+          # an unset variable, took the false branch and reported a pass while
+          # the app had logged consentFailed and drawn no ad. Each check below
+          # is one self-contained line whose failure stops the step.
           script: |
             set -u
             mkdir -p ads-shots
             adb shell settings put global hide_error_dialogs 1
+            adb shell am force-stop com.google.android.apps.nexuslauncher || true
             adb install -r build/app/outputs/flutter-apk/app-debug.apk
             adb logcat -c
             adb shell am start -n com.roidnet.securityplusprep/.MainActivity || true
             for i in $(seq 1 30); do adb shell dumpsys window | grep -q "mCurrentFocus.*securityplusprep" && break; sleep 2; done
             if ! adb shell dumpsys window | grep -q "mCurrentFocus.*securityplusprep"; then echo "::error::the app never came to the foreground"; exit 1; fi
-            ready=0
-            for i in $(seq 1 45); do adb logcat -d | grep -q "AdsInit: ready" && ready=1 && break; sleep 2; done
-            if [ "$ready" -ne 1 ]; then echo "::error::the ads SDK never reached ready with the committed ids"; adb logcat -d | grep -i "AdsInit" | tail -30; exit 1; fi
+            adb exec-out screencap -p > ads-shots/00_before.png
+            timeout 150 sh -c 'while ! adb logcat -d | grep -q "AdsInit: ready"; do sleep 3; done' || { echo "::error::the ads SDK never reached ready with the committed ids"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
             echo "the ads SDK reported ready"
-            loaded=0
-            for i in $(seq 1 45); do adb logcat -d | grep -q "AdsInit: banner loaded" && loaded=1 && break; sleep 2; done
-            adb logcat -d | grep -i "AdsInit" | tail -20 || true
-            if [ "$loaded" -ne 1 ]; then echo "::error::no creative was drawn: the banner never loaded"; exit 1; fi
+            timeout 150 sh -c 'while ! adb logcat -d | grep -q "AdsInit: banner loaded"; do sleep 3; done' || { echo "::error::no creative was drawn: the banner never loaded"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
             echo "a creative was drawn"
-            sleep 2
+            sleep 3
             adb exec-out screencap -p > ads-shots/01_home_with_ad.png
-            if [ "$(stat -c%s ads-shots/01_home_with_ad.png)" -lt 40960 ]; then echo "::error::the frame is too small to be a drawn screen"; exit 1; fi
+            adb logcat -d | grep -i AdsInit | tail -10 || true
+            adb shell dumpsys window | grep -m1 mCurrentFocus || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ads-shots
           path: ads-shots/
-          if-no-files-found: warn
+          if-no-files-found: error

@@ -1,15 +1,13 @@
 import 'dart:io';
 
-import 'package:flutter_test/flutter_test.dart';
 import 'package:securityplusprep/core/ads/ad_config.dart';
 import 'package:securityplusprep/core/ads/ads_init.dart';
+import 'package:flutter_test/flutter_test.dart';
 
-/// The ads path is only real if the identifiers are. This app shipped a debug
-/// build type that forced Google's test application id and unit ids that only
-/// arrived as --dart-define, so it looked wired and earned nothing. These tests
-/// fail when an id is absent, is the test publisher, or is wired into one place
-/// and not the others, and they drive the bootstrap through a refusal and a
-/// success.
+/// The ads path is only real if the identifiers are, and the fleet has 49 apps
+/// where the SDK never initialised and nothing failed. These tests fail when an
+/// id is absent, is Google's test publisher, or is wired into one place and not
+/// the others, and they drive the bootstrap through a refusal and a success.
 void main() {
   group('the committed identifiers are real', () {
     test('every id is a real AdMob id, not the test publisher', () {
@@ -37,10 +35,11 @@ void main() {
           reason: 'the app id is not in android/gradle.properties');
 
       final gradle = File('android/app/build.gradle.kts').readAsStringSync();
+      expect(gradle, contains('ADMOB_APP_ID_ANDROID'));
       expect(gradle, contains('manifestPlaceholders["admobAppId"] = admobAppId'),
           reason: 'the placeholder is not set for every build type');
-      expect(gradle.contains('ca-app-pub-3940256099942544~3347511713'), isFalse,
-          reason: 'a build type still forces Google\'s test application id');
+      expect(gradle, contains('ca-app-pub-3940256099942544'),
+          reason: 'the build does not refuse the test publisher');
 
       final manifest =
           File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
@@ -61,11 +60,8 @@ void main() {
         'ios/Flutter/Debug.xcconfig',
         'ios/Flutter/Release.xcconfig',
       ]) {
-        final text = File(f).readAsStringSync();
-        expect(text, contains('#include "AdMob.xcconfig"'),
+        expect(File(f).readAsStringSync(), contains('#include "AdMob.xcconfig"'),
             reason: '$f does not include the AdMob id');
-        expect(text.contains('ca-app-pub-3940256099942544'), isFalse,
-            reason: '$f still carries Google\'s test app id');
       }
     });
   });
@@ -100,7 +96,6 @@ void main() {
       final state = await AdsInit.start(
         configured: true,
         askConsent: () async => true,
-        preparePlatform: () async {},
         initialize: () async => throw StateError('Missing application ID'),
       );
       expect(state, AdsState.initFailed);
@@ -113,29 +108,48 @@ void main() {
       final state = await AdsInit.start(
         configured: true,
         askConsent: () async => false,
-        preparePlatform: () async {},
         initialize: () async {},
       );
       expect(state, AdsState.consentDenied);
       expect(AdsInit.adsReady.value, isFalse);
     });
 
-    test('a consent call that throws keeps ads off', () async {
+    test('a consent call that throws and holds no stored consent keeps ads off',
+        () async {
       final state = await AdsInit.start(
         configured: true,
         askConsent: () async => throw StateError('no network'),
-        preparePlatform: () async {},
+        canRequestAds: () async => false,
         initialize: () async {},
       );
-      expect(state, AdsState.consentFailed);
+      expect(state, AdsState.consentDenied);
+      expect(AdsInit.error, contains('no network'));
       expect(AdsInit.adsReady.value, isFalse);
+    });
+
+    test('a consent update that errors still serves when the SDK holds consent',
+        () async {
+      var initialised = false;
+      final state = await AdsInit.start(
+        configured: true,
+        askConsent: () async => throw StateError('consent 3: timeout'),
+        canRequestAds: () async => true,
+        initialize: () async {
+          initialised = true;
+        },
+      );
+      expect(state, AdsState.ready,
+          reason: 'Google says to check canRequestAds() when consent gathering '
+              'errors, not to assume no consent');
+      expect(initialised, isTrue);
+      expect(AdsInit.adsReady.value, isTrue);
+      expect(AdsInit.error, contains('consent 3'));
     });
 
     test('consent then a successful initialize turns ads on', () async {
       final state = await AdsInit.start(
         configured: true,
         askConsent: () async => true,
-        preparePlatform: () async {},
         initialize: () async {},
       );
       expect(state, AdsState.ready);

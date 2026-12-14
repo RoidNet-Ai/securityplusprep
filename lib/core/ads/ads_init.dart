@@ -11,11 +11,11 @@ enum AdsState { unconfigured, consentFailed, consentDenied, initFailed, ready }
 
 /// Consent, then the ads SDK, awaited and handled.
 ///
-/// The shape this replaces: the consent callback fired, the initialize future
-/// errored inside it with nothing to catch it, the readiness flag never turned
-/// true, and every banner rendered nothing. Silent, so a green build proved
-/// nothing. Here every step is awaited, every failure is a state with a reason,
-/// and [logLine] is what a device run greps for.
+/// The fleet failure this replaces: the consent callback fired, the initialize
+/// future errored inside it with nothing to catch it, the readiness flag never
+/// turned true, and every banner rendered nothing. Silent, so a green build
+/// proved nothing. Here every step is awaited, every failure is a state with a
+/// reason, and [logLine] is what a device run greps for.
 class AdsInit {
   AdsInit._();
 
@@ -35,10 +35,11 @@ class AdsInit {
   /// Starts the ads path. Never throws: an unconfigured, refused or failing
   /// build runs with ads off.
   ///
-  /// [askConsent], [preparePlatform], [initialize] and [configured] are the seams
-  /// the tests drive a refusal and a success through.
+  /// [askConsent], [initialize] and [configured] are the seams the tests drive
+  /// a refusal and a success through.
   static Future<AdsState> start({
     Future<bool> Function()? askConsent,
+    Future<bool> Function()? canRequestAds,
     Future<void> Function()? preparePlatform,
     Future<void> Function()? initialize,
     bool? configured,
@@ -50,14 +51,26 @@ class AdsInit {
       debugPrint(logLine);
       return state;
     }
-    final bool allowed;
+    // iOS: non-personalised only, so no prompt and no identifier.
+    AdConfig.nonPersonalized = defaultTargetPlatform == TargetPlatform.iOS;
+    final check = canRequestAds ??
+        () => ConsentInformation.instance.canRequestAds();
+    var allowed = false;
     try {
       allowed = await (askConsent ?? _askConsent)();
     } catch (e) {
-      state = AdsState.consentFailed;
+      // Google's rule for this case: when consent gathering errors, ask
+      // canRequestAds() rather than assuming no consent, because the SDK keeps
+      // the status from the previous session. Hard-stopping here is what left
+      // an emulator run with no ad at all.
       error = '$e';
-      debugPrint(logLine);
-      return state;
+      state = AdsState.consentFailed;
+      debugPrint('$logTag: consent update failed $error');
+      try {
+        allowed = await check();
+      } catch (_) {
+        allowed = false;
+      }
     }
     if (!allowed) {
       state = AdsState.consentDenied;
@@ -80,8 +93,22 @@ class AdsInit {
   }
 
   /// Consent where it is required (EEA/UK), awaited, and whether the SDK may
-  /// request ads afterwards.
+  /// request ads afterwards. iOS asks for no tracking permission, so ads there
+  /// are non-personalised.
   static Future<bool> _askConsent() async {
+    await _updateConsentInfo(retries: 1);
+    await ConsentForm.loadAndShowConsentFormIfRequired(
+      (FormError? e) {
+        if (e != null) debugPrint('$logTag: consent form ${e.message}');
+      },
+    );
+    return ConsentInformation.instance.canRequestAds();
+  }
+
+  /// The consent information update, tried once more after a short wait: the
+  /// first attempt at launch can lose to a device that is not on the network
+  /// yet, and a single transient failure must not switch ads off for a run.
+  static Future<void> _updateConsentInfo({required int retries}) async {
     final done = Completer<void>();
     ConsentInformation.instance.requestConsentInfoUpdate(
       ConsentRequestParameters(),
@@ -89,16 +116,18 @@ class AdsInit {
         if (!done.isCompleted) done.complete();
       },
       (FormError e) {
-        if (!done.isCompleted) done.completeError(e);
+        if (!done.isCompleted) {
+          done.completeError(StateError('consent ${e.errorCode}: ${e.message}'));
+        }
       },
     );
-    await done.future;
-    await ConsentForm.loadAndShowConsentFormIfRequired(
-      (FormError? e) {
-        if (e != null) debugPrint('$logTag: consent form ${e.message}');
-      },
-    );
-    return ConsentInformation.instance.canRequestAds();
+    try {
+      await done.future;
+    } catch (_) {
+      if (retries <= 0) rethrow;
+      await Future<void>.delayed(const Duration(seconds: 3));
+      await _updateConsentInfo(retries: retries - 1);
+    }
   }
 
   /// Ads on iOS are non-personalised, always. No tracking permission is asked
