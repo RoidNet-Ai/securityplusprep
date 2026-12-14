@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/digits.dart';
-import '../../core/ads/banner_ad_bar.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/plural.dart';
 import '../../core/l10n/strings.dart';
@@ -62,7 +61,6 @@ class HomePage extends ConsumerWidget {
           ),
         ],
       ),
-      bottomNavigationBar: const BannerAdBar(),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [

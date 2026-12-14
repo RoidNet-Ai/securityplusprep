@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/ads/banner_ad_bar.dart';
 import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
@@ -31,21 +32,27 @@ final _router = GoRouter(
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/home', builder: (_, _) => const HomePage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/practice', builder: (_, _) => const PracticePage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/exam', builder: (_, _) => const ExamPage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/review', builder: (_, _) => const ReviewPage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
-        ]),
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/home', builder: (_, _) => const HomePage())],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/practice', builder: (_, _) => const PracticePage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/exam', builder: (_, _) => const ExamPage())],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/review', builder: (_, _) => const ReviewPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
+          ],
+        ),
       ],
     ),
     GoRoute(
@@ -56,40 +63,22 @@ final _router = GoRouter(
       path: '/results',
       builder: (_, state) => ResultsPage(outcome: state.extra as QuizOutcome),
     ),
-    GoRoute(
-      path: '/onboarding',
-      builder: (_, _) => const OnboardingPage(),
-    ),
+    GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
     GoRoute(
       path: '/paywall',
-      builder: (_, state) => PaywallPage(
-          args: state.extra as PaywallArgs? ?? const PaywallArgs()),
+      builder: (_, state) =>
+          PaywallPage(args: state.extra as PaywallArgs? ?? const PaywallArgs()),
     ),
-    GoRoute(
-      path: '/whatsnew',
-      builder: (_, _) => const WhatsNewPage(),
-    ),
-    GoRoute(
-      path: '/guides',
-      builder: (_, _) => const StudyGuidesPage(),
-    ),
+    GoRoute(path: '/whatsnew', builder: (_, _) => const WhatsNewPage()),
+    GoRoute(path: '/guides', builder: (_, _) => const StudyGuidesPage()),
     GoRoute(
       path: '/glossary',
       builder: (_, state) =>
           GlossaryPage(initialQuery: state.extra as String? ?? ''),
     ),
-    GoRoute(
-      path: '/disclaimer',
-      builder: (_, _) => const DisclaimerPage(),
-    ),
-    GoRoute(
-      path: '/search',
-      builder: (_, _) => const SearchPage(),
-    ),
-    GoRoute(
-      path: '/stats',
-      builder: (_, _) => const StatsPage(),
-    ),
+    GoRoute(path: '/disclaimer', builder: (_, _) => const DisclaimerPage()),
+    GoRoute(path: '/search', builder: (_, _) => const SearchPage()),
+    GoRoute(path: '/stats', builder: (_, _) => const StatsPage()),
   ],
 );
 
@@ -109,6 +98,9 @@ class CdlPrepApp extends ConsumerWidget {
       'dark' => ThemeMode.dark,
       _ => ThemeMode.system,
     };
+    // No ad on the way in: the banner waits until the first-run gate is done,
+    // and it sits above the routed subtree so a route change cannot dispose it.
+    final pastFirstRun = progress.onboarded && progress.disclaimerAccepted;
     return MaterialApp.router(
       routerConfig: _router,
       onGenerateTitle: (ctx) => ctx.tr('appName'),
@@ -123,8 +115,15 @@ class CdlPrepApp extends ConsumerWidget {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (context, child) => Theme(
         data: AppTheme.forLocale(
-            Theme.of(context), Localizations.localeOf(context)),
-        child: _FirstRunGate(child: child!),
+          Theme.of(context),
+          Localizations.localeOf(context),
+        ),
+        child: Column(
+          children: [
+            Expanded(child: _FirstRunGate(child: child!)),
+            if (pastFirstRun) const BannerAdBar(),
+          ],
+        ),
       ),
     );
   }
@@ -143,8 +142,7 @@ class _FirstRunGate extends ConsumerWidget {
       // The builder context sits above the Router, so
       // GoRouter.of(context) throws here; use the instance.
       final router = _router;
-      final loc =
-          router.routeInformationProvider.value.uri.path;
+      final loc = router.routeInformationProvider.value.uri.path;
       if (!progress.onboarded && loc != '/onboarding') {
         router.go('/onboarding');
       } else if (progress.onboarded &&
@@ -196,9 +194,12 @@ class _ShellState extends State<_Shell> {
           return;
         }
         _lastBack = now;
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
             duration: const Duration(seconds: 2),
-            content: Text(context.tr('pressBackAgain'))));
+            content: Text(context.tr('pressBackAgain')),
+          ),
+        );
       },
       child: Scaffold(
         body: shell,
@@ -208,25 +209,30 @@ class _ShellState extends State<_Shell> {
               shell.goBranch(i, initialLocation: i == shell.currentIndex),
           destinations: [
             NavigationDestination(
-                icon: const Icon(Icons.home_outlined),
-                selectedIcon: const Icon(Icons.home),
-                label: context.tr('tabHome')),
+              icon: const Icon(Icons.home_outlined),
+              selectedIcon: const Icon(Icons.home),
+              label: context.tr('tabHome'),
+            ),
             NavigationDestination(
-                icon: const Icon(Icons.school_outlined),
-                selectedIcon: const Icon(Icons.school),
-                label: context.tr('tabPractice')),
+              icon: const Icon(Icons.school_outlined),
+              selectedIcon: const Icon(Icons.school),
+              label: context.tr('tabPractice'),
+            ),
             NavigationDestination(
-                icon: const Icon(Icons.timer_outlined),
-                selectedIcon: const Icon(Icons.timer),
-                label: context.tr('tabExam')),
+              icon: const Icon(Icons.timer_outlined),
+              selectedIcon: const Icon(Icons.timer),
+              label: context.tr('tabExam'),
+            ),
             NavigationDestination(
-                icon: const Icon(Icons.replay_outlined),
-                selectedIcon: const Icon(Icons.replay),
-                label: context.tr('tabReview')),
+              icon: const Icon(Icons.replay_outlined),
+              selectedIcon: const Icon(Icons.replay),
+              label: context.tr('tabReview'),
+            ),
             NavigationDestination(
-                icon: const Icon(Icons.settings_outlined),
-                selectedIcon: const Icon(Icons.settings),
-                label: context.tr('tabSettings')),
+              icon: const Icon(Icons.settings_outlined),
+              selectedIcon: const Icon(Icons.settings),
+              label: context.tr('tabSettings'),
+            ),
           ],
         ),
       ),
