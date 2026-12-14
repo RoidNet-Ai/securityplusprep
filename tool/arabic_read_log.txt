@@ -2908,3 +2908,52 @@ sp-091
 sp-099
 sp-100
 sp-111
+
+[acronym-pass-20261214g] 41
+# Seventh batch, the rest of the bank in one pass: SAE, AS/TGS, SSID, TPM, CA,
+# CIA, SLA, SAN, OCSP, OS, SOAR, OSINT, RAM, ARO, BCP 38, SD-WAN, OOB, DMZ,
+# S/MIME, OpenPGP, IT, JIT, RTO, RPO, UEBA, MTTD, V8, CSR, RAID, MSA, SOW, NDA,
+# MTD, MTBF, RFC 3227, ISAC, CRL, ACL, WAF, BIA, and IP protocol 47. mq-119 and
+# mq-181 stop paraphrasing MSA, SOW, SLA and NDA and name them. CIA, OOB,
+# OpenPGP and ISAC joined tool/arabic_terms.txt.
+pt-127
+sp-014
+sp-018
+sp-074
+sp-099
+sp-116
+sp-129
+sp-141
+sp-152
+sp-153
+sp-154
+sp-158
+sp-160
+sp-162
+sp-165
+sp-168
+sp-169
+sp-171
+sp-172
+sp-174
+sp-179
+sp-184
+sp-186
+sp-192
+sp-193
+sq-101
+sq-102
+sq-106
+sq-108
+mq-114
+mq-115
+mq-119
+mq-120
+sq-121
+mq-145
+sq-130
+mq-154
+sq-140
+mq-164
+sq-152
+mq-181
