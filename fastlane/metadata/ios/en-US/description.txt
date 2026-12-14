@@ -1,4 +1,4 @@
-CompTIA Security+ SY0-801 exam prep: 2,282 original questions across five sections, with explanations.
+CompTIA Security+ SY0-801 exam prep: 2,292 original questions across five sections, with explanations.
 
 - Practice by domain: the five SY0-801 exam domains, with explanations and per-question sources
 - Timed exam mode

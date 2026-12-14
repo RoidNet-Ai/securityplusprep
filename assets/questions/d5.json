@@ -5154,6 +5154,36 @@
    "source": "CompTIA SY0-801 objectives 5.1 (data protection obligations); GDPR Article 30",
    "sh": "ok",
    "dom": "d5"
+  },
+  {
+   "id": "d5q-0293",
+   "q": "An attacker compromised a vendor's build system and shipped a malicious update to the vendor's customers. Which risk does that illustrate?",
+   "choices": [
+    "A supply chain compromise through trusted software updates",
+    "A watering hole attack on a vendor's website",
+    "A denial of service against the vendor",
+    "A credential stuffing attack on the vendor"
+   ],
+   "answer": 0,
+   "explanation": "The trust in the update channel is the attack surface: the customers installed the malicious code themselves. Controls are vendor assessment, code signing and monitoring for unexpected outbound traffic from trusted software.",
+   "source": "CompTIA SY0-801 objectives 5.3 (supply chain risk); SolarWinds and XZ Utils incidents",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0294",
+   "q": "Malware encrypted files and also destroyed the master boot records of the machines it reached, so recovery was impossible. What distinguishes it from ordinary ransomware?",
+   "choices": [
+    "It was a wiper disguised as ransomware, with no working decryption",
+    "It used a weaker encryption algorithm",
+    "It only encrypted files on removable media",
+    "It asked for payment in cryptocurrency"
+   ],
+   "answer": 0,
+   "explanation": "NotPetya presented a ransom demand but destroyed the data, so the payment bought nothing. That distinction matters in an incident: a wiper calls for containment and rebuild, not for negotiation or decryption tooling.",
+   "source": "CompTIA SY0-801 objectives 5.3 and 2.3 (malware classification: wipers)",
+   "sh": "ok",
+   "dom": "d5"
   }
  ]
 }

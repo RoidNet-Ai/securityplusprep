@@ -8586,6 +8586,36 @@
    "source": "CompTIA SY0-801 objectives 4.6 (privileged access management: just-in-time access)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0375",
+   "q": "During a volumetric attack, a provider advertises the attacked address from a null route so traffic never reaches the customer. What is that mitigation called?",
+   "choices": [
+    "Blackhole routing",
+    "Rate limiting",
+    "Traffic shaping",
+    "A content delivery network"
+   ],
+   "answer": 0,
+   "explanation": "Blackhole routing discards the traffic by withdrawing the route, which protects the network at the cost of the service that used that address. Rate limiting and shaping keep some service; a CDN absorbs the load.",
+   "source": "CompTIA SY0-801 objectives 2.4 (DDoS mitigation techniques)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0376",
+   "q": "A team runs its own web application firewall and wants a maintained set of rules for the common attacks instead of writing each one. Which ruleset is that?",
+   "choices": [
+    "The OWASP Core Rule Set for ModSecurity",
+    "A YARA ruleset",
+    "A Sigma ruleset",
+    "A CIS benchmark"
+   ],
+   "answer": 0,
+   "explanation": "The Core Rule Set is a maintained collection of ModSecurity rules for injection, cross-site scripting and the rest of the common attacks. YARA matches file content, Sigma describes log detections, and CIS benchmarks harden systems.",
+   "source": "CompTIA SY0-801 objectives 3.2 (web filtering and WAF rule sets)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

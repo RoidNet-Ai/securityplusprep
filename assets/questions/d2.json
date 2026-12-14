@@ -7987,6 +7987,96 @@
    "source": "CompTIA SY0-801 objectives 1.4 (protocol vulnerabilities: DROWN); CVE-2016-0800",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0420",
+   "q": "An attacker opens many connections to a web server and sends each request a few bytes at a time, never finishing it. Which attack is that?",
+   "choices": [
+    "Slowloris",
+    "A SYN flood",
+    "A UDP amplification",
+    "An HTTP flood with full requests"
+   ],
+   "answer": 0,
+   "explanation": "Slowloris holds connections open with partial requests until the server's connection limit is exhausted, so legitimate requests are refused. It needs few resources from the attacker, and short request timeouts plus a reverse proxy that buffers requests are the defences.",
+   "source": "CompTIA SY0-801 objectives 2.4 (denial of service: Slowloris)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0421",
+   "q": "A widely used Java logging library evaluates a string that came from a user, and the attacker gets code execution. Which vulnerability is that?",
+   "choices": [
+    "Log4Shell",
+    "Shellshock",
+    "ProxyLogon",
+    "Spring4Shell"
+   ],
+   "answer": 0,
+   "explanation": "Log4Shell is a lookup feature in Log4j that resolves a string such as a JNDI reference, so a logged header becomes code execution. It is the case study for knowing where your dependencies are, which is what an SBOM is for.",
+   "source": "CompTIA SY0-801 objectives 2.2 (vulnerability types and dependency risk); CVE-2021-44228",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0422",
+   "q": "A worm spread across Windows networks by exploiting a flaw in the SMBv1 protocol. Which vulnerability was that?",
+   "choices": [
+    "EternalBlue",
+    "BlueKeep",
+    "Heartbleed",
+    "ProxyLogon"
+   ],
+   "answer": 0,
+   "explanation": "EternalBlue exploited SMBv1 to run code remotely and carried WannaCry and NotPetya. Disabling SMBv1 and patching removed the path, which is why protocol versions kept only for compatibility are a liability.",
+   "source": "CompTIA SY0-801 objectives 2.2 (unpatched systems and legacy protocols); CVE-2017-0144",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0423",
+   "q": "A flaw in a Unix shell put user-controlled values into environment variables that the shell then executed. Which vulnerability is that?",
+   "choices": [
+    "Shellshock",
+    "Log4Shell",
+    "DROWN",
+    "BEAST"
+   ],
+   "answer": 0,
+   "explanation": "Shellshock was a parsing flaw in Bash: an environment variable containing a function definition was executed when the shell started, so a CGI request header could run commands. Patching Bash and removing CGI scripts that pass user input were the fixes.",
+   "source": "CompTIA SY0-801 objectives 2.2 (vulnerability types in widely deployed software); CVE-2014-6271",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0424",
+   "q": "An API returns any record whose identifier the caller supplies, so a user can read another customer's order by changing one number. Which weakness is that?",
+   "choices": [
+    "Broken object level authorisation",
+    "Mass assignment",
+    "Cross-site request forgery",
+    "Server-side request forgery"
+   ],
+   "answer": 0,
+   "explanation": "Broken object level authorisation is the API case where the endpoint checks that the caller is logged in but not that the object belongs to them, so the identifier alone grants access. The fix is an ownership check on every object access, not a harder-to-guess identifier.",
+   "source": "CompTIA SY0-801 objectives 2.2 (API attacks); OWASP API Security Top 10, API1",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0425",
+   "q": "A program writes a temporary file to a directory another user can write to, and that user swaps it for a link to a protected file. Which attack is that?",
+   "choices": [
+    "A symbolic link attack",
+    "A directory traversal",
+    "A race condition on a mutex",
+    "A buffer overflow"
+   ],
+   "answer": 0,
+   "explanation": "A symbolic link attack redirects a program's file operation to a file it should not touch. Creating temporary files with exclusive access in a directory the attacker cannot write to is the mitigation.",
+   "source": "CompTIA SY0-801 objectives 2.2 (file system attacks)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }
