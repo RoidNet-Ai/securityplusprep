@@ -7350,7 +7350,7 @@
     "20 seconds"
    ],
    "answer": 2,
-   "explanation": "Seconds = guesses / rate = 1,200 / 600 = 2.",
+   "explanation": "Seconds = guesses / rate = 1,200 / 600 = 2. 600 seconds is the rate itself rather than a time, 1 seconds would need all 1,200 guesses inside a single second, and 20 seconds is off by a factor of ten.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
    "sh": "ok",
    "dom": "d2"
@@ -7365,7 +7365,7 @@
     "25 seconds"
    ],
    "answer": 3,
-   "explanation": "Seconds = guesses / rate = 1,250,000 / 50,000 = 25.",
+   "explanation": "Seconds = guesses / rate = 1,250,000 / 50,000 = 25. 50000 seconds is the rate itself, 250 seconds doubles the true answer, and 12.5 seconds halves it.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
    "sh": "ok",
    "dom": "d2"

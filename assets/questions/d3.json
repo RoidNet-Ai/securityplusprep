@@ -1391,7 +1391,7 @@
     "Scope certificates per host"
    ],
    "answer": 3,
-   "explanation": "Narrow certificates limit what a stolen key can impersonate.",
+   "explanation": "Narrow certificates limit what a stolen key can impersonate. One wildcard everywhere widens the blast radius instead of narrowing it, Shared private key spreads one exposure across every service that uses it, and No revocation keeps a stolen key trusted after the theft is known.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -6115,7 +6115,7 @@
     "3389"
    ],
    "answer": 1,
-   "explanation": "H.323 call signaling uses TCP 1720.",
+   "explanation": "H.323 call signaling uses TCP 1720. 1433 is SQL Server, 5060 is SIP, and 3389 is RDP.",
    "source": "IANA service name registry",
    "sh": "ok",
    "dom": "d3"
@@ -6130,7 +6130,7 @@
     "873"
    ],
    "answer": 2,
-   "explanation": "iSCSI target portals listen on TCP 3260.",
+   "explanation": "iSCSI target portals listen on TCP 3260. 548 is AFP file sharing, 2049 is NFS, and 873 is rsync.",
    "source": "IANA service name registry",
    "sh": "ok",
    "dom": "d3"
@@ -6250,7 +6250,7 @@
     "6443"
    ],
    "answer": 2,
-   "explanation": "etcd serves client requests on TCP 2379 (2380 is peer traffic).",
+   "explanation": "etcd serves client requests on TCP 2379 (2380 is peer traffic). 8200 is a secrets-manager API, 9090 is a metrics and admin web port, and 6443 is the Kubernetes API server.",
    "source": "etcd documentation; IANA registry",
    "sh": "ok",
    "dom": "d3"
@@ -6295,7 +6295,7 @@
     "47808"
    ],
    "answer": 1,
-   "explanation": "DNP3 uses TCP/UDP 20000 in electric-utility SCADA networks.",
+   "explanation": "DNP3 uses TCP/UDP 20000 in electric-utility SCADA networks. 102 is S7comm, 502 is Modbus, and 47808 is BACnet.",
    "source": "SY0-801 objective 3.1 (architecture models); IANA service name registry",
    "sh": "ok",
    "dom": "d3"

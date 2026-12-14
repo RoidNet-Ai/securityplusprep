@@ -673,7 +673,7 @@
     "8"
    ],
    "answer": 2,
-   "explanation": "Each user needs one key pair, so 4 users need 4 pairs.",
+   "explanation": "Each user needs one key pair, so 4 users need 4 pairs. 6 is the count for symmetric keys under the n(n-1)/2 formula, 16 is 4 squared, and 8 gives each user two pairs.",
    "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"

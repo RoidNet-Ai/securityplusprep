@@ -4779,7 +4779,7 @@
     "$15000.1"
    ],
    "answer": 1,
-   "explanation": "ALE = SLE x ARO = 15,000 x 0.1 = 1500 dollars per year.",
+   "explanation": "ALE = SLE x ARO = 15,000 x 0.1 = 1500 dollars per year. $3000 uses an ARO of 0.2 rather than 0.1, $15000 is the SLE alone, and $15000.1 adds the ARO to the SLE instead of multiplying.",
    "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
@@ -4794,7 +4794,7 @@
     "$96000"
    ],
    "answer": 1,
-   "explanation": "ALE = SLE x ARO = 12,000 x 4 = 48000 dollars per year.",
+   "explanation": "ALE = SLE x ARO = 12,000 x 4 = 48000 dollars per year. $12004 adds the SLE and the ARO instead of multiplying them, $12000 is the SLE alone, and $96000 uses an ARO of 8 rather than 4.",
    "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"
