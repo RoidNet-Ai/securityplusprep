@@ -88,3 +88,4 @@ SNMPv2 X11 Kibana Vault Prometheus Cockpit CORS DLL k-anonymity CCTV
 CTR CBC
 QoS
 SNMPv1 SNMPv2c
+seccomp

@@ -131,7 +131,7 @@
     "Network segmentation"
    ],
    "answer": 3,
-   "explanation": "If the device cannot protect itself, isolating it limits what an attacker can reach from it.",
+   "explanation": "If the device cannot protect itself, isolating it limits what an attacker can reach from it. Longer passwords only protects one interface on a device that may have none. Cloud backup preserves data and spreads no boundary. Screen locks stop a person at the panel and nothing on the network.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -596,7 +596,7 @@
     "A longer password"
    ],
    "answer": 2,
-   "explanation": "Removing the route means the database is unreachable from outside regardless of credentials.",
+   "explanation": "Removing the route means the database is unreachable from outside regardless of credentials. A larger instance adds capacity and keeps the public route. A second index speeds queries. A longer password protects the login and leaves the port reachable.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1331,7 +1331,7 @@
     "Drop capabilities"
    ],
    "answer": 3,
-   "explanation": "Privileged containers can reach the host, so capabilities are dropped to the minimum needed.",
+   "explanation": "Privileged containers can reach the host, so capabilities are dropped to the minimum needed. Run privileged is the configuration that creates the risk. Mount host root gives the container the host's files. Disable seccomp removes the syscall filter that would have constrained it.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1691,7 +1691,7 @@
     "It reduces the scope of audits"
    ],
    "answer": 3,
-   "explanation": "Isolating cardholder or health data limits which systems fall inside the regulated boundary.",
+   "explanation": "Isolating cardholder or health data limits which systems fall inside the regulated boundary. It increases scope is the opposite of what a smaller boundary does. It has no effect ignores the boundary itself. It replaces encryption confuses a network boundary with data protection.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -2756,7 +2756,7 @@
     "Hub"
    ],
    "answer": 2,
-   "explanation": "A jump server or bastion host gives admins a controlled and logged path into a secured zone.",
+   "explanation": "A jump server or bastion host gives admins a controlled and logged path into a secured zone. Print server spools documents. File share stores files. Hub repeats traffic to every port it has.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -3476,7 +3476,7 @@
     "Data owner"
    ],
    "answer": 2,
-   "explanation": "Custodians handle storage, backup, and access mechanisms according to the owner's decisions.",
+   "explanation": "Custodians handle storage, backup, and access mechanisms according to the owner's decisions. Data subject is the person the data describes. Regulator supervises the law and runs no backups. Data owner decides the rules and delegates the operation.",
    "source": "SY0-801 objective 3.3 (data protection)",
    "sh": "ok",
    "dom": "d3"

@@ -2878,7 +2878,7 @@
     "Copy it to the developer laptop"
    ],
    "answer": 2,
-   "explanation": "Non-exportable keys in hardware mean a server compromise does not hand over the key material.",
+   "explanation": "Non-exportable keys in hardware mean a server compromise does not hand over the key material. Commit it to the repository publishes the key to everyone with read access. Keep a copy in the deployment script leaves it in a file the pipeline reads. Copy it to the developer laptop puts the key on the least protected machine in the chain.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -2923,7 +2923,7 @@
     "A BIOS password only"
    ],
    "answer": 1,
-   "explanation": "Encryption protects the data at rest and remote wipe removes access if the device reconnects.",
+   "explanation": "Encryption protects the data at rest and remote wipe removes access if the device reconnects. A cable lock only, with no disk encryption keeps the laptop attached and leaves the disk readable once it is cut. A screen lock only stops a passer-by at the login screen. A BIOS password only gates the firmware and not the disk.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -3328,7 +3328,7 @@
     "Email backup of the key"
    ],
    "answer": 0,
-   "explanation": "An offline root in hardware limits exposure and is brought online only to sign intermediates.",
+   "explanation": "An offline root in hardware limits exposure and is brought online only to sign intermediates. Shared password spreads the one secret that protects the root. Public storage publishes the key. Email backup of the key puts it in mailboxes and archives nobody audited.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"

@@ -311,7 +311,7 @@
     "Right to audit"
    ],
    "answer": 3,
-   "explanation": "Without an audit right, assurance depends entirely on what the supplier chooses to disclose.",
+   "explanation": "Without an audit right, assurance depends entirely on what the supplier chooses to disclose. Right to renew extends the term. Right to sublicense lets another party use the service. Right to resell moves the contract and inspects nothing.",
    "source": "SY0-801 objective 5.3 (third-party risk)",
    "sh": "ok",
    "dom": "d5"

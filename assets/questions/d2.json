@@ -2741,7 +2741,7 @@
     "XXE"
    ],
    "answer": 0,
-   "explanation": "Output encoding and a content security policy are the main defences against script injection.",
+   "explanation": "Output encoding and a content security policy are the main defences against script injection. CSRF makes a logged-in browser send a request the user did not intend. SSRF makes the server fetch a URL of the attacker's choosing. XXE abuses entity handling in an XML parser.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"

@@ -5,7 +5,7 @@
 # worst-first. A new question without a distractor sentence raises none and
 # fails --check until either the sentence or the baseline is dealt with.
 singles=2179
-none=1796
+none=1781
 one=0
 two=0
-three=383
+three=398

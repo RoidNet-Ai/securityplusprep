@@ -1421,7 +1421,7 @@
     "They replace approvals"
    ],
    "answer": 1,
-   "explanation": "Guardrails such as policy checks and blast-radius limits let automation run safely at speed.",
+   "explanation": "Guardrails such as policy checks and blast-radius limits let automation run safely at speed. They remove logging from workflows does the opposite of what a guardrail does. They slow every action is a cost claim, not a definition. They replace approvals removes the human decision a guardrail sits beside.",
    "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
@@ -3206,7 +3206,7 @@
     "Shorter retention"
    ],
    "answer": 1,
-   "explanation": "Logs held on a separate protected system are much harder for an attacker to alter or delete.",
+   "explanation": "Logs held on a separate protected system are much harder for an attacker to alter or delete. Plain text on the same host leaves the file where the attacker already is. Local admin edit rights hand over the very ability to rewrite history. Shorter retention removes evidence sooner for everyone, the investigator included.",
    "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
@@ -5726,7 +5726,7 @@
     "record and respond to suspicious process and file activity"
    ],
    "answer": 3,
-   "explanation": "Endpoint detection and response records endpoint telemetry and supports containment actions.",
+   "explanation": "Endpoint detection and response records endpoint telemetry and supports containment actions. cache web pages, because the agent stores the content it inspects locally describes a proxy cache. increase screen resolution, because the agent hooks the display driver is a display effect. manage printers, because the agent registers every peripheral it finds is inventory.",
    "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
@@ -7579,7 +7579,7 @@
     "A new org chart only, because clear ownership is what makes a response repeatable"
    ],
    "answer": 2,
-   "explanation": "Playbooks codify response steps and tabletop exercises validate them before a real incident.",
+   "explanation": "Playbooks codify response steps and tabletop exercises validate them before a real incident. A stricter password policy, because most ransomware arrives through a weak credential hardens one door and gives no steps. A longer firewall ruleset, because blocking more ports reduces the entry paths narrows the outside and leaves the inside unplanned. A new org chart only, because clear ownership is what makes a response repeatable names people without a sequence to follow.",
    "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
