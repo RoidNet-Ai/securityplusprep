@@ -22,6 +22,14 @@ class AdsInit {
   /// Set once consent allows ads and the SDK has initialised.
   static final ValueNotifier<bool> adsReady = ValueNotifier<bool>(false);
 
+  /// The same fact as a Future. A listener can be missed and a
+  /// ValueListenableBuilder that never rebuilds is what a device run showed;
+  /// a Future completes for everyone waiting on it.
+  static final Completer<void> _readyCompleter = Completer<void>();
+
+  static Future<void> whenReady() =>
+      adsReady.value ? Future<void>.value() : _readyCompleter.future;
+
   static AdsState state = AdsState.unconfigured;
   static String? error;
 
@@ -29,8 +37,9 @@ class AdsInit {
   /// cannot drift apart.
   static const String logTag = 'AdsInit';
 
-  static String get logLine =>
-      error == null ? '$logTag: ${state.name}' : '$logTag: ${state.name} $error';
+  static String get logLine => error == null
+      ? '$logTag: ${state.name}'
+      : '$logTag: ${state.name} $error';
 
   /// Starts the ads path. Never throws: an unconfigured, refused or failing
   /// build runs with ads off.
@@ -40,7 +49,6 @@ class AdsInit {
   static Future<AdsState> start({
     Future<bool> Function()? askConsent,
     Future<bool> Function()? canRequestAds,
-    Future<void> Function()? preparePlatform,
     Future<void> Function()? initialize,
     bool? configured,
   }) async {
@@ -53,8 +61,8 @@ class AdsInit {
     }
     // iOS: non-personalised only, so no prompt and no identifier.
     AdConfig.nonPersonalized = defaultTargetPlatform == TargetPlatform.iOS;
-    final check = canRequestAds ??
-        () => ConsentInformation.instance.canRequestAds();
+    final check =
+        canRequestAds ?? () => ConsentInformation.instance.canRequestAds();
     var allowed = false;
     try {
       allowed = await (askConsent ?? _askConsent)();
@@ -77,7 +85,9 @@ class AdsInit {
       debugPrint(logLine);
       return state;
     }
-    await (preparePlatform ?? _preparePlatform)();
+    // The value the bootstrap acted on, so a run never has to infer it from
+    // which state line appeared.
+    debugPrint('$logTag: canRequestAds=$allowed');
     try {
       await (initialize ?? MobileAds.instance.initialize)();
     } catch (e) {
@@ -88,6 +98,7 @@ class AdsInit {
     }
     state = AdsState.ready;
     adsReady.value = true;
+    if (!_readyCompleter.isCompleted) _readyCompleter.complete();
     debugPrint(logLine);
     return state;
   }
@@ -97,11 +108,9 @@ class AdsInit {
   /// are non-personalised.
   static Future<bool> _askConsent() async {
     await _updateConsentInfo(retries: 1);
-    await ConsentForm.loadAndShowConsentFormIfRequired(
-      (FormError? e) {
-        if (e != null) debugPrint('$logTag: consent form ${e.message}');
-      },
-    );
+    await ConsentForm.loadAndShowConsentFormIfRequired((FormError? e) {
+      if (e != null) debugPrint('$logTag: consent form ${e.message}');
+    });
     return ConsentInformation.instance.canRequestAds();
   }
 
@@ -117,7 +126,9 @@ class AdsInit {
       },
       (FormError e) {
         if (!done.isCompleted) {
-          done.completeError(StateError('consent ${e.errorCode}: ${e.message}'));
+          done.completeError(
+            StateError('consent ${e.errorCode}: ${e.message}'),
+          );
         }
       },
     );
@@ -128,14 +139,5 @@ class AdsInit {
       await Future<void>.delayed(const Duration(seconds: 3));
       await _updateConsentInfo(retries: retries - 1);
     }
-  }
-
-  /// Ads on iOS are non-personalised, always. No tracking permission is asked
-  /// for and no advertising identifier is used, so the app needs no prompt and
-  /// no tracking declaration. This is a deliberate behaviour change, not a
-  /// leftover: the tracking dependency and the plist string stay in place, so
-  /// turning tracking on later is one edit here rather than a hunt.
-  static Future<void> _preparePlatform() async {
-    AdConfig.nonPersonalized = defaultTargetPlatform == TargetPlatform.iOS;
   }
 }
