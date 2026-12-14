@@ -1316,7 +1316,7 @@
     "Alphabetical order"
    ],
    "answer": 2,
-   "explanation": "Exposure and impact drive real risk, so reachable critical systems are remediated first.",
+   "explanation": "Exposure and impact drive real risk, so reachable critical systems are remediated first. Random sampling spreads effort evenly and ignores exposure. Ticket age in the triage queue orders by when something was filed. Alphabetical order is a filing convention with no security meaning.",
    "source": "SY0-801 objective 4.3 (vulnerability management)",
    "sh": "ok",
    "dom": "d4"
@@ -1376,7 +1376,7 @@
     "Unannounced testing of everything"
    ],
    "answer": 2,
-   "explanation": "Scope and rules prevent outages and legal exposure, and define what counts as a finding.",
+   "explanation": "Scope and rules prevent outages and legal exposure, and define what counts as a finding. Shared credentials make every action untraceable to a tester. No reporting leaves no record of what was found or fixed. Unannounced testing of everything risks production and the trust that permits testing at all.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -1706,7 +1706,7 @@
     "Second network card on the host"
    ],
    "answer": 0,
-   "explanation": "Measured boot detects tampering with boot components before the operating system loads.",
+   "explanation": "Measured boot detects tampering with boot components before the operating system loads. Longer password protects an account and measures nothing about the boot path. Larger disk adds capacity where boot integrity is not stored. Second network card on the host adds a path into the network and no measurement.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"

@@ -2711,7 +2711,7 @@
     "Phishing"
    ],
    "answer": 2,
-   "explanation": "A skimmer reads the magnetic stripe or chip data, often with a hidden camera for the PIN.",
+   "explanation": "A skimmer reads the magnetic stripe or chip data, often with a hidden camera for the PIN. Spoofing impersonates a person or device and copies no card. Sniffing captures traffic on a network. Phishing steals credentials with a lure.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
@@ -3221,7 +3221,7 @@
     "Skimming"
    ],
    "answer": 0,
-   "explanation": "The grant is real, so access survives password changes and looks like normal API traffic.",
+   "explanation": "The grant is real, so access survives password changes and looks like normal API traffic. Port scan finds open services and reads no mail. Spraying of passwords tries many accounts with one password and is defeated by a change. Skimming copies card data at a terminal.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -3281,7 +3281,7 @@
     "Skimming"
    ],
    "answer": 0,
-   "explanation": "Embedded devices are rarely patched, so they make convenient footholds unless segmented.",
+   "explanation": "Embedded devices are rarely patched, so they make convenient footholds unless segmented. Watering hole infects a site the target visits and needs no printer. Salami slicing takes small amounts repeatedly from transactions. Skimming copies card data at a terminal.",
    "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
@@ -7215,7 +7215,7 @@
     "Renew DHCP leases, because a fresh lease invalidates the captured hash on the client"
    ],
    "answer": 0,
-   "explanation": "Disabling these legacy broadcast name-resolution protocols removes the poisoning vector.",
+   "explanation": "Disabling these legacy broadcast name-resolution protocols removes the poisoning vector. Shorten hostnames, because a shorter name gives the attacker less to spoof on the segment changes nothing, since the attacker answers a query and not a name length. Enable IPv6, because the newer stack does not carry the legacy broadcast name services leaves the legacy stack answering on the same segment. Renew DHCP leases, because a fresh lease invalidates the captured hash on the client assumes the server can revoke a hash the client already sent.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"

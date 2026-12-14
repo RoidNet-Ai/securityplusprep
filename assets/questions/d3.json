@@ -1316,7 +1316,7 @@
     "Shared memory"
    ],
    "answer": 2,
-   "explanation": "The hypervisor enforces guest isolation, so its patching and configuration are critical.",
+   "explanation": "The hypervisor enforces guest isolation, so its patching and configuration are critical. Same host only is the placement that makes the risk worse, not a control. Disabled updates leaves the hypervisor's own flaws unpatched. Shared memory is the channel an escape uses, not the barrier against it.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -4016,7 +4016,7 @@
     "removing the need for patching"
    ],
    "answer": 2,
-   "explanation": "Segments with filtered traffic contain a compromise instead of letting it spread flatly.",
+   "explanation": "Segments with filtered traffic contain a compromise instead of letting it spread flatly. speeding up browsing is a performance claim with no security effect. reducing cabling costs is a cost argument, not a control. removing the need for patching is false, because a host still needs its patches inside its segment.",
    "source": "SY0-801 domain 3 (Security Architecture); NIST Cybersecurity Framework 2.0 (nist.gov): Protect function",
    "sh": "ok",
    "dom": "d3"
@@ -5076,7 +5076,7 @@
     "UDP 514"
    ],
    "answer": 3,
-   "explanation": "Classic syslog sends to UDP 514 (TCP 514 and TLS 6514 exist too). LPD printing used 515.",
+   "explanation": "Classic syslog sends to UDP 514, and TCP 514 and TLS 6514 exist too. TCP 601 is a syslog relay port rather than the traditional destination. TCP 515 is LPD printing. UDP 161 is SNMP polling.",
    "source": "RFC 5424; IANA registry",
    "sh": "ok",
    "dom": "d3"
@@ -6190,7 +6190,7 @@
     "11211"
    ],
    "answer": 2,
-   "explanation": "Redis listens on TCP 6379 and ships without authentication by default in older versions.",
+   "explanation": "Redis listens on TCP 6379 and ships without authentication by default in older versions. 27017 is the document database's default port. 5432 is PostgreSQL's. 11211 is memcached's.",
    "source": "IANA service name registry",
    "sh": "ok",
    "dom": "d3"

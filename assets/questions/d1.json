@@ -3673,7 +3673,7 @@
     "Define a metric and target"
    ],
    "answer": 3,
-   "explanation": "A metric with a target shows whether the control is working and when it needs attention.",
+   "explanation": "A metric with a target shows whether the control is working and when it needs attention. Describe it in prose states intent and cannot be compared month to month. Mention it in training raises awareness and records no result. Add it to a slide deck for the board reports to an audience without a number behind it.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3868,7 +3868,7 @@
     "Drop columns first"
    ],
    "answer": 0,
-   "explanation": "Expand-and-contract migrations let the old code keep working, so rollback stays possible.",
+   "explanation": "Expand-and-contract migrations let the old code keep working, so rollback stays possible. One big migration changes everything at once, so the old code breaks before you can go back. No backups of the database at all removes the fallback that a rollback depends on. Drop columns first destroys the data a rollback would need.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3898,7 +3898,7 @@
     "Daily admin use"
    ],
    "answer": 2,
-   "explanation": "Separating administrative work from browsing removes the path most credential theft uses.",
+   "explanation": "Separating administrative work from browsing removes the path most credential theft uses. Shared accounts for all administrators hides who acted and widens who holds the credential. Disabled patching leaves the laptop's flaws open. Daily admin use puts the privilege on the machine that reads mail and opens links.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -4828,7 +4828,7 @@
     "Non-repudiation"
    ],
    "answer": 3,
-   "explanation": "Signed records and secure audit logs tie actions to identities so denial is not credible.",
+   "explanation": "Signed records and secure audit logs tie actions to identities, so denial is not credible. Confidentiality keeps data from being read and proves nothing about who acted. Availability keeps a service answering and says nothing about authorship. Obfuscation hides meaning and creates no evidence at all.",
    "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
