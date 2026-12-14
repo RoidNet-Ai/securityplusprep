@@ -369,21 +369,6 @@
    "dom": "d5"
   },
   {
-   "id": "rm-105",
-   "q": "An asset is worth $250,000 and a threat would destroy 40% of it. What is the single loss expectancy (SLE)?",
-   "choices": [
-    "$250000",
-    "$200000",
-    "$100000",
-    "$10000"
-   ],
-   "answer": 2,
-   "explanation": "SLE = asset value x exposure factor = 250,000 x 0.4 = 100000 dollars.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
    "id": "rm-108",
    "q": "A risk has an SLE of $15,000 and happens 0.1 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
    "choices": [
@@ -454,21 +439,6 @@
    ],
    "answer": 2,
    "explanation": "Reduction = before - after = 30,000 - 12,000 = 18,000 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-122",
-   "q": "ALE before a control is $80,000. After the control it is $20,000. What is the annual loss reduction?",
-   "choices": [
-    "$80000",
-    "$100000",
-    "$20000",
-    "$60000"
-   ],
-   "answer": 3,
-   "explanation": "Reduction = before - after = 80,000 - 20,000 = 60,000 dollars per year.",
    "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d5"

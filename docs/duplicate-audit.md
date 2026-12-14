@@ -36,6 +36,39 @@ measure, not a contradiction in the data: the audit's rule also counts pairs who
 stems are similar rather than identical once masked. Anyone relying on either number
 should say which rule produced it.
 
+## The ten groups, resolved on 2026-12-14
+
+The ten groups were read item by item and settled rather than left as a baseline.
+The bank went from 2,302 questions to 2,293: nine items were dropped, and the
+surviving item in each group keeps the fact it tested. No group's surviving item
+was reworded, so the change is a deletion of nine rows and nothing else.
+
+Dropped, with the survivor and what the pair was asking:
+
+| dropped | survivor | the fact both asked |
+| --- | --- | --- |
+| `rm-162` | `rm-159` | percent of hosts unpatched: found / scanned x 100 |
+| `rm-132` | `rm-128` | availability from MTBF / (MTBF + MTTR) |
+| `rm-126` | `rm-125` | MTBF from operating hours / failures |
+| `rm-122` | `rm-121` | annual loss reduction, before minus after |
+| `rm-105` | `rm-102` | SLE from asset value x exposure factor |
+| `rm-168` | `rm-165` | restore deadline, start time plus RTO |
+| `rm-174` | `rm-172` | worst-case data loss equals the backup interval |
+| `rm-178` | `rm-176` | symmetric keys, n(n-1)/2 |
+| `rm-183` | `rm-180` | public-key pairs, one per user |
+
+`rm-132` was also the weaker wording of its pair: "an MTTR of 1 hours".
+
+Kept, deliberately: `rm-115` and `rm-116`. Both ask whether a control is cost
+effective, but the figures flip the verdict, 20,000 against a 15,000 ALE is not
+worth it and 30,000 against 50,000 is. One item alone would let a candidate learn
+"the answer is no", so the pair is what teaches the comparison in both directions.
+It stays in `tool/dup_masked_baseline.txt` as a known, deliberate group.
+
+What this does not touch: the 212 figure above is a record of the broad measure on
+2026-12-13 and was not re-measured here. The near-duplicate pairs listed at the end
+of this file are paraphrases, not masked clones, and were not consolidated.
+
 ## What the measure catches, and what it does not
 
 It catches a question reworded slightly, and it catches a template clone such as the

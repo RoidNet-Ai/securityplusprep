@@ -664,21 +664,6 @@
    "dom": "d1"
   },
   {
-   "id": "rm-178",
-   "q": "Using n(n-1)/2, how many symmetric keys are needed so that each pair of 10 users shares a unique key?",
-   "choices": [
-    "45",
-    "100",
-    "90",
-    "10"
-   ],
-   "answer": 0,
-   "explanation": "Pairs = n x (n - 1) / 2 = 10 x 9 / 2 = 45 keys.",
-   "source": "SY0-801 objective 1.3 (cryptographic solutions); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
    "id": "rm-180",
    "q": "With public-key cryptography, how many key pairs are needed for 4 users to each have their own?",
    "choices": [
@@ -689,21 +674,6 @@
    ],
    "answer": 2,
    "explanation": "Each user needs one key pair, so 4 users need 4 pairs.",
-   "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d1"
-  },
-  {
-   "id": "rm-183",
-   "q": "With public-key cryptography, how many key pairs are needed for 10 users to each have their own?",
-   "choices": [
-    "100",
-    "10",
-    "45",
-    "20"
-   ],
-   "answer": 1,
-   "explanation": "Each user needs one key pair, so 10 users need 10 pairs.",
    "source": "SY0-801 domain 1 (General Security Concepts); NIST SP 800-57 Part 1 Rev. 5 (csrc.nist.gov): key management; worked out in plain Python",
    "sh": "ok",
    "dom": "d1"

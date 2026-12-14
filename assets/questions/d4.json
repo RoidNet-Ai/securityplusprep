@@ -2234,21 +2234,6 @@
    "dom": "d4"
   },
   {
-   "id": "rm-162",
-   "q": "A scan checked 250 hosts and found 5 missing a patch. What percent of hosts are unpatched?",
-   "choices": [
-    "5%",
-    "245%",
-    "2%",
-    "0.2%"
-   ],
-   "answer": 2,
-   "explanation": "Percent unpatched = 5 / 250 x 100 = 2%.",
-   "source": "SY0-801 domain 4 (Security Operations); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d4"
-  },
-  {
    "id": "ai-105",
    "q": "Which control most directly reduces the chance that an AI assistant leaks personal data from its prompts?",
    "choices": [

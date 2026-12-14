@@ -2380,21 +2380,6 @@
    "dom": "d3"
   },
   {
-   "id": "rm-126",
-   "q": "A system ran 8760 hours in a year and failed 10 time(s). What is its MTBF in hours?",
-   "choices": [
-    "87600 hours",
-    "876 hours",
-    "886 hours",
-    "438 hours"
-   ],
-   "answer": 1,
-   "explanation": "MTBF = operating time / number of failures = 8760 / 10 = 876 hours.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
    "id": "rm-128",
    "q": "A server has an MTBF of 900 hours and an MTTR of 100 hours. What is its availability, rounded to a whole percent?",
    "choices": [
@@ -2405,21 +2390,6 @@
    ],
    "answer": 3,
    "explanation": "Availability = MTBF / (MTBF + MTTR) = 900 / 1000 = about 90%.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "rm-132",
-   "q": "A server has an MTBF of 99 hours and an MTTR of 1 hours. What is its availability, rounded to a whole percent?",
-   "choices": [
-    "89%",
-    "1%",
-    "94%",
-    "99%"
-   ],
-   "answer": 3,
-   "explanation": "Availability = MTBF / (MTBF + MTTR) = 99 / 100 = about 99%.",
    "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d3"
@@ -2440,21 +2410,6 @@
    "dom": "d3"
   },
   {
-   "id": "rm-168",
-   "q": "An outage starts at 12:00 and the RTO is 6 hours. By what time must service be restored?",
-   "choices": [
-    "18:00",
-    "24:00",
-    "19:00",
-    "17:00"
-   ],
-   "answer": 0,
-   "explanation": "RTO is the maximum acceptable downtime: 12:00 + 6 hours = 18:00.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
    "id": "rm-172",
    "q": "Backups run every 2 hours. In the worst case, how many hours of data can be lost?",
    "choices": [
@@ -2465,21 +2420,6 @@
    ],
    "answer": 0,
    "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 2 hours.",
-   "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d3"
-  },
-  {
-   "id": "rm-174",
-   "q": "Backups run every 24 hours. In the worst case, how many hours of data can be lost?",
-   "choices": [
-    "12 hours",
-    "48 hours",
-    "24 hours",
-    "25 hours"
-   ],
-   "answer": 2,
-   "explanation": "Data created since the last backup is lost, so the worst case equals the backup interval: 24 hours.",
    "source": "SY0-801 objective 3.4 (resilience and recovery); formula worked out in plain Python",
    "sh": "ok",
    "dom": "d3"

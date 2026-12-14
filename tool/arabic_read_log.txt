@@ -2970,3 +2970,9 @@ sp-169
 sp-186
 sq-108
 sq-130
+
+[clone-consolidation-20261214] 0
+# No new items: nine template clones were deleted on 2026-12-14 (see
+# docs/duplicate-audit.md). Their Arabic explanations were orphans and went with
+# them, which is why the bank and this log stay in step without a read of new
+# text. rm-115 and rm-116 were kept, so their entries stay.
