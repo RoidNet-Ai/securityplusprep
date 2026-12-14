@@ -8616,6 +8616,36 @@
    "source": "CompTIA SY0-801 objectives 3.2 (web filtering and WAF rule sets)",
    "sh": "ok",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0377",
+   "q": "A data loss prevention tool must match a customer list exactly, including records that look like ordinary text. Which technique does that?",
+   "choices": [
+    "Exact data match against a hashed index of the records",
+    "A regular expression for account numbers",
+    "A keyword list of customer names",
+    "A document fingerprint of one sample file"
+   ],
+   "answer": 0,
+   "explanation": "Exact data match indexes the real records by hash, so a match means the actual record was found rather than something that resembles it. Regexes and keywords produce false positives on anything with the same shape.",
+   "source": "CompTIA SY0-801 objectives 4.2 (data loss prevention: exact data match)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0378",
+   "q": "Screenshots of identity documents are being emailed out, and the tool must read the text inside the images to catch them. Which capability does that?",
+   "choices": [
+    "Optical character recognition in the DLP inspection",
+    "A file-type block on images",
+    "A watermark on every document",
+    "TLS inspection at the gateway"
+   ],
+   "answer": 0,
+   "explanation": "OCR extracts the text from an image so the DLP rules can inspect it, which is what catches a scanned passport as opposed to a PDF. Blocking image types would stop the business's own legitimate images.",
+   "source": "CompTIA SY0-801 objectives 4.2 (DLP inspection of unstructured content)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

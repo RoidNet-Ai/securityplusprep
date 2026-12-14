@@ -2722,3 +2722,19 @@ d4q-0375
 d4q-0376
 d5q-0293
 d5q-0294
+
+[content-batch-20261214g] 10
+# Eleventh batch of the night, English text only: no Arabic question or
+# explanation exists for them yet, so there is no Arabic text to read
+# against a source. Listed so the coverage gate sees a deliberate
+# entry rather than an unaudited item.
+d1q-0362
+d2q-0426
+d2q-0427
+d2q-0428
+d3q-0270
+d3q-0271
+d4q-0377
+d4q-0378
+d5q-0295
+d5q-0296

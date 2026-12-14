@@ -8077,6 +8077,51 @@
    "source": "CompTIA SY0-801 objectives 2.2 (file system attacks)",
    "sh": "ok",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0426",
+   "q": "A public mobile client uses the authorisation code flow, and the code could be intercepted by another app on the device. Which addition protects it?",
+   "choices": [
+    "PKCE, with a code verifier the client proves it knows at the token endpoint",
+    "A longer client secret stored in the app",
+    "A refresh token with a short lifetime",
+    "An implicit flow without a code"
+   ],
+   "answer": 0,
+   "explanation": "PKCE binds the authorisation code to a verifier the client generated, so an intercepted code cannot be exchanged by another app. A public client cannot keep a secret, which is why a client secret is not the answer.",
+   "source": "CompTIA SY0-801 objectives 1.1 (OAuth 2.0 flows; PKCE)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0427",
+   "q": "An application hands the access token straight to the browser through the URL fragment. Which flow is that, and why is it avoided?",
+   "choices": [
+    "The implicit flow, which exposes the token to the browser and its history",
+    "The authorisation code flow, which keeps the token on the server",
+    "The client credentials flow, which is for machine-to-machine",
+    "The device code flow, which is for input-limited devices"
+   ],
+   "answer": 0,
+   "explanation": "The implicit flow returns the token in the fragment, where it reaches browser history, extensions and any script on the page. Current guidance is the code flow with PKCE, which keeps the token exchange on a channel the attacker cannot read.",
+   "source": "CompTIA SY0-801 objectives 1.1 (OAuth 2.0 flows); OAuth 2.0 Security Best Current Practice",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0428",
+   "q": "A third-party integration asks for read access to a user's files and is granted write access to their whole drive as well. Which problem is that?",
+   "choices": [
+    "Excessive scope, which the consent screen should make visible",
+    "A downgrade attack on the token",
+    "A replay of the refresh token",
+    "A session fixation"
+   ],
+   "answer": 0,
+   "explanation": "Requesting more scope than the integration needs gives it standing access it will never use, and a compromise of the integration inherits it. Least privilege applies to delegated authorisation as much as to IAM.",
+   "source": "CompTIA SY0-801 objectives 1.1 (authorisation scopes and least privilege)",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }

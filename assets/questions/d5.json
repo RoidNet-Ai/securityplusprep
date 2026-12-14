@@ -5184,6 +5184,36 @@
    "source": "CompTIA SY0-801 objectives 5.3 and 2.3 (malware classification: wipers)",
    "sh": "ok",
    "dom": "d5"
+  },
+  {
+   "id": "d5q-0295",
+   "q": "A marketing team wants to reuse customer email addresses, collected for order updates, for a newsletter. Which GDPR principle decides whether it may?",
+   "choices": [
+    "Purpose limitation, which requires a lawful basis for the new use",
+    "Data minimisation, which limits how much is collected",
+    "Storage limitation, which limits how long it is kept",
+    "Integrity and confidentiality, which requires encryption"
+   ],
+   "answer": 0,
+   "explanation": "Purpose limitation says data collected for one stated purpose is not automatically available for another, so the new use needs its own lawful basis, often consent. Minimisation, storage limitation and integrity are the other principles and answer different questions.",
+   "source": "CompTIA SY0-801 objectives 5.1 (data protection principles); GDPR Article 5(1)(b)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0296",
+   "q": "A dataset of patients is released with names removed, but a combination of birth date, postcode and admission date still identifies individuals. Which technique addresses that?",
+   "choices": [
+    "k-anonymity, so each combination of attributes is shared by at least k records",
+    "Pseudonymisation of the names only",
+    "Encrypting the released file",
+    "Removing the postcode column"
+   ],
+   "answer": 0,
+   "explanation": "k-anonymity generalises or suppresses the quasi-identifiers until each combination covers at least k people, which is what stops a re-identification by joining with another dataset. Removing one column often leaves another combination that still identifies.",
+   "source": "CompTIA SY0-801 objectives 5.1 (de-identification techniques: k-anonymity)",
+   "sh": "ok",
+   "dom": "d5"
   }
  ]
 }

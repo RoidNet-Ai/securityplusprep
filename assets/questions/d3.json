@@ -6985,6 +6985,36 @@
    "source": "CompTIA SY0-801 objectives 3.2 (administrative access design: PAW)",
    "sh": "ok",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0270",
+   "q": "A page loads a script from a third-party CDN, and the team must detect if that file changes. Which control does that?",
+   "choices": [
+    "A Subresource Integrity hash on the script tag",
+    "A Content Security Policy that allows the CDN",
+    "An X-Frame-Options header",
+    "A cookie with the Secure attribute"
+   ],
+   "answer": 0,
+   "explanation": "SRI pins the expected hash of the file, so a modified file is refused by the browser. A CSP that allows the CDN says where scripts may come from, not that the bytes are the ones you reviewed.",
+   "source": "CompTIA SY0-801 objectives 3.2 (web application hardening: SRI)",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0271",
+   "q": "A team wants to pin the certificate a site presents. Why is HTTP Public Key Pinning no longer the way to do it?",
+   "choices": [
+    "It was removed from browsers because a mistake in the pin could not be undone, and Certificate Transparency took over",
+    "It was never implemented by any browser",
+    "It only worked for wildcard certificates",
+    "It required a hardware security module"
+   ],
+   "answer": 0,
+   "explanation": "HPKP could brick a site for the pin's lifetime if the operator lost the key or misconfigured it, so browsers removed it. Certificate Transparency logs and CAA records give the visibility without the irreversible failure mode.",
+   "source": "CompTIA SY0-801 objectives 3.2 (certificate controls); RFC 7469 status and browser deprecation",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }

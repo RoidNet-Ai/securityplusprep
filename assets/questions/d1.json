@@ -6475,6 +6475,21 @@
    "source": "CompTIA SY0-801 objectives 1.4 (vulnerability response: Heartbleed); CVE-2014-0160",
    "sh": "ok",
    "dom": "d1"
+  },
+  {
+   "id": "d1q-0362",
+   "q": "A session cookie must not be sent over plain HTTP or attached to cross-site requests. Which two attributes do that?",
+   "choices": [
+    "Secure and SameSite",
+    "HttpOnly and Domain",
+    "Path and Expires",
+    "Priority and Partitioned"
+   ],
+   "answer": 0,
+   "explanation": "Secure keeps the cookie off plain HTTP, and SameSite stops it being attached to a request another site started, which is what cross-site request forgery needs. HttpOnly hides the cookie from scripts but says nothing about either.",
+   "source": "CompTIA SY0-801 objectives 1.3 (web application controls: cookie attributes)",
+   "sh": "ok",
+   "dom": "d1"
   }
  ]
 }
