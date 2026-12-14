@@ -22,6 +22,20 @@ from an inverted index, so every pair sharing a content word is examined.
 - clusters: **54**, the largest holding 11 questions
 - collapsing every cluster to one item would remove **119** items
 
+## What is a gate, and what is a record
+
+The numbers above come from a broad measure that combines three rules, and they are a
+record of one measurement on 2026-12-13, not a gate. A narrower check now runs as a
+gate: `test/masked_clone_gate_test.dart` masks every number in a stem and fails when a
+stem becomes identical to another one, which is the template-clone case described
+above. On 2026-12-14 it found 10 groups of two, and those are listed in
+`tool/dup_masked_baseline.txt` so the gate reports a new clone rather than the past.
+
+The gap between 10 and the 212 template clones claimed above is the width of the
+measure, not a contradiction in the data: the audit's rule also counts pairs whose
+stems are similar rather than identical once masked. Anyone relying on either number
+should say which rule produced it.
+
 ## What the measure catches, and what it does not
 
 It catches a question reworded slightly, and it catches a template clone such as the

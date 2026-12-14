@@ -1,0 +1,14 @@
+# Stems that are identical once every number is masked: the same question with
+# different figures. Kept as a baseline so the gate fails on a NEW clone, not on
+# the ones already in the bank. Each line is the sorted id list of one group.
+# Measured 2026-12-14.
+rm-115,rm-116
+rm-159,rm-162
+rm-128,rm-132
+rm-125,rm-126
+rm-121,rm-122
+rm-102,rm-105
+rm-165,rm-168
+rm-172,rm-174
+rm-176,rm-178
+rm-180,rm-183
