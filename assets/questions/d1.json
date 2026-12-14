@@ -1883,9 +1883,9 @@
    "q": "What does HMAC add to a plain hash?",
    "choices": [
     "A secret key, so the digest also proves the sender knew the key",
-    "Compression",
-    "Encryption of the payload",
-    "A timestamp"
+    "Compression, because a shorter digest means less data to compare during verification",
+    "Encryption of the payload, because the digest then travels without exposing the message",
+    "A timestamp, because the digest proves when the message was produced and how long it stayed valid"
    ],
    "answer": 0,
    "explanation": "HMAC mixes a shared secret into the hash, so an attacker without the key cannot produce a valid digest for altered data.",
@@ -2183,9 +2183,9 @@
    "q": "What is the purpose of a key ceremony?",
    "choices": [
     "A documented, witnessed process for generating and activating keys",
-    "A backup rotation schedule",
-    "A type of penetration test",
-    "A celebration after an audit"
+    "A backup rotation schedule, because keys are archived on the same cadence as data",
+    "A type of penetration test, because the ceremony probes how the hardware resists tampering",
+    "A celebration after an audit, because the team marks the end of the review period"
    ],
    "answer": 0,
    "explanation": "A ceremony records who generated which key, when, and under what controls, so the organisation can prove the key material was never exposed.",
@@ -2317,10 +2317,10 @@
    "id": "d1q-0112",
    "q": "Why is a 4-digit PIN alone unsuitable for protecting a hardware token?",
    "choices": [
-    "It is hard to remember",
+    "It is hard to remember, because a four-digit value cannot be written down safely",
     "The small keyspace allows exhaustive guessing without a lockout",
-    "It cannot be encrypted",
-    "Tokens do not accept PINs"
+    "It cannot be encrypted, because the token has no key store for a value that short",
+    "Tokens do not accept PINs, because the device only reads the embedded certificate"
    ],
    "answer": 1,
    "explanation": "Ten thousand combinations is trivial to brute force, so tokens combine the PIN with a device lockout and a second factor.",
@@ -2977,10 +2977,10 @@
    "id": "d1q-0156",
    "q": "Which practice reduces the chance that a departed vendor still has access?",
    "choices": [
-    "Archiving old emails",
+    "Archiving old emails, because the mailbox holds the shared credentials they used",
     "A formal offboarding checklist covering accounts, keys and certificates",
-    "Changing the office Wi-Fi password",
-    "Renaming the project"
+    "Changing the office Wi-Fi password, because the vendor joined that network on site",
+    "Renaming the project, because the old name no longer maps to a live environment"
    ],
    "answer": 1,
    "explanation": "Third-party access lives in many places: accounts, API keys, certificates and VPN profiles. Only a checklist finds them all.",

@@ -3951,9 +3951,9 @@
    "q": "How does anycast help a public service survive a volumetric DDoS attack?",
    "choices": [
     "One address is announced from many locations, so attack traffic is absorbed near its source",
-    "Every packet is encrypted before it leaves the client",
-    "A standby server takes over after the primary fails",
-    "Responses are cached at the edge for repeat requests"
+    "Every packet is encrypted before it leaves the client, which stops the flood from filling any single link",
+    "A standby server takes over after the primary fails, so the flood has a second target to absorb it",
+    "Responses are cached at the edge for repeat requests, so the origin sees far fewer of them overall"
    ],
    "answer": 0,
    "explanation": "Anycast announces one address from many points, so attack traffic is spread and dropped close to where it enters the network instead of arriving at one site. Every packet is encrypted before it leaves the client describes IPsec, A standby server takes over after the primary fails describes failover, and Responses are cached at the edge for repeat requests describes a CDN; none of them spreads the attack itself.",

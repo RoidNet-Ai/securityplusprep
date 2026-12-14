@@ -4146,9 +4146,9 @@
    "q": "Before signing with a new payroll provider, a company must establish how that provider protects its data. Which artefact is the usual first step?",
    "choices": [
     "A vendor security assessment questionnaire, with the provider's audit report requested",
-    "A penetration test of the provider's network",
-    "A copy of the provider's marketing security page",
-    "A background check on the provider's staff"
+    "A penetration test of the provider's network, because a live test shows what an attacker could reach",
+    "A copy of the provider's marketing security page, because it states the certifications they hold",
+    "A background check on the provider's staff, because insider risk is the usual cause of a breach"
    ],
    "answer": 0,
    "explanation": "Due diligence starts with a structured questionnaire covering controls, data handling and incident process, supported by the provider's independent audit report. Testing their network is not yours to do without an agreement that allows it.",

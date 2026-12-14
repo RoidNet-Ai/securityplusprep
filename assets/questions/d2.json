@@ -1205,9 +1205,9 @@
    "id": "d2q-0075",
    "q": "What is the risk of deserialising untrusted data?",
    "choices": [
-    "It uses too much memory",
-    "It breaks encryption",
-    "It requires a certificate",
+    "It uses too much memory, because the parser expands each nested object fully",
+    "It breaks encryption, because the serialised form is not covered by TLS",
+    "It requires a certificate, because the format is signed by the producer",
     "It can execute attacker-controlled code during object creation"
    ],
    "answer": 3,
@@ -4400,9 +4400,9 @@
    "id": "d2q-0303",
    "q": "Which error handling practice avoids helping attackers?",
    "choices": [
-    "Displaying stack traces",
-    "Revealing database names",
-    "Including file paths",
+    "Displaying stack traces, because the trace shows the framework version in use",
+    "Revealing database names, because the name tells the attacker the schema layout",
+    "Including file paths, because the path reveals the deployment directory",
     "Showing generic errors to users and logging details privately"
    ],
    "answer": 3,
@@ -6231,9 +6231,9 @@
    "q": "Which control most directly limits the damage when a session cookie is stolen after a successful MFA sign-in?",
    "choices": [
     "Shorter session lifetimes with re-authentication for sensitive actions",
-    "Longer password complexity rules",
-    "Disabling MFA to reduce prompts",
-    "Storing session state in the URL"
+    "Longer password complexity rules, because the thief would need the password as well",
+    "Disabling MFA to reduce prompts, because the session then expires with the password",
+    "Storing session state in the URL, because the value travels with each request"
    ],
    "answer": 0,
    "explanation": "A stolen cookie is a valid session, so bounding how long it lives and re-checking before sensitive actions limits what the thief can do. Longer password complexity rules harden the door the attacker already passed, Disabling MFA to reduce prompts removes a control instead of adding one, and Storing session state in the URL leaks it further.",
@@ -6261,8 +6261,8 @@
    "q": "A vehicle's navigation and its logged time both drift at the same moment near a port. Which attack explains both?",
    "choices": [
     "Spoofing of the GPS signal that carries position and time",
-    "DNS cache poisoning",
-    "ARP spoofing",
+    "DNS cache poisoning, because a poisoned resolver answer delays every lookup",
+    "ARP spoofing impersonates the gateway, because the attacker answers for it on the local segment",
     "Bluejacking"
    ],
    "answer": 0,
@@ -7074,9 +7074,9 @@
    "id": "pb-097",
    "q": "Scenario: a public API key is being hammered with credential-guessing login calls from rotating IPs. Which control blunts the attack without blocking legitimate bursts?",
    "choices": [
-    "Moving the API behind a longer URL path",
-    "Rotating TLS certificates weekly",
-    "Increasing TLS to 1.3 on the endpoint",
+    "Moving the API behind a longer URL path, because the guessers cannot find the endpoint",
+    "Rotating TLS certificates weekly, because the attacker's captured traffic expires",
+    "Increasing TLS to 1.3 on the endpoint, because the newer handshake resists replay",
     "Rate limiting with progressive lockout and anomaly detection on the endpoint"
    ],
    "answer": 3,
@@ -7916,10 +7916,10 @@
    "id": "sp-176",
    "q": "Why is obfuscation used by attackers on malicious scripts?",
    "choices": [
-    "To reduce file size",
+    "To reduce file size, because a smaller script loads faster on the victim's machine",
     "To hide intent and evade signature-based detection and analysis",
-    "To improve execution speed",
-    "To license the code"
+    "To improve execution speed, because the packed form runs with fewer instructions",
+    "To license the code, because the obfuscated header carries the author's terms"
    ],
    "answer": 1,
    "explanation": "Obfuscated code disguises its logic so analysts and signature scanners cannot easily recognize it.",

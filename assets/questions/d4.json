@@ -5825,10 +5825,10 @@
    "id": "df-114",
    "q": "Why should default accounts and passwords be changed or disabled on new systems?",
    "choices": [
-    "They block updates",
-    "They slow down the CPU",
+    "They block updates, because the default account holds the patching service back",
+    "They slow down the CPU, because the default credential runs extra background services",
     "They are publicly documented and the first thing attackers try",
-    "They use too much memory"
+    "They use too much memory, because the vendor image keeps a default profile loaded"
    ],
    "answer": 2,
    "explanation": "Default credentials appear in vendor manuals and attacker wordlists. They block updates is not why vendor defaults are dangerous, They slow down the CPU describes performance rather than exposure, and They use too much memory is a performance claim with no basis.",
@@ -5885,10 +5885,10 @@
    "id": "df-120",
    "q": "A vulnerability scanner differs from a penetration test because the scanner",
    "choices": [
-    "always proves business impact",
-    "replaces monitoring",
+    "always proves business impact, because it exploits every finding it reports",
+    "replaces monitoring, because the scheduled scan covers the whole estate",
     "automatically lists known weaknesses without exploiting them deeply",
-    "requires physical access"
+    "requires physical access, because the tool must run on the target host"
    ],
    "answer": 2,
    "explanation": "Scanners identify known issues at scale; penetration tests manually prove exploitability and impact.",
