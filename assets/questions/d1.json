@@ -2303,9 +2303,9 @@
    "q": "What does a certificate signing request contain?",
    "choices": [
     "The subject's public key and identity details, signed with the matching private key",
-    "The subject's private key",
-    "The CA's root certificate",
-    "The full certificate chain"
+    "The subject's private key, which the CA needs in order to sign the certificate and prove possession",
+    "The CA's root certificate, so the subject can chain its new certificate back to a trusted anchor",
+    "The full certificate chain, so the CA can verify every intermediate before it issues anything"
    ],
    "answer": 0,
    "explanation": "The CSR carries the public key and requested identity, and the signature proves the requester holds the private key. The private key itself never leaves the subject.",

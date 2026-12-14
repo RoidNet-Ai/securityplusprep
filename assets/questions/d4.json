@@ -4311,9 +4311,9 @@
    "q": "Why are software assets part of the inventory as well as hardware?",
    "choices": [
     "Unpatched or unlicensed software is a source of vulnerabilities and compliance risk",
-    "Software never needs updates",
-    "Hardware cannot run software",
-    "Software cannot be attacked"
+    "Software never needs updates, because vendor releases are already tested before they ship",
+    "Hardware cannot run software, so the two inventories never overlap in practice",
+    "Software cannot be attacked, because exploitation needs a physical device to run on"
    ],
    "answer": 0,
    "explanation": "Knowing which versions run where lets teams find affected systems when a flaw is announced and prove license compliance.",
@@ -8368,10 +8368,10 @@
    "id": "sp-177",
    "q": "Why should development, test and production environments be separated?",
    "choices": [
-    "It doubles performance",
-    "It reduces license costs",
+    "It doubles performance, because each environment runs on its own dedicated hardware",
+    "It reduces license costs, because each environment buys only the seats it actually uses",
     "Untested or unstable code and test data cannot affect live systems and real data",
-    "It is required by TCP/IP"
+    "It is required by TCP/IP, because each environment needs its own address range to route"
    ],
    "answer": 2,
    "explanation": "Environment separation prevents untested changes and weak test controls from impacting production data and availability.",
@@ -8383,9 +8383,9 @@
    "id": "sp-181",
    "q": "What does geofencing enforce on mobile devices?",
    "choices": [
-    "Better battery life",
-    "Call routing",
-    "Faster GPS",
+    "Better battery life, because location services can be switched off inside the fence",
+    "Call routing, because calls are sent to the nearest branch switchboard by position",
+    "Faster GPS, because the device fixes its position against known fence boundaries",
     "Policy actions (allow, block, wipe) based on the device's physical location"
    ],
    "answer": 3,
@@ -8399,9 +8399,9 @@
    "q": "Why should service account credentials be stored in a password vault (PAM solution)?",
    "choices": [
     "To control checkout, rotate automatically and audit every use of privileged credentials",
-    "To make passwords memorable",
-    "To skip MFA",
-    "So admins can share them easily"
+    "To make passwords memorable, because the vault generates a word list each user can recall",
+    "To skip MFA, because the vault has already authenticated the administrator once",
+    "So admins can share them easily, because the vault lets a whole team read the same credential"
    ],
    "answer": 0,
    "explanation": "Vaulting gives controlled checkout, automatic rotation and full audit trails for privileged and service credentials.",

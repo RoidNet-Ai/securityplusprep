@@ -5070,9 +5070,9 @@
    "id": "sp-186",
    "q": "What does a business impact analysis (BIA) identify?",
    "choices": [
-    "Network topology",
-    "Software license counts",
-    "Employee satisfaction",
+    "Network topology, because the analysis maps how each site connects to every other site",
+    "Software license counts, because the analysis totals what each department actually uses",
+    "Employee satisfaction, because the analysis surveys staff about how disruption felt",
     "Critical processes, their dependencies and the impact of disruption over time"
    ],
    "answer": 3,

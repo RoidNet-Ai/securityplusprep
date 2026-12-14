@@ -6824,10 +6824,10 @@
    "id": "sp-171",
    "q": "Why is out-of-band (OOB) management used for critical infrastructure?",
    "choices": [
-    "It is faster than in-band",
+    "It is faster than in-band, because the management path skips the production queues entirely during an incident",
     "Management stays reachable and isolated even when the production network is down or compromised",
-    "It removes the need for credentials",
-    "It is required by law"
+    "It removes the need for credentials, so any operator can reach the console during an outage",
+    "It is required by law, because regulators mandate a separate management network for critical sites"
    ],
    "answer": 1,
    "explanation": "OOB management uses a separate path (console servers, cellular) so devices can be managed when the main network fails or is hostile.",

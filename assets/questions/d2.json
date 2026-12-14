@@ -1401,9 +1401,9 @@
    "q": "Which control best limits the damage from an AI agent that can call internal tools?",
    "choices": [
     "Least-privilege tool permissions and human approval for high-impact actions",
-    "A larger context window",
-    "A friendlier prompt",
-    "More training data"
+    "A larger context window, so the agent can hold more of the conversation before deciding",
+    "A friendlier prompt, so the agent asks before taking an action it is unsure about",
+    "More training data, so the agent has seen far more examples of tool calls"
    ],
    "answer": 0,
    "explanation": "An agent with a stolen or hijacked instruction can only do what its permissions allow, so scope and approval gates are the real control.",
@@ -5781,9 +5781,9 @@
    "q": "Malware on a workstation keeps resolving its command-and-control domain successfully. Which control stops that resolution without touching the workstation?",
    "choices": [
     "Point the internal resolver at a DNS sinkhole that answers the known bad names with a dead address",
-    "Clear the workstation's ARP cache",
-    "Disable NetBIOS on the workstation",
-    "Raise the TTL on the domain's records"
+    "Clear the workstation's ARP cache, which expires within minutes and leaves name resolution untouched",
+    "Disable NetBIOS on the workstation, which stops legacy broadcast naming but not DNS lookups",
+    "Raise the TTL on the domain's records, which makes every resolver cache the bad answer even longer"
    ],
    "answer": 0,
    "explanation": "A sinkhole answers queries for known malicious names with an address that goes nowhere, so the implant cannot reach its controller, and the queries themselves become an alert source.",
@@ -7224,10 +7224,10 @@
    "id": "pb-124",
    "q": "Certificate transparency logs reveal hostnames of an internal 'secret' project portal that should not be public. What is the actual exposure?",
    "choices": [
-    "None, CT is private",
+    "None, CT is private, because only the issuing CA can read the log entries inside the record",
     "Issued certificates publicly disclose names, revealing internal infrastructure naming",
-    "Only the CA can read CT logs",
-    "CT only logs expired certificates"
+    "Only the CA can read CT logs, because the entries are encrypted to the CA key before upload",
+    "CT only logs expired certificates, so live hostnames are never published to the log at all"
    ],
    "answer": 1,
    "explanation": "CT logs are public; internal names on public certificates leak infrastructure details to anyone watching.",
