@@ -3170,9 +3170,9 @@
    "id": "d5q-0219",
    "q": "Which behavior is a sign of good security culture?",
    "choices": [
-    "Staff hide incidents",
-    "Staff share passwords",
-    "Staff avoid training",
+    "Staff hide incidents, because a mistake feels like a personal failure",
+    "Staff share passwords, because the team trusts each other with access",
+    "Staff avoid training, because the sessions take time from the queue",
     "Staff report mistakes quickly without fear of blame"
    ],
    "answer": 3,
@@ -3590,9 +3590,9 @@
    "id": "d5q-0247",
    "q": "Which evidence suggests a security program is maturing?",
    "choices": [
-    "More tools purchased",
-    "Longer meetings",
-    "More policies written",
+    "More tools purchased, because the budget grows with the program",
+    "Longer meetings, because more people join the review each month",
+    "More policies written, because the library grows with each finding",
     "Declining time to detect and improved audit results"
    ],
    "answer": 3,

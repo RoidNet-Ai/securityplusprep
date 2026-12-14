@@ -1657,10 +1657,10 @@
    "id": "d1q-0068",
    "q": "What is the purpose of a mantrap at a secure entrance?",
    "choices": [
-    "To slow network traffic",
+    "To slow network traffic, because the door holds visitors long enough to log them",
     "To admit one person at a time and prevent tailgating",
-    "To record temperature",
-    "To store badges"
+    "To record temperature, because the sensor sits beside the card reader",
+    "To store badges, because the cabinet keeps spare cards at the door"
    ],
    "answer": 1,
    "explanation": "A mantrap holds a person between two doors until the first closes, which stops unauthorised people following staff through.",
@@ -1763,9 +1763,9 @@
    "q": "What is the security advantage of a blue-green deployment?",
    "choices": [
     "The previous environment stays available for immediate rollback",
-    "It encrypts the application",
-    "It eliminates downtime permanently",
-    "It removes the need for testing"
+    "It encrypts the application, because the new environment starts with fresh keys",
+    "It eliminates downtime permanently, because traffic moves before the old one stops",
+    "It removes the need for testing, because the previous environment proved the build"
    ],
    "answer": 0,
    "explanation": "Traffic moves to the new environment only after checks pass, and switching back is instant because the old one is still running.",
@@ -3907,9 +3907,9 @@
    "id": "d1q-0218",
    "q": "Which statement about a hash used for file integrity monitoring is correct?",
    "choices": [
-    "It can live on the host",
-    "It needs no baseline",
-    "It encrypts files",
+    "It can live on the host, because the agent verifies the file as it changes",
+    "It needs no baseline, because the hash of a known file never changes",
+    "It encrypts files, because the digest hides the content it covers",
     "It must be stored out of reach of the monitored host"
    ],
    "answer": 3,

@@ -1130,10 +1130,10 @@
    "id": "d4q-0072",
    "q": "Which statement about EDR telemetry is correct?",
    "choices": [
-    "It replaces network monitoring",
-    "It needs no central storage",
+    "It replaces network monitoring, because the agent sees the traffic each host sends",
+    "It needs no central storage, because the agent keeps its record on the endpoint",
     "It records process, file and network behaviour on endpoints",
-    "It only stores file hashes"
+    "It only stores file hashes, because a hash is enough to match a known sample"
    ],
    "answer": 2,
    "explanation": "Behavioural telemetry is what allows an analyst to reconstruct an attack on a host.",

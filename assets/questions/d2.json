@@ -365,10 +365,10 @@
    "id": "d2q-0017",
    "q": "Which condition most increases the attack surface of an internet-facing server?",
    "choices": [
-    "Applying vendor patches",
+    "Applying vendor patches, because each update rewrites exposed code",
     "Running an unused management service on a public port",
-    "Enabling disk encryption",
-    "Central log collection"
+    "Enabling disk encryption, because the cipher adds a path into the file system",
+    "Central log collection, because the collector opens a port on every host"
    ],
    "answer": 1,
    "explanation": "Every reachable service is an entry point. An unused one receives less attention and is more likely to be unpatched.",
@@ -515,9 +515,9 @@
    "id": "d2q-0027",
    "q": "Which indicator most strongly suggests credential stuffing rather than a password spray?",
    "choices": [
-    "Logins come from a single IP",
-    "Logins happen at night",
-    "Logins use one password",
+    "Logins come from a single IP, because one source address sends them all",
+    "Logins happen at night, because the attempts run outside business hours",
+    "Logins use one password, because the same secret is tried on each account",
     "Logins succeed using credentials leaked from another site"
    ],
    "answer": 3,
@@ -545,10 +545,10 @@
    "id": "d2q-0029",
    "q": "Which behaviour best indicates beaconing malware?",
    "choices": [
-    "A spike in disk writes",
+    "A spike in disk writes, because the sample file grows as it is captured",
     "Regular small outbound connections at fixed intervals",
-    "A single large download",
-    "A burst of inbound scans"
+    "A single large download, because the payload arrives in one transfer",
+    "A burst of inbound scans, because the attacker maps the open ports first"
    ],
    "answer": 1,
    "explanation": "Command-and-control channels check in on a schedule, so periodic connections to the same external host at consistent intervals stand out.",
@@ -1370,10 +1370,10 @@
    "id": "d2q-0086",
    "q": "Which risk is created by pasting customer data into a public AI chat tool?",
    "choices": [
-    "Slower responses",
-    "Higher storage cost",
+    "Slower responses, because the tool re-reads the pasted text on each prompt",
+    "Higher storage cost, because the transcript is kept on the vendor's account",
     "Disclosure of confidential data to a third party",
-    "Loss of formatting"
+    "Loss of formatting, because the tool rewrites the text in its own style"
    ],
    "answer": 2,
    "explanation": "The data leaves the organisation's control and may be retained or used for training. Approved tools and data handling rules are the control.",
@@ -1521,9 +1521,9 @@
    "q": "What is a botnet used for?",
    "choices": [
     "Coordinating many compromised hosts for attacks",
-    "Encrypting backups",
-    "Managing licences",
-    "Synchronising time"
+    "Encrypting backups, because each host holds a copy of the same key",
+    "Managing licences, because the hosts share one activation record",
+    "Synchronising time, because the hosts answer the same time server"
    ],
    "answer": 0,
    "explanation": "The bot herder commands infected hosts for DDoS, spam, credential stuffing and proxying, which spreads the source of attacks.",
@@ -3380,9 +3380,9 @@
    "id": "d2q-0223",
    "q": "Which indicator suggests a compromised service account used for cryptomining?",
    "choices": [
-    "A password change",
-    "A new dashboard",
-    "A log rotation",
+    "A password change, because the account resets its credential on a schedule",
+    "A new dashboard, because the team opens a view of the workload",
+    "A log rotation, because the files fill faster under a heavy load",
     "Sustained high CPU from an API-driven workload"
    ],
    "answer": 3,
@@ -4805,9 +4805,9 @@
    "id": "d2q-0331",
    "q": "Which technique uses information about a target gathered from social media to make a convincing message?",
    "choices": [
-    "Packet capture",
-    "Port mirroring",
-    "Disk imaging",
+    "Packet capture, because the traffic shows the services the target runs",
+    "Port mirroring, because the copied frames show which hosts answer",
+    "Disk imaging, because the image holds the documents the target wrote",
     "Open source intelligence for spear phishing"
    ],
    "answer": 3,
@@ -7030,9 +7030,9 @@
    "q": "Scenario: an on-path attacker poisons ARP caches so hosts send gateway traffic to the attacker's laptop. Which switch feature blocks this?",
    "choices": [
     "Dynamic ARP inspection against the DHCP snooping binding table",
-    "Flood guards on all trunk ports",
-    "A larger CAM table on each switch",
-    "Storm control for unicast traffic"
+    "Flood guards on all trunk ports, because a rate limit stops the flooded frames",
+    "A larger CAM table on each switch, because more entries keep every frame addressed",
+    "Storm control for unicast traffic, because the limit drops frames above a threshold"
    ],
    "answer": 0,
    "explanation": "Dynamic ARP inspection validates ARP replies against the IP-to-MAC bindings learned by DHCP snooping and drops forged ones. Storm control and CAM sizes address different failure modes.",
