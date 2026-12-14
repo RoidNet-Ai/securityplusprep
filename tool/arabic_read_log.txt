@@ -2957,3 +2957,16 @@ sq-140
 mq-164
 sq-152
 mq-181
+
+[acronym-pass-20261214h] 8
+# The last eight: EV, TEE, HSM, TPM, SLE, SASE, BIA, and CA on the two
+# certificate-issuer explanations. The audit's acronym_dropped class now reads
+# zero, along with every other class, so no Arabic explanation names an acronym
+# its English source leaves out. EV and TEE joined tool/arabic_terms.txt.
+sp-152
+sp-154
+sp-165
+sp-169
+sp-186
+sq-108
+sq-130
