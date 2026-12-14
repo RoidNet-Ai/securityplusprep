@@ -378,7 +378,7 @@
     "Key stretching"
    ],
    "answer": 3,
-   "explanation": "Key stretching (bcrypt, PBKDF2, Argon2) deliberately slows each guess. Salting defeats rainbow tables but does not slow single-password guessing; the two controls are complementary.",
+   "explanation": "Key stretching (bcrypt, PBKDF2, Argon2) deliberately slows each guess. Salting defeats rainbow tables but does not slow single-password guessing; the two controls are complementary. Perfect forward secrecy protects past sessions if a long-term key leaks, and Certificate stapling carries a revocation response with the certificate.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -688,7 +688,7 @@
     "Corrective"
    ],
    "answer": 2,
-   "explanation": "A badge reader that only admits authorised staff prevents entry, so it is preventive. The logging it also produces is detective, but the control's primary purpose is to stop unauthorised access.",
+   "explanation": "A badge reader that only admits authorised staff prevents entry, so it is preventive. The logging it also produces is detective, but the control's primary purpose is to stop unauthorised access. Deterrent discourages an attempt before it happens, and Corrective acts after an intrusion has occurred.",
    "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
@@ -1078,7 +1078,7 @@
     "Hashing"
    ],
    "answer": 0,
-   "explanation": "Tokenization swaps sensitive data for a non-sensitive token whose mapping lives in a protected vault. Unlike hashing, the original can be recovered by the token service.",
+   "explanation": "Tokenization swaps sensitive data for a non-sensitive token whose mapping lives in a protected vault. Unlike hashing, the original can be recovered by the token service. Salting adds random data to a hash rather than replacing the value, and Steganography hides data inside another file rather than substituting a token.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -1183,7 +1183,7 @@
     "An HSM"
    ],
    "answer": 3,
-   "explanation": "A hardware security module performs key operations inside tamper-resistant hardware, which suits certificate authorities and high-volume signing. A TPM is device-bound and less capable.",
+   "explanation": "A hardware security module performs key operations inside tamper-resistant hardware, which suits certificate authorities and high-volume signing. A TPM is device-bound and less capable. A smart card reader holds a user's certificate rather than generating and storing server keys, and A UTM appliance filters traffic rather than safeguarding keys.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -6186,7 +6186,7 @@
     "The identity provider's directory"
    ],
    "answer": 2,
-   "explanation": "The policy engine decides and the policy enforcement point applies that decision to the traffic, usually sitting in front of the resource. The other two supply decisions or credentials, not enforcement.",
+   "explanation": "The policy engine decides and the policy enforcement point applies that decision to the traffic, usually sitting in front of the resource. The other two supply decisions or credentials, not enforcement. The certificate authority issues credentials rather than applying a decision, and The identity provider's directory supplies identity data rather than enforcing policy.",
    "source": "SY0-801 objective 1.2 (zero trust)",
    "sh": "ok",
    "dom": "d1"
@@ -6306,7 +6306,7 @@
     "Failover to a hot site"
    ],
    "answer": 0,
-   "explanation": "A fail-secure design defaults to denying access when the control fails, protecting the asset. Fail open defaults to allowing access, which is chosen only where life safety requires an exit.",
+   "explanation": "A fail-secure design defaults to denying access when the control fails, protecting the asset. Fail open defaults to allowing access, which is chosen only where life safety requires an exit. Fail safe for availability would leave the door open, which the scenario rules out, and Failover to a hot site concerns site recovery rather than a door controller.",
    "source": "CompTIA SY0-801 objectives 1.2 (resilience and security control failure modes)",
    "sh": "ok",
    "dom": "d1"

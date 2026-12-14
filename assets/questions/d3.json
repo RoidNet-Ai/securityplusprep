@@ -3716,7 +3716,7 @@
     "Mutual TLS"
    ],
    "answer": 1,
-   "explanation": "Pinning fixes the expected certificate or authority inside the app, so a valid certificate from another authority is refused. Stapling and HSTS change how validation happens, and mutual TLS authenticates the client too.",
+   "explanation": "Pinning fixes the expected certificate or authority inside the app, so a valid certificate from another authority is refused. Stapling and HSTS change how validation happens, and mutual TLS authenticates the client too. OCSP stapling attaches a revocation response to the certificate, and HSTS preloading forces HTTPS for a domain rather than restricting which authority is accepted.",
    "source": "SY0-801 objective 3.4 (certificate management)",
    "sh": "ok",
    "dom": "d3"
@@ -3911,7 +3911,7 @@
     "A VPN concentrator"
    ],
    "answer": 0,
-   "explanation": "A privileged access workstation is a locked-down device used only for administrative tasks, so a compromise of the admin's daily machine does not carry admin credentials. A jump host is a network path, not a hardened endpoint.",
+   "explanation": "A privileged access workstation is a locked-down device used only for administrative tasks, so a compromise of the admin's daily machine does not carry admin credentials. A jump host is a network path, not a hardened endpoint. A bastion in a public subnet is a network entry point rather than a hardened admin device, and A VPN concentrator terminates tunnels.",
    "source": "CompTIA SY0-801 objectives 3.2 (administrative access design: PAW)",
    "sh": "ok",
    "dom": "d3"
@@ -3956,7 +3956,7 @@
     "Responses are cached at the edge for repeat requests"
    ],
    "answer": 0,
-   "explanation": "Anycast announces one address from many points, so attack traffic is spread and dropped close to where it enters the network instead of arriving at one site. Encrypting every packet describes IPsec, a standby server describes failover, and caching repeat responses describes a CDN; none of them spreads the attack itself.",
+   "explanation": "Anycast announces one address from many points, so attack traffic is spread and dropped close to where it enters the network instead of arriving at one site. Every packet is encrypted before it leaves the client describes IPsec, A standby server takes over after the primary fails describes failover, and Responses are cached at the edge for repeat requests describes a CDN; none of them spreads the attack itself.",
    "source": "SY0-801 objective 3.2 (resilience and availability); original wording",
    "sh": "ok",
    "dom": "d3"
@@ -5530,7 +5530,7 @@
     "143"
    ],
    "answer": 1,
-   "explanation": "IMAP4 over TLS (IMAPS) listens on TCP 993, the encrypted counterpart of cleartext 143. IMAP keeps mail on the server and syncs folders, unlike POP3's download-and-delete model.",
+   "explanation": "IMAP4 over TLS (IMAPS) listens on TCP 993, the encrypted counterpart of cleartext 143. IMAP keeps mail on the server and syncs folders, unlike POP3's download-and-delete model. 587 is SMTP submission with STARTTLS, and 995 is POP3 over TLS.",
    "source": "RoidNet original practice question",
    "dom": "d3"
   },
@@ -5586,7 +5586,7 @@
     "163"
    ],
    "answer": 1,
-   "explanation": "SNMP agents send unsolicited trap alerts to the manager's UDP 162 listener, while polls go to the agent's UDP 161. SNMPv3 adds authentication and encryption, so prefer it over v1/v2c community strings.",
+   "explanation": "SNMP agents send unsolicited trap alerts to the manager's UDP 162 listener, while polls go to the agent's UDP 161. SNMPv3 adds authentication and encryption, so prefer it over v1/v2c community strings. 199 is the SNMP multiplexing port, and 163 is not assigned to SNMP.",
    "source": "RoidNet original practice question",
    "dom": "d3"
   },
@@ -5600,7 +5600,7 @@
     "636"
    ],
    "answer": 2,
-   "explanation": "LDAP listens on 389 (TCP and UDP) and can upgrade with STARTTLS; LDAPS uses 636 with implicit TLS. Prefer 636 or STARTTLS so directory credentials never cross the network in cleartext.",
+   "explanation": "LDAP listens on 389 (TCP and UDP) and can upgrade with STARTTLS; LDAPS uses 636 with implicit TLS. Prefer 636 or STARTTLS so directory credentials never cross the network in cleartext. 3268 is the global catalog, and 88 is Kerberos.",
    "source": "RoidNet original practice question",
    "dom": "d3"
   },
@@ -5815,7 +5815,7 @@
     "2525"
    ],
    "answer": 1,
-   "explanation": "TCP 465 is the legacy implicit-TLS SMTP submission port, revived by RFC 8314; 587 with STARTTLS is the modern standard submission port, and 25 is server-to-server relay.",
+   "explanation": "TCP 465 is the legacy implicit-TLS SMTP submission port, revived by RFC 8314; 587 with STARTTLS is the modern standard submission port, and 25 is server-to-server relay. 467 is not a mail port at all, and 2525 is an alternative submission port some providers offer without implicit TLS.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -6010,7 +6010,7 @@
     "5355"
    ],
    "answer": 2,
-   "explanation": "Multicast DNS uses UDP 5353 for link-local name resolution without a DNS server. Windows' similar LLMNR uses 5355; both are spoofable and often disabled in hardened networks.",
+   "explanation": "Multicast DNS uses UDP 5353 for link-local name resolution without a DNS server. Windows' similar LLMNR uses 5355; both are spoofable and often disabled in hardened networks. 5358 is not assigned to name resolution, and 1900 is SSDP discovery.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -6800,7 +6800,7 @@
     "Data in use in memory"
    ],
    "answer": 3,
-   "explanation": "Data in use must be processed in cleartext unless techniques like homomorphic encryption or secure enclaves are used. Data at rest and in transit are covered by storage and transport encryption.",
+   "explanation": "Data in use must be processed in cleartext unless techniques like homomorphic encryption or secure enclaves are used. Data at rest and in transit are covered by storage and transport encryption. Data in backup archives is at rest and can be encrypted, and Data in transit over TLS is encrypted in flight.",
    "source": "SY0-801 objective 3.3 (data protection)",
    "sh": "ok",
    "dom": "d3"

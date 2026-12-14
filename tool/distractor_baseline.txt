@@ -6,6 +6,6 @@
 # fails --check until either the sentence or the baseline is dealt with.
 singles=2171
 none=1971
-one=28
+one=0
 two=0
-three=172
+three=200

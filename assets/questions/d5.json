@@ -3716,7 +3716,7 @@
     "Operating deficiency"
    ],
    "answer": 3,
-   "explanation": "A control may be well designed yet not performed consistently, which is an operating deficiency. A design deficiency means the control itself cannot meet the objective.",
+   "explanation": "A control may be well designed yet not performed consistently, which is an operating deficiency. A design deficiency means the control itself cannot meet the objective. Scope limitation says evidence could not be examined at all, and Observation of best practice notes an improvement rather than a failure to follow a control.",
    "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
@@ -4061,7 +4061,7 @@
     "Risk transfer"
    ],
    "answer": 0,
-   "explanation": "Residual risk is what is left after treatment. Inherent risk is the exposure before controls, appetite is the level the organisation is willing to accept, and transfer moves part of the loss to another party.",
+   "explanation": "Residual risk is what is left after treatment. Inherent risk is the exposure before controls, appetite is the level the organisation is willing to accept, and transfer moves part of the loss to another party. Risk appetite is the level the organisation chooses to live with, and Risk transfer moves part of the loss to another party such as an insurer.",
    "source": "SY0-801 objective 5.1 (risk management)",
    "sh": "ok",
    "dom": "d5"
@@ -4076,7 +4076,7 @@
     "Non-disclosure"
    ],
    "answer": 1,
-   "explanation": "A right-to-audit clause gives the customer contractual access to evidence, either directly or through an agreed report. Service credits price a failure, and the other two clauses cover pricing and confidentiality.",
+   "explanation": "A right-to-audit clause gives the customer contractual access to evidence, either directly or through an agreed report. Service credits price a failure, and the other two clauses cover pricing and confidentiality. Most favoured customer fixes pricing terms, and Non-disclosure keeps information confidential rather than granting inspection rights.",
    "source": "SY0-801 objective 5.3 (third-party agreements)",
    "sh": "ok",
    "dom": "d5"

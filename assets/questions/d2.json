@@ -5141,7 +5141,7 @@
     "Exploitability metrics"
    ],
    "answer": 3,
-   "explanation": "Exploitability metrics include attack vector, complexity, privileges required, and user interaction. Impact metrics describe the effect on confidentiality, integrity, and availability.",
+   "explanation": "Exploitability metrics include attack vector, complexity, privileges required, and user interaction. Impact metrics describe the effect on confidentiality, integrity, and availability. Environmental metrics adjust the score for your own deployment, and Supplemental metrics add context without changing the score.",
    "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
    "sh": "ok",
    "dom": "d2"
@@ -5816,7 +5816,7 @@
     "The vendor's severity rating"
    ],
    "answer": 0,
-   "explanation": "EPSS estimates the probability that a vulnerability will be exploited in the wild in the near term, from observed activity. CVSS base score measures the severity of a flaw in isolation and says nothing about whether anyone is exploiting it.",
+   "explanation": "EPSS estimates the probability that a vulnerability will be exploited in the wild in the near term, from observed activity. CVSS base score measures the severity of a flaw in isolation and says nothing about whether anyone is exploiting it. CWE identifier classifies the weakness type rather than estimating exploitation, and The vendor's severity rating is a severity label, not a probability of exploitation.",
    "source": "CompTIA SY0-801 objectives 2.3 (vulnerability classification and prioritisation); FIRST EPSS documentation",
    "sh": "ok",
    "dom": "d2"
@@ -5906,7 +5906,7 @@
     "The detector should be disabled"
    ],
    "answer": 0,
-   "explanation": "When the condition being detected is rare, even a fairly accurate detector produces mostly false positives, because the many healthy events dominate. That is why alert volume is judged against the base rate and why tuning and enrichment come before escalation.",
+   "explanation": "When the condition being detected is rare, even a fairly accurate detector produces mostly false positives, because the many healthy events dominate. That is why alert volume is judged against the base rate and why tuning and enrichment come before escalation. The detector has one real hit per hundred alerts, which is low precision, and The detector should be tuned and enriched rather than switched off.",
    "source": "CompTIA SY0-801 objectives 2.4 and 4.4 (alert tuning, false positive and false negative rates)",
    "sh": "ok",
    "dom": "d2"
@@ -5966,7 +5966,7 @@
     "The SYSVOL share"
    ],
    "answer": 0,
-   "explanation": "NTDS.dit is the Active Directory database on a domain controller, so a copy of it is a copy of every account's hash. The SAM hive holds only local accounts on the machine it came from.",
+   "explanation": "NTDS.dit is the Active Directory database on a domain controller, so a copy of it is a copy of every account's hash. The SAM hive holds only local accounts on the machine it came from. The Group Policy template store holds policy settings rather than account hashes, and The SYSVOL share replicates scripts and policies to domain members.",
    "source": "CompTIA SY0-801 objectives 2.2 (credential access against directory services)",
    "sh": "ok",
    "dom": "d2"
@@ -6236,7 +6236,7 @@
     "Storing session state in the URL"
    ],
    "answer": 0,
-   "explanation": "A stolen cookie is a valid session, so bounding how long it lives and re-checking before sensitive actions limits what the thief can do. Longer password rules harden the door the attacker already passed, disabling MFA removes a control instead of adding one, and storing session state in the URL leaks it further.",
+   "explanation": "A stolen cookie is a valid session, so bounding how long it lives and re-checking before sensitive actions limits what the thief can do. Longer password complexity rules harden the door the attacker already passed, Disabling MFA to reduce prompts removes a control instead of adding one, and Storing session state in the URL leaks it further.",
    "source": "SY0-801 objective 4.4 (identity and access management); original wording",
    "sh": "ok",
    "dom": "d2"
@@ -7847,7 +7847,7 @@
     "Data masking"
    ],
    "answer": 0,
-   "explanation": "Steganography conceals the existence of data inside an innocuous carrier such as an image or audio file. Tokenization and masking replace or redact visible data rather than hiding a payload in a carrier.",
+   "explanation": "Steganography conceals the existence of data inside an innocuous carrier such as an image or audio file. Tokenization and masking replace or redact visible data rather than hiding a payload in a carrier. Homomorphic encryption computes on encrypted data rather than hiding it in a carrier, and Data masking replaces values in a copy so they stay usable but not real.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -7892,7 +7892,7 @@
     "Password spraying"
    ],
    "answer": 3,
-   "explanation": "Spraying tries one or a few common passwords across many accounts, staying under per-account lockout thresholds. Credential stuffing instead replays known breached username/password pairs.",
+   "explanation": "Spraying tries one or a few common passwords across many accounts, staying under per-account lockout thresholds. Credential stuffing instead replays known breached username/password pairs. Pass-the-hash replays a captured hash without knowing the password, and Rainbow table lookup needs a stolen hash rather than a live login attempt.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"

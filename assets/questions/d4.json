@@ -5321,7 +5321,7 @@
     "A memorandum of understanding"
    ],
    "answer": 0,
-   "explanation": "The after-action report is the review that follows the incident: timeline, decisions, what worked, what failed, and the corrective actions with owners. A chain of custody records who held evidence, not what was learned.",
+   "explanation": "The after-action report is the review that follows the incident: timeline, decisions, what worked, what failed, and the corrective actions with owners. A chain of custody records who held evidence, not what was learned. A risk register entry tracks exposure over time, and A memorandum of understanding records an agreement between parties.",
    "source": "CompTIA SY0-801 objectives 4.8 (post-incident activity: lessons learned and after-action reporting)",
    "sh": "ok",
    "dom": "d4"
@@ -5366,7 +5366,7 @@
     "A bootkit"
    ],
    "answer": 0,
-   "explanation": "Living off the land uses the operating system's own signed tools to act, so nothing new is dropped and signature-based detection has little to match. A rootkit hides the attacker's presence rather than using existing binaries.",
+   "explanation": "Living off the land uses the operating system's own signed tools to act, so nothing new is dropped and signature-based detection has little to match. A rootkit hides the attacker's presence rather than using existing binaries. A logic bomb fires on a trigger and is attacker-written code, and A bootkit infects the boot chain before the operating system loads.",
    "source": "CompTIA SY0-801 objectives 4.5 (indicators of compromise and evasion techniques); MITRE ATT&CK signed binary proxy execution",
    "sh": "ok",
    "dom": "d4"
@@ -5561,7 +5561,7 @@
     "A content delivery network"
    ],
    "answer": 0,
-   "explanation": "Blackhole routing discards the traffic by withdrawing the route, which protects the network at the cost of the service that used that address. Rate limiting and shaping keep some service; a CDN absorbs the load.",
+   "explanation": "Blackhole routing discards the traffic by withdrawing the route, which protects the network at the cost of the service that used that address. Rate limiting and shaping keep some service; a CDN absorbs the load. Traffic shaping queues and prioritises traffic rather than discarding it, and A content delivery network absorbs load by spreading it across edge sites.",
    "source": "CompTIA SY0-801 objectives 2.4 (DDoS mitigation techniques)",
    "sh": "ok",
    "dom": "d4"
