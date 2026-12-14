@@ -44,28 +44,38 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
   }
 
   Future<void> _load() async {
-    final width = MediaQuery.of(context).size.width.truncate();
-    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
-    if (size == null || !mounted) return;
-    final ad = BannerAd(
-      adUnitId: AdConfig.bannerUnitId,
-      size: size,
-      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
-      listener: BannerAdListener(
-        onAdLoaded: (_) {
-          debugPrint('${AdsInit.logTag}: banner loaded');
-          if (mounted) setState(() => _loaded = true);
-        },
-        onAdFailedToLoad: (ad, error) {
-          debugPrint(
-            '${AdsInit.logTag}: banner ${error.code} ${error.message}',
-          );
-          ad.dispose();
-        },
-      ),
-    );
-    _ad = ad;
-    await ad.load();
+    // A fixed 320x50 banner, not an anchored adaptive one. The adaptive size
+    // comes from a platform call made before the request, and a device run that
+    // drew no ad also logged nothing at all after ready: exactly what a call
+    // that hangs or throws there looks like from the outside. A fixed size has
+    // nothing to hang on.
+    const size = AdSize.banner;
+    try {
+      final ad = BannerAd(
+        adUnitId: AdConfig.bannerUnitId,
+        size: size,
+        request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+        listener: BannerAdListener(
+          onAdLoaded: (_) {
+            debugPrint('${AdsInit.logTag}: banner loaded');
+            if (mounted) setState(() => _loaded = true);
+          },
+          onAdFailedToLoad: (ad, error) {
+            debugPrint(
+              '${AdsInit.logTag}: banner ${error.code} ${error.message}',
+            );
+            ad.dispose();
+          },
+        ),
+      );
+      _ad = ad;
+      debugPrint(
+        '${AdsInit.logTag}: banner requesting ${AdConfig.bannerUnitId}',
+      );
+      await ad.load();
+    } catch (e) {
+      debugPrint('${AdsInit.logTag}: banner load threw $e');
+    }
   }
 
   @override
