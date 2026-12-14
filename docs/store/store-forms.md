@@ -67,7 +67,7 @@ Apple's App Privacy, same state:
 - Identifiers > Device ID: collected, used for **third-party advertising**.
 - Identifiers > User ID: collected, app functionality.
 - Purchases > Purchase history: collected, app functionality.
-- **Tracking: yes.** `ios/Runner/Info.plist` carries `NSUserTrackingUsageDescription` and the app asks for tracking permission, so the advertising identifier is used for tracking across apps.
+- **Tracking: no.** No app in this fleet asks for tracking permission: `NSUserTrackingUsageDescription` may still sit in `Info.plist`, but nothing requests authorisation, so the advertising identifier is never used for tracking across apps. If a request is added later, this answer changes to yes.
 
 ## What this document does not prove
 

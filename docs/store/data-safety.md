@@ -50,8 +50,10 @@ Apple's App Privacy, same state:
 - Identifiers > Device ID: collected, used for Third-Party Advertising.
 - Identifiers > User ID: collected, App Functionality (the RevenueCat app user ID).
 - Purchases > Purchase History: collected, App Functionality.
-- Tracking: yes. `ios/Runner/Info.plist` carries
-  `NSUserTrackingUsageDescription`, and the app asks for tracking permission.
+- Tracking: no. `ios/Runner/Info.plist` still carries
+  `NSUserTrackingUsageDescription`, but nothing in the app requests tracking
+  authorisation, so the advertising identifier is never used to track the user
+  across apps. If a request is ever added, this answer changes to yes.
 
 ## Answers with ads off (NOT in force; only after the flag flips)
 
@@ -59,7 +61,7 @@ Same as above, except:
 
 - Advertising ID: NOT collected. No advertising or marketing purpose declared.
 - Under Apple's App Privacy, the flip removes Identifiers > Device ID for
-  Third-Party Advertising, and Tracking becomes no.
+  Third-Party Advertising. Tracking is already no, so it does not change.
 - The ads library stays linked and the permissions stay in the merged manifest;
   the SDK is simply never initialised, so no ad request is made.
 
