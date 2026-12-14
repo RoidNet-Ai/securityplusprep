@@ -52,6 +52,18 @@ text itself. Use it for stems, options, explanations and source lines. The mirro
 case needs the same care: Arabic body text on an English screen, which is what the
 glossary shows, must be laid out right to left there.
 
+## 6. A converter at the string boundary is necessary and not sufficient
+
+`localizeDigits` converts a finished string, so every number that goes through
+`context.tr` or an explicit call is covered; a number interpolated straight into a
+`Text` skips it entirely, and the screen shows Latin digits with every other gate
+green. That is what happened in awscloudpractitioner on 2026-12-14: it had the
+converter and the converter's own tests, but no scan over `lib/`, so seven call
+sites rendered unlocalised numbers and nothing noticed until QA planted one. The
+scan in `test/arabic_digit_guard_test.dart` is the half that catches the call
+site; a marker that exempts one must carry its reason on the same line as
+`no-digit-ok:`, and the scan rejects a bare marker.
+
 ## What the paywall may not say, and what it now says
 
 The fourth paywall bullet names read-aloud, not the absence of ads. That is a

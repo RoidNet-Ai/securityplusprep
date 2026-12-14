@@ -85,7 +85,12 @@ void main() {
         if (inner.contains('.tr(')) continue;
         final line = src.substring(0, m.start).split('\n').length;
         final context = lines.sublist(line > 4 ? line - 4 : 0, line).join('\n');
-        if (context.contains('no-digit-ok') || inner.contains('no-digit-ok')) {
+        // An exemption must say why. A bare marker is how a marker list stops
+        // meaning anything: the next reader sees no-digit-ok and cannot tell
+        // whether anyone thought about it.
+        final marker = RegExp(r'no-digit-ok:\s*\S').hasMatch(context) ||
+            RegExp(r'no-digit-ok:\s*\S').hasMatch(inner);
+        if (marker) {
           continue;
         }
         offenders.add('${f.path}:$line ${inner.replaceAll('\n', ' ').trim()}');
@@ -95,7 +100,7 @@ void main() {
         offenders,
         isEmpty,
         reason: 'a number interpolated into a visible string must go through '
-            'localizeDigits (or be marked no-digit-ok with a reason): '
+            'localizeDigits (or be marked no-digit-ok: <reason> on the same line): '
             '${offenders.take(5).join(' | ')}');
   });
 
