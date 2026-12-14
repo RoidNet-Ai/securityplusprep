@@ -562,7 +562,7 @@
    "id": "df-116",
    "q": "Full-disk encryption on endpoints protects against which threat?",
    "choices": [
-    "Denial of service in every single case without any exception or tuning",
+    "Denial of service",
     "Data exposure when a device is lost or stolen",
     "Phishing emails",
     "SQL injection"

@@ -5693,7 +5693,7 @@
     "The DNS resolver cache",
     "The authentication log (auth.log or journald)",
     "The DHCP lease table",
-    "The web server access log in every single case without any exception or tuning"
+    "The web server access log"
    ],
    "answer": 1,
    "explanation": "SSH login attempts are recorded in the authentication log or the systemd journal.",
@@ -5706,12 +5706,12 @@
    "q": "What is the primary purpose of a SIEM?",
    "choices": [
     "Encrypt files at rest",
-    "Block spam at the gateway in every single case without any exception or tuning",
+    "Block spam at the gateway",
     "Centralize and correlate security events for detection and response",
     "Assign IP addresses"
    ],
    "answer": 2,
-   "explanation": "A SIEM aggregates logs from many sources, correlates events and raises alerts. Encrypt files at rest is a storage control, Block spam at the gateway in every single case without any exception or tuning is a mail filter, and Assign IP addresses is DHCP.",
+   "explanation": "A SIEM aggregates logs from many sources, correlates events and raises alerts. Encrypt files at rest is a storage control, Block spam at the gateway is a mail filter, and Assign IP addresses is DHCP.",
    "source": "SY0-801 objective 4.4 (alerting and monitoring); NIST Cybersecurity Framework 2.0 (nist.gov): Detect function",
    "sh": "ok",
    "dom": "d4"
@@ -5721,7 +5721,7 @@
    "q": "An EDR agent is installed on endpoints primarily to",
    "choices": [
     "cache web pages",
-    "increase screen resolution in every single case without any exception or tuning",
+    "increase screen resolution",
     "manage printers",
     "record and respond to suspicious process and file activity"
    ],
@@ -5738,7 +5738,7 @@
     "Multi-factor authentication",
     "A longer password only",
     "A password hint",
-    "Single sign-on banners in every single case without any exception or tuning"
+    "Single sign-on banners"
    ],
    "answer": 0,
    "explanation": "MFA requires a second factor, so a stolen password alone is not enough to sign in.",
@@ -5768,7 +5768,7 @@
     "reimage every machine at once",
     "notify the press",
     "stop the threat from spreading while preserving evidence",
-    "restore all backups immediately in every single case without any exception or tuning"
+    "restore all backups immediately"
    ],
    "answer": 2,
    "explanation": "Containment isolates affected systems to limit spread and buys time for eradication and recovery.",
@@ -5780,13 +5780,13 @@
    "id": "df-111",
    "q": "Which patching strategy best reduces exposure to known exploited vulnerabilities?",
    "choices": [
-    "Never patch production systems in every single case without any exception or tuning",
+    "Never patch production systems",
     "Patch everything once a year",
     "Patch only the newest servers",
     "Prioritize actively exploited and internet-facing systems first"
    ],
    "answer": 3,
-   "explanation": "Risk-based patching starts with exploited vulnerabilities and exposed assets. Never patch production systems in every single case without any exception or tuning leaves known exploited flaws open, Patch everything once a year lets a critical fix wait months, and Patch only the newest servers ignores the exposed legacy systems attackers favour.",
+   "explanation": "Risk-based patching starts with exploited vulnerabilities and exposed assets. Never patch production systems leaves known exploited flaws open, Patch everything once a year lets a critical fix wait months, and Patch only the newest servers ignores the exposed legacy systems attackers favour.",
    "source": "SY0-801 objective 4.3 (vulnerability management); CISA guidance (cisa.gov): Known Exploited Vulnerabilities catalog",
    "sh": "ok",
    "dom": "d4"
@@ -5796,12 +5796,12 @@
    "q": "A honeypot is used to",
    "choices": [
     "attract attackers and study their methods without risking real assets",
-    "balance server load in every single case without any exception or tuning",
+    "balance server load",
     "store backups",
     "speed up DNS"
    ],
    "answer": 0,
-   "explanation": "A honeypot is a decoy system that reveals attacker behavior when touched. balance server load in every single case without any exception or tuning describes a load balancer, store backups describes a backup target, and speed up DNS describes a resolver cache.",
+   "explanation": "A honeypot is a decoy system that reveals attacker behavior when touched. balance server load describes a load balancer, store backups describes a backup target, and speed up DNS describes a resolver cache.",
    "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"
@@ -5810,13 +5810,13 @@
    "id": "df-113",
    "q": "Which header-based control protects a website from clickjacking?",
    "choices": [
-    "Accept-Encoding in every single case without any exception or tuning",
+    "Accept-Encoding",
     "X-Frame-Options or frame-ancestors in CSP",
     "Server header",
     "ETag"
    ],
    "answer": 1,
-   "explanation": "Framing restrictions stop the page being embedded in a malicious overlay. Accept-Encoding in every single case without any exception or tuning negotiates compression, Server header advertises software rather than restricting framing, and ETag identifies a cached version.",
+   "explanation": "Framing restrictions stop the page being embedded in a malicious overlay. Accept-Encoding negotiates compression, Server header advertises software rather than restricting framing, and ETag identifies a cached version.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -5828,10 +5828,10 @@
     "They block updates",
     "They slow down the CPU",
     "They are publicly documented and the first thing attackers try",
-    "They use too much memory in every single case without any exception or tuning"
+    "They use too much memory"
    ],
    "answer": 2,
-   "explanation": "Default credentials appear in vendor manuals and attacker wordlists. They block updates is not why vendor defaults are dangerous, They slow down the CPU describes performance rather than exposure, and They use too much memory in every single case without any exception or tuning is a performance claim with no basis.",
+   "explanation": "Default credentials appear in vendor manuals and attacker wordlists. They block updates is not why vendor defaults are dangerous, They slow down the CPU describes performance rather than exposure, and They use too much memory is a performance claim with no basis.",
    "source": "SY0-801 domain 4 (Security Operations); NIST Cybersecurity Framework 2.0 (nist.gov): Protect function, configuration management",
    "sh": "ok",
    "dom": "d4"
@@ -5841,7 +5841,7 @@
    "q": "Which practice best limits lateral movement with stolen admin credentials?",
    "choices": [
     "Domain admin for daily email",
-    "One shared admin account for the whole team in every single case without any exception or tuning",
+    "One shared admin account for the whole team",
     "Writing credentials in a wiki",
     "Separate tiered admin accounts used only for admin tasks"
    ],
@@ -5856,7 +5856,7 @@
    "q": "What does a baseline configuration give a security team?",
    "choices": [
     "A known-good reference to detect drift and harden consistently",
-    "Automatic compliance with every law in every single case without any exception or tuning",
+    "Automatic compliance with every law",
     "Free penetration testing",
     "A faster CPU"
    ],
@@ -5872,11 +5872,11 @@
    "choices": [
     "Number of dashboards",
     "Mean time to respond (MTTR)",
-    "Total log storage size in every single case without any exception or tuning",
+    "Total log storage size",
     "Firewall rule count"
    ],
    "answer": 1,
-   "explanation": "MTTR measures the time from detection to containment or resolution. Number of dashboards measures tooling rather than speed, Total log storage size in every single case without any exception or tuning measures retention rather than response, and Firewall rule count measures configuration size.",
+   "explanation": "MTTR measures the time from detection to containment or resolution. Number of dashboards measures tooling rather than speed, Total log storage size measures retention rather than response, and Firewall rule count measures configuration size.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -5885,7 +5885,7 @@
    "id": "df-120",
    "q": "A vulnerability scanner differs from a penetration test because the scanner",
    "choices": [
-    "always proves business impact in every single case without any exception or tuning",
+    "always proves business impact",
     "replaces monitoring",
     "automatically lists known weaknesses without exploiting them deeply",
     "requires physical access"

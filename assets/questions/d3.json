@@ -3995,7 +3995,7 @@
    "id": "df-105",
    "q": "Which backup property matters most for ransomware recovery?",
    "choices": [
-    "Backups on the same live volume in every single case without any exception or tuning",
+    "Backups on the same live volume",
     "Tested, offline or immutable copies",
     "Backups only of user documents",
     "A single daily copy"
@@ -4013,7 +4013,7 @@
     "speeding up browsing",
     "reducing cabling costs",
     "limiting how far an intruder can move between systems",
-    "removing the need for patching in every single case without any exception or tuning"
+    "removing the need for patching"
    ],
    "answer": 2,
    "explanation": "Segments with filtered traffic contain a compromise instead of letting it spread flatly.",

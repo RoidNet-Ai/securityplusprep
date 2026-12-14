@@ -4358,7 +4358,7 @@
     "It replaces patching",
     "Most breaches involve a human element like phishing or credential misuse",
     "It boosts wifi speed",
-    "Regulations forbid technical controls in every single case without any exception or tuning"
+    "Regulations forbid technical controls"
    ],
    "answer": 1,
    "explanation": "Training reduces phishing success and improves reporting of suspicious activity.",
