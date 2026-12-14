@@ -6250,7 +6250,7 @@
     "6443"
    ],
    "answer": 2,
-   "explanation": "etcd serves client requests on TCP 2379 (2380 is peer traffic). 8200 is a secrets-manager API, 9090 is a metrics and admin web port, and 6443 is the Kubernetes API server.",
+   "explanation": "etcd serves client requests on TCP 2379 (2380 is peer traffic). 8200 is the Vault API, 9090 is a Prometheus and Cockpit web port, and 6443 is the Kubernetes API server.",
    "source": "etcd documentation; IANA registry",
    "sh": "ok",
    "dom": "d3"
