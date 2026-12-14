@@ -2877,3 +2877,34 @@ pt-107
 pt-113
 pt-116
 pt-117
+
+[acronym-pass-20261214f] 25
+# Sixth batch: ARP, NAT, IMAPS, API, UDP (623, 1900), IP protocol 51/112, TCP
+# 1723, RC4/3DES, GPU, IT, TKIP (sp-014 also stops naming WPA2 where the
+# English says TKIP), EAP, URL, SIM, DNSSEC, AP, CVSS, DAST/SAST, PKI, OS, DLP,
+# RAID 0. sp-100 gained both the shadow-IT name and the DLP name.
+pb-091
+pt-058
+pt-064
+pt-082
+pt-117
+pt-120
+pt-121
+pt-126
+pt-127
+pt-129
+sp-004
+sp-007
+sp-010
+sp-014
+sp-018
+sp-022
+sp-043
+sp-071
+sp-074
+sp-077
+sp-080
+sp-091
+sp-099
+sp-100
+sp-111
