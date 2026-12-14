@@ -1106,7 +1106,7 @@
     "No encryption"
    ],
    "answer": 0,
-   "explanation": "Without authentication anyone can inject messages, which can trigger privileged consumers.",
+   "explanation": "Without authentication anyone can inject messages, which can trigger privileged consumers. Public queue removes the boundary entirely. Shared key authenticates the queue rather than the producer, so every holder looks the same. No encryption hides the content from nobody who can already write to the queue.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1151,7 +1151,7 @@
     "Port security"
    ],
    "answer": 3,
-   "explanation": "Limiting allowed MAC addresses per port stops an unknown device from joining the segment.",
+   "explanation": "Limiting allowed MAC addresses per port stops an unknown device from joining the segment. QoS prioritises traffic and admits any device that connects. VLAN trunking carries many VLANs over one link and filters no device. STP prevents switching loops and does not decide who may join.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1421,7 +1421,7 @@
     "It stores data"
    ],
    "answer": 1,
-   "explanation": "One hardened, audited entry point is easier to protect than many exposed management ports.",
+   "explanation": "One hardened, audited entry point is easier to protect than many exposed management ports. It is public describes the failure mode, not the design. It replaces firewalls removes a layer instead of adding one. It stores data turns a control point into a place worth attacking for content.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1676,7 +1676,7 @@
     "Public sharing"
    ],
    "answer": 2,
-   "explanation": "Encryption makes an exposed snapshot unreadable, and sharing should be blocked by policy.",
+   "explanation": "Encryption makes an exposed snapshot unreadable, and sharing should be blocked by policy. No review means nobody notices the snapshot was public at all. Shared account removes the attribution that would show who published it. Public sharing is the exposure itself rather than a fix.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"

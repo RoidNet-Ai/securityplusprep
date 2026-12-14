@@ -3446,7 +3446,7 @@
     "Tool abuse"
    ],
    "answer": 3,
-   "explanation": "Approved tools such as remote management suites are already allowed through the firewall.",
+   "explanation": "Approved tools such as remote management suites are already allowed through the firewall. Skimming of the stripe copies card data at a reader. Smurfing floods a victim with spoofed broadcast replies. Pharming redirects a name to an attacker's host.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -4631,7 +4631,7 @@
     "Zero day"
    ],
    "answer": 2,
-   "explanation": "Defaults are public knowledge, so changing them at install time is a basic hardening step.",
+   "explanation": "Defaults are public knowledge, so changing them at install time is a basic hardening step. Buffer overflow writes past a buffer's bounds in code. Race condition exploits timing between operations. Zero day is a flaw with no fix available yet.",
    "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
    "sh": "ok",
    "dom": "d2"

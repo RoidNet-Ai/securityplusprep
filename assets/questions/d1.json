@@ -513,7 +513,7 @@
     "Higher cooling costs only, because the cold aisle loses its separation from the room"
    ],
    "answer": 0,
-   "explanation": "Physical access bypasses most logical controls; door props defeat access control entirely.",
+   "explanation": "Physical access bypasses most logical controls, and a propped door defeats access control entirely. Slower network speeds, because warm air raises the temperature of the switching gear describes a performance effect that heat may cause, not what an open door admits. Static electricity, because dry air in the room damages components on contact is a humidity claim. Higher cooling costs only, because the cold aisle loses its separation from the room is the cost, and it leaves out the access itself.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -2758,7 +2758,7 @@
     "Allow every cipher suite for client compatibility"
    ],
    "answer": 2,
-   "explanation": "A strict server-side policy removes the weaker options an attacker would try to negotiate.",
+   "explanation": "A strict server-side policy removes the weaker options an attacker would try to negotiate. Use a certificate signed by an internal CA settles who the server is, not which cipher is chosen. Use HTTP instead removes the negotiation and the protection with it. Allow every cipher suite for client compatibility is the configuration that permits the downgrade.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -3538,7 +3538,7 @@
     "Password policy"
    ],
    "answer": 2,
-   "explanation": "A shared calendar exposes collisions in time and dependencies before they cause an outage.",
+   "explanation": "A shared calendar exposes collisions in time and dependencies before they cause an outage. Backup plan defines how to recover and does not schedule the work. Asset tag identifies a device. Password policy governs credentials and says nothing about deployments.",
    "source": "SY0-801 objective 1.2 (change management)",
    "sh": "ok",
    "dom": "d1"
@@ -3583,7 +3583,7 @@
     "Ticket age"
    ],
    "answer": 1,
-   "explanation": "Failure rate ties change management quality to outcomes, which guides process improvement.",
+   "explanation": "Failure rate ties change management quality to outcomes, which guides process improvement. Seat count in the office measures occupancy. Deployment count shows how often change happens, not how often it breaks. Ticket age shows how long work waits.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"

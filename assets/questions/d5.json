@@ -1676,7 +1676,7 @@
     "Mandatory vacation for all staff"
    ],
    "answer": 0,
-   "explanation": "Dividing steps, such as requesting and approving payments, makes fraud require collusion.",
+   "explanation": "Dividing steps, such as requesting and approving payments, makes fraud require collusion. Job rotation moves a person between roles over time and leaves each single step intact. Mandatory vacation makes an absence visible and does not split the task. Mandatory vacation for all staff repeats that at the whole-team scale.",
    "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"

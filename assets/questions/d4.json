@@ -1016,7 +1016,7 @@
     "An email alias only"
    ],
    "answer": 2,
-   "explanation": "A matrix defines who is called, when and by whom, which removes delay at the worst moment.",
+   "explanation": "A matrix defines who is called, when and by whom, which removes delay at the worst moment. A weekly meeting meets on its schedule and not on the incident's. A shared spreadsheet lists contacts and has been tested by nobody. An email alias only reaches whoever watches the inbox.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -1496,7 +1496,7 @@
     "Firewall logs"
    ],
    "answer": 2,
-   "explanation": "SaaS audit logs record in-application actions such as file shares and permission changes.",
+   "explanation": "SaaS audit logs record in-application actions such as file shares and permission changes. Print server logs record print jobs only. DNS logs for the tenant show names looked up, not what was done in the app. Firewall logs show connections to the service, not activity inside it.",
    "source": "SY0-801 objective 4.8 (investigation data and artifacts)",
    "sh": "ok",
    "dom": "d4"
@@ -2591,7 +2591,7 @@
     "SNMP"
    ],
    "answer": 2,
-   "explanation": "LDAP reads and writes directory objects. LDAPS or StartTLS should protect the connection.",
+   "explanation": "LDAP reads and writes directory objects, and LDAPS or StartTLS should protect the connection. SMTP carries mail. FTP transfers files. SNMP reports device state.",
    "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
@@ -2831,7 +2831,7 @@
     "Account expiration"
    ],
    "answer": 0,
-   "explanation": "Lockout limits online guessing, but it can be abused for denial of service against users.",
+   "explanation": "Lockout limits online guessing, but it can be abused for denial of service against users. Password history blocks reuse of an old password. Password complexity widens the character set and allows unlimited attempts. Account expiration closes an account on a date, not after failed attempts.",
    "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
