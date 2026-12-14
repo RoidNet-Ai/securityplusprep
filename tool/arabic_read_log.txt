@@ -2814,3 +2814,35 @@ pb-052
 pb-054
 pb-055
 pb-060
+
+[acronym-pass-20261214d] 25
+# Fourth batch, the largest of the pass: JS, WEP, XSS, DES/3DES, C2, HR, VPN,
+# NTLM, CA, AMSI, IPS, NDA, ICS, CAM, ID, URL, OS, JIT, SMS, RDP, and TCP on
+# the four port questions (SSH 22, LDAPS 636, Telnet 23, IMAP 143), where the
+# English names the protocol and the Arabic had only the number. JS, AMSI and
+# CAM joined tool/arabic_terms.txt.
+pb-017
+pb-040
+pb-060
+pb-061
+pb-062
+pb-069
+pb-070
+pb-072
+pb-073
+pb-078
+pb-081
+pb-083
+pb-089
+pb-091
+pb-094
+pb-097
+pb-098
+pb-107
+pb-110
+pb-116
+pb-122
+pt-004
+pt-008
+pt-012
+pt-014
