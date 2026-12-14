@@ -3410,9 +3410,9 @@
    "id": "d5q-0235",
    "q": "Which communication practice applies during an incident?",
    "choices": [
-    "Post details on social media",
-    "Email the whole company details",
-    "Discuss in public places",
+    "Post details on social media, because a public statement reaches staff and customers at once",
+    "Email the whole company details, because everyone needs to know what happened",
+    "Discuss in public places, because an open conversation surfaces information faster",
     "Share information on a need to know basis through approved channels"
    ],
    "answer": 3,

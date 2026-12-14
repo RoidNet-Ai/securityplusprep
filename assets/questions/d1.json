@@ -1117,9 +1117,9 @@
    "id": "d1q-0030",
    "q": "What does a digital signature prove about a message?",
    "choices": [
-    "That the recipient is authorised",
-    "That it was delivered on time",
-    "That it is encrypted",
+    "That the recipient is authorised, because the signature binds the message to them",
+    "That it was delivered on time, because the signature carries the signing timestamp",
+    "That it is encrypted, because the signature hides the content from anyone else",
     "That it came from the holder of the private key and was not altered"
    ],
    "answer": 3,
@@ -1403,9 +1403,9 @@
    "q": "What is the security purpose of a sandbox in change testing?",
    "choices": [
     "To run untrusted code or configurations with limited impact",
-    "To speed up compilation",
-    "To store backups",
-    "To encrypt test data"
+    "To speed up compilation, because the isolated build cache is reused across runs",
+    "To store backups, because the sandbox keeps a copy of the previous configuration",
+    "To encrypt test data, because the environment holds a copy of production records"
    ],
    "answer": 0,
    "explanation": "A sandbox isolates the test from production so failures or malicious payloads cannot reach live systems or data.",
@@ -1612,10 +1612,10 @@
    "id": "d1q-0065",
    "q": "What distinguishes pseudonymisation from anonymisation?",
    "choices": [
-    "Anonymised data is always encrypted",
-    "Pseudonymisation applies only to images",
+    "Anonymised data is always encrypted, because encryption is what removes the identifier",
+    "Pseudonymisation applies only to images, because faces are the identifier most often removed",
     "Pseudonymised data can be re-linked with additional data; anonymised cannot",
-    "They are identical"
+    "They are identical, because both replace the identifier with something else"
    ],
    "answer": 2,
    "explanation": "Pseudonymised records keep a mapping that allows re-identification, so they remain personal data. True anonymisation removes the link permanently.",
@@ -2992,10 +2992,10 @@
    "id": "d1q-0157",
    "q": "Which cryptographic control supports non-repudiation of a transaction?",
    "choices": [
-    "A hash published internally",
-    "Compression of the record",
+    "A hash published internally, because the published digest can be checked later",
+    "Compression of the record, because a smaller record is easier to archive",
     "A digital signature with a private key held only by the signer",
-    "A symmetric session key"
+    "A symmetric session key, because both parties hold the same key for the exchange"
    ],
    "answer": 2,
    "explanation": "Only the signer can produce the signature, so they cannot credibly deny it later, provided key custody is proven.",
@@ -3083,9 +3083,9 @@
    "q": "Which statement about a security baseline for endpoints is correct?",
    "choices": [
     "It defines the required settings that every endpoint must meet",
-    "It is optional guidance",
-    "It applies only to servers",
-    "It is set by each user"
+    "It is optional guidance, because teams adopt the settings that suit their hardware",
+    "It applies only to servers, because workstations vary too much to standardise",
+    "It is set by each user, because they know which settings their work needs"
    ],
    "answer": 0,
    "explanation": "A baseline is the enforced minimum, and compliance scanning reports endpoints that fall below it.",
@@ -6271,9 +6271,9 @@
    "q": "A web application accepts a signed token from a browser and trusts the permissions written inside it. Which flaw matters most here?",
    "choices": [
     "The token's signature is not verified, so a client can edit the claims",
-    "The token is too long for a cookie",
-    "The token uses base64 encoding",
-    "The token expires after an hour"
+    "The token is too long for a cookie, because browsers reject values past 4 KB",
+    "The token uses base64 encoding, because the encoding hides the claims from the client",
+    "The token expires after an hour, because a short lifetime limits how long a claim holds"
    ],
    "answer": 0,
    "explanation": "A JSON Web Token carries its claims in clear text, so the signature is the only thing that makes it trustworthy. If the application reads the claims without verifying the signature, a client can rewrite its own role.",

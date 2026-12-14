@@ -1115,10 +1115,10 @@
    "id": "d2q-0069",
    "q": "Which is a tactic, technique or procedure rather than an indicator?",
    "choices": [
-    "A domain name",
+    "A domain name, because it identifies the infrastructure the actor uses today",
     "A sequence of behaviours describing how an actor operates",
-    "A malicious file hash",
-    "An IP address"
+    "A malicious file hash, because it identifies one sample the actor deployed",
+    "An IP address, because it identifies a host the actor controlled at the time"
    ],
    "answer": 1,
    "explanation": "TTPs describe behaviour and outlive infrastructure changes, which makes them more durable intelligence than hashes or IPs.",

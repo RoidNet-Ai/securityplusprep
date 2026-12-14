@@ -4280,10 +4280,10 @@
    "id": "d4q-0288",
    "q": "What is shadow IT in asset management terms?",
    "choices": [
-    "Backup systems used after hours",
-    "Systems hidden by a firewall",
+    "Backup systems used after hours, because they run outside the change window and are rarely inventoried",
+    "Systems hidden by a firewall, because the network team cannot see what sits behind a permitted rule",
     "Systems and services used without the organization's knowledge or approval",
-    "Systems running in a dark data center"
+    "Systems running in a dark data center, because an unmanned site still consumes power and network"
    ],
    "answer": 2,
    "explanation": "Unapproved assets are outside inventory, patching, and monitoring, so they create data exposure and compliance gaps.",
@@ -4595,9 +4595,9 @@
    "id": "d4q-0309",
    "q": "What is a bug bounty program?",
    "choices": [
-    "A tool that scans internal servers",
-    "A legal hold on logs",
-    "An insurance policy for breaches",
+    "A tool that scans internal servers, because it finds the flaws the researchers would report",
+    "A legal hold on logs, because the evidence must survive until the case closes",
+    "An insurance policy for breaches, because the payout covers the cost of a reported flaw",
     "A program that pays outside researchers for valid vulnerability reports"
    ],
    "answer": 3,
@@ -5646,9 +5646,9 @@
    "q": "Which practice lets a deployment pipeline prove that the artifact it ships was built from the reviewed commit?",
    "choices": [
     "Signing the artifact and verifying its signature and provenance before deploy",
-    "Compressing the artifact before upload",
-    "Scanning the artifact after deploy",
-    "Storing the artifact in a private bucket"
+    "Compressing the artifact before upload, because a smaller file transfers faster to the registry",
+    "Scanning the artifact after deploy, because the running service can be checked in place",
+    "Storing the artifact in a private bucket, because only the pipeline can read what it wrote"
    ],
    "answer": 0,
    "explanation": "A signature over the artifact plus provenance ties the bytes being deployed to the build that produced them, so a swapped artifact fails verification. Compressing changes only size, a scan after deploy runs too late and looks for malware rather than origin, and a private bucket limits who can read the artifact but proves nothing about who built it.",
@@ -7378,10 +7378,10 @@
    "id": "pb-102",
    "q": "Several servers never print anything, yet the Print Spooler service runs on all of them. An analyst cites spooler vulnerabilities. What is the best hardening step?",
    "choices": [
-    "Restart the spooler weekly",
+    "Restart the spooler weekly, because a fresh process clears any state the attacker left",
     "Disable the Print Spooler service on servers that do not need to print",
-    "Change the spooler's display name",
-    "Move spooler logs to another disk"
+    "Change the spooler's display name, because a renamed service is harder to target by name",
+    "Move spooler logs to another disk, because a separate volume keeps the evidence intact"
    ],
    "answer": 1,
    "explanation": "Disabling unneeded services reduces the attack surface; PrintNightmare-class flaws only matter where the spooler runs.",
@@ -7544,9 +7544,9 @@
    "q": "An internet scan shows RDP (3389) open on a production server, and brute-force attempts fill the logs. What is the correct fix?",
    "choices": [
     "Remove direct exposure; require VPN or an RD Gateway with MFA and NLA",
-    "Disable the firewall temporarily",
-    "Rename the administrator account",
-    "Change RDP to port 3390"
+    "Disable the firewall temporarily, because the brute-force traffic then bypasses the filter",
+    "Rename the administrator account, because the default name is what the attempts target",
+    "Change RDP to port 3390, because a non-default port is no longer found by the scan"
    ],
    "answer": 0,
    "explanation": "RDP must not face the internet; gateway/VPN access with MFA and network-level authentication is the standard.",
@@ -7962,10 +7962,10 @@
    "id": "sp-070",
    "q": "What is the main purpose of a honeypot?",
    "choices": [
-    "To speed up the network",
+    "To speed up the network, because the decoy answers requests the real servers would take",
     "To act as a decoy that detects and studies attacker behaviour",
-    "To block all inbound mail",
-    "To cache web pages"
+    "To block all inbound mail, because the decoy accepts every message and studies it",
+    "To cache web pages, because the decoy stores the content attackers try to fetch"
    ],
    "answer": 1,
    "explanation": "Honeypots are decoy systems with no production value, so any interaction is suspicious and reveals attacker tactics.",
