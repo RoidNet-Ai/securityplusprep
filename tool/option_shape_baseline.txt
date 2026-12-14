@@ -6,4 +6,4 @@
 # option this cycle, aws at or under 28%. Reach them by lengthening thin
 # distractors into real mechanisms, never by truncating a key.
 items=2179
-keylongest=803
+keylongest=789

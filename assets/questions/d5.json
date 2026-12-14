@@ -2585,9 +2585,9 @@
    "id": "d5q-0179",
    "q": "Which statement best describes an attestation?",
    "choices": [
-    "A password rotation schedule",
-    "A network diagram",
-    "A backup log",
+    "A password rotation schedule, because it shows the controls are operated on time",
+    "A network diagram, because it shows which systems hold the regulated data",
+    "A backup log, because it proves the recovery control was exercised last quarter",
     "A formal statement by a third party confirming controls meet criteria"
    ],
    "answer": 3,

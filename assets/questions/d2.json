@@ -860,10 +860,10 @@
    "id": "d2q-0050",
    "q": "Which indicator best suggests a compromised service account rather than a human account?",
    "choices": [
-    "A password change",
-    "A new profile photo",
+    "A password change, because a service account should never have its secret rotated",
+    "A new profile photo, because service accounts do not set one anywhere",
     "API calls at a constant rate around the clock from a new location",
-    "Logins at 9am on weekdays"
+    "Logins at 9am on weekdays, because no automated job runs on a working schedule"
    ],
    "answer": 2,
    "explanation": "Automation does not sleep, so round-the-clock uniform activity from an unfamiliar address is a strong signal for a stolen service credential.",
@@ -4011,9 +4011,9 @@
    "q": "Which tool compares current settings to an approved baseline to detect unauthorized changes?",
    "choices": [
     "Configuration management or file integrity monitoring",
-    "Password vault",
-    "Load balancer",
-    "Packet shaper"
+    "Password vault, because it stores the credentials that protect the configuration",
+    "Load balancer, because it holds the health checks that define the approved state",
+    "Packet shaper, because it records the traffic profile of each approved service"
    ],
    "answer": 0,
    "explanation": "Monitoring for drift highlights changes that could signal compromise or mistakes, and lets teams restore the baseline.",
@@ -4761,9 +4761,9 @@
    "q": "Which behavior suggests an insider preparing data theft?",
    "choices": [
     "Copying large volumes to personal storage before resigning",
-    "Reading email",
-    "Attending training",
-    "Updating a password"
+    "Reading email, because a departing employee reviews old threads before they leave",
+    "Attending training, because the sessions cover how to handle customer records",
+    "Updating a password, because the change shows the account is still in active use"
    ],
    "answer": 0,
    "explanation": "Unusual downloads around resignation or discipline are classic insider indicators, and they are reviewed by security and HR.",

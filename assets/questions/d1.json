@@ -492,9 +492,9 @@
    "id": "pb-112",
    "q": "A firewall admin adds a temporary 'any-any' rule to fix an outage. Six months later it is still there. What process failed?",
    "choices": [
-    "Nothing failed",
-    "The rule needs a better name",
-    "The firewall needs more RAM",
+    "Nothing failed, because a temporary rule is expected to stay in place",
+    "The rule needs a better name, because a clear label would have marked it temporary",
+    "The firewall needs more RAM, because a large ruleset slows every packet decision",
     "Change management: temporary rules need expiry, review and removal"
    ],
    "answer": 3,
@@ -1267,10 +1267,10 @@
    "id": "d1q-0040",
    "q": "A wildcard certificate for *.example.com is deployed on a shared hosting platform. What is the main risk?",
    "choices": [
-    "It cannot be renewed",
+    "It cannot be renewed, because the CA refuses to reissue a name that covers many hosts",
     "A compromise on one host can be reused against every subdomain",
-    "It disables TLS 1.3",
-    "It prevents OCSP checks"
+    "It disables TLS 1.3, because wildcard names are not permitted in the newer handshake",
+    "It prevents OCSP checks, because a wildcard has no single serial number to look up"
    ],
    "answer": 1,
    "explanation": "The same private key protects every matching hostname, so theft from the weakest host enables impersonation of all of them.",
@@ -2617,10 +2617,10 @@
    "id": "d1q-0132",
    "q": "Which statement about camera coverage in a secure facility is correct?",
    "choices": [
-    "Cameras work only in daylight",
+    "Cameras work only in daylight, because the sensors need ambient light to resolve a face",
     "Coverage must include entrances and sensitive areas with recorded retention",
-    "Cameras replace access control",
-    "Cameras do not need retention rules"
+    "Cameras replace access control, because a recorded entry is as strong as a locked door",
+    "Cameras do not need retention rules, because footage is overwritten automatically"
    ],
    "answer": 1,
    "explanation": "Cameras are detective controls that support investigation, so placement and retention matter, and they never replace prevention.",
@@ -3097,10 +3097,10 @@
    "id": "d1q-0164",
    "q": "Which practice best protects an encryption key used for backups?",
    "choices": [
-    "Keep it on the same backup medium",
+    "Keep it on the same backup medium, because the key travels with the data it protects",
     "Store it separately from the backup media under different access control",
-    "Store it on the same tape",
-    "Publish it for recovery"
+    "Store it on the same tape, because one restore then needs only a single piece of media",
+    "Publish it for recovery, because any operator must be able to restore without approval"
    ],
    "answer": 1,
    "explanation": "Separation means theft of the media does not yield the key, and recovery still requires an authorised request.",
@@ -6256,9 +6256,9 @@
    "q": "A user signs in to a laptop with a fingerprint, and the same credential also signs them in on their phone without re-enrolling. Which technology makes that work?",
    "choices": [
     "A passkey, a FIDO2 credential that the platform can sync between the user's devices",
-    "A TOTP secret stored on the laptop",
-    "A smart card with a client certificate",
-    "A hardware security key bound to one device"
+    "A TOTP secret stored on the laptop, because the phone can read the same seed from the cloud",
+    "A smart card with a client certificate, because the certificate is copied to both devices",
+    "A hardware security key bound to one device, because the key pairs with the phone on first use"
    ],
    "answer": 0,
    "explanation": "A passkey is a FIDO2 credential whose private key is held by the platform and can be synced through the user's account, so the same credential works on several devices. A hardware key is bound to the device it is plugged into.",

@@ -1341,9 +1341,9 @@
    "q": "Which practice validates a compensating control for an unpatchable system?",
    "choices": [
     "Testing that the control actually blocks the exploit path",
-    "Assuming it works",
-    "Documenting only",
-    "Reviewing annually"
+    "Assuming it works, because a documented design is enough for the auditor",
+    "Documenting only, because the register records the control and its owner",
+    "Reviewing annually, because the yearly cycle catches any change to the threat"
    ],
    "answer": 0,
    "explanation": "A compensating control only reduces risk if it demonstrably blocks the path, so it must be tested like any other control.",
@@ -1866,9 +1866,9 @@
    "q": "Why must devices and the SIEM use synchronized time sources such as NTP?",
    "choices": [
     "So events from different systems can be correlated in the correct order",
-    "So passwords expire sooner",
-    "So firewalls can encrypt traffic",
-    "So backups run faster"
+    "So passwords expire sooner, because the clock also drives the rotation schedule",
+    "So firewalls can encrypt traffic, because the handshake needs a shared timestamp",
+    "So backups run faster, because the scheduler picks the quietest window of the night"
    ],
    "answer": 0,
    "explanation": "Accurate, consistent timestamps are required to build a reliable timeline across systems during investigation and for legal evidence.",
@@ -4640,9 +4640,9 @@
    "id": "d4q-0313",
    "q": "Why do teams schedule scans with the service owners' knowledge?",
    "choices": [
-    "To hide results from managers",
-    "To avoid ever finding flaws",
-    "To reduce the number of assets",
+    "To hide results from managers, because the report stays with the scanning team",
+    "To avoid ever finding flaws, because the owners can veto a scan of their systems",
+    "To reduce the number of assets, because the inventory shrinks with each scan",
     "To avoid disrupting fragile systems and to plan around business hours"
    ],
    "answer": 3,
@@ -7991,9 +7991,9 @@
    "q": "What does the CVSS score communicate about a vulnerability?",
    "choices": [
     "Standardized severity based on exploitability and impact metrics",
-    "The vendor name",
-    "The patch download size",
-    "Its market price"
+    "The vendor name, because the score is calculated from the vendor's own severity rating",
+    "The patch download size, because a larger patch means a wider change to the code base",
+    "Its market price, because brokers publish a value for each unpatched flaw they sell"
    ],
    "answer": 0,
    "explanation": "CVSS provides a common 0-10 severity scoring framework from exploitability and impact characteristics, aiding prioritization.",

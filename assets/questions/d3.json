@@ -635,10 +635,10 @@
    "id": "d3q-0043",
    "q": "Which statement about a warm site is correct?",
    "choices": [
-    "It is only a contract",
+    "It is only a contract, because the site provides space and power on paper alone",
     "It has infrastructure ready but needs data and configuration",
-    "It is fully live",
-    "It has no hardware"
+    "It is fully live, because the site runs production traffic before the disaster",
+    "It has no hardware, because the equipment is rented only when the plan is invoked"
    ],
    "answer": 1,
    "explanation": "A warm site balances cost against recovery time by pre-installing hardware and restoring data on failover.",
