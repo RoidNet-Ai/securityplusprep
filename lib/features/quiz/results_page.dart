@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/l10n/explanation_text.dart';
+import '../../core/l10n/plural.dart';
 import '../../core/theme/app_theme.dart';
 import '../paywall/paywall_page.dart';
 import 'session.dart';
@@ -13,7 +14,23 @@ class ResultsPage extends ConsumerWidget {
   const ResultsPage({super.key, required this.outcome});
   final QuizOutcome outcome;
 
-  String _fmt(int sec) => '${sec ~/ 60}m ${sec % 60}s';
+  /// The elapsed time as words, not as a code-built "1m 35s".
+  ///
+  /// The old helper produced Latin units, and a translated string cannot fix
+  /// them: tr() converts the digits of what it is handed, but it cannot read
+  /// "m" and "s" as words to translate, so an Arabic card carried Latin
+  /// units under an Arabic label. The app already counts nouns with
+  /// [countPhrase], which knows the Arabic forms for one, two, few and many,
+  /// so the duration is built the same way every other count is.
+  String _duration(int sec, String lang) {
+    final minutes = sec ~/ 60;
+    final seconds = sec % 60;
+    final parts = <String>[
+      if (minutes > 0) countPhrase(minutes, countMinutes, lang),
+      if (seconds > 0 || minutes == 0) countPhrase(seconds, countSeconds, lang),
+    ];
+    return parts.join(lang == 'ar' ? ' و' : ' ');
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -57,7 +74,11 @@ class ResultsPage extends ConsumerWidget {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 4),
-                  Text(context.tr('resultsTime', {'time': _fmt(outcome.secondsUsed)})),
+                  Text(context.tr('resultsTime', {
+                    'time': _duration(
+                        outcome.secondsUsed,
+                        Localizations.localeOf(context).languageCode),
+                  })),
                   const SizedBox(height: 12),
                   LinearProgressIndicator(
                     value: total == 0 ? 0 : correct / total,

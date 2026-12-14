@@ -116,6 +116,19 @@ const countMinutes = CountNoun(
   otherEs: 'minutos',
 );
 
+const countSeconds = CountNoun(
+  zeroAr: 'لا ثوانٍ',
+  oneAr: 'ثانية واحدة',
+  twoAr: 'ثانيتان',
+  fewAr: 'ثوانٍ',
+  manyAr: 'ثانية',
+  otherAr: 'ثانية',
+  oneEn: '1 second',
+  otherEn: 'seconds',
+  oneEs: '1 segundo',
+  otherEs: 'segundos',
+);
+
 /// A count and its noun as one phrase: "٣ أسئلة", "سؤال واحد", "١١ سؤالًا",
 /// "3 questions".
 String countPhrase(int n, CountNoun noun, String languageCode) {
