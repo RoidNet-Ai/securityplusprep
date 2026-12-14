@@ -2976,3 +2976,22 @@ sq-130
 # docs/duplicate-audit.md). Their Arabic explanations were orphans and went with
 # them, which is why the bank and this log stay in step without a read of new
 # text. rm-115 and rm-116 were kept, so their entries stay.
+
+[content-batch-20261214h] 12
+# Twelfth batch of the night, English text only: no Arabic question or
+# explanation exists for them yet, so there is no Arabic text to read against a
+# source. Listed so the coverage gate sees a deliberate entry rather than an
+# unaudited item. Each explanation already carries the second sentence naming
+# why the three wrong options fail, the shape the aws bank now uses.
+d2q-0429
+d2q-0430
+d2q-0431
+d2q-0432
+d2q-0433
+d3q-0272
+d3q-0273
+d3q-0274
+d4q-0379
+d4q-0380
+d4q-0381
+d5q-0297

@@ -2,448 +2,6 @@
  "category": "d5",
  "questions": [
   {
-   "id": "sp-010",
-   "q": "Which document defines the rules employees must follow when using company devices and data?",
-   "choices": [
-    "Acceptable use policy",
-    "Service level agreement",
-    "Memorandum of understanding",
-    "Business continuity plan"
-   ],
-   "answer": 0,
-   "explanation": "An acceptable use policy (AUP) states what employees may and may not do with company IT resources.",
-   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-039",
-   "q": "Which governance document classifies data by sensitivity such as public, internal, confidential?",
-   "choices": [
-    "Asset inventory",
-    "Data classification policy",
-    "Change management plan",
-    "Acceptable use policy (AUP)"
-   ],
-   "answer": 1,
-   "explanation": "A classification policy defines sensitivity levels and the handling each level requires, driving labeling and controls.",
-   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-058",
-   "q": "Which document defines the expected time to restore a service after an outage, agreed between IT and the business?",
-   "choices": [
-    "Acceptable use policy",
-    "Memorandum of understanding",
-    "Recovery time objective in the BIA/DR plan",
-    "Service level agreement with the vendor (SLA)"
-   ],
-   "answer": 2,
-   "explanation": "RTO is the target restoration time set during business impact analysis and used in disaster recovery planning.",
-   "source": "SY0-801 objective 5.2 (risk management)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-065",
-   "q": "What is the primary risk of shadow IT?",
-   "choices": [
-    "Too many approved tools",
-    "Employees spending too much time on personal devices during working hours, reducing productivity",
-    "Faster procurement",
-    "Unmanaged systems handling data without security review or monitoring"
-   ],
-   "answer": 3,
-   "explanation": "Shadow IT bypasses governance: no risk assessment, patching, monitoring or data controls, creating blind spots for the security team.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-100",
-   "q": "The main security concern with shadow IT is that...",
-   "choices": [
-    "Unapproved systems and cloud services operate outside the organisation's visibility, policies and controls",
-    "Employees work overtime on unapproved projects without authorisation",
-    "Employees working overtime on unapproved projects without any management authorisation or formal budget approval at all",
-    "Personal devices are faster than the approved corporate hardware"
-   ],
-   "answer": 0,
-   "explanation": "Shadow IT (unsanctioned apps and cloud services) holds data beyond governance: no patching, logging, DLP or backup, and unknown breach exposure. Discovery and sanctioned alternatives are the remedy.",
-   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-107",
-   "q": "Which document lists an organization's mandatory security requirements that employees must follow?",
-   "choices": [
-    "A security baseline report",
-    "A security policy",
-    "A security guideline",
-    "A security procedure"
-   ],
-   "answer": 1,
-   "explanation": "Policies are mandatory high-level requirements; guidelines are advisory and procedures are step-by-step instructions.",
-   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts); NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-138",
-   "q": "Which policy governs how long records are kept and when they are destroyed?",
-   "choices": [
-    "An incident response policy, which defines the escalation path when records are found to be exfiltrated",
-    "A change management policy, which controls how schema changes to record-holding databases get approved",
-    "A data retention policy, aligned with legal hold, regulatory minimums and business requirements for each type",
-    "An acceptable use policy, which tells the employees which of the systems they may access for personal tasks at work"
-   ],
-   "answer": 2,
-   "explanation": "Retention policies set lifetimes per data class; keeping data too long raises breach impact, deleting too early breaks compliance.",
-   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts); NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-141",
-   "q": "Which document defines the expected level of service between a provider and a customer, including uptime commitments?",
-   "choices": [
-    "A memorandum of understanding (MOU)",
-    "A business partnership agreement (BPA)",
-    "A master service agreement (MSA)",
-    "A service level agreement (SLA)"
-   ],
-   "answer": 3,
-   "explanation": "The SLA carries measurable service commitments such as uptime and response time; MOUs and MSAs frame the broader relationship.",
-   "source": "SY0-801 objective 5.3 (third-party risk); NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-156",
-   "q": "A regulator requires that citizens' personal data be stored and processed only within the country's borders. Which concept does this requirement describe?",
-   "choices": [
-    "Data sovereignty",
-    "Data masking",
-    "Data retention",
-    "Data normalization"
-   ],
-   "answer": 0,
-   "explanation": "Data sovereignty means data is subject to the laws of the country where it is stored or processed. Geolocation controls and regional cloud deployments are common ways to enforce it.",
-   "source": "SY0-801 objective 5.4 (security compliance)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-164",
-   "q": "Legal counsel instructs IT to suspend all routine deletion of a former employee's mailbox during a lawsuit. What is this instruction called?",
-   "choices": [
-    "A data retention exception",
-    "A legal hold",
-    "A right-to-audit clause",
-    "An e-discovery request"
-   ],
-   "answer": 1,
-   "explanation": "A legal (litigation) hold overrides normal retention and disposal so potentially relevant data is preserved once litigation is reasonably anticipated. Destroying data under a hold risks sanctions.",
-   "source": "SY0-801 objective 5.4 (security compliance)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-165",
-   "q": "A threat is expected to occur twice a year and costs $50,000 each time. What is the annualized loss expectancy?",
-   "choices": [
-    "$25,000",
-    "$50,000",
-    "$100,000",
-    "$200,000"
-   ],
-   "answer": 2,
-   "explanation": "ALE = SLE x ARO = $50,000 x 2 = $100,000 per year. Comparing ALE with the annual cost of a safeguard shows whether the control is economically justified.",
-   "source": "SY0-801 objective 5.2 (risk management)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-166",
-   "q": "After a company applies every planned control to a risk, some exposure remains and management signs off on it. What is this leftover exposure called?",
-   "choices": [
-    "Control risk",
-    "Risk appetite",
-    "Inherent risk",
-    "Residual risk"
-   ],
-   "answer": 3,
-   "explanation": "Residual risk remains after controls; inherent risk is the exposure before any controls. Management formally accepts residual risk that falls within the organization's risk appetite.",
-   "source": "SY0-801 objective 5.2 (risk management)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-179",
-   "q": "In data governance, what distinguishes the data owner from the data custodian?",
-   "choices": [
-    "The owner classifies and authorizes access; the custodian implements and maintains the controls",
-    "The custodian sets policy; the owner runs backups",
-    "The owner is always external",
-    "They are the same role"
-   ],
-   "answer": 0,
-   "explanation": "Owners (often business managers) decide classification and access; custodians (often IT) carry out the technical protection.",
-   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-180",
-   "q": "How does PHI differ from PII?",
-   "choices": [
-    "PHI is always public",
-    "PHI is health-related personal data subject to rules like HIPAA; PII is any data identifying a person",
-    "PII only covers email addresses",
-    "There is no difference"
-   ],
-   "answer": 1,
-   "explanation": "PHI is a regulated subset of personal data about health; PII covers any information that can identify an individual.",
-   "source": "SY0-801 objective 5.4 (security compliance)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-185",
-   "q": "Buying cyber insurance is an example of which risk response?",
-   "choices": [
-    "Avoidance",
-    "Mitigation",
-    "Transference",
-    "Acceptance"
-   ],
-   "answer": 2,
-   "explanation": "Insurance shifts (transfers) part of the financial impact of a risk to a third party.",
-   "source": "SY0-801 objective 5.2 (risk management)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "sp-186",
-   "q": "What does a business impact analysis (BIA) identify?",
-   "choices": [
-    "Network topology",
-    "Software license counts",
-    "Employee satisfaction",
-    "Critical processes, their dependencies and the impact of disruption over time"
-   ],
-   "answer": 3,
-   "explanation": "The BIA ranks business functions and quantifies downtime/data-loss impact, driving RTO/RPO and continuity plans.",
-   "source": "SY0-801 objective 5.2 (risk management)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "pb-017",
-   "q": "Scenario: marketing wants third-party analytics on the payment page. Security review flags script-skimming risk (Magecart-style). Best mitigation?",
-   "choices": [
-    "Keep third-party scripts off the payment flow; where unavoidable, use SRI, CSP and a separate payment iframe",
-    "Allow it but monitor monthly",
-    "Load all vendor scripts synchronously in the page head so marketing dashboards stay accurate and complete at all times",
-    "Rename the payment page URL"
-   ],
-   "answer": 0,
-   "explanation": "Remove third-party JS from card flows; subresource integrity pins script hashes, CSP limits sources, and isolating payment fields in a PCI provider's iframe shrinks scope.",
-   "source": "SY0-801 objective 5.3 (third-party risk)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "pb-039",
-   "q": "Scenario: a new SaaS vendor will process customer PII. Before signing, which document best confirms their security posture?",
-   "choices": [
-    "A signed NDA and the vendor's own published security whitepaper",
-    "A recent SOC 2 Type II report or equivalent independent audit",
-    "Their pricing page",
-    "Their marketing brochure"
-   ],
-   "answer": 1,
-   "explanation": "SOC 2 Type II is an independent audit of controls over time, the standard third-party assurance artifact for vendor risk review.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "pb-067",
-   "q": "A security policy requires that no single administrator can both create a user account and grant it privileges. Which principle does this enforce?",
-   "choices": [
-    "Job rotation",
-    "Mandatory vacation periods for all staff",
-    "Separation of duties",
-    "Least privilege"
-   ],
-   "answer": 2,
-   "explanation": "Separation of duties splits a sensitive workflow between two people so no one can complete it alone.",
-   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
-   "dom": "d5"
-  },
-  {
-   "id": "pb-083",
-   "q": "Scenario: before an external penetration test, the tester asks for a signed document listing target ranges, forbidden techniques and emergency contacts. Which document is this?",
-   "choices": [
-    "A master service agreement",
-    "A non-disclosure agreement",
-    "A service level agreement",
-    "The rules of engagement"
-   ],
-   "answer": 3,
-   "explanation": "The rules of engagement define scope, timing, permitted techniques and contacts for a penetration test. An NDA protects information but does not authorize or bound the testing itself.",
-   "source": "SY0-801 objective 5.5 (audit and assessment)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "pb-087",
-   "q": "Scenario: a vendor needs weekly remote access to one production server for maintenance. Security wants controlled, recorded access. What design fits best?",
-   "choices": [
-    "Route the vendor through a jump host with MFA, least privilege and session recording",
-    "Open RDP from the internet restricted to the vendor's IP",
-    "Share the local admin password by encrypted email",
-    "Install the vendor's own remote-access tool as requested"
-   ],
-   "answer": 0,
-   "explanation": "A jump host brokers the session: vendor authenticates with MFA, reaches only the target server, and the session is recorded for audit. Direct RDP exposure and vendor tools bypass your control plane.",
-   "source": "SY0-801 objective 5.3 (third-party risk)",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "mq-101",
-   "type": "match",
-   "q": "Match each risk term to its meaning.",
-   "pairs": [
-    [
-     "SLE",
-     "Expected loss from a single event"
-    ],
-    [
-     "ALE",
-     "Expected loss over a year"
-    ],
-    [
-     "ARO",
-     "Expected times per year an event happens"
-    ],
-    [
-     "RTO",
-     "Target time to restore service after an outage"
-    ]
-   ],
-   "explanation": "Risk and recovery terms from the V8 Program Management and Architecture domains: SLE, ALE, ARO and RTO.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "df-119",
-   "q": "Why are security awareness trainings run for staff?",
-   "choices": [
-    "It replaces patching",
-    "Most breaches involve a human element like phishing or credential misuse",
-    "It boosts wifi speed",
-    "Regulations forbid technical controls in every single case without any exception or tuning"
-   ],
-   "answer": 1,
-   "explanation": "Training reduces phishing success and improves reporting of suspicious activity.",
-   "source": "SY0-801 objective 5.6 (security awareness); CISA guidance (cisa.gov): phishing guidance; NIST Cybersecurity Framework 2.0 (nist.gov): awareness and training",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-102",
-   "q": "An asset is worth $50,000 and a threat would destroy 20% of it. What is the single loss expectancy (SLE)?",
-   "choices": [
-    "$20000",
-    "$1000",
-    "$50000",
-    "$10000"
-   ],
-   "answer": 3,
-   "explanation": "SLE = asset value x exposure factor = 50,000 x 0.2 = 10000 dollars.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-108",
-   "q": "A risk has an SLE of $15,000 and happens 0.1 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-   "choices": [
-    "$3000",
-    "$1500",
-    "$15000",
-    "$15000.1"
-   ],
-   "answer": 1,
-   "explanation": "ALE = SLE x ARO = 15,000 x 0.1 = 1500 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-112",
-   "q": "A risk has an SLE of $12,000 and happens 4 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
-   "choices": [
-    "$12004",
-    "$48000",
-    "$12000",
-    "$96000"
-   ],
-   "answer": 1,
-   "explanation": "ALE = SLE x ARO = 12,000 x 4 = 48000 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-115",
-   "q": "A control costs $20,000 per year and removes an ALE of $15,000. Is it cost effective on money alone?",
-   "choices": [
-    "No, the control costs more than the loss it prevents",
-    "Yes, the control costs more than the loss it prevents",
-    "It cannot be compared",
-    "Only if the SLE is zero"
-   ],
-   "answer": 0,
-   "explanation": "Compare yearly cost (20,000) with the ALE removed (15,000); the control is cost effective when it costs less.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-116",
-   "q": "A control costs $30,000 per year and removes an ALE of $50,000. Is it cost effective on money alone?",
-   "choices": [
-    "It cannot be compared",
-    "Yes, the control costs less than the loss it prevents",
-    "No, the control costs less than the loss it prevents",
-    "Only if the SLE is zero"
-   ],
-   "answer": 1,
-   "explanation": "Compare yearly cost (30,000) with the ALE removed (50,000); the control is cost effective when it costs less.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
-   "id": "rm-121",
-   "q": "ALE before a control is $30,000. After the control it is $12,000. What is the annual loss reduction?",
-   "choices": [
-    "$30000",
-    "$12000",
-    "$18000",
-    "$42000"
-   ],
-   "answer": 2,
-   "explanation": "Reduction = before - after = 30,000 - 12,000 = 18,000 dollars per year.",
-   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
-   "sh": "ok",
-   "dom": "d5"
-  },
-  {
    "id": "ai-108",
    "q": "A vendor offers a hosted AI model. Which third-party review item matters most for data protection?",
    "choices": [
@@ -4494,413 +4052,6 @@
    "dom": "d5"
   },
   {
-   "id": "sq-116",
-   "type": "sequence",
-   "q": "Put the risk management steps in order.",
-   "choices": [
-    "Identify assets and threats",
-    "Assess likelihood and impact",
-    "Choose a treatment",
-    "Monitor and review"
-   ],
-   "explanation": "Treatment follows assessment, and the last step is what keeps the register honest: a risk treated once and never reviewed drifts back to where it started.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "mq-119",
-   "type": "match",
-   "q": "Match each agreement to what it does.",
-   "pairs": [
-    [
-     "SLA",
-     "Measurable service levels with remedies if missed"
-    ],
-    [
-     "MOU",
-     "A statement of shared intent, usually less binding"
-    ],
-    [
-     "MSA",
-     "Standing terms for an ongoing relationship"
-    ],
-    [
-     "SOW",
-     "The scope of one engagement"
-    ],
-    [
-     "NDA",
-     "A duty not to disclose specified information"
-    ]
-   ],
-   "explanation": "The MSA holds the terms, the SOW holds the work, the SLA holds the numbers, and the NDA protects what is shared while the others are negotiated.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "mq-120",
-   "type": "match",
-   "q": "Match each continuity term to its meaning.",
-   "pairs": [
-    [
-     "RTO",
-     "How long recovery may take"
-    ],
-    [
-     "RPO",
-     "How much data loss is acceptable"
-    ],
-    [
-     "MTD",
-     "The longest outage the business can survive"
-    ],
-    [
-     "MTBF",
-     "The expected time between failures"
-    ]
-   ],
-   "explanation": "RTO is planned inside MTD, and RPO drives how often data is copied. MTBF describes the equipment, the other three describe what the business needs.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "sq-151",
-   "type": "sequence",
-   "q": "Put a risk assessment in the order that produces a decision.",
-   "choices": [
-    "Identify the assets",
-    "Identify the threats to them",
-    "Assess the vulnerabilities",
-    "Determine the risk for each pair",
-    "Select and apply the controls"
-   ],
-   "explanation": "Risk is the product of a threat meeting a vulnerability on an asset. Skipping the asset inventory produces a list of threats with no owner and no budget.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "sq-152",
-   "type": "sequence",
-   "q": "Put the steps of a business impact analysis in order.",
-   "choices": [
-    "Identify the critical business processes",
-    "Determine their dependencies",
-    "Set the maximum tolerable downtime",
-    "Assess the impact of each outage",
-    "Report the findings and the recovery targets"
-   ],
-   "explanation": "The BIA decides the targets the recovery plan is built to meet. Setting a recovery time before you know the dependencies is how a plan ends up promising something the estate cannot deliver.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "sq-153",
-   "type": "sequence",
-   "q": "An external audit is scheduled. Put the preparation in order.",
-   "choices": [
-    "Define the scope of the audit",
-    "Gather the evidence for each control",
-    "Interview the control owners",
-    "Report the findings",
-    "Agree the remediation plan"
-   ],
-   "explanation": "Scope first keeps the evidence bounded, and the remediation plan is what turns findings into work with dates rather than a document nobody opens.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "sq-154",
-   "type": "sequence",
-   "q": "A vendor will receive company data. Put the due diligence in order.",
-   "choices": [
-    "Classify the data to be shared",
-    "Assess the vendor's security controls",
-    "Negotiate the terms and the data processing agreement",
-    "Approve or reject the vendor",
-    "Review the relationship annually"
-   ],
-   "explanation": "The classification decides how much scrutiny the vendor earns. Approval before the agreement is signed is the only order that gives you leverage.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "sq-155",
-   "type": "sequence",
-   "q": "A breach is confirmed. Put the communications in order.",
-   "choices": [
-    "Notify the internal response team",
-    "Assess the legal and regulatory position",
-    "Notify affected customers",
-    "Make a public statement if required",
-    "Hold the post-incident review"
-   ],
-   "explanation": "Legal assessment comes before any external words, because what is said publicly becomes the record the regulator reads.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "sq-156",
-   "type": "sequence",
-   "q": "Personal data may have been exposed. Put the decision path in order.",
-   "choices": [
-    "Contain the exposure",
-    "Determine which data and whose",
-    "Consult legal on the obligation",
-    "Notify the regulator within the required window",
-    "Notify the affected individuals"
-   ],
-   "explanation": "The clock usually starts at awareness, not at certainty, which is why legal is consulted early rather than after the investigation closes.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "sq-157",
-   "type": "sequence",
-   "q": "A security awareness programme is being built. Put it in order.",
-   "choices": [
-    "Measure the current baseline",
-    "Define the behaviours to change",
-    "Deliver the training",
-    "Run phishing simulations",
-    "Measure again and adjust"
-   ],
-   "explanation": "A programme without a baseline cannot show improvement, and a phishing simulation that is not followed by coaching teaches people to fear the report button.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "mq-178",
-   "type": "match",
-   "q": "Match each governance document to its purpose.",
-   "pairs": [
-    [
-     "Policy",
-     "States the intent and the requirement"
-    ],
-    [
-     "Standard",
-     "Sets the measurable specification"
-    ],
-    [
-     "Procedure",
-     "Describes the steps to follow"
-    ],
-    [
-     "Guideline",
-     "Recommends an approach without requiring it"
-    ],
-    [
-     "Baseline",
-     "Defines the minimum configuration for a system"
-    ]
-   ],
-   "explanation": "Only two of the five are auditable in the same way: a standard and a baseline can be tested against a host, a guideline cannot.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "mq-179",
-   "type": "match",
-   "q": "Match each risk governance term to its meaning.",
-   "pairs": [
-    [
-     "Risk register",
-     "The list of risks with owners and status"
-    ],
-    [
-     "Risk appetite",
-     "How much risk the organisation chooses to take"
-    ],
-    [
-     "Risk tolerance",
-     "How far from the appetite it may drift before acting"
-    ],
-    [
-     "Exception",
-     "A documented, time-limited departure from a standard"
-    ],
-    [
-     "Exception expiry",
-     "The date the departure must be reviewed or closed"
-    ]
-   ],
-   "explanation": "An exception without an expiry is a permanent change nobody approved. The register is what turns a set of opinions into something that can be reviewed.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "mq-180",
-   "type": "match",
-   "q": "Match each framework or regulation to what it focuses on.",
-   "pairs": [
-    [
-     "ISO 27001",
-     "A certifiable management system for information security"
-    ],
-    [
-     "NIST CSF",
-     "A voluntary framework of functions and outcomes"
-    ],
-    [
-     "SOC 2",
-     "Assurance over controls relevant to service delivery"
-    ],
-    [
-     "PCI DSS",
-     "Cardholder data handling requirements"
-    ],
-    [
-     "GDPR",
-     "Personal data protection and its lawful basis"
-    ]
-   ],
-   "explanation": "Certification, attestation and regulation are different promises: ISO certifies a system, SOC 2 attests to controls over a period, and GDPR is law.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "mq-181",
-   "type": "match",
-   "q": "Match each agreement to what it covers.",
-   "pairs": [
-    [
-     "SLA",
-     "The service level the provider commits to"
-    ],
-    [
-     "MOU",
-     "A statement of intent between parties"
-    ],
-    [
-     "BPA",
-     "How two organisations will work together"
-    ],
-    [
-     "NDA",
-     "What may not be disclosed"
-    ],
-    [
-     "MSA",
-     "The master terms covering later orders"
-    ]
-   ],
-   "explanation": "An SLA without a remedy is a description, and an NDA without a definition of confidential information is a document that argues with itself.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "mq-182",
-   "type": "match",
-   "q": "Match each assessment to what it does.",
-   "pairs": [
-    [
-     "Audit",
-     "Checks evidence against a stated standard"
-    ],
-    [
-     "Penetration test",
-     "Actively tries to break in, with authorisation"
-    ],
-    [
-     "Vulnerability scan",
-     "Enumerates known weaknesses without exploiting them"
-    ],
-    [
-     "Tabletop exercise",
-     "Walks the team through a scenario"
-    ],
-    [
-     "Gap analysis",
-     "Compares the current state to a target framework"
-    ]
-   ],
-   "explanation": "A scan is not a test and a test is not an audit: each answers a different question, and the report of one cannot be submitted as the other.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "mq-183",
-   "type": "match",
-   "q": "Match each privacy principle to an example.",
-   "pairs": [
-    [
-     "Minimisation",
-     "Collect only the fields the purpose needs"
-    ],
-    [
-     "Purpose limitation",
-     "Use the data only for what it was collected for"
-    ],
-    [
-     "Retention limit",
-     "Delete the data when the purpose ends"
-    ],
-    [
-     "Consent",
-     "Record the permission the subject gave"
-    ],
-    [
-     "Right to erasure",
-     "Remove the subject's data on a valid request"
-    ]
-   ],
-   "explanation": "Minimisation is the cheapest control in the list, because data never collected cannot leak, be subpoenaed, or be kept too long.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "mq-184",
-   "type": "match",
-   "q": "Match each awareness metric to what it tells you.",
-   "pairs": [
-    [
-     "Click rate",
-     "How many people take the bait"
-    ],
-    [
-     "Report rate",
-     "How many report the attempt"
-    ],
-    [
-     "Completion rate",
-     "How much of the training was finished"
-    ],
-    [
-     "Repeat clickers",
-     "Who needs coaching rather than another course"
-    ]
-   ],
-   "explanation": "Report rate matters more than click rate: an organisation that clicks and reports is safer than one that clicks and stays quiet.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
-   "id": "mq-185",
-   "type": "match",
-   "q": "Match each third-party risk artefact to its purpose.",
-   "pairs": [
-    [
-     "SOC 2 report",
-     "Independent evidence over the vendor's controls"
-    ],
-    [
-     "Security questionnaire",
-     "The vendor's own answers, on your questions"
-    ],
-    [
-     "Right-to-audit clause",
-     "Permission to check the vendor yourself"
-    ],
-    [
-     "Insurance certificate",
-     "Evidence of cover if something goes wrong"
-    ]
-   ],
-   "explanation": "A questionnaire is self-reported and a SOC 2 report is tested; treating the first as the second is the most common vendor risk mistake.",
-   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
-   "dom": "d5"
-  },
-  {
    "id": "d5q-0278",
    "q": "Which risk value remains once the planned controls are in place?",
    "choices": [
@@ -5183,6 +4334,870 @@
    "explanation": "k-anonymity generalises or suppresses the quasi-identifiers until each combination covers at least k people, which is what stops a re-identification by joining with another dataset. Removing one column often leaves another combination that still identifies.",
    "source": "CompTIA SY0-801 objectives 5.1 (de-identification techniques: k-anonymity)",
    "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "d5q-0297",
+   "q": "A dashboard reports the percentage of critical patches applied within SLA, and the number of internet-facing hosts with a critical vulnerability. Which pairing is correct?",
+   "choices": [
+    "The first is a key performance indicator, the second a key risk indicator",
+    "Both are key risk indicators",
+    "Both are key performance indicators",
+    "The first is a key risk indicator, the second a key performance indicator"
+   ],
+   "answer": 0,
+   "explanation": "A key performance indicator measures how well a process performs, so patch timeliness is one, while a key risk indicator measures exposure that may become loss, so unpatched internet-facing hosts is one. Calling both risk indicators would treat process performance as exposure, calling both performance indicators would hide the exposure measure, and the reversed pairing gets each definition backwards.",
+   "source": "SY0-801 objective 5.1 (governance and risk metrics); original wording",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "df-119",
+   "q": "Why are security awareness trainings run for staff?",
+   "choices": [
+    "It replaces patching",
+    "Most breaches involve a human element like phishing or credential misuse",
+    "It boosts wifi speed",
+    "Regulations forbid technical controls in every single case without any exception or tuning"
+   ],
+   "answer": 1,
+   "explanation": "Training reduces phishing success and improves reporting of suspicious activity.",
+   "source": "SY0-801 objective 5.6 (security awareness); CISA guidance (cisa.gov): phishing guidance; NIST Cybersecurity Framework 2.0 (nist.gov): awareness and training",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-101",
+   "type": "match",
+   "q": "Match each risk term to its meaning.",
+   "pairs": [
+    [
+     "SLE",
+     "Expected loss from a single event"
+    ],
+    [
+     "ALE",
+     "Expected loss over a year"
+    ],
+    [
+     "ARO",
+     "Expected times per year an event happens"
+    ],
+    [
+     "RTO",
+     "Target time to restore service after an outage"
+    ]
+   ],
+   "explanation": "Risk and recovery terms from the V8 Program Management and Architecture domains: SLE, ALE, ARO and RTO.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-119",
+   "type": "match",
+   "q": "Match each agreement to what it does.",
+   "pairs": [
+    [
+     "SLA",
+     "Measurable service levels with remedies if missed"
+    ],
+    [
+     "MOU",
+     "A statement of shared intent, usually less binding"
+    ],
+    [
+     "MSA",
+     "Standing terms for an ongoing relationship"
+    ],
+    [
+     "SOW",
+     "The scope of one engagement"
+    ],
+    [
+     "NDA",
+     "A duty not to disclose specified information"
+    ]
+   ],
+   "explanation": "The MSA holds the terms, the SOW holds the work, the SLA holds the numbers, and the NDA protects what is shared while the others are negotiated.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-120",
+   "type": "match",
+   "q": "Match each continuity term to its meaning.",
+   "pairs": [
+    [
+     "RTO",
+     "How long recovery may take"
+    ],
+    [
+     "RPO",
+     "How much data loss is acceptable"
+    ],
+    [
+     "MTD",
+     "The longest outage the business can survive"
+    ],
+    [
+     "MTBF",
+     "The expected time between failures"
+    ]
+   ],
+   "explanation": "RTO is planned inside MTD, and RPO drives how often data is copied. MTBF describes the equipment, the other three describe what the business needs.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-178",
+   "type": "match",
+   "q": "Match each governance document to its purpose.",
+   "pairs": [
+    [
+     "Policy",
+     "States the intent and the requirement"
+    ],
+    [
+     "Standard",
+     "Sets the measurable specification"
+    ],
+    [
+     "Procedure",
+     "Describes the steps to follow"
+    ],
+    [
+     "Guideline",
+     "Recommends an approach without requiring it"
+    ],
+    [
+     "Baseline",
+     "Defines the minimum configuration for a system"
+    ]
+   ],
+   "explanation": "Only two of the five are auditable in the same way: a standard and a baseline can be tested against a host, a guideline cannot.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-179",
+   "type": "match",
+   "q": "Match each risk governance term to its meaning.",
+   "pairs": [
+    [
+     "Risk register",
+     "The list of risks with owners and status"
+    ],
+    [
+     "Risk appetite",
+     "How much risk the organisation chooses to take"
+    ],
+    [
+     "Risk tolerance",
+     "How far from the appetite it may drift before acting"
+    ],
+    [
+     "Exception",
+     "A documented, time-limited departure from a standard"
+    ],
+    [
+     "Exception expiry",
+     "The date the departure must be reviewed or closed"
+    ]
+   ],
+   "explanation": "An exception without an expiry is a permanent change nobody approved. The register is what turns a set of opinions into something that can be reviewed.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-180",
+   "type": "match",
+   "q": "Match each framework or regulation to what it focuses on.",
+   "pairs": [
+    [
+     "ISO 27001",
+     "A certifiable management system for information security"
+    ],
+    [
+     "NIST CSF",
+     "A voluntary framework of functions and outcomes"
+    ],
+    [
+     "SOC 2",
+     "Assurance over controls relevant to service delivery"
+    ],
+    [
+     "PCI DSS",
+     "Cardholder data handling requirements"
+    ],
+    [
+     "GDPR",
+     "Personal data protection and its lawful basis"
+    ]
+   ],
+   "explanation": "Certification, attestation and regulation are different promises: ISO certifies a system, SOC 2 attests to controls over a period, and GDPR is law.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-181",
+   "type": "match",
+   "q": "Match each agreement to what it covers.",
+   "pairs": [
+    [
+     "SLA",
+     "The service level the provider commits to"
+    ],
+    [
+     "MOU",
+     "A statement of intent between parties"
+    ],
+    [
+     "BPA",
+     "How two organisations will work together"
+    ],
+    [
+     "NDA",
+     "What may not be disclosed"
+    ],
+    [
+     "MSA",
+     "The master terms covering later orders"
+    ]
+   ],
+   "explanation": "An SLA without a remedy is a description, and an NDA without a definition of confidential information is a document that argues with itself.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-182",
+   "type": "match",
+   "q": "Match each assessment to what it does.",
+   "pairs": [
+    [
+     "Audit",
+     "Checks evidence against a stated standard"
+    ],
+    [
+     "Penetration test",
+     "Actively tries to break in, with authorisation"
+    ],
+    [
+     "Vulnerability scan",
+     "Enumerates known weaknesses without exploiting them"
+    ],
+    [
+     "Tabletop exercise",
+     "Walks the team through a scenario"
+    ],
+    [
+     "Gap analysis",
+     "Compares the current state to a target framework"
+    ]
+   ],
+   "explanation": "A scan is not a test and a test is not an audit: each answers a different question, and the report of one cannot be submitted as the other.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-183",
+   "type": "match",
+   "q": "Match each privacy principle to an example.",
+   "pairs": [
+    [
+     "Minimisation",
+     "Collect only the fields the purpose needs"
+    ],
+    [
+     "Purpose limitation",
+     "Use the data only for what it was collected for"
+    ],
+    [
+     "Retention limit",
+     "Delete the data when the purpose ends"
+    ],
+    [
+     "Consent",
+     "Record the permission the subject gave"
+    ],
+    [
+     "Right to erasure",
+     "Remove the subject's data on a valid request"
+    ]
+   ],
+   "explanation": "Minimisation is the cheapest control in the list, because data never collected cannot leak, be subpoenaed, or be kept too long.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-184",
+   "type": "match",
+   "q": "Match each awareness metric to what it tells you.",
+   "pairs": [
+    [
+     "Click rate",
+     "How many people take the bait"
+    ],
+    [
+     "Report rate",
+     "How many report the attempt"
+    ],
+    [
+     "Completion rate",
+     "How much of the training was finished"
+    ],
+    [
+     "Repeat clickers",
+     "Who needs coaching rather than another course"
+    ]
+   ],
+   "explanation": "Report rate matters more than click rate: an organisation that clicks and reports is safer than one that clicks and stays quiet.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "mq-185",
+   "type": "match",
+   "q": "Match each third-party risk artefact to its purpose.",
+   "pairs": [
+    [
+     "SOC 2 report",
+     "Independent evidence over the vendor's controls"
+    ],
+    [
+     "Security questionnaire",
+     "The vendor's own answers, on your questions"
+    ],
+    [
+     "Right-to-audit clause",
+     "Permission to check the vendor yourself"
+    ],
+    [
+     "Insurance certificate",
+     "Evidence of cover if something goes wrong"
+    ]
+   ],
+   "explanation": "A questionnaire is self-reported and a SOC 2 report is tested; treating the first as the second is the most common vendor risk mistake.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "pb-017",
+   "q": "Scenario: marketing wants third-party analytics on the payment page. Security review flags script-skimming risk (Magecart-style). Best mitigation?",
+   "choices": [
+    "Keep third-party scripts off the payment flow; where unavoidable, use SRI, CSP and a separate payment iframe",
+    "Allow it but monitor monthly",
+    "Load all vendor scripts synchronously in the page head so marketing dashboards stay accurate and complete at all times",
+    "Rename the payment page URL"
+   ],
+   "answer": 0,
+   "explanation": "Remove third-party JS from card flows; subresource integrity pins script hashes, CSP limits sources, and isolating payment fields in a PCI provider's iframe shrinks scope.",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "pb-039",
+   "q": "Scenario: a new SaaS vendor will process customer PII. Before signing, which document best confirms their security posture?",
+   "choices": [
+    "A signed NDA and the vendor's own published security whitepaper",
+    "A recent SOC 2 Type II report or equivalent independent audit",
+    "Their pricing page",
+    "Their marketing brochure"
+   ],
+   "answer": 1,
+   "explanation": "SOC 2 Type II is an independent audit of controls over time, the standard third-party assurance artifact for vendor risk review.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "pb-067",
+   "q": "A security policy requires that no single administrator can both create a user account and grant it privileges. Which principle does this enforce?",
+   "choices": [
+    "Job rotation",
+    "Mandatory vacation periods for all staff",
+    "Separation of duties",
+    "Least privilege"
+   ],
+   "answer": 2,
+   "explanation": "Separation of duties splits a sensitive workflow between two people so no one can complete it alone.",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
+   "dom": "d5"
+  },
+  {
+   "id": "pb-083",
+   "q": "Scenario: before an external penetration test, the tester asks for a signed document listing target ranges, forbidden techniques and emergency contacts. Which document is this?",
+   "choices": [
+    "A master service agreement",
+    "A non-disclosure agreement",
+    "A service level agreement",
+    "The rules of engagement"
+   ],
+   "answer": 3,
+   "explanation": "The rules of engagement define scope, timing, permitted techniques and contacts for a penetration test. An NDA protects information but does not authorize or bound the testing itself.",
+   "source": "SY0-801 objective 5.5 (audit and assessment)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "pb-087",
+   "q": "Scenario: a vendor needs weekly remote access to one production server for maintenance. Security wants controlled, recorded access. What design fits best?",
+   "choices": [
+    "Route the vendor through a jump host with MFA, least privilege and session recording",
+    "Open RDP from the internet restricted to the vendor's IP",
+    "Share the local admin password by encrypted email",
+    "Install the vendor's own remote-access tool as requested"
+   ],
+   "answer": 0,
+   "explanation": "A jump host brokers the session: vendor authenticates with MFA, reaches only the target server, and the session is recorded for audit. Direct RDP exposure and vendor tools bypass your control plane.",
+   "source": "SY0-801 objective 5.3 (third-party risk)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-102",
+   "q": "An asset is worth $50,000 and a threat would destroy 20% of it. What is the single loss expectancy (SLE)?",
+   "choices": [
+    "$20000",
+    "$1000",
+    "$50000",
+    "$10000"
+   ],
+   "answer": 3,
+   "explanation": "SLE = asset value x exposure factor = 50,000 x 0.2 = 10000 dollars.",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-108",
+   "q": "A risk has an SLE of $15,000 and happens 0.1 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$3000",
+    "$1500",
+    "$15000",
+    "$15000.1"
+   ],
+   "answer": 1,
+   "explanation": "ALE = SLE x ARO = 15,000 x 0.1 = 1500 dollars per year.",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-112",
+   "q": "A risk has an SLE of $12,000 and happens 4 time(s) per year (ARO). What is the annualized loss expectancy (ALE)?",
+   "choices": [
+    "$12004",
+    "$48000",
+    "$12000",
+    "$96000"
+   ],
+   "answer": 1,
+   "explanation": "ALE = SLE x ARO = 12,000 x 4 = 48000 dollars per year.",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-115",
+   "q": "A control costs $20,000 per year and removes an ALE of $15,000. Is it cost effective on money alone?",
+   "choices": [
+    "No, the control costs more than the loss it prevents",
+    "Yes, the control costs more than the loss it prevents",
+    "It cannot be compared",
+    "Only if the SLE is zero"
+   ],
+   "answer": 0,
+   "explanation": "Compare yearly cost (20,000) with the ALE removed (15,000); the control is cost effective when it costs less.",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-116",
+   "q": "A control costs $30,000 per year and removes an ALE of $50,000. Is it cost effective on money alone?",
+   "choices": [
+    "It cannot be compared",
+    "Yes, the control costs less than the loss it prevents",
+    "No, the control costs less than the loss it prevents",
+    "Only if the SLE is zero"
+   ],
+   "answer": 1,
+   "explanation": "Compare yearly cost (30,000) with the ALE removed (50,000); the control is cost effective when it costs less.",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "rm-121",
+   "q": "ALE before a control is $30,000. After the control it is $12,000. What is the annual loss reduction?",
+   "choices": [
+    "$30000",
+    "$12000",
+    "$18000",
+    "$42000"
+   ],
+   "answer": 2,
+   "explanation": "Reduction = before - after = 30,000 - 12,000 = 18,000 dollars per year.",
+   "source": "SY0-801 objective 5.2 (risk management); formula worked out in plain Python",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-010",
+   "q": "Which document defines the rules employees must follow when using company devices and data?",
+   "choices": [
+    "Acceptable use policy",
+    "Service level agreement",
+    "Memorandum of understanding",
+    "Business continuity plan"
+   ],
+   "answer": 0,
+   "explanation": "An acceptable use policy (AUP) states what employees may and may not do with company IT resources.",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-039",
+   "q": "Which governance document classifies data by sensitivity such as public, internal, confidential?",
+   "choices": [
+    "Asset inventory",
+    "Data classification policy",
+    "Change management plan",
+    "Acceptable use policy (AUP)"
+   ],
+   "answer": 1,
+   "explanation": "A classification policy defines sensitivity levels and the handling each level requires, driving labeling and controls.",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-058",
+   "q": "Which document defines the expected time to restore a service after an outage, agreed between IT and the business?",
+   "choices": [
+    "Acceptable use policy",
+    "Memorandum of understanding",
+    "Recovery time objective in the BIA/DR plan",
+    "Service level agreement with the vendor (SLA)"
+   ],
+   "answer": 2,
+   "explanation": "RTO is the target restoration time set during business impact analysis and used in disaster recovery planning.",
+   "source": "SY0-801 objective 5.2 (risk management)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-065",
+   "q": "What is the primary risk of shadow IT?",
+   "choices": [
+    "Too many approved tools",
+    "Employees spending too much time on personal devices during working hours, reducing productivity",
+    "Faster procurement",
+    "Unmanaged systems handling data without security review or monitoring"
+   ],
+   "answer": 3,
+   "explanation": "Shadow IT bypasses governance: no risk assessment, patching, monitoring or data controls, creating blind spots for the security team.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-100",
+   "q": "The main security concern with shadow IT is that...",
+   "choices": [
+    "Unapproved systems and cloud services operate outside the organisation's visibility, policies and controls",
+    "Employees work overtime on unapproved projects without authorisation",
+    "Employees working overtime on unapproved projects without any management authorisation or formal budget approval at all",
+    "Personal devices are faster than the approved corporate hardware"
+   ],
+   "answer": 0,
+   "explanation": "Shadow IT (unsanctioned apps and cloud services) holds data beyond governance: no patching, logging, DLP or backup, and unknown breach exposure. Discovery and sanctioned alternatives are the remedy.",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-107",
+   "q": "Which document lists an organization's mandatory security requirements that employees must follow?",
+   "choices": [
+    "A security baseline report",
+    "A security policy",
+    "A security guideline",
+    "A security procedure"
+   ],
+   "answer": 1,
+   "explanation": "Policies are mandatory high-level requirements; guidelines are advisory and procedures are step-by-step instructions.",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts); NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-138",
+   "q": "Which policy governs how long records are kept and when they are destroyed?",
+   "choices": [
+    "An incident response policy, which defines the escalation path when records are found to be exfiltrated",
+    "A change management policy, which controls how schema changes to record-holding databases get approved",
+    "A data retention policy, aligned with legal hold, regulatory minimums and business requirements for each type",
+    "An acceptable use policy, which tells the employees which of the systems they may access for personal tasks at work"
+   ],
+   "answer": 2,
+   "explanation": "Retention policies set lifetimes per data class; keeping data too long raises breach impact, deleting too early breaks compliance.",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts); NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-141",
+   "q": "Which document defines the expected level of service between a provider and a customer, including uptime commitments?",
+   "choices": [
+    "A memorandum of understanding (MOU)",
+    "A business partnership agreement (BPA)",
+    "A master service agreement (MSA)",
+    "A service level agreement (SLA)"
+   ],
+   "answer": 3,
+   "explanation": "The SLA carries measurable service commitments such as uptime and response time; MOUs and MSAs frame the broader relationship.",
+   "source": "SY0-801 objective 5.3 (third-party risk); NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-156",
+   "q": "A regulator requires that citizens' personal data be stored and processed only within the country's borders. Which concept does this requirement describe?",
+   "choices": [
+    "Data sovereignty",
+    "Data masking",
+    "Data retention",
+    "Data normalization"
+   ],
+   "answer": 0,
+   "explanation": "Data sovereignty means data is subject to the laws of the country where it is stored or processed. Geolocation controls and regional cloud deployments are common ways to enforce it.",
+   "source": "SY0-801 objective 5.4 (security compliance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-164",
+   "q": "Legal counsel instructs IT to suspend all routine deletion of a former employee's mailbox during a lawsuit. What is this instruction called?",
+   "choices": [
+    "A data retention exception",
+    "A legal hold",
+    "A right-to-audit clause",
+    "An e-discovery request"
+   ],
+   "answer": 1,
+   "explanation": "A legal (litigation) hold overrides normal retention and disposal so potentially relevant data is preserved once litigation is reasonably anticipated. Destroying data under a hold risks sanctions.",
+   "source": "SY0-801 objective 5.4 (security compliance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-165",
+   "q": "A threat is expected to occur twice a year and costs $50,000 each time. What is the annualized loss expectancy?",
+   "choices": [
+    "$25,000",
+    "$50,000",
+    "$100,000",
+    "$200,000"
+   ],
+   "answer": 2,
+   "explanation": "ALE = SLE x ARO = $50,000 x 2 = $100,000 per year. Comparing ALE with the annual cost of a safeguard shows whether the control is economically justified.",
+   "source": "SY0-801 objective 5.2 (risk management)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-166",
+   "q": "After a company applies every planned control to a risk, some exposure remains and management signs off on it. What is this leftover exposure called?",
+   "choices": [
+    "Control risk",
+    "Risk appetite",
+    "Inherent risk",
+    "Residual risk"
+   ],
+   "answer": 3,
+   "explanation": "Residual risk remains after controls; inherent risk is the exposure before any controls. Management formally accepts residual risk that falls within the organization's risk appetite.",
+   "source": "SY0-801 objective 5.2 (risk management)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-179",
+   "q": "In data governance, what distinguishes the data owner from the data custodian?",
+   "choices": [
+    "The owner classifies and authorizes access; the custodian implements and maintains the controls",
+    "The custodian sets policy; the owner runs backups",
+    "The owner is always external",
+    "They are the same role"
+   ],
+   "answer": 0,
+   "explanation": "Owners (often business managers) decide classification and access; custodians (often IT) carry out the technical protection.",
+   "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-180",
+   "q": "How does PHI differ from PII?",
+   "choices": [
+    "PHI is always public",
+    "PHI is health-related personal data subject to rules like HIPAA; PII is any data identifying a person",
+    "PII only covers email addresses",
+    "There is no difference"
+   ],
+   "answer": 1,
+   "explanation": "PHI is a regulated subset of personal data about health; PII covers any information that can identify an individual.",
+   "source": "SY0-801 objective 5.4 (security compliance)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-185",
+   "q": "Buying cyber insurance is an example of which risk response?",
+   "choices": [
+    "Avoidance",
+    "Mitigation",
+    "Transference",
+    "Acceptance"
+   ],
+   "answer": 2,
+   "explanation": "Insurance shifts (transfers) part of the financial impact of a risk to a third party.",
+   "source": "SY0-801 objective 5.2 (risk management)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sp-186",
+   "q": "What does a business impact analysis (BIA) identify?",
+   "choices": [
+    "Network topology",
+    "Software license counts",
+    "Employee satisfaction",
+    "Critical processes, their dependencies and the impact of disruption over time"
+   ],
+   "answer": 3,
+   "explanation": "The BIA ranks business functions and quantifies downtime/data-loss impact, driving RTO/RPO and continuity plans.",
+   "source": "SY0-801 objective 5.2 (risk management)",
+   "sh": "ok",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-116",
+   "type": "sequence",
+   "q": "Put the risk management steps in order.",
+   "choices": [
+    "Identify assets and threats",
+    "Assess likelihood and impact",
+    "Choose a treatment",
+    "Monitor and review"
+   ],
+   "explanation": "Treatment follows assessment, and the last step is what keeps the register honest: a risk treated once and never reviewed drifts back to where it started.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-151",
+   "type": "sequence",
+   "q": "Put a risk assessment in the order that produces a decision.",
+   "choices": [
+    "Identify the assets",
+    "Identify the threats to them",
+    "Assess the vulnerabilities",
+    "Determine the risk for each pair",
+    "Select and apply the controls"
+   ],
+   "explanation": "Risk is the product of a threat meeting a vulnerability on an asset. Skipping the asset inventory produces a list of threats with no owner and no budget.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-152",
+   "type": "sequence",
+   "q": "Put the steps of a business impact analysis in order.",
+   "choices": [
+    "Identify the critical business processes",
+    "Determine their dependencies",
+    "Set the maximum tolerable downtime",
+    "Assess the impact of each outage",
+    "Report the findings and the recovery targets"
+   ],
+   "explanation": "The BIA decides the targets the recovery plan is built to meet. Setting a recovery time before you know the dependencies is how a plan ends up promising something the estate cannot deliver.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-153",
+   "type": "sequence",
+   "q": "An external audit is scheduled. Put the preparation in order.",
+   "choices": [
+    "Define the scope of the audit",
+    "Gather the evidence for each control",
+    "Interview the control owners",
+    "Report the findings",
+    "Agree the remediation plan"
+   ],
+   "explanation": "Scope first keeps the evidence bounded, and the remediation plan is what turns findings into work with dates rather than a document nobody opens.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-154",
+   "type": "sequence",
+   "q": "A vendor will receive company data. Put the due diligence in order.",
+   "choices": [
+    "Classify the data to be shared",
+    "Assess the vendor's security controls",
+    "Negotiate the terms and the data processing agreement",
+    "Approve or reject the vendor",
+    "Review the relationship annually"
+   ],
+   "explanation": "The classification decides how much scrutiny the vendor earns. Approval before the agreement is signed is the only order that gives you leverage.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-155",
+   "type": "sequence",
+   "q": "A breach is confirmed. Put the communications in order.",
+   "choices": [
+    "Notify the internal response team",
+    "Assess the legal and regulatory position",
+    "Notify affected customers",
+    "Make a public statement if required",
+    "Hold the post-incident review"
+   ],
+   "explanation": "Legal assessment comes before any external words, because what is said publicly becomes the record the regulator reads.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-156",
+   "type": "sequence",
+   "q": "Personal data may have been exposed. Put the decision path in order.",
+   "choices": [
+    "Contain the exposure",
+    "Determine which data and whose",
+    "Consult legal on the obligation",
+    "Notify the regulator within the required window",
+    "Notify the affected individuals"
+   ],
+   "explanation": "The clock usually starts at awareness, not at certainty, which is why legal is consulted early rather than after the investigation closes.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
+   "dom": "d5"
+  },
+  {
+   "id": "sq-157",
+   "type": "sequence",
+   "q": "A security awareness programme is being built. Put it in order.",
+   "choices": [
+    "Measure the current baseline",
+    "Define the behaviours to change",
+    "Deliver the training",
+    "Run phishing simulations",
+    "Measure again and adjust"
+   ],
+   "explanation": "A programme without a baseline cannot show improvement, and a phishing simulation that is not followed by coaching teaches people to fear the report button.",
+   "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "dom": "d5"
   }
  ]

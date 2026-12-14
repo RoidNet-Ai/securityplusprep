@@ -2,1188 +2,6 @@
  "category": "d2",
  "questions": [
   {
-   "id": "sp-003",
-   "q": "An attacker sends emails that appear to come from the CEO asking finance staff to pay an urgent invoice. What is this attack called?",
-   "choices": [
-    "Whaling",
-    "Vishing",
-    "Smishing",
-    "Typosquatting"
-   ],
-   "answer": 0,
-   "explanation": "Whaling is spear phishing aimed at senior executives or impersonating them. Smishing is SMS phishing, vishing is voice phishing, and typosquatting registers look-alike domains.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-006",
-   "q": "Which attack floods a target with traffic from many compromised devices at once?",
-   "choices": [
-    "DoS from a single host",
-    "DDoS using a botnet",
-    "ARP poisoning",
-    "DNS cache poisoning"
-   ],
-   "answer": 1,
-   "explanation": "A distributed denial-of-service (DDoS) attack uses many bots to overwhelm a target. ARP and DNS poisoning redirect or corrupt name/address resolution instead of flooding.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-007",
-   "q": "A developer stores user passwords as unsalted MD5 hashes. What is the main risk?",
-   "choices": [
-    "MD5 hashes cannot be backed up",
-    "MD5 is too slow for login",
-    "Identical passwords produce identical hashes and rainbow tables crack them quickly",
-    "MD5 is reversible with enough compute, so an attacker can simply decrypt the stored hashes offline"
-   ],
-   "answer": 2,
-   "explanation": "Unsalted fast hashes are vulnerable to rainbow tables and GPU cracking; identical passwords share one hash. Passwords should use salted, slow functions such as bcrypt, scrypt, Argon2 or PBKDF2.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-011",
-   "q": "A zero-day vulnerability is best described as a flaw that:",
-   "choices": [
-    "Only affects legacy systems",
-    "Has a public exploit but no CVE identifier assigned yet by MITRE",
-    "Requires physical access to exploit",
-    "Is unknown to the vendor with no fix available when exploited"
-   ],
-   "answer": 3,
-   "explanation": "A zero-day is exploited before the vendor knows about it or ships a fix, so defenders have zero days of warning.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-013",
-   "q": "An analyst finds traffic where DNS queries carry unusual encoded subdomains to an external domain. What technique is likely in use?",
-   "choices": [
-    "DNS tunneling for data exfiltration",
-    "A misconfigured resolver leaking internal zone data",
-    "Split-horizon DNS",
-    "DNSSEC validation"
-   ],
-   "answer": 0,
-   "explanation": "DNS tunneling encodes data in DNS queries/responses to smuggle it past controls. DNSSEC signs records; round robin and split horizon are legitimate resolution patterns.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-022",
-   "q": "What is typosquatting?",
-   "choices": [
-    "Cloning RFID badges",
-    "Registering domain names that are common misspellings of a target site",
-    "Compromising a registrar account to transfer a domain away to another provider",
-    "Injecting scripts into web pages"
-   ],
-   "answer": 1,
-   "explanation": "Typosquatting (URL hijacking) registers misspelled domains to catch mistyped traffic, often for phishing or malware.",
-   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-030",
-   "q": "What kind of malware encrypts a victim's files and demands payment for the decryption key?",
-   "choices": [
-    "Spyware",
-    "Adware",
-    "Ransomware",
-    "Spyware/Adware"
-   ],
-   "answer": 2,
-   "explanation": "Ransomware encrypts victim data and extorts payment. Spyware steals information, rootkits hide deep access, adware shows unwanted ads.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-034",
-   "q": "Which attack injects malicious SQL into an input field to read or change a database?",
-   "choices": [
-    "Directory traversal",
-    "CSRF",
-    "Cross-site scripting",
-    "SQL injection"
-   ],
-   "answer": 3,
-   "explanation": "SQL injection puts crafted SQL into unvalidated input so the database executes it. Parameterized queries and least-privilege DB accounts prevent it.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-035",
-   "q": "Cross-site scripting (XSS) primarily targets:",
-   "choices": [
-    "Other users' browsers with injected scripts",
-    "The web server's memory with injected payloads",
-    "The web server's database",
-    "The DNS resolver"
-   ],
-   "answer": 0,
-   "explanation": "XSS injects attacker scripts into pages viewed by other users, running with the site's origin in their browsers. Output encoding and CSP mitigate it.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-040",
-   "q": "An on-path (man-in-the-middle) attacker who cannot break TLS might still strip HTTPS by:",
-   "choices": [
-    "Replaying an old recorded TLS handshake to decrypt the session keys afterwards offline at leisure",
-    "Downgrading the connection to HTTP before the browser upgrades, unless HSTS prevents it",
-    "Flooding the CA with requests",
-    "Guessing the TLS session key"
-   ],
-   "answer": 1,
-   "explanation": "SSL-stripping keeps the victim on plain HTTP. HSTS tells browsers to only use HTTPS for the domain, defeating the downgrade after first contact (or via preload).",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-052",
-   "q": "Which wireless attack uses a rogue access point copying a legitimate SSID?",
-   "choices": [
-    "Bluesnarfing",
-    "IV attack",
-    "Evil twin",
-    "Deauthentication flood only"
-   ],
-   "answer": 2,
-   "explanation": "An evil twin mimics the legitimate SSID to lure clients. Deauth floods knock clients off but are a helper technique, not the impersonation itself.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-057",
-   "q": "A developer reviews code for unsanitized user input reaching SQL queries. Which vulnerability class is being hunted?",
-   "choices": [
-    "Race condition",
-    "Directory traversal",
-    "Cross-site request forgery",
-    "SQL injection"
-   ],
-   "answer": 3,
-   "explanation": "Unsanitized input concatenated into SQL enables injection. CSRF rides on user sessions; traversal targets file paths.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity); OWASP Top 10",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-067",
-   "q": "A WAF primarily protects against which class of attack?",
-   "choices": [
-    "SQL injection and cross-site scripting at the application layer",
-    "ARP poisoning",
-    "DNS cache poisoning",
-    "Rogue DHCP servers"
-   ],
-   "answer": 0,
-   "explanation": "A web application firewall inspects HTTP traffic for application-layer attacks like SQLi and XSS; network-layer spoofing needs other controls.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity); OWASP WAF guidance",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-072",
-   "q": "Which attack targets the time between a user clicking a link and the certificate check completing, downgrading HTTPS to HTTP?",
-   "choices": [
-    "Xmas scan of the ports",
-    "SSL stripping",
-    "Bluejacking",
-    "Smurf attack"
-   ],
-   "answer": 1,
-   "explanation": "SSL stripping intercepts the initial HTTP connection and prevents the upgrade to HTTPS; HSTS is the standard mitigation.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); OWASP transport layer guidance",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-074",
-   "q": "Which wireless attack clones a legitimate access point to harvest credentials?",
-   "choices": [
-    "Deauthentication flood attack",
-    "Jamming",
-    "Evil twin (rogue AP)",
-    "Evil twin"
-   ],
-   "answer": 2,
-   "explanation": "An evil twin is a rogue AP impersonating a trusted SSID; victims connect and surrender credentials or traffic.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-078",
-   "q": "Why are service accounts a frequent attack target?",
-   "choices": [
-    "They use quantum crypto",
-    "They cannot authenticate",
-    "They are always disabled",
-    "They often have broad privileges, rarely rotate credentials and lack MFA"
-   ],
-   "answer": 3,
-   "explanation": "Service accounts commonly hold elevated rights with static passwords and no MFA, making their theft high-value and low-noise.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-098",
-   "q": "A watering-hole attack compromises targets by...",
-   "choices": [
-    "Infecting a website that the target group is known to visit regularly",
-    "Sending personalised phishing emails to the executives of the target company",
-    "Calling employees and impersonating the IT helpdesk staff",
-    "Leaving infected USB drives in the company's car park"
-   ],
-   "answer": 0,
-   "explanation": "Rather than contacting victims directly, the attacker compromises a site the group trusts and waits for them to visit; drive-by downloads then exploit their browsers.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-101",
-   "q": "Which attack intercepts and possibly alters communication between two parties who believe they are talking directly to each other?",
-   "choices": [
-    "Watering hole attack",
-    "On-path attack (man-in-the-middle)",
-    "Replay attack",
-    "Pass-the-hash attack against the authentication service"
-   ],
-   "answer": 1,
-   "explanation": "An on-path attacker sits between the parties, relaying and potentially modifying messages in both directions.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-105",
-   "q": "An analyst finds a workstation beaconing to a known botnet domain every 60 seconds. What is the FIRST containment step?",
-   "choices": [
-    "Change the local administrator password on the workstation to lock the malware operator out of it",
-    "Reimage the workstation from a known-good gold image before doing anything else on the network",
-    "Isolate the workstation from the network to cut off command-and-control traffic while preserving evidence",
-    "Block the botnet domain at the perimeter firewall and then monitor whether the beaconing from the host finally stops"
-   ],
-   "answer": 2,
-   "explanation": "Contain first: isolate the host to stop C2 and lateral movement; eradication (reimage) follows after scoping.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-118",
-   "q": "An attacker sends ARP replies associating the gateway's IP with the attacker's MAC. What attack is this?",
-   "choices": [
-    "MAC flooding, used to overflow the switch table so it forwards all frames out of every connected port",
-    "DNS cache poisoning, used to send victims to a malicious server when they resolve internal names",
-    "VLAN hopping, used to escape the local segment by negotiating a trunk with the upstream switch",
-    "ARP poisoning (spoofing), used to redirect traffic through the attacker's machine for interception"
-   ],
-   "answer": 3,
-   "explanation": "Forged ARP replies rewrite victims' ARP caches so gateway traffic flows through the attacker (enables on-path).",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-119",
-   "q": "What does the term 'attack surface' mean?",
-   "choices": [
-    "The complete set of points - services, ports, interfaces, users - where an attacker could try to enter",
-    "The geographic area over which an organization's physical facilities and network cabling are spread out",
-    "The number of known vulnerabilities that remain unpatched in the environment at a given point in time",
-    "The percentage of employees who failed the most recent phishing simulation run by the security team"
-   ],
-   "answer": 0,
-   "explanation": "Reducing the attack surface means disabling unneeded services, ports and entry points available to attackers.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces); NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-122",
-   "q": "Which social engineering attack targets a specific individual with personalized content?",
-   "choices": [
-    "Dumpster diving",
-    "Spear phishing",
-    "Vishing",
-    "Smishing"
-   ],
-   "answer": 1,
-   "explanation": "Spear phishing researches and personalizes the lure for one target; whaling is spear phishing aimed at executives.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-127",
-   "q": "What is a zero-day vulnerability?",
-   "choices": [
-    "A flaw that has been publicly known for years but remains unpatched on legacy systems in production",
-    "A flaw in malware itself that defenders can use to disable or decrypt the malicious payload at will",
-    "A flaw that is exploited before the vendor has released a fix, leaving defenders no patch to apply",
-    "A flaw rated with the maximum CVSS score of 10.0 because exploitation requires no authentication"
-   ],
-   "answer": 2,
-   "explanation": "Zero days are unknown to the vendor when exploited; only mitigations and detection help until a patch ships.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces); NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-135",
-   "q": "What is credential stuffing?",
-   "choices": [
-    "Tricking a user into typing their credentials into a pixel-perfect copy of a familiar login page online",
-    "Intercepting authentication cookies in transit and replaying them to hijack an already logged-in session",
-    "Guessing passwords by cycling through dictionary words and common substitutions against one account",
-    "Using username/password pairs leaked from other breaches to try logging into unrelated services at scale"
-   ],
-   "answer": 3,
-   "explanation": "Credential stuffing exploits password reuse: breach dumps from one site are tried against many others.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-137",
-   "q": "What is the main risk of enabling WPS (Wi-Fi Protected Setup) PIN mode on a router?",
-   "choices": [
-    "The eight-digit PIN can be brute-forced in hours because it is validated in two halves, exposing the WPA key",
-    "It broadcasts the network name to every nearby device, making the WLAN visible to casual war-drivers",
-    "It downgrades the wireless encryption from AES to TKIP so that older setup devices can still connect",
-    "It opens an unauthenticated web administration interface on the router's wireless interface by its very design"
-   ],
-   "answer": 0,
-   "explanation": "The WPS PIN's split validation reduces it to ~11,000 guesses; recovering it yields the network passphrase.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-143",
-   "q": "A SIEM alert shows a single account logging in from two countries within one hour. What does this pattern MOST likely indicate?",
-   "choices": [
-    "The user's mobile device roaming between carriers that route traffic through foreign gateways",
-    "Impossible travel, suggesting the account credentials are compromised and in use by an attacker",
-    "A VPN client reconnecting through exit nodes in different regions during the same browsing session",
-    "Federation between two cloud providers replicating the session token across geographic boundaries"
-   ],
-   "answer": 1,
-   "explanation": "Logins from geographically distant locations too quickly for physical travel indicate credential compromise.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-144",
-   "q": "An attacker tricks a logged-in user's browser into sending an unwanted request to a banking site using the user's existing session. Which attack is this?",
-   "choices": [
-    "On-path interception",
-    "Cross-site scripting",
-    "Cross-site request forgery",
-    "SQL injection in the search box"
-   ],
-   "answer": 2,
-   "explanation": "CSRF abuses the browser's automatic attachment of session cookies, so the forged request runs with the victim's authenticated session. XSS runs attacker script in the page itself; CSRF only rides the session.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-145",
-   "q": "A program checks whether a file has safe permissions and then opens it; an attacker swaps the file for a symlink between the check and the open. What flaw class is this?",
-   "choices": [
-    "Privilege escalation by token theft",
-    "Buffer overflow",
-    "Directory traversal",
-    "Race condition (TOCTOU)"
-   ],
-   "answer": 3,
-   "explanation": "This is time-of-check to time-of-use (TOCTOU): state changes between validation and use. Defenses include atomic operations, file descriptors instead of paths, and locking.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-146",
-   "q": "A service crashes when it receives an input longer than its fixed-size buffer, and an analyst sees overwritten return addresses in the dump. What attack occurred?",
-   "choices": [
-    "Buffer overflow",
-    "Integer overflow",
-    "XML external entity injection",
-    "Heap spraying"
-   ],
-   "answer": 0,
-   "explanation": "A buffer overflow writes past the allocated region; overwritten return addresses let an attacker redirect execution. Modern mitigations include ASLR, DEP/NX and stack canaries.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-147",
-   "q": "A web request for /files/../../etc/passwd returns the server's password file. Which vulnerability was exploited?",
-   "choices": [
-    "Insecure direct object caching",
-    "Directory traversal",
-    "Cross-site scripting",
-    "DNS poisoning"
-   ],
-   "answer": 1,
-   "explanation": "Directory (path) traversal escapes the intended web root with ../ sequences. Fix by canonicalizing paths, rejecting traversal sequences and confining the process to its document root.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-148",
-   "q": "A cloud app fetches a user-supplied URL; an attacker supplies the instance metadata address 169.254.169.254 and reads temporary credentials. What is this attack?",
-   "choices": [
-    "Reflected cross-site scripting",
-    "Cross-site request forgery",
-    "Server-side request forgery",
-    "Clickjacking"
-   ],
-   "answer": 2,
-   "explanation": "SSRF makes the server issue attacker-chosen requests, reaching internal addresses the attacker cannot touch directly. Allow-list destinations and block link-local/metadata ranges.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-149",
-   "q": "A widely used open-source library ships a maintainer-approved update that quietly exfiltrates environment variables. What kind of attack is this?",
-   "choices": [
-    "On-path attack",
-    "Typosquatting of the login domain",
-    "Watering-hole attack",
-    "Software supply chain attack"
-   ],
-   "answer": 3,
-   "explanation": "A malicious update to a trusted dependency is a supply chain attack: trust in the vendor or package delivers the payload. Pin versions, verify signatures and scan dependencies.",
-   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-155",
-   "q": "An insider hides stolen data inside the low-order bits of image files posted to a public site. Which obfuscation technique is this?",
-   "choices": [
-    "Steganography",
-    "Homomorphic encryption",
-    "Tokenization",
-    "Data masking"
-   ],
-   "answer": 0,
-   "explanation": "Steganography conceals the existence of data inside an innocuous carrier such as an image or audio file. Tokenization and masking replace or redact visible data rather than hiding a payload in a carrier.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-160",
-   "q": "Which source of threat intelligence is gathered from publicly available information such as websites, forums and public records?",
-   "choices": [
-    "Proprietary vendor feeds",
-    "OSINT",
-    "Honeypot telemetry",
-    "Internal SIEM correlation"
-   ],
-   "answer": 1,
-   "explanation": "Open-source intelligence (OSINT) is collected from public sources. It is cheap and broad but needs vetting, unlike closed commercial feeds or an organization's own telemetry.",
-   "source": "SY0-801 objective 2.1 (threats and vulnerabilities)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-161",
-   "q": "A hash of a known malicious executable found on a file server is best classified as what?",
-   "choices": [
-    "A recovery point objective",
-    "A key risk indicator",
-    "An indicator of compromise",
-    "A rule of engagement"
-   ],
-   "answer": 2,
-   "explanation": "An IoC is a forensic artifact, such as a file hash, domain or registry key, that indicates a probable intrusion. TTPs instead describe how adversaries behave, and KRIs are business risk metrics.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-167",
-   "q": "An attacker tries the single password 'Spring2026!' against every account in the directory to avoid lockouts. Which attack is this?",
-   "choices": [
-    "Pass-the-hash",
-    "Rainbow table lookup",
-    "Credential stuffing",
-    "Password spraying"
-   ],
-   "answer": 3,
-   "explanation": "Spraying tries one or a few common passwords across many accounts, staying under per-account lockout thresholds. Credential stuffing instead replays known breached username/password pairs.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-168",
-   "q": "Attackers send small DNS queries with the victim's spoofed source address to open resolvers, which answer with much larger responses to the victim. What is this technique?",
-   "choices": [
-    "DNS amplification DDoS",
-    "BGP route hijacking",
-    "A DNS zone transfer abuse",
-    "DNS cache poisoning"
-   ],
-   "answer": 0,
-   "explanation": "Amplification attacks abuse UDP services whose answers far exceed the query size, reflecting magnified traffic at the spoofed victim. Egress filtering (BCP 38) and resolver hardening mitigate it.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-176",
-   "q": "Why is obfuscation used by attackers on malicious scripts?",
-   "choices": [
-    "To reduce file size",
-    "To hide intent and evade signature-based detection and analysis",
-    "To improve execution speed",
-    "To license the code"
-   ],
-   "answer": 1,
-   "explanation": "Obfuscated code disguises its logic so analysts and signature scanners cannot easily recognize it.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-182",
-   "q": "Why does sideloading apps on managed phones raise risk?",
-   "choices": [
-    "It uses more data",
-    "It voids the warranty only",
-    "Apps bypass store vetting and may carry malware or excessive permissions",
-    "It slows the device"
-   ],
-   "answer": 2,
-   "explanation": "Sideloaded apps skip official store review, so MDM policies typically block sideloading on managed devices.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-187",
-   "q": "How does passive reconnaissance differ from active reconnaissance?",
-   "choices": [
-    "Active uses only social media",
-    "There is no difference",
-    "Passive is illegal",
-    "Passive gathers information without touching the target's systems; active interacts with them directly"
-   ],
-   "answer": 3,
-   "explanation": "Passive recon uses public sources (OSINT, DNS records) without contacting the target; active recon (scans, probes) does.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-189",
-   "q": "What is a TLS downgrade attack?",
-   "choices": [
-    "Forcing a connection to negotiate a weaker, older protocol or cipher the attacker can break",
-    "Redirecting DNS",
-    "Stealing the private key",
-    "A certificate expiry"
-   ],
-   "answer": 0,
-   "explanation": "Downgrade attacks push both ends to weaker protocol versions; disabling legacy versions (TLS 1.0/1.1) prevents them.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-190",
-   "q": "What characterizes fileless malware?",
-   "choices": [
-    "It has no network traffic",
-    "It runs in memory using legitimate tools and leaves few or no files on disk",
-    "It only targets Linux",
-    "It cannot persist"
-   ],
-   "answer": 1,
-   "explanation": "Fileless malware lives in memory and abuses built-in tools (PowerShell, WMI), evading signature antivirus.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "sp-191",
-   "q": "What does 'living off the land' (LotL) describe?",
-   "choices": [
-    "Air-gapped malware",
-    "Offline attacks",
-    "Attackers using legitimate built-in system tools (PowerShell, certutil) for malicious ends",
-    "Physical theft"
-   ],
-   "answer": 2,
-   "explanation": "LotL attacks abuse trusted admin tools, blending into normal activity and bypassing allowlist assumptions.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pt-060",
-   "q": "Which service uses TCP 445 and is frequently abused by worms such as WannaCry?",
-   "choices": [
-    "NetBIOS over UDP 137-139, the legacy name service for Windows",
-    "WinRM over TCP 5985, providing remote PowerShell management of Windows hosts",
-    "WinRM over TCP 5985, providing remote PowerShell management",
-    "SMB directly over TCP, used for Windows file sharing and named pipes"
-   ],
-   "answer": 3,
-   "explanation": "Modern SMB runs directly over TCP 445. WannaCry exploited the SMBv1 EternalBlue vulnerability, which is why SMBv1 is disabled and 445 is blocked at perimeters.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pt-095",
-   "q": "Which TCP port does Microsoft's RPC endpoint mapper use, a common target for lateral movement?",
-   "choices": [
-    "135",
-    "139",
-    "445",
-    "3389"
-   ],
-   "answer": 0,
-   "explanation": "The RPC endpoint mapper listens on TCP 135 and hands out dynamic ports for services such as WMI. It should be blocked at network boundaries and between user segments.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pt-101",
-   "q": "Which UDP port does Windows' LLMNR name-resolution protocol use, a frequent target of credential-relay attacks?",
-   "choices": [
-    "5353",
-    "5355",
-    "5357",
-    "53"
-   ],
-   "answer": 1,
-   "explanation": "LLMNR answers name queries on UDP 5355 and will hand an attacker a crackable authentication hash via tools like Responder; hardened environments disable it and mDNS.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pt-113",
-   "q": "Which UDP port, when exposed to the internet, allowed memcached servers to be abused for massive DDoS amplification?",
-   "choices": [
-    "9200",
-    "27017",
-    "11211",
-    "6379"
-   ],
-   "answer": 2,
-   "explanation": "Open memcached on UDP 11211 was abused for record amplification attacks; it must never be internet-exposed.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity); IANA service name registry; US-CERT alert TA18-201A",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pt-117",
-   "q": "An exposed Docker daemon API without TLS listens on which TCP port, a frequent container-takeover vector?",
-   "choices": [
-    "2376",
-    "6443",
-    "10250",
-    "2375"
-   ],
-   "answer": 3,
-   "explanation": "Docker's unauthenticated plain-HTTP API uses TCP 2375; 2376 is the TLS-protected port.",
-   "source": "SY0-801 objective 2.3 (threat vectors and sources); Docker documentation; IANA registry",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pt-120",
-   "q": "Which UDP port does the IPMI/BMC Remote Management Control Protocol use, a known bare-metal attack surface?",
-   "choices": [
-    "623",
-    "161",
-    "514",
-    "69"
-   ],
-   "answer": 0,
-   "explanation": "IPMI RMCP runs on UDP 623; exposed BMCs allow full server takeover and need isolation.",
-   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces); IANA service name registry; CISA guidance",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pt-121",
-   "q": "Which UDP port does SSDP (UPnP discovery) use, often abused for DDoS amplification?",
-   "choices": [
-    "137",
-    "1900",
-    "5353",
-    "5355"
-   ],
-   "answer": 1,
-   "explanation": "SSDP listens on UDP 1900; internet-exposed UPnP devices reflect and amplify traffic.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity); IANA service name registry; US-CERT alert TA14-017A",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-002",
-   "q": "Scenario: a user clicks a link and a fake login page steals their credentials. The URL is one letter off from the real site. Which layered defenses would most directly have stopped account takeover?",
-   "choices": [
-    "Stronger password complexity rules plus monthly expiry for all users and admins",
-    "Full disk encryption",
-    "Phishing-resistant MFA (FIDO2) plus user awareness and web filtering",
-    "Longer session timeouts"
-   ],
-   "answer": 2,
-   "explanation": "FIDO2 keys bind authentication to the real origin, so a look-alike domain cannot replay the credential. Filtering blocks the page and training reduces clicks.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-009",
-   "q": "Scenario: a public web form starts returning database errors when the input contains a single quote. What class of bug and fix?",
-   "choices": [
-    "Brute-force attack; rate limiting and account lockout controls",
-    "CSRF; add tokens",
-    "XSS; encode output",
-    "SQL injection; parameterized queries and input validation"
-   ],
-   "answer": 3,
-   "explanation": "A quote breaking the query into an error is a classic injection signal. Parameterized statements stop input from changing the query structure.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-021",
-   "q": "Scenario: employees plug found USB drives into workstations 'to find the owner'. Two machines are now infected. Which controls target this behavior?",
-   "choices": [
-    "USB device control (block unapproved storage), autorun disabled, and targeted training",
-    "A policy reminder email to all staff and a freshly signed acceptable-use agreement from everyone",
-    "Shredding paper records",
-    "Stronger Wi-Fi passwords"
-   ],
-   "answer": 0,
-   "explanation": "Technical device control stops the drive from mounting; disabling autorun prevents automatic execution; training addresses the baiting behavior.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-025",
-   "q": "Scenario: a developer reports that `npm install` pulled a package version released 10 minutes ago that exfiltrates environment variables. How should the pipeline have caught this?",
-   "choices": [
-    "Run builds as root for speed",
-    "Lock dependencies, use a private registry with vetting/scanning, and require review for new versions",
-    "Install packages only at night",
-    "Pin the package version and add a code comment warning developers never to update it again under any circumstances"
-   ],
-   "answer": 1,
-   "explanation": "Dependency confusion and malicious releases are stopped by lockfiles, vetted internal registries/proxies, scanning and change review, not timing or privileges.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-045",
-   "q": "Scenario: an alert shows a workstation making DNS queries to random-looking domains at 3 AM. What is the MOST likely explanation?",
-   "choices": [
-    "NTP synchronisation",
-    "Normal DHCP renewal",
-    "DGA-based malware beaconing to command and control",
-    "Windows Update"
-   ],
-   "answer": 2,
-   "explanation": "Domain generation algorithms produce pseudo-random domains for C2; odd-hours queries to many random domains are classic beaconing.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); threat detection guidance",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-048",
-   "q": "Scenario: a phishing email passed the gateway because the sender spoofed your own domain. Which published record would have let receivers reject it?",
-   "choices": [
-    "A larger MX priority",
-    "An AAAA record",
-    "A longer TTL on the DNS record for that host name",
-    "A DMARC reject policy backed by SPF and DKIM"
-   ],
-   "answer": 3,
-   "explanation": "With DMARC p=reject and aligned SPF/DKIM, receiving servers reject spoofed mail claiming your domain.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity); RFC 7489",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-052",
-   "q": "A log shows one account failing to log in hundreds of times in ten minutes from a single IP, with a different password each time. This indicates...",
-   "choices": [
-    "A brute-force or password-guessing attack against that account",
-    "A normal pattern for a user who has forgotten their password",
-    "A distributed denial-of-service attack against the login server",
-    "A misconfigured NTP client flooding the authentication logs"
-   ],
-   "answer": 0,
-   "explanation": "Rapid repeated failures from one source are the signature of password guessing; account lockout, throttling and blocking the source IP are standard countermeasures.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-053",
-   "q": "An email urges the CFO to pay an invoice, uses a look-alike domain, and references a real project. This is best classified as...",
-   "choices": [
-    "Pharming, an attack that silently redirects website traffic",
-    "Spear phishing (whaling), a targeted message aimed at a senior executive",
-    "Bulk spam, an untargeted nuisance message sent to thousands of recipients at once",
-    "Vishing, an attack conducted over voice telephone calls"
-   ],
-   "answer": 1,
-   "explanation": "The targeted content, executive recipient and look-alike sender domain mark it as spear phishing/whaling; verification out of band and reporting are the correct responses.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-062",
-   "q": "An analyst sees outbound connections from a workstation to an unknown host every 60 seconds on port 443, each exactly 256 bytes. What is the BEST first interpretation?",
-   "choices": [
-    "Small encrypted flows on port 443 are how the operating system's telemetry service reports its crash diagnostics data",
-    "Small encrypted flows on port 443 are how the operating system's telemetry service reports crash diagnostics",
-    "Regular-interval, fixed-size connections are characteristic of malware beaconing to a command-and-control server",
-    "Fixed-size encrypted packets indicate the workstation is receiving Windows updates over a metered connection"
-   ],
-   "answer": 2,
-   "explanation": "Steady periodic beaconing at fixed intervals and sizes is the classic signature of C2 callback traffic.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-066",
-   "q": "Logs show hundreds of SSH login failures from one IP address trying common usernames in alphabetical order. Which control MOST directly stops this?",
-   "choices": [
-    "Changing the SSH listening port from 22 to a high numbered port so scanners skip the service entirely",
-    "Enabling TCP wrappers to encrypt the SSH session so credential guessing yields no useful responses",
-    "Switching the server from password logins to keyboard-interactive authentication within the same SSH protocol",
-    "Fail2ban or equivalent rate limiting that blocks the source address after repeated authentication failures"
-   ],
-   "answer": 3,
-   "explanation": "Rate limiting / auto-blocking stops the brute-force source; port changes only obscure and encryption does not help.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-072",
-   "q": "A penetration tester captures an NTLMv2 challenge-response hash from the network. Which attack can they perform next WITHOUT cracking it?",
-   "choices": [
-    "Relay the captured response to another server that accepts NTLM authentication from the same user",
-    "Decrypt the captured response with the domain controller's public key to recover the user's password",
-    "Reuse the hash to sign new Kerberos tickets that request access to arbitrary services in the domain",
-    "Replay the response back to the original client to impersonate the server during the next authentication"
-   ],
-   "answer": 0,
-   "explanation": "NTLM relay forwards the captured response to a second server, gaining the victim's access without cracking.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-077",
-   "q": "Scenario: users in the lobby connect to a Wi-Fi network named like yours and report password prompts. IT confirms a rogue AP with a copied SSID. What is the FIRST defensive step?",
-   "choices": [
-    "Jam the rogue AP's radio frequency",
-    "Locate and remove the rogue AP, then alert users and review wireless logs",
-    "File an abuse report with the ISP hosting the AP",
-    "Change every user's password that same day"
-   ],
-   "answer": 1,
-   "explanation": "An evil twin must be found and shut down first; the physical source is on or near your premises. Jamming is illegal in many jurisdictions, and password changes help only after the capture point is gone.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-078",
-   "q": "Scenario: antivirus with signature scanning reports nothing, but EDR shows PowerShell downloading a payload into memory and never touching disk. How should detection focus change?",
-   "choices": [
-    "Schedule daily full-disk scans instead",
-    "Block all PowerShell on every workstation",
-    "Alert on behavior: encoded commands, script block logging and memory injection patterns",
-    "Add more signature feeds to the antivirus"
-   ],
-   "answer": 2,
-   "explanation": "Fileless malware lives in memory and abused built-in tools, so signatures miss it. Behavioral analytics, script block logging and AMSI-style inspection catch the execution patterns instead.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-079",
-   "q": "Scenario: an analyst notices an employee uploading design files to a personal webmail account each evening this week. Which control best prevents the exfiltration channel itself?",
-   "choices": [
-    "A policy reminder emailed to all staff monthly",
-    "Disabling USB ports on all workstations",
-    "Requiring VPN use for all browsing",
-    "A DLP rule blocking sensitive uploads to personal webmail and cloud drives"
-   ],
-   "answer": 3,
-   "explanation": "A data loss prevention rule inspecting outbound content can block or alert on sensitive files heading to unsanctioned destinations. Policy reminders do not enforce, and USB blocking misses network channels.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-091",
-   "q": "Scenario: an on-path attacker poisons ARP caches so hosts send gateway traffic to the attacker's laptop. Which switch feature blocks this?",
-   "choices": [
-    "Dynamic ARP inspection against the DHCP snooping binding table",
-    "Flood guards on all trunk ports",
-    "A larger CAM table on each switch",
-    "Storm control for unicast traffic"
-   ],
-   "answer": 0,
-   "explanation": "Dynamic ARP inspection validates ARP replies against the IP-to-MAC bindings learned by DHCP snooping and drops forged ones. Storm control and CAM sizes address different failure modes.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-094",
-   "q": "Scenario: a security researcher shows your facility badges can be cloned with a $25 reader in an elevator. Which upgrade most directly defeats cloning at the door?",
-   "choices": [
-    "A badge design with the employee photo in color",
-    "Smart cards with cryptographic challenge-response plus a PIN at sensitive doors",
-    "Replacing door logs with a sign-in sheet",
-    "Longer badge ID numbers"
-   ],
-   "answer": 1,
-   "explanation": "Contactless smart cards that perform a cryptographic challenge cannot be copied by replaying a static ID; adding a PIN gives a second factor. Longer IDs and photos do not stop electronic cloning.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-096",
-   "q": "Scenario: an AP is set to WPA3 transition mode for older clients. What residual risk does transition mode carry?",
-   "choices": [
-    "It halves the wireless throughput permanently",
-    "It disables roaming between access points",
-    "A downgrade path: attackers can force clients onto the weaker WPA2 handshake",
-    "It forces all clients to share one PMF key"
-   ],
-   "answer": 2,
-   "explanation": "Transition mode accepts WPA2 associations, so an attacker can downgrade a client and attack the four-way handshake offline. Pure WPA3 with SAE and protected management frames closes that path.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-097",
-   "q": "Scenario: a public API key is being hammered with credential-guessing login calls from rotating IPs. Which control blunts the attack without blocking legitimate bursts?",
-   "choices": [
-    "Moving the API behind a longer URL path",
-    "Rotating TLS certificates weekly",
-    "Increasing TLS to 1.3 on the endpoint",
-    "Rate limiting with progressive lockout and anomaly detection on the endpoint"
-   ],
-   "answer": 3,
-   "explanation": "Rate limiting and progressive delays raise the attacker's cost per guess and kill spray velocity while real users rarely hit thresholds. URL obscurity and TLS versions do not slow guessing.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-099",
-   "q": "Scenario: attackers keep spoofing your exact domain to invoice your customers, who cannot tell the mail is fake. Which email control gives receivers a basis to reject the spoofs?",
-   "choices": [
-    "DMARC published at p=reject with aligned SPF and DKIM",
-    "TLS 1.3 on the inbound mail gateway",
-    "A bounce-back auto-reply to unknown senders",
-    "A longer SPF include chain across all of the sending domains"
-   ],
-   "answer": 0,
-   "explanation": "DMARC at p=reject tells receivers to refuse mail that fails aligned SPF/DKIM checks, closing exact-domain spoofing. TLS encrypts transport between servers but says nothing about sender authenticity.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-100",
-   "q": "Scenario: an attacker phishes a session cookie and replays it from another country to skip login entirely. Which design most directly limits replay?",
-   "choices": [
-    "Longer session cookie values of 256 bits",
-    "Short token lifetimes with re-authentication and device/IP binding where feasible",
-    "HttpOnly flags on all cookies",
-    "Base64-encoding the cookie contents"
-   ],
-   "answer": 1,
-   "explanation": "Short-lived tokens plus re-authentication and binding to device or network context shrink the replay window and break stolen-cookie reuse. HttpOnly stops script theft but not replay, and encoding is not protection.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-108",
-   "q": "A user with push-based MFA approved a login they did not initiate, and an attacker gained access. What MFA change best prevents this?",
-   "choices": [
-    "Extend session lifetimes",
-    "Send more push prompts",
-    "Switch to number-matching or phishing-resistant MFA (FIDO2)",
-    "Remove MFA"
-   ],
-   "answer": 2,
-   "explanation": "MFA fatigue succeeds when a tap approves a login; number matching and FIDO2 resist this social engineering.",
-   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-114",
-   "q": "An attacker used the MSP's legitimate remote-management tool to move through client networks. What control best limits this abuse?",
-   "choices": [
-    "Rename the tools",
-    "Disable logging",
-    "Ban all remote tools",
-    "Application allowlisting plus monitoring of remote-access tool usage"
-   ],
-   "answer": 3,
-   "explanation": "Legitimate RMM tools are frequently abused; allowlisting and monitoring catch unapproved use.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-115",
-   "q": "A finance officer receives a voice call that sounds exactly like the CFO requesting an urgent transfer. What verification step defeats this?",
-   "choices": [
-    "Verify the request out of band via a known channel before acting",
-    "Ask the caller more questions",
-    "Reply to the same call",
-    "Trust caller ID"
-   ],
-   "answer": 0,
-   "explanation": "Deepfake audio defeats voice recognition; out-of-band verification through a known number or in person stops it.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-116",
-   "q": "An executive's SMS codes stopped arriving and their email was reset; the carrier confirms a SIM swap. What should replace SMS-based 2FA for executives?",
-   "choices": [
-    "Longer SMS codes",
-    "Authenticator apps or hardware security keys",
-    "Voice calls",
-    "Security questions"
-   ],
-   "answer": 1,
-   "explanation": "SIM swapping defeats SMS codes; app-based and hardware-key factors do not depend on the phone number.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-117",
-   "q": "A decommissioned app's DNS record still points to a released cloud IP that an attacker claimed, serving content under the company's subdomain. What failed?",
-   "choices": [
-    "Load balancing",
-    "DNS caching",
-    "Asset decommissioning: DNS records must be removed when cloud resources are released",
-    "TLS renewal"
-   ],
-   "answer": 2,
-   "explanation": "Dangling DNS enables subdomain takeover; decommissioning must retire DNS entries with the resource.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-120",
-   "q": "A security team finds attackers dumped Kerberos service tickets (Kerberoasting) and cracked a service account's weak password offline. What prevents this?",
-   "choices": [
-    "More domain controllers",
-    "Disabling Kerberos",
-    "Shorter ticket lifetimes only",
-    "Long random service-account passwords or group Managed Service Accounts (gMSA)"
-   ],
-   "answer": 3,
-   "explanation": "Kerberoasting succeeds on crackable SPN passwords; long random secrets or gMSA-managed rotation make cracking infeasible.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-121",
-   "q": "A pentester poisons LLMNR/NBT-NS responses on the LAN and captures authentication hashes. What is the standard remediation?",
-   "choices": [
-    "Disable LLMNR and NetBIOS name resolution where not required",
-    "Shorten hostnames",
-    "Enable IPv6",
-    "Renew DHCP leases"
-   ],
-   "answer": 0,
-   "explanation": "Disabling these legacy broadcast name-resolution protocols removes the poisoning vector.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "pb-124",
-   "q": "Certificate transparency logs reveal hostnames of an internal 'secret' project portal that should not be public. What is the actual exposure?",
-   "choices": [
-    "None, CT is private",
-    "Issued certificates publicly disclose names, revealing internal infrastructure naming",
-    "Only the CA can read CT logs",
-    "CT only logs expired certificates"
-   ],
-   "answer": 1,
-   "explanation": "CT logs are public; internal names on public certificates leak infrastructure details to anyone watching.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "rm-157",
-   "q": "An attacker guesses 600 passwords per second. How many seconds to try 1,200 guesses?",
-   "choices": [
-    "600 seconds",
-    "1 seconds",
-    "2 seconds",
-    "20 seconds"
-   ],
-   "answer": 2,
-   "explanation": "Seconds = guesses / rate = 1,200 / 600 = 2.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
-   "id": "rm-158",
-   "q": "An attacker guesses 50,000 passwords per second. How many seconds to try 1,250,000 guesses?",
-   "choices": [
-    "50000 seconds",
-    "250 seconds",
-    "12.5 seconds",
-    "25 seconds"
-   ],
-   "answer": 3,
-   "explanation": "Seconds = guesses / rate = 1,250,000 / 50,000 = 25.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
-   "sh": "ok",
-   "dom": "d2"
-  },
-  {
    "id": "ai-101",
    "q": "A chatbot connected to internal documents obeys text hidden in a web page it summarises, and emails data out. Which risk is this?",
    "choices": [
@@ -6884,736 +5702,6 @@
    "dom": "d2"
   },
   {
-   "id": "sq-105",
-   "type": "sequence",
-   "q": "Put the stages of the cyber kill chain in order.",
-   "choices": [
-    "Reconnaissance",
-    "Weaponization",
-    "Delivery",
-    "Exploitation",
-    "Installation",
-    "Command and control",
-    "Actions on objectives"
-   ],
-   "explanation": "The kill chain runs from research, through building and delivering the weapon, to exploiting it, installing a foothold, calling home and finally acting on the objective. Defenders look for a chance to break the chain at any stage.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-105",
-   "type": "match",
-   "q": "Match each web attack to the fix that actually stops it.",
-   "pairs": [
-    [
-     "SQL injection",
-     "Parameterised queries, so input is data and never code"
-    ],
-    [
-     "Cross-site scripting",
-     "Output encoding and a content security policy"
-    ],
-    [
-     "Cross-site request forgery",
-     "Anti-forgery tokens and SameSite cookies"
-    ],
-    [
-     "Path traversal",
-     "Canonicalise the path and reject ../ sequences"
-    ]
-   ],
-   "explanation": "Each fix removes the mechanism rather than the symptom: parameterised queries separate code from data, encoding keeps script from running, tokens prove intent, and canonicalisation keeps the request inside the document root.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "dom": "d2"
-  },
-  {
-   "id": "sq-109",
-   "type": "sequence",
-   "q": "Put the steps of a SQL injection attack in order.",
-   "choices": [
-    "Find an input that reaches the query",
-    "Confirm injection with a quote that breaks the query",
-    "Enumerate the schema",
-    "Extract or change data"
-   ],
-   "explanation": "A quote that turns the query into an error is the classic confirmation. Only then does the attacker enumerate structure and pull data, which is why input handling and least-privilege database accounts matter.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "dom": "d2"
-  },
-  {
-   "id": "sq-110",
-   "type": "sequence",
-   "q": "Put the stages of a phishing-delivered trojan in order.",
-   "choices": [
-    "The email arrives with an attachment",
-    "The user opens it",
-    "The payload drops on the host",
-    "Persistence is installed",
-    "Command and control is established",
-    "Data is exfiltrated"
-   ],
-   "explanation": "Each stage gives the defender a chance to break the chain: mail filtering, user reporting, endpoint detection, persistence monitoring, egress control and data loss prevention.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-110",
-   "type": "match",
-   "q": "Match each threat actor to its usual motivation.",
-   "pairs": [
-    [
-     "Hacktivist",
-     "Ideology and publicity for a cause"
-    ],
-    [
-     "Nation state",
-     "Espionage or strategic advantage"
-    ],
-    [
-     "Malicious insider",
-     "Revenge or financial gain from access already held"
-    ],
-    [
-     "Unskilled attacker",
-     "Notoriety, using tools written by others"
-    ]
-   ],
-   "explanation": "Motivation shapes what an actor does and how quiet they are: a nation state avoids publicity, a hacktivist seeks it, and an insider needs no intrusion at all.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-111",
-   "type": "match",
-   "q": "Match each attack to the indicator that would show it.",
-   "pairs": [
-    [
-     "Port scan",
-     "Many denied connections from one source"
-    ],
-    [
-     "Credential stuffing",
-     "High login success across many accounts with few tries each"
-    ],
-    [
-     "Beaconing",
-     "Regular interval callbacks to one destination"
-    ],
-    [
-     "DNS tunneling",
-     "Unusually long or frequent queries to one domain"
-    ]
-   ],
-   "explanation": "The indicator follows the mechanism: a scan is volume of failures, stuffing is success spread thin, beaconing is rhythm, and tunneling is payload hidden in queries.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-112",
-   "type": "match",
-   "q": "Match each social engineering technique to what it exploits.",
-   "pairs": [
-    [
-     "Phishing",
-     "Urgency and a sender that looks right"
-    ],
-    [
-     "Pretexting",
-     "A fabricated scenario the target accepts"
-    ],
-    [
-     "Tailgating",
-     "Politeness at a controlled door"
-    ],
-    [
-     "Shoulder surfing",
-     "An unshielded screen in a public place"
-    ]
-   ],
-   "explanation": "All four attack the person rather than the system, which is why the controls are verification habits: check the sender through another channel, question the scenario, challenge the door, and shield the screen.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
-   "dom": "d2"
-  },
-  {
-   "id": "sq-120",
-   "type": "sequence",
-   "q": "A compromise is confirmed on a production server. Put the incident response phases in the order NIST SP 800-61 lists them.",
-   "choices": [
-    "Preparation",
-    "Detection and analysis",
-    "Containment, eradication and recovery",
-    "Post-incident activity"
-   ],
-   "explanation": "The four phases run preparation first, then detection and analysis, then containment with eradication and recovery, and finally post-incident activity. Preparation is the phase that makes the rest possible, which is why it comes first rather than last.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "sq-121",
-   "type": "sequence",
-   "q": "You are collecting evidence from a running machine. Put the sources in order of volatility, most volatile first.",
-   "choices": [
-    "CPU registers and cache",
-    "Memory contents",
-    "Network state and ARP cache",
-    "Disk storage",
-    "Backups and archival media"
-   ],
-   "explanation": "RFC 3227 orders evidence by how quickly it changes: registers and cache, then memory, then network state, then disk, then backups and archival media. Collect the most volatile first because it is gone soonest.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "sq-122",
-   "type": "sequence",
-   "q": "Put the vulnerability management cycle in the order that keeps remediation honest.",
-   "choices": [
-    "Inventory the assets",
-    "Scan for vulnerabilities",
-    "Prioritise by risk",
-    "Remediate",
-    "Verify the remediation"
-   ],
-   "explanation": "You cannot scan what you have not inventoried, prioritising before scanning means guessing, and remediation without verification leaves you believing a fix that may not have applied.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "sq-123",
-   "type": "sequence",
-   "q": "Malware is confirmed on a workstation. Put the containment and recovery steps in order.",
-   "choices": [
-    "Isolate the host from the network",
-    "Capture volatile evidence",
-    "Remove the malware",
-    "Restore from a known-good backup",
-    "Confirm the host is clean and return it to service"
-   ],
-   "explanation": "Isolation first stops the spread. Volatile evidence is captured before anything is changed, then the malware is removed, the host is restored from a known-good image, and it returns to service only after a clean confirmation.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "sq-124",
-   "type": "sequence",
-   "q": "Users report a phishing campaign. Put the response in order.",
-   "choices": [
-    "The user reports the message",
-    "An analyst validates the indicators",
-    "Block the sender and the URL",
-    "Reset credentials for anyone who submitted them",
-    "Brief staff on the campaign"
-   ],
-   "explanation": "Validation comes before blocking so you do not block on a false report, credentials are reset before staff are briefed because the account is the exposure, and the briefing closes the loop for the next campaign.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "sq-125",
-   "type": "sequence",
-   "q": "Put the steps of a threat hunt in order.",
-   "choices": [
-    "Form a hypothesis",
-    "Collect and query telemetry",
-    "Investigate the anomalies found",
-    "Contain and remediate what is confirmed",
-    "Record new detections for the next hunt"
-   ],
-   "explanation": "A hunt starts from a hypothesis rather than an alert, tests it against telemetry, investigates what stands out, acts only on what is confirmed, and ends by turning the finding into a detection.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "sq-126",
-   "type": "sequence",
-   "q": "A critical remote code execution vulnerability is published. Put the response in order.",
-   "choices": [
-    "Identify the affected assets",
-    "Apply compensating controls",
-    "Test the patch in a lab",
-    "Deploy the patch to production",
-    "Verify the version on every host"
-   ],
-   "explanation": "Compensating controls buy time while the patch is tested, testing precedes production deployment, and verification is what proves every host actually received it.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "sq-127",
-   "type": "sequence",
-   "q": "A volumetric attack is degrading a public service. Put the response in order.",
-   "choices": [
-    "Detect the traffic anomaly",
-    "Confirm it against the normal baseline",
-    "Apply filtering or rate limiting at the edge",
-    "Absorb or scale the remaining load",
-    "Review capacity and filtering rules"
-   ],
-   "explanation": "Confirming against a baseline separates an attack from a legitimate spike. Edge filtering removes what can be removed cheaply, scaling absorbs the rest, and the review turns the event into a capacity and rule change.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "sq-128",
-   "type": "sequence",
-   "q": "An attacker has code execution through a web shell. Put the likely escalation path in order.",
-   "choices": [
-    "Gain initial code execution",
-    "Enumerate the host for weaknesses",
-    "Escalate to a higher-privileged account",
-    "Establish persistence",
-    "Move laterally to other hosts"
-   ],
-   "explanation": "Execution is only the entry. The attacker then enumerates, escalates to a useful account, plants persistence so the access survives, and only then moves to other systems.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "sq-129",
-   "type": "sequence",
-   "q": "Put a STRIDE threat modelling session in order.",
-   "choices": [
-    "Draw the data flow diagram",
-    "Apply STRIDE to each element",
-    "Rate likelihood and impact",
-    "Choose mitigations",
-    "Track the mitigations to closure"
-   ],
-   "explanation": "The diagram defines the elements to reason about, STRIDE is applied per element, the findings are rated so effort follows risk, and the work ends only when the mitigations are tracked to closure.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-135",
-   "type": "match",
-   "q": "Match each threat actor to the motivation that usually drives it.",
-   "pairs": [
-    [
-     "Script kiddie",
-     "Notoriety and proving a tool works"
-    ],
-    [
-     "Hacktivist",
-     "Ideology or a political message"
-    ],
-    [
-     "Insider",
-     "Access plus financial gain or grievance"
-    ],
-    [
-     "Nation-state",
-     "Espionage with long, quiet access"
-    ],
-    [
-     "Organised crime",
-     "Revenue from extortion or stolen data"
-    ]
-   ],
-   "explanation": "Motivation predicts behaviour: a nation-state tolerates a long dwell time for intelligence, while organised crime wants a fast return, and an insider already holds the access the others must earn.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-136",
-   "type": "match",
-   "q": "Match each malware type to what it does.",
-   "pairs": [
-    [
-     "Virus",
-     "Attaches itself to a host file and runs with it"
-    ],
-    [
-     "Worm",
-     "Spreads across the network without user action"
-    ],
-    [
-     "Trojan",
-     "Hides inside software the user wanted"
-    ],
-    [
-     "Ransomware",
-     "Encrypts data and demands payment"
-    ],
-    [
-     "Rootkit",
-     "Hides itself at a privileged level"
-    ],
-    [
-     "Spyware",
-     "Collects the user's activity quietly"
-    ]
-   ],
-   "explanation": "The distinctions matter for response: a worm needs network containment, a rootkit needs a rebuild rather than a scan, and ransomware needs the backup path proven before the event.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-137",
-   "type": "match",
-   "q": "Match each social engineering attack to the channel it uses.",
-   "pairs": [
-    [
-     "Phishing",
-     "Email"
-    ],
-    [
-     "Vishing",
-     "A phone call"
-    ],
-    [
-     "Smishing",
-     "A text message"
-    ],
-    [
-     "Pretexting",
-     "An invented scenario told to the target"
-    ],
-    [
-     "Tailgating",
-     "Following someone through a controlled door"
-    ]
-   ],
-   "explanation": "Four of the five attack the person rather than the system, so the controls are habits: verify the sender on another channel, question the scenario, and challenge the door.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-138",
-   "type": "match",
-   "q": "Match each web attack to the flaw it exploits.",
-   "pairs": [
-    [
-     "SQL injection",
-     "Unescaped input reaching a database query"
-    ],
-    [
-     "Cross-site scripting",
-     "Untrusted input rendered into a browser"
-    ],
-    [
-     "Cross-site request forgery",
-     "A browser sends a request the user never intended"
-    ],
-    [
-     "Directory traversal",
-     "Path input escaping the intended directory"
-    ],
-    [
-     "Server-side request forgery",
-     "The server is made to fetch an attacker-chosen URL"
-    ]
-   ],
-   "explanation": "Injection and traversal are input reaching somewhere it should not, XSS moves the trust to the browser, and SSRF abuses the server's own network position.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-139",
-   "type": "match",
-   "q": "Match each password attack to its method.",
-   "pairs": [
-    [
-     "Brute force",
-     "Trying every combination"
-    ],
-    [
-     "Dictionary attack",
-     "Trying a list of likely passwords"
-    ],
-    [
-     "Credential stuffing",
-     "Replaying credentials stolen from another breach"
-    ],
-    [
-     "Password spraying",
-     "One common password across many accounts"
-    ],
-    [
-     "Rainbow table",
-     "Looking up precomputed hashes"
-    ]
-   ],
-   "explanation": "Spraying and stuffing both stay under lockout thresholds by spreading attempts across accounts, which is why rate limiting per account alone does not stop them.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-140",
-   "type": "match",
-   "q": "Match each indicator to what it suggests.",
-   "pairs": [
-    [
-     "Regular beaconing to an unfamiliar host",
-     "A command and control channel"
-    ],
-    [
-     "A new local administrator account",
-     "Persistence and escalation"
-    ],
-    [
-     "A hash mismatch on a system binary",
-     "Tampering"
-    ],
-    [
-     "A spike in failed logons",
-     "Brute force or spraying"
-    ],
-    [
-     "A large outbound transfer at night",
-     "Data exfiltration"
-    ]
-   ],
-   "explanation": "Each indicator is weak alone and strong together: a new admin account plus beaconing plus a nightly transfer describes an intrusion that a single alert would not.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-141",
-   "type": "match",
-   "q": "Match each finding to the factor that should drive its priority.",
-   "pairs": [
-    [
-     "CVSS base score",
-     "Technical severity of the flaw"
-    ],
-    [
-     "EPSS score",
-     "Likelihood the flaw is exploited"
-    ],
-    [
-     "CISA KEV listing",
-     "Exploitation already observed in the wild"
-    ],
-    [
-     "Asset criticality",
-     "Business impact if the asset falls"
-    ]
-   ],
-   "explanation": "Severity alone misleads. A high base score on an isolated lab host and a medium score on an internet-facing payment server are not the same risk, and KEV is the tie-breaker.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-142",
-   "type": "match",
-   "q": "Match each exposure to the control that removes it.",
-   "pairs": [
-    [
-     "Remote desktop open to the internet",
-     "Restrict it to a VPN or bastion host"
-    ],
-    [
-     "Default administrative credentials",
-     "Change them and disable the default account"
-    ],
-    [
-     "Standing excess privileges",
-     "Least privilege with just-in-time elevation"
-    ],
-    [
-     "Unused network services",
-     "Disable them and close the ports"
-    ],
-    [
-     "Unpatched operating system",
-     "Patch management with verification"
-    ]
-   ],
-   "explanation": "Every pair removes the exposure rather than watching it, which is the difference between a mitigation and a detection.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-143",
-   "type": "match",
-   "q": "Match each physical threat to its control.",
-   "pairs": [
-    [
-     "Tailgating",
-     "A mantrap or turnstile"
-    ],
-    [
-     "Shoulder surfing",
-     "A privacy screen"
-    ],
-    [
-     "Dumpster diving",
-     "Cross-cut shredding"
-    ],
-    [
-     "Badge cloning",
-     "Multi-factor or biometric entry"
-    ]
-   ],
-   "explanation": "Physical controls fail the same way logical ones do, through convenience: a propped door and a shared badge defeat the lock just as a shared password defeats the login.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-144",
-   "type": "match",
-   "q": "Match each network attack to its mitigation.",
-   "pairs": [
-    [
-     "ARP spoofing",
-     "Dynamic ARP inspection"
-    ],
-    [
-     "VLAN hopping",
-     "Disable trunk negotiation on access ports"
-    ],
-    [
-     "DNS cache poisoning",
-     "DNSSEC"
-    ],
-    [
-     "On-path interception",
-     "TLS with certificate validation"
-    ],
-    [
-     "Rogue access point",
-     "Wireless intrusion detection"
-    ]
-   ],
-   "explanation": "Each mitigation works at the layer the attack abuses, which is why an application firewall does nothing for ARP spoofing.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-145",
-   "type": "match",
-   "q": "Match each intelligence source to what it provides.",
-   "pairs": [
-    [
-     "OSINT",
-     "Public reporting and social media"
-    ],
-    [
-     "An ISAC",
-     "Sector-specific sharing among peers"
-    ],
-    [
-     "A vendor feed",
-     "Vulnerability and malware detail"
-    ],
-    [
-     "Dark web monitoring",
-     "Credentials and data offered for sale"
-    ]
-   ],
-   "explanation": "Sources differ in timeliness and in trust. An ISAC often knows about a sector campaign before it is public, and dark web monitoring is the only one that tells you a credential is already circulating.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-146",
-   "type": "match",
-   "q": "Match each malware artifact to the question it answers.",
-   "pairs": [
-    [
-     "File hash",
-     "What this file is and whether it is known"
-    ],
-    [
-     "Strings output",
-     "Which URLs and commands are embedded"
-    ],
-    [
-     "Sandbox report",
-     "What the sample did when it ran"
-    ],
-    [
-     "YARA rule",
-     "A pattern that detects the family elsewhere"
-    ]
-   ],
-   "explanation": "Analysis moves from identity to content to behaviour, and the YARA rule is how the last step becomes a detection for the rest of the estate.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-147",
-   "type": "match",
-   "q": "Match each application control to its purpose.",
-   "pairs": [
-    [
-     "Allowlisting",
-     "Permit only approved executables"
-    ],
-    [
-     "Blocklisting",
-     "Deny known-bad hashes"
-    ],
-    [
-     "Code signing",
-     "Verify the publisher before execution"
-    ],
-    [
-     "Sandboxing",
-     "Limit what the program may touch"
-    ]
-   ],
-   "explanation": "Allowlisting fails closed and blocklisting fails open, which is why the first is the stronger control and the harder one to run.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-148",
-   "type": "match",
-   "q": "Match each data state to its control.",
-   "pairs": [
-    [
-     "Data at rest",
-     "Encryption on the volume"
-    ],
-    [
-     "Data in transit",
-     "TLS between endpoints"
-    ],
-    [
-     "Data in use",
-     "Access controls and memory protection"
-    ],
-    [
-     "Data in archive",
-     "Retention rules with encrypted backups"
-    ]
-   ],
-   "explanation": "The same data needs a different control in each state, and a gap in any one of them is enough to expose it.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
-   "id": "mq-149",
-   "type": "match",
-   "q": "Match each vulnerability class to an example.",
-   "pairs": [
-    [
-     "Injection",
-     "Untrusted input executed as code"
-    ],
-    [
-     "Buffer overflow",
-     "A write past the end of a buffer"
-    ],
-    [
-     "Race condition",
-     "A timing gap between check and use"
-    ],
-    [
-     "Memory leak",
-     "Memory that is never released until the process fails"
-    ],
-    [
-     "Insecure deserialisation",
-     "A crafted object that runs code when rebuilt"
-    ]
-   ],
-   "explanation": "These are the classes that turn a data problem into code execution, which is why they carry the highest severity when reachable.",
-   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
-   "dom": "d2"
-  },
-  {
    "id": "d2q-0395",
    "q": "An attacker tries one common password against thousands of accounts, staying under the lockout threshold on each. Which attack is this?",
    "choices": [
@@ -8121,6 +6209,1993 @@
    "explanation": "Requesting more scope than the integration needs gives it standing access it will never use, and a compromise of the integration inherits it. Least privilege applies to delegated authorisation as much as to IAM.",
    "source": "CompTIA SY0-801 objectives 1.1 (authorisation scopes and least privilege)",
    "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0429",
+   "q": "A phishing page proxies the real sign-in page, relays the victim's password and one-time code, then reuses the session cookie. Which attack is this?",
+   "choices": [
+    "Adversary-in-the-middle phishing",
+    "Credential stuffing",
+    "Password spraying",
+    "Session fixation"
+   ],
+   "answer": 0,
+   "explanation": "An adversary-in-the-middle proxy relays a genuine sign-in so the victim completes MFA, and the attacker keeps the resulting session cookie. Credential stuffing replays lists of stolen passwords, password spraying tries a few common passwords across many accounts, and session fixation plants a session ID before the victim authenticates; none of them relays a live sign-in.",
+   "source": "SY0-801 objective 2.4 (social engineering and phishing); original wording",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0430",
+   "q": "Which control most directly limits the damage when a session cookie is stolen after a successful MFA sign-in?",
+   "choices": [
+    "Shorter session lifetimes with re-authentication for sensitive actions",
+    "Longer password complexity rules",
+    "Disabling MFA to reduce prompts",
+    "Storing session state in the URL"
+   ],
+   "answer": 0,
+   "explanation": "A stolen cookie is a valid session, so bounding how long it lives and re-checking before sensitive actions limits what the thief can do. Longer password rules harden the door the attacker already passed, disabling MFA removes a control instead of adding one, and storing session state in the URL leaks it further.",
+   "source": "SY0-801 objective 4.4 (identity and access management); original wording",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0431",
+   "q": "A poster in a car park carries a QR code that opens a fake payroll sign-in page. Which attack is this?",
+   "choices": [
+    "Quishing",
+    "Vishing",
+    "Smishing",
+    "Tailgating"
+   ],
+   "answer": 0,
+   "explanation": "A QR code is only a link, so a malicious one is quishing, and the victim scans it on a personal phone where corporate protections may not apply. Vishing uses a phone call, smishing uses an SMS message, and tailgating follows someone through a door; none of them needs the victim to scan a printed code.",
+   "source": "SY0-801 objective 2.4 (social engineering techniques); original wording",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0432",
+   "q": "A vehicle's navigation and its logged time both drift at the same moment near a port. Which attack explains both?",
+   "choices": [
+    "Spoofing of the GPS signal that carries position and time",
+    "DNS cache poisoning",
+    "ARP spoofing",
+    "Bluejacking"
+   ],
+   "answer": 0,
+   "explanation": "GPS carries time as well as position, so a spoofed signal shifts location and the timestamps that logs depend on together. DNS cache poisoning falsifies name resolution, ARP spoofing impersonates a host on the local network, and Bluejacking sends unsolicited Bluetooth messages; none of them moves time and position together.",
+   "source": "SY0-801 objective 2.3 (wireless and physical attacks); original wording",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0433",
+   "q": "A team fine-tunes a model on data scraped from a forum an attacker controls. What is the resulting risk?",
+   "choices": [
+    "Model poisoning that makes the model misbehave on attacker-chosen inputs",
+    "Prompt injection through a document it later reads",
+    "Denial of service by flooding the endpoint",
+    "Model inversion revealing training data"
+   ],
+   "answer": 0,
+   "explanation": "Tampered training data can install behaviour that triggers on chosen inputs, which is model poisoning, and the fix is provenance and validation of the data before training. Prompt injection arrives through content read at inference time, flooding the endpoint attacks availability, and model inversion recovers training examples rather than changing behaviour.",
+   "source": "SY0-801 objective 2.6 (AI threats and vulnerabilities); original wording",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-105",
+   "type": "match",
+   "q": "Match each web attack to the fix that actually stops it.",
+   "pairs": [
+    [
+     "SQL injection",
+     "Parameterised queries, so input is data and never code"
+    ],
+    [
+     "Cross-site scripting",
+     "Output encoding and a content security policy"
+    ],
+    [
+     "Cross-site request forgery",
+     "Anti-forgery tokens and SameSite cookies"
+    ],
+    [
+     "Path traversal",
+     "Canonicalise the path and reject ../ sequences"
+    ]
+   ],
+   "explanation": "Each fix removes the mechanism rather than the symptom: parameterised queries separate code from data, encoding keeps script from running, tokens prove intent, and canonicalisation keeps the request inside the document root.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-110",
+   "type": "match",
+   "q": "Match each threat actor to its usual motivation.",
+   "pairs": [
+    [
+     "Hacktivist",
+     "Ideology and publicity for a cause"
+    ],
+    [
+     "Nation state",
+     "Espionage or strategic advantage"
+    ],
+    [
+     "Malicious insider",
+     "Revenge or financial gain from access already held"
+    ],
+    [
+     "Unskilled attacker",
+     "Notoriety, using tools written by others"
+    ]
+   ],
+   "explanation": "Motivation shapes what an actor does and how quiet they are: a nation state avoids publicity, a hacktivist seeks it, and an insider needs no intrusion at all.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-111",
+   "type": "match",
+   "q": "Match each attack to the indicator that would show it.",
+   "pairs": [
+    [
+     "Port scan",
+     "Many denied connections from one source"
+    ],
+    [
+     "Credential stuffing",
+     "High login success across many accounts with few tries each"
+    ],
+    [
+     "Beaconing",
+     "Regular interval callbacks to one destination"
+    ],
+    [
+     "DNS tunneling",
+     "Unusually long or frequent queries to one domain"
+    ]
+   ],
+   "explanation": "The indicator follows the mechanism: a scan is volume of failures, stuffing is success spread thin, beaconing is rhythm, and tunneling is payload hidden in queries.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-112",
+   "type": "match",
+   "q": "Match each social engineering technique to what it exploits.",
+   "pairs": [
+    [
+     "Phishing",
+     "Urgency and a sender that looks right"
+    ],
+    [
+     "Pretexting",
+     "A fabricated scenario the target accepts"
+    ],
+    [
+     "Tailgating",
+     "Politeness at a controlled door"
+    ],
+    [
+     "Shoulder surfing",
+     "An unshielded screen in a public place"
+    ]
+   ],
+   "explanation": "All four attack the person rather than the system, which is why the controls are verification habits: check the sender through another channel, question the scenario, challenge the door, and shield the screen.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-135",
+   "type": "match",
+   "q": "Match each threat actor to the motivation that usually drives it.",
+   "pairs": [
+    [
+     "Script kiddie",
+     "Notoriety and proving a tool works"
+    ],
+    [
+     "Hacktivist",
+     "Ideology or a political message"
+    ],
+    [
+     "Insider",
+     "Access plus financial gain or grievance"
+    ],
+    [
+     "Nation-state",
+     "Espionage with long, quiet access"
+    ],
+    [
+     "Organised crime",
+     "Revenue from extortion or stolen data"
+    ]
+   ],
+   "explanation": "Motivation predicts behaviour: a nation-state tolerates a long dwell time for intelligence, while organised crime wants a fast return, and an insider already holds the access the others must earn.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-136",
+   "type": "match",
+   "q": "Match each malware type to what it does.",
+   "pairs": [
+    [
+     "Virus",
+     "Attaches itself to a host file and runs with it"
+    ],
+    [
+     "Worm",
+     "Spreads across the network without user action"
+    ],
+    [
+     "Trojan",
+     "Hides inside software the user wanted"
+    ],
+    [
+     "Ransomware",
+     "Encrypts data and demands payment"
+    ],
+    [
+     "Rootkit",
+     "Hides itself at a privileged level"
+    ],
+    [
+     "Spyware",
+     "Collects the user's activity quietly"
+    ]
+   ],
+   "explanation": "The distinctions matter for response: a worm needs network containment, a rootkit needs a rebuild rather than a scan, and ransomware needs the backup path proven before the event.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-137",
+   "type": "match",
+   "q": "Match each social engineering attack to the channel it uses.",
+   "pairs": [
+    [
+     "Phishing",
+     "Email"
+    ],
+    [
+     "Vishing",
+     "A phone call"
+    ],
+    [
+     "Smishing",
+     "A text message"
+    ],
+    [
+     "Pretexting",
+     "An invented scenario told to the target"
+    ],
+    [
+     "Tailgating",
+     "Following someone through a controlled door"
+    ]
+   ],
+   "explanation": "Four of the five attack the person rather than the system, so the controls are habits: verify the sender on another channel, question the scenario, and challenge the door.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-138",
+   "type": "match",
+   "q": "Match each web attack to the flaw it exploits.",
+   "pairs": [
+    [
+     "SQL injection",
+     "Unescaped input reaching a database query"
+    ],
+    [
+     "Cross-site scripting",
+     "Untrusted input rendered into a browser"
+    ],
+    [
+     "Cross-site request forgery",
+     "A browser sends a request the user never intended"
+    ],
+    [
+     "Directory traversal",
+     "Path input escaping the intended directory"
+    ],
+    [
+     "Server-side request forgery",
+     "The server is made to fetch an attacker-chosen URL"
+    ]
+   ],
+   "explanation": "Injection and traversal are input reaching somewhere it should not, XSS moves the trust to the browser, and SSRF abuses the server's own network position.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-139",
+   "type": "match",
+   "q": "Match each password attack to its method.",
+   "pairs": [
+    [
+     "Brute force",
+     "Trying every combination"
+    ],
+    [
+     "Dictionary attack",
+     "Trying a list of likely passwords"
+    ],
+    [
+     "Credential stuffing",
+     "Replaying credentials stolen from another breach"
+    ],
+    [
+     "Password spraying",
+     "One common password across many accounts"
+    ],
+    [
+     "Rainbow table",
+     "Looking up precomputed hashes"
+    ]
+   ],
+   "explanation": "Spraying and stuffing both stay under lockout thresholds by spreading attempts across accounts, which is why rate limiting per account alone does not stop them.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-140",
+   "type": "match",
+   "q": "Match each indicator to what it suggests.",
+   "pairs": [
+    [
+     "Regular beaconing to an unfamiliar host",
+     "A command and control channel"
+    ],
+    [
+     "A new local administrator account",
+     "Persistence and escalation"
+    ],
+    [
+     "A hash mismatch on a system binary",
+     "Tampering"
+    ],
+    [
+     "A spike in failed logons",
+     "Brute force or spraying"
+    ],
+    [
+     "A large outbound transfer at night",
+     "Data exfiltration"
+    ]
+   ],
+   "explanation": "Each indicator is weak alone and strong together: a new admin account plus beaconing plus a nightly transfer describes an intrusion that a single alert would not.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-141",
+   "type": "match",
+   "q": "Match each finding to the factor that should drive its priority.",
+   "pairs": [
+    [
+     "CVSS base score",
+     "Technical severity of the flaw"
+    ],
+    [
+     "EPSS score",
+     "Likelihood the flaw is exploited"
+    ],
+    [
+     "CISA KEV listing",
+     "Exploitation already observed in the wild"
+    ],
+    [
+     "Asset criticality",
+     "Business impact if the asset falls"
+    ]
+   ],
+   "explanation": "Severity alone misleads. A high base score on an isolated lab host and a medium score on an internet-facing payment server are not the same risk, and KEV is the tie-breaker.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-142",
+   "type": "match",
+   "q": "Match each exposure to the control that removes it.",
+   "pairs": [
+    [
+     "Remote desktop open to the internet",
+     "Restrict it to a VPN or bastion host"
+    ],
+    [
+     "Default administrative credentials",
+     "Change them and disable the default account"
+    ],
+    [
+     "Standing excess privileges",
+     "Least privilege with just-in-time elevation"
+    ],
+    [
+     "Unused network services",
+     "Disable them and close the ports"
+    ],
+    [
+     "Unpatched operating system",
+     "Patch management with verification"
+    ]
+   ],
+   "explanation": "Every pair removes the exposure rather than watching it, which is the difference between a mitigation and a detection.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-143",
+   "type": "match",
+   "q": "Match each physical threat to its control.",
+   "pairs": [
+    [
+     "Tailgating",
+     "A mantrap or turnstile"
+    ],
+    [
+     "Shoulder surfing",
+     "A privacy screen"
+    ],
+    [
+     "Dumpster diving",
+     "Cross-cut shredding"
+    ],
+    [
+     "Badge cloning",
+     "Multi-factor or biometric entry"
+    ]
+   ],
+   "explanation": "Physical controls fail the same way logical ones do, through convenience: a propped door and a shared badge defeat the lock just as a shared password defeats the login.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-144",
+   "type": "match",
+   "q": "Match each network attack to its mitigation.",
+   "pairs": [
+    [
+     "ARP spoofing",
+     "Dynamic ARP inspection"
+    ],
+    [
+     "VLAN hopping",
+     "Disable trunk negotiation on access ports"
+    ],
+    [
+     "DNS cache poisoning",
+     "DNSSEC"
+    ],
+    [
+     "On-path interception",
+     "TLS with certificate validation"
+    ],
+    [
+     "Rogue access point",
+     "Wireless intrusion detection"
+    ]
+   ],
+   "explanation": "Each mitigation works at the layer the attack abuses, which is why an application firewall does nothing for ARP spoofing.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-145",
+   "type": "match",
+   "q": "Match each intelligence source to what it provides.",
+   "pairs": [
+    [
+     "OSINT",
+     "Public reporting and social media"
+    ],
+    [
+     "An ISAC",
+     "Sector-specific sharing among peers"
+    ],
+    [
+     "A vendor feed",
+     "Vulnerability and malware detail"
+    ],
+    [
+     "Dark web monitoring",
+     "Credentials and data offered for sale"
+    ]
+   ],
+   "explanation": "Sources differ in timeliness and in trust. An ISAC often knows about a sector campaign before it is public, and dark web monitoring is the only one that tells you a credential is already circulating.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-146",
+   "type": "match",
+   "q": "Match each malware artifact to the question it answers.",
+   "pairs": [
+    [
+     "File hash",
+     "What this file is and whether it is known"
+    ],
+    [
+     "Strings output",
+     "Which URLs and commands are embedded"
+    ],
+    [
+     "Sandbox report",
+     "What the sample did when it ran"
+    ],
+    [
+     "YARA rule",
+     "A pattern that detects the family elsewhere"
+    ]
+   ],
+   "explanation": "Analysis moves from identity to content to behaviour, and the YARA rule is how the last step becomes a detection for the rest of the estate.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-147",
+   "type": "match",
+   "q": "Match each application control to its purpose.",
+   "pairs": [
+    [
+     "Allowlisting",
+     "Permit only approved executables"
+    ],
+    [
+     "Blocklisting",
+     "Deny known-bad hashes"
+    ],
+    [
+     "Code signing",
+     "Verify the publisher before execution"
+    ],
+    [
+     "Sandboxing",
+     "Limit what the program may touch"
+    ]
+   ],
+   "explanation": "Allowlisting fails closed and blocklisting fails open, which is why the first is the stronger control and the harder one to run.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-148",
+   "type": "match",
+   "q": "Match each data state to its control.",
+   "pairs": [
+    [
+     "Data at rest",
+     "Encryption on the volume"
+    ],
+    [
+     "Data in transit",
+     "TLS between endpoints"
+    ],
+    [
+     "Data in use",
+     "Access controls and memory protection"
+    ],
+    [
+     "Data in archive",
+     "Retention rules with encrypted backups"
+    ]
+   ],
+   "explanation": "The same data needs a different control in each state, and a gap in any one of them is enough to expose it.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "mq-149",
+   "type": "match",
+   "q": "Match each vulnerability class to an example.",
+   "pairs": [
+    [
+     "Injection",
+     "Untrusted input executed as code"
+    ],
+    [
+     "Buffer overflow",
+     "A write past the end of a buffer"
+    ],
+    [
+     "Race condition",
+     "A timing gap between check and use"
+    ],
+    [
+     "Memory leak",
+     "Memory that is never released until the process fails"
+    ],
+    [
+     "Insecure deserialisation",
+     "A crafted object that runs code when rebuilt"
+    ]
+   ],
+   "explanation": "These are the classes that turn a data problem into code execution, which is why they carry the highest severity when reachable.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-002",
+   "q": "Scenario: a user clicks a link and a fake login page steals their credentials. The URL is one letter off from the real site. Which layered defenses would most directly have stopped account takeover?",
+   "choices": [
+    "Stronger password complexity rules plus monthly expiry for all users and admins",
+    "Full disk encryption",
+    "Phishing-resistant MFA (FIDO2) plus user awareness and web filtering",
+    "Longer session timeouts"
+   ],
+   "answer": 2,
+   "explanation": "FIDO2 keys bind authentication to the real origin, so a look-alike domain cannot replay the credential. Filtering blocks the page and training reduces clicks.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-009",
+   "q": "Scenario: a public web form starts returning database errors when the input contains a single quote. What class of bug and fix?",
+   "choices": [
+    "Brute-force attack; rate limiting and account lockout controls",
+    "CSRF; add tokens",
+    "XSS; encode output",
+    "SQL injection; parameterized queries and input validation"
+   ],
+   "answer": 3,
+   "explanation": "A quote breaking the query into an error is a classic injection signal. Parameterized statements stop input from changing the query structure.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-021",
+   "q": "Scenario: employees plug found USB drives into workstations 'to find the owner'. Two machines are now infected. Which controls target this behavior?",
+   "choices": [
+    "USB device control (block unapproved storage), autorun disabled, and targeted training",
+    "A policy reminder email to all staff and a freshly signed acceptable-use agreement from everyone",
+    "Shredding paper records",
+    "Stronger Wi-Fi passwords"
+   ],
+   "answer": 0,
+   "explanation": "Technical device control stops the drive from mounting; disabling autorun prevents automatic execution; training addresses the baiting behavior.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-025",
+   "q": "Scenario: a developer reports that `npm install` pulled a package version released 10 minutes ago that exfiltrates environment variables. How should the pipeline have caught this?",
+   "choices": [
+    "Run builds as root for speed",
+    "Lock dependencies, use a private registry with vetting/scanning, and require review for new versions",
+    "Install packages only at night",
+    "Pin the package version and add a code comment warning developers never to update it again under any circumstances"
+   ],
+   "answer": 1,
+   "explanation": "Dependency confusion and malicious releases are stopped by lockfiles, vetted internal registries/proxies, scanning and change review, not timing or privileges.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-045",
+   "q": "Scenario: an alert shows a workstation making DNS queries to random-looking domains at 3 AM. What is the MOST likely explanation?",
+   "choices": [
+    "NTP synchronisation",
+    "Normal DHCP renewal",
+    "DGA-based malware beaconing to command and control",
+    "Windows Update"
+   ],
+   "answer": 2,
+   "explanation": "Domain generation algorithms produce pseudo-random domains for C2; odd-hours queries to many random domains are classic beaconing.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); threat detection guidance",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-048",
+   "q": "Scenario: a phishing email passed the gateway because the sender spoofed your own domain. Which published record would have let receivers reject it?",
+   "choices": [
+    "A larger MX priority",
+    "An AAAA record",
+    "A longer TTL on the DNS record for that host name",
+    "A DMARC reject policy backed by SPF and DKIM"
+   ],
+   "answer": 3,
+   "explanation": "With DMARC p=reject and aligned SPF/DKIM, receiving servers reject spoofed mail claiming your domain.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); RFC 7489",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-052",
+   "q": "A log shows one account failing to log in hundreds of times in ten minutes from a single IP, with a different password each time. This indicates...",
+   "choices": [
+    "A brute-force or password-guessing attack against that account",
+    "A normal pattern for a user who has forgotten their password",
+    "A distributed denial-of-service attack against the login server",
+    "A misconfigured NTP client flooding the authentication logs"
+   ],
+   "answer": 0,
+   "explanation": "Rapid repeated failures from one source are the signature of password guessing; account lockout, throttling and blocking the source IP are standard countermeasures.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-053",
+   "q": "An email urges the CFO to pay an invoice, uses a look-alike domain, and references a real project. This is best classified as...",
+   "choices": [
+    "Pharming, an attack that silently redirects website traffic",
+    "Spear phishing (whaling), a targeted message aimed at a senior executive",
+    "Bulk spam, an untargeted nuisance message sent to thousands of recipients at once",
+    "Vishing, an attack conducted over voice telephone calls"
+   ],
+   "answer": 1,
+   "explanation": "The targeted content, executive recipient and look-alike sender domain mark it as spear phishing/whaling; verification out of band and reporting are the correct responses.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-062",
+   "q": "An analyst sees outbound connections from a workstation to an unknown host every 60 seconds on port 443, each exactly 256 bytes. What is the BEST first interpretation?",
+   "choices": [
+    "Small encrypted flows on port 443 are how the operating system's telemetry service reports its crash diagnostics data",
+    "Small encrypted flows on port 443 are how the operating system's telemetry service reports crash diagnostics",
+    "Regular-interval, fixed-size connections are characteristic of malware beaconing to a command-and-control server",
+    "Fixed-size encrypted packets indicate the workstation is receiving Windows updates over a metered connection"
+   ],
+   "answer": 2,
+   "explanation": "Steady periodic beaconing at fixed intervals and sizes is the classic signature of C2 callback traffic.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-066",
+   "q": "Logs show hundreds of SSH login failures from one IP address trying common usernames in alphabetical order. Which control MOST directly stops this?",
+   "choices": [
+    "Changing the SSH listening port from 22 to a high numbered port so scanners skip the service entirely",
+    "Enabling TCP wrappers to encrypt the SSH session so credential guessing yields no useful responses",
+    "Switching the server from password logins to keyboard-interactive authentication within the same SSH protocol",
+    "Fail2ban or equivalent rate limiting that blocks the source address after repeated authentication failures"
+   ],
+   "answer": 3,
+   "explanation": "Rate limiting / auto-blocking stops the brute-force source; port changes only obscure and encryption does not help.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-072",
+   "q": "A penetration tester captures an NTLMv2 challenge-response hash from the network. Which attack can they perform next WITHOUT cracking it?",
+   "choices": [
+    "Relay the captured response to another server that accepts NTLM authentication from the same user",
+    "Decrypt the captured response with the domain controller's public key to recover the user's password",
+    "Reuse the hash to sign new Kerberos tickets that request access to arbitrary services in the domain",
+    "Replay the response back to the original client to impersonate the server during the next authentication"
+   ],
+   "answer": 0,
+   "explanation": "NTLM relay forwards the captured response to a second server, gaining the victim's access without cracking.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-077",
+   "q": "Scenario: users in the lobby connect to a Wi-Fi network named like yours and report password prompts. IT confirms a rogue AP with a copied SSID. What is the FIRST defensive step?",
+   "choices": [
+    "Jam the rogue AP's radio frequency",
+    "Locate and remove the rogue AP, then alert users and review wireless logs",
+    "File an abuse report with the ISP hosting the AP",
+    "Change every user's password that same day"
+   ],
+   "answer": 1,
+   "explanation": "An evil twin must be found and shut down first; the physical source is on or near your premises. Jamming is illegal in many jurisdictions, and password changes help only after the capture point is gone.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-078",
+   "q": "Scenario: antivirus with signature scanning reports nothing, but EDR shows PowerShell downloading a payload into memory and never touching disk. How should detection focus change?",
+   "choices": [
+    "Schedule daily full-disk scans instead",
+    "Block all PowerShell on every workstation",
+    "Alert on behavior: encoded commands, script block logging and memory injection patterns",
+    "Add more signature feeds to the antivirus"
+   ],
+   "answer": 2,
+   "explanation": "Fileless malware lives in memory and abused built-in tools, so signatures miss it. Behavioral analytics, script block logging and AMSI-style inspection catch the execution patterns instead.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-079",
+   "q": "Scenario: an analyst notices an employee uploading design files to a personal webmail account each evening this week. Which control best prevents the exfiltration channel itself?",
+   "choices": [
+    "A policy reminder emailed to all staff monthly",
+    "Disabling USB ports on all workstations",
+    "Requiring VPN use for all browsing",
+    "A DLP rule blocking sensitive uploads to personal webmail and cloud drives"
+   ],
+   "answer": 3,
+   "explanation": "A data loss prevention rule inspecting outbound content can block or alert on sensitive files heading to unsanctioned destinations. Policy reminders do not enforce, and USB blocking misses network channels.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-091",
+   "q": "Scenario: an on-path attacker poisons ARP caches so hosts send gateway traffic to the attacker's laptop. Which switch feature blocks this?",
+   "choices": [
+    "Dynamic ARP inspection against the DHCP snooping binding table",
+    "Flood guards on all trunk ports",
+    "A larger CAM table on each switch",
+    "Storm control for unicast traffic"
+   ],
+   "answer": 0,
+   "explanation": "Dynamic ARP inspection validates ARP replies against the IP-to-MAC bindings learned by DHCP snooping and drops forged ones. Storm control and CAM sizes address different failure modes.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-094",
+   "q": "Scenario: a security researcher shows your facility badges can be cloned with a $25 reader in an elevator. Which upgrade most directly defeats cloning at the door?",
+   "choices": [
+    "A badge design with the employee photo in color",
+    "Smart cards with cryptographic challenge-response plus a PIN at sensitive doors",
+    "Replacing door logs with a sign-in sheet",
+    "Longer badge ID numbers"
+   ],
+   "answer": 1,
+   "explanation": "Contactless smart cards that perform a cryptographic challenge cannot be copied by replaying a static ID; adding a PIN gives a second factor. Longer IDs and photos do not stop electronic cloning.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-096",
+   "q": "Scenario: an AP is set to WPA3 transition mode for older clients. What residual risk does transition mode carry?",
+   "choices": [
+    "It halves the wireless throughput permanently",
+    "It disables roaming between access points",
+    "A downgrade path: attackers can force clients onto the weaker WPA2 handshake",
+    "It forces all clients to share one PMF key"
+   ],
+   "answer": 2,
+   "explanation": "Transition mode accepts WPA2 associations, so an attacker can downgrade a client and attack the four-way handshake offline. Pure WPA3 with SAE and protected management frames closes that path.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-097",
+   "q": "Scenario: a public API key is being hammered with credential-guessing login calls from rotating IPs. Which control blunts the attack without blocking legitimate bursts?",
+   "choices": [
+    "Moving the API behind a longer URL path",
+    "Rotating TLS certificates weekly",
+    "Increasing TLS to 1.3 on the endpoint",
+    "Rate limiting with progressive lockout and anomaly detection on the endpoint"
+   ],
+   "answer": 3,
+   "explanation": "Rate limiting and progressive delays raise the attacker's cost per guess and kill spray velocity while real users rarely hit thresholds. URL obscurity and TLS versions do not slow guessing.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-099",
+   "q": "Scenario: attackers keep spoofing your exact domain to invoice your customers, who cannot tell the mail is fake. Which email control gives receivers a basis to reject the spoofs?",
+   "choices": [
+    "DMARC published at p=reject with aligned SPF and DKIM",
+    "TLS 1.3 on the inbound mail gateway",
+    "A bounce-back auto-reply to unknown senders",
+    "A longer SPF include chain across all of the sending domains"
+   ],
+   "answer": 0,
+   "explanation": "DMARC at p=reject tells receivers to refuse mail that fails aligned SPF/DKIM checks, closing exact-domain spoofing. TLS encrypts transport between servers but says nothing about sender authenticity.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-100",
+   "q": "Scenario: an attacker phishes a session cookie and replays it from another country to skip login entirely. Which design most directly limits replay?",
+   "choices": [
+    "Longer session cookie values of 256 bits",
+    "Short token lifetimes with re-authentication and device/IP binding where feasible",
+    "HttpOnly flags on all cookies",
+    "Base64-encoding the cookie contents"
+   ],
+   "answer": 1,
+   "explanation": "Short-lived tokens plus re-authentication and binding to device or network context shrink the replay window and break stolen-cookie reuse. HttpOnly stops script theft but not replay, and encoding is not protection.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-108",
+   "q": "A user with push-based MFA approved a login they did not initiate, and an attacker gained access. What MFA change best prevents this?",
+   "choices": [
+    "Extend session lifetimes",
+    "Send more push prompts",
+    "Switch to number-matching or phishing-resistant MFA (FIDO2)",
+    "Remove MFA"
+   ],
+   "answer": 2,
+   "explanation": "MFA fatigue succeeds when a tap approves a login; number matching and FIDO2 resist this social engineering.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-114",
+   "q": "An attacker used the MSP's legitimate remote-management tool to move through client networks. What control best limits this abuse?",
+   "choices": [
+    "Rename the tools",
+    "Disable logging",
+    "Ban all remote tools",
+    "Application allowlisting plus monitoring of remote-access tool usage"
+   ],
+   "answer": 3,
+   "explanation": "Legitimate RMM tools are frequently abused; allowlisting and monitoring catch unapproved use.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-115",
+   "q": "A finance officer receives a voice call that sounds exactly like the CFO requesting an urgent transfer. What verification step defeats this?",
+   "choices": [
+    "Verify the request out of band via a known channel before acting",
+    "Ask the caller more questions",
+    "Reply to the same call",
+    "Trust caller ID"
+   ],
+   "answer": 0,
+   "explanation": "Deepfake audio defeats voice recognition; out-of-band verification through a known number or in person stops it.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-116",
+   "q": "An executive's SMS codes stopped arriving and their email was reset; the carrier confirms a SIM swap. What should replace SMS-based 2FA for executives?",
+   "choices": [
+    "Longer SMS codes",
+    "Authenticator apps or hardware security keys",
+    "Voice calls",
+    "Security questions"
+   ],
+   "answer": 1,
+   "explanation": "SIM swapping defeats SMS codes; app-based and hardware-key factors do not depend on the phone number.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-117",
+   "q": "A decommissioned app's DNS record still points to a released cloud IP that an attacker claimed, serving content under the company's subdomain. What failed?",
+   "choices": [
+    "Load balancing",
+    "DNS caching",
+    "Asset decommissioning: DNS records must be removed when cloud resources are released",
+    "TLS renewal"
+   ],
+   "answer": 2,
+   "explanation": "Dangling DNS enables subdomain takeover; decommissioning must retire DNS entries with the resource.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-120",
+   "q": "A security team finds attackers dumped Kerberos service tickets (Kerberoasting) and cracked a service account's weak password offline. What prevents this?",
+   "choices": [
+    "More domain controllers",
+    "Disabling Kerberos",
+    "Shorter ticket lifetimes only",
+    "Long random service-account passwords or group Managed Service Accounts (gMSA)"
+   ],
+   "answer": 3,
+   "explanation": "Kerberoasting succeeds on crackable SPN passwords; long random secrets or gMSA-managed rotation make cracking infeasible.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-121",
+   "q": "A pentester poisons LLMNR/NBT-NS responses on the LAN and captures authentication hashes. What is the standard remediation?",
+   "choices": [
+    "Disable LLMNR and NetBIOS name resolution where not required",
+    "Shorten hostnames",
+    "Enable IPv6",
+    "Renew DHCP leases"
+   ],
+   "answer": 0,
+   "explanation": "Disabling these legacy broadcast name-resolution protocols removes the poisoning vector.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pb-124",
+   "q": "Certificate transparency logs reveal hostnames of an internal 'secret' project portal that should not be public. What is the actual exposure?",
+   "choices": [
+    "None, CT is private",
+    "Issued certificates publicly disclose names, revealing internal infrastructure naming",
+    "Only the CA can read CT logs",
+    "CT only logs expired certificates"
+   ],
+   "answer": 1,
+   "explanation": "CT logs are public; internal names on public certificates leak infrastructure details to anyone watching.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pt-060",
+   "q": "Which service uses TCP 445 and is frequently abused by worms such as WannaCry?",
+   "choices": [
+    "NetBIOS over UDP 137-139, the legacy name service for Windows",
+    "WinRM over TCP 5985, providing remote PowerShell management of Windows hosts",
+    "WinRM over TCP 5985, providing remote PowerShell management",
+    "SMB directly over TCP, used for Windows file sharing and named pipes"
+   ],
+   "answer": 3,
+   "explanation": "Modern SMB runs directly over TCP 445. WannaCry exploited the SMBv1 EternalBlue vulnerability, which is why SMBv1 is disabled and 445 is blocked at perimeters.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pt-095",
+   "q": "Which TCP port does Microsoft's RPC endpoint mapper use, a common target for lateral movement?",
+   "choices": [
+    "135",
+    "139",
+    "445",
+    "3389"
+   ],
+   "answer": 0,
+   "explanation": "The RPC endpoint mapper listens on TCP 135 and hands out dynamic ports for services such as WMI. It should be blocked at network boundaries and between user segments.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pt-101",
+   "q": "Which UDP port does Windows' LLMNR name-resolution protocol use, a frequent target of credential-relay attacks?",
+   "choices": [
+    "5353",
+    "5355",
+    "5357",
+    "53"
+   ],
+   "answer": 1,
+   "explanation": "LLMNR answers name queries on UDP 5355 and will hand an attacker a crackable authentication hash via tools like Responder; hardened environments disable it and mDNS.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pt-113",
+   "q": "Which UDP port, when exposed to the internet, allowed memcached servers to be abused for massive DDoS amplification?",
+   "choices": [
+    "9200",
+    "27017",
+    "11211",
+    "6379"
+   ],
+   "answer": 2,
+   "explanation": "Open memcached on UDP 11211 was abused for record amplification attacks; it must never be internet-exposed.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); IANA service name registry; US-CERT alert TA18-201A",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pt-117",
+   "q": "An exposed Docker daemon API without TLS listens on which TCP port, a frequent container-takeover vector?",
+   "choices": [
+    "2376",
+    "6443",
+    "10250",
+    "2375"
+   ],
+   "answer": 3,
+   "explanation": "Docker's unauthenticated plain-HTTP API uses TCP 2375; 2376 is the TLS-protected port.",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources); Docker documentation; IANA registry",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pt-120",
+   "q": "Which UDP port does the IPMI/BMC Remote Management Control Protocol use, a known bare-metal attack surface?",
+   "choices": [
+    "623",
+    "161",
+    "514",
+    "69"
+   ],
+   "answer": 0,
+   "explanation": "IPMI RMCP runs on UDP 623; exposed BMCs allow full server takeover and need isolation.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces); IANA service name registry; CISA guidance",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "pt-121",
+   "q": "Which UDP port does SSDP (UPnP discovery) use, often abused for DDoS amplification?",
+   "choices": [
+    "137",
+    "1900",
+    "5353",
+    "5355"
+   ],
+   "answer": 1,
+   "explanation": "SSDP listens on UDP 1900; internet-exposed UPnP devices reflect and amplify traffic.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); IANA service name registry; US-CERT alert TA14-017A",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "rm-157",
+   "q": "An attacker guesses 600 passwords per second. How many seconds to try 1,200 guesses?",
+   "choices": [
+    "600 seconds",
+    "1 seconds",
+    "2 seconds",
+    "20 seconds"
+   ],
+   "answer": 2,
+   "explanation": "Seconds = guesses / rate = 1,200 / 600 = 2.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "rm-158",
+   "q": "An attacker guesses 50,000 passwords per second. How many seconds to try 1,250,000 guesses?",
+   "choices": [
+    "50000 seconds",
+    "250 seconds",
+    "12.5 seconds",
+    "25 seconds"
+   ],
+   "answer": 3,
+   "explanation": "Seconds = guesses / rate = 1,250,000 / 50,000 = 25.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); Plain arithmetic for brute-force estimates; worked out in plain Python",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-003",
+   "q": "An attacker sends emails that appear to come from the CEO asking finance staff to pay an urgent invoice. What is this attack called?",
+   "choices": [
+    "Whaling",
+    "Vishing",
+    "Smishing",
+    "Typosquatting"
+   ],
+   "answer": 0,
+   "explanation": "Whaling is spear phishing aimed at senior executives or impersonating them. Smishing is SMS phishing, vishing is voice phishing, and typosquatting registers look-alike domains.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-006",
+   "q": "Which attack floods a target with traffic from many compromised devices at once?",
+   "choices": [
+    "DoS from a single host",
+    "DDoS using a botnet",
+    "ARP poisoning",
+    "DNS cache poisoning"
+   ],
+   "answer": 1,
+   "explanation": "A distributed denial-of-service (DDoS) attack uses many bots to overwhelm a target. ARP and DNS poisoning redirect or corrupt name/address resolution instead of flooding.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-007",
+   "q": "A developer stores user passwords as unsalted MD5 hashes. What is the main risk?",
+   "choices": [
+    "MD5 hashes cannot be backed up",
+    "MD5 is too slow for login",
+    "Identical passwords produce identical hashes and rainbow tables crack them quickly",
+    "MD5 is reversible with enough compute, so an attacker can simply decrypt the stored hashes offline"
+   ],
+   "answer": 2,
+   "explanation": "Unsalted fast hashes are vulnerable to rainbow tables and GPU cracking; identical passwords share one hash. Passwords should use salted, slow functions such as bcrypt, scrypt, Argon2 or PBKDF2.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-011",
+   "q": "A zero-day vulnerability is best described as a flaw that:",
+   "choices": [
+    "Only affects legacy systems",
+    "Has a public exploit but no CVE identifier assigned yet by MITRE",
+    "Requires physical access to exploit",
+    "Is unknown to the vendor with no fix available when exploited"
+   ],
+   "answer": 3,
+   "explanation": "A zero-day is exploited before the vendor knows about it or ships a fix, so defenders have zero days of warning.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-013",
+   "q": "An analyst finds traffic where DNS queries carry unusual encoded subdomains to an external domain. What technique is likely in use?",
+   "choices": [
+    "DNS tunneling for data exfiltration",
+    "A misconfigured resolver leaking internal zone data",
+    "Split-horizon DNS",
+    "DNSSEC validation"
+   ],
+   "answer": 0,
+   "explanation": "DNS tunneling encodes data in DNS queries/responses to smuggle it past controls. DNSSEC signs records; round robin and split horizon are legitimate resolution patterns.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-022",
+   "q": "What is typosquatting?",
+   "choices": [
+    "Cloning RFID badges",
+    "Registering domain names that are common misspellings of a target site",
+    "Compromising a registrar account to transfer a domain away to another provider",
+    "Injecting scripts into web pages"
+   ],
+   "answer": 1,
+   "explanation": "Typosquatting (URL hijacking) registers misspelled domains to catch mistyped traffic, often for phishing or malware.",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-030",
+   "q": "What kind of malware encrypts a victim's files and demands payment for the decryption key?",
+   "choices": [
+    "Spyware",
+    "Adware",
+    "Ransomware",
+    "Spyware/Adware"
+   ],
+   "answer": 2,
+   "explanation": "Ransomware encrypts victim data and extorts payment. Spyware steals information, rootkits hide deep access, adware shows unwanted ads.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-034",
+   "q": "Which attack injects malicious SQL into an input field to read or change a database?",
+   "choices": [
+    "Directory traversal",
+    "CSRF",
+    "Cross-site scripting",
+    "SQL injection"
+   ],
+   "answer": 3,
+   "explanation": "SQL injection puts crafted SQL into unvalidated input so the database executes it. Parameterized queries and least-privilege DB accounts prevent it.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-035",
+   "q": "Cross-site scripting (XSS) primarily targets:",
+   "choices": [
+    "Other users' browsers with injected scripts",
+    "The web server's memory with injected payloads",
+    "The web server's database",
+    "The DNS resolver"
+   ],
+   "answer": 0,
+   "explanation": "XSS injects attacker scripts into pages viewed by other users, running with the site's origin in their browsers. Output encoding and CSP mitigate it.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-040",
+   "q": "An on-path (man-in-the-middle) attacker who cannot break TLS might still strip HTTPS by:",
+   "choices": [
+    "Replaying an old recorded TLS handshake to decrypt the session keys afterwards offline at leisure",
+    "Downgrading the connection to HTTP before the browser upgrades, unless HSTS prevents it",
+    "Flooding the CA with requests",
+    "Guessing the TLS session key"
+   ],
+   "answer": 1,
+   "explanation": "SSL-stripping keeps the victim on plain HTTP. HSTS tells browsers to only use HTTPS for the domain, defeating the downgrade after first contact (or via preload).",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-052",
+   "q": "Which wireless attack uses a rogue access point copying a legitimate SSID?",
+   "choices": [
+    "Bluesnarfing",
+    "IV attack",
+    "Evil twin",
+    "Deauthentication flood only"
+   ],
+   "answer": 2,
+   "explanation": "An evil twin mimics the legitimate SSID to lure clients. Deauth floods knock clients off but are a helper technique, not the impersonation itself.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-057",
+   "q": "A developer reviews code for unsanitized user input reaching SQL queries. Which vulnerability class is being hunted?",
+   "choices": [
+    "Race condition",
+    "Directory traversal",
+    "Cross-site request forgery",
+    "SQL injection"
+   ],
+   "answer": 3,
+   "explanation": "Unsanitized input concatenated into SQL enables injection. CSRF rides on user sessions; traversal targets file paths.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); OWASP Top 10",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-067",
+   "q": "A WAF primarily protects against which class of attack?",
+   "choices": [
+    "SQL injection and cross-site scripting at the application layer",
+    "ARP poisoning",
+    "DNS cache poisoning",
+    "Rogue DHCP servers"
+   ],
+   "answer": 0,
+   "explanation": "A web application firewall inspects HTTP traffic for application-layer attacks like SQLi and XSS; network-layer spoofing needs other controls.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); OWASP WAF guidance",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-072",
+   "q": "Which attack targets the time between a user clicking a link and the certificate check completing, downgrading HTTPS to HTTP?",
+   "choices": [
+    "Xmas scan of the ports",
+    "SSL stripping",
+    "Bluejacking",
+    "Smurf attack"
+   ],
+   "answer": 1,
+   "explanation": "SSL stripping intercepts the initial HTTP connection and prevents the upgrade to HTTPS; HSTS is the standard mitigation.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks); OWASP transport layer guidance",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-074",
+   "q": "Which wireless attack clones a legitimate access point to harvest credentials?",
+   "choices": [
+    "Deauthentication flood attack",
+    "Jamming",
+    "Evil twin (rogue AP)",
+    "Evil twin"
+   ],
+   "answer": 2,
+   "explanation": "An evil twin is a rogue AP impersonating a trusted SSID; victims connect and surrender credentials or traffic.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-078",
+   "q": "Why are service accounts a frequent attack target?",
+   "choices": [
+    "They use quantum crypto",
+    "They cannot authenticate",
+    "They are always disabled",
+    "They often have broad privileges, rarely rotate credentials and lack MFA"
+   ],
+   "answer": 3,
+   "explanation": "Service accounts commonly hold elevated rights with static passwords and no MFA, making their theft high-value and low-noise.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-098",
+   "q": "A watering-hole attack compromises targets by...",
+   "choices": [
+    "Infecting a website that the target group is known to visit regularly",
+    "Sending personalised phishing emails to the executives of the target company",
+    "Calling employees and impersonating the IT helpdesk staff",
+    "Leaving infected USB drives in the company's car park"
+   ],
+   "answer": 0,
+   "explanation": "Rather than contacting victims directly, the attacker compromises a site the group trusts and waits for them to visit; drive-by downloads then exploit their browsers.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-101",
+   "q": "Which attack intercepts and possibly alters communication between two parties who believe they are talking directly to each other?",
+   "choices": [
+    "Watering hole attack",
+    "On-path attack (man-in-the-middle)",
+    "Replay attack",
+    "Pass-the-hash attack against the authentication service"
+   ],
+   "answer": 1,
+   "explanation": "An on-path attacker sits between the parties, relaying and potentially modifying messages in both directions.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-105",
+   "q": "An analyst finds a workstation beaconing to a known botnet domain every 60 seconds. What is the FIRST containment step?",
+   "choices": [
+    "Change the local administrator password on the workstation to lock the malware operator out of it",
+    "Reimage the workstation from a known-good gold image before doing anything else on the network",
+    "Isolate the workstation from the network to cut off command-and-control traffic while preserving evidence",
+    "Block the botnet domain at the perimeter firewall and then monitor whether the beaconing from the host finally stops"
+   ],
+   "answer": 2,
+   "explanation": "Contain first: isolate the host to stop C2 and lateral movement; eradication (reimage) follows after scoping.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-118",
+   "q": "An attacker sends ARP replies associating the gateway's IP with the attacker's MAC. What attack is this?",
+   "choices": [
+    "MAC flooding, used to overflow the switch table so it forwards all frames out of every connected port",
+    "DNS cache poisoning, used to send victims to a malicious server when they resolve internal names",
+    "VLAN hopping, used to escape the local segment by negotiating a trunk with the upstream switch",
+    "ARP poisoning (spoofing), used to redirect traffic through the attacker's machine for interception"
+   ],
+   "answer": 3,
+   "explanation": "Forged ARP replies rewrite victims' ARP caches so gateway traffic flows through the attacker (enables on-path).",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-119",
+   "q": "What does the term 'attack surface' mean?",
+   "choices": [
+    "The complete set of points - services, ports, interfaces, users - where an attacker could try to enter",
+    "The geographic area over which an organization's physical facilities and network cabling are spread out",
+    "The number of known vulnerabilities that remain unpatched in the environment at a given point in time",
+    "The percentage of employees who failed the most recent phishing simulation run by the security team"
+   ],
+   "answer": 0,
+   "explanation": "Reducing the attack surface means disabling unneeded services, ports and entry points available to attackers.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces); NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-122",
+   "q": "Which social engineering attack targets a specific individual with personalized content?",
+   "choices": [
+    "Dumpster diving",
+    "Spear phishing",
+    "Vishing",
+    "Smishing"
+   ],
+   "answer": 1,
+   "explanation": "Spear phishing researches and personalizes the lure for one target; whaling is spear phishing aimed at executives.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-127",
+   "q": "What is a zero-day vulnerability?",
+   "choices": [
+    "A flaw that has been publicly known for years but remains unpatched on legacy systems in production",
+    "A flaw in malware itself that defenders can use to disable or decrypt the malicious payload at will",
+    "A flaw that is exploited before the vendor has released a fix, leaving defenders no patch to apply",
+    "A flaw rated with the maximum CVSS score of 10.0 because exploitation requires no authentication"
+   ],
+   "answer": 2,
+   "explanation": "Zero days are unknown to the vendor when exploited; only mitigations and detection help until a patch ships.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces); NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-135",
+   "q": "What is credential stuffing?",
+   "choices": [
+    "Tricking a user into typing their credentials into a pixel-perfect copy of a familiar login page online",
+    "Intercepting authentication cookies in transit and replaying them to hijack an already logged-in session",
+    "Guessing passwords by cycling through dictionary words and common substitutions against one account",
+    "Using username/password pairs leaked from other breaches to try logging into unrelated services at scale"
+   ],
+   "answer": 3,
+   "explanation": "Credential stuffing exploits password reuse: breach dumps from one site are tried against many others.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-137",
+   "q": "What is the main risk of enabling WPS (Wi-Fi Protected Setup) PIN mode on a router?",
+   "choices": [
+    "The eight-digit PIN can be brute-forced in hours because it is validated in two halves, exposing the WPA key",
+    "It broadcasts the network name to every nearby device, making the WLAN visible to casual war-drivers",
+    "It downgrades the wireless encryption from AES to TKIP so that older setup devices can still connect",
+    "It opens an unauthenticated web administration interface on the router's wireless interface by its very design"
+   ],
+   "answer": 0,
+   "explanation": "The WPS PIN's split validation reduces it to ~11,000 guesses; recovering it yields the network passphrase.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-143",
+   "q": "A SIEM alert shows a single account logging in from two countries within one hour. What does this pattern MOST likely indicate?",
+   "choices": [
+    "The user's mobile device roaming between carriers that route traffic through foreign gateways",
+    "Impossible travel, suggesting the account credentials are compromised and in use by an attacker",
+    "A VPN client reconnecting through exit nodes in different regions during the same browsing session",
+    "Federation between two cloud providers replicating the session token across geographic boundaries"
+   ],
+   "answer": 1,
+   "explanation": "Logins from geographically distant locations too quickly for physical travel indicate credential compromise.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity); NIST SP 800-63; MITRE ATT&CK; vendor docs",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-144",
+   "q": "An attacker tricks a logged-in user's browser into sending an unwanted request to a banking site using the user's existing session. Which attack is this?",
+   "choices": [
+    "On-path interception",
+    "Cross-site scripting",
+    "Cross-site request forgery",
+    "SQL injection in the search box"
+   ],
+   "answer": 2,
+   "explanation": "CSRF abuses the browser's automatic attachment of session cookies, so the forged request runs with the victim's authenticated session. XSS runs attacker script in the page itself; CSRF only rides the session.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-145",
+   "q": "A program checks whether a file has safe permissions and then opens it; an attacker swaps the file for a symlink between the check and the open. What flaw class is this?",
+   "choices": [
+    "Privilege escalation by token theft",
+    "Buffer overflow",
+    "Directory traversal",
+    "Race condition (TOCTOU)"
+   ],
+   "answer": 3,
+   "explanation": "This is time-of-check to time-of-use (TOCTOU): state changes between validation and use. Defenses include atomic operations, file descriptors instead of paths, and locking.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-146",
+   "q": "A service crashes when it receives an input longer than its fixed-size buffer, and an analyst sees overwritten return addresses in the dump. What attack occurred?",
+   "choices": [
+    "Buffer overflow",
+    "Integer overflow",
+    "XML external entity injection",
+    "Heap spraying"
+   ],
+   "answer": 0,
+   "explanation": "A buffer overflow writes past the allocated region; overwritten return addresses let an attacker redirect execution. Modern mitigations include ASLR, DEP/NX and stack canaries.",
+   "source": "SY0-801 objective 2.4 (vulnerabilities and attack surfaces)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-147",
+   "q": "A web request for /files/../../etc/passwd returns the server's password file. Which vulnerability was exploited?",
+   "choices": [
+    "Insecure direct object caching",
+    "Directory traversal",
+    "Cross-site scripting",
+    "DNS poisoning"
+   ],
+   "answer": 1,
+   "explanation": "Directory (path) traversal escapes the intended web root with ../ sequences. Fix by canonicalizing paths, rejecting traversal sequences and confining the process to its document root.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-148",
+   "q": "A cloud app fetches a user-supplied URL; an attacker supplies the instance metadata address 169.254.169.254 and reads temporary credentials. What is this attack?",
+   "choices": [
+    "Reflected cross-site scripting",
+    "Cross-site request forgery",
+    "Server-side request forgery",
+    "Clickjacking"
+   ],
+   "answer": 2,
+   "explanation": "SSRF makes the server issue attacker-chosen requests, reaching internal addresses the attacker cannot touch directly. Allow-list destinations and block link-local/metadata ranges.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-149",
+   "q": "A widely used open-source library ships a maintainer-approved update that quietly exfiltrates environment variables. What kind of attack is this?",
+   "choices": [
+    "On-path attack",
+    "Typosquatting of the login domain",
+    "Watering-hole attack",
+    "Software supply chain attack"
+   ],
+   "answer": 3,
+   "explanation": "A malicious update to a trusted dependency is a supply chain attack: trust in the vendor or package delivers the payload. Pin versions, verify signatures and scan dependencies.",
+   "source": "SY0-801 objective 2.3 (threat vectors and sources)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-155",
+   "q": "An insider hides stolen data inside the low-order bits of image files posted to a public site. Which obfuscation technique is this?",
+   "choices": [
+    "Steganography",
+    "Homomorphic encryption",
+    "Tokenization",
+    "Data masking"
+   ],
+   "answer": 0,
+   "explanation": "Steganography conceals the existence of data inside an innocuous carrier such as an image or audio file. Tokenization and masking replace or redact visible data rather than hiding a payload in a carrier.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-160",
+   "q": "Which source of threat intelligence is gathered from publicly available information such as websites, forums and public records?",
+   "choices": [
+    "Proprietary vendor feeds",
+    "OSINT",
+    "Honeypot telemetry",
+    "Internal SIEM correlation"
+   ],
+   "answer": 1,
+   "explanation": "Open-source intelligence (OSINT) is collected from public sources. It is cheap and broad but needs vetting, unlike closed commercial feeds or an organization's own telemetry.",
+   "source": "SY0-801 objective 2.1 (threats and vulnerabilities)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-161",
+   "q": "A hash of a known malicious executable found on a file server is best classified as what?",
+   "choices": [
+    "A recovery point objective",
+    "A key risk indicator",
+    "An indicator of compromise",
+    "A rule of engagement"
+   ],
+   "answer": 2,
+   "explanation": "An IoC is a forensic artifact, such as a file hash, domain or registry key, that indicates a probable intrusion. TTPs instead describe how adversaries behave, and KRIs are business risk metrics.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-167",
+   "q": "An attacker tries the single password 'Spring2026!' against every account in the directory to avoid lockouts. Which attack is this?",
+   "choices": [
+    "Pass-the-hash",
+    "Rainbow table lookup",
+    "Credential stuffing",
+    "Password spraying"
+   ],
+   "answer": 3,
+   "explanation": "Spraying tries one or a few common passwords across many accounts, staying under per-account lockout thresholds. Credential stuffing instead replays known breached username/password pairs.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-168",
+   "q": "Attackers send small DNS queries with the victim's spoofed source address to open resolvers, which answer with much larger responses to the victim. What is this technique?",
+   "choices": [
+    "DNS amplification DDoS",
+    "BGP route hijacking",
+    "A DNS zone transfer abuse",
+    "DNS cache poisoning"
+   ],
+   "answer": 0,
+   "explanation": "Amplification attacks abuse UDP services whose answers far exceed the query size, reflecting magnified traffic at the spoofed victim. Egress filtering (BCP 38) and resolver hardening mitigate it.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-176",
+   "q": "Why is obfuscation used by attackers on malicious scripts?",
+   "choices": [
+    "To reduce file size",
+    "To hide intent and evade signature-based detection and analysis",
+    "To improve execution speed",
+    "To license the code"
+   ],
+   "answer": 1,
+   "explanation": "Obfuscated code disguises its logic so analysts and signature scanners cannot easily recognize it.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-182",
+   "q": "Why does sideloading apps on managed phones raise risk?",
+   "choices": [
+    "It uses more data",
+    "It voids the warranty only",
+    "Apps bypass store vetting and may carry malware or excessive permissions",
+    "It slows the device"
+   ],
+   "answer": 2,
+   "explanation": "Sideloaded apps skip official store review, so MDM policies typically block sideloading on managed devices.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-187",
+   "q": "How does passive reconnaissance differ from active reconnaissance?",
+   "choices": [
+    "Active uses only social media",
+    "There is no difference",
+    "Passive is illegal",
+    "Passive gathers information without touching the target's systems; active interacts with them directly"
+   ],
+   "answer": 3,
+   "explanation": "Passive recon uses public sources (OSINT, DNS records) without contacting the target; active recon (scans, probes) does.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-189",
+   "q": "What is a TLS downgrade attack?",
+   "choices": [
+    "Forcing a connection to negotiate a weaker, older protocol or cipher the attacker can break",
+    "Redirecting DNS",
+    "Stealing the private key",
+    "A certificate expiry"
+   ],
+   "answer": 0,
+   "explanation": "Downgrade attacks push both ends to weaker protocol versions; disabling legacy versions (TLS 1.0/1.1) prevents them.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-190",
+   "q": "What characterizes fileless malware?",
+   "choices": [
+    "It has no network traffic",
+    "It runs in memory using legitimate tools and leaves few or no files on disk",
+    "It only targets Linux",
+    "It cannot persist"
+   ],
+   "answer": 1,
+   "explanation": "Fileless malware lives in memory and abuses built-in tools (PowerShell, WMI), evading signature antivirus.",
+   "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sp-191",
+   "q": "What does 'living off the land' (LotL) describe?",
+   "choices": [
+    "Air-gapped malware",
+    "Offline attacks",
+    "Attackers using legitimate built-in system tools (PowerShell, certutil) for malicious ends",
+    "Physical theft"
+   ],
+   "answer": 2,
+   "explanation": "LotL attacks abuse trusted admin tools, blending into normal activity and bypassing allowlist assumptions.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-105",
+   "type": "sequence",
+   "q": "Put the stages of the cyber kill chain in order.",
+   "choices": [
+    "Reconnaissance",
+    "Weaponization",
+    "Delivery",
+    "Exploitation",
+    "Installation",
+    "Command and control",
+    "Actions on objectives"
+   ],
+   "explanation": "The kill chain runs from research, through building and delivering the weapon, to exploiting it, installing a foothold, calling home and finally acting on the objective. Defenders look for a chance to break the chain at any stage.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-109",
+   "type": "sequence",
+   "q": "Put the steps of a SQL injection attack in order.",
+   "choices": [
+    "Find an input that reaches the query",
+    "Confirm injection with a quote that breaks the query",
+    "Enumerate the schema",
+    "Extract or change data"
+   ],
+   "explanation": "A quote that turns the query into an error is the classic confirmation. Only then does the attacker enumerate structure and pull data, which is why input handling and least-privilege database accounts matter.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-110",
+   "type": "sequence",
+   "q": "Put the stages of a phishing-delivered trojan in order.",
+   "choices": [
+    "The email arrives with an attachment",
+    "The user opens it",
+    "The payload drops on the host",
+    "Persistence is installed",
+    "Command and control is established",
+    "Data is exfiltrated"
+   ],
+   "explanation": "Each stage gives the defender a chance to break the chain: mail filtering, user reporting, endpoint detection, persistence monitoring, egress control and data loss prevention.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-120",
+   "type": "sequence",
+   "q": "A compromise is confirmed on a production server. Put the incident response phases in the order NIST SP 800-61 lists them.",
+   "choices": [
+    "Preparation",
+    "Detection and analysis",
+    "Containment, eradication and recovery",
+    "Post-incident activity"
+   ],
+   "explanation": "The four phases run preparation first, then detection and analysis, then containment with eradication and recovery, and finally post-incident activity. Preparation is the phase that makes the rest possible, which is why it comes first rather than last.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-121",
+   "type": "sequence",
+   "q": "You are collecting evidence from a running machine. Put the sources in order of volatility, most volatile first.",
+   "choices": [
+    "CPU registers and cache",
+    "Memory contents",
+    "Network state and ARP cache",
+    "Disk storage",
+    "Backups and archival media"
+   ],
+   "explanation": "RFC 3227 orders evidence by how quickly it changes: registers and cache, then memory, then network state, then disk, then backups and archival media. Collect the most volatile first because it is gone soonest.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-122",
+   "type": "sequence",
+   "q": "Put the vulnerability management cycle in the order that keeps remediation honest.",
+   "choices": [
+    "Inventory the assets",
+    "Scan for vulnerabilities",
+    "Prioritise by risk",
+    "Remediate",
+    "Verify the remediation"
+   ],
+   "explanation": "You cannot scan what you have not inventoried, prioritising before scanning means guessing, and remediation without verification leaves you believing a fix that may not have applied.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-123",
+   "type": "sequence",
+   "q": "Malware is confirmed on a workstation. Put the containment and recovery steps in order.",
+   "choices": [
+    "Isolate the host from the network",
+    "Capture volatile evidence",
+    "Remove the malware",
+    "Restore from a known-good backup",
+    "Confirm the host is clean and return it to service"
+   ],
+   "explanation": "Isolation first stops the spread. Volatile evidence is captured before anything is changed, then the malware is removed, the host is restored from a known-good image, and it returns to service only after a clean confirmation.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-124",
+   "type": "sequence",
+   "q": "Users report a phishing campaign. Put the response in order.",
+   "choices": [
+    "The user reports the message",
+    "An analyst validates the indicators",
+    "Block the sender and the URL",
+    "Reset credentials for anyone who submitted them",
+    "Brief staff on the campaign"
+   ],
+   "explanation": "Validation comes before blocking so you do not block on a false report, credentials are reset before staff are briefed because the account is the exposure, and the briefing closes the loop for the next campaign.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-125",
+   "type": "sequence",
+   "q": "Put the steps of a threat hunt in order.",
+   "choices": [
+    "Form a hypothesis",
+    "Collect and query telemetry",
+    "Investigate the anomalies found",
+    "Contain and remediate what is confirmed",
+    "Record new detections for the next hunt"
+   ],
+   "explanation": "A hunt starts from a hypothesis rather than an alert, tests it against telemetry, investigates what stands out, acts only on what is confirmed, and ends by turning the finding into a detection.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-126",
+   "type": "sequence",
+   "q": "A critical remote code execution vulnerability is published. Put the response in order.",
+   "choices": [
+    "Identify the affected assets",
+    "Apply compensating controls",
+    "Test the patch in a lab",
+    "Deploy the patch to production",
+    "Verify the version on every host"
+   ],
+   "explanation": "Compensating controls buy time while the patch is tested, testing precedes production deployment, and verification is what proves every host actually received it.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-127",
+   "type": "sequence",
+   "q": "A volumetric attack is degrading a public service. Put the response in order.",
+   "choices": [
+    "Detect the traffic anomaly",
+    "Confirm it against the normal baseline",
+    "Apply filtering or rate limiting at the edge",
+    "Absorb or scale the remaining load",
+    "Review capacity and filtering rules"
+   ],
+   "explanation": "Confirming against a baseline separates an attack from a legitimate spike. Edge filtering removes what can be removed cheaply, scaling absorbs the rest, and the review turns the event into a capacity and rule change.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-128",
+   "type": "sequence",
+   "q": "An attacker has code execution through a web shell. Put the likely escalation path in order.",
+   "choices": [
+    "Gain initial code execution",
+    "Enumerate the host for weaknesses",
+    "Escalate to a higher-privileged account",
+    "Establish persistence",
+    "Move laterally to other hosts"
+   ],
+   "explanation": "Execution is only the entry. The attacker then enumerates, escalates to a useful account, plants persistence so the access survives, and only then moves to other systems.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
+   "dom": "d2"
+  },
+  {
+   "id": "sq-129",
+   "type": "sequence",
+   "q": "Put a STRIDE threat modelling session in order.",
+   "choices": [
+    "Draw the data flow diagram",
+    "Apply STRIDE to each element",
+    "Rate likelihood and impact",
+    "Choose mitigations",
+    "Track the mitigations to closure"
+   ],
+   "explanation": "The diagram defines the elements to reason about, STRIDE is applied per element, the findings are rated so effort follows risk, and the work ends only when the mitigations are tracked to closure.",
+   "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
    "dom": "d2"
   }
  ]
