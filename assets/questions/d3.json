@@ -815,10 +815,10 @@
    "id": "d3q-0055",
    "q": "Which practice keeps a compromised laptop from reaching production systems?",
    "choices": [
-    "A faster CPU",
+    "A faster CPU, because the machine completes its scans sooner",
     "Network access control that checks device health",
-    "A longer password",
-    "A second monitor"
+    "A longer password, because a strong secret blocks a remote login",
+    "A second monitor, because staff spot unusual activity on a wide display"
    ],
    "answer": 1,
    "explanation": "Health checks quarantine devices that are unpatched or missing protection before they reach internal resources.",
@@ -6079,9 +6079,9 @@
    "id": "pt-106",
    "q": "In passive-mode FTP, which ports does the server use for data connections?",
    "choices": [
-    "Port 21 only",
-    "UDP 53",
-    "Port 20 only",
+    "Port 21 only, because the control connection carries the file data too",
+    "UDP 53, because the server resolves the client name for each transfer",
+    "Port 20 only, because the server opens the data channel from its own port",
     "Ephemeral high ports the client connects to"
    ],
    "answer": 3,

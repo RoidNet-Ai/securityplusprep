@@ -4431,9 +4431,9 @@
    "q": "What does a bring-your-own-device asset record usually need to add?",
    "choices": [
     "Enrollment status and what company data may be on the device",
-    "The device's resale value",
-    "Its paint color",
-    "The owner's home address only"
+    "The device's resale value, because the finance team writes the asset off over time",
+    "Its paint color, because the asset tag is printed on a coloured shell",
+    "The owner's home address only, because remote staff keep the device at home"
    ],
    "answer": 0,
    "explanation": "Personal devices need records of management enrollment and data scope so they can be locked or wiped without touching personal content.",
@@ -4685,10 +4685,10 @@
    "id": "d4q-0316",
    "q": "Which scenario justifies an emergency out of cycle patch?",
    "choices": [
-    "A minor typo in documentation",
-    "A request to change a theme",
+    "A minor typo in documentation, because the fix is trivial once it is reported",
+    "A request to change a theme, because the change is small and approved quickly",
     "A critical flaw under active exploitation on exposed systems",
-    "A cosmetic bug in a menu"
+    "A cosmetic bug in a menu, because users complain and support tickets pile up"
    ],
    "answer": 2,
    "explanation": "Active exploitation of critical exposed assets raises risk beyond normal windows, so emergency change procedures apply with documentation afterward.",
@@ -5090,10 +5090,10 @@
    "id": "d4q-0344",
    "q": "Which pipeline practice builds security checks into each code change automatically?",
    "choices": [
-    "Annual code review",
-    "Testing only in production",
+    "Annual code review, because the team reads the whole codebase once a year",
+    "Testing only in production, because live traffic finds every real defect",
     "Continuous integration and deployment with security tests",
-    "Manual release by email"
+    "Manual release by email, because the approver signs off on each deploy"
    ],
    "answer": 2,
    "explanation": "Pipeline stages can run scans and tests on every commit so problems are found before release, when they are cheapest to fix.",

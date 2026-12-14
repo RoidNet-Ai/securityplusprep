@@ -1101,9 +1101,9 @@
    "q": "What is an indicator of compromise?",
    "choices": [
     "Observable evidence that a system was attacked",
-    "A vendor patch",
-    "A firewall rule",
-    "A licence key"
+    "A vendor patch, because a released fix shows the vendor found a defect",
+    "A firewall rule, because a blocked port shows the host was probed",
+    "A licence key, because a reused key shows the software was copied"
    ],
    "answer": 0,
    "explanation": "IoCs include hashes, domains, IP addresses and registry artefacts. They are useful for hunting but age quickly as attackers change infrastructure.",
@@ -2465,10 +2465,10 @@
    "id": "d2q-0162",
    "q": "Which indicator most suggests an insider is preparing to exfiltrate data?",
    "choices": [
-    "A new laptop",
-    "A calendar update",
+    "A new laptop, because a fresh device is often issued before a move",
+    "A calendar update, because a meeting with a competitor appears on the person's diary",
     "Bulk access to records outside the person's role",
-    "A password change"
+    "A password change, because the person resets a credential before leaving the team"
    ],
    "answer": 2,
    "explanation": "Access volume and scope relative to the role is the signal, which is why user behaviour analytics baselines each user.",
@@ -2585,10 +2585,10 @@
    "id": "d2q-0170",
    "q": "Which statement about indicators of compromise is correct?",
    "choices": [
-    "They replace threat hunting",
-    "They are always file hashes",
+    "They replace threat hunting, because the feeds list every technique in use",
+    "They are always file hashes, because a hash is the most precise indicator",
     "They lose value quickly as attackers change infrastructure",
-    "They never expire"
+    "They never expire, because a recorded indicator stays true for the asset"
    ],
    "answer": 2,
    "explanation": "Hashes, IPs and domains are cheap to change, which is why behavioural TTPs give longer-lived detection.",
@@ -6884,10 +6884,10 @@
    "id": "pb-045",
    "q": "Scenario: an alert shows a workstation making DNS queries to random-looking domains at 3 AM. What is the MOST likely explanation?",
    "choices": [
-    "NTP synchronisation",
-    "Normal DHCP renewal",
+    "NTP synchronisation, because the host checks the time with several servers",
+    "Normal DHCP renewal, because the lease is renewed at a fixed interval",
     "DGA-based malware beaconing to command and control",
-    "Windows Update"
+    "Windows Update, because the host fetches packages from the vendor"
    ],
    "answer": 2,
    "explanation": "Domain generation algorithms produce pseudo-random domains for C2; odd-hours queries to many random domains are classic beaconing.",
@@ -7059,10 +7059,10 @@
    "id": "pb-096",
    "q": "Scenario: an AP is set to WPA3 transition mode for older clients. What residual risk does transition mode carry?",
    "choices": [
-    "It halves the wireless throughput permanently",
-    "It disables roaming between access points",
+    "It halves the wireless throughput permanently, because the radio shares time between both handshakes",
+    "It disables roaming between access points, because older clients cannot rejoin a new AP",
     "A downgrade path: attackers can force clients onto the weaker WPA2 handshake",
-    "It forces all clients to share one PMF key"
+    "It forces all clients to share one PMF key, because the transition keeps a single key for both"
    ],
    "answer": 2,
    "explanation": "Transition mode accepts WPA2 associations, so an attacker can downgrade a client and attack the four-way handshake offline. Pure WPA3 with SAE and protected management frames closes that path.",

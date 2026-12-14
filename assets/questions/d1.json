@@ -1643,9 +1643,9 @@
    "q": "Which signal is most useful for continuous verification of a remote worker?",
    "choices": [
     "Device posture such as patch level and disk encryption",
-    "Their office location",
-    "The browser they prefer",
-    "Their job title"
+    "Their office location, because a desk address proves the person is at work",
+    "The browser they prefer, because a consistent client shows a managed device",
+    "Their job title, because a senior role carries more access to verify"
    ],
    "answer": 0,
    "explanation": "Device health tells the policy engine whether the endpoint is trustworthy right now. Job title and preferences are static and prove nothing about current risk.",
@@ -2347,9 +2347,9 @@
    "id": "d1q-0114",
    "q": "Which statement about a compensating control is accurate?",
    "choices": [
-    "It is always cheaper than the primary control",
-    "It applies only to physical security",
-    "It removes the need to fix the original weakness",
+    "It is always cheaper than the primary control, because the replacement uses existing staff and tools",
+    "It applies only to physical security, because logical systems are covered by other frameworks",
+    "It removes the need to fix the original weakness, because the alternative safeguard covers the same risk",
     "It provides an alternative safeguard when the primary control cannot be applied"
    ],
    "answer": 3,
@@ -3067,9 +3067,9 @@
    "id": "d1q-0162",
    "q": "Which is a sign that a change process is not working?",
    "choices": [
-    "Changes are approved by a board",
-    "Changes have rollback plans",
-    "Changes are tested in staging",
+    "Changes are approved by a board, because a committee reviews each request before it ships",
+    "Changes have rollback plans, because every release can be reversed if it fails",
+    "Changes are tested in staging, because the test environment mirrors production closely",
     "Production differs from documentation with no recorded changes"
    ],
    "answer": 3,
@@ -6376,9 +6376,9 @@
    "q": "A domain uses characters from another alphabet so it looks identical to a bank's name in the address bar. What is this attack called?",
    "choices": [
     "A homograph attack using internationalised domain names",
-    "A typosquatting attack",
-    "A domain fronting attack",
-    "A subdomain takeover"
+    "A typosquatting attack, because the attacker registers a misspelled copy of the name",
+    "A domain fronting attack, because the attacker hides the real host behind a CDN",
+    "A subdomain takeover, because the attacker claims an unused DNS record for the host"
    ],
    "answer": 0,
    "explanation": "A homograph registers a name with characters that render like the real one in another script, so the address bar looks right. Typosquatting relies on a typing mistake, and the two are caught by different checks.",
