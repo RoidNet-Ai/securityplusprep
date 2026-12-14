@@ -716,7 +716,7 @@
     "Longer URLs"
    ],
    "answer": 2,
-   "explanation": "Authentication identifies the caller and rate limits bound the damage a single client can do.",
+   "explanation": "Authentication identifies the caller and rate limits bound the damage a single client can do. More endpoints widen the surface the gateway must defend. Larger payloads let one request carry more abuse. Longer URLs add bytes without a limit.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -1166,7 +1166,7 @@
     "No monitoring"
    ],
    "answer": 0,
-   "explanation": "Immutable or offline copies cannot be encrypted or deleted by an attacker with domain access.",
+   "explanation": "Immutable or offline copies cannot be encrypted or deleted by an attacker with domain access. Writable mounts leave every copy open to the same credentials the attacker stole. Shared credentials spread one secret across teams. No monitoring removes the warning that a repository is being wiped.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
@@ -1841,7 +1841,7 @@
     "SNMP"
    ],
    "answer": 1,
-   "explanation": "A VPN encrypts traffic across an untrusted network and authenticates the remote user or site.",
+   "explanation": "A VPN encrypts traffic across an untrusted network and authenticates the remote user or site. DHCP hands out addresses. VLAN segments a local network and encrypts nothing. SNMP reports device state.",
    "source": "SY0-801 objective 3.2 (managing security architecture)",
    "sh": "ok",
    "dom": "d3"

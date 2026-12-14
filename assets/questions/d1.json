@@ -3403,7 +3403,7 @@
     "Antivirus"
    ],
    "answer": 1,
-   "explanation": "A privacy filter narrows the viewing angle, which addresses shoulder surfing in public spaces.",
+   "explanation": "A privacy filter narrows the viewing angle, which addresses shoulder surfing in public spaces. Firewall appliance filters network traffic. Screen lock stops someone taking the keyboard. Antivirus looks for malicious software.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3778,7 +3778,7 @@
     "Open trays"
    ],
    "answer": 2,
-   "explanation": "Documents print only when the user authenticates at the device, so they do not sit unattended.",
+   "explanation": "Documents print only when the user authenticates at the device, so they do not sit unattended. A shared PIN for every user attributes nothing and lets anyone release another's job. No retention deletes the record of who printed what. Open trays leave pages where anyone can lift them.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3808,7 +3808,7 @@
     "Rely on resource tags added by each team"
    ],
    "answer": 0,
-   "explanation": "Resources created outside process are unpatched and unmonitored, so reconciliation finds them.",
+   "explanation": "Resources created outside process are unpatched and unmonitored, so reconciliation finds them. Assume tagging is correct everywhere is the assumption that hides the orphan. Review cost reports for the largest services each month only looks at spend big enough to notice. Rely on resource tags added by each team trusts the same records that lost track of it.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"

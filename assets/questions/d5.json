@@ -161,7 +161,7 @@
     "Accept"
    ],
    "answer": 0,
-   "explanation": "Avoidance removes the risk by not doing the activity, which is sometimes the cheapest option.",
+   "explanation": "Avoidance removes the risk by not doing the activity, which is sometimes the cheapest option. Mitigate reduces the likelihood or impact and keeps the activity. Transfer moves the financial consequence to another party. Accept carries the risk and budgets for the loss.",
    "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
@@ -1241,7 +1241,7 @@
     "Service level agreement"
    ],
    "answer": 3,
-   "explanation": "An SLA defines measurable service levels and often penalties or credits when they are missed.",
+   "explanation": "An SLA defines measurable service levels and often penalties or credits when they are missed. Non-disclosure agreement keeps secrets confidential. Memorandum of understanding records intent without targets. Statement of work describes deliverables and dates.",
    "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"

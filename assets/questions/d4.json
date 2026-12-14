@@ -1151,7 +1151,7 @@
     "Continuous monitoring with alerting"
    ],
    "answer": 3,
-   "explanation": "Continuous detection shortens the period an intruder operates unnoticed, which limits damage.",
+   "explanation": "Continuous detection shortens the period an intruder operates unnoticed, which limits damage. Monthly manual review leaves up to a month unobserved. Annual audit looks at the year in hindsight. Quarterly scan sees a moment every three months.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -1226,7 +1226,7 @@
     "Tickets never expire"
    ],
    "answer": 0,
-   "explanation": "Stolen tickets are usable until they expire, so shorter lifetimes limit the value of a theft.",
+   "explanation": "Stolen tickets are usable until they expire, so shorter lifetimes limit the value of a theft. Longer lifetimes improve security widens that same window. Lifetime has no effect ignores the only thing that stops a stolen ticket. Tickets never expire is the worst setting of the four.",
    "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"
@@ -1781,7 +1781,7 @@
     "It needs rooting, because the agent installs below the app sandbox"
    ],
    "answer": 1,
-   "explanation": "MAM manages the app and its data, which is a better fit for BYOD than full device management.",
+   "explanation": "MAM manages the app and its data, which is a better fit for BYOD than full device management. It disables encryption, because the console turns off the device cipher confuses app management with a device setting. It wipes the whole device, because the admin console holds the device key is device management, which MAM avoids. It needs rooting, because the agent installs below the app sandbox would weaken the device it is meant to protect.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -3341,7 +3341,7 @@
     "Fewer logs"
    ],
    "answer": 2,
-   "explanation": "Integrated tickets assign owners, track status, and create metrics for audit and improvement.",
+   "explanation": "Integrated tickets assign owners, track status, and create metrics for audit and improvement. Lower electricity cost is a facilities saving with no response in it. Longer passwords is a credential rule, not a workflow. Fewer logs removes the record the metrics would be built from.",
    "source": "SY0-801 objective 4.6 (automation and orchestration)",
    "sh": "ok",
    "dom": "d4"

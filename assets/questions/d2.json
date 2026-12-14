@@ -2636,7 +2636,7 @@
     "Tailgating"
    ],
    "answer": 1,
-   "explanation": "The code inherits the vendor's trust and signature, so blocklists and allowlists both pass it.",
+   "explanation": "The code inherits the vendor's trust and signature, so blocklists and allowlists both pass it. Port scan finds open services. Phishing by email link depends on a user clicking. Tailgating walks in behind an employee.",
    "source": "SY0-801 objective 2.3 (threat vectors and sources)",
    "sh": "ok",
    "dom": "d2"
@@ -3371,7 +3371,7 @@
     "Salami slicing"
    ],
    "answer": 2,
-   "explanation": "Invitations reach users through a trusted app and often include a credential-harvesting link.",
+   "explanation": "Invitations reach users through a trusted app and often include a credential-harvesting link. Skimming of the card copies payment data at a reader. Smurfing floods a victim with spoofed broadcast replies. Salami slicing takes small amounts repeatedly from transactions.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
@@ -7140,7 +7140,7 @@
     "Application allowlisting plus monitoring of remote-access tool usage"
    ],
    "answer": 3,
-   "explanation": "Legitimate RMM tools are frequently abused; allowlisting and monitoring catch unapproved use.",
+   "explanation": "Legitimate RMM tools are frequently abused, so allowlisting and monitoring catch unapproved use. Rename the tools, because the attacker's scripts no longer recognise the management agent is obscurity, and the binary is unchanged. Disable logging, because the tool writes so much data that the team cannot review it removes the evidence instead of handling the volume. Ban all remote tools, because removing them takes away the path the attacker used also removes the work the tools exist for.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
