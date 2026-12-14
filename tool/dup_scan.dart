@@ -6,6 +6,7 @@
 // The gate in test/near_duplicate_gate_test.dart runs the same measure; this tool
 // exists because a threshold cannot see what a reader can. Read the pairs before
 // you merge anything.
+// ignore_for_file: avoid_print
 import 'dup_measure.dart';
 
 void main(List<String> args) {

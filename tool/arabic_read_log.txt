@@ -2771,3 +2771,25 @@ d3q-0225
 d4q-0140
 d4q-0177
 d4q-0181
+
+[acronym-pass-20261214b] 15
+# Second batch of the acronym pass: JIT, PAM, DLP, S/MIME, STARTTLS, SNMP,
+# SCAP, EU, SOC 2 Type II (twice), IT (twice), BCP, DR, BEC. Read against the
+# English explanation item by item; the acronym is added where the Arabic
+# already names the thing, so the candidate sees the term the exam uses.
+# S/MIME, SCAP, EU and Type joined tool/arabic_terms.txt for this batch.
+d4q-0186
+d4q-0187
+d4q-0232
+d4q-0233
+d4q-0234
+d4q-0319
+d4q-0322
+d5q-0021
+d5q-0087
+d5q-0091
+d5q-0152
+d5q-0157
+d5q-0239
+d5q-0240
+d5q-0268
