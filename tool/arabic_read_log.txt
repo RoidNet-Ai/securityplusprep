@@ -2995,3 +2995,20 @@ d4q-0379
 d4q-0380
 d4q-0381
 d5q-0297
+
+[content-batch-20261214i] 8
+# Thirteenth batch of the night: eight new items on thin topics (GFS rotation,
+# differential privacy, server-side template injection, DLL search order
+# hijacking, root CA compromise, pepper versus salt, UEBA, purple team). Each
+# one was written with its Arabic explanation in the same pass, so the read is
+# of the Arabic text against the English it translates rather than a promise to
+# translate later. Every explanation names all three wrong options by their own
+# wording, so none of the eight starts life in the pass-two queue.
+d1q-0701
+d2q-0701
+d2q-0702
+d3q-0701
+d3q-0702
+d3q-0703
+d4q-0701
+d4q-0702

@@ -8676,6 +8676,36 @@
    "explanation": "Chain of custody is a record of every hand the evidence passed through. A gap in it is what makes the evidence arguable rather than usable.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "dom": "d4"
+  },
+  {
+   "id": "d4q-0701",
+   "q": "Which tool baselines each user's normal behaviour and scores deviations, instead of matching known signatures?",
+   "choices": [
+    "User and entity behaviour analytics",
+    "A signature-based IDS",
+    "An endpoint detection agent",
+    "A data loss prevention policy"
+   ],
+   "answer": 0,
+   "explanation": "User and entity behaviour analytics learns a baseline per account and scores departures from it, which catches a stolen credential used in an unusual way. A signature-based IDS matches known patterns and sees nothing new. An endpoint detection agent watches processes on one host rather than account behaviour across systems. A data loss prevention policy enforces rules on content, not on how a user behaves.",
+   "source": "CompTIA SY0-801 objective 4.4 (alerting and monitoring)",
+   "sh": "ok",
+   "dom": "d4"
+  },
+  {
+   "id": "d4q-0702",
+   "q": "Which exercise has the offensive and defensive teams work together so detections are tuned while the attack is running?",
+   "choices": [
+    "A purple team exercise",
+    "A red team engagement",
+    "A tabletop exercise",
+    "A blue team capture-the-flag"
+   ],
+   "answer": 0,
+   "explanation": "A purple team exercise pairs attackers and defenders in the same room so each technique is checked against a detection while it runs. A red team engagement keeps the attackers separate and reports afterwards, which leaves the tuning until later. A tabletop exercise talks through a scenario without touching live systems. A blue team capture-the-flag trains defenders against a prepared challenge rather than a live adversary.",
+   "source": "CompTIA SY0-801 objective 4.8 (incident response testing)",
+   "sh": "ok",
+   "dom": "d4"
   }
  ]
 }

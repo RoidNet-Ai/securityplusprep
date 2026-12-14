@@ -8197,6 +8197,36 @@
    "explanation": "The diagram defines the elements to reason about, STRIDE is applied per element, the findings are rated so effort follows risk, and the work ends only when the mitigations are tracked to closure.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities and Mitigations)",
    "dom": "d2"
+  },
+  {
+   "id": "d2q-0701",
+   "q": "An application passes user input to a template engine, and submitting {{7*7}} returns 49 in the page. Which attack is this?",
+   "choices": [
+    "Server-side template injection",
+    "Reflected cross-site scripting",
+    "SQL injection",
+    "XML external entity"
+   ],
+   "answer": 0,
+   "explanation": "Server-side template injection runs template syntax on the server, so an arithmetic probe that evaluates to 49 proves the input reached the engine. Reflected cross-site scripting returns markup to a browser and would not evaluate arithmetic. SQL injection would need database syntax and shows up in query errors rather than template output. XML external entity needs XML input and resolves entities rather than evaluating expressions.",
+   "source": "CompTIA SY0-801 objective 2.2 (injection attacks, including server-side template injection); OWASP template injection guidance",
+   "sh": "ok",
+   "dom": "d2"
+  },
+  {
+   "id": "d2q-0702",
+   "q": "A signed application loads a malicious library placed in its own folder because the loader searches that folder before the system path. Which technique is this?",
+   "choices": [
+    "DLL search order hijacking",
+    "Process hollowing",
+    "DLL injection",
+    "A rootkit"
+   ],
+   "answer": 0,
+   "explanation": "DLL search order hijacking plants a library where the loader looks first, so a legitimate signed binary loads the attacker's code. Process hollowing starts a suspended process and replaces its image in memory. DLL injection writes a library into a running process from outside. A rootkit hides the attacker's presence and does not depend on the loader's search order.",
+   "source": "CompTIA SY0-801 objective 2.4 (vulnerabilities and attack surfaces); MITRE ATT&CK T1574.001",
+   "sh": "ok",
+   "dom": "d2"
   }
  ]
 }

@@ -7000,6 +7000,51 @@
    "explanation": "Threat modelling at design time changes what gets built; the same finding after deployment is a change request with a budget.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "dom": "d3"
+  },
+  {
+   "id": "d3q-0701",
+   "q": "A backup rotation keeps daily media for a week, weekly media for a month and monthly media for a year. Which rotation scheme is this?",
+   "choices": [
+    "Grandfather-father-son rotation",
+    "Tower of Hanoi rotation",
+    "Differential rotation",
+    "Continuous replication"
+   ],
+   "answer": 0,
+   "explanation": "Grandfather-father-son rotation groups media into daily, weekly and monthly tiers, so any one tier can be restored without touching the others. Tower of Hanoi rotation cycles a fixed set of media at doubling intervals, which is not the three-tier pattern here. Differential rotation is a backup type that copies changes since the last full, not a media rotation. Continuous replication keeps a live copy instead of rotating offline media.",
+   "source": "CompTIA SY0-801 objective 3.4 (resilience and recovery); NIST SP 800-34",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0702",
+   "q": "Which technique adds calibrated noise to query results so an analyst cannot single out one person's record?",
+   "choices": [
+    "Differential privacy",
+    "Tokenization",
+    "Data masking",
+    "k-anonymity"
+   ],
+   "answer": 0,
+   "explanation": "Differential privacy adds noise drawn from a known distribution, so a result barely changes whether one person is in the data at all. Tokenization swaps a value for a surrogate key and leaves the aggregate exact. Data masking replaces values in a copy of the data, which still allows differencing two releases. k-anonymity groups records so each row matches at least k others, and it fails when an attacker holds enough outside detail.",
+   "source": "CompTIA SY0-801 objective 3.3 (data protection); original wording",
+   "sh": "ok",
+   "dom": "d3"
+  },
+  {
+   "id": "d3q-0703",
+   "q": "A root certificate authority's private key is believed stolen. What must relying parties do first?",
+   "choices": [
+    "Remove the root from their trust stores",
+    "Reissue every leaf with the same key",
+    "Extend the lifetime of the existing CRL",
+    "Re-enable SHA-1 signing for speed"
+   ],
+   "answer": 0,
+   "explanation": "Remove the root from their trust stores stops every certificate that chains to it from validating, which is the only control that holds once the signing key is gone. Reissue every leaf with the same key would publish new certificates an attacker can also forge. Extend the lifetime of the existing CRL keeps the compromised chain trusted for longer. Re-enable SHA-1 signing for speed weakens the signatures instead of removing the trust.",
+   "source": "CompTIA SY0-801 objective 3.4 (certificate management); CA/Browser Forum requirements",
+   "sh": "ok",
+   "dom": "d3"
   }
  ]
 }
