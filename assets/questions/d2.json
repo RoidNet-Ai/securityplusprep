@@ -591,9 +591,9 @@
    "q": "Which indicator suggests a successful phishing campaign rather than a technical exploit?",
    "choices": [
     "Users report unexpected MFA prompts they did not initiate",
-    "A server crashes under load",
-    "A patch fails to install",
-    "A disk fills with logs"
+    "A server crashes under load, because the traffic came from many new sources at once",
+    "A patch fails to install, because the update service was blocked by a policy",
+    "A disk fills with logs, because repeated requests write an entry for each attempt"
    ],
    "answer": 0,
    "explanation": "Unsolicited MFA prompts mean someone already has valid credentials and is trying to satisfy the second factor, which follows credential phishing.",
@@ -620,10 +620,10 @@
    "id": "d2q-0034",
    "q": "Which observation points to resource consumption as an indicator of compromise?",
    "choices": [
-    "A scheduled backup job finishing early",
-    "A monitor flickers",
+    "A scheduled backup job finishing early, because the job copies less data than before",
+    "A monitor flickers, because the display cable picks up interference from the host",
     "CPU and outbound bandwidth spike on one host with no workload change",
-    "A user opening a larger spreadsheet"
+    "A user opening a larger spreadsheet, because the file pulls more memory than usual"
    ],
    "answer": 2,
    "explanation": "Cryptomining and data staging both consume CPU and bandwidth. A baseline comparison is what makes the spike meaningful.",
@@ -6201,9 +6201,9 @@
    "q": "A third-party integration asks for read access to a user's files and is granted write access to their whole drive as well. Which problem is that?",
    "choices": [
     "Excessive scope, which the consent screen should make visible",
-    "A downgrade attack on the token",
-    "A replay of the refresh token",
-    "A session fixation"
+    "A downgrade attack on the token, because the issuer signs with a shorter key length",
+    "A replay of the refresh token, because the same grant is presented a second time",
+    "A session fixation, because the attacker plants an identifier before the login"
    ],
    "answer": 0,
    "explanation": "Requesting more scope than the integration needs gives it standing access it will never use, and a compromise of the integration inherits it. Least privilege applies to delegated authorisation as much as to IAM.",

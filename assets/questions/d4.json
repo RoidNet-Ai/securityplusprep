@@ -4115,9 +4115,9 @@
    "id": "d4q-0277",
    "q": "Why should every asset have a named owner?",
    "choices": [
-    "So the asset can never be moved",
-    "So the asset avoids patching",
-    "So its price is hidden from auditors",
+    "So the asset can never be moved, because the owner signs off on any relocation",
+    "So the asset avoids patching, because the owner accepts the risk on the record",
+    "So its price is hidden from auditors, because one person holds the contract value",
     "So someone is accountable for its security and lifecycle decisions"
    ],
    "answer": 3,
@@ -4265,10 +4265,10 @@
    "id": "d4q-0287",
    "q": "Which practice reduces the risk of counterfeit or tampered hardware during procurement?",
    "choices": [
-    "Skipping receiving inspection",
+    "Skipping receiving inspection, because the vendor's own test report travels with the box",
     "Buying from authorized suppliers and verifying integrity on receipt",
-    "Buying the cheapest listing available",
-    "Accepting any unsealed packages"
+    "Buying the cheapest listing available, because the savings free budget for other controls",
+    "Accepting any unsealed packages, because the carrier opens the box during inspection"
    ],
    "answer": 1,
    "explanation": "Authorized channels and receiving checks, such as tamper seals and serial verification, make it harder for altered hardware to reach production.",
@@ -4625,10 +4625,10 @@
    "id": "d4q-0312",
    "q": "Which approach to remediation fits a flaw that cannot be patched for six months?",
    "choices": [
-    "Hide it from reports",
-    "Ignore it",
+    "Hide it from reports, because the scanner stops flagging the same finding",
+    "Ignore it, because the flaw sits behind a device that blocks the traffic",
     "Apply compensating controls and track an exception",
-    "Mark it fixed"
+    "Mark it fixed, because the ticket closes and the queue returns to normal"
    ],
    "answer": 2,
    "explanation": "A documented exception with temporary safeguards such as segmentation keeps the risk visible and owned until the real fix arrives.",
@@ -5436,9 +5436,9 @@
    "q": "A developer committed a cloud access key six months ago and deleted it in a later commit. What has to happen now?",
    "choices": [
     "Scan the repository's history, revoke the key, and rotate anything it could reach",
-    "Nothing, the file is gone from the current branch",
-    "Only remove the key from the current file",
-    "Add the key pattern to a linter for future commits"
+    "Nothing, the file is gone from the current branch, because the commit removed the line and the history is private",
+    "Only remove the key from the current file, because the live version is the one the build reads",
+    "Add the key pattern to a linter for future commits, because the guard stops the same mistake later"
    ],
    "answer": 0,
    "explanation": "Git keeps every commit, so the key is still in the history and anyone with a clone has it. The key has to be revoked and its access reviewed; a linter helps the future and does nothing about the past.",
@@ -7333,10 +7333,10 @@
    "id": "pb-095",
    "q": "Scenario: a leased office copier goes back to the vendor next month; its internal drive cached every scanned document. What must happen before return?",
    "choices": [
-    "Upgrade the copier firmware to the latest version",
-    "Delete the stored jobs from the copier's menu",
+    "Upgrade the copier firmware to the latest version, because the vendor removes cached jobs during the update",
+    "Delete the stored jobs from the copier's menu, because the drive only holds the addresses the menu lists",
     "Sanitize or remove the copier's hard drive and get a certificate of destruction",
-    "Print a configuration page for the records"
+    "Print a configuration page for the records, because the page shows the drive and the jobs it holds"
    ],
    "answer": 2,
    "explanation": "Copier drives hold full document images; menu deletes do not erase them. Wipe to a sanitization standard or remove/destroy the drive, and obtain the destruction certificate for the audit trail.",
@@ -7364,9 +7364,9 @@
    "q": "A scan finds several servers still running SMBv1. Ransomware is known to spread through SMBv1 flaws. What is the best action?",
    "choices": [
     "Disable SMBv1 and patch the SMB service on all affected systems",
-    "Move the servers to a new subnet",
-    "Increase SMB session timeouts",
-    "Rename the servers"
+    "Move the servers to a new subnet, because a separate segment limits how far the worm spreads",
+    "Increase SMB session timeouts, because longer sessions reduce how often the flaw is reached",
+    "Rename the servers, because the malware targets known hostnames and misses renamed ones"
    ],
    "answer": 0,
    "explanation": "Disabling the legacy protocol and patching removes the exploit path used by worms like WannaCry/NotPetya.",
@@ -8428,10 +8428,10 @@
    "id": "sp-188",
    "q": "What best defeats replay attacks on authentication exchanges?",
    "choices": [
-    "Static IP addresses",
-    "Longer passwords",
+    "Static IP addresses, because a fixed source address is easy to check against a list",
+    "Longer passwords, because a long secret takes too long to reuse in the window",
     "Timestamps, nonces and session tokens that expire",
-    "More firewall rules"
+    "More firewall rules, because a rule blocks the source that sent the captured message"
    ],
    "answer": 2,
    "explanation": "Including timestamps and one-time nonces makes captured exchanges unusable when replayed later.",

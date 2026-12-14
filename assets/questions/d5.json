@@ -440,10 +440,10 @@
    "id": "d5q-0030",
    "q": "Which statement about a certification is correct?",
    "choices": [
-    "It never expires",
-    "It replaces controls",
+    "It never expires, because the issuing body keeps the result on file after the audit",
+    "It replaces controls, because an auditor accepts the certificate instead of testing",
     "It is issued by a body after independent assessment",
-    "It is self-declared"
+    "It is self-declared, because the organisation publishes its own statement of compliance"
    ],
    "answer": 2,
    "explanation": "Certification follows external assessment against a standard and has a scope and a validity period to check.",

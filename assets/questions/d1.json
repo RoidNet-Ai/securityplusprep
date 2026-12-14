@@ -1552,10 +1552,10 @@
    "id": "d1q-0061",
    "q": "What is crypto-shredding?",
    "choices": [
-    "Deleting the file allocation table",
-    "Overwriting a disk seven times",
+    "Deleting the file allocation table, because the drive can no longer locate the blocks",
+    "Overwriting a disk seven times, because repeated passes leave no recoverable remnant",
     "Destroying the encryption key so the ciphertext is unrecoverable",
-    "Physically shredding the drive"
+    "Physically shredding the drive, because the platters are cut into pieces too small to read"
    ],
    "answer": 2,
    "explanation": "When data is encrypted at rest, destroying the key renders the remaining ciphertext useless. It is fast and works for cloud volumes you cannot physically destroy.",
@@ -2603,9 +2603,9 @@
    "q": "What is the security purpose of a KVM switch in a data centre?",
    "choices": [
     "Centralised console access to servers with audit",
-    "Faster networking",
-    "Disk encryption",
-    "Power distribution"
+    "Faster networking, because the switch keeps one link between the rack and the core",
+    "Disk encryption, because the console holds the keys for each attached server",
+    "Power distribution, because the unit meters the load on each server's supply"
    ],
    "answer": 0,
    "explanation": "A KVM concentrates console access, which can be authenticated and logged instead of leaving physical access at each rack.",
@@ -2812,10 +2812,10 @@
    "id": "d1q-0145",
    "q": "Why is change documentation important after an incident?",
    "choices": [
-    "It speeds up the network",
-    "It replaces monitoring",
+    "It speeds up the network, because the record shows which links were touched",
+    "It replaces monitoring, because the change log is a record of what happened",
     "It shows what changed and supports root cause analysis",
-    "It reduces storage cost"
+    "It reduces storage cost, because one entry replaces a month of raw logs"
    ],
    "answer": 2,
    "explanation": "An incident is often triggered by a change, so the record of what changed and when narrows the investigation quickly.",
