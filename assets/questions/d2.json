@@ -7014,9 +7014,9 @@
    "id": "pb-079",
    "q": "Scenario: an analyst notices an employee uploading design files to a personal webmail account each evening this week. Which control best prevents the exfiltration channel itself?",
    "choices": [
-    "A policy reminder emailed to all staff monthly",
-    "Disabling USB ports on all workstations",
-    "Requiring VPN use for all browsing",
+    "A policy reminder emailed to all staff monthly, because the rules are then fresh in every inbox",
+    "Disabling USB ports on all workstations, because files cannot leave through a blocked port",
+    "Requiring VPN use for all browsing, because the traffic then passes the corporate gateway",
     "A DLP rule blocking sensitive uploads to personal webmail and cloud drives"
    ],
    "answer": 3,

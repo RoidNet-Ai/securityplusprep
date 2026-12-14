@@ -3395,10 +3395,10 @@
    "id": "d5q-0234",
    "q": "Which security program step defines who does what during an incident, including contact numbers?",
    "choices": [
-    "Asset tag list",
-    "Backup rotation",
+    "Asset tag list, because the tags record which team owns each host",
+    "Backup rotation, because the schedule names who restores each night",
     "Incident response roles and escalation list",
-    "Patch calendar"
+    "Patch calendar, because the calendar shows which group patches when"
    ],
    "answer": 2,
    "explanation": "Clear roles reduce delay and confusion, and contact lists must be current and available when systems are down.",
@@ -4744,9 +4744,9 @@
    "q": "Scenario: a vendor needs weekly remote access to one production server for maintenance. Security wants controlled, recorded access. What design fits best?",
    "choices": [
     "Route the vendor through a jump host with MFA, least privilege and session recording",
-    "Open RDP from the internet restricted to the vendor's IP",
-    "Share the local admin password by encrypted email",
-    "Install the vendor's own remote-access tool as requested"
+    "Open RDP from the internet restricted to the vendor's IP, because the address filter keeps others out",
+    "Share the local admin password by encrypted email, because the message is protected in transit",
+    "Install the vendor's own remote-access tool as requested, because the vendor supports its own software"
    ],
    "answer": 0,
    "explanation": "A jump host brokers the session: vendor authenticates with MFA, reaches only the target server, and the session is recorded for audit. Direct RDP exposure and vendor tools bypass your control plane.",

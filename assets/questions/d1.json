@@ -893,9 +893,9 @@
    "q": "Before upgrading a core router, which step best reduces the risk of an outage?",
    "choices": [
     "Test the upgrade in a staging environment with a rollback plan",
-    "Skip the rollback plan to save time",
-    "Apply the change during peak hours",
-    "Announce the change on social media"
+    "Skip the rollback plan to save time, because the window is short and the team is ready",
+    "Apply the change during peak hours, because more staff are on hand if it fails",
+    "Announce the change on social media, because users then know to expect a pause"
    ],
    "answer": 0,
    "explanation": "Testing the exact upgrade in a comparable environment and having a tested rollback plan addresses the two biggest outage risks. Monitoring should stay on so you can see failures.",
@@ -1162,10 +1162,10 @@
    "id": "d1q-0033",
    "q": "What is the role of a TPM in BitLocker-style full disk encryption?",
    "choices": [
-    "It backs up the recovery key to the cloud",
-    "It encrypts network traffic",
+    "It backs up the recovery key to the cloud, because the chip holds a spare copy",
+    "It encrypts network traffic, because the chip runs the cipher for the session",
     "It stores the decryption key sealed to the device and its boot state",
-    "It scans the disk for malware"
+    "It scans the disk for malware, because the chip reads every block at boot"
    ],
    "answer": 2,
    "explanation": "The TPM seals the key so it is released only when the boot measurements match, which also defends against offline tampering. Recovery keys are a separate mechanism.",
@@ -1193,9 +1193,9 @@
    "q": "An organisation escrows its encryption keys with a third party. What is the main benefit and the main risk?",
    "choices": [
     "Benefit: recovery after key loss. Risk: the escrow holder can decrypt data",
-    "Benefit: faster encryption. Risk: larger keys",
-    "Benefit: cheaper licences. Risk: slower backups",
-    "Benefit: automatic rotation. Risk: none"
+    "Benefit: faster encryption. Risk: larger keys, because the escrow holds a second copy",
+    "Benefit: cheaper licences. Risk: slower backups, because the holder stores the keys",
+    "Benefit: automatic rotation. Risk: none, because the holder follows the same policy"
    ],
    "answer": 0,
    "explanation": "Escrow restores access when the only copy of a key is lost, but it concentrates power: whoever holds escrowed keys can decrypt the data if they abuse that access.",
@@ -1897,10 +1897,10 @@
    "id": "d1q-0084",
    "q": "Why is AES in ECB mode unsuitable for protecting structured data?",
    "choices": [
-    "It is too slow",
+    "It is too slow, because each block is encrypted with the same key schedule",
     "Identical plaintext blocks produce identical ciphertext blocks",
-    "It cannot be used with 256-bit keys",
-    "It requires a TPM"
+    "It cannot be used with 256-bit keys, because the mode caps the block size",
+    "It requires a TPM, because the mode reads the key from the chip at boot"
    ],
    "answer": 1,
    "explanation": "ECB encrypts each block independently, so patterns survive encryption and can leak structure. AEAD modes such as GCM also add integrity.",

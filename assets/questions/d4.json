@@ -4850,10 +4850,10 @@
    "id": "d4q-0328",
    "q": "Why is time synchronization important for monitoring?",
    "choices": [
-    "It encrypts logs",
-    "It removes duplicate alerts",
+    "It encrypts logs, because the time server signs each record it hands out",
+    "It removes duplicate alerts, because the collector drops repeats within a window",
     "Events from different systems must be ordered correctly",
-    "It speeds up disks"
+    "It speeds up disks, because the write order follows a single clock"
    ],
    "answer": 2,
    "explanation": "When clocks differ, correlation across systems gives wrong sequences, which can mislead an investigation. Network time protocol keeps clocks aligned.",

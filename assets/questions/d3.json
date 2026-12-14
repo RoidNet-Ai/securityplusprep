@@ -350,10 +350,10 @@
    "id": "d3q-0024",
    "q": "Which statement about a hot site is correct?",
    "choices": [
-    "It is a cold shell",
-    "It holds only backups",
+    "It is a cold shell, because the space is wired and waiting for hardware to arrive",
+    "It holds only backups, because the site keeps copies of the production data",
     "It is fully equipped and ready to take over immediately",
-    "It has power but no systems"
+    "It has power but no systems, because the utility feed is already connected"
    ],
    "answer": 2,
    "explanation": "A hot site mirrors production, so failover is fast and the standing cost is highest.",
@@ -2450,10 +2450,10 @@
    "id": "d3q-0167",
    "q": "Which risk comes from storing API keys in a public repository?",
    "choices": [
-    "Fewer commits",
+    "Fewer commits, because the key file is written once and then left alone",
     "Credential exposure leading to account takeover",
-    "Slower builds",
-    "Higher storage cost"
+    "Slower builds, because the pipeline reads the key from the repository",
+    "Higher storage cost, because the key is committed with every change"
    ],
    "answer": 1,
    "explanation": "Attackers scan public repositories for keys, and exposed cloud credentials can be abused within minutes.",
