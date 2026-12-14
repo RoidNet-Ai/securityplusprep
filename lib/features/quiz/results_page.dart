@@ -89,16 +89,23 @@ class ResultsPage extends ConsumerWidget {
                       Text(outcome.config.questions[i].question,
                           style: Theme.of(context).textTheme.titleSmall),
                       const SizedBox(height: 8),
+                      // The marks are icons, not characters. A tick written as
+                      // text came from no face the app ships, so it drew in
+                      // whatever the device had or as a box; test/
+                      // glyph_coverage_test.dart now fails on exactly that.
                       if (outcome.config.questions[i].type == 'mcq')
-                        Text(
+                        _MarkedAnswer(
+                          icon: Icons.close,
+                          color: AppColors.wrong(context),
                           // no-digit-ok: question text, not a count.
-                          '✗ ${outcome.config.questions[i].choices[(outcome.answers[i] ?? const [0]).first]}',
-                          style: TextStyle(color: AppColors.wrong(context)),
+                          text: outcome.config.questions[i]
+                              .choices[(outcome.answers[i] ?? const [0]).first],
                         ),
-                      Text(
+                      _MarkedAnswer(
+                        icon: Icons.check,
+                        color: AppColors.correct(context),
                         // no-digit-ok: question text, not a count.
-                        '✓ ${outcome.config.questions[i].correctAnswerText}',
-                        style: TextStyle(color: AppColors.correct(context)),
+                        text: outcome.config.questions[i].correctAnswerText,
                       ),
                       const SizedBox(height: 6),
                       ExplanationText(outcome.config.questions[i],
@@ -131,6 +138,39 @@ class ResultsPage extends ConsumerWidget {
               },
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// One answer line on the results card: a Material icon in the right/wrong
+/// colour, then the answer text. The icon keeps the colour the whole line used
+/// to carry and the text keeps the line's own colour, so the marks stay
+/// distinguishable in either direction and in either script.
+class _MarkedAnswer extends StatelessWidget {
+  const _MarkedAnswer({
+    required this.icon,
+    required this.color,
+    required this.text,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 2),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 18, color: color),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(text, style: TextStyle(color: color)),
+          ),
         ],
       ),
     );

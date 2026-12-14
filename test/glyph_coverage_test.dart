@@ -123,10 +123,7 @@ Set<int> _allFaces() {
 ///
 /// Nothing else belongs here. A new character that no face carries is a defect
 /// in whatever wrote it, not an entry to add.
-const _knownGaps = <int, String>{
-  0x2713: 'results page: the correct-answer mark, a literal "✓" in a Text',
-  0x2717: 'results page: the wrong-answer mark, a literal "✗" in a Text',
-};
+const _knownGaps = <int, String>{};
 
 void main() {
   test('every character in the locale tables is carried by a shipped face', () {
