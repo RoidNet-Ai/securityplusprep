@@ -1,0 +1,10 @@
+# Items written since this gate existed, one id per line. The gate reports
+# their key-longest rate separately so a ratchet cannot hide a bad generator.
+d1q-0701
+d2q-0701
+d2q-0702
+d3q-0701
+d3q-0702
+d3q-0703
+d4q-0701
+d4q-0702

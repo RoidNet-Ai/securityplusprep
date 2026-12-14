@@ -5318,7 +5318,7 @@
    "q": "Which restart behavior often follows application of an operating system patch?",
    "choices": [
     "A required reboot or service restart that must be planned",
-    "No impact on running services in any case",
+    "No impact on running services",
     "Automatic rollback of earlier updates",
     "Permanent removal of user profiles"
    ],

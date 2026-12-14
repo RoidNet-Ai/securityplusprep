@@ -1,0 +1,9 @@
+# Option-shape baseline, measured 2026-12-14. See tool/option_shape_gate.py.
+# keylongest is a ratchet: it may fall and must not rise. Filler phrases have no
+# baseline at all; any option carrying one fails the gate outright.
+#
+# Targets from main: spp at or under 30% of items with the key as the longest
+# option this cycle, aws at or under 28%. Reach them by lengthening thin
+# distractors into real mechanisms, never by truncating a key.
+items=2179
+keylongest=875

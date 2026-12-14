@@ -4686,7 +4686,7 @@
    "choices": [
     "Keep third-party scripts off the payment flow; where unavoidable, use SRI, CSP and a separate payment iframe",
     "Allow it but monitor monthly",
-    "Load all vendor scripts synchronously in the page head so marketing dashboards stay accurate and complete at all times",
+    "Load all vendor scripts synchronously in the page head so marketing dashboards stay accurate",
     "Rename the payment page URL"
    ],
    "answer": 0,

@@ -2377,7 +2377,7 @@
    "choices": [
     "Red team",
     "White team",
-    "Purple team always",
+    "Purple team",
     "Blue team"
    ],
    "answer": 3,
@@ -2858,7 +2858,7 @@
     "Require special characters only",
     "Ban password managers",
     "Favor length and screen against breached passwords",
-    "Force frequent changes always"
+    "Force frequent changes"
    ],
    "answer": 2,
    "explanation": "Current guidance favors longer passphrases, checking against breached lists, and changing only on evidence of compromise.",
