@@ -1,0 +1,1 @@
+Pass two (explanation naming) stopped at 413 of 2,179 single-answer items naming all three wrong options; tool/distractor_baseline.txt reads none=1766 three=413, and the next session resumes from there with python3 tool/distractor_cover.py, fifteen a batch.
