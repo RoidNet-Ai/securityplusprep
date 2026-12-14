@@ -296,7 +296,7 @@
     "Playbook"
    ],
    "answer": 1,
-   "explanation": "A software bill of materials lets you answer quickly when a dependency is found vulnerable.",
+   "explanation": "A software bill of materials lets you answer quickly when a dependency is found vulnerable. Charter authorises a project and lists no components. Runbook gives the steps for an operation. Playbook gives the steps for a response.",
    "source": "SY0-801 domain 4 (Security Operations)",
    "sh": "ok",
    "dom": "d4"
@@ -2336,7 +2336,7 @@
     "Certificate"
    ],
    "answer": 0,
-   "explanation": "Matching hash values show the copy is identical, which supports integrity of the evidence.",
+   "explanation": "Matching hash values show the copy is identical, which supports integrity of the evidence. Salt is added to a hash before storage and proves nothing about two files. Nonce is a one-time value used in a protocol. Certificate binds a key to an identity.",
    "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
@@ -5756,7 +5756,7 @@
     "Containment"
    ],
    "answer": 1,
-   "explanation": "Preparation (policies, tooling, playbooks, training) comes before any incident is detected.",
+   "explanation": "Preparation, meaning policies, tooling, playbooks and training, comes before any incident is detected. Lessons learned closes an incident after it is resolved. Eradication removes the attacker's foothold, which happens after containment. Containment limits the spread once an incident is confirmed.",
    "source": "SY0-801 objective 4.7 (incident response); NIST Cybersecurity Framework 2.0 (nist.gov): incident response; SP 800-61",
    "sh": "ok",
    "dom": "d4"
@@ -6602,7 +6602,7 @@
     "Allow all; log everything"
    ],
    "answer": 0,
-   "explanation": "Default-deny with explicit allows minimizes attack surface; anything not needed is blocked.",
+   "explanation": "Default-deny with explicit allows minimizes attack surface, and anything not needed is blocked. Permit all by default; deny documented abuse cases as they appear over time starts open and learns only from what already happened. Mirror the ISP router's defaults adopts a configuration nobody in the office chose. Allow all; log everything records the breach instead of preventing it.",
    "source": "SY0-801 objective 4.1 (mitigating controls)",
    "sh": "ok",
    "dom": "d4"

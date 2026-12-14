@@ -2501,7 +2501,7 @@
     "Hashing"
    ],
    "answer": 0,
-   "explanation": "Metadata and pixel data can both carry hidden content that survives normal file inspection.",
+   "explanation": "Metadata and pixel data can both carry hidden content that survives normal file inspection. Salting of the hash changes a stored digest and hides no content in the file. Packing compresses or obfuscates an executable. Hashing produces a fixed digest and carries no payload.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -4076,7 +4076,7 @@
     "Using the device on public Wi-Fi"
    ],
    "answer": 0,
-   "explanation": "MDM can verify device integrity and deny or wipe access if the device breaks security rules.",
+   "explanation": "MDM can verify device integrity and deny or wipe access if the device breaks security rules. Larger screens is a hardware preference with no control in it. Longer batteries is a runtime claim that inspects nothing. Using the device on public Wi-Fi adds exposure instead of reducing it.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -4406,7 +4406,7 @@
     "Showing generic errors to users and logging details privately"
    ],
    "answer": 3,
-   "explanation": "Verbose messages expose internals. Detailed logs should be kept server side for staff only.",
+   "explanation": "Verbose messages expose internals, and detailed logs should be kept server side for staff only. Displaying stack traces, because the trace shows the framework version in use hands an attacker the exact software and line. Revealing database names, because the name tells the attacker the schema layout names what to target next. Including file paths, because the path reveals the deployment directory maps the server for the next step.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"

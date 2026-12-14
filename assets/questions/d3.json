@@ -401,7 +401,7 @@
     "It replaces backups"
    ],
    "answer": 1,
-   "explanation": "Replication keeps a recent copy, but failover still takes time and needs tested procedures.",
+   "explanation": "Replication keeps a recent copy, but failover still takes time and needs tested procedures. It removes the need for testing is false, because a failover nobody rehearsed is where plans fail. It guarantees zero downtime overstates it, since the switch itself costs time. It replaces backups is wrong, because replication copies a deletion as faithfully as a record.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
@@ -986,7 +986,7 @@
     "Pod counts"
    ],
    "answer": 0,
-   "explanation": "Network policies restrict pod-to-pod traffic, which contains a breach inside one namespace.",
+   "explanation": "Network policies restrict pod-to-pod traffic, which contains a breach inside one namespace. Node labels are metadata used for scheduling and enforce nothing. Ingress rules admit traffic from outside the cluster and say nothing about pod-to-pod paths. Pod counts describe scale.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -3536,7 +3536,7 @@
     "Tokenization"
    ],
    "answer": 2,
-   "explanation": "Masking obscures portions of data for display or testing while keeping the format familiar.",
+   "explanation": "Masking obscures portions of data for display or testing while keeping the format familiar. Hashing replaces the whole value with a digest that cannot be read at all. Compression shrinks the value and keeps it recoverable. Tokenization swaps the value for a reference held elsewhere.",
    "source": "SY0-801 objective 3.3 (data protection)",
    "sh": "ok",
    "dom": "d3"
@@ -5001,7 +5001,7 @@
     "UDP 514"
    ],
    "answer": 2,
-   "explanation": "Agents send unsolicited trap messages to the manager on UDP 162; polls go to agents on 161.",
+   "explanation": "Agents send unsolicited trap messages to the manager on UDP 162, while polls go to agents on 161. UDP 161 is the polling direction. TCP 161 is not how SNMPv1 or SNMPv2c listen. UDP 514 carries syslog.",
    "source": "IANA registry",
    "sh": "ok",
    "dom": "d3"

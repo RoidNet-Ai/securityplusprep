@@ -2773,7 +2773,7 @@
     "Actions cannot be attributed to a person"
    ],
    "answer": 3,
-   "explanation": "Without individual accountability, investigations and audits cannot establish who did what.",
+   "explanation": "Without individual accountability, investigations and audits cannot establish who did what. It is harder to type correctly every time is a usability annoyance. It needs a longer password changes a rule and hides nothing. It expires too often is a scheduling complaint, not a risk.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -3853,7 +3853,7 @@
     "It concentrates decryption power"
    ],
    "answer": 3,
-   "explanation": "Whoever holds escrowed keys can decrypt protected data, so access must be split and audited.",
+   "explanation": "Whoever holds escrowed keys can decrypt protected data, so access must be split and audited. It removes all risk from the estate is the opposite of what a second copy of a key does. It is required for TLS is false of the protocol. It eliminates rotation addresses a different control.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -3973,7 +3973,7 @@
     "It must be tested like any other control"
    ],
    "answer": 3,
-   "explanation": "Substitutes carry the same obligation to prove they work, otherwise they are only paperwork.",
+   "explanation": "Substitutes carry the same obligation to prove they work, otherwise they are only paperwork. It is assumed effective is the assumption that lets a substitute rot unnoticed. It needs no owner once it has been deployed leaves nobody accountable for it. It is temporary by accident describes a drift nobody planned.",
    "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
@@ -4063,7 +4063,7 @@
     "Cheapest is always the best choice for every control"
    ],
    "answer": 1,
-   "explanation": "Control selection balances risk reduction against cost, which is the core of risk treatment.",
+   "explanation": "Control selection balances risk reduction against cost, which is the core of risk treatment. Most expensive is best assumes price tracks protection. Cost is irrelevant ignores the budget that pays for every other control. Cheapest is always the best choice for every control buys a control that may reduce nothing.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
