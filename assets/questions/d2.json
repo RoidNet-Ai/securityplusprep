@@ -986,7 +986,7 @@
     "Trojan"
    ],
    "answer": 3,
-   "explanation": "A trojan disguises itself as wanted software. Unlike a worm it does not self-replicate; the user installs it themselves.",
+   "explanation": "A trojan disguises itself as wanted software. Unlike a worm it does not self-replicate; the user installs it themselves. Ransomware encrypts files for payment rather than hiding a remote access tool, and Wiper destroys data outright.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "sh": "ok",
    "dom": "d2"
@@ -4211,7 +4211,7 @@
     "WEP"
    ],
    "answer": 2,
-   "explanation": "WPA3 uses simultaneous authentication of equals to resist offline guessing, and it improves protection over WPA2 pre shared keys.",
+   "explanation": "WPA3 uses simultaneous authentication of equals to resist offline guessing, and it improves protection over WPA2 pre shared keys. Open has no authentication at all, and WEP is broken and long retired.",
    "source": "SY0-801 domain 2 (Threats, Vulnerabilities, and Attacks)",
    "sh": "ok",
    "dom": "d2"
@@ -5021,7 +5021,7 @@
     "9.0 to 10.0"
    ],
    "answer": 3,
-   "explanation": "The CVSS qualitative scale rates 0.1 to 3.9 Low, 4.0 to 6.9 Medium, 7.0 to 8.9 High, and 9.0 to 10.0 Critical.",
+   "explanation": "The CVSS qualitative scale rates 0.1 to 3.9 Low, 4.0 to 6.9 Medium, 7.0 to 8.9 High, and 9.0 to 10.0 Critical. 8.0 to 10.0 also covers part of the High band, and 9.5 to 10.0 only narrows the range past the published Critical threshold.",
    "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
    "sh": "ok",
    "dom": "d2"
@@ -5081,7 +5081,7 @@
     "CWE"
    ],
    "answer": 3,
-   "explanation": "The Common Weakness Enumeration catalogs weakness types that cause vulnerabilities. A CVE names one concrete flaw in one product.",
+   "explanation": "The Common Weakness Enumeration catalogs weakness types that cause vulnerabilities. A CVE names one concrete flaw in one product. CPE identifies a product platform, and CSR asks a certificate authority for a certificate.",
    "source": "SY0-801 objective 2.1 (threats and vulnerabilities); FIRST CVSS specification",
    "sh": "ok",
    "dom": "d2"
@@ -7588,7 +7588,7 @@
     "Evil twin"
    ],
    "answer": 2,
-   "explanation": "An evil twin is a rogue AP impersonating a trusted SSID; victims connect and surrender credentials or traffic.",
+   "explanation": "An evil twin is a rogue AP impersonating a trusted SSID; victims connect and surrender credentials or traffic. Deauthentication flood attack forces disconnects rather than impersonating the access point, and Jamming blocks the signal outright.",
    "source": "SY0-801 objective 2.5 (indicators of malicious activity)",
    "dom": "d2"
   },

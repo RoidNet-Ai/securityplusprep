@@ -116,7 +116,7 @@
     "Due process"
    ],
    "answer": 1,
-   "explanation": "Due care is acting on known risk with reasonable controls, while due diligence is the ongoing investigation that informs it.",
+   "explanation": "Due care is acting on known risk with reasonable controls, while due diligence is the ongoing investigation that informs it. Due date is a deadline rather than a practice, and Due process is the legal or procedural course of action.",
    "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
@@ -1031,7 +1031,7 @@
     "Penetration testing"
    ],
    "answer": 1,
-   "explanation": "Qualitative analysis ranks risks by relative scale and expert judgment. Quantitative analysis assigns numbers such as SLE and ALE.",
+   "explanation": "Qualitative analysis ranks risks by relative scale and expert judgment. Quantitative analysis assigns numbers such as SLE and ALE. Vulnerability scanning finds weaknesses rather than rating risk, and Penetration testing proves exploitability.",
    "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
@@ -1556,7 +1556,7 @@
     "Mission statement"
    ],
    "answer": 0,
-   "explanation": "Standards turn policy into specific required settings or methods. Guidelines are recommendations and are not mandatory.",
+   "explanation": "Standards turn policy into specific required settings or methods. Guidelines are recommendations and are not mandatory. Procedure describes the steps that carry out a standard rather than setting the requirement, and Mission statement states purpose rather than measurable requirements.",
    "source": "SY0-801 objective 5.1 (governance, risk, and compliance artifacts)",
    "sh": "ok",
    "dom": "d5"
@@ -1646,7 +1646,7 @@
     "Guideline"
    ],
    "answer": 2,
-   "explanation": "Laws and regulations are binding, while frameworks and guidelines are voluntary unless a contract or law makes them required.",
+   "explanation": "Laws and regulations are binding, while frameworks and guidelines are voluntary unless a contract or law makes them required. Best practice is voluntary, and An internal memo from management binds only staff inside the organisation.",
    "source": "SY0-801 objective 5.4 (security compliance)",
    "sh": "ok",
    "dom": "d5"
@@ -2006,7 +2006,7 @@
     "Penetration test"
    ],
    "answer": 0,
-   "explanation": "Static analysis finds flaws such as injection patterns early. Dynamic analysis tests a running application.",
+   "explanation": "Static analysis finds flaws such as injection patterns early. Dynamic analysis tests a running application. Fuzzing feeds malformed input to find crashes without reading the code, and Penetration test exploits a running target rather than inspecting source.",
    "source": "SY0-801 domain 5 (Security Program Management and Oversight)",
    "sh": "ok",
    "dom": "d5"
@@ -2666,7 +2666,7 @@
     "8,000 dollars"
    ],
    "answer": 0,
-   "explanation": "SLE is 2,000 dollars because the exposure factor is 100 percent. ALE is SLE times ARO, so 2,000 times 2 is 4,000 dollars per year.",
+   "explanation": "SLE is 2,000 dollars because the exposure factor is 100 percent. ALE is SLE times ARO, so 2,000 times 2 is 4,000 dollars per year. 1,000 dollars would need an ARO of 0.5, and 8,000 dollars would need an ARO of 4.",
    "source": "SY0-801 objective 5.2 (risk management)",
    "sh": "ok",
    "dom": "d5"
@@ -2936,7 +2936,7 @@
     "Penetration test"
    ],
    "answer": 3,
-   "explanation": "Pen tests attempt exploitation to prove impact, while vulnerability scans only identify potential weaknesses.",
+   "explanation": "Pen tests attempt exploitation to prove impact, while vulnerability scans only identify potential weaknesses. Policy review checks documents rather than executing exploits, and Backup test proves restores work rather than showing an attack path.",
    "source": "SY0-801 objective 5.5 (audit and assessment)",
    "sh": "ok",
    "dom": "d5"
@@ -3971,7 +3971,7 @@
     "Personal interview"
    ],
    "answer": 0,
-   "explanation": "One-to-many channels such as email or a portal announcement reach a large audience quickly, while one-to-one fits corrective coaching.",
+   "explanation": "One-to-many channels such as email or a portal announcement reach a large audience quickly, while one-to-one fits corrective coaching. Individual mentoring is one-to-one and slower, and Personal interview reaches one person at a time.",
    "source": "SY0-801 objective 5.6 (security awareness)",
    "sh": "ok",
    "dom": "d5"

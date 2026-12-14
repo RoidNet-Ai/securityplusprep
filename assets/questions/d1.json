@@ -2203,7 +2203,7 @@
     "Directive"
    ],
    "answer": 1,
-   "explanation": "A guard is a person controlling a physical space, so the control is physical. A written patrol policy would be managerial.",
+   "explanation": "A guard is a person controlling a physical space, so the control is physical. A written patrol policy would be managerial. Technical would be a badge reader or camera rather than a person, and Directive is a written instruction to staff.",
    "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
@@ -2728,7 +2728,7 @@
     "Protection of data at rest"
    ],
    "answer": 0,
-   "explanation": "Encryption protects confidentiality, and AEAD modes add integrity. It does nothing to keep a service reachable.",
+   "explanation": "Encryption protects confidentiality, and AEAD modes add integrity. It does nothing to keep a service reachable. Integrity when combined with authenticated modes is exactly what AEAD modes add, and Protection of data at rest is something encryption does provide.",
    "source": "SY0-801 objective 1.3 (cryptographic solutions)",
    "sh": "ok",
    "dom": "d1"
@@ -3133,7 +3133,7 @@
     "Managerial"
    ],
    "answer": 3,
-   "explanation": "A documented procedure is a managerial control. Its execution may use technical tools, but the artifact itself is administrative.",
+   "explanation": "A documented procedure is a managerial control. Its execution may use technical tools, but the artifact itself is administrative. Physical controls act on space and hardware, and Corrective controls restore after an event rather than document it beforehand.",
    "source": "SY0-801 objective 1.1 (security concepts and controls)",
    "sh": "ok",
    "dom": "d1"
@@ -4993,7 +4993,7 @@
     "Trusted zone"
    ],
    "answer": 2,
-   "explanation": "Traffic from untrusted zones must pass through enforcement points such as firewalls before reaching more trusted segments.",
+   "explanation": "Traffic from untrusted zones must pass through enforcement points such as firewalls before reaching more trusted segments. Management zone holds administrative access and is more trusted, and Secure enclave is a hardened segment rather than the internet.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"
@@ -5023,7 +5023,7 @@
     "Physical plane"
    ],
    "answer": 0,
-   "explanation": "The control plane decides paths, and the data plane moves packets. Software defined networks separate them.",
+   "explanation": "The control plane decides paths, and the data plane moves packets. Software defined networks separate them. Presentation plane is not a networking plane, and Physical plane names cabling and devices rather than the forwarding decisions made in software.",
    "source": "SY0-801 domain 1 (General Security Concepts)",
    "sh": "ok",
    "dom": "d1"

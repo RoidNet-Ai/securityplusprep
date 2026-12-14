@@ -491,7 +491,7 @@
     "SAML"
    ],
    "answer": 3,
-   "explanation": "SAML is the federation standard for browser single sign-on. OAuth is for delegated authorisation, not authentication.",
+   "explanation": "SAML is the federation standard for browser single sign-on. OAuth is for delegated authorisation, not authentication. RADIUS is a network access AAA protocol, and Kerberos uses tickets rather than XML assertions.",
    "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
@@ -971,7 +971,7 @@
     "Eradication"
    ],
    "answer": 3,
-   "explanation": "Eradication removes the cause: malware, persistence and compromised credentials, before recovery restores service.",
+   "explanation": "Eradication removes the cause: malware, persistence and compromised credentials, before recovery restores service. Containment stops the spread before eradication begins, and Preparation happens before the incident.",
    "source": "SY0-801 objective 4.7 (incident response)",
    "sh": "ok",
    "dom": "d4"
@@ -1931,7 +1931,7 @@
     "True negative"
    ],
    "answer": 0,
-   "explanation": "A false negative is a missed detection, which is more dangerous than a false positive because the attacker proceeds unnoticed.",
+   "explanation": "A false negative is a missed detection, which is more dangerous than a false positive because the attacker proceeds unnoticed. True positive is an alert on real malicious activity, and True negative is correctly staying quiet.",
    "source": "SY0-801 objective 4.4 (alerting and monitoring)",
    "sh": "ok",
    "dom": "d4"
@@ -2501,7 +2501,7 @@
     "A password and a hardware token"
    ],
    "answer": 3,
-   "explanation": "Multifactor needs different factor categories. A password and a PIN are both knowledge factors, so that is still single factor.",
+   "explanation": "Multifactor needs different factor categories. A password and a PIN are both knowledge factors, so that is still single factor. Two security questions are both knowledge factors, and Two passwords entered in sequence repeat the same factor.",
    "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
@@ -2906,7 +2906,7 @@
     "Equal error"
    ],
    "answer": 1,
-   "explanation": "False rejection rate measures legitimate users denied. False acceptance means an impostor gets in, which is the more dangerous error.",
+   "explanation": "False rejection rate measures legitimate users denied. False acceptance means an impostor gets in, which is the more dangerous error. Crossover success is not a biometric term, and Equal error is the point where the two rates match rather than the rejection itself.",
    "source": "SY0-801 objective 4.5 (identity and access management)",
    "sh": "ok",
    "dom": "d4"
@@ -7924,7 +7924,7 @@
     "The phase after lessons learned, before the preparation"
    ],
    "answer": 2,
-   "explanation": "NIST IR lifecycle: preparation; detection & analysis; containment, eradication & recovery; post-incident activity (lessons learned).",
+   "explanation": "NIST IR lifecycle: preparation; detection & analysis; containment, eradication & recovery; post-incident activity (lessons learned). Detection and analysis precedes containment, and The phase after lessons learned, before the preparation describes no real phase.",
    "source": "SY0-801 objective 4.7 (incident response); NIST SP 800-61",
    "sh": "ok",
    "dom": "d4"

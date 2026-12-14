@@ -2216,7 +2216,7 @@
     "RAID 0"
    ],
    "answer": 2,
-   "explanation": "RAID 1 writes identical data to both drives, so one can fail without data loss. RAID 0 stripes for speed with no redundancy.",
+   "explanation": "RAID 1 writes identical data to both drives, so one can fail without data loss. RAID 0 stripes for speed with no redundancy. RAID 5 stripes with single parity rather than mirroring, and RAID 6 adds double parity without mirroring either.",
    "source": "SY0-801 objective 3.4 (resilience and recovery)",
    "sh": "ok",
    "dom": "d3"
@@ -2936,7 +2936,7 @@
     "3389"
    ],
    "answer": 3,
-   "explanation": "RDP uses TCP 3389 and should not be exposed to the internet without a VPN, MFA, and network level authentication.",
+   "explanation": "RDP uses TCP 3389 and should not be exposed to the internet without a VPN, MFA, and network level authentication. 443 is HTTPS, not RDP, and 110 is POP3 mail retrieval.",
    "source": "SY0-801 domain 3 (Security Architecture)",
    "sh": "ok",
    "dom": "d3"
@@ -3566,7 +3566,7 @@
     "Restricted use only"
    ],
    "answer": 0,
-   "explanation": "Government schemes rise from public through confidential and secret to top secret by the damage disclosure would cause.",
+   "explanation": "Government schemes rise from public through confidential and secret to top secret by the damage disclosure would cause. Internal sits below secret, and Restricted use only is a handling marking rather than the top of a government scheme.",
    "source": "SY0-801 objective 3.3 (data protection)",
    "sh": "ok",
    "dom": "d3"
@@ -4836,7 +4836,7 @@
     "ARP"
    ],
    "answer": 3,
-   "explanation": "Address Resolution Protocol maps IPv4 addresses to link-layer MAC addresses; IPv6 uses NDP (ICMPv6) instead.",
+   "explanation": "Address Resolution Protocol maps IPv4 addresses to link-layer MAC addresses; IPv6 uses NDP (ICMPv6) instead. DNS resolves names to addresses rather than addresses to MAC addresses, and DHCP assigns addresses instead of mapping them.",
    "source": "RFC 826",
    "sh": "ok",
    "dom": "d3"
@@ -5046,7 +5046,7 @@
     "UDP 1645"
    ],
    "answer": 1,
-   "explanation": "TACACS+ uses TCP 49 and encrypts the full payload. RADIUS uses UDP 1812/1813 (legacy 1645/1646) and encrypts only the password.",
+   "explanation": "TACACS+ uses TCP 49 and encrypts the full payload. RADIUS uses UDP 1812/1813 (legacy 1645/1646) and encrypts only the password. TCP 88 is Kerberos, not TACACS+, and UDP 1645 is the legacy RADIUS port.",
    "source": "RFC 8907; IANA registry",
    "sh": "ok",
    "dom": "d3"
@@ -5106,7 +5106,7 @@
     "ICMP"
    ],
    "answer": 1,
-   "explanation": "DHCP hands out leases with address, mask, gateway, DNS and more. Without it, clients self-assign APIPA link-local addresses.",
+   "explanation": "DHCP hands out leases with address, mask, gateway, DNS and more. Without it, clients self-assign APIPA link-local addresses. NTP synchronises clocks rather than handing out addresses, and ICMP reports errors and reachability.",
    "source": "RFC 2131",
    "sh": "ok",
    "dom": "d3"
