@@ -141,7 +141,6 @@ class FullScreenAds with WidgetsBindingObserver {
       AppOpenAd.load(
         adUnitId: AdConfig.appOpenUnitId,
         request: _request,
-        orientation: AppOpenAd.orientationPortrait,
         adLoadCallback: AppOpenAdLoadCallback(
           onAdLoaded: (ad) {
             _appOpen = ad;
