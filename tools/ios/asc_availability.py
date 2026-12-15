@@ -112,6 +112,38 @@ print('APP_PRICE_SCHEDULE', st, sched.get('id'),
 av, avail, unavail = report(app, 'BEFORE')
 
 if MODE == 'apply':
+    # Release after approval is Muhammad's decision: MANUAL, never AFTER_APPROVAL.
+    for v in getall(f'/v1/apps/{app}/appStoreVersions', **{'filter[platform]': 'IOS', 'limit': 20}):
+        if v['attributes'].get('versionString') == '1.0' and v['attributes'].get('releaseType') != 'MANUAL':
+            st, d = call('PATCH', f"/v1/appStoreVersions/{v['id']}", {'data': {
+                'type': 'appStoreVersions', 'id': v['id'],
+                'attributes': {'releaseType': 'MANUAL'}}})
+            print('RELEASE_TYPE MANUAL', st)
+    st, d = call('PATCH', f'/v1/apps/{app}', {'data': {
+        'type': 'apps', 'id': app,
+        'attributes': {'contentRightsDeclaration': 'DOES_NOT_USE_THIRD_PARTY_CONTENT'}}})
+    print('CONTENT_RIGHTS', st)
+    # Free app price schedule (404 at inspect = blocker at submission).
+    st, d = call('GET', f'/v1/apps/{app}/appPriceSchedule',
+                 **{'include': 'manualPrices,automaticPrices,baseTerritory'})
+    sched = d.get('data') or {}; incl = d.get('included') or []
+    if not sched.get('id') or not any(i['type'] == 'appPrices' for i in incl):
+        free_pp = None
+        for pp in getall(f'/v1/apps/{app}/appPricePoints', **{'filter[territory]': 'USA', 'limit': 200}):
+            if str(pp['attributes'].get('customerPrice')) in ('0', '0.0', '0.00'):
+                free_pp = pp['id']; break
+        print('FREE_PRICE_POINT', free_pp)
+        if free_pp:
+            body = {'data': {'type': 'appPriceSchedules', 'relationships': {
+                'app': {'data': {'type': 'apps', 'id': app}},
+                'baseTerritory': {'data': {'type': 'territories', 'id': 'USA'}},
+                'manualPrices': {'data': [{'type': 'appPrices', 'id': '${price1}'}]}}},
+                'included': [{'type': 'appPrices', 'id': '${price1}',
+                              'attributes': {'startDate': None},
+                              'relationships': {'appPricePoint': {'data': {
+                                  'type': 'appPricePoints', 'id': free_pp}}}}]}
+            st, d = call('POST', '/v1/appPriceSchedules', body)
+            print('APP_PRICE_SCHEDULE_SET', st)
     territories = getall('/v1/territories', **{'limit': 200})
     print('ALL_TERRITORIES', len(territories))
     if len(avail) >= len(territories) and av.get('id'):

@@ -171,6 +171,8 @@ def main():
     if not os.environ.get("REVENUECAT_DEV_KEY"):
         print("REVENUECAT_DEV_KEY secret is empty/missing (org secret not reaching repo?)"); return 1
     print(f"mode={MODE} project={PROJECT}")
+    st,data=call("GET","/projects?limit=100")
+    print("KEY_PROJECTS",st,[(p.get("id"),p.get("name")) for p in data.get("items",[])] if st<300 else json.dumps(data)[:500])
     print("== BEFORE ==")
     apps,products,entitlements,offerings,offering_packages=state()
     if MODE=="apply":
