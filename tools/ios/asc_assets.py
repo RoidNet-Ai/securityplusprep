@@ -39,7 +39,7 @@ def app_version():
     app=getall('/v1/apps',**{'filter[bundleId]':BUNDLE})[0]
     vers=getall(f"/v1/apps/{app['id']}/appStoreVersions",**{'filter[platform]':'IOS','limit':20})
     ver=next((v for v in vers if v['attributes'].get('versionString')=='1.0'),vers[0] if vers else None)
-    print('APP',app['id'],'VERSION',ver['attributes'].get('versionString'),ver['attributes'].get('appStoreState'),'releaseType=',ver['attributes'].get('releaseType'))
+    print('APP',app['id'],'VERSION',ver['attributes'].get('versionString'),ver['attributes'].get('appStoreState'),'releaseType=',ver['attributes'].get('releaseType'),'copyright=',repr(ver['attributes'].get('copyright')))
     return app,ver
 def locs(ver):
     return {l['attributes']['locale']:l for l in getall(f"/v1/appStoreVersions/{ver['id']}/appStoreVersionLocalizations",**{'limit':50})}
@@ -159,6 +159,12 @@ def apply_footer(app,ver):
     return 0 if ok else 1
 def apply_metadata(app,ver):
     ok=True
+    # Copyright is a version-level field (Muhammad rule 2026-12-15:
+    # verify/fill every fillable store field, read back).
+    st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'copyright':'\u00a9 2026 RoidNet'}}})
+    print('COPYRIGHT_PATCH',st); ok=ok and st<300
+    st,d=call('GET',f"/v1/appStoreVersions/{ver['id']}")
+    print('COPYRIGHT_READBACK',st,repr((d.get('data') or {}).get('attributes',{}).get('copyright')))
     for locale,folder in (('en-US','en-US'),('ar-SA','ar-SA'),('es-ES','es-MX')):
         L=locs(ver)
         if locale not in L: print('META missing loc',locale); ok=False; continue
