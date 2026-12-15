@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ASC screenshots/localization assets.
-Modes: inspect | apply-es | apply-ipad | apply-footer
+Modes: inspect | apply-es | apply-ipad | apply-footer | apply-metadata
 inspect: screenshot sets per locale (read-only).
 apply-es: create es-ES version+appInfo localizations from fastlane es-MX
   metadata (with Terms/Privacy footer), upload 10 es screenshots from
@@ -157,6 +157,19 @@ def apply_footer(app,ver):
         st,d=call('PATCH',f"/v1/appStoreVersionLocalizations/{loc['id']}",{'data':{'type':'appStoreVersionLocalizations','id':loc['id'],'attributes':{'description':desc.rstrip()+FOOTER}}})
         print(' FOOTER_PATCH',locale,st); ok=ok and st<300
     return 0 if ok else 1
+def apply_metadata(app,ver):
+    ok=True
+    for locale,folder in (('en-US','en-US'),('ar-SA','ar-SA'),('es-ES','es-MX')):
+        L=locs(ver)
+        if locale not in L: print('META missing loc',locale); ok=False; continue
+        desc=read_meta(folder,'description.txt') or ''
+        if 'app-terms' not in desc: desc+=FOOTER
+        attrs={'description':desc,'keywords':read_meta(folder,'keywords.txt'),'supportUrl':'https://roidnet.com/','marketingUrl':'https://roidnet.com/'}
+        promo=read_meta(folder,'promotional_text.txt')
+        if promo: attrs['promotionalText']=promo
+        st,d=call('PATCH',f"/v1/appStoreVersionLocalizations/{L[locale]['id']}",{'data':{'type':'appStoreVersionLocalizations','id':L[locale]['id'],'attributes':attrs}})
+        print('META_PATCH',locale,st,'desc_len=',len(desc)); ok=ok and st<300
+    return 0 if ok else 1
 def main():
     app,ver=app_version()
     inspect(app,ver)
@@ -164,6 +177,7 @@ def main():
     if MODE=='apply-es': return apply_es(app,ver)
     if MODE=='apply-ipad': return apply_ipad(app,ver)
     if MODE=='apply-footer': return apply_footer(app,ver)
+    if MODE=='apply-metadata': return apply_metadata(app,ver)
     if MODE=='apply-all':
         rc=apply_es(app,ver); rc=apply_footer(app,ver) or rc; rc=apply_ipad(app,ver) or rc; return rc
     print('unknown mode',MODE); return 2
