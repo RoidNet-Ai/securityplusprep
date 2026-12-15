@@ -1,0 +1,15 @@
+Hello App Review team,
+
+Purpose and audience: Security+ Prep is an independent study app for people preparing for the CompTIA Security+ SY0-801 exam. It contains original practice questions with explanations across the five exam domains, timed mock exams, missed-question review, bookmarks, search and per-domain statistics. The interface is available in English, Arabic and Spanish; questions and explanations are in English. The app works offline after install; no account or sign-in is required.
+
+How to access features: Open the app and complete or skip onboarding. The home screen leads to practice by domain, mock exams, review queue, bookmarks and statistics. A free tier of 500 questions is open without payment, spread across sections, so the core study flow can be reviewed without purchasing. Locked questions show a lock; tapping one opens the paywall. A rewarded ad (Google AdMob) can unlock additional questions temporarily. There is no demo account because there are no accounts.
+
+Paid content: All paid products unlock the same Pro content: the full question bank in every domain, all mock exams, and removal of the free-tier limit. pro_weekly unlocks Pro for one week, pro_monthly for one month, pro_yearly for one year (auto-renewable subscriptions in one subscription group), and pro_lifetime is a one-time non-consumable purchase unlocking Pro permanently. Prices and durations are shown on the paywall before purchase, with Restore Purchases, Terms of Use (EULA) and Privacy Policy links.
+
+External services: Google AdMob for ads (including rewarded ads), RevenueCat for subscription entitlement management, and the App Store for payments. No user account data is collected by us; study progress is stored on device.
+
+Regional differences: None. The same content and features are available in all territories; only interface language and store pricing localization differ.
+
+Protected material: This is an independent study app. It is not affiliated with, sponsored by, or endorsed by CompTIA. CompTIA and Security+ are trademarks of CompTIA, Inc. All questions are original practice material written for this app and aligned to publicly available exam objectives; they are not real or leaked exam questions and no third-party content is reproduced.
+
+Thank you for reviewing.
