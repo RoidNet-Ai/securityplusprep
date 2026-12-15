@@ -16,7 +16,7 @@ Default language on both stores: English (United States). Arabic is an additiona
 | Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 3092 / 4,000 |
 | App name, es-US (limit 30) | `Security+ Prep` | 14 / 30 |
 | Short description, es-US (limit 80) | `Tests de práctica CompTIA Security+ SY0-801 con explicaciones.` | 62 / 80 |
-| Full description, es-US (limit 4,000) | `fastlane/metadata/android/es-US/full_description.txt` | 1053 / 4,000 |
+| Full description, es-US (limit 4,000) | `fastlane/metadata/android/es-US/full_description.txt` | 1186 / 4,000 |
 | Category | Education |  |
 | Contains ads | yes. Every ad answer on both stores is the ads-on set (see `docs/store/store-forms.md`) |  |
 | In-app purchases | **yes**. One subscription through RevenueCat with four products (`pro_weekly`, `pro_monthly`, `pro_yearly`, `pro_lifetime`). A build without the RevenueCat key shows no paywall and sells nothing. |  |
