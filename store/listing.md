@@ -30,7 +30,7 @@ Default language on both stores: English (United States). Arabic is an additiona
 | --- | --- | --- | --- |
 | Name | `Security+ Prep` (14 / 30) | `تحضير Security+‎` (16 / 30) | `Security+ Prep` (14 / 30) |
 | Subtitle | `SY0-801 practice exams` (22 / 30) | `اختبارات SY0-801 التدريبية` (26 / 30) | `Exámenes SY0-801` (16 / 30) |
-| Keywords | `certification,cybersecurity,mock exam,study guide,questions,cyber,network,review,objectives,threats` (99 / 100 bytes) | `أمن,المعلومات,شهادة,أسئلة,شبكات,امتحان,مراجعة,محاكاة` (97 / 100 bytes) | `security+,sy0-801,comptia,certificacion,ciberseguridad,examen,estudio` (69 / 100 bytes) |
+| Keywords | `certification,cybersecurity,mock exam,study guide,questions,cyber,network,review,objectives,threats` (99 / 100 bytes) | `أمن المعلومات,شهادة,أسئلة,امتحان,شبكات,سايبر,تدريب,أمن` (100 / 100 bytes) | `security+,sy0-801,comptia,certificacion,ciberseguridad,examen,estudio` (69 / 100 bytes) |
 | Description | `description.txt` (1031 / 4,000) | `description.txt` (984 / 4,000) | `description.txt` (1186 / 4,000) |
 
 | App Store record | Value |
