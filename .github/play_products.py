@@ -67,11 +67,8 @@ if pid in otps:
     print('pro_lifetime exists')
     for po in otps[pid].get('purchaseOptions',[]):
         if po.get('state')!='ACTIVE':
-            x=json.loads(json.dumps(otps[pid]))
-            for q in x.get('purchaseOptions',[]): q['state']='ACTIVE'
-            rv=(x.get('regionsVersion') or {}).get('version','2026/01')
-            r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':x,'updateMask':'purchaseOptions','regionsVersion':{'version':rv},'latencyTolerance':'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]})
-            print(' ACTIVATE_OTP batchUpdate',po['purchaseOptionId'],r.status_code,r.text[:800]); ok=ok and r.ok
+            r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':pid,'purchaseOptionId':po['purchaseOptionId']}}]})
+            print(' ACTIVATE_OTP batchUpdateStates',po['purchaseOptionId'],r.status_code,r.text[:800]); ok=ok and r.ok
 else:
     conv,other=convert(TARGETS['pro_lifetime'])
     regional=[{'regionCode':rc,'price':(price.get('price') if isinstance(price,dict) and 'price' in price else price),'availability':'AVAILABILITY_AVAILABLE'} for rc,price in conv.items()]
@@ -82,10 +79,7 @@ else:
     r=s.post(B+'/oneTimeProducts',params={'productId':pid,'regionsVersion.version':'2026/01'},json=body)
     print('CREATE_OTP',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
     if r.ok:
-        x=r.json()
-        for q in x.get('purchaseOptions',[]): q['state']='ACTIVE'
-        rv=(x.get('regionsVersion') or {}).get('version','2026/01')
-        r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':x,'updateMask':'purchaseOptions','regionsVersion':{'version':rv},'latencyTolerance':'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]})
-        print(' ACTIVATE_OTP buy batchUpdate',r.status_code,r.text[:800]); ok=ok and r.ok
+        r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':pid,'purchaseOptionId':'buy'}}]})
+        print(' ACTIVATE_OTP buy batchUpdateStates',r.status_code,r.text[:800]); ok=ok and r.ok
 print('--- AFTER ---'); inspect()
 sys.exit(0 if ok else 1)

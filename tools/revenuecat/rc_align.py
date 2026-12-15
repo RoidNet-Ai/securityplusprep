@@ -158,7 +158,7 @@ def apply(apps,products,entitlements,offering_packages):
             legacy_ids=[p["id"] for p in legacy]
             hit=[x for x in attached0 if (x.get("product_id") or x.get("id") or (x.get("product") or {}).get("id")) in legacy_ids]
             if hit:
-                write(f"detach legacy from pkg {pkg0.get('lookup_key')}","POST",f"/projects/{PROJECT}/packages/{pkg0['id']}/actions/detach_products",{"product_ids":legacy_ids})
+                write(f"detach legacy from pkg {pkg0.get('lookup_key')}","POST",f"/projects/{PROJECT}/packages/{pkg0['id']}/actions/detach_products",{"product_ids":[(x.get("product") or {}).get("id") or x.get("product_id") or x.get("id") for x in hit]})
     if not pro:
         status,data=write("create entitlement pro","POST",f"/projects/{PROJECT}/entitlements",{"lookup_key":"pro","display_name":"Pro"})
         pro=data if status<300 else None
