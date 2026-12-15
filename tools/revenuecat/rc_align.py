@@ -172,7 +172,8 @@ def apply(apps,products,entitlements,offering_packages):
             if _pkg.get("lookup_key")=="$rc_annual":
                 _att=list_all(f"/projects/{PROJECT}/packages/{_pkg['id']}/products")
                 if not _att:
-                    write("delete empty $rc_annual package","DELETE",f"/projects/{PROJECT}/offerings/{_off['id']}/packages/{_pkg['id']}",None)
+                    _st,_d=call("DELETE",f"/projects/{PROJECT}/packages/{_pkg['id']}")
+                    print("delete empty $rc_annual package ->",_st,json.dumps(_d)[:300] if _st>=300 else "")
     default=offering_packages.get("default")
     if not default:
         status,data=write("create offering default","POST",f"/projects/{PROJECT}/offerings",{"lookup_key":"default","display_name":"Default","is_current":True})
