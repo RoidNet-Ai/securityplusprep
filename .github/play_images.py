@@ -32,4 +32,8 @@ for code,jobs in JOBS.items():
         print(f'IMAGES {code} {t}: uploaded {n}/{len(files)}'); allok=allok and n==len(files)
 r=s.post(f'{B}/edits/{eid}:commit',params={'changesNotSentForReview':'true'})
 print('COMMIT_NOT_SENT',r.status_code,r.text[:800])
+if not r.ok and 'sent for review automatically' in r.text:
+    # Play forces auto-send for this app; production track untouched.
+    r=s.post(f'{B}/edits/{eid}:commit')
+    print('COMMIT_AUTO_SEND_FALLBACK',r.status_code,r.text[:800])
 sys.exit(0 if allok and r.ok else 1)
