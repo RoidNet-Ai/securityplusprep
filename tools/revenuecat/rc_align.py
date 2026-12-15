@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inspect or align RevenueCat for securityplusprep (proj1c33b2b1).
+"""Inspect or align RevenueCat for securityplusprep (proj1c333b1a).
 Modes: inspect | apply. Apply: push store credentials from CI secrets
 (flags only printed), create missing products both platforms
 (pro_weekly/monthly/yearly subscriptions, pro_lifetime non-consumable),
@@ -8,7 +8,7 @@ $rc_weekly/$rc_monthly/$rc_yearly/$rc_lifetime carry both platform
 products. Never submits anything."""
 import json,os,sys,urllib.error,urllib.request
 API="https://api.revenuecat.com/v2"
-PROJECT=os.environ.get("RC_PROJECT_ID","proj1c33b2b1")
+PROJECT=os.environ.get("RC_PROJECT_ID","proj1c333b1a")
 BUNDLE=os.environ.get("BUNDLE_ID","com.roidnet.securityplusprep")
 PACKAGE=os.environ.get("PACKAGE_NAME","com.roidnet.securityplusprep")
 MODE=sys.argv[1] if len(sys.argv)>1 else "inspect"
