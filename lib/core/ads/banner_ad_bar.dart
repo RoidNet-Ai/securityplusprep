@@ -23,6 +23,7 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
   BannerAd? _ad;
   bool _loaded = false;
   bool _requested = false;
+  int _retries = 0;
 
   Future<void> _load() async {
     if (_requested || !mounted || kIsWeb) return;
@@ -50,6 +51,16 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
               '${AdsInit.logTag}: banner ${error.code} ${error.message}',
             );
             ad.dispose();
+            // No-fill is transient: retry a few times instead of leaving
+            // the session bannerless (emulator proof hit exactly this).
+            if (mounted && _retries < 5) {
+              _retries++;
+              _requested = false;
+              Future.delayed(
+                  Duration(seconds: 10 * _retries), () {
+                if (mounted) _load();
+              });
+            }
           },
         ),
       );

@@ -47,10 +47,12 @@ launch() {
 }
 
 close_ad() {
-  # Test creatives put their close affordance top-right; BACK also works
-  # for interstitial/app-open. Try both, then wait for the dismissal log.
-  adb shell input tap 1010 90 || true
-  sleep 2
+  # Test creatives put their close affordance top-right (and sometimes
+  # top-left after a countdown); BACK also works for interstitial/app-open.
+  for xy in "1010 90" "1030 70" "60 90" "1010 160"; do
+    adb shell input tap $xy || true
+    sleep 2
+  done
   adb shell input keyevent KEYCODE_BACK || true
   sleep 2
 }
@@ -63,7 +65,7 @@ adb install -r build/app/outputs/flutter-apk/app-debug.apk
 seed ""
 launch
 wait_log "AdsInit: ready" 75 "ads SDK ready" || true
-wait_log "AdsInit: banner loaded" 120 "banner creative drawn" || true
+wait_log "AdsInit: banner loaded" 180 "banner creative drawn" || true
 # A cold-start app-open ad may legitimately be over the home screen by
 # now; dismiss it so the banner frame shows the home layout itself.
 if log_has "AdsInit: appopen shown"; then

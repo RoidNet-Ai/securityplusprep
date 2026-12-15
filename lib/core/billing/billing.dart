@@ -126,7 +126,12 @@ class BillingNotifier extends Notifier<BillingState> {
       }
       state = state.copyWith(configured: true);
       _store.onEntitlementChanged(_setPro);
-      _setPro(await _store.hasEntitlement());
+      try {
+        _setPro(await _store.hasEntitlement());
+      } catch (_) {
+        // Entitlement failure must not skip the offerings fetch: an
+        // empty paywall with no prices is the symptom the owner hit.
+      }
       state = state.copyWith(ready: true);
       await refreshOfferings();
     } catch (_) {

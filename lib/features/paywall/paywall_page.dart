@@ -39,6 +39,21 @@ class PaywallPage extends ConsumerStatefulWidget {
 class _PaywallPageState extends ConsumerState<PaywallPage> {
   String? _selected;
 
+  @override
+  void initState() {
+    super.initState();
+    // A transient first-launch failure must not leave an empty paywall:
+    // refetch when the page opens with no plans.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final billing = ref.read(billingProvider);
+      if (billing.configured &&
+          !billing.loading &&
+          (billing.current?.plans.isEmpty ?? true)) {
+        ref.read(billingProvider.notifier).refreshOfferings();
+      }
+    });
+  }
+
   static const _order = [
     BillingConfig.weekly,
     BillingConfig.monthly,

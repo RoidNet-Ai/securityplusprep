@@ -137,6 +137,11 @@ class _FirstRunGate extends ConsumerWidget {
   const _FirstRunGate({required this.child});
   final Widget child;
 
+  /// One fallback attempt per run for installs whose one-shot paywall was
+  /// burned by the old disclaimer race (flag never marked, popup never
+  /// shown). The disclaimer path remains the primary trigger.
+  static bool _fallbackTried = false;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
@@ -153,6 +158,29 @@ class _FirstRunGate extends ConsumerWidget {
           loc != '/disclaimer' &&
           loc != '/onboarding') {
         router.go('/disclaimer');
+      } else if (progress.onboarded &&
+          progress.disclaimerAccepted &&
+          !progress.firstPaywallShown &&
+          !_fallbackTried &&
+          const {'/home', '/practice', '/exam', '/review', '/settings'}
+              .contains(loc)) {
+        _fallbackTried = true;
+        final container = ProviderScope.containerOf(context);
+        () async {
+          try {
+            await container
+                .read(billingProvider.notifier)
+                .ensureReady()
+                .timeout(const Duration(seconds: 10));
+          } catch (_) {}
+          if (!container.read(billingProvider).gating) return;
+          router.push('/paywall',
+              extra:
+                  const PaywallArgs(source: PaywallSource.onboarding));
+          await container
+              .read(progressProvider.notifier)
+              .markPaywall(first: true);
+        }();
       } else if (kDebugMode &&
           progress.onboarded &&
           progress.disclaimerAccepted &&

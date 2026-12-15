@@ -126,27 +126,30 @@ def apply(apps,products,entitlements,offering_packages):
             print("Play SA missing and no JSON secret present"); FAILURES.append("play sa missing")
     else:
         print("Play app missing in RC project"); FAILURES.append("play app missing")
-    # Products both platforms. Play store_identifier: existing format wins;
-    # new Play subs use bare suffix (base plan resolved by RC/Play sync),
-    # lifetime bare suffix.
+    # Products both platforms. Play store_identifier MUST be the qualified
+    # Play product id (com.roidnet.securityplusprep.pro_weekly:weekly);
+    # bare suffixes (pro_weekly:weekly) do not exist in Play, so the SDK
+    # dropped every Android package and the paywall showed no prices
+    # (owner test 2026-12-15). Matching is exact store_identifier only:
+    # suffix matching kept reusing the wrong bare products forever.
     by_key={(p.get("app_id"),p.get("store_identifier")):p for p in products}
     wanted={}  # (app_id, suffix) -> rc product id
     for suf in SUFFIXES:
-        play_id=suf if suf=="pro_lifetime" else f"{suf}:{suf[4:]}"
+        play_id=f"{PACKAGE}.{suf}" if suf=="pro_lifetime" else f"{PACKAGE}.{suf}:{suf[4:]}"
         for app,store_id in ((ios,f"{BUNDLE}.{suf}"),(play,play_id)):
             if not app: continue
-            existing=None
-            for p in products:
-                if p.get("app_id")==app["id"] and suffix_of(p.get("store_identifier",""))==suf:
-                    existing=p; break
+            existing=by_key.get((app["id"],store_id))
             if existing:
                 wanted[(app["id"],suf)]=existing["id"]
                 print("product exists",app.get("type"),existing.get("store_identifier"),existing["id"])
             else:
                 status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":suf})
                 if status<300 and data.get("id"): wanted[(app["id"],suf)]=data["id"]
-    # Detach legacy sec_* Play products (wrong ids, superseded by pro_*).
-    legacy=[p for p in products if (p.get("store_identifier") or "").startswith("sec_")]
+    # Detach legacy sec_* and bare-suffix Play products (wrong ids that do
+    # not exist in Play; superseded by the qualified pro_* products).
+    bare={suf if suf=="pro_lifetime" else f"{suf}:{suf[4:]}" for suf in SUFFIXES}
+    legacy=[p for p in products if (p.get("store_identifier") or "").startswith("sec_")
+            or p.get("store_identifier") in bare]
     pro=next((e for e in entitlements if e.get("lookup_key")=="pro"),None)
     if pro and legacy:
         write("detach legacy sec_* from entitlement pro","POST",f"/projects/{PROJECT}/entitlements/{pro['id']}/actions/detach_products",{"product_ids":[p["id"] for p in legacy]})
