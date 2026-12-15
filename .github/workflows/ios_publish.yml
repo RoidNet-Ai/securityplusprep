@@ -27,6 +27,14 @@ on:
         type: boolean
         required: false
         default: false
+      short_version:
+        description: 'App Store version the build attaches to (pubspec is 1.0.0+2, ASC version is 1.0)'
+        required: false
+        default: '1.0'
+      build_number:
+        description: 'Build number inside the .ipa'
+        required: false
+        default: '2'
 
 permissions:
   contents: read
@@ -84,14 +92,14 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python3 tools/ios/asc_publish.py --skip-build --dry-run
+            python3 tools/ios/asc_publish.py --skip-build --dry-run --short-version "${{ inputs.short_version }}" --build-number "${{ inputs.build_number }}"
           elif [ "${{ inputs.skip_build }}" = "true" ]; then
-            python3 tools/ios/asc_publish.py --skip-build
+            python3 tools/ios/asc_publish.py --skip-build --short-version "${{ inputs.short_version }}" --build-number "${{ inputs.build_number }}"
           else
             # The artifact is named after the app ("DGS Prep.ipa"), so the path is
             # quoted: an unquoted expansion split it at the space and the script
             # saw two arguments.
             IPA=$(ls build/ios/ipa/*.ipa | head -1)
             test -n "$IPA" || { echo "no .ipa in build/ios/ipa"; exit 1; }
-            python3 tools/ios/asc_publish.py --ipa "$IPA"
+            python3 tools/ios/asc_publish.py --ipa "$IPA" --short-version "${{ inputs.short_version }}" --build-number "${{ inputs.build_number }}"
           fi
