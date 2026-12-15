@@ -23,7 +23,7 @@ import urllib.error
 import urllib.request
 
 BASE = "https://api.revenuecat.com/v2"
-PROJECT_ID = os.environ.get("RC_PROJECT_ID", "proj1c33b2b1")
+PROJECT_ID = os.environ.get("RC_PROJECT_ID", "proj1c333b1a")
 IOS_APP_ID = os.environ.get("RC_IOS_APP_ID", "")
 BUNDLE_ID = os.environ.get("BUNDLE_ID", "com.roidnet.securityplusprep")
 ANDROID_APP_ID = os.environ.get("RC_ANDROID_APP_ID", "")
