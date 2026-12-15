@@ -30,6 +30,49 @@ echo "== fatal / flutter errors =="
 grep -nE 'FATAL EXCEPTION|AndroidRuntime|Process: com.roidnet|flutter.*(Exception|Error)|E/flutter|Unhandled|SIGSEGV|SIGABRT|tombstone|crash' "$OUT/logcat.txt" | head -80 || true
 echo "== logcat tail (app) =="
 grep -iE 'securityplusprep|flutter|AdsInit|RevenueCat|Purchases|google_mobile_ads|UMP|consent' "$OUT/logcat.txt" | tail -60 || true
+
+# ---- Walk the real first-run path (only reached when alive) ----
+tap_text() {
+  local needle="$1"
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1 || true
+  python3 - "$needle" "$OUT/ui.xml" > /tmp/tap.txt <<'PYEOF'
+import re,sys
+needle,path=sys.argv[1],sys.argv[2]
+try: xml=open(path,encoding='utf-8',errors='ignore').read()
+except OSError: sys.exit(0)
+for m in re.finditer(r'<node[^>]*>',xml):
+    tag=m.group(0)
+    labels=re.findall(r'(?:text|content-desc)="([^"]*)"',tag)
+    b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',tag)
+    if b and any(needle.lower() in l.lower() for l in labels if l):
+        print((int(b.group(1))+int(b.group(3)))//2,(int(b.group(2))+int(b.group(4)))//2); break
+PYEOF
+  local x y; read -r x y < /tmp/tap.txt || true
+  if [ -z "${x:-}" ]; then echo "tap not found: $needle"; return 1; fi
+  echo "tap $needle at $x $y"; adb shell input tap "$x" "$y"; sleep 3
+}
+shot() { adb exec-out screencap -p > "$OUT/$1.png" || true; echo "captured $1"; }
+if [ -n "$PID" ]; then
+  shot 02_onboarding
+  tap_text "Continue" || true; shot 03_onboarding2
+  tap_text "Continue" || true
+  tap_text "Continue" || true; shot 04_onboarding_goal
+  tap_text "Build my plan" || true; shot 05_disclaimer
+  tap_text "I understand" || true
+  sleep 12; shot 06_after_disclaimer_paywall_or_home
+  tap_text "Close" || true; sleep 2; shot 07_home
+  if tap_text "Drill this domain"; then sleep 3; shot 08_free_quiz; fi
+  adb shell input keyevent KEYCODE_BACK || true; sleep 2
+  adb shell input tap 324 2090; sleep 3; shot 09_practice_locked
+  adb shell input tap 961 2090; sleep 3; shot 10_settings
+  PID=$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' || true)
+  echo "PID after walk: ${PID:-DEAD}"
+  adb logcat -d > "$OUT/logcat.txt" 2>&1 || true
+  echo "== fatal after walk =="
+  grep -nE 'FATAL EXCEPTION|Process: com.roidnet' "$OUT/logcat.txt" | head -20 || true
+fi
+
 ls -la "$OUT"
 if [ -z "$PID" ]; then echo "RESULT CRASH process-dead"; exit 2; fi
 if grep -q 'FATAL EXCEPTION' "$OUT/logcat.txt"; then echo "RESULT CRASH fatal-exception"; exit 3; fi
