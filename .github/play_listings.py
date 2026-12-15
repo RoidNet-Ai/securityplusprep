@@ -25,4 +25,8 @@ for code,folder in (('en-US','en-US'),('ar','ar'),('es-ES','es-US')):
     print(f'LOCALE {code}:',r.status_code, r.text[:400] if not r.ok else 'ACCEPTED'); ok+=1 if r.ok else 0
 r=s.post(f'{B}/edits/{eid}:commit',params={'changesNotSentForReview':'true'})
 print('COMMIT_NOT_SENT',r.status_code,r.text[:800])
+if not r.ok and 'sent for review automatically' in r.text:
+    # Play forces auto-send for this app; production track untouched.
+    r=s.post(f'{B}/edits/{eid}:commit')
+    print('COMMIT_AUTO_SEND_FALLBACK',r.status_code,r.text[:800])
 sys.exit(0 if ok==3 and r.ok else 1)

@@ -164,6 +164,15 @@ def apply(apps,products,entitlements,offering_packages):
         pro=data if status<300 else None
     if pro and wanted:
         write("attach products to entitlement pro","POST",f"/projects/{PROJECT}/entitlements/{pro['id']}/actions/attach_products",{"product_ids":sorted(set(wanted.values()))})
+    # Remove legacy empty $rc_annual package if present.
+    _d=offering_packages.get("default")
+    if _d:
+        _off,_pkgs=_d
+        for _pkg in _pkgs:
+            if _pkg.get("lookup_key")=="$rc_annual":
+                _att=list_all(f"/projects/{PROJECT}/packages/{_pkg['id']}/products")
+                if not _att:
+                    write("delete empty $rc_annual package","DELETE",f"/projects/{PROJECT}/offerings/{_off['id']}/packages/{_pkg['id']}",None)
     default=offering_packages.get("default")
     if not default:
         status,data=write("create offering default","POST",f"/projects/{PROJECT}/offerings",{"lookup_key":"default","display_name":"Default","is_current":True})
