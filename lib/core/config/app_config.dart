@@ -10,9 +10,21 @@ class AppConfig {
   static const String storeTitle = 'Security+ Exam Prep 2027';
   static const String developerName = 'RoidNet';
 
-  // Monetization: AdMob banner on Home and Practice.
-  /// Free tier: full mock exams per day. Applies only when billing is
-  /// configured (RevenueCat keys passed at build time).
+  // Monetization: free tier + Pro (RevenueCat) + AdMob.
+  /// Free tier: 35% of every domain, capped at 100 questions per domain
+  /// (the first ones in bank order, so the free set is deterministic).
+  /// With the shipped bank every domain is over the cap, so free is
+  /// 100 x 5 = 500 of 2,328 questions. A rewarded ad unlocks 10 more
+  /// questions in one domain, stackable up to the domain size.
+  /// Fail-closed: with no RevenueCat key, a configure failure or no
+  /// network, paid content stays locked and the free tier stays open;
+  /// a cached Pro entitlement still unlocks everything.
+  static const double freeFractionPerDomain = 0.35;
+  static const int freeCapPerDomain = 100;
+  static const int rewardedUnlockCount = 10;
+
+  /// Free tier: full mock exams per day, drawn from the free pool.
+  /// Challenge and diagnostic are Pro modes and never consume this.
   static const int freeMocksPerDay = 1;
   /// On. The real AdMob ids are committed in lib/core/ads/ad_config.dart, so
   /// there is no test-id fallback left for a build to hide behind.
@@ -23,7 +35,7 @@ class AppConfig {
   static const String website =
       'https://roidnet.com/?utm_source=$packageSuffix';
   static const String whatsapp =
-      'https://wa.me/963933025098?utm_source=$packageSuffix';
+      'https://wa.me/905510185488?utm_source=$packageSuffix';
   static const String playStoreUrl =
       'https://play.google.com/store/apps/details?id=$packageName&utm_source=$packageSuffix';
 
@@ -70,9 +82,9 @@ class AppConfig {
   static const bool isReligiousApp = false;
   static const String feedbackCollection = 'feedback';
   static String get privacyPolicyUrl =>
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html?utm_source=$packageSuffix';
+      'https://roidnet.com/links/app-privacy.html?utm_source=$packageSuffix';
   static String get termsOfUseUrl =>
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html?utm_source=$packageSuffix';
+      'https://roidnet.com/links/app-terms.html?utm_source=$packageSuffix';
   static String get iqraUrl =>
       'https://roidnet.com/links/iqra.html?utm_source=$packageSuffix';
   static String get ourAppsUrl =>
@@ -88,8 +100,8 @@ class AppConfig {
       'https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/'
       'efe4d00ab0b7980a594b83edf67db802/'
       'CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf';
-  static const String whatsappNumber = '+963933025098';
-  static const String contactPhone = '+963 933 025 098';
+  static const String whatsappNumber = '+905510185488';
+  static const String contactPhone = '+905510185488';
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';
     final waName = appName;

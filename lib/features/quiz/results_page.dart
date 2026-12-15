@@ -2,12 +2,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
+import '../../core/data/question_repository.dart';
+import '../../core/monetization/free_tier.dart';
+import '../../core/state/app_state.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/l10n/explanation_text.dart';
 import '../../core/l10n/plural.dart';
 import '../../core/theme/app_theme.dart';
-import '../paywall/paywall_page.dart';
+import '../paywall/locked_sheet.dart';
 import 'session.dart';
 
 class ResultsPage extends ConsumerWidget {
@@ -39,6 +43,9 @@ class ResultsPage extends ConsumerWidget {
     final pct = total == 0 ? 0 : (correct / total * 100).round();
     final passed = correct >= (total * AppConfig.passScore).ceil();
     final isExam = outcome.config.mode == QuizMode.exam;
+    final billing = ref.watch(billingProvider);
+    final progress = ref.watch(progressProvider);
+    final bank = ref.watch(allQuestionsProvider).value ?? const [];
 
     return Scaffold(
       appBar: AppBar(
@@ -48,7 +55,6 @@ class ResultsPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const FirstResultPaywallTrigger(),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(20),
@@ -141,23 +147,55 @@ class ResultsPage extends ConsumerWidget {
                 ),
               ),
             const SizedBox(height: 12),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.replay),
-              label: Text(context.tr('resultsRetryMissed')),
-              onPressed: () {
-                final missed = [
-                  for (final i in outcome.missedIndexes)
-                    outcome.config.questions[i]
-                ];
-                context.pushReplacement('/quiz',
-                    extra: QuizConfig(
-                      title: outcome.config.title,
-                      questions: missed..shuffle(),
-                      mode: QuizMode.practice,
-                      categoryId: outcome.config.categoryId,
-                    ));
-              },
-            ),
+            Builder(builder: (context) {
+              // Retry is gated like every other entry: only questions the
+              // free tier (or Pro) opens can be retried; locked misses
+              // open the locked sheet instead of the quiz.
+              final gate = FreeTierGate(
+                bank: bank,
+                pro: billing.pro,
+                rewardedUnlocks: progress.rewardedUnlocks,
+              );
+              final missed = [
+                for (final i in outcome.missedIndexes)
+                  outcome.config.questions[i]
+              ];
+              final open = gate.unlockedOnly(missed);
+              final locked = gate.lockedOnly(missed);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.replay),
+                    label: Text(context.tr('resultsRetryMissed')),
+                    onPressed: () {
+                      if (open.isEmpty) {
+                        showLockedSheet(context,
+                            domainId: locked.isEmpty
+                                ? null
+                                : locked.first.categoryId);
+                        return;
+                      }
+                      context.pushReplacement('/quiz',
+                          extra: QuizConfig(
+                            title: outcome.config.title,
+                            questions: List.of(open)..shuffle(),
+                            mode: QuizMode.practice,
+                            categoryId: outcome.config.categoryId,
+                          ));
+                    },
+                  ),
+                  if (locked.isNotEmpty && !billing.pro)
+                    TextButton.icon(
+                      icon: const Icon(Icons.lock_outline),
+                      label: Text(context.tr('lockedCount',
+                          {'locked': '${locked.length}'})),
+                      onPressed: () => showLockedSheet(context,
+                          domainId: locked.first.categoryId),
+                    ),
+                ],
+              );
+            }),
           ],
         ],
       ),

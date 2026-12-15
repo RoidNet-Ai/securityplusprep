@@ -2,7 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing/billing.dart';
 import '../../core/data/question_repository.dart';
+import '../../core/monetization/free_tier.dart';
+import '../../core/state/app_state.dart';
+import '../paywall/locked_sheet.dart';
 import '../../core/l10n/direction.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
@@ -37,6 +41,15 @@ class _SearchPageState extends ConsumerState<SearchPage> {
 
   @override
   Widget build(BuildContext context) {
+    // Search results are gated like every entry: locked hits are shown
+    // with a lock and open the locked sheet; only open hits can start.
+    final all = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final gate = FreeTierGate(
+      bank: all,
+      pro: ref.watch(billingProvider).pro,
+      rewardedUnlocks: ref.watch(progressProvider).rewardedUnlocks,
+    );
+    final openResults = gate.unlockedOnly(_results);
     return Scaffold(
       appBar: AppBar(
         title: TextField(
@@ -71,14 +84,24 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                     FilledButton.icon(
                       icon: const Icon(Icons.play_arrow),
                       label: Text(
-                          '${context.tr('practiceStart')} (${_results.length})'),
-                      onPressed: () => context.push('/quiz',
-                          extra: QuizConfig(
-                            title: '"$_query"',
-                            questions: List.of(_results)..shuffle(),
-                            mode: QuizMode.practice,
-                            categoryId: 'search',
-                          )),
+                          '${context.tr('practiceStart')} (${openResults.length})'),
+                      onPressed: () {
+                        if (openResults.isEmpty) {
+                          final locked = gate.lockedOnly(_results);
+                          if (locked.isNotEmpty) {
+                            showLockedSheet(context,
+                                domainId: locked.first.categoryId);
+                          }
+                          return;
+                        }
+                        context.push('/quiz',
+                            extra: QuizConfig(
+                              title: '"$_query"',
+                              questions: List.of(openResults)..shuffle(),
+                              mode: QuizMode.practice,
+                              categoryId: 'search',
+                            ));
+                      },
                     ),
                     const SizedBox(height: 12),
                     for (final q in _results)
@@ -91,14 +114,23 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                           subtitle: Text(q.source,
                               textDirection: directionFor(q.source),
                               style: Theme.of(context).textTheme.labelSmall),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: () => context.push('/quiz',
-                              extra: QuizConfig(
-                                title: '"$_query"',
-                                questions: [q],
-                                mode: QuizMode.practice,
-                                categoryId: 'search',
-                              )),
+                          trailing: Icon(gate.isKnownLocked(q)
+                              ? Icons.lock_outline
+                              : Icons.chevron_right),
+                          onTap: () {
+                            if (gate.isKnownLocked(q)) {
+                              showLockedSheet(context,
+                                  domainId: q.categoryId);
+                              return;
+                            }
+                            context.push('/quiz',
+                                extra: QuizConfig(
+                                  title: '"$_query"',
+                                  questions: [q],
+                                  mode: QuizMode.practice,
+                                  categoryId: 'search',
+                                ));
+                          },
                         ),
                       ),
                   ],

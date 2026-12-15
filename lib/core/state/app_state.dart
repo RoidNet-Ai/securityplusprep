@@ -105,6 +105,7 @@ class ProgressData {
     this.firstPaywallShown = false,
     this.resultPaywallShown = false,
     this.welcomeShown = false,
+    this.rewardedUnlocks = const {},
   });
 
   /// questionId -> attempts
@@ -140,6 +141,10 @@ class ProgressData {
   final bool resultPaywallShown;
   final bool welcomeShown;
 
+  /// domainId -> extra questions unlocked by rewarded ads in that domain.
+  /// Stackable; the gate caps the total at the domain size.
+  final Map<String, int> rewardedUnlocks;
+
   Set<String> get missed => missedStreak.keys.toSet();
 
   int get answeredCount => attempts.length;
@@ -170,10 +175,23 @@ class ProgressData {
         '${d.day.toString().padLeft(2, '0')}';
   }
 
-  /// Finished mock exams today (local date).
+  /// Finished exam-mode sessions today (local date), every kind.
   int get examsToday {
     final t = _today();
     return exams.where((e) => e.dateIso.startsWith(t)).length;
+  }
+
+  /// Finished FREE-tier mock exams today: the full mock, the mixed paper
+  /// and per-domain papers. Challenge and diagnostic are Pro modes and
+  /// never consume the free mock, so they are not counted here.
+  int get mocksToday {
+    final t = _today();
+    return exams
+        .where((e) =>
+            e.dateIso.startsWith(t) &&
+            e.categoryId != 'challenge' &&
+            e.categoryId != 'diagnostic')
+        .length;
   }
 
   int get todayCount => daily[_today()] ?? 0;
@@ -217,6 +235,7 @@ class ProgressData {
     bool? firstPaywallShown,
     bool? resultPaywallShown,
     bool? welcomeShown,
+    Map<String, int>? rewardedUnlocks,
   }) {
     return ProgressData(
       attempts: attempts ?? this.attempts,
@@ -237,6 +256,7 @@ class ProgressData {
       firstPaywallShown: firstPaywallShown ?? this.firstPaywallShown,
       resultPaywallShown: resultPaywallShown ?? this.resultPaywallShown,
       welcomeShown: welcomeShown ?? this.welcomeShown,
+      rewardedUnlocks: rewardedUnlocks ?? this.rewardedUnlocks,
     );
   }
 }
@@ -278,6 +298,7 @@ class ProgressNotifier extends Notifier<ProgressData> {
         firstPaywallShown: j['firstPaywallShown'] as bool? ?? false,
         resultPaywallShown: j['resultPaywallShown'] as bool? ?? false,
         welcomeShown: j['welcomeShown'] as bool? ?? false,
+        rewardedUnlocks: mapOf('rewardedUnlocks'),
       );
     } on Exception {
       return const ProgressData();
@@ -308,6 +329,7 @@ class ProgressNotifier extends Notifier<ProgressData> {
         'firstPaywallShown': s.firstPaywallShown,
         'resultPaywallShown': s.resultPaywallShown,
         'welcomeShown': s.welcomeShown,
+        'rewardedUnlocks': s.rewardedUnlocks,
       }),
     );
   }
@@ -378,6 +400,16 @@ class ProgressNotifier extends Notifier<ProgressData> {
       resultPaywallShown: result,
       welcomeShown: welcome,
     );
+    await _save();
+  }
+
+  /// A rewarded ad was earned: unlock [count] more questions in
+  /// [domainId], on top of any earlier rewarded unlocks there.
+  Future<void> addRewardedUnlock(String domainId, int count) async {
+    if (count <= 0) return;
+    final unlocks = Map<String, int>.from(state.rewardedUnlocks)
+      ..[domainId] = (state.rewardedUnlocks[domainId] ?? 0) + count;
+    state = state.copyWith(rewardedUnlocks: unlocks);
     await _save();
   }
 

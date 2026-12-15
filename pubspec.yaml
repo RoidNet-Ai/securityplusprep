@@ -1,7 +1,7 @@
 name: securityplusprep
 description: "CompTIA Security+ V8 (SY0-801) exam prep: original practice questions with explanations and sources, sequencing and matching drills, timed mocks."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.14.0

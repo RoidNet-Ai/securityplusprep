@@ -30,8 +30,12 @@ import sys
 GATE_VERSION = '1'
 
 # the number must stand on its own: "CLF-C02 practice questions" is an exam code, not a count
-CLAIM = re.compile(r'(?<![\w-])(\d[\d,]*)\+?\s+(?:original |practice |sourced )*questions', re.I)
-AR_CLAIM = re.compile(r'(?<![\w-])(\d[\d,]*)\+?\s*(?:سؤال|أسئلة)')
+# Arabic-Indic digits and the Arabic thousands separator (U+066C, as in
+# ٢٬٣٢٨) are part of the number: without them the pattern matched only the
+# ٣٢٨ after the separator and read a 2,328 claim as 328.
+_NUM = r'[0-9\u0660-\u0669][0-9\u0660-\u0669,\u066c]*'
+CLAIM = re.compile(r'(?<![\w-])(' + _NUM + r')\+?\s+(?:original |practice |sourced )*questions', re.I)
+AR_CLAIM = re.compile(r'(?<![\w-])(' + _NUM + r')\+?\s*(?:سؤال|أسئلة)')
 THRESHOLD = re.compile(r'(?:under|fewer than|less than|at least|over|more than|up to)\s+$', re.I)
 DURATION = re.compile(r'\b\d+\s*(?:minutes?|mins?|hours?|seconds?|دقيقة|دقائق|ساعة)\b', re.I)
 MARKER = re.compile(r'count-claim-exempt')
@@ -71,12 +75,20 @@ def bank_rows(app):
     return None, None
 
 
+def _number(text):
+    """A claim's number as an int: Arabic-Indic digits folded to Western,
+    thousands separators (comma and U+066C) dropped."""
+    folded = ''.join(
+        str(ord(c) - 0x0660) if '\u0660' <= c <= '\u0669' else c for c in text)
+    return int(folded.replace(',', '').replace('\u066c', ''))
+
+
 def claims_in(line):
     """Every numeric question-count claim on a line, in English or Arabic."""
     out = []
     for rx in (CLAIM, AR_CLAIM):
         for m in rx.finditer(line):
-            out.append((m.start(), int(m.group(1).replace(',', '')), m.group(0).strip()))
+            out.append((m.start(), _number(m.group(1)), m.group(0).strip()))
     return out
 
 

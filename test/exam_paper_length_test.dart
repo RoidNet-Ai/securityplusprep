@@ -14,6 +14,7 @@ import 'package:securityplusprep/core/config/app_config.dart';
 import 'package:securityplusprep/core/data/question_repository.dart';
 import 'package:securityplusprep/core/exam/full_mock.dart';
 import 'package:securityplusprep/core/models/question.dart';
+import 'package:securityplusprep/core/monetization/free_tier.dart';
 import 'package:securityplusprep/core/state/app_state.dart';
 import 'package:securityplusprep/core/theme/app_theme.dart';
 import 'package:securityplusprep/features/exam/exam_page.dart';
@@ -43,11 +44,16 @@ void main() {
       QuizCategory(id: 'd1', title: 'One', subtitle: 'one', icon: 'shield'),
       QuizCategory(id: 'd3', title: 'Three', subtitle: 'three', icon: 'shield'),
     ];
-    final paper = buildFullMock(categories: cats, all: small);
+    // The free mock is drawn from the free pool (35% per domain, cap 100):
+    // 2 of each 4-question domain here, so the paper that will be sat is
+    // the gated one, and the tile must say that number.
+    final gate = FreeTierGate(bank: small, pro: false);
+    final paper =
+        buildFullMock(categories: cats, all: gate.unlockedOnly(small));
     expect(paper.length, lessThan(AppConfig.fullMockQuestionCount),
         reason: 'this test is meaningless if the small bank can fill the paper');
-    expect(paper.length, small.length,
-        reason: 'every question available should be in the paper');
+    expect(paper.length, gate.totalUnlocked,
+        reason: 'every question the free tier opens should be in the paper');
 
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3.0;

@@ -1,4 +1,4 @@
-Preparación para el examen CompTIA Security+ SY0-801: 2.313 preguntas originales en cinco secciones, con explicaciones.
+Preparación para el examen CompTIA Security+ SY0-801: 2.328 preguntas originales en cinco secciones, con explicaciones.
 
 Cada pregunta muestra una explicación clara y el objetivo del examen al que corresponde, para que tu repaso se pueda comprobar.
 
@@ -11,3 +11,6 @@ Cada pregunta muestra una explicación clara y el objetivo del examen al que cor
 Contiene anuncios (Google AdMob).
 
 Es una app de estudio independiente. No está afiliada, patrocinada ni respaldada por CompTIA. CompTIA y Security+ son marcas de CompTIA, Inc. Las preguntas son material de práctica original alineado con los objetivos públicos del examen, no preguntas reales.
+
+Términos de uso (EULA): https://roidnet.com/links/app-terms.html
+Política de privacidad: https://roidnet.com/links/app-privacy.html

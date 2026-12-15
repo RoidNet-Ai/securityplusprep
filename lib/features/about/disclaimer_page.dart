@@ -29,12 +29,23 @@ class DisclaimerPage extends ConsumerWidget {
               onPressed: () async {
                 final router = GoRouter.of(context);
                 final notifier = ref.read(progressProvider.notifier);
-                final billing = ref.read(billingProvider);
+                final billingNotifier = ref.read(billingProvider.notifier);
                 final firstShown = ref.read(progressProvider).firstPaywallShown;
                 await notifier.acceptDisclaimer();
                 router.go('/home');
-                if (billing.gating && !firstShown) {
-                  await notifier.markPaywall(first: true);
+                if (firstShown) return;
+                // The one post-onboarding paywall, at most once, and never
+                // to a subscriber: wait for the first entitlement check to
+                // settle (cached Pro already counts) before deciding.
+                // After the timeout the gate is fail-closed.
+                try {
+                  await billingNotifier
+                      .ensureReady()
+                      .timeout(const Duration(seconds: 10));
+                } catch (_) {}
+                final billing = ref.read(billingProvider);
+                await notifier.markPaywall(first: true);
+                if (billing.gating) {
                   router.push('/paywall',
                       extra: const PaywallArgs(
                           source: PaywallSource.onboarding));

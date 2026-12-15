@@ -2,7 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing/billing.dart';
 import '../../core/data/question_repository.dart';
+import '../../core/monetization/free_tier.dart';
+import '../paywall/locked_sheet.dart';
 import '../../core/l10n/plural.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
@@ -40,11 +43,18 @@ class _PracticeTile extends ConsumerWidget {
     WidgetRef ref,
     List<Question> pool,
     String suffix,
+    FreeTierGate gate,
   ) {
-    if (pool.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(context.tr('emptyCategoryBody'))));
+    // Every practice pool (all / unseen / missed) is gated: only the
+    // questions this user can open enter the quiz.
+    final open = gate.unlockedOnly(pool);
+    if (open.isEmpty) {
+      if (pool.isNotEmpty && gate.lockedCount(category.id) > 0) {
+        showLockedSheet(context, domainId: category.id);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.tr('emptyCategoryBody'))));
+      }
       return;
     }
     ref.read(progressProvider.notifier).setLastCategory(category.id);
@@ -53,7 +63,7 @@ class _PracticeTile extends ConsumerWidget {
       extra: QuizConfig(
         title:
             '${context.cat(category.id, context.cat(category.id, category.title))}$suffix',
-        questions: List.of(pool)..shuffle(),
+        questions: List.of(open)..shuffle(),
         mode: QuizMode.practice,
         categoryId: category.id,
       ),
@@ -74,25 +84,36 @@ class _PracticeTile extends ConsumerWidget {
         ),
       );
     }
-    final unseen = questions
+    final gate = FreeTierGate.forDomain(
+      domainQuestions: questions,
+      pro: ref.watch(billingProvider).pro,
+      rewardedUnlocks: progress.rewardedUnlocks,
+    );
+    final open = gate.unlockedOnly(questions);
+    final unseen = open
         .where((q) => !progress.attempts.containsKey(q.id))
         .toList();
-    final missed = questions
-        .where((q) => progress.missed.contains(q.id))
-        .toList();
-    final answered = questions.length - unseen.length;
+    final missed =
+        open.where((q) => progress.missed.contains(q.id)).toList();
+    final answered =
+        questions.where((q) => progress.attempts.containsKey(q.id)).length;
+    final locked = gate.lockedCount(category.id);
 
     return Card(
       child: ExpansionTile(
         title: Text(context.cat(category.id, category.title)),
         subtitle: Text(
-          context.tr('practiceTileSub', {
+          '${context.tr('practiceTileSub', {
             'n': '${questions.length}',
             'a': '$answered',
             'm': '${missed.length}',
             'q': countPhrase(questions.length, countQuestions,
                 Localizations.localeOf(context).languageCode),
-          }),
+          })}'
+          '${locked > 0 ? ' · ${context.tr('freeLockedCounts', {
+              'free': '${gate.unlockedCount(category.id)}',
+              'locked': '$locked',
+            })}' : ''}',
         ),
         childrenPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 12),
         children: [
@@ -113,7 +134,7 @@ class _PracticeTile extends ConsumerWidget {
             runSpacing: 8,
             children: [
               FilledButton.tonal(
-                onPressed: () => _start(context, ref, questions, ''),
+                onPressed: () => _start(context, ref, questions, '', gate),
                 child: Text(context.tr('practiceAll')),
               ),
               OutlinedButton(
@@ -124,6 +145,7 @@ class _PracticeTile extends ConsumerWidget {
                         ref,
                         unseen,
                         ' · ${context.tr('suffixNew')}',
+                        gate,
                       ),
                 child: Text(
                   '${context.tr('practiceUnseen')} (${unseen.length})',
@@ -137,11 +159,20 @@ class _PracticeTile extends ConsumerWidget {
                         ref,
                         missed,
                         ' · ${context.tr('suffixMissed')}',
+                        gate,
                       ),
                 child: Text(
                   '${context.tr('practiceMissed')} (${missed.length})',
                 ),
               ),
+              if (locked > 0)
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.lock_outline, size: 18),
+                  label: Text(
+                      context.tr('lockedCount', {'locked': '$locked'})),
+                  onPressed: () =>
+                      showLockedSheet(context, domainId: category.id),
+                ),
             ],
           ),
         ],
@@ -156,6 +187,7 @@ class _SmartModes extends ConsumerWidget {
 
   void _go(
     BuildContext context,
+    WidgetRef ref,
     String title,
     List<Question> pool, {
     QuizMode mode = QuizMode.practice,
@@ -163,16 +195,37 @@ class _SmartModes extends ConsumerWidget {
     String categoryId = 'mixed',
     bool proOnly = false,
   }) {
-    if (pool.isEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(context.tr('smartEmpty'))));
+    final billing = ref.read(billingProvider);
+    // Pro modes (weak-area, challenge, diagnostic): a free tap opens the
+    // locked sheet, never the quiz, and never consumes the free mock.
+    if (proOnly && !billing.pro) {
+      showLockedSheet(context);
+      return;
+    }
+    // Every other smart pool is filtered to the questions this user can
+    // open (random, PBQ, saved).
+    final all = ref.read(allQuestionsProvider).value ?? const <Question>[];
+    final gate = FreeTierGate(
+      bank: all,
+      pro: billing.pro,
+      rewardedUnlocks: ref.read(progressProvider).rewardedUnlocks,
+    );
+    final open = gate.unlockedOnly(pool);
+    if (open.isEmpty) {
+      final locked = gate.lockedOnly(pool);
+      if (locked.isNotEmpty) {
+        showLockedSheet(context, domainId: locked.first.categoryId);
+      } else {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.tr('smartEmpty'))));
+      }
       return;
     }
     context.push(
       '/quiz',
       extra: QuizConfig(
         title: title,
-        questions: pool,
+        questions: open,
         mode: mode,
         categoryId: categoryId,
         timeLimitSec: timeLimitSec,
@@ -239,13 +292,25 @@ class _SmartModes extends ConsumerWidget {
             .length >=
         AppConfig.badgeRuns;
 
-    Widget tile(IconData icon, String title, String sub, VoidCallback onTap) {
+    final pro = ref.watch(billingProvider).pro;
+    // Free pools are DRAWN from the open questions, not filtered after
+    // drawing: 20 drawn from the whole bank would keep only ~4 free ones.
+    final gate = FreeTierGate(
+      bank: all,
+      pro: pro,
+      rewardedUnlocks: progress.rewardedUnlocks,
+    );
+    final openAll = gate.unlockedOnly(all);
+    Widget tile(IconData icon, String title, String sub, VoidCallback onTap,
+        {bool locked = false}) {
       return Card(
         child: ListTile(
           leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
           title: Text(title),
           subtitle: Text(sub),
-          trailing: const Icon(Icons.chevron_right),
+          trailing: locked && !pro
+              ? const Icon(Icons.lock_outline)
+              : const Icon(Icons.chevron_right),
           onTap: onTap,
         ),
       );
@@ -263,15 +328,17 @@ class _SmartModes extends ConsumerWidget {
           Icons.shuffle,
           context.tr('smartRandom'),
           context.tr('smartRandomSub'),
-          () => _go(context, context.tr('smartRandom'),
-              _take(all, AppConfig.randomMixCount)),
+          () => _go(context, ref, context.tr('smartRandom'),
+              _take(openAll, AppConfig.randomMixCount)),
         ),
         const SizedBox(height: 8),
         tile(
           Icons.whatshot_outlined,
           context.tr('smartHard'),
           context.tr('smartHardSub'),
-          () => _go(context, context.tr('smartHard'), hard(), proOnly: true),
+          () => _go(context, ref, context.tr('smartHard'), hard(),
+              proOnly: true),
+          locked: true,
         ),
         const SizedBox(height: 8),
         tile(
@@ -280,15 +347,17 @@ class _SmartModes extends ConsumerWidget {
           context.tr('smartPbqSub'),
           () => _go(
             context,
+            ref,
             context.tr('smartPbq'),
             _take(
               [
-                for (final q in all)
+                for (final q in openAll)
                   if (q.type == 'sequence' || q.type == 'match') q
               ],
               AppConfig.pbqDrillCount,
             ),
           ),
+          locked: true,
         ),
         const SizedBox(height: 8),
         tile(
@@ -297,6 +366,7 @@ class _SmartModes extends ConsumerWidget {
           context.tr('smartSavedSub'),
           () => _go(
             context,
+            ref,
             context.tr('smartSaved'),
             (all.where((q) => progress.bookmarks.contains(q.id)).toList()
               ..shuffle()),
@@ -309,13 +379,16 @@ class _SmartModes extends ConsumerWidget {
           context.tr(badge ? 'smartChallengeBadge' : 'smartChallengeSub'),
           () => _go(
             context,
+            ref,
             context.tr('smartChallenge'),
             challenge(),
             mode: QuizMode.exam,
             categoryId: 'challenge',
+            proOnly: true,
             timeLimitSec:
                 AppConfig.challengeCount * AppConfig.examTimePerQuestionSec,
           ),
+          locked: true,
         ),
         const SizedBox(height: 8),
         tile(
@@ -324,12 +397,16 @@ class _SmartModes extends ConsumerWidget {
           context.tr('smartDiagnosticSub'),
           () => _go(
             context,
+            ref,
             context.tr('smartDiagnostic'),
             _take(all, AppConfig.diagnosticCount),
             mode: QuizMode.exam,
+            categoryId: 'diagnostic',
+            proOnly: true,
             timeLimitSec:
                 AppConfig.diagnosticCount * AppConfig.examTimePerQuestionSec,
           ),
+          locked: true,
         ),
         const SizedBox(height: 16),
       ],

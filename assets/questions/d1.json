@@ -4912,7 +4912,7 @@
    "id": "d1q-0288",
    "q": "Which change management step comes before implementing a modification?",
    "choices": [
-    "Impact analysis then written approval",
+    "Approval first, impact analysis later",
     "Impact analysis and approval",
     "Deployment to production",
     "Closing the ticket"
