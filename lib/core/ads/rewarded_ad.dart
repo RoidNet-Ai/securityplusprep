@@ -6,6 +6,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_config.dart';
 import 'ads_init.dart';
+import 'fullscreen_ads.dart';
 
 /// Shows one rewarded ad and resolves true only when the reward was
 /// earned. Never throws: no consent, no fill, no network or a dismissed
@@ -44,21 +45,30 @@ class RewardedAds {
         request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (ad) {
+            debugPrint('${AdsInit.logTag}: rewarded loaded');
+            FullScreenAds.noteFullscreen(showing: true);
             ad.fullScreenContentCallback = FullScreenContentCallback(
+              onAdShowedFullScreenContent: (_) =>
+                  debugPrint('${AdsInit.logTag}: rewarded shown'),
               onAdDismissedFullScreenContent: (ad) {
                 ad.dispose();
+                FullScreenAds.noteFullscreen(showing: false);
+                debugPrint(
+                    '${AdsInit.logTag}: rewarded dismissed earned=$earned');
                 finish(earned);
               },
               onAdFailedToShowFullScreenContent: (ad, error) {
                 debugPrint(
                     '${AdsInit.logTag}: rewarded show failed ${error.code} ${error.message}');
                 ad.dispose();
+                FullScreenAds.noteFullscreen(showing: false);
                 finish(false);
               },
             );
             ad.show(
               onUserEarnedReward: (_, _) {
                 earned = true;
+                debugPrint('${AdsInit.logTag}: rewarded earned');
               },
             );
           },

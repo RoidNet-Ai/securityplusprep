@@ -8,6 +8,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'core/ads/ads_init.dart';
+import 'core/ads/fullscreen_ads.dart';
+import 'core/ads/rewarded_ad.dart';
 import 'core/config/app_config.dart';
 import 'core/debug/shot_mode.dart';
 import 'core/reminders/reminders.dart';
@@ -48,7 +50,32 @@ Future<void> main() async {
   // Consent and the ads SDK run beside the first frame, never in front of it.
   // start() awaits every step and does not throw: a build that cannot
   // initialise ads runs with them off instead of taking the app down.
-  if (AppConfig.adsEnabled) unawaited(AdsInit.start());
+  if (AppConfig.adsEnabled) {
+    unawaited(AdsInit.start());
+    FullScreenAds.start();
+  }
+
+  // Debug-only ad proof: an emulator run seeds flutter.debug_ad_test with
+  // interstitial|appopen|rewarded and the chosen format is shown once the
+  // SDK is ready, so a device run can prove each unit loads and draws.
+  // A release build never reads this key.
+  if (kDebugMode) {
+    final adTest = prefs.getString('debug_ad_test');
+    if (adTest != null) {
+      AdsInit.whenReady().then((_) async {
+        await Future.delayed(const Duration(seconds: 6));
+        switch (adTest) {
+          case 'interstitial':
+            FullScreenAds.maybeShowInterstitial(force: true);
+          case 'appopen':
+            FullScreenAds.debugShowAppOpen();
+          case 'rewarded':
+            final earned = await RewardedAds.show();
+            debugPrint('AdsInit: debug rewarded earned=$earned');
+        }
+      });
+    }
+  }
 
   runApp(ProviderScope(
     overrides: [prefsProvider.overrideWithValue(prefs)],

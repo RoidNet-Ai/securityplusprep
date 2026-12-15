@@ -174,6 +174,38 @@ void main() {
       expect(AdsInit.error, contains('consent 3'));
     });
 
+    test('banner sits above the bottom navigation bar, never under it', () {
+      final app = File('lib/app.dart').readAsStringSync();
+      final banner = app.indexOf('const BannerAdBar()');
+      final nav = app.indexOf('NavigationBar(');
+      expect(banner, greaterThan(0), reason: 'banner is placed in the shell');
+      expect(banner, lessThan(nav),
+          reason: 'banner must come before (above) the NavigationBar in '
+              'the bottomNavigationBar column');
+      expect(app.contains('bottomNavigationBar: Column('), isTrue);
+    });
+
+    test('interstitial and app-open are shown, not just wired', () {
+      final fs = File('lib/core/ads/fullscreen_ads.dart').readAsStringSync();
+      expect(fs, contains('InterstitialAd.load'));
+      expect(fs, contains('AppOpenAd.load'));
+      expect(fs, contains('AdConfig.interstitialUnitId'));
+      expect(fs, contains('AdConfig.appOpenUnitId'));
+      final results =
+          File('lib/features/quiz/results_page.dart').readAsStringSync();
+      expect(results, contains('maybeShowInterstitial'),
+          reason: 'interstitial needs a natural-break trigger');
+      final main = File('lib/main.dart').readAsStringSync();
+      expect(main, contains('FullScreenAds.start()'));
+    });
+
+    test('telegram apk filename identifies app and version', () {
+      final wf =
+          File('.github/workflows/android_release.yml').readAsStringSync();
+      expect(wf, contains('SEND_PATH='));
+      expect(wf, contains('-v\${{ github.event.inputs.version_name }}'));
+    });
+
     test('consent then a successful initialize turns ads on', () async {
       final state = await AdsInit.start(
         configured: true,

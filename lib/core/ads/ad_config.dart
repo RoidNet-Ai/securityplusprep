@@ -33,9 +33,9 @@ class AdConfig {
   static const String iosRewardedUnitId =
       'ca-app-pub-1953373847953177/2717934030';
 
-  /// The remaining units of each record. They are wired here so the ids
-  /// live in one place, but no interstitial, app-open or native ad is
-  /// shown: only banner and the user-chosen rewarded ad run.
+  /// Interstitial and app-open units of each record, shown by
+  /// FullScreenAds at natural breaks. The native unit id is recorded
+  /// here so it lives in one place; no native ad is shown.
   static const String androidInterstitialUnitId =
       'ca-app-pub-1953373847953177/7203653153';
   static const String iosInterstitialUnitId =

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/ads/banner_ad_bar.dart';
+import 'core/ads/fullscreen_ads.dart';
 import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
@@ -92,15 +93,22 @@ class CdlPrepApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final progress = ref.watch(progressProvider);
-    ref.watch(billingProvider); // starts billing; ads and limits follow it
+    final billing = ref.watch(billingProvider); // starts billing; ads follow
+    FullScreenAds.premium = billing.pro;
     final mode = switch (progress.themeCode) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
       _ => ThemeMode.system,
     };
-    // No ad on the way in: the banner waits until the first-run gate is done,
-    // and it sits above the routed subtree so a route change cannot dispose it.
+    // No ad on the way in: the banner lives in the shell above the bottom
+    // navigation bar (see _Shell), and an app-open ad may only land on a
+    // main tab past the first-run gate, never on onboarding or the paywall.
     final pastFirstRun = progress.onboarded && progress.disclaimerAccepted;
+    FullScreenAds.canShowAppOpen = () {
+      final loc = _router.routeInformationProvider.value.uri.path;
+      const tabs = {'/home', '/practice', '/exam', '/review', '/settings'};
+      return pastFirstRun && tabs.contains(loc);
+    };
     return MaterialApp.router(
       routerConfig: _router,
       onGenerateTitle: (ctx) => ctx.tr('appName'),
@@ -118,12 +126,7 @@ class CdlPrepApp extends ConsumerWidget {
           Theme.of(context),
           Localizations.localeOf(context),
         ),
-        child: Column(
-          children: [
-            Expanded(child: _FirstRunGate(child: child!)),
-            if (pastFirstRun) const BannerAdBar(),
-          ],
-        ),
+        child: _FirstRunGate(child: child!),
       ),
     );
   }
@@ -165,15 +168,15 @@ class _FirstRunGate extends ConsumerWidget {
   }
 }
 
-class _Shell extends StatefulWidget {
+class _Shell extends ConsumerStatefulWidget {
   const _Shell({required this.shell});
   final StatefulNavigationShell shell;
 
   @override
-  State<_Shell> createState() => _ShellState();
+  ConsumerState<_Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<_Shell> {
+class _ShellState extends ConsumerState<_Shell> {
   DateTime? _lastBack;
   StatefulNavigationShell get shell => widget.shell;
 
@@ -203,35 +206,46 @@ class _ShellState extends State<_Shell> {
       },
       child: Scaffold(
         body: shell,
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) =>
-              shell.goBranch(i, initialLocation: i == shell.currentIndex),
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: const Icon(Icons.home),
-              label: context.tr('tabHome'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.school_outlined),
-              selectedIcon: const Icon(Icons.school),
-              label: context.tr('tabPractice'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.timer_outlined),
-              selectedIcon: const Icon(Icons.timer),
-              label: context.tr('tabExam'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.replay_outlined),
-              selectedIcon: const Icon(Icons.replay),
-              label: context.tr('tabReview'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.settings_outlined),
-              selectedIcon: const Icon(Icons.settings),
-              label: context.tr('tabSettings'),
+        // The banner sits ABOVE the bottom navigation bar, in the same
+        // column, so it can never render under the tab buttons. It
+        // collapses to nothing until an ad loads and for subscribers.
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (ref.watch(progressProvider).onboarded &&
+                ref.watch(progressProvider).disclaimerAccepted)
+              const BannerAdBar(),
+            NavigationBar(
+              selectedIndex: shell.currentIndex,
+              onDestinationSelected: (i) =>
+                  shell.goBranch(i, initialLocation: i == shell.currentIndex),
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(Icons.home_outlined),
+                  selectedIcon: const Icon(Icons.home),
+                  label: context.tr('tabHome'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.school_outlined),
+                  selectedIcon: const Icon(Icons.school),
+                  label: context.tr('tabPractice'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.timer_outlined),
+                  selectedIcon: const Icon(Icons.timer),
+                  label: context.tr('tabExam'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.replay_outlined),
+                  selectedIcon: const Icon(Icons.replay),
+                  label: context.tr('tabReview'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.settings_outlined),
+                  selectedIcon: const Icon(Icons.settings),
+                  label: context.tr('tabSettings'),
+                ),
+              ],
             ),
           ],
         ),

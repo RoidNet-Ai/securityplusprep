@@ -7,7 +7,7 @@ import '../billing/billing.dart';
 import 'ad_config.dart';
 import 'ads_init.dart';
 
-/// The app's banner, at the bottom of the main screen.
+/// The app's banner, directly above the bottom navigation bar.
 ///
 /// It collapses to nothing until an ad has actually loaded, so a build with
 /// ads off, no consent, no fill or no network leaves no empty box behind. Only
@@ -85,8 +85,13 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
     if (ref.watch(billingProvider).pro) return const SizedBox.shrink();
     final ad = _ad;
     if (!_loaded || ad == null) return const SizedBox.shrink();
-    return SafeArea(
-      top: false,
+    // Sits directly above the bottom navigation bar (see _Shell in
+    // app.dart), which owns the bottom safe-area inset; the banner only
+    // centres itself on the bar's surface colour.
+    return Container(
+      color: Theme.of(context).colorScheme.surface,
+      alignment: Alignment.center,
+      height: ad.size.height.toDouble(),
       child: SizedBox(
         width: ad.size.width.toDouble(),
         height: ad.size.height.toDouble(),

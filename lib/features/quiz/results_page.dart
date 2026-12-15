@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/fullscreen_ads.dart';
 import '../../core/billing/billing.dart';
 import '../../core/config/app_config.dart';
 import '../../core/data/question_repository.dart';
@@ -98,7 +99,13 @@ class ResultsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
           FilledButton(
-            onPressed: () => context.go('/home'),
+            onPressed: () {
+              // Natural break: the paper is done and the user is leaving
+              // the results. Frequency-capped inside; a subscriber and a
+              // first-minute run never see it.
+              FullScreenAds.maybeShowInterstitial();
+              context.go('/home');
+            },
             child: Text(context.tr('resultsBackHome')),
           ),
           const SizedBox(height: 16),
