@@ -154,8 +154,9 @@ def apply(apps,products,entitlements,offering_packages):
         _,pkgs0=default_legacy
         for pkg0 in pkgs0:
             attached0=list_all(f"/projects/{PROJECT}/packages/{pkg0['id']}/products")
+            print("PKG_ATTACHED",pkg0.get("lookup_key"),json.dumps(attached0)[:800])
             legacy_ids=[p["id"] for p in legacy]
-            hit=[x for x in attached0 if (x.get("product_id") or x.get("id")) in legacy_ids]
+            hit=[x for x in attached0 if (x.get("product_id") or x.get("id") or (x.get("product") or {}).get("id")) in legacy_ids]
             if hit:
                 write(f"detach legacy from pkg {pkg0.get('lookup_key')}","POST",f"/projects/{PROJECT}/packages/{pkg0['id']}/actions/detach_products",{"product_ids":legacy_ids})
     if not pro:
