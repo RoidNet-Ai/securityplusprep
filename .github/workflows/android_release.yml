@@ -32,6 +32,10 @@ on:
         required: false
         default: false
         type: boolean
+      telegram_note:
+        description: 'Extra Telegram caption line (e.g. supersedes crashing build)'
+        required: false
+        default: ''
 
 # Prevent concurrent builds for the same workflow to save resources
 concurrency:
@@ -196,7 +200,7 @@ jobs:
             exit 1
           fi
           python .github/scripts/send_to_telegram.py "$APK_PATH" \
-            "🚀 ${{ github.event.repository.name }} v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}"
+            "🚀 ${{ github.event.repository.name }} v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }} ${{ github.event.inputs.telegram_note }}"
 
       # --- Notify on build FAILURE (short message, no logs) ---
       - name: Set up Python (on failure)
