@@ -143,7 +143,7 @@ def apply(apps,products,entitlements,offering_packages):
                 wanted[(app["id"],suf)]=existing["id"]
                 print("product exists",app.get("type"),existing.get("store_identifier"),existing["id"])
             else:
-                status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":suf})
+                status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":f"{suf} ({app.get('type')})"})
                 if status<300 and data.get("id"): wanted[(app["id"],suf)]=data["id"]
     # Detach legacy sec_* and bare-suffix Play products (wrong ids that do
     # not exist in Play; superseded by the qualified pro_* products).
