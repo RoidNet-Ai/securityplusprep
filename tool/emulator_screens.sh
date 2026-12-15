@@ -91,7 +91,7 @@ dismiss_system_dialogs() {
 # Bottom-nav taps by position: a label like "التدريب" also appears inside the
 # home page ("مزيد من التدريب"), so text matching can hit a heading instead of
 # the tab. The device is always 1080x2400 here.
-NAV_Y=2090
+NAV_Y=2220  # nav centre now the banner sits above the bar, not below it
 nav_home_ltr() { adb shell input tap 113 $NAV_Y; sleep 3; }
 nav_practice_ltr() { adb shell input tap 324 $NAV_Y; sleep 3; }
 nav_exam_ltr() { adb shell input tap 538 $NAV_Y; sleep 3; }

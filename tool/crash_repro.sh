@@ -64,8 +64,8 @@ if [ -n "$PID" ]; then
   tap_text "Close" || true; sleep 2; shot 07_home
   if tap_text "Drill this domain"; then sleep 3; shot 08_free_quiz; fi
   adb shell input keyevent KEYCODE_BACK || true; sleep 2
-  adb shell input tap 324 2090; sleep 3; shot 09_practice_locked
-  adb shell input tap 961 2090; sleep 3; shot 10_settings
+  adb shell input tap 324 2220; sleep 3; shot 09_practice_locked
+  adb shell input tap 961 2220; sleep 3; shot 10_settings
   PID=$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' || true)
   echo "PID after walk: ${PID:-DEAD}"
   adb logcat -d > "$OUT/logcat.txt" 2>&1 || true

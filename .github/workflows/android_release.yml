@@ -199,7 +199,12 @@ jobs:
             echo "❌ APK not found: $APK_PATH"
             exit 1
           fi
-          python .github/scripts/send_to_telegram.py "$APK_PATH" \
+          # Self-identifying filename: every app in the Telegram group used
+          # to arrive as an identical "app-release.apk", so the owner could
+          # not tell builds (or apps) apart without opening the caption.
+          SEND_PATH="${{ github.event.repository.name }}-v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}.apk"
+          cp "$APK_PATH" "$SEND_PATH"
+          python .github/scripts/send_to_telegram.py "$SEND_PATH" \
             "🚀 ${{ github.event.repository.name }} v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }} ${{ github.event.inputs.telegram_note }}"
 
       # --- Notify on build FAILURE (short message, no logs) ---

@@ -28,9 +28,16 @@ class DisclaimerPage extends ConsumerWidget {
             FilledButton(
               onPressed: () async {
                 final router = GoRouter.of(context);
-                final notifier = ref.read(progressProvider.notifier);
-                final billingNotifier = ref.read(billingProvider.notifier);
-                final firstShown = ref.read(progressProvider).firstPaywallShown;
+                // Capture the container before navigating: reading ref
+                // after go('/home') unmounts this page and throws, which
+                // burned the one-shot paywall forever on slow first
+                // launches (owner test: popup never appeared).
+                final container = ProviderScope.containerOf(context);
+                final notifier = container.read(progressProvider.notifier);
+                final billingNotifier =
+                    container.read(billingProvider.notifier);
+                final firstShown =
+                    container.read(progressProvider).firstPaywallShown;
                 await notifier.acceptDisclaimer();
                 router.go('/home');
                 if (firstShown) return;
@@ -43,12 +50,13 @@ class DisclaimerPage extends ConsumerWidget {
                       .ensureReady()
                       .timeout(const Duration(seconds: 10));
                 } catch (_) {}
-                final billing = ref.read(billingProvider);
-                await notifier.markPaywall(first: true);
+                final billing = container.read(billingProvider);
                 if (billing.gating) {
                   router.push('/paywall',
                       extra: const PaywallArgs(
                           source: PaywallSource.onboarding));
+                  // Mark only after the push actually happened.
+                  await notifier.markPaywall(first: true);
                 }
               },
               child: Text(context.tr('disclaimerAccept')),

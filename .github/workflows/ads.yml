@@ -23,6 +23,10 @@ on:
       - 'ios/Flutter/AdMob.xcconfig'
       - 'ios/Runner/Info.plist'
       - '.github/workflows/ads.yml'
+      - 'lib/app.dart'
+      - 'lib/main.dart'
+      - 'lib/features/quiz/results_page.dart'
+      - 'tool/ads_proof.sh'
 
 concurrency:
   group: ads-${{ github.ref }}
@@ -47,7 +51,7 @@ jobs:
       - name: The wiring guard, which fails when an id is absent
         run: flutter test test/ads_wiring_test.dart
       - name: Build the debug APK the device will run
-        run: flutter build apk --debug
+        run: flutter build apk --debug --dart-define=TEST_ADS=true
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -69,33 +73,7 @@ jobs:
           # the app had logged consentFailed and drawn no ad. Each check below
           # is one self-contained line whose failure stops the step.
           script: |
-            set -u
-            mkdir -p ads-shots
-            adb shell settings put global hide_error_dialogs 1
-            adb shell am force-stop com.google.android.apps.nexuslauncher || true
-            adb install -r build/app/outputs/flutter-apk/app-debug.apk
-            adb logcat -c
-            adb shell am start -n com.roidnet.securityplusprep/.MainActivity || true
-            for i in $(seq 1 30); do adb shell dumpsys window | grep -q "mCurrentFocus.*securityplusprep" && break; sleep 2; done
-            if ! adb shell dumpsys window | grep -q "mCurrentFocus.*securityplusprep"; then echo "::error::the app never came to the foreground"; exit 1; fi
-            adb exec-out screencap -p > ads-shots/00_before.png
-            sleep 8
-            adb exec-out screencap -p > ads-shots/01_welcome.png
-            if adb logcat -d | grep -q "AdsInit: banner requesting"; then echo "::error::the banner was requested while the welcome screen was up, so the gate is one screen too early"; exit 1; fi
-            echo "no ad was requested on the welcome screen"
-            adb shell input tap 886 2243; sleep 3; adb exec-out screencap -p > ads-shots/11_continue.png
-            adb shell input tap 886 2243; sleep 3; adb exec-out screencap -p > ads-shots/12_continue2.png
-            adb shell input tap 886 2243; sleep 3; adb exec-out screencap -p > ads-shots/13_continue3.png
-            adb shell input tap 886 2243; sleep 3; adb exec-out screencap -p > ads-shots/14_build.png
-            adb shell input tap 540 1552; sleep 4; adb exec-out screencap -p > ads-shots/15_accept.png
-            timeout 150 sh -c 'while ! adb logcat -d | grep -q "AdsInit: ready"; do sleep 3; done' || { echo "::error::the ads SDK never reached ready with the committed ids"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
-            echo "the ads SDK reported ready"
-            timeout 240 sh -c 'while ! adb logcat -d | grep -q "AdsInit: banner loaded"; do sleep 3; done' || { echo "::error::no creative was drawn: the banner never loaded"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
-            echo "a creative was drawn"
-            sleep 3
-            adb exec-out screencap -p > ads-shots/01_home_with_ad.png
-            adb logcat -d | grep -i AdsInit | tail -10 || true
-            adb shell dumpsys window | grep -m1 mCurrentFocus || true
+            bash tool/ads_proof.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
