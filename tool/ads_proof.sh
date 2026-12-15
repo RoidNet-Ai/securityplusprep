@@ -65,7 +65,7 @@ adb install -r build/app/outputs/flutter-apk/app-debug.apk
 seed ""
 launch
 wait_log "AdsInit: ready" 75 "ads SDK ready" || true
-wait_log "AdsInit: banner loaded" 180 "banner creative drawn" || true
+wait_log "AdsInit: banner loaded" 90 "banner creative drawn" || true
 # A cold-start app-open ad may legitimately be over the home screen by
 # now; dismiss it so the banner frame shows the home layout itself.
 if log_has "AdsInit: appopen shown"; then

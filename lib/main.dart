@@ -66,9 +66,16 @@ Future<void> main() async {
         await Future.delayed(const Duration(seconds: 6));
         switch (adTest) {
           case 'interstitial':
-            FullScreenAds.maybeShowInterstitial(force: true);
+            // The preload may still be in flight; retry until it shows.
+            for (var i = 0; i < 12; i++) {
+              FullScreenAds.maybeShowInterstitial(force: true);
+              await Future.delayed(const Duration(seconds: 5));
+            }
           case 'appopen':
-            FullScreenAds.debugShowAppOpen();
+            for (var i = 0; i < 12; i++) {
+              FullScreenAds.debugShowAppOpen();
+              await Future.delayed(const Duration(seconds: 5));
+            }
           case 'rewarded':
             final earned = await RewardedAds.show();
             debugPrint('AdsInit: debug rewarded earned=$earned');
