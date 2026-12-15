@@ -17,6 +17,7 @@ import 'package:securityplusprep/core/ads/rewarded_ad.dart';
 import 'package:securityplusprep/core/billing/billing.dart';
 import 'package:securityplusprep/core/billing/store.dart';
 import 'package:securityplusprep/core/config/app_config.dart';
+import 'package:securityplusprep/core/data/question_repository.dart';
 import 'package:securityplusprep/core/models/question.dart';
 import 'package:securityplusprep/core/monetization/free_tier.dart';
 import 'package:securityplusprep/core/state/app_state.dart';
@@ -238,6 +239,10 @@ void main() {
       overrides: [
         prefsProvider.overrideWithValue(prefs),
         rewardedAdRunnerProvider.overrideWithValue(() async => true),
+        // A synthetic 422-question domain in bank order: the sheet reads
+        // its counts from this, without waiting on the asset bundle.
+        categoryQuestionsProvider.overrideWith(
+            (ref, id) async => [for (var i = 0; i < 422; i++) _q('d1', i)]),
       ],
       child: MaterialApp(
         home: Builder(
@@ -254,7 +259,7 @@ void main() {
     ));
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    // Real d1 bank: 100 of 422 open, 322 locked.
+    // 422-question domain: 100 open, 322 locked.
     expect(find.textContaining('100 of 422'), findsOneWidget);
     expect(find.textContaining('322 are locked'), findsOneWidget);
     await tester.tap(find.textContaining('Watch an ad'));
