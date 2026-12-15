@@ -8,12 +8,12 @@ Default language on both stores: English (United States). Arabic is an additiona
 
 | Field | Value | Characters |
 | --- | --- | --- |
-| App name, en-US (limit 30) | `Security+ Prep` | 14 / 30 |
-| Short description, en-US (limit 80) | `CompTIA Security+ SY0-801 practice tests with explanations.` | 59 / 80 |
-| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 869 / 4,000 |
-| App name, ar (limit 30) | `تحضير Security+‎` | 16 / 30 |
-| Short description, ar (limit 80) | `اختبارات تدريبية لـ Security+‎ SY0-801 مع شروح واضحة.` | 53 / 80 |
-| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 809 / 4,000 |
+| App name, en-US (limit 30) | `CompTIA Security+ Prep SY0-801` | 30 / 30 |
+| Short description, en-US (limit 80) | `CompTIA Security+ prep: practice by domain, take a mock exam, review mistakes.` | 78 / 80 |
+| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 3791 / 4,000 |
+| App name, ar (limit 30) | `تحضير اختبار أمن المعلومات` | 26 / 30 |
+| Short description, ar (limit 80) | `تحضير اختبار أمن المعلومات: تدرب حسب المجال وراجع أخطاءك مع الشرح.` | 66 / 80 |
+| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 2968 / 4,000 |
 | App name, es-US (limit 30) | `Security+ Prep` | 14 / 30 |
 | Short description, es-US (limit 80) | `Tests de práctica CompTIA Security+ SY0-801 con explicaciones.` | 62 / 80 |
 | Full description, es-US (limit 4,000) | `fastlane/metadata/android/es-US/full_description.txt` | 1053 / 4,000 |
@@ -53,14 +53,14 @@ Default language on both stores: English (United States). Arabic is an additiona
 
 | Claim | Checked against |
 | --- | --- |
-| 2,328 questions | `assets/questions/*.json`, five section files (d1 422, d2 533, d3 459, d4 562, d5 337); `test/copy_consistency_test.dart` recomputes it from the bank on every run |
+| 2,328 questions | `assets/questions/*.json`, five section files (d1 422, d2 548, d3 459, d4 562, d5 337); `test/copy_consistency_test.dart` recomputes it from the bank on every run |
 | five sections | the five category files the app shows (each has more than 10 questions) |
 | SY0-801 only | the app carries Security+ SY0-801 and no other exam code |
 | works offline | the study bank ships in the app; nothing but the ad request and billing goes to the network |
 
 ## Language
 
-The UI is in English, Spanish and Arabic. The questions, choices and explanations are in English.
+The UI is in English, Spanish and Arabic. Questions and choices are in English. Most explanations also have an Arabic version, with English fallback.
 
 ## Ads
 
