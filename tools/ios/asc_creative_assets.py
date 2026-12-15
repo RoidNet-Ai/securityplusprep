@@ -224,8 +224,32 @@ def main():
                     (locale, placement_type, existing[placement_type]["id"]))
                 continue
             if not os.path.exists(path):
-                say("missing", "%s %s: no file %s (generate/report)" % (locale, placement_type, path))
-                continue
+                # Generate a branded es asset from the es screenshot frame.
+                try:
+                    from PIL import Image, ImageDraw
+                    src = "store/fastlane/screenshots/es-MX/01_home.png"
+                    shot = Image.open(src).convert("RGB")
+                    w, h = (3840, 1646) if "HEADER" in placement_type else (3840, 2560)
+                    canvas = Image.new("RGB", (w, h), (13, 27, 42))
+                    scale = (h - 160) / shot.height
+                    shot2 = shot.resize((int(shot.width * scale), h - 160))
+                    canvas.paste(shot2, (w - shot2.width - 160, 80))
+                    d = ImageDraw.Draw(canvas)
+                    try:
+                        from PIL import ImageFont
+                        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 190)
+                        font2 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 110)
+                    except Exception:
+                        font = font2 = None
+                    d.text((180, h // 2 - 260), "Security+ Prep", fill=(255, 255, 255), font=font)
+                    d.text((180, h // 2 - 40), "SY0-801 · Preguntas explicadas", fill=(160, 200, 255), font=font2)
+                    os.makedirs("/tmp/creative", exist_ok=True)
+                    path = "/tmp/creative/%s-%s.png" % (locale, placement_type.lower())
+                    canvas.save(path)
+                    say("generated", path)
+                except Exception as e:
+                    say("missing", "%s %s: no file %s, generate failed %s" % (locale, placement_type, path, e))
+                    continue
             name = path.replace("/", "_")
             if name in uploaded:
                 image_id, state = uploaded[name]
