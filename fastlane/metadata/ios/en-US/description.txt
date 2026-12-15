@@ -1,6 +1,6 @@
-CompTIA Security+ SY0-801 exam prep: 2,328 original questions across five sections, with explanations.
+CompTIA Security+ SY0-801 exam prep: 2,328 original practice questions across five sections, with explanations.
 
-Every question shows a clear explanation and the exam objective it maps to, so your prep is verifiable, not guesswork.
+Use the source note to see the exam objective, domain or technical reference behind a question.
 
 - Practice by domain: general security concepts; threats, vulnerabilities and attacks; security architecture; security operations; security program management and oversight
 - Timed mock exams that hide answers until the end, then walk through every missed question
@@ -11,5 +11,5 @@ Contains ads (Google AdMob).
 
 This is an independent study app. It is not affiliated with, sponsored by, or endorsed by CompTIA. CompTIA and Security+ are trademarks of CompTIA, Inc. Questions are original practice material aligned to public exam objectives, not real exam questions.
 
-Terms of Use (EULA): https://roidnet.com/links/app-terms.html
-Privacy Policy: https://roidnet.com/links/app-privacy.html
+Terms of Use (EULA): https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html
+Privacy Policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html

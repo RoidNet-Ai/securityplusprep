@@ -1,4 +1,4 @@
-CompTIA Security+ prep gives you 2,328 original questions across five sections, with explanations, for the SY0-801 exam. Start with the domain you find hardest, or sit a timed mock exam and use the results to plan what to study next.
+CompTIA Security+ prep gives you 2,328 original practice questions across five sections, with explanations, for the SY0-801 exam. Start with the domain you find hardest, or sit a timed mock exam and use the results to plan what to study next.
 
 📚 Work through the five domains
 ✅ General security concepts: review the principles and vocabulary you need before you move on to longer questions.
