@@ -51,7 +51,7 @@ for suf in ('pro_weekly','pro_monthly','pro_yearly'):
                 print(' ACTIVATE',bp['basePlanId'],r.status_code,r.text[:500]); ok=ok and r.ok
         continue
     conv,other=convert(TARGETS[suf])
-    regional=[{'regionCode':rc,'newSubscriberAvailability':True,'price':price} for rc,price in conv.items()]
+    regional=[{'regionCode':rc,'newSubscriberAvailability':True,'price':(price.get('price') if isinstance(price,dict) and 'price' in price else price)} for rc,price in conv.items()]
     if not any(x['regionCode']=='US' for x in regional):
         regional.append({'regionCode':'US','newSubscriberAvailability':True,'price':money(TARGETS[suf])})
     title,desc=TITLES[suf]
@@ -67,11 +67,14 @@ if pid in otps:
     print('pro_lifetime exists')
     for po in otps[pid].get('purchaseOptions',[]):
         if po.get('state')!='ACTIVE':
-            r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions/{po['purchaseOptionId']}:activate",json={})
-            print(' ACTIVATE_OTP',po['purchaseOptionId'],r.status_code,r.text[:500]); ok=ok and r.ok
+            x=json.loads(json.dumps(otps[pid]))
+            for q in x.get('purchaseOptions',[]): q['state']='ACTIVE'
+            rv=(x.get('regionsVersion') or {}).get('version','2026/01')
+            r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':x,'updateMask':'purchaseOptions','regionsVersion':{'version':rv},'latencyTolerance':'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]})
+            print(' ACTIVATE_OTP batchUpdate',po['purchaseOptionId'],r.status_code,r.text[:800]); ok=ok and r.ok
 else:
     conv,other=convert(TARGETS['pro_lifetime'])
-    regional=[{'regionCode':rc,'price':price,'availability':'AVAILABILITY_AVAILABLE'} for rc,price in conv.items()]
+    regional=[{'regionCode':rc,'price':(price.get('price') if isinstance(price,dict) and 'price' in price else price),'availability':'AVAILABILITY_AVAILABLE'} for rc,price in conv.items()]
     if not any(x['regionCode']=='US' for x in regional):
         regional.append({'regionCode':'US','price':money(TARGETS['pro_lifetime']),'availability':'AVAILABILITY_AVAILABLE'})
     title,desc=TITLES['pro_lifetime']
@@ -79,7 +82,10 @@ else:
     r=s.post(B+'/oneTimeProducts',params={'productId':pid,'regionsVersion.version':'2026/01'},json=body)
     print('CREATE_OTP',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
     if r.ok:
-        r=s.post(f'{B}/oneTimeProducts/{pid}/purchaseOptions/buy:activate',json={})
-        print(' ACTIVATE_OTP buy',r.status_code,r.text[:500]); ok=ok and r.ok
+        x=r.json()
+        for q in x.get('purchaseOptions',[]): q['state']='ACTIVE'
+        rv=(x.get('regionsVersion') or {}).get('version','2026/01')
+        r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':x,'updateMask':'purchaseOptions','regionsVersion':{'version':rv},'latencyTolerance':'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]})
+        print(' ACTIVATE_OTP buy batchUpdate',r.status_code,r.text[:800]); ok=ok and r.ok
 print('--- AFTER ---'); inspect()
 sys.exit(0 if ok else 1)
