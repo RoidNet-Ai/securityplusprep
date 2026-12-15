@@ -2,7 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing/billing.dart';
 import '../../core/l10n/digits.dart';
+import '../../core/monetization/free_tier.dart';
+import '../paywall/locked_sheet.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/l10n/plural.dart';
 import '../../core/l10n/strings.dart';
@@ -21,14 +24,35 @@ import '../quiz/session.dart';
   return (mastered: m, total: questions.length);
 }
 
+/// The gate for one domain's bank-ordered questions, from live billing
+/// and progress state.
+FreeTierGate _gateFor(WidgetRef ref, List<Question> domainQuestions) =>
+    FreeTierGate.forDomain(
+      domainQuestions: domainQuestions,
+      pro: ref.watch(billingProvider).pro,
+      rewardedUnlocks: ref.watch(progressProvider).rewardedUnlocks,
+    );
+
 void _startDrill(
     BuildContext context, WidgetRef ref, QuizCategory c, List<Question> qs) {
+  // Home drill is gated like every entry: free users drill the open
+  // questions of the domain, never the locked ones.
+  final gate = FreeTierGate.forDomain(
+    domainQuestions: qs,
+    pro: ref.read(billingProvider).pro,
+    rewardedUnlocks: ref.read(progressProvider).rewardedUnlocks,
+  );
+  final open = gate.unlockedOnly(qs);
+  if (open.isEmpty) {
+    showLockedSheet(context, domainId: c.id);
+    return;
+  }
   ref.read(progressProvider.notifier).setLastCategory(c.id);
   context.push(
     '/quiz',
     extra: QuizConfig(
       title: context.cat(c.id, c.title),
-      questions: List.of(qs)..shuffle(),
+      questions: List.of(open)..shuffle(),
       mode: QuizMode.practice,
       categoryId: c.id,
     ),
@@ -84,12 +108,21 @@ class HomePage extends ConsumerWidget {
             label: context.tr('homeQuickDaily'),
             onTap: () {
               if (all.isEmpty) return;
-              // Same question all day: index from the calendar date.
+              // Same question all day, drawn from the pool this user can
+              // open: a locked question is never the question of the day.
+              final gate = FreeTierGate(
+                bank: all,
+                pro: ref.read(billingProvider).pro,
+                rewardedUnlocks:
+                    ref.read(progressProvider).rewardedUnlocks,
+              );
+              final pool = gate.unlockedOnly(all);
+              if (pool.isEmpty) return;
               final now = DateTime.now();
               final day = DateTime(now.year, now.month, now.day)
                       .millisecondsSinceEpoch ~/
                   86400000;
-              final q = all[(day * 7919) % all.length];
+              final q = pool[(day * 7919) % pool.length];
               context.push('/quiz',
                   extra: QuizConfig(
                     title: context.tr('homeQuickDaily'),
@@ -144,6 +177,7 @@ class _WeakDomainCard extends ConsumerWidget {
     if (pick == null) return const SizedBox.shrink();
     final chosen = pick;
     final qs = all.where((q) => q.categoryId == chosen.id).toList();
+    final gate = _gateFor(ref, qs);
     final tallies = categoryTallies(progress.attempts, progress.correct, byCat);
     final t = tallies[chosen.id] ?? (0, 0);
     final pct = t.$1 == 0 ? 0 : (t.$2 / t.$1 * 100).round();
@@ -191,6 +225,19 @@ class _WeakDomainCard extends ConsumerWidget {
                       style: theme.textTheme.bodyMedium
                           ?.copyWith(color: scheme.onSurfaceVariant),
                     ),
+                    if (gate.lockedCount(chosen.id) > 0) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        context.tr('freeLockedCounts', {
+                          'free':
+                              '${gate.unlockedCount(chosen.id)}',
+                          'locked':
+                              '${gate.lockedCount(chosen.id)}',
+                        }),
+                        style: theme.textTheme.bodySmall
+                            ?.copyWith(color: scheme.onSurfaceVariant),
+                      ),
+                    ],
                     const SizedBox(height: 16),
                     FilledButton(
                       onPressed: qs.isEmpty
@@ -261,6 +308,7 @@ class _DomainRow extends ConsumerWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final empty = qs.isEmpty;
+    final gate = _gateFor(ref, qs);
     final m = _mastery(qs, progress);
     final ratio = m.total == 0 ? 0.0 : m.mastered / m.total;
     final pct = (ratio * 100).round();
@@ -290,10 +338,22 @@ class _DomainRow extends ConsumerWidget {
                     Text(
                         empty
                             ? context.tr('comingSoon')
-                            : context.tr('questionsCount', {
-                                'q': countPhrase(qs.length, countQuestions,
-                                    Localizations.localeOf(context).languageCode),
-                              }),
+                            : gate.lockedCount(category.id) > 0
+                                ? '${context.tr('questionsCount', {
+                                    'q': countPhrase(qs.length, countQuestions,
+                                        Localizations.localeOf(context)
+                                            .languageCode),
+                                  })} · ${context.tr('freeLockedCounts', {
+                                    'free':
+                                        '${gate.unlockedCount(category.id)}',
+                                    'locked':
+                                        '${gate.lockedCount(category.id)}',
+                                  })}'
+                                : context.tr('questionsCount', {
+                                    'q': countPhrase(qs.length, countQuestions,
+                                        Localizations.localeOf(context)
+                                            .languageCode),
+                                  }),
                         style: theme.textTheme.bodySmall
                             ?.copyWith(color: scheme.onSurfaceVariant)),
                   ],
@@ -312,6 +372,13 @@ class _DomainRow extends ConsumerWidget {
                 ),
               ),
             ),
+            if (!empty && gate.lockedCount(category.id) > 0)
+              IconButton(
+                icon: const Icon(Icons.lock_outline, size: 18),
+                tooltip: context.tr('lockedTitle'),
+                onPressed: () =>
+                    showLockedSheet(context, domainId: category.id),
+              ),
             SizedBox(
               width: 44,
               child: Text(localizeDigits('$pct%', Localizations.localeOf(context).languageCode),

@@ -2,7 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing/billing.dart';
 import '../../core/data/question_repository.dart';
+import '../../core/monetization/free_tier.dart';
+import '../paywall/locked_sheet.dart';
 import '../../core/l10n/direction.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
@@ -64,6 +67,15 @@ class _QuestionList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Missed and bookmarked lists are gated like every entry: locked
+    // rows show a lock and open the locked sheet; only open rows start.
+    final all = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    final gate = FreeTierGate(
+      bank: all,
+      pro: ref.watch(billingProvider).pro,
+      rewardedUnlocks: ref.watch(progressProvider).rewardedUnlocks,
+    );
+    final open = gate.unlockedOnly(questions);
     if (questions.isEmpty) {
       // An empty tab with nothing to do is a dead end: offer the way to fill it.
       return Center(
@@ -90,13 +102,23 @@ class _QuestionList extends ConsumerWidget {
         FilledButton.icon(
           icon: const Icon(Icons.play_arrow),
           label: Text(context.tr('practiceStart')),
-          onPressed: () => context.push('/quiz',
-              extra: QuizConfig(
-                title: context.tr('tabReview'),
-                questions: List.of(questions)..shuffle(),
-                mode: QuizMode.practice,
-                categoryId: 'review',
-              )),
+          onPressed: () {
+            if (open.isEmpty) {
+              final locked = gate.lockedOnly(questions);
+              if (locked.isNotEmpty) {
+                showLockedSheet(context,
+                    domainId: locked.first.categoryId);
+              }
+              return;
+            }
+            context.push('/quiz',
+                extra: QuizConfig(
+                  title: context.tr('tabReview'),
+                  questions: List.of(open)..shuffle(),
+                  mode: QuizMode.practice,
+                  categoryId: 'review',
+                ));
+          },
         ),
         const SizedBox(height: 12),
         for (final q in questions)
@@ -109,19 +131,28 @@ class _QuestionList extends ConsumerWidget {
               subtitle: Text(q.source,
                   textDirection: directionFor(q.source),
                   style: Theme.of(context).textTheme.labelSmall),
-              trailing: IconButton(
-                tooltip: context.tr('bookmarkRemove'),
-                icon: const Icon(Icons.bookmark_remove_outlined),
-                onPressed: () =>
-                    ref.read(progressProvider.notifier).toggleBookmark(q.id),
-              ),
-              onTap: () => context.push('/quiz',
-                  extra: QuizConfig(
-                    title: context.tr('tabReview'),
-                    questions: [q],
-                    mode: QuizMode.practice,
-                    categoryId: 'review',
-                  )),
+              trailing: gate.isKnownLocked(q)
+                  ? const Icon(Icons.lock_outline)
+                  : IconButton(
+                      tooltip: context.tr('bookmarkRemove'),
+                      icon: const Icon(Icons.bookmark_remove_outlined),
+                      onPressed: () => ref
+                          .read(progressProvider.notifier)
+                          .toggleBookmark(q.id),
+                    ),
+              onTap: () {
+                if (gate.isKnownLocked(q)) {
+                  showLockedSheet(context, domainId: q.categoryId);
+                  return;
+                }
+                context.push('/quiz',
+                    extra: QuizConfig(
+                      title: context.tr('tabReview'),
+                      questions: [q],
+                      mode: QuizMode.practice,
+                      categoryId: 'review',
+                    ));
+              },
             ),
           ),
         if (footnote != null) ...[

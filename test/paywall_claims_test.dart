@@ -51,9 +51,9 @@ void main() {
         reason: 'a configured store with no entitlement has to gate');
     expect(gating.copyWith(pro: true).gating, isFalse,
         reason: 'a pro user must not meet the paywall');
-    expect(const BillingState().gating, isFalse,
-        reason: 'a build with no store key gates nothing, so the bullet would be '
-            'selling a wall that is not there');
+    expect(const BillingState().gating, isTrue,
+        reason: 'fail-closed: a build with no store key keeps paid content '
+            'locked, so the bullet sells a wall that is really there');
 
     final readAloud = File('lib/core/tts/read_aloud.dart').readAsStringSync();
     expect(readAloud.contains('billing.gating'), isTrue,

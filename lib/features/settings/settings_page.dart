@@ -146,11 +146,24 @@ class SettingsPage extends ConsumerWidget {
           Card(
             child: Column(
               children: [
-                ListTile(
-                  leading: const Icon(Icons.share_outlined),
-                  title: Text(context.tr('settingsShare')),
-                  onTap: () => SharePlus.instance.share(
-                    ShareParams(text: AppConfig.playStoreUrl),
+                Builder(
+                  builder: (tileContext) => ListTile(
+                    leading: const Icon(Icons.share_outlined),
+                    title: Text(context.tr('settingsShare')),
+                    // sharePositionOrigin is required on iPad, where the
+                    // share sheet is a popover anchored to this tile.
+                    onTap: () {
+                      final box =
+                          tileContext.findRenderObject() as RenderBox?;
+                      SharePlus.instance.share(
+                        ShareParams(
+                          text: AppConfig.playStoreUrl,
+                          sharePositionOrigin: box == null
+                              ? null
+                              : box.localToGlobal(Offset.zero) & box.size,
+                        ),
+                      );
+                    },
                   ),
                 ),
                 ListTile(
@@ -172,9 +185,8 @@ class SettingsPage extends ConsumerWidget {
                     }
                   },
                 ),
-                if (ref.watch(billingProvider).configured) ...[
-                  ListTile(
-                    leading: const Icon(Icons.workspace_premium_outlined),
+                ListTile(
+                  leading: const Icon(Icons.workspace_premium_outlined),
                     title: Text(
                       ref.watch(billingProvider).pro
                           ? context.tr('proActive')
@@ -187,7 +199,8 @@ class SettingsPage extends ConsumerWidget {
                             extra: const PaywallArgs(),
                           ),
                   ),
-                  ListTile(
+                  if (ref.watch(billingProvider).configured)
+                    ListTile(
                     leading: const Icon(Icons.restore),
                     title: Text(context.tr('restorePurchases')),
                     onTap: () async {
@@ -204,7 +217,6 @@ class SettingsPage extends ConsumerWidget {
                       );
                     },
                   ),
-                ],
                 ListTile(
                   leading: const Icon(Icons.verified_user_outlined),
                   title: Text(context.tr('settingsAbout')),

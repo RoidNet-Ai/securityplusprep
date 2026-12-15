@@ -6257,7 +6257,7 @@
   },
   {
    "id": "pt-122",
-   "q": "Which UDP port does the Modbus industrial protocol use for its TCP variant's well-known counterpart... which TCP port does Modbus/TCP use?",
+   "q": "Which TCP port does Modbus/TCP use?",
    "choices": [
     "47808",
     "20000",

@@ -10,3 +10,6 @@ Every question shows a clear explanation and the exam objective it maps to, so y
 Contains ads (Google AdMob).
 
 This is an independent study app. It is not affiliated with, sponsored by, or endorsed by CompTIA. CompTIA and Security+ are trademarks of CompTIA, Inc. Questions are original practice material aligned to public exam objectives, not real exam questions.
+
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html

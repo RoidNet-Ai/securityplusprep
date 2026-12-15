@@ -8,7 +8,6 @@
 // ASCII digit that survives outside a Latin token, which is the only way a
 // Latin digit could reach an Arabic screen. It also fails if the converter is
 // ever dropped from the render path, because then every prose number survives.
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';

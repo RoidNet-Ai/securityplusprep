@@ -2,7 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/billing/billing.dart';
 import '../../core/l10n/digits.dart';
+import '../../core/monetization/free_tier.dart';
+import '../../core/state/app_state.dart';
+import '../paywall/paywall_page.dart';
 import '../../core/config/app_config.dart';
 import '../../core/exam/full_mock.dart';
 import '../../core/data/question_repository.dart';
@@ -27,6 +31,26 @@ class ExamPage extends ConsumerWidget {
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     final allAsync = ref.watch(allQuestionsProvider);
     final all = allAsync.value ?? const <Question>[];
+    final billing = ref.watch(billingProvider);
+    final progress = ref.watch(progressProvider);
+    // The free mock is drawn only from the free pool; Pro draws from the
+    // whole bank. One free mock a day: after that the tap is the paywall.
+    final gate = FreeTierGate(
+      bank: all,
+      pro: billing.pro,
+      rewardedUnlocks: progress.rewardedUnlocks,
+    );
+    final open = gate.unlockedOnly(all);
+    final mockBlocked =
+        billing.gating && progress.mocksToday >= AppConfig.freeMocksPerDay;
+    void startMock(QuizConfig config) {
+      if (mockBlocked) {
+        context.push('/paywall',
+            extra: const PaywallArgs(source: PaywallSource.limit));
+        return;
+      }
+      context.push('/quiz', extra: config);
+    }
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('examTitle'))),
@@ -46,17 +70,17 @@ class ExamPage extends ConsumerWidget {
             // about what the student gets. The same paper is what the tap
             // starts, so the label cannot disagree with the run.
             Builder(builder: (context) {
-              final paper = buildFullMock(categories: cats, all: all);
+              final paper = buildFullMock(categories: cats, all: open);
               return _ExamTile(
                 title: context.tr('examFullMock'),
                 count: paper.length,
                 timeSec: AppConfig.debugExamClockSec ??
                     AppConfig.fullMockDurationSec,
                 icon: Icons.workspace_premium_outlined,
+                locked: mockBlocked,
                 onTap: () {
                   if (paper.isEmpty) return;
-                  context.push('/quiz',
-                      extra: QuizConfig(
+                  startMock(QuizConfig(
                         title: context.tr('examFullMock'),
                         questions: paper,
                         mode: QuizMode.exam,
@@ -75,26 +99,32 @@ class ExamPage extends ConsumerWidget {
               ),
             ),
           ],
-          if (all.isNotEmpty)
+          if (open.isNotEmpty)
             _ExamTile(
               title: context.tr('examAllMixed'),
-              count: all.length < 50 ? all.length : 50,
-              timeSec: _timeFor(all.length < 50 ? all.length : 50),
+              count: open.length < 50 ? open.length : 50,
+              timeSec: _timeFor(open.length < 50 ? open.length : 50),
               icon: Icons.shuffle,
+              locked: mockBlocked,
               onTap: () {
-                final n = all.length < 50 ? all.length : 50;
-                context.push('/quiz',
-                    extra: QuizConfig(
-                      title: context.tr('examAllMixed'),
-                      questions: _pick(all, n),
-                      mode: QuizMode.exam,
-                      categoryId: 'mixed',
-                      timeLimitSec: _timeFor(n),
-                    ));
+                final n = open.length < 50 ? open.length : 50;
+                startMock(QuizConfig(
+                  title: context.tr('examAllMixed'),
+                  questions: _pick(open, n),
+                  mode: QuizMode.exam,
+                  categoryId: 'mixed',
+                  timeLimitSec: _timeFor(n),
+                ));
               },
             ),
           for (final c in cats)
-            _CategoryExamTile(category: c, pick: _pick, timeFor: _timeFor),
+            _CategoryExamTile(
+              category: c,
+              pick: _pick,
+              timeFor: _timeFor,
+              mockBlocked: mockBlocked,
+              onStart: startMock,
+            ),
         ],
       ),
     );
@@ -102,31 +132,46 @@ class ExamPage extends ConsumerWidget {
 }
 
 class _CategoryExamTile extends ConsumerWidget {
-  const _CategoryExamTile(
-      {required this.category, required this.pick, required this.timeFor});
+  const _CategoryExamTile({
+    required this.category,
+    required this.pick,
+    required this.timeFor,
+    required this.mockBlocked,
+    required this.onStart,
+  });
   final QuizCategory category;
   final List<Question> Function(List<Question>, int) pick;
   final int Function(int) timeFor;
+  final bool mockBlocked;
+  final void Function(QuizConfig) onStart;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final questions =
         ref.watch(categoryQuestionsProvider(category.id)).value ?? const [];
     if (questions.isEmpty) return const SizedBox.shrink();
-    final n = questions.length < 20 ? questions.length : 20;
+    // A per-domain paper is a mock too: free pool only, same daily limit.
+    final gate = FreeTierGate.forDomain(
+      domainQuestions: questions,
+      pro: ref.watch(billingProvider).pro,
+      rewardedUnlocks: ref.watch(progressProvider).rewardedUnlocks,
+    );
+    final open = gate.unlockedOnly(questions);
+    final n = open.length < 20 ? open.length : 20;
     return _ExamTile(
       title: context.cat(category.id, category.title),
       count: n,
       timeSec: timeFor(n),
       icon: Icons.assignment_outlined,
-      onTap: () => context.push('/quiz',
-          extra: QuizConfig(
-            title: '${context.cat(category.id, context.cat(category.id, category.title))} ${context.tr('examSuffix')}',
-            questions: pick(questions, n),
-            mode: QuizMode.exam,
-            categoryId: category.id,
-            timeLimitSec: timeFor(n),
-          )),
+      locked: mockBlocked,
+      onTap: () => onStart(QuizConfig(
+        title:
+            '${context.cat(category.id, context.cat(category.id, category.title))} ${context.tr('examSuffix')}',
+        questions: pick(open, n),
+        mode: QuizMode.exam,
+        categoryId: category.id,
+        timeLimitSec: timeFor(n),
+      )),
     );
   }
 }
@@ -138,12 +183,17 @@ class _ExamTile extends StatelessWidget {
     required this.timeSec,
     required this.icon,
     required this.onTap,
+    this.locked = false,
   });
   final String title;
   final int count;
   final int timeSec;
   final IconData icon;
   final VoidCallback onTap;
+
+  /// Today's free mock is used: the tile shows a lock and taps to the
+  /// paywall instead of starting another paper.
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -161,7 +211,7 @@ class _ExamTile extends StatelessWidget {
         title: Text(title),
         subtitle: Text(localizeDigits('$countStr  ·  $minStr',
             Localizations.localeOf(context).languageCode)),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: Icon(locked ? Icons.lock_outline : Icons.chevron_right),
         onTap: onTap,
       ),
     );

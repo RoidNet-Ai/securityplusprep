@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'revenuecat_store.dart';
@@ -7,8 +9,10 @@ import '../state/app_state.dart';
 
 /// RevenueCat public SDK keys are passed at build time, for example
 /// `--dart-define=RC_ANDROID_KEY=goog_xxx --dart-define=RC_IOS_KEY=appl_xxx`.
-/// Without a key for the current platform billing stays off: nothing is
-/// gated and no paywall is shown, so a build without keys never locks users.
+/// Fail-closed: without a key for the current platform, on a configure
+/// failure or offline, paid content stays LOCKED and the free tier stays
+/// open. Only a Pro entitlement (live, or cached from an earlier one)
+/// unlocks paid content; a missing key never unlocks it.
 class BillingConfig {
   BillingConfig._();
 
@@ -41,6 +45,7 @@ class BillingState {
   const BillingState({
     this.configured = false,
     this.pro = false,
+    this.ready = false,
     this.current,
     this.welcome,
     this.loading = false,
@@ -49,17 +54,25 @@ class BillingState {
 
   final bool configured;
   final bool pro;
+
+  /// True once the first entitlement check has settled (configured or
+  /// not, success or failure). Before that, [pro] is only the cached
+  /// value: a blocked screen waits for ready instead of flashing paid
+  /// content or bouncing a subscriber whose entitlement is still loading.
+  final bool ready;
   final StoreOfferings? current;
   final StoreOfferings? welcome;
   final bool loading;
   final String? error;
 
-  /// True when free-tier limits and paywalls apply.
-  bool get gating => configured && !pro;
+  /// True when free-tier limits and paywalls apply. Fail-closed: this is
+  /// simply "not Pro", whether or not a store is configured.
+  bool get gating => !pro;
 
   BillingState copyWith({
     bool? configured,
     bool? pro,
+    bool? ready,
     StoreOfferings? current,
     StoreOfferings? welcome,
     bool? loading,
@@ -69,6 +82,7 @@ class BillingState {
       BillingState(
         configured: configured ?? this.configured,
         pro: pro ?? this.pro,
+        ready: ready ?? this.ready,
         current: current ?? this.current,
         welcome: welcome ?? this.welcome,
         loading: loading ?? this.loading,
@@ -78,6 +92,14 @@ class BillingState {
 
 class BillingNotifier extends Notifier<BillingState> {
   static const _proKey = 'pro_cached';
+
+  final Completer<void> _readyCompleter = Completer<void>();
+
+  /// Settles when the first entitlement check has finished, however it
+  /// finished. A caller that must not show a paywall to a subscriber
+  /// (the one post-onboarding paywall) awaits this first, with its own
+  /// timeout; after the timeout the gate is fail-closed.
+  Future<void> ensureReady() => _readyCompleter.future;
 
   @override
   BillingState build() {
@@ -96,13 +118,23 @@ class BillingNotifier extends Notifier<BillingState> {
   Future<void> _init() async {
     try {
       await _store.configure();
-      if (!_store.configured) return;
+      if (!_store.configured) {
+        // No key: fail-closed. pro keeps its cached value, paid stays
+        // locked for everyone else, and the check has settled.
+        state = state.copyWith(ready: true);
+        return;
+      }
       state = state.copyWith(configured: true);
       _store.onEntitlementChanged(_setPro);
       _setPro(await _store.hasEntitlement());
+      state = state.copyWith(ready: true);
       await refreshOfferings();
     } catch (_) {
-      state = state.copyWith(error: 'init');
+      // Configure/entitlement failure (offline included): fail-closed,
+      // and a cached Pro entitlement is NOT cleared by the failure.
+      state = state.copyWith(error: 'init', ready: true);
+    } finally {
+      if (!_readyCompleter.isCompleted) _readyCompleter.complete();
     }
   }
 

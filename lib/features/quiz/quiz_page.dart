@@ -9,6 +9,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/direction.dart';
 import '../../core/config/app_config.dart';
+import '../../core/data/question_repository.dart';
+import '../../core/monetization/free_tier.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
@@ -38,21 +40,29 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   // Match items: left row -> chosen right original index; right display order.
   final Map<int, int?> _matchSel = {};
   List<int> _rightsOrder = [];
-  late final Stopwatch _watch;
+  final Stopwatch _watch = Stopwatch();
   Timer? _timer;
   int? _secondsLeft;
+  bool _clockStarted = false;
+  bool _redirected = false;
+  bool _finished = false;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _limitHit()) {
-        context.pushReplacement('/paywall',
-            extra: const PaywallArgs(source: PaywallSource.limit));
-      }
-    });
     _initItem(config.questions[_index]);
-    _watch = Stopwatch()..start();
+    // No one-shot gate check here: initState can run before billing has
+    // settled, which is how a locked session used to slip through (and
+    // how a subscriber could be bounced). build() re-checks on every
+    // billing/progress/bank change instead.
+  }
+
+  /// The exam clock starts on the first unblocked frame, so time spent
+  /// waiting for the entitlement check is not exam time.
+  void _ensureClock() {
+    if (_clockStarted) return;
+    _clockStarted = true;
+    _watch.start();
     final limit = widget.config.timeLimitSec;
     if (limit != null) {
       _secondsLeft = limit;
@@ -132,12 +142,28 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         .recordAnswer(q.id, q.isCorrect(sel));
   }
 
-  /// Free tier: weak-area drills are Pro, and one full mock exam per day.
-  bool _limitHit() {
-    if (!ref.read(billingProvider).gating) return false;
-    if (config.proOnly) return true;
-    return config.mode == QuizMode.exam &&
-        ref.read(progressProvider).examsToday >= AppConfig.freeMocksPerDay;
+  /// Why this session is blocked for a free user, or null when it may
+  /// run. The backstop behind every entry point: Pro modes, any locked
+  /// bank question in the pool, and the one-free-mock-a-day limit
+  /// (challenge/diagnostic are Pro and never consume the free mock).
+  ({String? domainId})? _blockedBy(
+      BillingState billing, ProgressData progress, List<Question> bank) {
+    if (!billing.gating) return null;
+    if (config.proOnly) return (domainId: null);
+    final gate = FreeTierGate(
+      bank: bank,
+      pro: billing.pro,
+      rewardedUnlocks: progress.rewardedUnlocks,
+    );
+    final locked = gate.lockedOnly(config.questions);
+    if (locked.isNotEmpty) return (domainId: locked.first.categoryId);
+    final isMock = config.mode == QuizMode.exam &&
+        config.categoryId != 'challenge' &&
+        config.categoryId != 'diagnostic';
+    if (isMock && progress.mocksToday >= AppConfig.freeMocksPerDay) {
+      return (domainId: null);
+    }
+    return null;
   }
 
   void _next() {
@@ -152,6 +178,8 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   }
 
   Future<void> _finish() async {
+    if (_finished) return;
+    _finished = true;
     _timer?.cancel();
     final outcome = QuizOutcome(
       config: config,
@@ -203,8 +231,34 @@ class _QuizPageState extends ConsumerState<QuizPage> {
 
   @override
   Widget build(BuildContext context) {
-    final q = config.questions[_index];
     final progress = ref.watch(progressProvider);
+    final billing = ref.watch(billingProvider);
+    final bank = ref.watch(allQuestionsProvider).value ?? const <Question>[];
+    // Finishing records the mock, which makes mocksToday hit the limit;
+    // that must land on results, not bounce this route to the paywall.
+    final blocked = _finished ? null : _blockedBy(billing, progress, bank);
+    if (blocked != null) {
+      // Never render paid content. While billing is still settling, wait
+      // (a subscriber whose entitlement is loading is not bounced); once
+      // settled and still blocked, replace this route with the paywall.
+      // Rebuilds from billing changes re-run this check, so Pro arriving
+      // late unblocks the session in place.
+      if (billing.ready && !_redirected) {
+        _redirected = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) {
+            context.pushReplacement('/paywall',
+                extra: PaywallArgs(
+                    source: PaywallSource.limit,
+                    domainId: blocked.domainId));
+          }
+        });
+      }
+      return const Scaffold(
+          body: Center(child: CircularProgressIndicator()));
+    }
+    _ensureClock();
+    final q = config.questions[_index];
     final bookmarked = progress.bookmarks.contains(q.id);
     final isExam = config.mode == QuizMode.exam;
 

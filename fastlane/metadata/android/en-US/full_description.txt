@@ -33,3 +33,6 @@ Questions are written in English. Most explanations are also available in Arabic
 This is independent study material for CompTIA Security+ SY0-801. CompTIA and Security+ are trademarks of CompTIA, Inc. This app is not affiliated with, sponsored by or endorsed by CompTIA. The questions are original exercises mapped to published exam objectives, not real exam questions. Check the official exam guide separately for current exam requirements and use your practice results to guide your study rather than as a promise that you will pass.
 
 For support and inquiries: info@roidnet.com
+
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html

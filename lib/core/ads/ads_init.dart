@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -44,12 +45,13 @@ class AdsInit {
   /// Starts the ads path. Never throws: an unconfigured, refused or failing
   /// build runs with ads off.
   ///
-  /// [askConsent], [initialize] and [configured] are the seams the tests drive
-  /// a refusal and a success through.
+  /// [askConsent], [askTracking], [initialize] and [configured] are the
+  /// seams the tests drive a refusal and a success through.
   static Future<AdsState> start({
     Future<bool> Function()? askConsent,
     Future<bool> Function()? canRequestAds,
     Future<void> Function()? initialize,
+    Future<bool> Function()? askTracking,
     bool? configured,
   }) async {
     adsReady.value = false;
@@ -59,8 +61,21 @@ class AdsInit {
       debugPrint(logLine);
       return state;
     }
-    // iOS: non-personalised only, so no prompt and no identifier.
+    // iOS: App Tracking Transparency first, before consent and before the
+    // ads SDK initialises, like the sibling apps. Authorised means
+    // personalised ads may be requested; denied, restricted or an ATT
+    // failure means non-personalised only. Android has no ATT prompt.
     AdConfig.nonPersonalized = defaultTargetPlatform == TargetPlatform.iOS;
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      try {
+        final authorised = await (askTracking ?? _askTracking)();
+        AdConfig.nonPersonalized = !authorised;
+        debugPrint('$logTag: trackingAuthorised=$authorised');
+      } catch (e) {
+        AdConfig.nonPersonalized = true;
+        debugPrint('$logTag: tracking request failed $e');
+      }
+    }
     final check =
         canRequestAds ?? () => ConsentInformation.instance.canRequestAds();
     var allowed = false;
@@ -103,9 +118,19 @@ class AdsInit {
     return state;
   }
 
+  /// The ATT prompt. True only when the user authorised tracking; every
+  /// other status (denied, restricted, not determined) is non-personalised.
+  static Future<bool> _askTracking() async {
+    var status =
+        await AppTrackingTransparency.trackingAuthorizationStatus;
+    if (status == TrackingStatus.notDetermined) {
+      status = await AppTrackingTransparency.requestTrackingAuthorization();
+    }
+    return status == TrackingStatus.authorized;
+  }
+
   /// Consent where it is required (EEA/UK), awaited, and whether the SDK may
-  /// request ads afterwards. iOS asks for no tracking permission, so ads there
-  /// are non-personalised.
+  /// request ads afterwards.
   static Future<bool> _askConsent() async {
     await _updateConsentInfo(retries: 1);
     await ConsentForm.loadAndShowConsentFormIfRequired((FormError? e) {

@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/rewarded_ad.dart';
 import '../../core/billing/billing.dart';
+import '../../core/config/app_config.dart';
 import '../../core/billing/store.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/money.dart';
@@ -13,9 +15,17 @@ import '../../core/state/app_state.dart';
 enum PaywallSource { onboarding, result, limit, settings }
 
 class PaywallArgs {
-  const PaywallArgs({this.source = PaywallSource.settings, this.welcome = false});
+  const PaywallArgs({
+    this.source = PaywallSource.settings,
+    this.welcome = false,
+    this.domainId,
+  });
   final PaywallSource source;
   final bool welcome;
+
+  /// The domain a locked tap came from, when there is one: the paywall
+  /// then also offers the rewarded-ad unlock for that domain.
+  final String? domainId;
 }
 
 class PaywallPage extends ConsumerStatefulWidget {
@@ -54,22 +64,37 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     return pk.keys.isEmpty ? '' : pk.keys.first;
   }
 
+  // Closing is closing. No welcome-offer chaining: the paywall shows at
+  // most once after onboarding, and after that only on a locked tap, a
+  // blocked exam, or from Settings.
   Future<void> _close() async {
-    final billing = ref.read(billingProvider);
-    final progress = ref.read(progressProvider);
-    final notifier = ref.read(progressProvider.notifier);
-    // One-time welcome offer when the first paywall is closed.
-    if (!widget.args.welcome &&
-        !progress.welcomeShown &&
-        billing.welcome != null &&
-        billing.welcome!.plans.isNotEmpty) {
-      await notifier.markPaywall(welcome: true);
-      if (!mounted) return;
-      context.pushReplacement('/paywall',
-          extra: PaywallArgs(source: widget.args.source, welcome: true));
-      return;
+    if (mounted && context.canPop()) context.pop();
+  }
+
+  bool _watchingAd = false;
+
+  Future<void> _watchAd(String domainId) async {
+    if (_watchingAd) return;
+    setState(() => _watchingAd = true);
+    final earned = await ref.read(rewardedAdRunnerProvider)();
+    if (!mounted) return;
+    if (earned) {
+      await ref
+          .read(progressProvider.notifier)
+          .addRewardedUnlock(domainId, AppConfig.rewardedUnlockCount);
     }
-    if (mounted) context.pop();
+    if (!mounted) return;
+    setState(() => _watchingAd = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          earned
+              ? context.tr('adRewardEarned',
+                  {'n': '${AppConfig.rewardedUnlockCount}'})
+              : context.tr('adUnavailable'),
+        ),
+      ),
+    );
   }
 
   /// The per-week and per-month notes are amounts the app works out itself, not
@@ -223,6 +248,17 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                         : context.tr('ctaContinue'),
                   ),
                 ),
+              if (widget.args.domainId != null) ...[
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.ondemand_video_outlined),
+                  label: Text(context.tr('watchAdUnlock',
+                      {'n': '${AppConfig.rewardedUnlockCount}'})),
+                  onPressed: _watchingAd
+                      ? null
+                      : () => _watchAd(widget.args.domainId!),
+                ),
+              ],
               if (billing.error == 'purchase' || billing.error == 'restore')
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
@@ -355,33 +391,4 @@ class _PlanCard extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Shows the paywall once after the first practice result, and nothing
-/// otherwise. Place it inside a results screen.
-class FirstResultPaywallTrigger extends ConsumerStatefulWidget {
-  const FirstResultPaywallTrigger({super.key});
-
-  @override
-  ConsumerState<FirstResultPaywallTrigger> createState() => _FrtState();
-}
-
-class _FrtState extends ConsumerState<FirstResultPaywallTrigger> {
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(const Duration(milliseconds: 1800), () async {
-      if (!mounted) return;
-      final billing = ref.read(billingProvider);
-      final progress = ref.read(progressProvider);
-      if (!billing.gating || progress.resultPaywallShown) return;
-      await ref.read(progressProvider.notifier).markPaywall(result: true);
-      if (!mounted) return;
-      context.push('/paywall',
-          extra: const PaywallArgs(source: PaywallSource.result));
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) => const SizedBox.shrink();
 }

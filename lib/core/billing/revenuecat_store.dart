@@ -79,8 +79,18 @@ class RevenueCatStore implements StoreGateway {
     try {
       final all = await Purchases.getOfferings();
       Package? chosen;
-      for (final p in all.current?.availablePackages ?? const <Package>[]) {
-        if (p.storeProduct.identifier == plan.id) chosen = p;
+      // Search EVERY offering, not only the current one: a welcome-offer
+      // plan lives in its own offering, and looking only at current made
+      // buying it report a false purchase failure.
+      for (final offering in all.all.values) {
+        for (final p in offering.availablePackages) {
+          if (p.storeProduct.identifier == plan.id) chosen = p;
+        }
+      }
+      if (chosen == null) {
+        for (final p in all.current?.availablePackages ?? const <Package>[]) {
+          if (p.storeProduct.identifier == plan.id) chosen = p;
+        }
       }
       if (chosen == null) return PurchaseOutcome.failed;
       final result = await Purchases.purchase(PurchaseParams.package(chosen));
