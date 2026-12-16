@@ -1,1 +1,7 @@
-First release.
+What's New in Version 1.0
+
+- 2,328 Security+ SY0-801 practice questions with explanations
+- Timed mock exams and a missed-question review queue
+- Practice by domain, with bookmarks, search and statistics
+- Free starter questions in every domain
+- If you enjoy the app, a rating on the App Store helps us keep improving.
