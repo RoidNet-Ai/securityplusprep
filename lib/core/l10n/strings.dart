@@ -267,7 +267,9 @@ class Strings {
       'restoreNone': 'No purchases found to restore',
       'legalSub': 'Weekly, monthly and yearly plans renew automatically at the price shown until you cancel. Payment is charged to your store account. If it includes a free trial, you are charged when the trial ends unless you cancel before. The store shows the trial length and the charge date before you confirm. Manage or cancel any time in your store account settings.',
       'legalOneOff': 'One-time payment charged to your store account. It does not renew.',
-      'welcomeOffer': 'One-time welcome offer',
+      'welcomeOffer': 'Special discount offer',
+      'plan_sec_pro_monthly': 'Monthly (discount)',
+      'plan_sec_pro_yearly': 'Yearly (discount)',
       'lockedTitle': 'This is locked in the free tier',
       'lockedBody': '{free} of {total} questions in this domain are open. {locked} are locked.',
       'lockedProBody': 'This mode is part of Pro. Free keeps 100 questions in every domain and one mock exam a day.',
@@ -540,7 +542,9 @@ Every question still carries its own explanation and source reference. A short s
       'restoreNone': 'No hay compras para restaurar',
       'legalSub': 'Los planes semanal, mensual y anual se renuevan automáticamente al precio indicado hasta que los canceles. El pago se carga a tu cuenta de la tienda. Si incluye prueba gratis, se te cobra cuando termina la prueba, salvo que canceles antes. La tienda muestra la duración de la prueba y la fecha del cobro antes de que confirmes. Gestiona o cancela cuando quieras en los ajustes de tu cuenta de la tienda.',
       'legalOneOff': 'Pago único cargado a tu cuenta de la tienda. No se renueva.',
-      'welcomeOffer': 'Oferta de bienvenida, una sola vez',
+      'welcomeOffer': 'Oferta especial con descuento',
+      'plan_sec_pro_monthly': 'Mensual (descuento)',
+      'plan_sec_pro_yearly': 'Anual (descuento)',
       'lockedTitle': 'Esto está bloqueado en el nivel gratuito',
       'lockedBody': '{free} de {total} preguntas de este dominio están abiertas. {locked} están bloqueadas.',
       'lockedProBody': 'Este modo es parte de Pro. Gratis incluye 100 preguntas en cada dominio y un examen de práctica al día.',
@@ -631,8 +635,8 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'openFailed': 'تعذر فتح الرابط',
       'homeMore': 'مزيد من التدريب',
       'homeReadiness': 'الجاهزية',
-      // {q} is the count with its noun already inflected for Arabic (٣ أسئلة,
-      // ١١ سؤالًا, سؤال واحد); the other languages keep their own {n} template.
+      // {q} is the count with its noun already inflected for Arabic (3 أسئلة,
+      // 11 سؤالًا, سؤال واحد); the other languages keep their own {n} template.
       'homeOfBank': 'أجبت عن {done} من {q}',
       'homeContinue': 'متابعة',
       'homeDailyGoal': 'الهدف اليومي',
@@ -641,15 +645,15 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'homeCategories': 'الدراسة حسب القسم',
       'homeQuickExam': 'محاكي الاختبار',
       'weakestTitle': 'أضعف مجال',
-      'weakestAccuracy': 'دقة {pct}٪',
+      'weakestAccuracy': 'دقة {pct}%',
       'homeQuickMissed': 'الأسئلة الخاطئة',
       'homeQuickDaily': 'سؤال اليوم',
       'bookmarkAdd': 'احفظ هذا السؤال',
       'bookmarkRemove': 'أزل الحفظ',
       'readAloud': 'قراءة بصوت عالٍ (برو)',
       'smartChallenge': 'التحدي',
-      'smartChallengeSub': '٢٠ سؤالًا بوقت محدد من نقاط ضعفك',
-      'smartChallengeBadge': 'نلت شارة التحدي: ٩٠٪ أو أكثر مرتين',
+      'smartChallengeSub': '20 سؤالًا بوقت محدد من نقاط ضعفك',
+      'smartChallengeBadge': 'نلت شارة التحدي: 90% أو أكثر مرتين',
       'practiceTileSub': '{q}  ·  أُنجز {a}/{n}  ·  {m} خاطئة',
       'doneN': 'أُنجز {n}',
       'reminderSetting': 'تذكير الدراسة اليومي',
@@ -665,7 +669,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'questionsCount': '{q}',
       'practiceTitle': 'التدريب',
       'smartModes': 'أوضاع سريعة',
-      'smartRandom': 'عشوائي ٢٠',
+      'smartRandom': 'عشوائي 20',
       'smartRandomSub': 'أسئلة متنوعة من كل الأقسام',
       'smartPbq': 'الأسئلة التطبيقية',
       'smartPbqSub': 'رتّب الخطوات وطابق الأزواج',
@@ -674,10 +678,10 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'smartSaved': 'الأسئلة المحفوظة',
       'smartSavedSub': 'إشاراتك المرجعية',
       'smartDiagnostic': 'اختبار تشخيصي',
-      'smartDiagnosticSub': '٣٠ سؤالًا متنوعًا بوقت محدد ودون عرض الإجابات حتى النهاية',
+      'smartDiagnosticSub': '30 سؤالًا متنوعًا بوقت محدد ودون عرض الإجابات حتى النهاية',
       'smartEmpty': 'لا شيء هنا بعد، أجب عن بعض الأسئلة أولًا.',
       'homePassChance': 'تقدير تقدمك في التدريب',
-      'homePassChanceNeed': 'أجب عن ٢٠ سؤالًا لترى التقدير',
+      'homePassChanceNeed': 'أجب عن 20 سؤالًا لترى التقدير',
       'homePassChanceNote': 'يعتمد على دقتك ومقدار ما غطيته من بنك الأسئلة، تقدير وليس توقعًا.',
       'practiceStart': 'ابدأ التدريب',
       'practiceAll': 'كل الأسئلة',
@@ -700,7 +704,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'endSession': 'إنهاء الجلسة',
       'timeLeft': 'المتبقي {time}',
       'examTitle': 'محاكي الاختبار',
-      'examSubtitle': 'بوقت محدد ودون عرض الإجابات حتى النهاية، درجة النجاح: {pct}٪، مثل الاختبار الحقيقي.',
+      'examSubtitle': 'بوقت محدد ودون عرض الإجابات حتى النهاية، درجة النجاح: {pct}%، مثل الاختبار الحقيقي.',
       'examQuestions': '{q}',
       'examMinutes': 'نحو {q}',
       'examStart': 'ابدأ الاختبار',
@@ -711,7 +715,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'resultsPassed': 'لقد نجحت',
       'resultsFailed': 'واصل التدريب',
       'resultsScore': '{correct} / {total} صحيحة',
-      'resultsPct': '{pct}٪',
+      'resultsPct': '{pct}%',
       'resultsReview': 'مراجعة الإجابات',
       'resultsRetryMissed': 'أعد الخاطئة',
       'resultsNewSession': 'جلسة جديدة',
@@ -780,12 +784,12 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'dateSub': 'نستخدم ذلك لضبط وتيرة دراستك.',
       'date_soon': 'خلال أسبوعين',
       'date_month': 'خلال شهر',
-      'date_later': 'بعد شهر إلى ٣ أشهر',
+      'date_later': 'بعد شهر إلى 3 أشهر',
       'date_none': 'لا موعد بعد',
       'goalTitle': 'اختر هدفًا يوميًا',
       'goalSub': 'عادة يومية صغيرة أفضل من مذاكرة اللحظة الأخيرة.',
       // Two counts in one sentence, so each arrives already inflected: {q} is
-      // "٣ أسئلة" or "سؤال واحد", {d} is "١٤ يومًا" or "يوم واحد".
+      // "3 أسئلة" or "سؤال واحد", {d} is "14 يومًا" or "يوم واحد".
       'goalPlan': '{q} يوميًا تغطي كل الأسئلة وعددها {total} في نحو {d}.',
       'paywallTitle': 'افتح كل شيء لاختبارك',
       'paywallLimitTitle': 'استخدمت اختبار اليوم التجريبي المجاني',
@@ -815,7 +819,9 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'restoreNone': 'لا توجد مشتريات لاستعادتها',
       'legalSub': 'تتجدد الاشتراكات الأسبوعية والشهرية والسنوية تلقائيًا بالسعر المعروض حتى تلغيها، ويُخصم المبلغ من حسابك في المتجر، وإذا تضمّن تجربة مجانية فسيُخصم المبلغ عند انتهائها ما لم تلغِ قبل ذلك، يعرض المتجر مدة التجربة وتاريخ الخصم قبل أن تؤكد، يمكنك الإدارة أو الإلغاء في أي وقت من إعدادات حسابك في المتجر.',
       'legalOneOff': 'دفعة واحدة تُخصم من حسابك في المتجر، لا تتجدد.',
-      'welcomeOffer': 'عرض ترحيبي لمرة واحدة',
+      'welcomeOffer': 'عرض خصم خاص',
+      'plan_sec_pro_monthly': 'شهري (خصم)',
+      'plan_sec_pro_yearly': 'سنوي (خصم)',
       'lockedTitle': 'هذا مقفل في المستوى المجاني',
       'lockedBody': '{free} من {total} سؤال في هذا المجال مفتوحة، و{locked} مقفلة.',
       'lockedProBody': 'هذا الوضع جزء من «برو». المجاني يشمل 100 سؤال في كل مجال واختبارًا تجريبيًا واحدًا يوميًا.',
@@ -836,7 +842,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
       'cat_d3': 'البنية الأمنية',
       'cat_d4': 'العمليات الأمنية',
       'cat_d5': 'إدارة برامج الأمن',
-      'guide_d1_title': '''المفاهيم الأمنية العامة (١٦٪)''',
+      'guide_d1_title': '''المفاهيم الأمنية العامة (16%)''',
       'guide_d1_body': '''هذا المجال أساس الاختبار: أنواع الضوابط الأمنية، وإدارة التغيير، والحلول التشفيرية.
 
 طريقة الدراسة:
@@ -847,7 +853,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
 الفرق بين تمليح التجزئة وإطالة المفتاح.
 المتماثل مقابل غير المتماثل.
 لماذا تسبق موافقات التغيير النشر.''',
-      'guide_d2_title': '''التهديدات والثغرات والهجمات (٢٤٪)''',
+      'guide_d2_title': '''التهديدات والثغرات والهجمات (24%)''',
       'guide_d2_body': '''أكبر مجال بعد العمليات: جهات التهديد، ونواقل الهجوم، ومؤشرات النشاط الخبيث، والثغرات، ومخاطر الذكاء الاصطناعي.
 
 طريقة الدراسة:
@@ -858,7 +864,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
 انتبه إلى:
 الفرق بين أصناف الثغرات: حقن قواعد البيانات، والبرمجة النصية عبر المواقع، وتزوير الطلبات من الخادم، واجتياز المسار.
 الفرق بينها وبين دوافع جهات التهديد.''',
-      'guide_d3_title': '''البنية الأمنية (١٩٪)''',
+      'guide_d3_title': '''البنية الأمنية (19%)''',
       'guide_d3_body': '''الأمان من جهة التصميم: نماذج البنية، والبنية التحتية الآمنة، وحماية البيانات، والمرونة والتعافي.
 معظم أسئلة المنافذ والبروتوكولات هنا.
 
@@ -871,7 +877,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
 مستويات مصفوفات الأقراص.
 أنواع النسخ الاحتياطي.
 مستويات المواقع (الساخن والدافئ والبارد): تختلف فقط في الكلفة مقابل سرعة التعافي.''',
-      'guide_d4_title': '''العمليات الأمنية (٢٧٪)''',
+      'guide_d4_title': '''العمليات الأمنية (27%)''',
       'guide_d4_body': '''أكبر مجال: التحصين، والمراقبة، وإدارة الثغرات، والهوية والوصول، والتشغيل الآلي، والاستجابة للحوادث، والتحقيقات.
 
 طريقة الدراسة:
@@ -885,7 +891,7 @@ Cada pregunta sigue llevando su explicacion y su referencia de origen. Hay una g
 التنسيق والأتمتة والاستجابة.
 التعامل مع الأدلة: ترتيب التطاير وسلسلة الحفظ.
 ترتيب معالجة الثغرات: تحديد، ثم أولوية، ثم معالجة، ثم تحقق.''',
-      'guide_d5_title': '''إدارة برامج الأمن والإشراف (١٤٪)''',
+      'guide_d5_title': '''إدارة برامج الأمن والإشراف (14%)''',
       'guide_d5_body': '''جانب الأعمال: الحوكمة، والمخاطر، والامتثال، ومخاطر الأطراف الثالثة، والتدقيق، والتوعية الأمنية.
 
 طريقة الدراسة:
