@@ -34,8 +34,7 @@ class AppConfig {
   // Links (all external links carry UTM tracking).
   static const String website =
       'https://roidnet.com/?utm_source=$packageSuffix';
-  static const String whatsapp =
-      'https://wa.me/905510185488?utm_source=$packageSuffix';
+  static const String whatsapp = 'https://wa.me/963933025098';
   static const String playStoreUrl =
       'https://play.google.com/store/apps/details?id=$packageName&utm_source=$packageSuffix';
 
@@ -100,8 +99,7 @@ class AppConfig {
       'https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/'
       'efe4d00ab0b7980a594b83edf67db802/'
       'CompTIA_Security__SY0-801_Exam_Objectives__2.0_.pdf';
-  static const String whatsappNumber = '+905510185488';
-  static const String contactPhone = '+905510185488';
+  static const String whatsappNumber = '+963933025098';
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';
     final waName = appName;
