@@ -22,7 +22,9 @@ class BillingConfig {
   /// Entitlement identifier configured in RevenueCat.
   static const String entitlement = 'pro';
 
-  /// Offering identifier of the one-time welcome offer (optional).
+  /// Offering identifier of the discount offer shown when the first
+  /// paywall is closed. 'welcome' is read as a fallback name.
+  static const String discountOffering = 'discount';
   static const String welcomeOffering = 'welcome';
 
   static String get apiKey {
@@ -37,8 +39,26 @@ class BillingConfig {
   static const String yearly = 'pro_yearly';
   static const String lifetime = 'pro_lifetime';
 
-  /// The plan kinds the paywall orders and labels.
-  static const List<String> kinds = [weekly, monthly, yearly, lifetime];
+  /// Discount plans, shown only on the offer that follows closing the
+  /// first paywall. Real store products (Play sec_pro_monthly:monthly
+  /// and sec_pro_yearly:yearly, Apple com.roidnet.securityplusprep.
+  /// sec_pro_monthly / .sec_pro_yearly), priced below the regular plans.
+  static const String discountMonthly = 'sec_pro_monthly';
+  static const String discountYearly = 'sec_pro_yearly';
+
+  /// The plan kinds the paywall orders and labels. Discount kinds come
+  /// first so id matching prefers them: sec_pro_monthly contains
+  /// pro_monthly as a substring.
+  static const List<String> kinds = [
+    discountMonthly,
+    discountYearly,
+    weekly,
+    monthly,
+    yearly,
+    lifetime,
+  ];
+
+  static const List<String> discountKinds = [discountMonthly, discountYearly];
 }
 
 class BillingState {
