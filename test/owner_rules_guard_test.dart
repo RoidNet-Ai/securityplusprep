@@ -74,8 +74,8 @@ void main() {
     expect(paywall, contains('welcome: true'));
     expect(paywall, contains("context.go('/home')"));
     final billing = read('lib/core/billing/billing.dart');
-    expect(billing, contains('sec_pro_monthly'));
-    expect(billing, contains('sec_pro_yearly'));
+    expect(billing, contains('pro_yearly_discount'));
+    expect(billing, contains('pro_lifetime_discount'));
   });
 
   test('rewarded entry visible on Home before free quota ends', () {
