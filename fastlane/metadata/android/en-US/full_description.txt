@@ -18,7 +18,7 @@ After you answer a practice question, read its explanation and source note. Some
 ⏱️ Sit a timed mock exam
 Use the timed mode when you want to practice moving through a set without seeing the answers after each question. The answers stay hidden until the end, so you can finish the session before you check how you did.
 
-Look at the missed questions after the mock. If several came from the same domain, go back to that domain and read the explanations before you start another timed session. If you knew the topic but rushed the question, pay attention to conditions and wording in your next practice round.
+Look at the missed questions after the mock. If several came from the same domain, go back to that domain and read the explanations before you start another timed session.
 
 🔖 Make your next review shorter
 The missed-question queue gives you a place to return to mistakes instead of hunting through the entire bank. Keep questions that need another look in your bookmarks, and use search for a quick refresher on a specific term. You can use any of these tools without starting a new mock exam.
@@ -27,7 +27,10 @@ The missed-question queue gives you a place to return to mistakes instead of hun
 If you have a short break, start with a domain or return to a bookmarked question. Save timed mocks for a stretch of time when you can finish a set and look at the results. A useful review does not need to cover every topic at once: one explanation can tell you which exam objective needs a closer look.
 
 🌐 Study in English, wherever you are
-Questions are written in English. Most explanations are also available in Arabic; when there is no Arabic translation, the app shows the English explanation. The study bank is available offline, so you can read explanations or practice on a commute without depending on a connection. The app interface is available in English, Arabic and Spanish. The app contains advertising.
+Questions are written in English. Most explanations are also available in Arabic; when there is no Arabic translation, the app shows the English explanation. The study bank is available offline, so you can read explanations or practice on a commute without depending on a connection. The app interface is available in English, Arabic and Spanish.
+
+🎁 Start free, upgrade when ready
+Part of every section is open without payment (100 questions per section). A rewarded ad can unlock extra questions. Pro unlocks the full question bank and all mock exams, and removes all ads. The free version contains ads (Google AdMob). No account needed.
 
 ℹ️ Know what you are practicing
 This is independent study material for CompTIA Security+ SY0-801. CompTIA and Security+ are trademarks of CompTIA, Inc. This app is not affiliated with, sponsored by or endorsed by CompTIA. The questions are original exercises mapped to published exam objectives, not real exam questions. Check the official exam guide separately for current exam requirements and use your practice results to guide your study rather than as a promise that you will pass.
