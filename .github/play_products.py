@@ -62,7 +62,7 @@ for suf in ('pro_weekly','pro_monthly','pro_yearly','pro_yearly_discount'):
     pid=f'{pkg}.{suf}'
     if pid in subs:
         print(suf,'exists')
-        r=s.patch(f'{B}/subscriptions/{pid}',params={'updateMask':'listings'},json={'productId':pid,'listings':listings(suf,benefits=True)})
+        r=s.patch(f'{B}/subscriptions/{pid}',params={'updateMask':'listings','regionsVersion.version':'2026/01'},json={'productId':pid,'listings':listings(suf,benefits=True)})
         print(' PATCH_LISTINGS',suf,r.status_code,r.text[:400] if not r.ok else ''); ok=ok and r.ok
         for bp in subs[pid].get('basePlans',[]):
             if bp.get('state')!='ACTIVE':
@@ -74,18 +74,18 @@ for suf in ('pro_weekly','pro_monthly','pro_yearly','pro_yearly_discount'):
     if not any(x['regionCode']=='US' for x in regional):
         regional.append({'regionCode':'US','newSubscriberAvailability':True,'price':money(TARGETS[suf])})
     title,desc=TITLES[suf]
-    body={'productId':pid,'listings':listings(suf,benefits=True),'basePlans':[{'basePlanId':suf.replace('pro_',''),'autoRenewingBasePlanType':{'billingPeriodDuration':PERIODS[suf],'gracePeriodDuration':'P3D','resubscribeState':'RESUBSCRIBE_STATE_ACTIVE'},'regionalConfigs':regional,'otherRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'newSubscriberAvailability':True}}]}
+    body={'productId':pid,'listings':listings(suf,benefits=True),'basePlans':[{'basePlanId':suf.replace('pro_','').replace('_','-'),'autoRenewingBasePlanType':{'billingPeriodDuration':PERIODS[suf],'gracePeriodDuration':'P3D','resubscribeState':'RESUBSCRIBE_STATE_ACTIVE'},'regionalConfigs':regional,'otherRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'newSubscriberAvailability':True}}]}
     r=s.post(B+'/subscriptions',params={'productId':pid,'regionsVersion.version':'2026/01'},json=body)
     print('CREATE_SUB',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
     if r.ok:
-        bp_id=suf.replace('pro_','')
+        bp_id=suf.replace('pro_','').replace('_','-')
         r=s.post(f'{B}/subscriptions/{pid}/basePlans/{bp_id}:activate',json={})
         print(' ACTIVATE',bp_id,r.status_code,r.text[:500]); ok=ok and r.ok
 for suf in ('pro_lifetime','pro_lifetime_discount'):
     pid=f'{pkg}.{suf}'
     if pid in otps:
         print(suf,'exists')
-        r=s.patch(f'{B}/oneTimeProducts/{pid}',params={'updateMask':'listings'},json={'productId':pid,'listings':listings(suf)})
+        r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':{'productId':pid,'listings':listings(suf)},'updateMask':'listings','regionsVersion':{'version':'2026/01'},'latencyTolerance':'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]})
         print(' PATCH_LISTINGS',suf,r.status_code,r.text[:400] if not r.ok else ''); ok=ok and r.ok
         for po in otps[pid].get('purchaseOptions',[]):
             if po.get('state')!='ACTIVE':
@@ -97,7 +97,7 @@ for suf in ('pro_lifetime','pro_lifetime_discount'):
         if not any(x['regionCode']=='US' for x in regional):
             regional.append({'regionCode':'US','price':money(TARGETS[suf]),'availability':'AVAILABILITY_AVAILABLE'})
         body={'productId':pid,'listings':listings(suf),'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'availability':'AVAILABILITY_AVAILABLE'}}]}
-        r=s.post(B+'/oneTimeProducts',params={'productId':pid,'regionsVersion.version':'2026/01'},json=body)
+        r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':body,'updateMask':'listings,purchaseOptions','regionsVersion':{'version':'2026/01'},'allowMissing':True,'latencyTolerance':'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]})
         print('CREATE_OTP',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
         if r.ok:
             r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':pid,'purchaseOptionId':'buy'}}]})

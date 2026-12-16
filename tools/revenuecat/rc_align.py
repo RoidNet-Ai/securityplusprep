@@ -137,7 +137,7 @@ def apply(apps,products,entitlements,offering_packages):
     by_key={(p.get("app_id"),p.get("store_identifier")):p for p in products}
     wanted={}  # (app_id, suffix) -> rc product id
     for suf in SUFFIXES:
-        play_id=f"{PACKAGE}.{suf}" if suf.endswith("lifetime") or suf.endswith("lifetime_discount") else f"{PACKAGE}.{suf}:{suf[4:]}"
+        play_id=f"{PACKAGE}.{suf}" if "lifetime" in suf else f"{PACKAGE}.{suf}:{suf[4:].replace(chr(95),chr(45))}"  # Play basePlanId: yearly-discount
         for app,store_id in ((ios,f"{BUNDLE}.{suf}"),(play,play_id)):
             if not app: continue
             existing=by_key.get((app["id"],store_id))
