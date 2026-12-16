@@ -119,8 +119,8 @@ void main() {
     const planted = """
       'fg2': '1,092 original questions'},
       'c1': [('1,107', 'preguntas originales'), ('Cuatro dominios', 'todos cubiertos')],
-      'fg2ar': '1٬107 سؤال تدريب أصلي'},
-      't5': [('1٬092', 'سؤال تدريب أصلي'), ('AWS exam guide', 'مصدر لكل إجابة')],
+      'fg2ar': '١٬١٠٧ سؤال تدريب أصلي'},
+      't5': [('١٬٠٩٢', 'سؤال تدريب أصلي'), ('AWS exam guide', 'مصدر لكل إجابة')],
 """;
     final claims = countClaims(planted);
     expect(claims.map((c) => c.$2), [1092, 1107, 1107, 1092],
