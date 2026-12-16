@@ -104,6 +104,12 @@ void main() {
     expect(find.text(lastRowLabel), findsOneWidget,
         reason: 'the last row of the home list never built after scrolling to '
             'the bottom');
+    // Scroll back up: lazy rows above unbuild at the bottom, so the domain
+    // rows are checked where they live.
+    for (var i = 0; i < 30; i++) {
+      await tester.drag(list, const Offset(0, 400));
+      await tester.pumpAndSettle();
+    }
     // And the domain rows above it are still there, not replaced by it.
     for (final c in categories) {
       final title = Strings('en').t('cat_${c.id}');
