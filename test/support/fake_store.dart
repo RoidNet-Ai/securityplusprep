@@ -77,16 +77,16 @@ class FakeStore implements StoreGateway {
             currency: 'USD'),
       ], welcome: [
         StorePlan(
-            id: 'sec_pro_monthly:monthly',
-            kind: BillingConfig.discountMonthly,
-            priceString: r'$5.99',
-            price: 5.99,
+            id: 'pro_yearly_discount:yearly',
+            kind: BillingConfig.discountYearly,
+            priceString: r'$44.99',
+            price: 44.99,
             currency: 'USD'),
         StorePlan(
-            id: 'sec_pro_yearly:yearly',
-            kind: BillingConfig.discountYearly,
-            priceString: r'$12.99',
-            price: 12.99,
+            id: 'pro_lifetime_discount',
+            kind: BillingConfig.discountLifetime,
+            priceString: r'$64.99',
+            price: 64.99,
             currency: 'USD'),
       ]);
 
