@@ -22,13 +22,13 @@ wait_log() {
   local pat="$1" secs="$2" label="$3" i
   for i in $(seq 1 "$secs"); do
     if log_has "$pat"; then echo "OK: $label"; return 0; fi
-    sleep 2
+    sleep 1
   done
   echo "::error::missing log '$pat' ($label)"; FAIL=1; return 1
 }
 dump_ui() {
   local i
-  for i in 1 2 3; do
+  for i in 1; do
     adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
     adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
@@ -71,18 +71,15 @@ adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
 sleep 10
 shot 01_onboarding
 # Onboarding: Continue x3 then Build my plan (tolerate fewer pages).
-for i in 1 2 3 4; do
-  if tap_text "Build my plan"; then break; fi
-  tap_text "Continue" || tap_xy 885 2250
-done
+for i in 1 2 3 4; do tap_xy 885 2250; done
 sleep 3
 shot 02_disclaimer
-tap_text "I understand" || { adb shell input swipe 540 1800 540 700 400; sleep 2; shot 02b_disclaimer_scrolled; tap_text "I understand" || tap_xy 540 1500; }
+tap_xy 540 1560
 sleep 6
 shot 03_first_paywall
 adb logcat -d 2>/dev/null | grep -E 'Billing:|AdsInit:' | tail -20 || true
 # Close first paywall (X top-left) -> discount offer if priced, else home.
-tap_text "Close" || tap_xy 70 190
+tap_xy 70 190
 shot 04_after_close_discount_or_home
 dump_ui; cp "$OUT/ui.xml" "$OUT/ui_after_close.xml" || true
 if grep -qi 'discount' "$OUT/ui_after_close.xml"; then echo "OK: discount offer shown"; tap_xy 70 190; fi
@@ -94,7 +91,8 @@ shot 06_home_banner_above_nav
 dump_ui; cp "$OUT/ui.xml" "$OUT/ui_home.xml" || true
 grep -oE 'text="(Home|Practice|Exam|Review|Settings)"[^>]*bounds="\[[0-9,]+\]\[[0-9,]+\]"' "$OUT/ui_home.xml" || true
 # Rewarded entry on Home (visible before free quota ends).
-if tap_text "Watch an ad" || tap_xy 540 760; then
+tap_text "Watch an ad" || tap_xy 540 820
+if true; then
   wait_log "AdsInit: rewarded shown" 60 "rewarded shown" || true
   sleep 3; shot 07_rewarded_shown
   wait_log "AdsInit: rewarded earned" 60 "rewarded earned (+10)" || true
@@ -126,17 +124,16 @@ sleep 3; shot 12_appopen_resume
 close_ad
 # Interstitial at a natural break: finish a Random 20 quiz, leave results.
 tap_xy 324 2280
-if tap_text "Random 20" || tap_xy 300 420; then
-  for q in $(seq 1 25); do
-    dump_ui
-    if grep -qi 'Next: pick a domain' "$OUT/ui.xml"; then break; fi
-    # Tap first answer area (upper-middle), then Check/Next/Finish.
+tap_text "Random 20" || tap_xy 300 420
+if true; then
+  shot 12b_quiz_start
+  for q in $(seq 1 22); do
     adb shell input tap 540 900; sleep 1
-    tap_text "Check" || tap_text "Next" || tap_text "Finish" || true
-    tap_text "Next" || tap_text "Finish" || true
+    adb shell input tap 540 2250; sleep 1
+    adb shell input tap 540 2250; sleep 1
   done
   shot 13_results
-  tap_text "Next: pick a domain" || true
+  tap_text "Next: pick a domain" || tap_xy 540 2100
   wait_log "AdsInit: interstitial shown" 45 "interstitial shown" || true
   sleep 3; shot 14_interstitial_shown
   close_ad
