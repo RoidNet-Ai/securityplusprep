@@ -1,5 +1,7 @@
 import Flutter
+import GoogleMobileAds
 import UIKit
+import google_mobile_ads
 import UserNotifications
 
 @main
