@@ -91,7 +91,7 @@ shot 06_home_banner_above_nav
 dump_ui; cp "$OUT/ui.xml" "$OUT/ui_home.xml" || true
 grep -oE 'text="(Home|Practice|Exam|Review|Settings)"[^>]*bounds="\[[0-9,]+\]\[[0-9,]+\]"' "$OUT/ui_home.xml" || true
 # Rewarded entry on Home (visible before free quota ends).
-tap_text "Watch an ad" || tap_xy 540 820
+tap_text "Watch an ad" || tap_xy 540 915
 if true; then
   wait_log "AdsInit: rewarded shown" 60 "rewarded shown" || true
   sleep 3; shot 07_rewarded_shown
@@ -127,8 +127,8 @@ tap_xy 324 2280
 tap_text "Random 20" || tap_xy 300 420
 if true; then
   shot 12b_quiz_start
-  for q in $(seq 1 22); do
-    adb shell input tap 540 900; sleep 1
+  for q in $(seq 1 90); do
+    adb shell input tap 540 670; sleep 1
     adb shell input tap 540 2250; sleep 1
     adb shell input tap 540 2250; sleep 1
   done
