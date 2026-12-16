@@ -25,7 +25,9 @@ String formatMoney(
   bool approximate = false,
 }) {
   final format = NumberFormat.currency(
-    locale: locale,
+    // Latin digits in every language (owner rule): an Arabic locale
+    // formatter would write Arabic-Indic digits and separators.
+    locale: 'en',
     name: currencyCode,
     // The code is the store's, and a space keeps it apart from the amount the way
     // the store writes it: USD 1.15, not USD1.15.
