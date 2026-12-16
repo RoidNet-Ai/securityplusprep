@@ -104,22 +104,19 @@ void main() {
     expect(find.text(lastRowLabel), findsOneWidget,
         reason: 'the last row of the home list never built after scrolling to '
             'the bottom');
-    // Scroll back up: lazy rows above unbuild at the bottom, so the domain
-    // rows are checked where they live.
+    // Scroll back up, then walk down again: lazy rows unbuild off-screen,
+    // so each domain row is checked when the walk reaches it.
     for (var i = 0; i < 30; i++) {
       await tester.drag(list, const Offset(0, 400));
       await tester.pumpAndSettle();
     }
-    // And the domain rows above it are still there, not replaced by it.
     for (final c in categories) {
       final title = Strings('en').t('cat_${c.id}');
       final shown = title == 'cat_${c.id}' ? c.title : title;
-      // findsWidgets, not findsOneWidget: the weakest-area card at the top of the
-      // page names one of these domains too, so a count of exactly one depends on
-      // whether that card is still built at this scroll offset. That is an
-      // accident of the list's length, not the property under test, which is that
-      // the row is still there after the scroll. Dropping the two duplicate quick
-      // actions shortened the page enough to keep the card alive and expose it.
+      for (var i = 0; i < 30 && find.text(shown).evaluate().isEmpty; i++) {
+        await tester.drag(list, const Offset(0, -300));
+        await tester.pumpAndSettle();
+      }
       expect(find.text(shown), findsWidgets,
           reason: 'domain row "${c.title}" is missing after the scroll');
     }
