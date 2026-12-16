@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/semantics.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,6 +18,9 @@ import 'core/state/app_state.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Accessibility tree always on: screen readers and device-proof
+  // automation read the same labels a user sees.
+  SemanticsBinding.instance.ensureSemantics();
   final prefs = await SharedPreferences.getInstance();
   // Debug-only: an emulator run can shorten the exam clock through the seeded
   // preferences, so the countdown and the auto-submit are provable on a device
