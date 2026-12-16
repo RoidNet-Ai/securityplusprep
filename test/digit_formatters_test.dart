@@ -20,7 +20,7 @@ final _ascii = RegExp(r'[0-9]');
 final _arabicIndic = RegExp(r'[\u0660-\u0669]');
 
 void main() {
-  test('every number formatter writes Arabic-Indic digits in Arabic', () {
+  test('every number formatter writes Latin digits in Arabic', () {
     final s = Strings('ar');
     // name -> the text the app would show, in Arabic, for a number.
     final formatters = <String, String Function()>{
@@ -67,15 +67,15 @@ void main() {
     for (final entry in formatters.entries) {
       final text = entry.value();
       expect(text.trim(), isNotEmpty, reason: '${entry.key} produced nothing');
-      expect(_arabicIndic.hasMatch(text), isTrue,
-          reason: '${entry.key} produced "$text", which holds no Arabic-Indic '
-              'digit, so the number in it was never converted');
-      if (_ascii.hasMatch(text)) {
+      expect(_arabicIndic.hasMatch(text), isFalse,
+          reason: '${entry.key} produced "$text", which holds an '
+              'Arabic-Indic digit; Latin digits are the rule');
+      if (!_ascii.hasMatch(text)) {
         offenders.add('${entry.key}: "$text"');
       }
     }
     expect(offenders, isEmpty,
-        reason: 'these formatters write Latin digits into an Arabic screen:\n'
+        reason: 'these formatters write no Latin digit into an Arabic screen:\n'
             '${offenders.join('\n')}');
   });
 
