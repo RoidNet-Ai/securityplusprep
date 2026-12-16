@@ -133,7 +133,7 @@ if true; then
     adb shell input tap 540 2250; sleep 1
   done
   shot 13_results
-  tap_text "Next: pick a domain" || tap_xy 540 2100
+  tap_text "Next: pick a domain" || tap_xy 540 945
   wait_log "AdsInit: interstitial shown" 45 "interstitial shown" || true
   sleep 3; shot 14_interstitial_shown
   close_ad
