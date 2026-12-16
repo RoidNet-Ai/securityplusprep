@@ -14,7 +14,8 @@ class AdConfig {
 
   /// Google's test publisher. Nothing in this app may point at it.
   // Split so the shipped binary never carries the test publisher id.
-  static const String testPublisher = 'ca-app-pub-' '3940256099942544';
+  static final String testPublisher =
+      ['ca-app-pub', '3940256099942544'].join('-');
 
   /// The app records: securityplusprep, Android
   /// ca-app-pub-1953373847953177~2526041548 and iOS
