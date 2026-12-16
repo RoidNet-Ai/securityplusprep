@@ -59,7 +59,7 @@ subs,otps=inspect()
 if mode!='apply': sys.exit(0)
 ok=True
 for suf in ('pro_weekly','pro_monthly','pro_yearly','pro_yearly_discount'):
-    pid=f'{pkg}.{suf}'
+    pid=suf if suf=='pro_yearly_discount' else f'{pkg}.{suf}'  # qualified discount id too long for Play
     if pid in subs:
         print(suf,'exists')
         r=s.patch(f'{B}/subscriptions/{pid}',params={'updateMask':'listings','regionsVersion.version':'2026/01'},json={'productId':pid,'listings':listings(suf,benefits=True)})
@@ -85,7 +85,7 @@ for suf in ('pro_lifetime','pro_lifetime_discount'):
     pid=f'{pkg}.{suf}'
     if pid in otps:
         print(suf,'exists')
-        r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':{'productId':pid,'listings':listings(suf)},'updateMask':'listings','regionsVersion':{'version':'2026/01'},'latencyTolerance':'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]})
+        r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':{'packageName':pkg,'productId':pid,'listings':listings(suf)},'updateMask':'listings','regionsVersion':{'version':'2026/01'},'latencyTolerance':'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]})
         print(' PATCH_LISTINGS',suf,r.status_code,r.text[:400] if not r.ok else ''); ok=ok and r.ok
         for po in otps[pid].get('purchaseOptions',[]):
             if po.get('state')!='ACTIVE':
@@ -93,10 +93,10 @@ for suf in ('pro_lifetime','pro_lifetime_discount'):
                 print(' ACTIVATE_OTP batchUpdateStates',po['purchaseOptionId'],r.status_code,r.text[:800]); ok=ok and r.ok
     else:
         conv,other=convert(TARGETS[suf])
-        regional=[{'regionCode':rc,'price':(price.get('price') if isinstance(price,dict) and 'price' in price else price),'availability':'AVAILABILITY_AVAILABLE'} for rc,price in conv.items()]
+        regional=[{'regionCode':rc,'price':(price.get('price') if isinstance(price,dict) and 'price' in price else price),'availability':'AVAILABLE'} for rc,price in conv.items()]
         if not any(x['regionCode']=='US' for x in regional):
-            regional.append({'regionCode':'US','price':money(TARGETS[suf]),'availability':'AVAILABILITY_AVAILABLE'})
-        body={'productId':pid,'listings':listings(suf),'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'availability':'AVAILABILITY_AVAILABLE'}}]}
+            regional.append({'regionCode':'US','price':money(TARGETS[suf]),'availability':'AVAILABLE'})
+        body={'packageName':pkg,'productId':pid,'listings':listings(suf),'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'availability':'AVAILABLE'}}]}
         r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':body,'updateMask':'listings,purchaseOptions','regionsVersion':{'version':'2026/01'},'allowMissing':True,'latencyTolerance':'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]})
         print('CREATE_OTP',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
         if r.ok:
