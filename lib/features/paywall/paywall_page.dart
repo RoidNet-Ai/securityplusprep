@@ -97,7 +97,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
         discount.plans
             .any((p) => BillingConfig.discountKinds.contains(p.kind));
     if (hasDiscount && !billing.pro) {
-      await context.pushReplacement('/paywall',
+      context.pushReplacement('/paywall',
           extra: PaywallArgs(
               source: widget.args.source,
               welcome: true,
