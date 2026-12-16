@@ -40,7 +40,7 @@ class RevenueCatStore implements StoreGateway {
   StorePlan _plan(Package p) {
     final id = p.storeProduct.identifier;
     var kind = '';
-    // Longest match wins: sec_pro_monthly contains pro_monthly.
+    // Longest match wins: pro_yearly_discount contains pro_monthly.
     for (final k in BillingConfig.kinds) {
       if (id.contains(k) && k.length > kind.length) kind = k;
     }
@@ -69,8 +69,8 @@ class RevenueCatStore implements StoreGateway {
     if (!_configured) return null;
     final all = await Purchases.getOfferings();
     final current = _offerings(all.current);
-    final discount = _offerings(all.all[BillingConfig.discountOffering]) ??
-        _offerings(all.all[welcomeOffering]);
+    final discount = _offerings(all.all[welcomeOffering]) ??
+        _offerings(all.all[BillingConfig.discountOffering]);
     // Device-proof evidence: how many priced plans each offering gave.
     // Zero here with a configured key means the store returned no
     // products for this install (for example a sideloaded build while
