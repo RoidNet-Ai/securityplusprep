@@ -1,7 +1,8 @@
-🚀 Novedades
+🎉 Nuestro primer lanzamiento
 
-✅ 2,328 preguntas de práctica Security+ SY0-801 con explicaciones
-⚡ Exámenes cronometrados, tarjetas de repaso y cola de errores
-✨ Practica por dominio y sigue tu progreso
-🛠️ Mejoras de rendimiento y corrección de errores
+✅ 2,328 preguntas de práctica Security+ SY0-801 en 5 dominios
+⚡ Exámenes cronometrados para practicar con el reloj
+✨ Explicaciones claras y referencias tras cada pregunta
+🔖 Marcadores, búsqueda y cola para repasar tus errores
+📊 Estadísticas por dominio para saber qué estudiar, también sin conexión
 ⭐ ¿Te gusta la app? Tu valoración nos ayuda a crecer.
