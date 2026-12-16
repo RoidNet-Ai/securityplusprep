@@ -7,7 +7,7 @@ Use the source note to see the exam objective, domain or technical reference beh
 - Missed-question review queue, bookmarks, search and per-domain stats
 - English, works offline
 
-Start free: 500 questions are open without payment, spread across the five sections. A rewarded ad can unlock extra questions. Pro unlocks the full question bank, all mock exams, and removes ads. Interface in English, Arabic and Spanish; questions and explanations are in English. No account needed.
+Start free: part of every section is open without payment (100 per section). A rewarded ad can unlock extra questions. Pro unlocks the full question bank and all mock exams. Interface in English, Arabic and Spanish; questions and explanations are in English. No account needed.
 
 Contains ads (Google AdMob).
 
