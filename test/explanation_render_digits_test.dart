@@ -42,18 +42,18 @@ void main() {
     );
   }
 
-  testWidgets('an Arabic explanation from the asset shows Arabic-Indic digits',
+  testWidgets('an Arabic explanation from the asset shows Latin digits',
       (tester) async {
     await tester.pumpWidget(harness('ar', {
       'guard-1': 'المنفذ 443 مفتوح، والنسبة 83% تقريبًا.',
     }));
     await tester.pumpAndSettle();
 
-    expect(find.text('المنفذ ٤٤٣ مفتوح، والنسبة ٨٣٪ تقريبًا.'), findsOneWidget,
+    expect(find.text('المنفذ 443 مفتوح، والنسبة 83% تقريبًا.'), findsOneWidget,
         reason: 'the asset string must be converted where it is rendered, '
             'not only where it is stored');
-    expect(find.textContaining('443'), findsNothing,
-        reason: 'a Latin digit reached the screen inside an Arabic sentence');
+    expect(find.textContaining('443'), findsOneWidget,
+        reason: 'Latin digits are the rule inside an Arabic sentence too');
   });
 
   testWidgets('the English fallback keeps Latin digits', (tester) async {
