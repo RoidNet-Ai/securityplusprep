@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/rewarded_ad.dart';
 import '../../core/billing/billing.dart';
+import '../../core/config/app_config.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/monetization/free_tier.dart';
 import '../paywall/locked_sheet.dart';
@@ -89,6 +91,10 @@ class HomePage extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
           _WeakDomainCard(cats: cats, all: all),
+          const SizedBox(height: 12),
+          // Rewarded entry, visible before the free quota is used up:
+          // watching one video opens 10 more questions in a domain.
+          if (cats.isNotEmpty) _RewardedCard(domainId: cats.first.id),
           const SizedBox(height: 20),
           Text(context.tr('homeStepPick').toUpperCase(),
               style: theme.textTheme.labelSmall
@@ -423,6 +429,63 @@ class _MoreButton extends StatelessWidget {
               style: Theme.of(context).textTheme.labelSmall),
         ],
       ),
+      ),
+    );
+  }
+}
+
+
+/// Visible rewarded-ad entry on Home (not only after a locked tap):
+/// one video opens [AppConfig.rewardedUnlockCount] more questions in
+/// the first domain. Hidden for subscribers.
+class _RewardedCard extends ConsumerStatefulWidget {
+  const _RewardedCard({required this.domainId});
+  final String domainId;
+
+  @override
+  ConsumerState<_RewardedCard> createState() => _RewardedCardState();
+}
+
+class _RewardedCardState extends ConsumerState<_RewardedCard> {
+  bool _watching = false;
+
+  Future<void> _watch() async {
+    if (_watching) return;
+    setState(() => _watching = true);
+    final earned = await ref.read(rewardedAdRunnerProvider)();
+    if (!mounted) return;
+    if (earned) {
+      await ref
+          .read(progressProvider.notifier)
+          .addRewardedUnlock(widget.domainId, AppConfig.rewardedUnlockCount);
+    }
+    if (!mounted) return;
+    setState(() => _watching = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          earned
+              ? context.tr('adRewardEarned',
+                  {'n': '${AppConfig.rewardedUnlockCount}'})
+              : context.tr('adUnavailable'),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (ref.watch(billingProvider).pro) return const SizedBox.shrink();
+    return Card(
+      child: ListTile(
+        leading: const Icon(Icons.ondemand_video_outlined),
+        title: Text(context.tr('watchAdUnlock',
+            {'n': '${AppConfig.rewardedUnlockCount}'})),
+        trailing: _watching
+            ? const SizedBox(
+                width: 20, height: 20, child: CircularProgressIndicator())
+            : const Icon(Icons.play_circle_outline),
+        onTap: _watching ? null : _watch,
       ),
     );
   }
