@@ -94,12 +94,11 @@ void main() {
         reason: 'the last row is already built at this size, so this test is not '
             'proving anything about lazy building: shrink the view or add rows');
 
-    // Scroll to the bottom, in steps, until the list stops moving.
-    for (var i = 0; i < 12; i++) {
-      final before = tester.getRect(list).top;
+    // Scroll to the bottom, in steps (the rewarded card made the list
+    // taller; keep dragging until the last row is built).
+    for (var i = 0; i < 30 && find.text(lastRowLabel).evaluate().isEmpty; i++) {
       await tester.drag(list, const Offset(0, -400));
       await tester.pumpAndSettle();
-      if (tester.getRect(list).top == before) break;
     }
 
     expect(find.text(lastRowLabel), findsOneWidget,
