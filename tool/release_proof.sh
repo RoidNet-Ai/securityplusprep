@@ -26,7 +26,18 @@ wait_log() {
   done
   echo "::error::missing log '$pat' ($label)"; FAIL=1; return 1
 }
-dump_ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
+dump_ui() {
+  local i
+  for i in 1 2 3; do
+    adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1
+    if [ -s "$OUT/ui.xml" ] && grep -q "$PKG" "$OUT/ui.xml"; then return 0; fi
+    sleep 2
+  done
+  return 1
+}
+tap_xy() { echo "tap xy $1 $2"; adb shell input tap "$1" "$2"; sleep 3; }
 # Tap centre of first node whose text/content-desc contains $1 (exact-ish).
 tap_text() {
   local needle="$1" xy
@@ -50,6 +61,9 @@ close_ad() {
 }
 
 adb shell settings put global hide_error_dialogs 1 || true
+adb shell settings put global window_animation_scale 0 || true
+adb shell settings put global transition_animation_scale 0 || true
+adb shell settings put global animator_duration_scale 0 || true
 adb uninstall "$PKG" >/dev/null 2>&1 || true
 adb install "$APK" || { echo "::error::install failed"; exit 1; }
 adb logcat -c || true
@@ -59,19 +73,19 @@ shot 01_onboarding
 # Onboarding: Continue x3 then Build my plan (tolerate fewer pages).
 for i in 1 2 3 4; do
   if tap_text "Build my plan"; then break; fi
-  tap_text "Continue" || true
+  tap_text "Continue" || tap_xy 885 2250
 done
 sleep 3
 shot 02_disclaimer
-tap_text "I understand" || true
+tap_text "I understand" || { adb shell input swipe 540 1800 540 700 400; sleep 2; shot 02b_disclaimer_scrolled; tap_text "I understand" || tap_xy 540 1500; }
 sleep 6
 shot 03_first_paywall
 adb logcat -d 2>/dev/null | grep -E 'Billing:|AdsInit:' | tail -20 || true
 # Close first paywall (X top-left) -> discount offer if priced, else home.
-adb shell input tap 70 150; sleep 4
+tap_text "Close" || tap_xy 70 190
 shot 04_after_close_discount_or_home
 dump_ui; cp "$OUT/ui.xml" "$OUT/ui_after_close.xml" || true
-if grep -qi 'discount' "$OUT/ui_after_close.xml"; then echo "OK: discount offer shown"; adb shell input tap 70 150; sleep 4; fi
+if grep -qi 'discount' "$OUT/ui_after_close.xml"; then echo "OK: discount offer shown"; tap_xy 70 190; fi
 shot 05_home
 wait_log "AdsInit: ready" 60 "ads SDK ready" || true
 wait_log "AdsInit: banner loaded" 90 "banner loaded" || true
@@ -80,7 +94,7 @@ shot 06_home_banner_above_nav
 dump_ui; cp "$OUT/ui.xml" "$OUT/ui_home.xml" || true
 grep -oE 'text="(Home|Practice|Exam|Review|Settings)"[^>]*bounds="\[[0-9,]+\]\[[0-9,]+\]"' "$OUT/ui_home.xml" || true
 # Rewarded entry on Home (visible before free quota ends).
-if tap_text "Watch an ad"; then
+if tap_text "Watch an ad" || tap_xy 540 760; then
   wait_log "AdsInit: rewarded shown" 60 "rewarded shown" || true
   sleep 3; shot 07_rewarded_shown
   wait_log "AdsInit: rewarded earned" 60 "rewarded earned (+10)" || true
@@ -92,27 +106,27 @@ else
 fi
 shot 09_home_after_rewarded
 # Native ad in Practice list.
-tap_text "Practice" || true
+tap_xy 324 2280
 wait_log "AdsInit: native loaded" 90 "native loaded" || true
 sleep 3
 shot 10_practice_native
 # Settings (WhatsApp button, no number as text).
-tap_text "Settings" || true
+tap_xy 961 2280
 sleep 3
 adb shell input swipe 540 1800 540 600 400; sleep 2
 shot 11_settings
 dump_ui; cp "$OUT/ui.xml" "$OUT/ui_settings.xml" || true
 if grep -qE '905510185488|963933025098' "$OUT/ui_settings.xml"; then echo "::error::phone number shown as text"; FAIL=1; else echo "OK: no phone number as text"; fi
 # App-open on resume after a real background stay.
-tap_text "Home" || true
+tap_xy 113 2280
 adb shell input keyevent KEYCODE_HOME; sleep 20
 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
 wait_log "AdsInit: appopen shown" 60 "app-open shown on resume" || true
 sleep 3; shot 12_appopen_resume
 close_ad
 # Interstitial at a natural break: finish a Random 20 quiz, leave results.
-tap_text "Practice" || true
-if tap_text "Random 20"; then
+tap_xy 324 2280
+if tap_text "Random 20" || tap_xy 300 420; then
   for q in $(seq 1 25); do
     dump_ui
     if grep -qi 'Next: pick a domain' "$OUT/ui.xml"; then break; fi
