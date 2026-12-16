@@ -40,25 +40,25 @@ class BillingConfig {
   static const String lifetime = 'pro_lifetime';
 
   /// Discount plans, shown only on the offer that follows closing the
-  /// first paywall. Real store products (Play sec_pro_monthly:monthly
-  /// and sec_pro_yearly:yearly, Apple com.roidnet.securityplusprep.
-  /// sec_pro_monthly / .sec_pro_yearly), priced below the regular plans.
-  static const String discountMonthly = 'sec_pro_monthly';
-  static const String discountYearly = 'sec_pro_yearly';
+  /// first paywall. Real store products created 2026-12-16:
+  /// pro_yearly_discount ($44.99, was $59.99) and pro_lifetime_discount
+  /// ($64.99, was $89.99), in the RevenueCat 'welcome' offering.
+  static const String discountYearly = 'pro_yearly_discount';
+  static const String discountLifetime = 'pro_lifetime_discount';
 
   /// The plan kinds the paywall orders and labels. Discount kinds come
-  /// first so id matching prefers them: sec_pro_monthly contains
+  /// first so id matching prefers them: pro_yearly_discount contains
   /// pro_monthly as a substring.
   static const List<String> kinds = [
-    discountMonthly,
     discountYearly,
+    discountLifetime,
     weekly,
     monthly,
     yearly,
     lifetime,
   ];
 
-  static const List<String> discountKinds = [discountMonthly, discountYearly];
+  static const List<String> discountKinds = [discountYearly, discountLifetime];
 }
 
 class BillingState {
