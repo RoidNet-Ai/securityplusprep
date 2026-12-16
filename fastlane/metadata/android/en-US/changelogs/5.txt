@@ -1,7 +1,8 @@
-🚀 What's New
+🎉 Our First Release
 
-✅ 2,328 Security+ SY0-801 practice questions with explanations
-⚡ Timed mock exams, flashcards and a missed-question review queue
-✨ Practice by domain and track your progress
-🛠️ Performance improvements and bug fixes
+✅ 2,328 CompTIA Security+ SY0-801 practice questions across 5 domains
+⚡ Timed mock exams that help you practice with the clock
+✨ Clear explanations and sources after every practice question
+🔖 Bookmarks, search and a missed-question review queue
+📊 Domain statistics show where to study next, even offline
 ⭐ Enjoying the app? Your rating helps us grow!
