@@ -16,7 +16,7 @@ Written 14 Dec 2026. This is the answer sheet for Play Console and App Store Con
 ## Ads and purchases
 
 - Contains ads: **yes**. The app id and banner unit are in `lib/core/ads/ad_config.dart`, and the SDK starts on launch behind Google's UMP consent form.
-- In-app purchases: **yes**. One subscription through RevenueCat with four products (`pro_weekly`, `pro_monthly`, `pro_yearly`, `pro_lifetime`). A build without the RevenueCat key shows no paywall and sells nothing.
+- In-app purchases: **yes**. One subscription through RevenueCat with six products (`pro_weekly` $7.99, `pro_monthly` $14.99, `pro_yearly` $59.99, `pro_lifetime` $89.99, plus welcome discount `pro_yearly_discount` $44.99 and `pro_lifetime_discount` $64.99 shown when the first paywall closes). A build without the RevenueCat key shows no paywall and sells nothing.
 - Every answer below about the advertising identifier is the ads-on set. This app has no ads-off state.
 
 ## Google Play content rating (IARC questionnaire)
@@ -73,7 +73,7 @@ Apple's App Privacy, same state:
 - Identifiers > Device ID: collected, used for **third-party advertising**.
 - Identifiers > User ID: collected, app functionality.
 - Purchases > Purchase history: collected, app functionality.
-- **Tracking: no.** No app in this fleet asks for tracking permission: `NSUserTrackingUsageDescription` may still sit in `Info.plist`, but nothing requests authorisation, so the advertising identifier is never used for tracking across apps. If a request is added later, this answer changes to yes.
+- **Tracking: yes.** The app requests App Tracking Transparency authorisation before ads (`lib/core/ads/ads_init.dart`); personalised ads only when authorised, otherwise non-personalised. `PrivacyInfo.xcprivacy` declares NSPrivacyTracking=true with Device ID, Advertising Data and Product Interaction used for third-party advertising (not linked). Dashboard App Privacy answers match this manifest (verified 2026-12-16).
 
 ## What this document does not prove
 
