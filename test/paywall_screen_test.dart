@@ -70,10 +70,23 @@ void main() {
         reason: 'the terms describe the plan actually selected');
   });
 
-  testWidgets('paywall prices use Arabic-Indic digits in Arabic',
+  testWidgets('closing the first paywall shows the discount offer',
+      (tester) async {
+    await _boot(tester, 'en');
+    expect(find.text(r'$7.99'), findsOneWidget);
+    expect(find.text(r'$14.99'), findsOneWidget);
+    expect(find.text(r'$89.99'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    expect(find.text('Special discount offer'), findsOneWidget);
+    expect(find.text(r'$5.99'), findsOneWidget);
+    expect(find.text(r'$12.99'), findsOneWidget);
+  });
+
+  testWidgets('paywall prices use Latin digits in Arabic',
       (tester) async {
     await _boot(tester, 'ar');
-    expect(find.text('\$٥٩٫٩٩'), findsOneWidget,
-        reason: 'yearly price in Arabic-Indic digits');
+    expect(find.text('\$59.99'), findsOneWidget,
+        reason: 'yearly price in Latin digits');
   });
 }
