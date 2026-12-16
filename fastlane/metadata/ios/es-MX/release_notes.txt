@@ -1,1 +1,7 @@
-Primera versión: preguntas de práctica Security+ (SY0-801) con explicaciones, exámenes cronometrados, repaso de errores y seguimiento del progreso. Preguntas gratuitas para empezar en cada dominio.
+Novedades de la versión 1.0
+
+- 2,328 preguntas de práctica Security+ SY0-801 con explicaciones
+- Exámenes cronometrados y cola de repaso de errores
+- Practica por dominio, con marcadores, búsqueda y estadísticas
+- Preguntas gratuitas para empezar en cada dominio
+- Si te gusta la app, una valoración en App Store nos ayuda a mejorar.
