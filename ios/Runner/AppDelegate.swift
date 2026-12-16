@@ -28,8 +28,6 @@ import UserNotifications
   }
 }
 
-import GoogleMobileAds
-import google_mobile_ads
 
 /// The app's own native-ad factory (id "listTile"). The main image/video
 /// asset renders in a real MediaView bound to the ad's mediaContent, as
