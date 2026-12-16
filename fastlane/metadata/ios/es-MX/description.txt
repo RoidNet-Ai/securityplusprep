@@ -8,7 +8,7 @@ Cada pregunta muestra una explicación clara y el objetivo del examen al que cor
 - La interfaz está en español; las preguntas y las explicaciones están en inglés
 - Funciona sin conexión
 
-Empieza gratis: 500 preguntas están abiertas sin pagar, repartidas entre las cinco secciones. Un anuncio con recompensa puede abrir preguntas extra. Pro abre todo el banco de preguntas y todos los exámenes, y elimina los anuncios. No necesitas cuenta.
+Empieza gratis: Una parte de cada sección está abierta sin pagar (100 por sección). Un anuncio con recompensa puede abrir preguntas extra. Pro abre todo el banco de preguntas y todos los exámenes, y elimina los anuncios. No necesitas cuenta.
 
 Contiene anuncios (Google AdMob).
 
