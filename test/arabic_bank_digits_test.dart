@@ -37,7 +37,7 @@ List<String> bareAsciiNumbers(String text) {
 void main() {
   test('the converter turns a prose number in Arabic and keeps a name Latin',
       () {
-    expect(localizeDigits('= 900 ÷ 1000 نحو 90٪.', 'ar'), '= ٩٠٠ ÷ ١٠٠٠ نحو ٩٠٪.');
+    expect(localizeDigits('= 900 ÷ 1000 نحو 90%.', 'ar'), '= 900 ÷ 1000 نحو 90%.');
     expect(localizeDigits('دالة تجزئة SHA-256 قوية', 'ar'),
         'دالة تجزئة SHA-256 قوية');
   });

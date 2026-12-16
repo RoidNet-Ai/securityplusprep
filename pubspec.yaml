@@ -1,7 +1,7 @@
 name: securityplusprep
 description: "CompTIA Security+ V8 (SY0-801) exam prep: original practice questions with explanations and sources, sequencing and matching drills, timed mocks."
 publish_to: 'none'
-version: 1.0.0+4
+version: 1.0.1+5
 
 environment:
   sdk: ^3.14.0
@@ -58,3 +58,5 @@ flutter_launcher_icons:
   ios: true
   image_path: "assets/icon/icon.png"
   remove_alpha_ios: true
+  adaptive_icon_background: "#4C1D95"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"

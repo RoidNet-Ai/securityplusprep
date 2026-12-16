@@ -2,7 +2,7 @@
 // site that uses that key.
 //
 // The Arabic table takes some counts twice: a numeral and the counted noun
-// already inflected for it ("25" and "٢٥ سؤالًا"), because Arabic changes the
+// already inflected for it ("25" and "25 سؤالًا"), because Arabic changes the
 // noun with the number. That is deliberate, and it means a locale's placeholders
 // are not the same set as English's. The failure this guards is the other
 // direction: a call site that passes only 'n' while the Arabic entry writes {q}

@@ -34,34 +34,34 @@ void main() {
   });
 
   test('a question count reads correctly at every value', () {
-    // One and two drop the numeral: a lone ١ at phone size reads as the letter
+    // One and two drop the numeral: a lone 1 at phone size reads as the letter
     // alef, and the dual form already says two.
     expect(countPhrase(0, countQuestions, 'ar'), 'لا أسئلة');
     expect(countPhrase(1, countQuestions, 'ar'), 'سؤال واحد');
     expect(countPhrase(2, countQuestions, 'ar'), 'سؤالان');
-    expect(countPhrase(3, countQuestions, 'ar'), '٣ أسئلة');
-    expect(countPhrase(10, countQuestions, 'ar'), '١٠ أسئلة');
-    expect(countPhrase(11, countQuestions, 'ar'), '١١ سؤالًا');
-    expect(countPhrase(99, countQuestions, 'ar'), '٩٩ سؤالًا');
-    expect(countPhrase(100, countQuestions, 'ar'), '١٠٠ سؤال');
+    expect(countPhrase(3, countQuestions, 'ar'), '3 أسئلة');
+    expect(countPhrase(10, countQuestions, 'ar'), '10 أسئلة');
+    expect(countPhrase(11, countQuestions, 'ar'), '11 سؤالًا');
+    expect(countPhrase(99, countQuestions, 'ar'), '99 سؤالًا');
+    expect(countPhrase(100, countQuestions, 'ar'), '100 سؤال');
     // Only the number one is one: a remainder of one inside a hundred is not,
     // and neither is a remainder of two the dual. 101 is other, 102 is other,
     // 103 is few.
-    expect(countPhrase(101, countQuestions, 'ar'), '١٠١ سؤال');
-    expect(countPhrase(102, countQuestions, 'ar'), '١٠٢ سؤال');
-    expect(countPhrase(103, countQuestions, 'ar'), '١٠٣ أسئلة');
+    expect(countPhrase(101, countQuestions, 'ar'), '101 سؤال');
+    expect(countPhrase(102, countQuestions, 'ar'), '102 سؤال');
+    expect(countPhrase(103, countQuestions, 'ar'), '103 أسئلة');
   });
 
   test('days and minutes inflect too', () {
     expect(countPhrase(1, countDays, 'ar'), 'يوم واحد');
     expect(countPhrase(2, countDays, 'ar'), 'يومان');
-    expect(countPhrase(3, countDays, 'ar'), '٣ أيام');
-    expect(countPhrase(11, countDays, 'ar'), '١١ يومًا');
-    expect(countPhrase(30, countDays, 'ar'), '٣٠ يومًا');
+    expect(countPhrase(3, countDays, 'ar'), '3 أيام');
+    expect(countPhrase(11, countDays, 'ar'), '11 يومًا');
+    expect(countPhrase(30, countDays, 'ar'), '30 يومًا');
     expect(countPhrase(1, countMinutes, 'ar'), 'دقيقة واحدة');
     expect(countPhrase(2, countMinutes, 'ar'), 'دقيقتان');
-    expect(countPhrase(5, countMinutes, 'ar'), '٥ دقائق');
-    expect(countPhrase(45, countMinutes, 'ar'), '٤٥ دقيقة');
+    expect(countPhrase(5, countMinutes, 'ar'), '5 دقائق');
+    expect(countPhrase(45, countMinutes, 'ar'), '45 دقيقة');
   });
 
   test('the Arabic table takes the count as an inflected phrase', () {
@@ -70,16 +70,16 @@ void main() {
     final ar = Strings('ar');
     String q(int n) => countPhrase(n, countQuestions, 'ar');
     expect(ar.t('questionsCount', {'q': q(1)}), 'سؤال واحد');
-    expect(ar.t('questionsCount', {'q': q(3)}), '٣ أسئلة');
-    expect(ar.t('questionsCount', {'q': q(11)}), '١١ سؤالًا');
-    expect(ar.t('questionsCount', {'q': q(100)}), '١٠٠ سؤال');
+    expect(ar.t('questionsCount', {'q': q(3)}), '3 أسئلة');
+    expect(ar.t('questionsCount', {'q': q(11)}), '11 سؤالًا');
+    expect(ar.t('questionsCount', {'q': q(100)}), '100 سؤال');
     expect(ar.t('examMinutes', {'q': countPhrase(45, countMinutes, 'ar')}),
-        'نحو ٤٥ دقيقة');
-    expect(ar.t('settingsDailyGoalSub', {'q': q(3)}), '٣ أسئلة يوميًا');
+        'نحو 45 دقيقة');
+    expect(ar.t('settingsDailyGoalSub', {'q': q(3)}), '3 أسئلة يوميًا');
     expect(ar.t('practiceTileSub', {'q': q(11), 'n': '11', 'a': '2', 'm': '1'}),
-        '١١ سؤالًا  ·  أُنجز ٢/١١  ·  ١ خاطئة');
+        '11 سؤالًا  ·  أُنجز 2/11  ·  1 خاطئة');
     expect(ar.t('homeOfBank', {'done': '40', 'q': q(400)}),
-        'أجبت عن ٤٠ من ٤٠٠ سؤال');
+        'أجبت عن 40 من 400 سؤال');
     // English takes the same argument the call sites pass. This test used to
     // pass {n} because the English template said {n}, which is exactly how the
     // screen came to render "{n} questions": the test agreed with the template

@@ -40,8 +40,9 @@ class RevenueCatStore implements StoreGateway {
   StorePlan _plan(Package p) {
     final id = p.storeProduct.identifier;
     var kind = '';
+    // Longest match wins: pro_yearly_discount contains pro_monthly.
     for (final k in BillingConfig.kinds) {
-      if (id.contains(k)) kind = k;
+      if (id.contains(k) && k.length > kind.length) kind = k;
     }
     return StorePlan(
       id: id,
@@ -68,9 +69,19 @@ class RevenueCatStore implements StoreGateway {
     if (!_configured) return null;
     final all = await Purchases.getOfferings();
     final current = _offerings(all.current);
-    if (current == null) return null;
-    final welcome = _offerings(all.all[welcomeOffering]);
-    return StoreOfferings(plans: current.plans, welcome: welcome?.plans);
+    final discount = _offerings(all.all[welcomeOffering]) ??
+        _offerings(all.all[BillingConfig.discountOffering]);
+    // Device-proof evidence: how many priced plans each offering gave.
+    // Zero here with a configured key means the store returned no
+    // products for this install (for example a sideloaded build while
+    // no Play track carries it), not a missing key or offering.
+    debugPrint('Billing: offerings current=${current?.plans.length ?? -1} '
+        'discount=${discount?.plans.length ?? -1} '
+        'ids=${current?.plans.map((p) => p.id).join(',')}');
+    if (current == null) {
+      return StoreOfferings(plans: const [], welcome: discount?.plans);
+    }
+    return StoreOfferings(plans: current.plans, welcome: discount?.plans);
   }
 
   @override

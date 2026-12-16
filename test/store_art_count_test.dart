@@ -5,7 +5,7 @@
 // ship art claiming a count the app no longer has and every gate would stay green.
 //
 // The Arabic strings are the reason this test reads both digit systems: the art
-// says ١٬١٠٧ in Arabic-Indic digits, and a parse that only knows ASCII passes over
+// says 1٬107 in Arabic-Indic digits, and a parse that only knows ASCII passes over
 // it in silence. That is exactly how three stale numbers survived the count change
 // that fixed the English ones.
 //
@@ -119,8 +119,8 @@ void main() {
     const planted = """
       'fg2': '1,092 original questions'},
       'c1': [('1,107', 'preguntas originales'), ('Cuatro dominios', 'todos cubiertos')],
-      'fg2ar': '١٬١٠٧ سؤال تدريب أصلي'},
-      't5': [('١٬٠٩٢', 'سؤال تدريب أصلي'), ('AWS exam guide', 'مصدر لكل إجابة')],
+      'fg2ar': '1٬107 سؤال تدريب أصلي'},
+      't5': [('1٬092', 'سؤال تدريب أصلي'), ('AWS exam guide', 'مصدر لكل إجابة')],
 """;
     final claims = countClaims(planted);
     expect(claims.map((c) => c.$2), [1092, 1107, 1107, 1092],

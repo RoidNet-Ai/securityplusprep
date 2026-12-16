@@ -4,7 +4,7 @@
 // test/arabic_digit_guard_test.dart covers the alphabet: every interpolated
 // number goes through the converter. It cannot see this. A figure run inside an
 // Arabic line is laid out as its own left-to-right stretch while the words
-// around it run right to left, so "٥ من أصل ١٨" can be drawn as "١٨ من أصل ٥"
+// around it run right to left, so "5 من أصل 18" can be drawn as "18 من أصل 5"
 // with every digit correct. No string test can catch that, because the string
 // was never wrong; only the laid-out line shows which way the figures go.
 //
@@ -88,7 +88,7 @@ void main() {
   testWidgets('the detector sees a run that is drawn backwards', (tester) async {
     // The proof that this guard can fail: a right-to-left mark inside a figure
     // run splits it, and the halves are then drawn in the wrong order. Written
-    // order is ١٢٣; the drawn order is ٣١٢. Nothing about the digits changed.
+    // order is 123; the drawn order is 312. Nothing about the digits changed.
     await tester.pumpWidget(const MaterialApp(
       home: Directionality(
         textDirection: TextDirection.rtl,
@@ -138,7 +138,7 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    // "السؤال ١ من ١٢": two figure runs on one line, which is the shape that
+    // "السؤال 1 من 12": two figure runs on one line, which is the shape that
     // can be drawn backwards.
     final counter = find.byWidgetPredicate(
       (w) => w is RichText && w.text.toPlainText().contains('من'),

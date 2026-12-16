@@ -43,7 +43,7 @@ void main() {
         final weight = (AppConfig.domainWeights[i] * 100).round();
         final title =
             Strings(locale).t('guide_d${i + 1}_title').replaceAll('\n', ' ');
-        // Arabic writes ١٦٪, so compare the number as that language writes it.
+        // Arabic writes 16%, so compare the number as that language writes it.
         expect(title, contains(localizeDigits('$weight', locale)),
             reason: '$locale guide title for d${i + 1} does not say $weight%: '
                 '"$title"');

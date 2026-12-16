@@ -2,7 +2,7 @@ import 'digits.dart';
 
 /// Arabic counts its nouns with the number, so a string that concatenates a
 /// number and a fixed noun is wrong at most values even when every digit is
-/// right: "١ سؤال" for one, "٣ سؤالًا" for three, "١١ سؤالًا" for eleven are
+/// right: "1 سؤال" for one, "3 سؤالًا" for three, "11 سؤالًا" for eleven are
 /// three different words, not one word with three numbers in front of it.
 ///
 /// The categories are the CLDR ones for Arabic: zero, one, two, few (3-10),
@@ -40,7 +40,7 @@ String pluralCategory(int n, String languageCode) {
 /// The noun forms for one countable thing, in the languages the app ships.
 ///
 /// Arabic drops the numeral for one and two: "سؤال واحد" and "سؤالان" carry
-/// the count in the word itself, and a bare ١ next to a noun reads as the
+/// the count in the word itself, and a bare 1 next to a noun reads as the
 /// letter alef at phone size.
 class CountNoun {
   const CountNoun({
@@ -129,7 +129,7 @@ const countSeconds = CountNoun(
   otherEs: 'segundos',
 );
 
-/// A count and its noun as one phrase: "٣ أسئلة", "سؤال واحد", "١١ سؤالًا",
+/// A count and its noun as one phrase: "3 أسئلة", "سؤال واحد", "11 سؤالًا",
 /// "3 questions".
 String countPhrase(int n, CountNoun noun, String languageCode) {
   final digits = localizeDigits('$n', languageCode);

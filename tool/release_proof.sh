@@ -1,0 +1,143 @@
+#!/usr/bin/env bash
+# Release-build proof on an emulator, driving the real first-run path:
+# clean install, onboarding, disclaimer, first paywall (+discount close),
+# home banner above the slim bottom bar, native ad in Practice, rewarded
+# entry on Home, app-open on resume, interstitial after a finished quiz,
+# settings, launcher icon. The emulator is a Google test device, so the
+# app's real ad units serve labelled test creatives; the shipped APK
+# carries no test unit ids. Paywall prices need a Play account and a
+# published track, so on the emulator the paywall must show its loading/
+# retry state (never empty) and the Billing log line records how many
+# priced plans the store returned.
+set -uo pipefail
+PKG=com.roidnet.securityplusprep
+OUT=release-shots
+mkdir -p "$OUT"
+FAIL=0
+APK="${APK:-build/app/outputs/flutter-apk/app-release.apk}"
+
+shot() { adb exec-out screencap -p > "$OUT/$1.png" || true; echo "captured $1"; }
+log_has() { adb logcat -d 2>/dev/null | grep -q "$1"; }
+wait_log() {
+  local pat="$1" secs="$2" label="$3" i
+  for i in $(seq 1 "$secs"); do
+    if log_has "$pat"; then echo "OK: $label"; return 0; fi
+    sleep 2
+  done
+  echo "::error::missing log '$pat' ($label)"; FAIL=1; return 1
+}
+dump_ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
+# Tap centre of first node whose text/content-desc contains $1 (exact-ish).
+tap_text() {
+  local needle="$1" xy
+  dump_ui
+  xy=$(python3 - "$needle" <<'PY'
+import re,sys
+needle=sys.argv[1]
+xml=open('release-shots/ui.xml',encoding='utf8',errors='replace').read()
+for m in re.finditer(r'(?:text|content-desc)="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',xml):
+    if needle.lower() in m.group(1).lower():
+        x=(int(m.group(2))+int(m.group(4)))//2; y=(int(m.group(3))+int(m.group(5)))//2
+        print(x,y); break
+PY
+)
+  if [ -z "$xy" ]; then echo "tap_text MISS: $needle"; return 1; fi
+  echo "tap '$needle' at $xy"; adb shell input tap $xy; sleep 3; return 0
+}
+close_ad() {
+  for xy in "1010 90" "1030 70" "60 90" "1010 160"; do adb shell input tap $xy || true; sleep 2; done
+  adb shell input keyevent KEYCODE_BACK || true; sleep 2
+}
+
+adb shell settings put global hide_error_dialogs 1 || true
+adb uninstall "$PKG" >/dev/null 2>&1 || true
+adb install "$APK" || { echo "::error::install failed"; exit 1; }
+adb logcat -c || true
+adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
+sleep 10
+shot 01_onboarding
+# Onboarding: Continue x3 then Build my plan (tolerate fewer pages).
+for i in 1 2 3 4; do
+  if tap_text "Build my plan"; then break; fi
+  tap_text "Continue" || true
+done
+sleep 3
+shot 02_disclaimer
+tap_text "I understand" || true
+sleep 6
+shot 03_first_paywall
+adb logcat -d 2>/dev/null | grep -E 'Billing:|AdsInit:' | tail -20 || true
+# Close first paywall (X top-left) -> discount offer if priced, else home.
+adb shell input tap 70 150; sleep 4
+shot 04_after_close_discount_or_home
+dump_ui; cp "$OUT/ui.xml" "$OUT/ui_after_close.xml" || true
+if grep -qi 'discount' "$OUT/ui_after_close.xml"; then echo "OK: discount offer shown"; adb shell input tap 70 150; sleep 4; fi
+shot 05_home
+wait_log "AdsInit: ready" 60 "ads SDK ready" || true
+wait_log "AdsInit: banner loaded" 90 "banner loaded" || true
+sleep 3
+shot 06_home_banner_above_nav
+dump_ui; cp "$OUT/ui.xml" "$OUT/ui_home.xml" || true
+grep -oE 'text="(Home|Practice|Exam|Review|Settings)"[^>]*bounds="\[[0-9,]+\]\[[0-9,]+\]"' "$OUT/ui_home.xml" || true
+# Rewarded entry on Home (visible before free quota ends).
+if tap_text "Watch an ad"; then
+  wait_log "AdsInit: rewarded shown" 60 "rewarded shown" || true
+  sleep 3; shot 07_rewarded_shown
+  wait_log "AdsInit: rewarded earned" 60 "rewarded earned (+10)" || true
+  shot 08_rewarded_after
+  close_ad
+  wait_log "AdsInit: rewarded dismissed" 30 "rewarded dismissed" || true
+else
+  echo "::error::rewarded entry not found on Home"; FAIL=1
+fi
+shot 09_home_after_rewarded
+# Native ad in Practice list.
+tap_text "Practice" || true
+wait_log "AdsInit: native loaded" 90 "native loaded" || true
+sleep 3
+shot 10_practice_native
+# Settings (WhatsApp button, no number as text).
+tap_text "Settings" || true
+sleep 3
+adb shell input swipe 540 1800 540 600 400; sleep 2
+shot 11_settings
+dump_ui; cp "$OUT/ui.xml" "$OUT/ui_settings.xml" || true
+if grep -qE '905510185488|963933025098' "$OUT/ui_settings.xml"; then echo "::error::phone number shown as text"; FAIL=1; else echo "OK: no phone number as text"; fi
+# App-open on resume after a real background stay.
+tap_text "Home" || true
+adb shell input keyevent KEYCODE_HOME; sleep 20
+adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
+wait_log "AdsInit: appopen shown" 60 "app-open shown on resume" || true
+sleep 3; shot 12_appopen_resume
+close_ad
+# Interstitial at a natural break: finish a Random 20 quiz, leave results.
+tap_text "Practice" || true
+if tap_text "Random 20"; then
+  for q in $(seq 1 25); do
+    dump_ui
+    if grep -qi 'Next: pick a domain' "$OUT/ui.xml"; then break; fi
+    # Tap first answer area (upper-middle), then Check/Next/Finish.
+    adb shell input tap 540 900; sleep 1
+    tap_text "Check" || tap_text "Next" || tap_text "Finish" || true
+    tap_text "Next" || tap_text "Finish" || true
+  done
+  shot 13_results
+  tap_text "Next: pick a domain" || true
+  wait_log "AdsInit: interstitial shown" 45 "interstitial shown" || true
+  sleep 3; shot 14_interstitial_shown
+  close_ad
+else
+  echo "::error::Random 20 entry not found"; FAIL=1
+fi
+# Launcher icon.
+adb shell input keyevent KEYCODE_HOME; sleep 3
+adb shell monkey -p com.google.android.apps.nexuslauncher -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+sleep 2
+adb shell input swipe 540 2000 540 800 400; sleep 3
+shot 15_launcher
+adb logcat -d > "$OUT/logcat.txt" 2>&1 || true
+grep -E 'AdsInit:|Billing:' "$OUT/logcat.txt" | tail -40 || true
+if grep -q 'FATAL EXCEPTION' "$OUT/logcat.txt"; then echo "::error::FATAL EXCEPTION"; FAIL=1; fi
+ls -la "$OUT"
+if [ "$FAIL" -ne 0 ]; then echo "RESULT RELEASE-PROOF FAILED"; exit 1; fi
+echo "RESULT RELEASE-PROOF PASS"

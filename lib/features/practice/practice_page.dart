@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/native_ad_tile.dart';
 import '../../core/billing/billing.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/monetization/free_tier.dart';
@@ -27,6 +28,7 @@ class PracticePage extends ConsumerWidget {
         children: [
           const _SmartModes(),
           const SizedBox(height: 8),
+          const NativeAdTile(),
           for (final c in cats) _PracticeTile(category: c),
         ],
       ),

@@ -17,14 +17,14 @@ class FakeStore implements StoreGateway {
     StorePlan(
         id: 'pro_weekly',
         kind: BillingConfig.weekly,
-        priceString: r'$4.99',
-        price: 4.99,
+        priceString: r'$7.99',
+        price: 7.99,
         currency: 'USD'),
     StorePlan(
         id: 'pro_monthly',
         kind: BillingConfig.monthly,
-        priceString: r'$12.99',
-        price: 12.99,
+        priceString: r'$14.99',
+        price: 14.99,
         currency: 'USD'),
     StorePlan(
         id: 'pro_yearly',
@@ -35,8 +35,8 @@ class FakeStore implements StoreGateway {
     StorePlan(
         id: 'pro_lifetime',
         kind: BillingConfig.lifetime,
-        priceString: r'$149.99',
-        price: 149.99,
+        priceString: r'$89.99',
+        price: 89.99,
         currency: 'USD'),
   ];
 
@@ -54,14 +54,14 @@ class FakeStore implements StoreGateway {
         StorePlan(
             id: 'pro_weekly',
             kind: BillingConfig.weekly,
-            priceString: r'$4.99',
-            price: 4.99,
+            priceString: r'$7.99',
+            price: 7.99,
             currency: 'USD'),
         StorePlan(
             id: 'pro_monthly',
             kind: BillingConfig.monthly,
-            priceString: r'$12.99',
-            price: 12.99,
+            priceString: r'$14.99',
+            price: 14.99,
             currency: 'USD'),
         StorePlan(
             id: 'pro_yearly',
@@ -72,8 +72,21 @@ class FakeStore implements StoreGateway {
         StorePlan(
             id: 'pro_lifetime',
             kind: BillingConfig.lifetime,
-            priceString: r'$149.99',
-            price: 149.99,
+            priceString: r'$89.99',
+            price: 89.99,
+            currency: 'USD'),
+      ], welcome: [
+        StorePlan(
+            id: 'pro_yearly_discount:yearly',
+            kind: BillingConfig.discountYearly,
+            priceString: r'$44.99',
+            price: 44.99,
+            currency: 'USD'),
+        StorePlan(
+            id: 'pro_lifetime_discount',
+            kind: BillingConfig.discountLifetime,
+            priceString: r'$64.99',
+            price: 64.99,
             currency: 'USD'),
       ]);
 

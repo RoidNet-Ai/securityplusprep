@@ -244,6 +244,7 @@ class _ShellState extends ConsumerState<_Shell> {
                 ref.watch(progressProvider).disclaimerAccepted)
               const BannerAdBar(),
             NavigationBar(
+              height: 60,
               selectedIndex: shell.currentIndex,
               onDestinationSelected: (i) =>
                   shell.goBranch(i, initialLocation: i == shell.currentIndex),
