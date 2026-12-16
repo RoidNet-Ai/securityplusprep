@@ -29,6 +29,17 @@ s = AuthorizedSession(creds)
 B = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PKG}"
 
 
+def commit_edit(eid):
+    """Commit sending for review; retry without the parameter when Play
+    sends changes automatically (app not reviewed yet)."""
+    r = s.post(f"{B}/edits/{eid}:commit",
+               params={"changesNotSentForReview": "false"})
+    print("COMMIT_SEND_FOR_REVIEW", r.status_code, r.text[:1500])
+    if not r.ok and "changesNotSentForReview must not be set" in r.text:
+        r = s.post(f"{B}/edits/{eid}:commit")
+        print("COMMIT_NO_PARAM_AUTO_SEND", r.status_code, r.text[:1500])
+    return r
+
 def show(label, r, limit=1500):
     print(label, r.status_code, (r.text[:limit] if not r.ok else ""))
     return r
@@ -81,16 +92,30 @@ v = s.post(f"{B}/edits/{eid}:validate")
 print("VALIDATE", v.status_code, v.text[:2000])
 s.delete(f"{B}/edits/{eid}")
 
-# Try 'completed' production status in a throwaway edit (not committed).
+# Release notes per RoidNet listing skill, from repo changelogs.
+import os
+notes = []
+for lang, folder in (("en-US","en-US"), ("ar","ar"), ("es-ES","es-US")):
+    path = f"fastlane/metadata/android/{folder}/changelogs/{CODE}.txt"
+    if not os.path.exists(path):
+        path = f"fastlane/metadata/android/{folder}/changelogs/default.txt"
+    if not os.path.exists(path):
+        path = "fastlane/metadata/android/en-US/changelogs/default.txt"
+    text = open(path).read().strip()
+    assert 0 < len(text) <= 500, (lang, len(text))
+    notes.append({"language": lang, "text": text})
+    print("NOTE_TO_SET", lang, len(text), repr(text))
+
+# Try 'completed' production status (with the release notes, so a
+# completed production release keeps the new notes instead of losing them).
 eid = new_edit()
 body = {"track": "production", "releases": [
-    {"name": NAME, "versionCodes": [CODE], "status": "completed"}]}
+    {"name": NAME, "versionCodes": [CODE], "status": "completed",
+     "releaseNotes": notes}]}
 r = s.put(f"{B}/edits/{eid}/tracks/production", json=body)
 print("TRY_COMPLETED_PUT", r.status_code, r.text[:1500])
 if r.ok:
-    c = s.post(f"{B}/edits/{eid}:commit",
-               params={"changesNotSentForReview": "false"})
-    print("COMMIT_COMPLETED_SEND_FOR_REVIEW", c.status_code, c.text[:1500])
+    c = commit_edit(eid)
     if c.ok:
         read_state("AFTER")
         print("RESULT completed-committed")
@@ -106,19 +131,6 @@ prod = t.json() if t.ok else {}
 print("PROD_TRACK_BEFORE_SEND", t.status_code, json.dumps(prod)[:1000])
 releases = prod.get("releases") or [
     {"name": NAME, "versionCodes": [CODE], "status": "draft"}]
-# Release notes per RoidNet listing skill, from repo changelogs (22.txt).
-import os
-notes = []
-for lang, folder in (("en-US","en-US"), ("ar","ar"), ("es-ES","es-US")):
-    path = f"fastlane/metadata/android/{folder}/changelogs/{CODE}.txt"
-    if not os.path.exists(path):
-        path = f"fastlane/metadata/android/{folder}/changelogs/default.txt"
-    if not os.path.exists(path):
-        path = "fastlane/metadata/android/en-US/changelogs/default.txt"
-    text = open(path).read().strip()
-    assert 0 < len(text) <= 500, (lang, len(text))
-    notes.append({"language": lang, "text": text})
-    print("NOTE_TO_SET", lang, len(text), repr(text))
 for rel in releases:
     if CODE in (rel.get("versionCodes") or []):
         rel["releaseNotes"] = notes
@@ -127,9 +139,7 @@ r = s.put(f"{B}/edits/{eid}/tracks/production",
 print("REASSERT_DRAFT_PUT", r.status_code, r.text[:1000])
 v = s.post(f"{B}/edits/{eid}:validate")
 print("VALIDATE_BEFORE_COMMIT", v.status_code, v.text[:2000])
-c = s.post(f"{B}/edits/{eid}:commit",
-           params={"changesNotSentForReview": "false"})
-print("COMMIT_SEND_FOR_REVIEW", c.status_code, c.text[:2000])
+c = commit_edit(eid)
 if not c.ok:
     # One retry without the parameter (Play sometimes insists it must not
     # be set when changes are already sent automatically).
