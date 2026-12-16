@@ -8,9 +8,13 @@ Cada pregunta muestra una explicación clara y el objetivo del examen al que cor
 - La interfaz está en español; las preguntas y las explicaciones están en inglés
 - Funciona sin conexión
 
+Empieza gratis: 500 preguntas están abiertas sin pagar, repartidas entre las cinco secciones. Un anuncio con recompensa puede abrir preguntas extra. Pro abre todo el banco de preguntas y todos los exámenes, y elimina los anuncios. No necesitas cuenta.
+
 Contiene anuncios (Google AdMob).
 
 Es una app de estudio independiente. No está afiliada, patrocinada ni respaldada por CompTIA. CompTIA y Security+ son marcas de CompTIA, Inc. Las preguntas son material de práctica original alineado con los objetivos públicos del examen, no preguntas reales.
+
+Para soporte y consultas: info@roidnet.com
 
 Términos de uso (EULA): https://roidnet.com/links/app-terms.html
 Política de privacidad: https://roidnet.com/links/app-privacy.html
