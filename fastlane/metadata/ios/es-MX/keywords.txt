@@ -1,1 +1,1 @@
-security+,sy0-801,comptia,certificacion,ciberseguridad,examen,estudio
+security+,sy0-801,comptia,certificacion,ciberseguridad,examen,estudio,preguntas,redes,seguridad,ti

@@ -9,7 +9,11 @@
 
 هذا تطبيق دراسة مستقل. وهو غير تابع لشركة CompTIA ولا ترعاه أو تعتمده. CompTIA وSecurity+‎ علامتان تجاريتان لشركة CompTIA, Inc. الأسئلة مواد تدريبية أصلية متوافقة مع أهداف الاختبار المعلنة، وليست أسئلة الاختبار الفعلية.
 
+ابدأ مجانا: 500 سؤال مفتوح دون دفع، موزعة على الأقسام الخمسة. إعلان بمكافأة يمكنه فتح أسئلة إضافية. النسخة الكاملة تفتح كل الأسئلة وكل الاختبارات وتزيل الإعلانات. لا تحتاج إلى حساب.
+
 يحتوي التطبيق على إعلانات (Google AdMob).
 
-شروط الاستخدام (EULA): https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html
-سياسة الخصوصية: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html
+للدعم والاستفسارات: info@roidnet.com
+
+شروط الاستخدام (EULA): https://roidnet.com/links/app-terms.html
+سياسة الخصوصية: https://roidnet.com/links/app-privacy.html

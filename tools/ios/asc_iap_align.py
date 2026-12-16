@@ -14,27 +14,39 @@ WEEKLY_ID = BUNDLE + '.pro_weekly'
 MONTHLY_ID = BUNDLE + '.pro_monthly'
 YEARLY_ID = BUNDLE + '.pro_yearly'
 LIFETIME_ID = BUNDLE + '.pro_lifetime'
-SUB_PERIODS = {WEEKLY_ID: 'ONE_WEEK', MONTHLY_ID: 'ONE_MONTH', YEARLY_ID: 'ONE_YEAR'}
+YEARLY_DISC_ID = BUNDLE + '.pro_yearly_discount'
+LIFETIME_DISC_ID = BUNDLE + '.pro_lifetime_discount'
+SUB_PERIODS = {WEEKLY_ID: 'ONE_WEEK', MONTHLY_ID: 'ONE_MONTH', YEARLY_ID: 'ONE_YEAR', YEARLY_DISC_ID: 'ONE_YEAR'}
 # Pricing decision 2026-12-15 (competitor study): US base, Apple equalizes.
-TARGET_USD = {WEEKLY_ID: 7.99, MONTHLY_ID: 14.99, YEARLY_ID: 59.99, LIFETIME_ID: 89.99}
-NAMES = {WEEKLY_ID: 'Pro Weekly', MONTHLY_ID: 'Pro Monthly', YEARLY_ID: 'Pro Yearly', LIFETIME_ID: 'Pro Lifetime'}
+# Discount offer (welcome, shown when the first paywall closes):
+# yearly 59.99 -> 44.99, lifetime 89.99 -> 64.99.
+TARGET_USD = {WEEKLY_ID: 7.99, MONTHLY_ID: 14.99, YEARLY_ID: 59.99, LIFETIME_ID: 89.99,
+              YEARLY_DISC_ID: 44.99, LIFETIME_DISC_ID: 64.99}
+NAMES = {WEEKLY_ID: 'Pro Weekly', MONTHLY_ID: 'Pro Monthly', YEARLY_ID: 'Pro Yearly', LIFETIME_ID: 'Pro Lifetime',
+         YEARLY_DISC_ID: 'Pro Yearly Discount', LIFETIME_DISC_ID: 'Pro Lifetime Discount'}
 # Display name (<=30) + description (<=45 for subs, <=55 IAP) per locale,
 # in ORDER sequence.
 LOC = {
     'en-US': ('Pro Weekly', 'Unlock all questions for a week',
               'Pro Monthly', 'Unlock all questions for a month',
               'Pro Yearly', 'Unlock all questions for a year',
-              'Pro Lifetime', 'Unlock all questions forever'),
+              'Pro Lifetime', 'Unlock all questions forever',
+              'Pro Yearly Offer', 'Unlock all questions for a year',
+              'Pro Lifetime Offer', 'Unlock all questions forever'),
     'ar-SA': ('Pro أسبوعي', 'افتح كل الأسئلة لمدة أسبوع',
               'Pro شهري', 'افتح كل الأسئلة لمدة شهر',
               'Pro سنوي', 'افتح كل الأسئلة لمدة سنة',
-              'Pro مدى الحياة', 'افتح كل الأسئلة للأبد'),
+              'Pro مدى الحياة', 'افتح كل الأسئلة للأبد',
+              'Pro سنوي - عرض', 'افتح كل الأسئلة لمدة سنة',
+              'Pro مدى الحياة - عرض', 'افتح كل الأسئلة للأبد'),
     'es-ES': ('Pro Semanal', 'Desbloquea todo por una semana',
               'Pro Mensual', 'Desbloquea todo por un mes',
               'Pro Anual', 'Desbloquea todo por un año',
-              'Pro De por vida', 'Desbloquea todo para siempre'),
+              'Pro De por vida', 'Desbloquea todo para siempre',
+              'Pro Anual Oferta', 'Desbloquea todo por un año',
+              'Pro De por vida Oferta', 'Desbloquea todo para siempre'),
 }
-ORDER = [WEEKLY_ID, MONTHLY_ID, YEARLY_ID, LIFETIME_ID]
+ORDER = [WEEKLY_ID, MONTHLY_ID, YEARLY_ID, LIFETIME_ID, YEARLY_DISC_ID, LIFETIME_DISC_ID]
 SUB_IDS = set(SUB_PERIODS)
 
 def token():
@@ -262,7 +274,7 @@ def main():
                 'relationships': {'group': {'data': {'type': 'subscriptionGroups', 'id': group['id']}}}}})
             if s < 300:
                 subs[pid] = (group, d['data']); print('created sub', pid, d['data']['id'])
-    for pid in (LIFETIME_ID,):
+    for pid in (LIFETIME_ID, LIFETIME_DISC_ID):
         if pid not in iaps:
             s, d = call('POST', '/v2/inAppPurchases', {'data': {
                 'type': 'inAppPurchases',

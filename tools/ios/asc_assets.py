@@ -173,8 +173,42 @@ def apply_metadata(app,ver):
         attrs={'description':desc,'keywords':read_meta(folder,'keywords.txt'),'supportUrl':'https://roidnet.com/','marketingUrl':'https://roidnet.com/'}
         promo=read_meta(folder,'promotional_text.txt')
         if promo: attrs['promotionalText']=promo
+        whats=read_meta(folder,'release_notes.txt')
+        if whats: attrs['whatsNew']=whats
         st,d=call('PATCH',f"/v1/appStoreVersionLocalizations/{L[locale]['id']}",{'data':{'type':'appStoreVersionLocalizations','id':L[locale]['id'],'attributes':attrs}})
-        print('META_PATCH',locale,st,'desc_len=',len(desc)); ok=ok and st<300
+        print('META_PATCH',locale,st,'desc_len=',len(desc),'kw_len=',len(attrs.get('keywords') or ''),'promo_len=',len(attrs.get('promotionalText') or '')); ok=ok and st<300
+    # AppInfo: primary category EDUCATION + privacy URL roidnet.com per locale.
+    infos=getall(f"/v1/apps/{app['id']}/appInfos")
+    if infos:
+        info=infos[0]
+        st,d=call('GET',f"/v1/appInfos/{info['id']}/primaryCategory")
+        print('PRIMARY_CATEGORY',st,(d.get('data') or {}).get('id'))
+        if (d.get('data') or {}).get('id')!='EDUCATION':
+            st,d=call('PATCH',f"/v1/appInfos/{info['id']}",{'data':{'type':'appInfos','id':info['id'],'relationships':{'primaryCategory':{'data':{'type':'appCategories','id':'EDUCATION'}}}}})
+            print('PRIMARY_CATEGORY_PATCH',st); ok=ok and st<300
+        for il in getall(f"/v1/appInfos/{info['id']}/appInfoLocalizations"):
+            a=il['attributes']
+            if a.get('privacyPolicyUrl')!='https://roidnet.com/links/app-privacy.html':
+                st,d=call('PATCH',f"/v1/appInfoLocalizations/{il['id']}",{'data':{'type':'appInfoLocalizations','id':il['id'],'attributes':{'privacyPolicyUrl':'https://roidnet.com/links/app-privacy.html'}}})
+                print('PRIVACY_URL_PATCH',a.get('locale'),st); ok=ok and st<300
+            else:
+                print('PRIVACY_URL_OK',a.get('locale'))
+    # es-ES iPhone 6.1 set (1179x2556) from es frames, if missing/short.
+    L=locs(ver)
+    if 'es-ES' in L:
+        ss=sets(L['es-ES']['id']); cur=len(ss.get('APP_IPHONE_61',(None,[]))[1])
+        print('ES_IPHONE_61 existing=',cur)
+        if cur<10:
+            from PIL import Image
+            files=sorted(glob.glob('store/fastlane/screenshots/es-MX/*.png'))[:10]
+            sset,shots=ensure_set(L['es-ES']['id'],'APP_IPHONE_61')
+            if sset is None: ok=False
+            else:
+                for f in files[cur:10]:
+                    im=Image.open(f).convert('RGB').resize((1179,2556))
+                    buf=io.BytesIO(); im.save(buf,format='PNG')
+                    ok=upload_shot(sset['id'],os.path.basename(f),buf.getvalue()) and ok
+    inspect(app,ver)
     return 0 if ok else 1
 def main():
     app,ver=app_version()
