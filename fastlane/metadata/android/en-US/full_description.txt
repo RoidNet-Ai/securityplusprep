@@ -21,10 +21,10 @@ Use the timed mode when you want to practice moving through a set without seeing
 Look at the missed questions after the mock. If several came from the same domain, go back to that domain and read the explanations before you start another timed session.
 
 🔖 Make your next review shorter
-The missed-question queue gives you a place to return to mistakes instead of hunting through the entire bank. Keep questions that need another look in your bookmarks, and use search for a quick refresher on a specific term. You can use any of these tools without starting a new mock exam.
+The missed-question queue lets you return to mistakes instead of hunting through the bank. Bookmark questions for another look, and search for a quick refresher on a term.
 
 🗂️ Choose a practice session for the time you have
-If you have a short break, start with a domain or return to a bookmarked question. Save timed mocks for a stretch of time when you can finish a set and look at the results. A useful review does not need to cover every topic at once: one explanation can tell you which exam objective needs a closer look.
+If you have a short break, start with a domain or a bookmarked question. Save timed mocks for when you can finish a set and look at the results.
 
 🌐 Study in English, wherever you are
 Questions are written in English. Most explanations are also available in Arabic; when there is no Arabic translation, the app shows the English explanation. The study bank is available offline, so you can read explanations or practice on a commute without depending on a connection. The app interface is available in English, Arabic and Spanish.
