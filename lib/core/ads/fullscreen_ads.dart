@@ -35,7 +35,7 @@ class FullScreenAds with WidgetsBindingObserver {
   static bool _showing = false;
   static DateTime? _lastDismissed;
   static DateTime? _lastInterstitialShown;
-  static final DateTime _runStart = DateTime.now();
+  static DateTime _runStart = DateTime.now(); // set in start(); a lazy static final would initialise at first interstitial check
 
   InterstitialAd? _interstitial;
   AppOpenAd? _appOpen;
@@ -67,6 +67,7 @@ class FullScreenAds with WidgetsBindingObserver {
   static void start() {
     if (_started || kIsWeb || !AdConfig.isConfigured) return;
     _started = true;
+    _runStart = DateTime.now();
     WidgetsBinding.instance.addObserver(instance);
     AdsInit.whenReady().then((_) {
       instance._loadInterstitial();
