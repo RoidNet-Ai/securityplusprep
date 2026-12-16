@@ -1,1 +1,1 @@
-certification,cybersecurity,mock exam,study guide,questions,network,review,objectives,threat,infosec
+certification,cybersecurity,networks,infosec,threats,objectives,practice,mock,review,flashcards,quiz
