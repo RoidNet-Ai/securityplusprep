@@ -173,8 +173,8 @@ def apply_metadata(app,ver):
         attrs={'description':desc,'keywords':read_meta(folder,'keywords.txt'),'supportUrl':'https://roidnet.com/','marketingUrl':'https://roidnet.com/'}
         promo=read_meta(folder,'promotional_text.txt')
         if promo: attrs['promotionalText']=promo
-        whats=read_meta(folder,'release_notes.txt')
-        if whats: attrs['whatsNew']=whats
+        # whatsNew is not editable on the first version (409 STATE_ERROR);
+        # release notes live in fastlane for the next version.
         st,d=call('PATCH',f"/v1/appStoreVersionLocalizations/{L[locale]['id']}",{'data':{'type':'appStoreVersionLocalizations','id':L[locale]['id'],'attributes':attrs}})
         print('META_PATCH',locale,st,'desc_len=',len(desc),'kw_len=',len(attrs.get('keywords') or ''),'promo_len=',len(attrs.get('promotionalText') or '')); ok=ok and st<300
     # AppInfo: primary category EDUCATION + privacy URL roidnet.com per locale.
