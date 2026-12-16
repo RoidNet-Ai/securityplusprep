@@ -55,6 +55,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   }
 
   static const _order = [
+    BillingConfig.discountYearly,
+    BillingConfig.discountMonthly,
     BillingConfig.weekly,
     BillingConfig.monthly,
     BillingConfig.yearly,
@@ -79,11 +81,34 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     return pk.keys.isEmpty ? '' : pk.keys.first;
   }
 
-  // Closing is closing. No welcome-offer chaining: the paywall shows at
-  // most once after onboarding, and after that only on a locked tap, a
-  // blocked exam, or from Settings.
+  // Owner rule: closing the first paywall immediately shows the discount
+  // offer with its real discount products and prices; closing that goes
+  // home. If the discount offering has no priced plans (store has not
+  // activated them yet), never show an empty offer: go home instead.
   Future<void> _close() async {
-    if (mounted && context.canPop()) context.pop();
+    if (!mounted) return;
+    if (widget.args.welcome) {
+      context.go('/home');
+      return;
+    }
+    final billing = ref.read(billingProvider);
+    final discount = billing.welcome;
+    final hasDiscount = discount != null &&
+        discount.plans
+            .any((p) => BillingConfig.discountKinds.contains(p.kind));
+    if (hasDiscount && !billing.pro) {
+      await context.pushReplacement('/paywall',
+          extra: PaywallArgs(
+              source: widget.args.source,
+              welcome: true,
+              domainId: widget.args.domainId));
+      return;
+    }
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/home');
+    }
   }
 
   bool _watchingAd = false;
@@ -238,6 +263,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                           '${_perWeek(context, pk[k]!)}  ·  ${_perMonth(context, pk[k]!)}',
                         BillingConfig.lifetime => context.tr('planLifetimeNote'),
                         BillingConfig.weekly => context.tr('planRenewsWeekly'),
+                        BillingConfig.discountYearly =>
+                          context.tr('planRenewsYearly'),
                         _ => context.tr('planRenewsMonthly'),
                       },
                       badge: k == BillingConfig.yearly
