@@ -1,16 +1,16 @@
-Preparación para el examen CompTIA Security+ SY0-801: 2.328 preguntas originales en cinco secciones, con explicaciones.
+Preparación para el examen CompTIA Security+ SY0-801: 2,328 preguntas originales en cinco secciones, con explicaciones.
 
-Cada pregunta muestra una explicación clara y el objetivo del examen al que corresponde, para que tu repaso se pueda comprobar.
+Cada pregunta muestra una explicación clara. La nota de origen indica el objetivo, el dominio o la referencia técnica de la pregunta.
 
 - Practica por dominio: conceptos generales de seguridad; amenazas, vulnerabilidades y ataques; arquitectura de seguridad; operaciones de seguridad; gestión y supervisión del programa de seguridad
 - Exámenes de práctica cronometrados que ocultan las respuestas hasta el final y repasan contigo cada pregunta fallada
 - Cola de repaso de preguntas falladas, marcadores, búsqueda y estadísticas por dominio
-- La interfaz está en español; las preguntas y las explicaciones están en inglés
+- Interfaz en español, inglés y árabe; preguntas en inglés, la mayoría de las explicaciones también en árabe
 - Funciona sin conexión
 
 Empieza gratis: Una parte de cada sección está abierta sin pagar (100 por sección). Un anuncio con recompensa puede abrir preguntas extra. Pro abre todo el banco de preguntas y todos los exámenes, y elimina los anuncios. No necesitas cuenta.
 
-Contiene anuncios (Google AdMob).
+La versión gratuita contiene anuncios (Google AdMob).
 
 Es una app de estudio independiente. No está afiliada, patrocinada ni respaldada por CompTIA. CompTIA y Security+ son marcas de CompTIA, Inc. Las preguntas son material de práctica original alineado con los objetivos públicos del examen, no preguntas reales.
 

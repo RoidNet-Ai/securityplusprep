@@ -7,9 +7,9 @@ Use the source note to see the exam objective, domain or technical reference beh
 - Missed-question review queue, bookmarks, search and per-domain stats
 - English, works offline
 
-Start free: part of every section is open without payment (100 per section). A rewarded ad can unlock extra questions. Pro unlocks the full question bank and all mock exams. Interface in English, Arabic and Spanish; questions and explanations are in English. No account needed.
+Start free: part of every section is open without payment (100 per section). A rewarded ad can unlock extra questions. Pro unlocks the full question bank and all mock exams, and removes all ads. Interface in English, Arabic and Spanish. Questions are in English; most explanations are also available in Arabic, with English shown when there is no Arabic translation. No account needed.
 
-Contains ads (Google AdMob).
+The free version contains ads (Google AdMob).
 
 This is an independent study app. It is not affiliated with, sponsored by, or endorsed by CompTIA. CompTIA and Security+ are trademarks of CompTIA, Inc. Questions are original practice material aligned to public exam objectives, not real exam questions.
 
