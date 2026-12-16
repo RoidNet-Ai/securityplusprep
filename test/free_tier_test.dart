@@ -178,16 +178,22 @@ void main() {
       return prefs;
     }
 
-    testWidgets('free user sees it once; closing does not chain another',
+    testWidgets('free user sees it once; closing chains the discount offer',
         (tester) async {
       final prefs = await boot(tester, const FakeStore());
       await tester.tap(find.text('I understand'));
       await tester.pumpAndSettle();
       expect(find.text('Unlock everything for your test'), findsOneWidget);
-      // Close: no welcome-offer paywall chained behind it.
+      // Close: the discount offer (welcome offering) follows, per owner rule.
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pumpAndSettle();
+      expect(find.text('Special discount offer'), findsOneWidget);
+      expect(find.text(r'$44.99'), findsOneWidget);
+      // Closing the discount offer goes home: no paywall left.
       await tester.tap(find.byIcon(Icons.close));
       await tester.pumpAndSettle();
       expect(find.text('Unlock everything for your test'), findsNothing);
+      expect(find.text('Special discount offer'), findsNothing);
       final saved = jsonDecode(prefs.getString('progress_v1')!) as Map;
       expect(saved['firstPaywallShown'], isTrue);
     });
