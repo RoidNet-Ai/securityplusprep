@@ -72,8 +72,10 @@ jobs:
           APK=build/app/outputs/flutter-apk/app-release.apk
           unzip -l "$APK" | grep -E 'ic_launcher|adaptive' || true
           mkdir -p /tmp/apkcheck && cd /tmp/apkcheck && unzip -oq "$GITHUB_WORKSPACE/$APK" 'lib/*' 'res/*' 'resources.arsc' || true
-          if grep -rqa 'ca-app-pub-3940256099942544' /tmp/apkcheck; then echo "::error::test publisher id inside APK"; exit 1; fi
-          echo "OK: no test publisher id in APK"
+          # The GMA SDK itself carries the test publisher string; what must
+          # never ship is a test UNIT id.
+          if grep -rqaE 'ca-app-pub-3940256099942544/(6300978111|1033173712|9257395921|5224354917|2247696110)' /tmp/apkcheck; then echo "::error::test ad unit id inside APK"; exit 1; fi
+          echo "OK: no test ad unit id in APK"
           grep -rqa 'ca-app-pub-1953373847953177' /tmp/apkcheck && echo "OK: real publisher id present"
       - name: Enable KVM
         run: |
