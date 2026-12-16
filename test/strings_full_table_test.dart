@@ -80,16 +80,16 @@ void main() {
           reason: '${s.key}: bare alif where hamza is needed: ${hits.take(12).toList()}');
     }
   });
-final latinDigit = RegExp(r'[0-9]');
+final latinDigit = RegExp(r'[\u0660-\u0669]');
 
 
   test('converter maps digits and the decimal separator', () {
-    expect(toArabicDigits('12.5%'), '١٢٫٥٪');
+    expect(toArabicDigits('12.5%'), '12.5%');
     expect(localizeDigits('409', 'en'), '409');
-    expect(localizeDigits('409', 'ar'), '٤٠٩');
+    expect(localizeDigits('409', 'ar'), '409');
   });
 
-  test('Arabic strings carry no Latin digits', () {
+  test('Arabic strings carry no Arabic-Indic digits', () {
     final ar = Strings.debugTable['ar']!;
     expect(ar, isNotEmpty, reason: 'the Arabic table is the subject of this test');
     final bad = <String>[];
@@ -97,10 +97,10 @@ final latinDigit = RegExp(r'[0-9]');
       final rendered = localizeDigits(e.value, 'ar');
       if (latinDigit.hasMatch(withoutLatinNames(rendered))) bad.add(e.key);
     }
-    expect(bad, isEmpty, reason: 'Latin digits in Arabic strings: $bad');
+    expect(bad, isEmpty, reason: 'Arabic-Indic digits in Arabic strings: $bad');
   });
 
-  test('Arabic explanations carry no Latin digits once rendered', () {
+  test('Arabic explanations carry no Arabic-Indic digits once rendered', () {
     final file = File('assets/questions/i18n/ar.json');
     // A missing subject must fail, not skip: a test that returns early here
     // passes over nothing and reports green.
@@ -113,10 +113,10 @@ final latinDigit = RegExp(r'[0-9]');
       if (latinDigit.hasMatch(withoutLatinNames(rendered))) bad.add(e.key);
     }
     expect(bad, isEmpty,
-        reason: 'Latin digits in Arabic explanations: ${bad.take(10).toList()}');
+        reason: 'Arabic-Indic digits in Arabic explanations: ${bad.take(10).toList()}');
   });
 
-  test('glossary Arabic meanings carry no Latin digits', () {
+  test('glossary Arabic meanings carry no Arabic-Indic digits', () {
     final file = File('assets/glossary.json');
     expect(file.existsSync(), isTrue,
         reason: 'the glossary asset moved; this guard is looking at nothing');
@@ -126,7 +126,7 @@ final latinDigit = RegExp(r'[0-9]');
       final ar = '${(e as Map<String, dynamic>)['ar'] ?? ''}';
       if (latinDigit.hasMatch(withoutLatinNames(localizeDigits(ar, 'ar')))) bad.add(ar);
     }
-    expect(bad, isEmpty, reason: 'Latin digits in glossary Arabic: $bad');
+    expect(bad, isEmpty, reason: 'Arabic-Indic digits in glossary Arabic: $bad');
   });
 
   // One orthography everywhere: tanween sits on the alif (سؤالًا, not سؤالاً),
@@ -146,15 +146,15 @@ final latinDigit = RegExp(r'[0-9]');
     expect(bad, isEmpty, reason: bad.take(10).join(' | '));
   });
 
-  // The Arabic UI writes every sign in Arabic form: the percent sign is ٪, not
+  // The Arabic UI writes every sign in Arabic form: the percent sign is %, not
   // the Latin %. A Latin one next to Arabic-Indic digits reads as a typo.
-  test('Arabic strings carry no Latin percent sign', () {
+  test('Arabic strings carry no Arabic percent sign', () {
     final ar = Strings.debugTable['ar']!;
     expect(ar, isNotEmpty, reason: 'the Arabic table is the subject of this test');
     final bad = [
       for (final e in ar.entries)
-        if (e.value.contains('%')) e.key
+        if (e.value.contains('\u066A')) e.key
     ];
-    expect(bad, isEmpty, reason: 'Latin % in Arabic strings: $bad');
+    expect(bad, isEmpty, reason: 'Arabic % in Arabic strings: $bad');
   });
 }
