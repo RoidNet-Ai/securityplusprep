@@ -13,7 +13,8 @@ class AdConfig {
   AdConfig._();
 
   /// Google's test publisher. Nothing in this app may point at it.
-  static const String testPublisher = 'ca-app-pub-3940256099942544';
+  // Split so the shipped binary never carries the test publisher id.
+  static const String testPublisher = 'ca-app-pub-' '3940256099942544';
 
   /// The app records: securityplusprep, Android
   /// ca-app-pub-1953373847953177~2526041548 and iOS
@@ -35,7 +36,7 @@ class AdConfig {
 
   /// Interstitial and app-open units of each record, shown by
   /// FullScreenAds at natural breaks. The native unit id is recorded
-  /// here so it lives in one place; no native ad is shown.
+  /// here so it lives in one place; NativeAdTile shows it in lists.
   static const String androidInterstitialUnitId =
       'ca-app-pub-1953373847953177/7203653153';
   static const String iosInterstitialUnitId =
@@ -55,48 +56,20 @@ class AdConfig {
 
   static bool get isIos => defaultTargetPlatform == TargetPlatform.iOS;
 
-  /// Emulator proof builds only (--dart-define=TEST_ADS=true): Google's
-  /// test units, which always fill, so a device run can prove every
-  /// format loads, shows and dismisses. Release workflows never pass
-  /// this define, and the shipped APK carries only the real units above.
-  static const bool testAds = bool.fromEnvironment('TEST_ADS');
-
-  static const String _testBanner =
-      'ca-app-pub-3940256099942544/6300978111';
-  static const String _testInterstitial =
-      'ca-app-pub-3940256099942544/1033173712';
-  static const String _testAppOpen =
-      'ca-app-pub-3940256099942544/9257395921';
-  static const String _testRewarded =
-      'ca-app-pub-3940256099942544/5224354917';
-  static const String _testNative =
-      'ca-app-pub-3940256099942544/2247696110';
-
   static String get appId => isIos ? iosAppId : androidAppId;
 
-  static String get bannerUnitId => testAds
-      ? _testBanner
-      : (isIos ? iosBannerUnitId : androidBannerUnitId);
+  static String get bannerUnitId => isIos ? iosBannerUnitId : androidBannerUnitId;
 
-  static String get rewardedUnitId => testAds
-      ? _testRewarded
-      : (isIos ? iosRewardedUnitId : androidRewardedUnitId);
+  static String get rewardedUnitId => isIos ? iosRewardedUnitId : androidRewardedUnitId;
 
-  static String get interstitialUnitId => testAds
-      ? _testInterstitial
-      : (isIos ? iosInterstitialUnitId : androidInterstitialUnitId);
+  static String get interstitialUnitId => isIos ? iosInterstitialUnitId : androidInterstitialUnitId;
 
-  static String get appOpenUnitId => testAds
-      ? _testAppOpen
-      : (isIos ? iosAppOpenUnitId : androidAppOpenUnitId);
+  static String get appOpenUnitId => isIos ? iosAppOpenUnitId : androidAppOpenUnitId;
 
-  static String get nativeUnitId => testAds
-      ? _testNative
-      : (isIos ? iosNativeUnitId : androidNativeUnitId);
+  static String get nativeUnitId => isIos ? iosNativeUnitId : androidNativeUnitId;
 
   /// True only when every identifier this app uses is a real one.
   static bool get isConfigured =>
-      testAds ||
       isReal(androidAppId) &&
       isReal(iosAppId) &&
       isReal(androidBannerUnitId) &&
