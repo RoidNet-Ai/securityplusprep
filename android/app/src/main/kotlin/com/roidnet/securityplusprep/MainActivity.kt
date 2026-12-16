@@ -3,6 +3,7 @@ package com.roidnet.securityplusprep
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugins.googlemobileads.GoogleMobileAdsPlugin
 
 /**
  * Exposes the launch intent's extras to Dart so a debug build can be started
@@ -11,6 +12,9 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        GoogleMobileAdsPlugin.registerNativeAdFactory(
+            flutterEngine, "listTile", ListTileNativeAdFactory(this)
+        )
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "roidnet/launch")
             .setMethodCallHandler { call, result ->
                 if (call.method == "extras") {
@@ -26,5 +30,10 @@ class MainActivity : FlutterActivity() {
                     result.notImplemented()
                 }
             }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        GoogleMobileAdsPlugin.unregisterNativeAdFactory(flutterEngine, "listTile")
+        super.cleanUpFlutterEngine(flutterEngine)
     }
 }
