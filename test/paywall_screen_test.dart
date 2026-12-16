@@ -79,8 +79,8 @@ void main() {
     await tester.tap(find.byIcon(Icons.close));
     await tester.pumpAndSettle();
     expect(find.text('Special discount offer'), findsOneWidget);
-    expect(find.text(r'$5.99'), findsOneWidget);
-    expect(find.text(r'$12.99'), findsOneWidget);
+    expect(find.text(r'$44.99'), findsOneWidget);
+    expect(find.text(r'$64.99'), findsOneWidget);
   });
 
   testWidgets('paywall prices use Latin digits in Arabic',
