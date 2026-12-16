@@ -7,9 +7,13 @@ Use the source note to see the exam objective, domain or technical reference beh
 - Missed-question review queue, bookmarks, search and per-domain stats
 - English, works offline
 
+Start free: 500 questions are open without payment, spread across the five sections. A rewarded ad can unlock extra questions. Pro unlocks the full question bank, all mock exams, and removes ads. Interface in English, Arabic and Spanish; questions and explanations are in English. No account needed.
+
 Contains ads (Google AdMob).
 
 This is an independent study app. It is not affiliated with, sponsored by, or endorsed by CompTIA. CompTIA and Security+ are trademarks of CompTIA, Inc. Questions are original practice material aligned to public exam objectives, not real exam questions.
 
-Terms of Use (EULA): https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html
-Privacy Policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html
+For support and inquiries: info@roidnet.com
+
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html
