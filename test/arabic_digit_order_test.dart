@@ -28,7 +28,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fake_store.dart';
 
-final _isDigit = RegExp(r'[\u0660-\u0669]');
+final _isDigit = RegExp(r'[0-9]'); // Latin digits in Arabic too
 // A mark between two digits is still one number: it is exactly how a figure run
 // gets pulled apart and drawn backwards, so the run is measured across it
 // rather than split at it.
