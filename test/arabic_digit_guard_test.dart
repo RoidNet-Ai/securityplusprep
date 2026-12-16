@@ -29,37 +29,34 @@ String _inner(String text, int start) {
 
 void main() {
   test('the converter does what the rule says', () {
-    // 0x660..0x669 are the Arabic-Indic digits, 0x66B the decimal separator,
-    // 0x66A the percent sign.
-    expect(localizeDigits('0123456789', 'ar').codeUnits,
-        [for (var i = 0; i < 10; i++) 0x660 + i]);
-    expect(localizeDigits('83%', 'ar').codeUnits.last, 0x66A);
-    expect(localizeDigits('4.5', 'ar').codeUnits[1], 0x66B);
+    // Latin digits in every language, Arabic included (owner rule).
+    expect(localizeDigits('0123456789', 'ar'), '0123456789');
+    expect(localizeDigits('83%', 'ar'), '83%');
+    expect(localizeDigits('4.5', 'ar'), '4.5');
     expect(localizeDigits('0/2172', 'en'), '0/2172');
     expect(localizeDigits('0/2172', 'es'), '0/2172');
   });
 
   test('a numeral inside a Latin name stays Latin', () {
     // The numeral rule is about Arabic prose, not about names. A candidate
-    // searches for SHA-256 and meets it on the paper; SHA-٢٥٦ is a translated
+    // searches for SHA-256 and meets it on the paper; SHA-256 is a translated
     // app, not a written one. Both directions are pinned so a later change to
     // the converter cannot quietly pick the other side.
     expect(toArabicDigits('SHA-256'), 'SHA-256');
     expect(toArabicDigits('TLS 1.2'), 'TLS 1.2');
     expect(toArabicDigits('802.1X'), '802.1X');
     expect(toArabicDigits('IPv4 and Base64'), 'IPv4 and Base64');
-    expect(toArabicDigits('المنفذ 443 مفتوح'), 'المنفذ ٤٤٣ مفتوح');
-    expect(toArabicDigits('النسبة 83%'), 'النسبة ٨٣٪');
-    expect(localizeDigits('0/2172', 'ar'), '٠/٢١٧٢');
+    expect(toArabicDigits('المنفذ 443 مفتوح'), 'المنفذ 443 مفتوح');
+    expect(toArabicDigits('النسبة 83%'), 'النسبة 83%');
+    expect(localizeDigits('0/2172', 'ar'), '0/2172');
     // An IP address or CIDR block is an identifier, not a number.
     expect(toArabicDigits('10.0.0.0/8 و172.16.0.0/12'), '10.0.0.0/8 و172.16.0.0/12');
-    expect(toArabicDigits('المنفذ 443 و10.0.0.0/8'), 'المنفذ ٤٤٣ و10.0.0.0/8');
+    expect(toArabicDigits('المنفذ 443 و10.0.0.0/8'), 'المنفذ 443 و10.0.0.0/8');
     expect(withoutLatinNames('10.0.0.0/8 عند المنفذ 443'), ' عند المنفذ 443');
     // A full stop is the decimal separator only between two digits. Converting
-    // every full stop made each Arabic sentence end with ٫ instead of a stop.
+    // every full stop made each Arabic sentence end with . instead of a stop.
     expect(toArabicDigits('انتهى النص.'), 'انتهى النص.');
-    expect(toArabicDigits('٤.٥ من ١٠.'), '٤٫٥ من ١٠.');
-    expect(localizeDigits('4.5', 'ar').codeUnits[1], 0x66B);
+    expect(toArabicDigits('4.5 من 10.'), '4.5 من 10.');
     // A name is removed, not replaced, so the text around it is untouched.
     expect(withoutLatinNames('SHA-256 عند المنفذ 443'), ' عند المنفذ 443');
   });
@@ -109,9 +106,9 @@ void main() {
     // the store's and stays exactly as it returned it. Both cases are pinned
     // because a currency amount and a protocol name have the same shape, and only
     // the code list separates them: USD 1.15 converts, TLS 1.2 must not.
-    expect(localizeDigits('USD 1.15', 'ar'), 'USD ١٫١٥');
-    expect(localizeDigits('59.99', 'ar'), '٥٩٫٩٩');
-    expect(localizeDigits('TRY 149.00', 'ar'), 'TRY ١٤٩٫٠٠');
+    expect(localizeDigits('USD 1.15', 'ar'), 'USD 1.15');
+    expect(localizeDigits('59.99', 'ar'), '59.99');
+    expect(localizeDigits('TRY 149.00', 'ar'), 'TRY 149.00');
     expect(localizeDigits('TLS 1.2', 'ar'), 'TLS 1.2');
     expect(localizeDigits('SHA-256', 'ar'), 'SHA-256');
     expect(localizeDigits('USD 1.15', 'en'), 'USD 1.15');
