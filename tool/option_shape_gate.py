@@ -111,8 +111,23 @@ def baseline():
 
 
 def main(argv):
+    # This gate reads assets/questions/*.json and tool/*.txt relative to the working directory.
+    # Run from outside an app it found no rows and then divided by zero, so a reader saw a crash
+    # where the truth was "nothing was judged" - on Dec 17 2026 it did that on all five banks it
+    # was pointed at. Take the app as an argument, and exit 2 with UNJUDGED when there are no rows,
+    # the same way gate_pin_check reports an unmeasurable check.
+    args = [a for a in argv if not a.startswith('-')]
+    if args:
+        if not os.path.isdir(args[0]):
+            print('UNJUDGED option_shape: %s is not a directory' % args[0])
+            return 2
+        os.chdir(args[0])
     rows, faults, longest_all, longest_new, new_count = measure()
     n = len(rows)
+    if n == 0:
+        print('UNJUDGED option_shape: no single-answer rows under %s/assets/questions, so nothing '
+              'was judged' % os.getcwd())
+        return 2
     print('single-answer items %d' % n)
     print('key is the longest option: %d (%.1f%%)  target <= %.0f%%'
           % (longest_all, 100 * longest_all / n, 100 * TARGET))

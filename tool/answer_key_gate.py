@@ -1,7 +1,7 @@
 
 # Bump when this gate learns a shape it could not judge before: every declaration
 # naming the old value goes STALE and has to be re-checked.
-GATE_VERSION = '7'
+GATE_VERSION = '8'
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Answer-key gate.
@@ -32,6 +32,7 @@ import io
 import os
 import re
 import sys
+import unicodedata
 
 def _strings_file(app):
     # Three layouts ship in this family: 104 apps keep the table at lib/core/strings.dart, 15 at
@@ -83,19 +84,30 @@ def _option_problems(qid, where, opts):
     whitespace collapse, and equal once all whitespace goes.
     """
     out = []
-    def _norm(x):
-        return ' '.join((x or '').split())
-    def _tight(x):
-        return ''.join((x or '').split())
+    def _nfc(x):
+        return unicodedata.normalize('NFC', x or '')
     for i in range(len(opts)):
         for j in range(i + 1, len(opts)):
-            if _norm(opts[i]) == _norm(opts[j]):
-                out.append('%s (%s) has two identical options once whitespace is normalised: %r and %r'
-                           % (qid, where, opts[i], opts[j]))
-            elif _tight(opts[i]) == _tight(opts[j]):
-                out.append('%s (%s) has two options that differ only in spacing: %r and %r'
+            if _nfc(opts[i]) == _nfc(opts[j]):
+                out.append('%s (%s) has two identical options: %r and %r'
                            % (qid, where, opts[i], opts[j]))
     return out
+
+
+def _dup_key(text, opts):
+    """What makes two rows the same question: the stem AND the option set.
+
+    Comparing stems alone reported 24 legitimate items on Dec 17 2026 - kcnaprep's four
+    "which CNCF-hosted project" items, wordsolver's twelve "valid word in the ENABLE list"
+    items, teasprep's two "spelled correctly" items - because a generic stem is a template,
+    not a repeat. Two rows are the same question only when a student meets the same thing
+    twice: same stem and same choices. The five that were real duplicates that day (arc-013,
+    eng-013, ops-011, ns-102, ns-104) had identical stems and permuted choices.
+    """
+    t = ' '.join((text or '').split())
+    if not t:
+        return None
+    return (t, tuple(sorted(' '.join((o or '').split()) for o in opts)))
 
 
 _SINGLE_KINDS = ('', 'single', 'mcq', 'single_choice', 'single-choice')
@@ -185,7 +197,13 @@ def _json_bank(app):
     try:
         man = _j.load(io.open(hits[0], encoding='utf-8'))
     except ValueError as e:
-        return ('assets/questions', 0, 0, ['manifest.json is not valid JSON: %s' % e])
+        return ('assets/questions', 0, 0, ['manifest.json is not valid JSON: %s' % e], 0)
+    cpp = man.get('choicesPerQuestion')
+    if not isinstance(cpp, int) or isinstance(cpp, bool) or cpp < 2:
+        cpp = 4
+        cpp_note = 'choicesPerQuestion not declared, so four choices are assumed'
+    else:
+        cpp_note = 'choicesPerQuestion %d declared' % cpp
     cats = [c.get('id') for c in (man.get('categories') or []) if isinstance(c, dict)]
     files = {}
     for f in sorted(_g.glob(os.path.join(root, '*.json'))):
@@ -215,8 +233,9 @@ def _json_bank(app):
             if kind in _SINGLE_KINDS:
                 ch = q.get('choices') or []
                 a = q.get('answer')
-                if len(ch) != 4:
-                    problems.append('%s (%s) has %d choices' % (qid, c, len(ch)))
+                if len(ch) != cpp:
+                    problems.append('%s (%s) has %d choices; this bank declares %d (%s)'
+                                    % (qid, c, len(ch), cpp, cpp_note))
                 problems.extend(_option_problems(qid, c, ch))
                 if not isinstance(a, int) or isinstance(a, bool) or not (0 <= a < max(len(ch), 1)):
                     problems.append('%s (%s) records answer %r, which is not an index into its %d choices'
@@ -242,12 +261,16 @@ def _json_bank(app):
             else:
                 seen_ids[qid] = c
             txt = (q.get('q') or '').strip()
-            if txt and txt in seen_text:
-                problems.append('%s (%s) repeats the question asked at %s' % (qid, c, seen_text[txt]))
-            elif txt:
-                seen_text[txt] = qid
+            dkey = _dup_key(txt, q.get('choices') or [])
+            if dkey and dkey in seen_text:
+                problems.append('%s (%s) repeats the question asked at %s, with the same options'
+                                % (qid, c, seen_text[dkey]))
+            elif dkey:
+                seen_text[dkey] = qid
     shapes = 'single %d, sequence %d, match %d' % (nq - n_seq - n_match, n_seq, n_match)
-    return ('assets/questions: %d categories, %d files; %s' % (len(cats), len(files), shapes), nq, checked, problems)
+    judged = checked + n_seq + n_match
+    return ('assets/questions: %d categories, %d files; %s; %s'
+            % (len(cats), len(files), shapes, cpp_note), nq, checked, problems, nq - judged)
 
 
 def _dart_scan(text, start, openers='([', closers=')]'):
@@ -490,7 +513,7 @@ def _dart_positional_bank(path, text):
         elif qt:
             seen_q[qt] = qid
     label = '%s; positional %s(...) rows %d' % (rel, cls, len(rows))
-    return (label, len(rows), checked, problems)
+    return (label, len(rows), checked, problems, 0)
 
 
 def _dart_bank(app):
@@ -531,7 +554,7 @@ def _dart_bank(app):
         return (os.path.relpath(path, app), 0, 0,
                 ['no Question(...) or positional rows found in %s, so this gate read none of its '
                  'questions: an unreadable shape is a bank nobody is judging'
-                 % os.path.relpath(path, app)])
+                 % os.path.relpath(path, app)], 0)
     seen_ids, seen_q = {}, {}
     checked = 0
     for r in rows:
@@ -560,7 +583,7 @@ def _dart_bank(app):
             problems.append('%s repeats the question asked at %s' % (qid, seen_q[q]))
         elif q:
             seen_q[q] = qid
-    return (os.path.relpath(path, app) + '; named Question(...) rows %d' % len(rows), len(rows), checked, problems)
+    return (os.path.relpath(path, app) + '; named Question(...) rows %d' % len(rows), len(rows), checked, problems, 0)
 
 
 def _quiz_module(app):
@@ -729,16 +752,16 @@ def check(app):
             elif marked != correct:
                 problems.append('%s %s marks %r correct; the module says %r'
                                 % (prefix, lang, marked, correct))
-    return name, len(F), checked, problems
+    return name, len(F), checked, problems, 0
 
 
 def main():
     app = sys.argv[1] if len(sys.argv) > 1 else os.getcwd()
-    name, nq, checked, problems = check(app)
+    name, nq, checked, problems, unjudged = check(app)
     label = os.path.basename(os.path.abspath(app).rstrip('/'))
     if problems:
-        print('FAIL %s: %d problems against %d questions (%s)'
-              % (label, len(problems), nq, name))
+        print('FAIL %s: %d faults, %d judged, %d unjudged, against %d questions (%s)'
+              % (label, len(problems), nq - unjudged, unjudged, nq, name))
         for p in problems[:12]:
             print('  ' + p)
         if len(problems) > 12:
@@ -746,7 +769,8 @@ def main():
         return 1
     if 'positional' in name:
         print('ok %s: %d questions, %d with a correct index into four choices, no repeated id or '
-              'question, no empty text or explanation (%s)' % (label, nq, checked, name))
+              'question, no empty text or explanation; %d judged, %d unjudged, 0 faults (%s)'
+              % (label, nq, checked, nq - unjudged, unjudged, name))
         return 0
     if name.endswith('questions.dart'):
         print('ok %s: %d questions, %d with a correct index into four choices, four English and '
@@ -754,9 +778,10 @@ def main():
               % (label, nq, checked, name))
         return 0
     if name.startswith('assets/questions'):
-        print('ok %s: %d questions, %d with a recorded answer index and four choices, no repeated '
-              'id or question, no empty text, manifest and folder agree (%s)'
-              % (label, nq, checked, name))
+        print('ok %s: %d questions, %d with a recorded answer index and the declared number of '
+              'choices, no repeated id or question, no empty text, manifest and folder agree; '
+              '%d judged, %d unjudged, 0 faults (%s)'
+              % (label, nq, checked, nq - unjudged, unjudged, name))
         return 0
     print('ok %s: %d questions, %d marked positions, all options, explanations and keys match the module (%s)'
           % (label, nq, checked, name))

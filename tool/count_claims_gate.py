@@ -27,7 +27,7 @@ import os
 import re
 import sys
 
-GATE_VERSION = '1'
+GATE_VERSION = '2'
 
 # the number must stand on its own: "CLF-C02 practice questions" is an exam code, not a count
 # Arabic-Indic digits and the Arabic thousands separator (U+066C, as in
