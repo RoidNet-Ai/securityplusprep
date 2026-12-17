@@ -17,6 +17,10 @@ exemption is how a check stops checking:
   - a line that also states a duration ("90 minutes for 65 questions") is a mock length
   - a number introduced by a threshold word ("categories under 10 questions are hidden")
   - a line carrying the marker `count-claim-exempt`, with its reason after the marker
+  - a changelog entry, which says what changed in a release
+  - a number a feature adds ("opens +10 questions") rather than the size of the bank
+  - a tier or per-section figure ("100 questions per section", "106 أسئلة مفتوحة مجانًا")
+  - a share of a stated sample ("the longest option in 41 of 124 questions")
 
 The bank is read with the same readers the answer-key gate uses, so a repo whose bank is JSON
 assets, named Dart consts or positional Dart consts is compared on the same row count that gate
@@ -27,7 +31,7 @@ import os
 import re
 import sys
 
-GATE_VERSION = '2'
+GATE_VERSION = '3'
 
 # the number must stand on its own: "CLF-C02 practice questions" is an exam code, not a count
 # Arabic-Indic digits and the Arabic thousands separator (U+066C, as in
@@ -39,6 +43,23 @@ AR_CLAIM = re.compile(r'(?<![\w-])(' + _NUM + r')\+?\s*(?:سؤال|أسئلة)')
 THRESHOLD = re.compile(r'(?:under|fewer than|less than|at least|over|more than|up to)\s+$', re.I)
 DURATION = re.compile(r'\b\d+\s*(?:minutes?|mins?|hours?|seconds?|دقيقة|دقائق|ساعة)\b', re.I)
 MARKER = re.compile(r'count-claim-exempt')
+
+# Four more shapes that read as a count claim and are not one. All four were reported as defects
+# on Dec 17 2026 over copy that was true:
+#   changelogs/       "Watch a video to open +10 questions" - what changed in a release, not the
+#                     size of the bank
+#   "+N" / opens      a feature that adds questions ("opens +10 questions", "يفتح 10 أسئلة أخرى")
+#   tier, per-section "100 questions per section" (securityplusprep), "106 أسئلة مفتوحة مجانًا"
+#                     (realestateprep) - how much of the bank a tier opens, not how big it is
+#   "of N"            "the longest option in 41 of 124 questions" - a share of a stated sample
+CHANGELOG_DIR = re.compile(r'(?:^|/)changelogs?/')
+FEATURE_BEFORE = re.compile(r'(?:\+|opens|unlocks|adds|gives|يفتح|فتح)\s*$', re.I)
+TIER_BEFORE = re.compile(r'(?:free|paid|premium|pro|unlocked)\s+$', re.I)
+TIER_AFTER = re.compile(r'^\s*(?:questions?\s+)?(?:per|in each|for each|in every)\s+'
+                        r'(?:section|topic|domain|category|chapter)\b', re.I)
+AR_OPEN = re.compile(r'^\s*مفتوح')
+AR_TIER = re.compile(r'^\s*في\s+كل\s+(?:قسم|موضوع|مجال)')
+SHARE_OF = re.compile(r'\bof\s+$', re.I)
 
 # store copy, fastlane metadata and the README are the files that become a listing. docs/ is left
 # out on purpose: a figure there can be a guard's own coverage ("1,143 questions checked") rather
@@ -100,6 +121,9 @@ def check(app):
         return None
     compared, exempt, problems = 0, [], []
     for rel in _files(app):
+        if CHANGELOG_DIR.search(rel):
+            exempt.append('%s (a changelog entry says what changed, not how big the bank is)' % rel)
+            continue
         try:
             lines = io.open(os.path.join(app, rel), encoding='utf-8', errors='replace').read().splitlines()
         except OSError:
@@ -114,6 +138,20 @@ def check(app):
                     continue
                 if DURATION.search(line):
                     exempt.append('%s:%d %s (a duration is stated on the line)' % (rel, n, phrase))
+                    continue
+                rest = line[start + len(phrase):]
+                if FEATURE_BEFORE.search(line[:start]):
+                    exempt.append('%s:%d %s (a feature that adds questions, not a count)'
+                                  % (rel, n, phrase))
+                    continue
+                if SHARE_OF.search(line[:start]):
+                    exempt.append('%s:%d %s (a share of a stated sample, not the size of the bank)'
+                                  % (rel, n, phrase))
+                    continue
+                if (TIER_BEFORE.search(line[:start]) or TIER_AFTER.search(rest)
+                        or AR_OPEN.search(rest) or AR_TIER.search(rest)):
+                    exempt.append('%s:%d %s (a tier or per-section claim, not the size of the bank)'
+                                  % (rel, n, phrase))
                     continue
                 compared += 1
                 if value != rows:
