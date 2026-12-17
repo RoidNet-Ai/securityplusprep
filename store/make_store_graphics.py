@@ -69,6 +69,23 @@ def tw(d, text, f, lang):
     b = d.textbbox((0, 0), text, font=f, direction="rtl" if lang == "ar" else None, language="ar" if lang == "ar" else None)
     return b[2] - b[0], b
 
+def wrap(d, text, f, lang, maxw):
+    """Split a sentence into lines that each fit maxw, so a long note is never
+    clipped by the canvas edge."""
+    words = text.split()
+    lines, cur = [], ""
+    for w in words:
+        trial = (cur + " " + w).strip()
+        width, _ = tw(d, trial, f, lang)
+        if width <= maxw or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
 def draw_center(d, y, text, f, fill, lang, cx=W // 2):
     w, b = tw(d, text, f, lang)
     d.text((cx - w / 2 - b[0], y), text, font=f, fill=fill,
@@ -148,14 +165,14 @@ T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained')
         'fg1': 'Pass your Security+ exam',
         'fg2': '2,300+ original questions'},
  'ar': {'h': [('اجتز اختبار', 'Security+ بثقة'), ('كل إجابة', 'مع شرحها'), ('تدرّب كأنه', 'يوم الامتحان'), ('تابع', 'جاهزيتك'), ('مصادر حقيقية.', 'تحضير حقيقي.')],
-        'c1': [('٢٣٠٠+', 'سؤال تدريب أصلي'), ('المجالات الخمسة', 'كلها مغطاة')],
+        'c1': [('2,300+', 'سؤال تدريب أصلي'), ('المجالات الخمسة', 'كلها مغطاة')],
         'c2': [('SY0-801 V8', 'أهداف الاختبار مذكورة')],
-        'c3': [('٧٥٠/٩٠٠', 'درجة النجاح الحقيقية')],
-        'c4': [('٧٤٪', 'نسبة الدقة'), ('٧٥/٩٠', 'محاكاة كاملة ناجحة')],
-        't5': [('٢٣٠٠+', 'سؤال تدريب أصلي'), ('SY0-801', 'مصدر لكل إجابة'), ('بدون إنترنت', 'ولا حاجة لحساب'), ('العربية والإسبانية', 'لغتا الواجهة')],
+        'c3': [('750/900', 'درجة النجاح الحقيقية')],
+        'c4': [('74%', 'نسبة الدقة'), ('75/90', 'محاكاة كاملة ناجحة')],
+        't5': [('2,300+', 'سؤال تدريب أصلي'), ('SY0-801', 'مصدر لكل إجابة'), ('بدون إنترنت', 'ولا حاجة لحساب'), ('العربية والإسبانية', 'لغتا الواجهة')],
         'note': 'أسئلة تدريب أصلية وليست أسئلة الامتحان الرسمية. والأسئلة بالإنجليزية.',
         'fg1': 'اجتز اختبار Security+',
-        'fg2': 'أكثر من ٢٣٠٠ سؤال تدريب أصلي'},
+        'fg2': 'أكثر من 2,300 سؤال تدريب أصلي'},
  'es': {'h': [('Pasa tu', 'examen Security+'), ('Cada respuesta', 'explicada'), ('Practica como', 'el día del examen'), ('Sigue tu', 'preparación'), ('Fuentes reales.', 'Preparación real.')],
         'c1': [('2,300+', 'preguntas originales'), ('Cinco dominios', 'todos cubiertos')],
         'c2': [('SY0-801 V8', 'objetivos citados')],
@@ -165,6 +182,23 @@ T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained')
         'note': 'Preguntas originales. No son preguntas oficiales. Las preguntas están en inglés.',
         'fg1': 'Pasa tu examen Security+',
         'fg2': '2,300+ preguntas originales'}}
+
+# The user's rule: Latin digits 0-9 in every language, Arabic included. The
+# Arabic strings above are written with Latin digits; this guard converts any
+# Arabic-Indic digit that creeps back in, so no frame, feature graphic, shipping
+# copy or manifest count can carry one onto a store page.
+_AR_LATIN = str.maketrans("٠١٢٣٤٥٦٧٨٩٪", "0123456789%")
+
+
+def _latin(v):
+    if isinstance(v, str):
+        return v.translate(_AR_LATIN)
+    if isinstance(v, (list, tuple)):
+        return type(v)(_latin(x) for x in v)
+    return v
+
+
+T['ar'] = {k: _latin(v) for k, v in T['ar'].items()}
 
 def frames(lang):
     t = T[lang]; sfx = lang
@@ -197,7 +231,12 @@ def frames(lang):
         box = card(b, 90, yy, big, small, lang, accent=col, w=900, bigsize=92, smallsize=46)
         yy = box[3] + 56
     d = ImageDraw.Draw(b)
-    draw_center(d, 1780, t["note"], F(lang, 34, heavy=False), (225, 238, 255), lang)
+    note_f = F(lang, 34, heavy=False)
+    lines = wrap(d, t["note"], note_f, lang, 980)
+    ny = 1780 - (len(lines) - 1) * 46
+    for line in lines:
+        draw_center(d, ny, line, note_f, (225, 238, 255), lang)
+        ny += 46
     save(b, f"{sfx}_5_trust.png")
 
 def feature(lang):
