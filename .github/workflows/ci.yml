@@ -83,3 +83,10 @@ jobs:
           name: securityplusprep-ci-apk
           path: |
             build/app/outputs/flutter-apk/app-release.apk
+
+  # The glyph-coverage guard: every character the app can draw has to exist in
+  # one of the fonts it ships. A missing glyph draws an empty box, invisible in
+  # review and obvious to a user. The guard lives once, in
+  # RoidNet-Ai/roidnet-workflows, so a fix there lands for every app.
+  glyphs:
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/glyph-coverage.yml@main

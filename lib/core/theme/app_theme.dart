@@ -63,6 +63,16 @@ class AppTheme {
   static ThemeData forLocale(ThemeData t, Locale locale) {
     final family = locale.languageCode == 'ar' ? 'Almarai' : 'Noto Sans';
     return t.copyWith(
+      // On the theme itself, not only on the text themes: a widget that reads
+      // Theme.of(context).textTheme without the applied copy would otherwise
+      // fall back to the platform font.
+      // Written as literals, not through the `family` variable: the coverage
+      // guard reads the theme's source to learn which families the app draws
+      // with, and a variable name tells it nothing.
+      fontFamily: locale.languageCode == 'ar' ? 'Almarai' : 'Noto Sans',
+      // The Turkish letters in the shared settings section have no glyph in
+      // either family above; Baloo Bhaijaan 2 is the fleet fallback for them.
+      fontFamilyFallback: const ['BalooBhaijaan2'],
       textTheme: t.textTheme.apply(fontFamily: family),
       primaryTextTheme: t.primaryTextTheme.apply(fontFamily: family),
     );
