@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../core/ui/page_body.dart';
 
 import '../../core/billing/billing.dart';
 import '../../core/data/question_repository.dart';
@@ -42,7 +43,7 @@ class ReviewPage extends ConsumerWidget {
                     Localizations.localeOf(context).languageCode)),
           ]),
         ),
-        body: TabBarView(children: [
+        body: PageBody(maxWidth: 720, child: TabBarView(children: [
           _QuestionList(
             questions: missed,
             emptyText: context.tr('reviewEmptyMissed'),
@@ -52,7 +53,7 @@ class ReviewPage extends ConsumerWidget {
             questions: bookmarked,
             emptyText: context.tr('reviewEmptyBookmarks'),
           ),
-        ]),
+        ])),
       ),
     );
   }

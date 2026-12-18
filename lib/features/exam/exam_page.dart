@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../core/ui/page_body.dart';
 
 import '../../core/billing/billing.dart';
 import '../../core/l10n/digits.dart';
@@ -54,7 +55,7 @@ class ExamPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('examTitle'))),
-      body: ListView(
+      body: PageBody(maxWidth: 720, child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(
@@ -126,7 +127,7 @@ class ExamPage extends ConsumerWidget {
               onStart: startMock,
             ),
         ],
-      ),
+      )),
     );
   }
 }

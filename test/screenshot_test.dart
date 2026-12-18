@@ -83,10 +83,10 @@ Future<void> _pumpScreen(
   // notifier across pumps in the same test, so a frame that changes the billing
   // state would otherwise render from the state the last frame left behind.
   await tester.pumpWidget(const SizedBox.shrink());
-  // A tablet capture is the same screens at iPad Pro 13in (1032x1376 points at
-  // 2x), so the tablet layout is captured from the app rather than stretched.
+  // A tablet capture is the same screens at iPad Pro 13in landscape
+  // (1376x1032 points at 2x), so the tablet layout is captured from the app rather than stretched.
   tester.view.physicalSize =
-      _tablet ? const Size(2064, 2752) : const Size(1170, 2532);
+      _tablet ? const Size(2752, 2064) : const Size(1170, 2532);
   tester.view.devicePixelRatio = _tablet ? 2.0 : 3.0;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(

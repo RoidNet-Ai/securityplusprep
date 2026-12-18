@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../core/ui/page_body.dart';
 
 import '../../core/l10n/digits.dart';
 import '../../core/data/question_repository.dart';
@@ -28,7 +29,7 @@ class StatsPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('statsTitle'))),
-      body: ListView(
+      body: PageBody(maxWidth: 720, child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Row(
@@ -106,7 +107,7 @@ class StatsPage extends ConsumerWidget {
               ),
             ),
         ],
-      ),
+      )),
     );
   }
 }

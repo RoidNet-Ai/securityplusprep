@@ -92,7 +92,11 @@ void main() {
       await tester.pumpAndSettle();
 
       // Answered 3 of the bank, two of three correct, one 75/90 mock.
-      final answered = localizeDigits('3/${all.length}', lang);
+      // The counter groups thousands ("3/2,328"); the test must read the
+      // same string the screen builds.
+      String grp(int v) => v.toString().replaceAllMapped(
+          RegExp(r'\B(?=(\d{3})+(?!\d))'), (m) => ',');
+      final answered = localizeDigits('3/${grp(all.length)}', lang);
       final accuracy = localizeDigits('${(2 / 3 * 100).round()}%', lang);
       final mock = localizeDigits('75/90', lang);
       expect(find.text(answered), findsOneWidget,

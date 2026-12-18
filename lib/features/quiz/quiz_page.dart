@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../core/ui/page_body.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/l10n/digits.dart';
@@ -255,7 +256,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         });
       }
       return const Scaffold(
-          body: Center(child: CircularProgressIndicator()));
+          body: PageBody(maxWidth: 720, child: Center(child: CircularProgressIndicator())));
     }
     _ensureClock();
     final q = config.questions[_index];
@@ -305,7 +306,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
               ),
           ],
         ),
-        body: Column(
+        body: PageBody(maxWidth: 720, child: Column(
           children: [
             LinearProgressIndicator(
               value: (_index + 1) / config.questions.length,
@@ -449,7 +450,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
               ),
             ),
           ],
-        ),
+        )),
       ),
     );
   }

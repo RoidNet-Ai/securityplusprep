@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../core/ui/page_body.dart';
 
 import '../../core/billing/billing.dart';
 import '../../core/data/question_repository.dart';
@@ -75,7 +76,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           ),
         ),
       ),
-      body: _searching
+      body: PageBody(maxWidth: 720, child: _searching
           ? const Center(child: CircularProgressIndicator())
           : _results.isEmpty
               // A blank page before the first keystroke reads as a broken
@@ -148,7 +149,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                         ),
                       ),
                   ],
-                ),
+                )),
     );
   }
 }
