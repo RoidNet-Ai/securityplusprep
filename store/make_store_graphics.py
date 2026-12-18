@@ -181,19 +181,25 @@ def shadow_rr(base, box, rad, alpha=120, blur=26, off=(0, 18)):
     ImageDraw.Draw(sh).rounded_rectangle([box[0] + off[0], box[1] + oy, box[2] + off[0], box[3] + oy], rad, fill=(0, 10, 40, alpha))
     base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(s(blur))))
 
+def trim_flat(img, floor=0.25, keep=90):
+    """Crop the flat band a short screen leaves under its content.
+
+    Inside a device body an even field of background reads as dead space, so
+    the body stops where the content does, never above `floor` of the capture.
+    """
+    px_ = img.load(); w_, h_ = img.size
+    last = h_ - 1
+    ref = [px_[x, last] for x in range(0, w_, 24)]
+    while last > h_ * floor and [px_[x, last] for x in range(0, w_, 24)] == ref:
+        last -= 1
+    return img.crop((0, 0, w_, min(h_, last + keep)))
+
+
 def phone(base, shot, lang="en", pw=880, py=470, src_top=0, px=None, bleed=True):
     """Screenshot in a dark bezel, cropped by the canvas bottom."""
     shot_img = Image.open(shot_path(shot, lang)).convert("RGB")
     if DEVICE == "tablet":
-        # A short screen leaves a flat band under its content; inside a
-        # tablet body that reads as dead space, so the frame stops where the
-        # content does (never above 25% of the capture).
-        px_ = shot_img.load(); w_, h_ = shot_img.size
-        last = h_ - 1
-        ref = [px_[x, last] for x in range(0, w_, 24)]
-        while last > h_ * 0.25 and [px_[x, last] for x in range(0, w_, 24)] == ref:
-            last -= 1
-        shot_img = shot_img.crop((0, 0, w_, min(h_, last + 90)))
+        shot_img = trim_flat(shot_img)
     shot_img = shot_img.crop((0, s(src_top), shot_img.width, shot_img.height))
     pw = int(s(pw) * PHONE_SCALE)
     if DEVICE == "tablet":
@@ -285,7 +291,9 @@ def frames(lang):
     # 1 hook: home
     b = bg(); yb = headline(b, t["h"][0], lang)
     yb = stat_row(b, yb + s(26), [t["c1"][0]], lang)
-    phone(b, "01_home.png", lang, py=yb / S + 18, pw=820)
+    # The main image: the device fills the frame instead of sitting small in a
+    # field of navy (owner review, Telegram 175572705).
+    phone(b, "01_home.png", lang, py=yb / S + 18, pw=1040 if lang == "ar" else 820)
     save(b, f"{sfx}_1_hook.png")
     # 2 explanation: the whole question stays inside the frame (finding 2)
     b = bg(); headline(b, t["h"][1], lang)
@@ -298,8 +306,14 @@ def frames(lang):
     save(b, f"{sfx}_3_exam.png")
     # 4 progress
     b = bg(); yb = headline(b, t["h"][3], lang)
-    yb = stat_row(b, yb + s(26), t["c4"], lang)
-    phone(b, "05_stats.png", lang, py=yb / S + 18, pw=820)
+    if lang == "ar":
+        # The screen already carries the accuracy and the counters, so the band
+        # repeated them: duplicated words in one frame (owner review,
+        # Telegram 175572705).
+        phone(b, "05_stats.png", lang, py=yb / S + 24, pw=1040)
+    else:
+        yb = stat_row(b, yb + s(26), t["c4"], lang)
+        phone(b, "05_stats.png", lang, py=yb / S + 18, pw=820)
     save(b, f"{sfx}_4_progress.png")
     # 5 trust: a real screen of the practice list, two claims in their own
     # band and the honesty note under the headline (findings 4 and 3).
@@ -338,7 +352,7 @@ def frames(lang):
                                            ("07_dark_quiz.png", 10)), start=6):
             b = bg(); headline(b, t["h"][key], lang)
             phone(b, shot, lang, py=470, pw=820)
-            save(b, f"{sfx}_{idx}_{shot.split('_')[1].replace('.png', '')}.png")
+            save(b, f"{sfx}_{SLIDES[idx - 1]}.png")
 
 def feature(lang):
     set_canvas(1080, 1920)
@@ -420,7 +434,7 @@ SLIDES = ["1_hook", "2_explained", "3_exam", "4_progress", "5_trust",
           "6_practice", "7_search", "8_glossary", "9_daily", "10_dark"]
 
 
-def wide(lang, w, h, out_path):
+def wide(lang, w, h, out_path, shot="01_home.png"):
     """Header and search art: the copy in one column, the app's screen in the
     other. The device sits entirely inside the frame with a margin on every
     side; it used to run off the bottom edge (owner review, finding 5)."""
@@ -439,7 +453,7 @@ def wide(lang, w, h, out_path):
     draw_center(d, y, t["fg1"], f1, WHITE, lang, cx=cx)
     draw_center(d, y + f1.size * 1.2 + s(40), t["fg2"], f2, AMBER, lang, cx=cx)
     # The whole device inside its column, margin on every side.
-    im = Image.open(shot_path("01_home.png", lang)).convert("RGB")
+    im = Image.open(shot_path(shot, lang)).convert("RGB")
     aspect = im.width / im.height
     bz = s(16)
     col_x0, col_x1 = (0, w * 0.46) if lang == "ar" else (w * 0.54, w)
@@ -464,9 +478,13 @@ def wide(lang, w, h, out_path):
 
 
 def tablet_frames(lang):
-    """iPad frames: landscape, the copy in one column and the app's own tablet
-    layout on a tablet body in the other. Same ten topics as the phone set,
+    """iPad frames: the copy across the top, the app's own tablet layout on a
+    tablet body filling the frame under it. Same ten topics as the phone set,
     each from its own screen.
+
+    The app's tablet layout uses the width (two columns on the home screen, a
+    full-width reading column), so the body is shown wide and whole rather than
+    as a phone column in a field of navy (owner review, Telegram 175572705).
     """
     t = T[lang]
     shots = [("01_home.png", 0), ("02_quiz.png", 1), ("04_exam.png", 2),
@@ -476,28 +494,28 @@ def tablet_frames(lang):
     for idx, (shot, key) in enumerate(shots, start=1):
         b = bg()
         d = ImageDraw.Draw(b)
-        rtl = lang == "ar"
-        tx0, tx1 = (W * 0.56, W * 0.98) if rtl else (W * 0.02, W * 0.44)
-        cx = (tx0 + tx1) / 2
         lines = t["h"][key]
+        tx0, tx1 = W * 0.06, W * 0.94
+        cx = (tx0 + tx1) / 2
         f = fit(d, max(lines, key=len), lang, int(tx1 - tx0), s(150))
-        y = (H - f.size * 2.6) / 2 - s(40)
+        y = s(96)
         draw_center(d, y, lines[0], f, WHITE, lang, cx=cx)
         draw_center(d, y + int(f.size * 1.25), lines[1], f, AMBER, lang, cx=cx)
-        # the device: about half the canvas, whole, centred in its column
-        shot_img = Image.open(shot_path(shot, lang)).convert("RGB")
+        head_bottom = y + int(f.size * 2.35)
+        # the device: whole, wide, filling what the copy leaves
+        shot_img = trim_flat(Image.open(shot_path(shot, lang)).convert("RGB"))
         if idx == 2:
             # the whole question, no clipping (finding 2)
             shot_img = shot_img.crop((0, int(shot_img.height * 0.055),
                                       shot_img.width, shot_img.height))
-        dw = int(W * 0.54)
-        dx = int(W * 0.015) if rtl else int(W * 0.445)
-        r = dw / shot_img.width
-        shot_img = shot_img.resize((dw, int(shot_img.height * r)), Image.LANCZOS)
-        bz = s(24)
-        dh = min(shot_img.height, int(H * 0.90))
-        top = int((H - dh) / 2)
-        shot_img = shot_img.crop((0, 0, dw, dh))
+        bz = s(26)
+        avail_h = H - head_bottom - s(90) - 2 * bz
+        dw = int(min(W * 0.90, avail_h * shot_img.width / shot_img.height)) - 2 * bz
+        dw = int(dw)
+        dh = int(dw * shot_img.height / shot_img.width)
+        shot_img = shot_img.resize((dw, dh), Image.LANCZOS)
+        dx = (W - dw) // 2
+        top = int(head_bottom + s(90) + max(0, (avail_h - dh) / 2))
         outer = [dx - bz, top - bz, dx + dw + bz, top + dh + bz]
         shadow_rr(b, outer, s(34))
         d = ImageDraw.Draw(b)
@@ -542,7 +560,9 @@ def apple_ar():
     set_device("phone")
     set_shots(os.path.join(ROOT, "test", "screenshots"))
     wide("ar", 3840, 1646, os.path.join(out_root, "designed", "header-3840x1646.png"))
-    wide("ar", 3840, 2560, os.path.join(out_root, "designed", "search-3840x2560.png"))
+    # The search asset shows the search screen, not the home screen.
+    wide("ar", 3840, 2560, os.path.join(out_root, "designed", "search-3840x2560.png"),
+         shot="09_search.png")
 
 
 def play_ar():

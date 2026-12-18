@@ -43,7 +43,7 @@ class ReviewPage extends ConsumerWidget {
                     Localizations.localeOf(context).languageCode)),
           ]),
         ),
-        body: PageBody(maxWidth: 720, child: TabBarView(children: [
+        body: PageBody(maxWidth: 1100, child: TabBarView(children: [
           _QuestionList(
             questions: missed,
             emptyText: context.tr('reviewEmptyMissed'),

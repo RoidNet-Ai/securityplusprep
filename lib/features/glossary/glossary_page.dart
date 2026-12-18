@@ -53,7 +53,7 @@ class _GlossaryPageState extends ConsumerState<GlossaryPage> {
             .toList();
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('glossaryTitle'))),
-      body: PageBody(maxWidth: 720, child: Column(
+      body: PageBody(maxWidth: 1100, child: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),

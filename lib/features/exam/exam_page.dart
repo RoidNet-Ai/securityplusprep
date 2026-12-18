@@ -55,7 +55,7 @@ class ExamPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('examTitle'))),
-      body: PageBody(maxWidth: 720, child: ListView(
+      body: PageBody(maxWidth: 1100, child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(

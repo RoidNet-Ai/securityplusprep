@@ -36,7 +36,7 @@ class SettingsPage extends ConsumerWidget {
     final progress = ref.watch(progressProvider);
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('settingsTitle'))),
-      body: PageBody(maxWidth: 720, child: ListView(
+      body: PageBody(maxWidth: 1100, child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Card(

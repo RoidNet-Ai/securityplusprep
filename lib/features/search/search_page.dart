@@ -76,7 +76,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           ),
         ),
       ),
-      body: PageBody(maxWidth: 720, child: _searching
+      body: PageBody(maxWidth: 1100, child: _searching
           ? const Center(child: CircularProgressIndicator())
           : _results.isEmpty
               // A blank page before the first keystroke reads as a broken

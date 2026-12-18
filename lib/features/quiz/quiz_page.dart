@@ -256,7 +256,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
         });
       }
       return const Scaffold(
-          body: PageBody(maxWidth: 720, child: Center(child: CircularProgressIndicator())));
+          body: PageBody(maxWidth: 1100, child: Center(child: CircularProgressIndicator())));
     }
     _ensureClock();
     final q = config.questions[_index];
@@ -306,7 +306,7 @@ class _QuizPageState extends ConsumerState<QuizPage> {
               ),
           ],
         ),
-        body: PageBody(maxWidth: 720, child: Column(
+        body: PageBody(maxWidth: 1100, child: Column(
           children: [
             LinearProgressIndicator(
               value: (_index + 1) / config.questions.length,
