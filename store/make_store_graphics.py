@@ -444,32 +444,32 @@ SLIDES = ["1_hook", "2_explained", "3_exam", "4_progress", "5_trust",
 
 def wide(lang, w, h, out_path, shot="01_home.png"):
     """Header and search art: the copy in one column, the app's screen in the
-    other. The device sits entirely inside the frame with a margin on every
-    side; it used to run off the bottom edge (owner review, finding 5)."""
+    other. The device is as tall as the frame allows (it is the subject), sits
+    whole inside a safe margin, and the copy takes the rest of the width.
+    """
     set_canvas(w, h)
     t = T[lang]
     b = bg()
     d = ImageDraw.Draw(b)
+    im = Image.open(shot_path(shot, lang)).convert("RGB")
+    aspect = im.width / im.height
+    bz = s(16)
+    side = w * 0.045
+    ph = int(h - 2 * h * 0.02 - 2 * bz)
+    pw = int(ph * aspect)
     if lang == "ar":
-        cx, maxw = w * 0.72, w * 0.42
+        px = int(side)
+        tx0, tx1 = px + pw + 2 * bz + w * 0.04, w - side
     else:
-        cx, maxw = w * 0.28, w * 0.42
+        px = int(w - side - pw)
+        tx0, tx1 = side, px - 2 * bz - w * 0.04
+    cx, maxw = (tx0 + tx1) / 2, tx1 - tx0
     f1 = fit(d, t["fg1"], lang, int(maxw), s(150))
     f2 = fit(d, t["fg2"], lang, int(maxw), s(64))
     block = f1.size * 1.2 + s(40) + f2.size
     y = (h - block) / 2
     draw_center(d, y, t["fg1"], f1, WHITE, lang, cx=cx)
     draw_center(d, y + f1.size * 1.2 + s(40), t["fg2"], f2, AMBER, lang, cx=cx)
-    # The whole device inside its column, margin on every side.
-    im = Image.open(shot_path(shot, lang)).convert("RGB")
-    aspect = im.width / im.height
-    bz = s(16)
-    col_x0, col_x1 = (0, w * 0.46) if lang == "ar" else (w * 0.54, w)
-    box_w = (col_x1 - col_x0) * 0.74 - 2 * bz
-    box_h = h * 0.86 - 2 * bz
-    pw = int(min(box_w, box_h * aspect))
-    ph = int(pw / aspect)
-    px = int((col_x0 + col_x1) / 2 - pw / 2)
     py = int((h - ph) / 2)
     shot_img = im.resize((pw, ph), Image.LANCZOS)
     outer = [px - bz, py - bz, px + pw + bz, py + ph + bz]
@@ -482,7 +482,7 @@ def wide(lang, w, h, out_path, shot="01_home.png"):
     ImageDraw.Draw(m).rounded_rectangle([0, 0, pw, ph], s(54), fill=255)
     b.paste(shot_img, (px, py), m)
     b.convert("RGB").save(out_path, "PNG")
-    print("wrote", out_path)
+    print("wrote", out_path, "device", pw, "x", ph, "of", w, h)
 
 
 def tablet_frames(lang):
