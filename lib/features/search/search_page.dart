@@ -93,62 +93,89 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                     ),
                   ),
                 )
-              : ListView(
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    FilledButton.icon(
-                      icon: const Icon(Icons.play_arrow),
-                      label: Text(
-                          '${context.tr('practiceStart')} (${openResults.length})'),
-                      onPressed: () {
-                        if (openResults.isEmpty) {
-                          final locked = gate.lockedOnly(_results);
-                          if (locked.isNotEmpty) {
-                            showLockedSheet(context,
-                                domainId: locked.first.categoryId);
-                          }
-                          return;
-                        }
-                        context.push('/quiz',
-                            extra: QuizConfig(
-                              title: '"$_query"',
-                              questions: List.of(openResults)..shuffle(),
-                              mode: QuizMode.practice,
-                              categoryId: 'search',
-                            ));
-                      },
-                    ),
-                    const SizedBox(height: 12),
-                    for (final q in _results)
-                      Card(
-                        child: ListTile(
-                          title: Text(q.question,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              textDirection: directionFor(q.question)),
-                          subtitle: Text(q.source,
-                              textDirection: directionFor(q.source),
-                              style: Theme.of(context).textTheme.labelSmall),
-                          trailing: Icon(gate.isKnownLocked(q)
-                              ? Icons.lock_outline
-                              : Icons.chevron_right),
-                          onTap: () {
-                            if (gate.isKnownLocked(q)) {
-                              showLockedSheet(context,
-                                  domainId: q.categoryId);
-                              return;
-                            }
-                            context.push('/quiz',
-                                extra: QuizConfig(
-                                  title: '"$_query"',
-                                  questions: [q],
-                                  mode: QuizMode.practice,
-                                  categoryId: 'search',
-                                ));
-                          },
-                        ),
+              : LayoutBuilder(
+                  builder: (context, box) {
+                    // Two columns on a tablet: one full-width strip of results
+                    // is a long line to read and leaves the screen half empty.
+                    final columns = box.maxWidth >= 900 ? 2 : 1;
+                    const gap = 12.0;
+                    final cardWidth = columns == 1
+                        ? box.maxWidth - 32
+                        : (box.maxWidth - 32 - gap) / 2;
+                    return SingleChildScrollView(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          FilledButton.icon(
+                            icon: const Icon(Icons.play_arrow),
+                            label: Text(
+                                '${context.tr('practiceStart')} (${openResults.length})'),
+                            onPressed: () {
+                              if (openResults.isEmpty) {
+                                final locked = gate.lockedOnly(_results);
+                                if (locked.isNotEmpty) {
+                                  showLockedSheet(context,
+                                      domainId: locked.first.categoryId);
+                                }
+                                return;
+                              }
+                              context.push('/quiz',
+                                  extra: QuizConfig(
+                                    title: '"$_query"',
+                                    questions: List.of(openResults)..shuffle(),
+                                    mode: QuizMode.practice,
+                                    categoryId: 'search',
+                                  ));
+                            },
+                          ),
+                          const SizedBox(height: 12),
+                          Wrap(
+                            spacing: gap,
+                            runSpacing: gap,
+                            children: [
+                              for (final q in _results)
+                                SizedBox(
+                                  width: cardWidth,
+                                  child: Card(
+                                    child: ListTile(
+                                      title: Text(q.question,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          textDirection:
+                                              directionFor(q.question)),
+                                      subtitle: Text(q.source,
+                                          textDirection:
+                                              directionFor(q.source),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .labelSmall),
+                                      trailing: Icon(gate.isKnownLocked(q)
+                                          ? Icons.lock_outline
+                                          : Icons.chevron_right),
+                                      onTap: () {
+                                        if (gate.isKnownLocked(q)) {
+                                          showLockedSheet(context,
+                                              domainId: q.categoryId);
+                                          return;
+                                        }
+                                        context.push('/quiz',
+                                            extra: QuizConfig(
+                                              title: '"$_query"',
+                                              questions: [q],
+                                              mode: QuizMode.practice,
+                                              categoryId: 'search',
+                                            ));
+                                      },
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ],
                       ),
-                  ],
+                    );
+                  },
                 )),
     );
   }

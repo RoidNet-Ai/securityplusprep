@@ -36,7 +36,10 @@ class SettingsPage extends ConsumerWidget {
     final progress = ref.watch(progressProvider);
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('settingsTitle'))),
-      body: PageBody(maxWidth: 1100, child: ListView(
+      // A settings list stays a single readable column on a tablet, the way
+      // iPad settings does; the rows are labels and switches, not reading text
+      // that benefits from the full width.
+      body: PageBody(maxWidth: 720, child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Card(

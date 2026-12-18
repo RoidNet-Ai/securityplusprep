@@ -122,15 +122,29 @@ class CdlPrepApp extends ConsumerWidget {
           : Locale(progress.localeCode),
       supportedLocales: const [Locale('en'), Locale('es'), Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => PageBody(
-        child: Theme(
-          data: AppTheme.forLocale(
-            Theme.of(context),
-            Localizations.localeOf(context),
+      builder: (context, child) {
+        final base = AppTheme.forLocale(
+          Theme.of(context),
+          Localizations.localeOf(context),
+        );
+        // A tablet draws the phone's type at the phone's sizes, which reads as
+        // tiny on a 13-inch screen: the type grows with the width. Only the
+        // type does - the system text scale still multiplies on top of it, so
+        // the phone's accessibility setting keeps working.
+        final theme = MediaQuery.of(context).size.width >= 900
+            ? base.copyWith(
+                textTheme: base.textTheme.apply(fontSizeFactor: 1.25),
+                primaryTextTheme:
+                    base.primaryTextTheme.apply(fontSizeFactor: 1.25),
+              )
+            : base;
+        return PageBody(
+          child: Theme(
+            data: theme,
+            child: _FirstRunGate(child: child!),
           ),
-          child: _FirstRunGate(child: child!),
-        ),
-      ),
+        );
+      },
     );
   }
 }

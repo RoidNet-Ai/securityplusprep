@@ -293,7 +293,15 @@ def frames(lang):
     yb = stat_row(b, yb + s(26), [t["c1"][0]], lang)
     # The main image: the device fills the frame instead of sitting small in a
     # field of navy (owner review, Telegram 175572705).
-    phone(b, "01_home.png", lang, py=yb / S + 18, pw=1040 if lang == "ar" else 820)
+    if lang == "ar":
+        # The main image: the device is prominent but whole, with a margin on
+        # every side (owner review, Telegram 175572705).
+        py_d = yb / S + 18
+        room = H / S - 70 - py_d
+        phone(b, "01_home.png", lang, py=py_d, bleed=False,
+              pw=int(min(960, room / (2532 / 1170))))
+    else:
+        phone(b, "01_home.png", lang, py=yb / S + 18, pw=820)
     save(b, f"{sfx}_1_hook.png")
     # 2 explanation: the whole question stays inside the frame (finding 2)
     b = bg(); headline(b, t["h"][1], lang)
