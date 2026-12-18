@@ -1,282 +1,341 @@
-// Every character the app ships has to be drawn by a face the app carries.
-//
-// The app names Almarai for Arabic and Noto Sans for the Latin locales
-// (lib/core/theme/app_theme.dart), both shipped in assets/fonts, so nothing
-// should reach a device font. What was missing was the proof: a character in
-// neither face is drawn by the platform's fallback font, or as a hollow box on
-// a device that has none, and no string test can see it because the string is
-// right. So this reads the cmap of every shipped face and fails on any
-// character the app can put on screen that no face carries.
-//
-// Four parts, and all four matter:
-//   1. the locale tables, every language the app ships, read through
-//      Strings.debugTable so it is the table the screens actually look up;
-//   2. every string literal under lib/, because a string typed into a widget
-//      never enters a table and is exactly how the missing hyphen was found in
-//      the app that started this guard;
-//   3. controls in both directions, so a parse that read nothing cannot look
-//      like a pass;
-//   4. count floors, so a scan that returned nothing fails instead of passing
-//      vacuously.
-//
-// The parse trap, learned on the photo lane's first version: a format-4
-// segment's start..end range is not coverage. A code inside a range can still
-// map to glyph 0, which is the empty box this exists to catch, so the glyph
-// index is resolved through idRangeOffset and idDelta and a code only counts
-// when that index is not 0.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:securityplusprep/core/l10n/strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const _faces = [
-  'assets/fonts/Almarai-Regular.ttf',
-  'assets/fonts/Almarai-Bold.ttf',
-  'assets/fonts/NotoSans-Regular.ttf',
-];
+/// Every character the app can draw has to exist in one of the fonts it ships.
+///
+/// A missing glyph is not a typo a reader can spot in review: it draws an empty
+/// box (`.notdef`) and, in a screenshot, looks like a design choice. This guard
+/// exists because one shipped: a U+2190 arrow used to join two cards in a saved
+/// first-then pair, which neither font family carried.
+///
+/// The check is mechanical. Parse the `cmap` table of every font the theme
+/// draws with, collect every string the app ships, and fail on any character no
+/// font can draw, naming the file and the code point.
+///
+/// Copy this file into an app's `test/` directory. It has no app-specific
+/// paths: it discovers the fonts from `pubspec.yaml`, the families from the
+/// theme in `lib/`, the strings from the ARB files, the bundled JSON, the store
+/// listing text and the code itself.
+void main() {
+  final fonts = _declaredFonts();
+  final families = _themeFamilies(fonts);
+  // A character is drawable only when one whole family carries it in every
+  // weight, because that is how Flutter resolves it: it picks the weight file
+  // first and only then falls back to the next family. A glyph that lives in
+  // one weight of one declared-but-unused family draws nothing.
+  final perFamily = <String, Map<String, Set<int>>>{
+    for (final family in families)
+      family: {
+        for (final file in fonts[family]!) file: _readCoverage(file),
+      },
+  };
+  final drawable = <int>{
+    for (final entry in perFamily.entries)
+      for (final rune in _wholeFamily(entry.value)) rune,
+  };
 
-/// Code points covered by one TrueType font file, read from its cmap table.
-class _Font {
-  _Font(this.path) {
-    _read(File(path).readAsBytesSync());
-  }
-
-  final String path;
-  final Set<int> codePoints = <int>{};
-
-  int _u16(ByteData d, int o) => d.getUint16(o, Endian.big);
-  int _u32(ByteData d, int o) => d.getUint32(o, Endian.big);
-
-  void _read(Uint8List bytes) {
-    final d = ByteData.sublistView(bytes);
-    final tables = <String, int>{};
-    final count = _u16(d, 4);
-    for (var i = 0; i < count; i++) {
-      final rec = 12 + i * 16;
-      final tag = String.fromCharCodes(bytes.sublist(rec, rec + 4));
-      tables[tag] = _u32(d, rec + 8);
+  test('the cmap parser finds real glyphs', () {
+    // A parser that silently returned nothing would pass every check below, so
+    // it is held to characters the fonts certainly carry, and to one no text
+    // font carries.
+    expect(fonts, isNotEmpty, reason: 'no fonts declared in pubspec.yaml');
+    expect(families, isNotEmpty,
+        reason: 'no font family found in the theme: the guard reads '
+            'fontFamily and fontFamilyFallback from lib/');
+    for (final family in perFamily.keys) {
+      expect(_wholeFamily(perFamily[family]!), contains(0x41),
+          reason: '$family cannot draw "A" in every weight');
     }
-    final cmap = tables['cmap'];
-    expect(cmap, isNotNull, reason: '$path has no cmap table');
-    final subtables = _u16(d, cmap! + 2);
-    for (var i = 0; i < subtables; i++) {
-      final rec = cmap + 4 + i * 8;
-      final sub = cmap + _u32(d, rec + 4);
-      switch (_u16(d, sub)) {
-        case 4:
-          final segX2 = _u16(d, sub + 6);
-          final segs = segX2 ~/ 2;
-          final endBase = sub + 14;
-          final startBase = endBase + segX2 + 2;
-          final deltaBase = startBase + segX2;
-          final rangeBase = deltaBase + segX2;
-          for (var s = 0; s < segs; s++) {
-            final start = _u16(d, startBase + s * 2);
-            final end = _u16(d, endBase + s * 2);
-            if (start == 0xFFFF) continue;
-            final delta = d.getInt16(deltaBase + s * 2, Endian.big);
-            final rangeOffset = _u16(d, rangeBase + s * 2);
-            for (var c = start; c <= end; c++) {
-              var glyph = rangeOffset == 0
-                  ? (c + delta) & 0xFFFF
-                  : _u16(d, rangeBase + s * 2 + rangeOffset + (c - start) * 2);
-              if (rangeOffset != 0 && glyph != 0) {
-                glyph = (glyph + delta) & 0xFFFF;
-              }
-              if (glyph != 0) codePoints.add(c);
-            }
-          }
-        case 12:
-          final groups = _u32(d, sub + 12);
-          for (var g = 0; g < groups; g++) {
-            final go = sub + 16 + g * 12;
-            final start = _u32(d, go);
-            final end = _u32(d, go + 4);
-            for (var c = start; c <= end; c++) {
-              codePoints.add(c);
-            }
-          }
+    expect(drawable, contains(0x627), reason: 'no family covers Arabic alef');
+    expect(drawable, contains(0x20AC), reason: 'no family covers the euro sign');
+    expect(drawable, isNot(contains(0x10FFFD)),
+        reason: 'a private-use plane character was reported as covered, so the '
+            'parser is not reading real ranges');
+  });
+
+  test('every shipped string is drawable in the fonts the app ships', () {
+    final missing = <String, Set<int>>{};
+
+    void check(String source, String text, {bool storeText = false}) {
+      for (final rune in text.runes) {
+        if (rune < 0x20 || rune == 0x0A || rune == 0x09) continue;
+        if (_isFormat(rune)) continue;
+        // Store listing text is drawn by the store in the store's own fonts, so
+        // an emoji there is the store's business. Everywhere else the app draws
+        // the characters and they have to exist in the app's fonts.
+        if (storeText && _isPictograph(rune)) continue;
+        if (drawable.contains(rune)) continue;
+        missing.putIfAbsent(source, () => <int>{}).add(rune);
       }
     }
-    expect(codePoints, isNotEmpty, reason: '$path has an empty cmap');
+
+    // Localizations: every ARB the app ships, every locale.
+    final l10n = Directory('lib/l10n');
+    if (l10n.existsSync()) {
+      for (final file in l10n
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.arb'))) {
+        final map = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+        map.forEach((key, value) {
+          if (key.startsWith('@') || value is! String) return;
+          check('${file.path}: $key', value);
+        });
+      }
+    }
+
+    // Bundled content: every string value in every JSON under assets/, whatever
+    // the app calls its cards, questions, routines or lessons.
+    final assets = Directory('assets');
+    if (assets.existsSync()) {
+      for (final file in assets
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.json'))) {
+        final data = jsonDecode(file.readAsStringSync());
+        _walkStrings(data, (path, text) => check('${file.path}$path', text));
+      }
+    }
+
+    // Store listing text, both stores, both languages.
+    for (final dir in ['fastlane/metadata/ios', 'fastlane/metadata/android']) {
+      final root = Directory(dir);
+      if (!root.existsSync()) continue;
+      for (final file in root.listSync(recursive: true).whereType<File>()) {
+        if (!file.path.endsWith('.txt')) continue;
+        check(file.path, file.readAsStringSync(), storeText: true);
+      }
+    }
+
+    // Store art copy, where the app draws its own screenshots and banners.
+    for (final path in ['store/sheet_config.py', 'store/listing.md']) {
+      final file = File(path);
+      if (!file.existsSync()) continue;
+      for (final line in file.readAsLinesSync()) {
+        if (line.trimLeft().startsWith('#')) continue;
+        check(path, line);
+      }
+    }
+
+    // Code: any non-ASCII character outside a comment is drawn somewhere, and a
+    // separator chosen in code is exactly how the arrow got in.
+    for (final file in Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.dart'))) {
+      check(file.path, _codeWithoutComments(file.readAsStringSync()));
+    }
+
+    expect(
+      missing,
+      isEmpty,
+      reason: 'these strings use characters no shipped font can draw:\n'
+          '${missing.entries.map((e) => '  ${e.key}: ${_codePoints(e.value)}').join('\n')}',
+    );
+  });
+}
+
+String _codePoints(Set<int> runes) {
+  final sorted = runes.toList()..sort();
+  return sorted
+      .map((c) => 'U+${c.toRadixString(16).toUpperCase().padLeft(4, '0')}')
+      .join(' ');
+}
+
+/// Every string value in a decoded JSON document, with a path for the report.
+void _walkStrings(Object? node, void Function(String path, String text) visit,
+    [String path = '']) {
+  if (node is String) {
+    visit(path, node);
+  } else if (node is List) {
+    for (var i = 0; i < node.length; i++) {
+      _walkStrings(node[i], visit, '$path[$i]');
+    }
+  } else if (node is Map) {
+    node.forEach((key, value) => _walkStrings(value, visit, '$path.$key'));
   }
 }
 
-Set<int> _allFaces() {
-  final covered = <int>{};
-  for (final face in _faces) {
-    expect(File(face).existsSync(), isTrue, reason: face);
-    covered.addAll(_Font(face).codePoints);
+/// The text families in pubspec.yaml, with their files. Icons come from the
+/// Material font and are addressed by icon name, not by character, so they are
+/// not part of this check.
+Map<String, List<String>> _declaredFonts() {
+  final out = <String, List<String>>{};
+  String? family;
+  for (final line in File('pubspec.yaml').readAsLinesSync()) {
+    final trimmed = line.trim();
+    if (trimmed.startsWith('- family:')) {
+      family = trimmed.split(':').last.trim();
+      out[family] = <String>[];
+    } else if (family != null && trimmed.startsWith('- asset:')) {
+      out[family]!.add(trimmed.split(':').last.trim());
+    }
   }
-  expect(covered.length, greaterThan(500),
-      reason: 'the cmap parse returned almost nothing, so every check below '
-          'would pass over every character');
+  out.removeWhere((_, files) => files.isEmpty);
+  return out;
+}
+
+/// Blanks out comments so a character in a comment is not mistaken for one the
+/// app draws. A line holding a URL is left alone: `//` inside a string is not a
+/// comment, and cutting there could hide the rest of the line.
+String _codeWithoutComments(String source) {
+  final withoutBlocks = source.replaceAll(RegExp(r'/\*[\s\S]*?\*/'), ' ');
+  return withoutBlocks
+      .split('\n')
+      .map((line) => line.contains('://') || !line.contains('//')
+          ? line
+          : line.substring(0, line.indexOf('//')))
+      .join('\n');
+}
+
+/// The families the app's theme actually draws with: `fontFamily` plus
+/// `fontFamilyFallback`, wherever they are written under lib/. Families declared
+/// in pubspec but never named by the theme are not part of the fallback chain,
+/// so their glyphs do not save a character from .notdef.
+List<String> _themeFamilies(Map<String, List<String>> fonts) {
+  final names = <String>{};
+  for (final file in Directory('lib')
+      .listSync(recursive: true)
+      .whereType<File>()
+      .where((f) => f.path.endsWith('.dart'))) {
+    final source = _codeWithoutComments(file.readAsStringSync());
+    for (final match
+        in RegExp(r"fontFamily(?:Fallback)?:\s*[^;\n]*").allMatches(source)) {
+      for (final quoted
+          in RegExp(r"'([A-Za-z0-9_]+)'").allMatches(match.group(0)!)) {
+        names.add(quoted.group(1)!);
+      }
+    }
+  }
+  return names.where(fonts.containsKey).toList()..sort();
+}
+
+/// The characters every weight of a family carries.
+Set<int> _wholeFamily(Map<String, Set<int>> files) {
+  Set<int>? common;
+  for (final set in files.values) {
+    common = common == null ? {...set} : common.intersection(set);
+  }
+  return common ?? <int>{};
+}
+
+/// Format characters: they take no space and draw nothing, so a font that has
+/// no glyph for one is not a defect. An Arabic right-to-left mark (U+200F) used
+/// to keep a formula in reading order was reported as a missing glyph, which
+/// sent a reader looking for a broken character that was never drawn at all.
+bool _isFormat(int rune) =>
+    (rune >= 0x200B && rune <= 0x200F) ||
+    (rune >= 0x202A && rune <= 0x202E) ||
+    (rune >= 0x2060 && rune <= 0x2064) ||
+    (rune >= 0x2066 && rune <= 0x2069) ||
+    rune == 0xFEFF;
+
+/// Emoji and pictographs: drawn by the store's UI in store text, never by the
+/// app's own fonts.
+bool _isPictograph(int rune) =>
+    (rune >= 0x1F000 && rune <= 0x1FAFF) ||
+    (rune >= 0x2600 && rune <= 0x27BF) ||
+    (rune >= 0x2B00 && rune <= 0x2BFF) ||
+    // The clock and information signs a store listing uses as bullets: they sit
+    // below the emoji block but are drawn by the store, not by the app.
+    (rune >= 0x2300 && rune <= 0x23FF) ||
+    rune == 0x2139 ||
+    rune == 0x2049 ||
+    rune == 0x203C ||
+    rune == 0xFE0F ||
+    rune == 0x200D;
+
+/// The code points a font maps to a real glyph, from its `cmap` table.
+Set<int> _readCoverage(String path) {
+  final bytes = File(path).readAsBytesSync();
+  final data = ByteData.sublistView(bytes);
+  final tables = data.getUint16(4);
+  int? cmap;
+  for (var i = 0; i < tables; i++) {
+    final at = 12 + i * 16;
+    final tag = String.fromCharCodes(bytes.sublist(at, at + 4));
+    if (tag == 'cmap') {
+      cmap = data.getUint32(at + 8);
+      break;
+    }
+  }
+  if (cmap == null) throw StateError('$path has no cmap table');
+
+  final subtables = <int, int>{};
+  final count = data.getUint16(cmap + 2);
+  for (var i = 0; i < count; i++) {
+    final at = cmap + 4 + i * 8;
+    final key = (data.getUint16(at) << 16) | data.getUint16(at + 2);
+    subtables[key] = cmap + data.getUint32(at + 4);
+  }
+  // The full Unicode tables first, then the BMP ones, then anything.
+  const preferred = [0x0003000A, 0x00000004, 0x00000006, 0x00030001, 0x00000003];
+  final order = [
+    ...preferred.where(subtables.containsKey),
+    ...subtables.keys.where((k) => !preferred.contains(k)),
+  ];
+
+  final covered = <int>{};
+  for (final key in order) {
+    final at = subtables[key]!;
+    switch (data.getUint16(at)) {
+      case 0:
+        for (var c = 0; c < 256; c++) {
+          if (data.getUint8(at + 6 + c) != 0) covered.add(c);
+        }
+      case 4:
+        _format4(data, at, covered);
+      case 6:
+        final first = data.getUint16(at + 6);
+        final entries = data.getUint16(at + 8);
+        for (var i = 0; i < entries; i++) {
+          if (data.getUint16(at + 10 + i * 2) != 0) covered.add(first + i);
+        }
+      case 12:
+        final groups = data.getUint32(at + 12);
+        for (var i = 0; i < groups; i++) {
+          final g = at + 16 + i * 12;
+          final start = data.getUint32(g);
+          final end = data.getUint32(g + 4);
+          final glyph = data.getUint32(g + 8);
+          if (glyph == 0) continue;
+          for (var c = start; c <= end; c++) {
+            covered.add(c);
+          }
+        }
+      default:
+        break;
+    }
+  }
   return covered;
 }
 
-/// Code points the app draws that no shipped face carries, and that are known
-/// and not yet fixed. Each entry names where it is drawn, so it cannot be a
-/// silent exclusion, and the test fails once the character becomes covered,
-/// which forces the entry to be deleted rather than left behind.
-///
-/// Nothing else belongs here. A new character that no face carries is a defect
-/// in whatever wrote it, not an entry to add.
-const _knownGaps = <int, String>{};
-
-void main() {
-  test('every character in the locale tables is carried by a shipped face', () {
-    final covered = _allFaces();
-    var strings = 0;
-    var characters = 0;
-    final missing = <String>[];
-    Strings.debugTable.forEach((code, table) {
-      table.forEach((key, value) {
-        strings++;
-        characters += value.length;
-        for (final rune in value.runes) {
-          if (rune < 0x20 || rune > 0xFFFF) continue;
-          if (rune >= 0xE000 && rune <= 0xF8FF) continue; // MaterialIcons.
-          if (!covered.contains(rune)) {
-            missing.add('U+${rune.toRadixString(16).toUpperCase().padLeft(4, '0')} '
-                '(${String.fromCharCode(rune)}) in strings.dart ($code) "$key"');
-          }
-        }
-      });
-    });
-    expect(strings, greaterThan(100),
-        reason: 'only $strings strings were read, which is too few to be the '
-            'shipped table, so a pass here would mean nothing');
-    expect(missing.toSet(), isEmpty,
-        reason: 'these characters are in a shipped table and in no face the app '
-            'carries, so the reader sees a fallback glyph or a box:\n'
-            '${missing.toSet().join('\n')}');
-    expect(characters, greaterThan(1000),
-        reason: 'checked $strings strings and $characters characters');
-  });
-
-  test('every character in the question bank and glossary is carried by a shipped face', () {
-    final covered = _allFaces();
-    final files = <File>[
-      ...Directory('assets/questions')
-          .listSync(recursive: true)
-          .whereType<File>()
-          .where((f) => f.path.endsWith('.json')),
-      File('assets/glossary.json'),
-    ]..sort((a, b) => a.path.compareTo(b.path));
-    expect(files, isNotEmpty, reason: 'no bank files found, so nothing was checked');
-    var strings = 0;
-    var characters = 0;
-    final missing = <String>[];
-    for (final f in files) {
-      void walk(Object? o, String path) {
-        if (o is String) {
-          strings++;
-          characters += o.length;
-          for (final rune in o.runes) {
-            if (rune < 0x20 || rune > 0xFFFF) continue;
-            if (rune >= 0xE000 && rune <= 0xF8FF) continue;
-            if (!covered.contains(rune)) {
-              missing.add('U+${rune.toRadixString(16).toUpperCase().padLeft(4, '0')} '
-                  '(${String.fromCharCode(rune)}) in ${f.path} $path');
-            }
-          }
-        } else if (o is List) {
-          for (var i = 0; i < o.length; i++) {
-            walk(o[i], '$path[$i]');
-          }
-        } else if (o is Map) {
-          o.forEach((k, v) => walk(v, '$path.$k'));
-        }
+void _format4(ByteData data, int at, Set<int> covered) {
+  final segments = data.getUint16(at + 6) ~/ 2;
+  final endsAt = at + 14;
+  final startsAt = endsAt + segments * 2 + 2;
+  final deltasAt = startsAt + segments * 2;
+  final rangesAt = deltasAt + segments * 2;
+  for (var i = 0; i < segments; i++) {
+    final end = data.getUint16(endsAt + i * 2);
+    final start = data.getUint16(startsAt + i * 2);
+    final delta = data.getUint16(deltasAt + i * 2);
+    final rangeOffset = data.getUint16(rangesAt + i * 2);
+    if (start == 0xFFFF && end == 0xFFFF) continue;
+    for (var c = start; c <= end && c != 0xFFFF; c++) {
+      int glyph;
+      if (rangeOffset == 0) {
+        glyph = (c + delta) & 0xFFFF;
+      } else {
+        final index = rangesAt + i * 2 + rangeOffset + (c - start) * 2;
+        if (index + 1 >= data.lengthInBytes) continue;
+        glyph = data.getUint16(index);
+        if (glyph != 0) glyph = (glyph + delta) & 0xFFFF;
       }
-
-      walk(jsonDecode(f.readAsStringSync()), r'$');
+      if (glyph != 0) covered.add(c);
     }
-    expect(strings, greaterThan(2000),
-        reason: 'only $strings strings were read from the bank, which is too few');
-    expect(missing.toSet(), isEmpty,
-        reason: 'these characters are in the bank and in no face the app '
-            'carries:\n${missing.toSet().join('\n')}');
-    expect(characters, greaterThan(100000),
-        reason: 'checked $strings strings and $characters characters');
-  });
-
-  test('the check can fail: a face does not cover what it does not carry', () {
-    // Without these, a parser that read nothing and reported nothing would look
-    // exactly like a pass.
-    final noto = _Font('assets/fonts/NotoSans-Regular.ttf').codePoints;
-    final almarai = _Font('assets/fonts/Almarai-Regular.ttf').codePoints;
-    final bold = _Font('assets/fonts/Almarai-Bold.ttf').codePoints;
-    // Negative direction: a face that must lack a script, and a face that must
-    // lack a symbol. Noto Sans has no Arabic, so an Arabic string that fell back
-    // to that face alone would be a wall of boxes.
-    expect(noto.contains(0x627), isFalse,
-        reason: 'Noto Sans has no Arabic; if this ever holds, the parser is not '
-            'reading the cmap and the checks above prove nothing');
-    expect(almarai.contains(0x1F600), isFalse, reason: 'no emoji in Almarai');
-    expect(bold.contains(0x2713), isFalse,
-        reason: 'Almarai Bold does not carry the tick the results page writes');
-    // Positive direction: the separators the formatter actually writes, and two
-    // scripts that must be there. A parser that read nothing satisfies every
-    // isFalse above, so these are what prove it read the tables.
-    expect(almarai.contains(0x066B), isTrue,
-        reason: 'Almarai carries the Arabic decimal separator the app writes');
-    expect(almarai.contains(0x066C), isTrue,
-        reason: 'Almarai carries the Arabic thousands separator');
-    expect(almarai.contains(0x627), isTrue,
-        reason: 'Almarai draws Arabic; an empty read would fail here');
-    expect(noto.contains(0x41), isTrue,
-        reason: 'Noto Sans draws Latin; an empty read would fail here');
-  });
-
-  test('every character the code writes into the UI has a glyph', () {
-    final covered = _allFaces();
-    final missing = <String>[];
-    var literals = 0;
-    final patterns = [
-      RegExp(r"'([^'\\\n]|\\.)*'"),
-      RegExp(r'"([^"\\\n]|\\.)*"'),
-    ];
-    final files = Directory('lib')
-        .listSync(recursive: true)
-        .whereType<File>()
-        .where((f) => f.path.endsWith('.dart'))
-        .toList()
-      ..sort((a, b) => a.path.compareTo(b.path));
-    expect(files, isNotEmpty, reason: 'no source files found, so nothing was checked');
-    for (final file in files) {
-      final source = file.readAsStringSync();
-      final matches = <RegExpMatch>[
-        for (final p in patterns) ...p.allMatches(source),
-      ];
-      for (final match in matches) {
-        final text = match.group(0)!;
-        literals++;
-        for (final rune in text.runes) {
-          if (rune < 0x20 || rune > 0xFFFF) continue;
-          if (rune >= 0xE000 && rune <= 0xF8FF) continue;
-          if (covered.contains(rune)) continue;
-          if (_knownGaps.containsKey(rune)) continue;
-          missing.add('${file.path} U+${rune.toRadixString(16).toUpperCase()} '
-              '(${String.fromCharCode(rune)}) in $text');
-        }
-      }
-    }
-    expect(literals, greaterThan(500),
-        reason: 'only $literals literals were read, which is too few to be the '
-            "app's own source, so a pass here would mean nothing");
-    expect(missing.toSet(), isEmpty,
-        reason: 'these characters are typed into the app and carried by no face '
-            'it ships:\n${missing.toSet().join('\n')}');
-    // The known gaps are recorded, not forgotten: an entry that stops being
-    // missing means the character was fixed and the entry must be deleted.
-    final stillMissing = <int>[
-      for (final cp in _knownGaps.keys)
-        if (!covered.contains(cp)) cp,
-    ];
-    expect(stillMissing, _knownGaps.keys.toList(),
-        reason: 'a recorded gap is no longer missing, so delete its entry from '
-            '_knownGaps: ${_knownGaps.keys.toSet().difference(stillMissing.toSet())}');
-  });
+  }
 }
