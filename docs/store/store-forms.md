@@ -78,3 +78,14 @@ Apple's App Privacy, same state:
 ## What this document does not prove
 
 It is a reading of the source, the manifests and the app's own data on 14 Dec 2026. No network capture has been made on a device, and the Data safety form itself is filled by hand.
+
+## Apple SKU note (2026-12-18)
+
+The App Store Connect app SKU for this app is `budgetplanner` (set wrongly at
+creation; app id 6847134881, bundle `com.roidnet.securityplusprep`).
+Apple does not allow changing it: PATCH /v1/apps/{id} with `sku` returns
+409 ENTITY_ERROR.ATTRIBUTE.NOT_ALLOWED ("The attribute 'sku' can not be
+included in a 'UPDATE' operation", verified live 2026-12-18, run 50333782238).
+The SKU is an internal App Store Connect identifier only; it is not shown to
+users, does not affect the bundle id, products, RevenueCat linkage or review.
+Do not create a new app to fix it. New apps must set SKU = package suffix.
