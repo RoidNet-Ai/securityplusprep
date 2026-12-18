@@ -43,6 +43,24 @@ def set_out(path):
     os.makedirs(OUT, exist_ok=True)
 
 
+def set_shots(path):
+    """Which capture set the frames are built from (phone or tablet)."""
+    global SH
+    SH = path
+
+
+# "phone" or "tablet": the device body drawn around the capture. The tablet
+# captures come from the app's own tablet layout, so this is a device, not a
+# stretched phone screen.
+DEVICE = "phone"
+
+
+def set_device(kind):
+    global DEVICE, PHONE_SCALE
+    DEVICE = kind
+    PHONE_SCALE = 1.0
+
+
 def shot_path(shot, lang):
     """Per-language screenshots, with a fallback so a missing answered frame
     does not silently produce art from another language."""
@@ -132,18 +150,22 @@ def phone(base, shot, lang="en", pw=880, py=470, src_top=0, px=None):
     shot_img = Image.open(shot_path(shot, lang)).convert("RGB")
     shot_img = shot_img.crop((0, s(src_top), shot_img.width, shot_img.height))
     pw = int(s(pw) * PHONE_SCALE)
+    if DEVICE == "tablet":
+        pw = int(pw * 1.05)
     r = pw / shot_img.width
     shot_img = shot_img.resize((pw, int(shot_img.height * r)), Image.LANCZOS)
     px = (W - pw) // 2 if px is None else px
     py = s(py)
-    bz = s(18)
+    bz = s(22) if DEVICE == "tablet" else s(18)
+    radius = s(30) if DEVICE == "tablet" else s(84)
+    inner_radius = s(22) if DEVICE == "tablet" else s(66)
     outer = [px - bz, py - bz, px + pw + bz, py + shot_img.height + bz + s(400)]
-    shadow_rr(base, outer, s(84))
+    shadow_rr(base, outer, radius)
     d = ImageDraw.Draw(base)
-    d.rounded_rectangle(outer, s(84), fill=(12, 18, 32))
-    d.rounded_rectangle([outer[0] + s(3), outer[1] + s(3), outer[2] - s(3), outer[3] - s(3)], s(81), outline=(70, 86, 120), width=s(3))
+    d.rounded_rectangle(outer, radius, fill=(12, 18, 32))
+    d.rounded_rectangle([outer[0] + s(3), outer[1] + s(3), outer[2] - s(3), outer[3] - s(3)], radius - s(3), outline=(70, 86, 120), width=s(3))
     m = Image.new("L", (pw, shot_img.height), 0)
-    ImageDraw.Draw(m).rounded_rectangle([0, 0, pw, shot_img.height + s(200)], s(66), fill=255)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, pw, shot_img.height + s(200)], inner_radius, fill=255)
     base.paste(shot_img, (px, py), m)
     return px, py
 
@@ -194,7 +216,7 @@ T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained')
         'c2': [('SY0-801 V8', 'أهداف الاختبار مذكورة')],
         'c3': [('750/900', 'درجة النجاح الحقيقية')],
         'c4': [('74%', 'نسبة الدقة'), ('75/90', 'محاكاة كاملة ناجحة')],
-        't5': [('2,300+', 'سؤال تدريب أصلي'), ('SY0-801', 'مصدر لكل إجابة'), ('بدون إنترنت', 'ولا حاجة لحساب'), ('العربية والإسبانية', 'لغتا الواجهة')],
+        't5': [('2,300+', 'سؤال تدريب أصلي'), ('SY0-801', 'مصدر لكل إجابة'), ('بدون إنترنت', 'ولا حاجة لحساب'), ('بالعربية والإنجليزية', 'والواجهة بالإسبانية أيضاً')],
         'note': 'أسئلة تدريب أصلية وليست أسئلة الامتحان الرسمية. والأسئلة بالإنجليزية.',
         'fg1': 'اجتز اختبار Security+',
         'fg2': 'أكثر من 2,300 سؤال تدريب أصلي'},
@@ -378,11 +400,12 @@ def apple_ar():
     from the Play file, so nothing is stretched and the text stays crisp.
     """
     out_root = os.path.join(ROOT, "fastlane", "screenshots", "ar-SA")
-    global PHONE_SCALE
-    for (w, h), folder, scale in (((1320, 2868), "designed", 1.0),
-                                  ((1179, 2556), "designed-1179x2556", 1.0),
-                                  ((2064, 2752), "ipad13", 1.45)):
-        PHONE_SCALE = scale
+    for (w, h), folder, kind in (((1320, 2868), "designed", "phone"),
+                                 ((1179, 2556), "designed-1179x2556", "phone"),
+                                 ((2064, 2752), "ipad13", "tablet")):
+        set_device(kind)
+        set_shots(os.path.join(ROOT, "test", "screenshots") +
+                  ("/tablet" if kind == "tablet" else ""))
         set_canvas(w, h)
         tmp = os.path.join(ROOT, "store", "out", "apple", f"{w}x{h}")
         set_out(tmp)
@@ -393,7 +416,7 @@ def apple_ar():
             src = os.path.join(tmp, f"ar_{key}.png")
             shutil.copyfile(src, os.path.join(dst, f"{i:02d}.png"))
         print("apple ar", folder, len(SLIDES))
-    PHONE_SCALE = 1.0
+    set_device("phone")
     wide("ar", 3840, 1646, os.path.join(out_root, "designed", "header-3840x1646.png"))
     wide("ar", 3840, 2560, os.path.join(out_root, "designed", "search-3840x2560.png"))
 

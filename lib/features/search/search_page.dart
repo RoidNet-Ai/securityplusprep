@@ -52,13 +52,27 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     final openResults = gate.unlockedOnly(_results);
     return Scaffold(
       appBar: AppBar(
-        title: TextField(
-          autofocus: true,
-          decoration: InputDecoration(
-            hintText: context.tr('searchHint'),
-            border: InputBorder.none,
+        // The field is the app bar's whole title, so it needs its own padding:
+        // without it the query sits against the screen edge and, in Arabic,
+        // the first letter is clipped.
+        title: Padding(
+          padding: const EdgeInsetsDirectional.only(start: 8, end: 8),
+          child: TextField(
+            autofocus: true,
+            textAlign:
+                Directionality.of(context) == TextDirection.rtl
+                    ? TextAlign.right
+                    : TextAlign.left,
+            decoration: InputDecoration(
+              hintText: context.tr('searchHint'),
+              border: InputBorder.none,
+              isDense: true,
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              prefixIcon: const Icon(Icons.search, size: 20),
+            ),
+            onChanged: _run,
           ),
-          onChanged: _run,
         ),
       ),
       body: _searching

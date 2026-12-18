@@ -31,6 +31,7 @@ import 'package:securityplusprep/core/models/question.dart';
 import 'package:securityplusprep/core/data/question_repository.dart';
 import 'package:securityplusprep/core/state/app_state.dart';
 import 'package:securityplusprep/core/theme/app_theme.dart';
+import 'package:securityplusprep/core/ui/page_body.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,6 +60,8 @@ Future<void> _loadFonts() async {
 }
 
 String _lang = 'en';
+// TABLET=1 writes the same screens at iPad size, from the app's tablet layout.
+final bool _tablet = Platform.environment['TABLET'] == '1';
 Brightness _bright = Brightness.light;
 
 // Seeded repository so screenshot goldens are deterministic: an unseeded
@@ -80,8 +83,11 @@ Future<void> _pumpScreen(
   // notifier across pumps in the same test, so a frame that changes the billing
   // state would otherwise render from the state the last frame left behind.
   await tester.pumpWidget(const SizedBox.shrink());
-  tester.view.physicalSize = const Size(1170, 2532);
-  tester.view.devicePixelRatio = 3.0;
+  // A tablet capture is the same screens at iPad Pro 13in (1032x1376 points at
+  // 2x), so the tablet layout is captured from the app rather than stretched.
+  tester.view.physicalSize =
+      _tablet ? const Size(2064, 2752) : const Size(1170, 2532);
+  tester.view.devicePixelRatio = _tablet ? 2.0 : 3.0;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
@@ -105,6 +111,7 @@ Future<void> _pumpScreen(
         locale: Locale(_lang),
         supportedLocales: const [Locale('en'), Locale('es'), Locale('ar')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        builder: (context, child) => PageBody(child: child!),
         home: child,
       ),
     ),
@@ -185,7 +192,7 @@ void main() {
       }
       compared++;
       await expectLater(find.byType(MaterialApp),
-          matchesGoldenFile('screenshots/$_lang/$name.png'));
+          matchesGoldenFile('screenshots/${_tablet ? 'tablet/' : ''}$_lang/$name.png'));
     }
 
     Future<void> answered(List<Question> qs, String cat, bool right) async {

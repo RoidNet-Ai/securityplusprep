@@ -9,6 +9,7 @@ import 'core/ads/fullscreen_ads.dart';
 import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
+import 'core/ui/page_body.dart';
 import 'features/about/disclaimer_page.dart';
 import 'features/glossary/glossary_page.dart';
 import 'features/guide/guide_pages.dart';
@@ -121,12 +122,14 @@ class CdlPrepApp extends ConsumerWidget {
           : Locale(progress.localeCode),
       supportedLocales: const [Locale('en'), Locale('es'), Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => Theme(
-        data: AppTheme.forLocale(
-          Theme.of(context),
-          Localizations.localeOf(context),
+      builder: (context, child) => PageBody(
+        child: Theme(
+          data: AppTheme.forLocale(
+            Theme.of(context),
+            Localizations.localeOf(context),
+          ),
+          child: _FirstRunGate(child: child!),
         ),
-        child: _FirstRunGate(child: child!),
       ),
     );
   }
