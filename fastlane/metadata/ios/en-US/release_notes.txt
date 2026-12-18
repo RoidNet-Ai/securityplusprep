@@ -1,6 +1,6 @@
 What's New in Version 1.0
 
-- 2,328 Security+ SY0-801 practice questions with explanations
+- 2,328 practice questions for Security+ SY0-801, with explanations
 - Timed mock exams and a missed-question review queue
 - Practice by domain, with bookmarks, search and statistics
 - Free starter questions in every domain
