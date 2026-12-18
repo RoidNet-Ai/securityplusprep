@@ -87,15 +87,17 @@ class HomePage extends ConsumerWidget {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-        children: [
+      body: LayoutBuilder(builder: (context, box) {
+        final wide = box.maxWidth >= 720;
+        final top = <Widget>[
           _WeakDomainCard(cats: cats, all: all),
           const SizedBox(height: 12),
           // Rewarded entry, visible before the free quota is used up:
           // watching one video opens 10 more questions in a domain.
           if (cats.isNotEmpty) _RewardedCard(domainId: cats.first.id),
           const SizedBox(height: 20),
+        ];
+        final domains = <Widget>[
           Text(context.tr('homeStepPick').toUpperCase(),
               style: theme.textTheme.labelSmall
                   ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
@@ -104,6 +106,8 @@ class HomePage extends ConsumerWidget {
           for (final c in cats) _DomainRow(category: c),
           Divider(color: theme.colorScheme.outline),
           const SizedBox(height: 20),
+        ];
+        final more = <Widget>[
           // One thing after the domain list, not three. The exam simulator and the
           // missed questions list are both bottom-navigation destinations on this
           // same screen, so those two buttons offered a second way to two places the
@@ -138,8 +142,36 @@ class HomePage extends ConsumerWidget {
                   ));
             },
           ),
-        ],
-      ),
+        ];
+        if (!wide) {
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+            children: [...top, ...domains, ...more],
+          );
+        }
+        // A tablet has the width for two columns: what to do next on one
+        // side, the whole domain table on the other, instead of one long
+        // phone column with dead space either side.
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              flex: 5,
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(24, 24, 12, 24),
+                children: [...top, ...more],
+              ),
+            ),
+            Expanded(
+              flex: 6,
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(12, 24, 24, 24),
+                children: domains,
+              ),
+            ),
+          ],
+        );
+      }),
     );
   }
 }

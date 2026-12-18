@@ -5,6 +5,7 @@ import 'reminder_tile.dart';
 
 import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../core/ui/page_body.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -35,7 +36,10 @@ class SettingsPage extends ConsumerWidget {
     final progress = ref.watch(progressProvider);
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('settingsTitle'))),
-      body: ListView(
+      // A settings list stays a single readable column on a tablet, the way
+      // iPad settings does; the rows are labels and switches, not reading text
+      // that benefits from the full width.
+      body: PageBody(maxWidth: 720, child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Card(
@@ -332,7 +336,7 @@ class SettingsPage extends ConsumerWidget {
           const SizedBox(height: 12),
           RoidnetSettingsSection(skip: {'developer', 'rate', 'share'}),
         ],
-      ),
+      )),
     );
   }
 }

@@ -9,6 +9,7 @@ import 'core/ads/fullscreen_ads.dart';
 import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
+import 'core/ui/page_body.dart';
 import 'features/about/disclaimer_page.dart';
 import 'features/glossary/glossary_page.dart';
 import 'features/guide/guide_pages.dart';
@@ -121,13 +122,29 @@ class CdlPrepApp extends ConsumerWidget {
           : Locale(progress.localeCode),
       supportedLocales: const [Locale('en'), Locale('es'), Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => Theme(
-        data: AppTheme.forLocale(
+      builder: (context, child) {
+        final base = AppTheme.forLocale(
           Theme.of(context),
           Localizations.localeOf(context),
-        ),
-        child: _FirstRunGate(child: child!),
-      ),
+        );
+        // A tablet draws the phone's type at the phone's sizes, which reads as
+        // tiny on a 13-inch screen: the type grows with the width. Only the
+        // type does - the system text scale still multiplies on top of it, so
+        // the phone's accessibility setting keeps working.
+        final theme = MediaQuery.of(context).size.width >= 900
+            ? base.copyWith(
+                textTheme: base.textTheme.apply(fontSizeFactor: 1.25),
+                primaryTextTheme:
+                    base.primaryTextTheme.apply(fontSizeFactor: 1.25),
+              )
+            : base;
+        return PageBody(
+          child: Theme(
+            data: theme,
+            child: _FirstRunGate(child: child!),
+          ),
+        );
+      },
     );
   }
 }

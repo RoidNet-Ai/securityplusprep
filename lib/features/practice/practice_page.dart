@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../core/ui/page_body.dart';
 
 import '../../core/ads/native_ad_tile.dart';
 import '../../core/billing/billing.dart';
@@ -23,7 +24,7 @@ class PracticePage extends ConsumerWidget {
     final cats = ref.watch(categoriesProvider).value ?? const <QuizCategory>[];
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('practiceTitle'))),
-      body: ListView(
+      body: PageBody(maxWidth: 1100, child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           const _SmartModes(),
@@ -31,7 +32,7 @@ class PracticePage extends ConsumerWidget {
           const NativeAdTile(),
           for (final c in cats) _PracticeTile(category: c),
         ],
-      ),
+      )),
     );
   }
 }
