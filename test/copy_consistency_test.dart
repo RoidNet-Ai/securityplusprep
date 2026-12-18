@@ -56,6 +56,8 @@ void main() {
           .allMatches(text)) {
         // "100 questions per section" is the free tier, not the bank size.
         if (text.substring(m.end).startsWith(' per section')) continue;
+        // "SY0-801 practice questions" is the exam code, not a count.
+        if (text.substring(0, m.start).endsWith('SY0-')) continue;
         expect(int.parse(m.group(1)!.replaceAll(',', '')), bank.total,
             reason: '${f.path}: stale question count');
       }
