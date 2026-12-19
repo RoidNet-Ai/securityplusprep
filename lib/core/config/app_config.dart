@@ -28,7 +28,7 @@ class AppConfig {
   static const int freeMocksPerDay = 1;
   /// On. The real AdMob ids are committed in lib/core/ads/ad_config.dart, so
   /// there is no test-id fallback left for a build to hide behind.
-  static const bool adsEnabled = true;
+  static bool get adsEnabled => AdConfig.isConfigured;
   static const bool iapEnabled = true;
 
   // Links (all external links carry UTM tracking).
