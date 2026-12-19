@@ -1,3 +1,5 @@
+import '../ads/ad_config.dart';
+
 /// Central app configuration. All app-wide values flow through here;
 /// nothing is hardcoded in widgets.
 class AppConfig {
