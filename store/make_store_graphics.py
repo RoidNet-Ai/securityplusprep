@@ -525,6 +525,10 @@ def tablet_frames(lang):
                                       shot_img.width, shot_img.height))
         bz = s(26)
         avail_h = H - head_bottom - s(90) - 2 * bz
+        if idx == 5:
+            # the honesty note sits under the device on this frame; reserve its
+            # line so the device cannot push it onto the bottom edge
+            avail_h -= s(90)
         dw = int(min(W * 0.90, avail_h * shot_img.width / shot_img.height)) - 2 * bz
         dw = int(dw)
         dh = int(dw * shot_img.height / shot_img.width)
@@ -541,7 +545,7 @@ def tablet_frames(lang):
         b.paste(shot_img, (dx, top), m)
         if idx == 5:
             nf = F(lang, s(34), heavy=False)
-            draw_center(ImageDraw.Draw(b), H - s(70), t["note"], nf, (225, 238, 255), lang)
+            draw_center(ImageDraw.Draw(b), H - s(120), t["note"], nf, (225, 238, 255), lang)
         save(b, f"{lang}_{SLIDES[idx - 1]}.png")
 
 
