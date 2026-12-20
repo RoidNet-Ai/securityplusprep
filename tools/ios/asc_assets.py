@@ -72,7 +72,7 @@ def ensure_set(loc_id,dtype):
     if st>=300: return None,[]
     return d['data'],[]
 def dtype_for(w,h):
-    return {(1290,2796):'APP_IPHONE_67',(1320,2868):'APP_IPHONE_67',(1179,2556):'APP_IPHONE_61',(2048,2732):'APP_IPAD_PRO_3GEN_129',(2064,2752):'APP_IPAD_PRO_3GEN_129'}.get((w,h))
+    return {(1290,2796):'APP_IPHONE_67',(1320,2868):'APP_IPHONE_67',(1179,2556):'APP_IPHONE_61',(2048,2732):'APP_IPAD_PRO_3GEN_129',(2064,2752):'APP_IPAD_PRO_3GEN_129',(2752,2064):'APP_IPAD_PRO_3GEN_129'}.get((w,h))
 def read_meta(folder,name):
     p=f'fastlane/metadata/ios/{folder}/{name}'
     return open(p,encoding='utf-8').read().strip() if os.path.exists(p) else None

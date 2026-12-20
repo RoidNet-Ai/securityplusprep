@@ -7,12 +7,58 @@ import shutil, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1080, 1920
+# Every coordinate below is written in the 1080x1920 design space. Apple takes
+# 1320x2868 and 1179x2556, so the canvas is set per render and everything is
+# multiplied by S; nothing is stretched or letterboxed.
+S = 1.0
+
+
+def set_canvas(w, h):
+    global W, H, S
+    W, H = w, h
+    # Fit the design in both directions: a canvas that is narrower than 9:16
+    # (Apple's 1320x2868 is) would otherwise overflow the width.
+    S = min(w / 1080.0, h / 1920.0)
+
+
+def s(v):
+    return int(round(v * S))
+
+
+# The app has no separate tablet layout, so the iPad frames carry the same
+# screen larger rather than a phone-sized picture in the middle of a tablet
+# canvas. A tablet layout of its own is an app change, not an art change.
+PHONE_SCALE = 1.0
 # Inputs and outputs live in the repo, so anyone can regenerate the art.
 # Override with SHOTS=<dir> to use a real device capture set instead.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SH = os.environ.get("SHOTS") or os.path.join(ROOT, "test", "screenshots")
 OUT = os.environ.get("OUT") or os.path.join(ROOT, "store", "out")
 os.makedirs(OUT, exist_ok=True)
+
+
+def set_out(path):
+    global OUT
+    OUT = path
+    os.makedirs(OUT, exist_ok=True)
+
+
+def set_shots(path):
+    """Which capture set the frames are built from (phone or tablet)."""
+    global SH
+    SH = path
+
+
+# "phone" or "tablet": the device body drawn around the capture. The tablet
+# captures come from the app's own tablet layout, so this is a device, not a
+# stretched phone screen.
+DEVICE = "phone"
+
+
+def set_device(kind):
+    global DEVICE, PHONE_SCALE
+    DEVICE = kind
+    PHONE_SCALE = 1.0
 
 
 def shot_path(shot, lang):
@@ -33,7 +79,10 @@ GREEN = (27, 115, 64)
 
 FONTS = {
     "en": ("/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf", "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"),
-    "ar": ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+    # The app's own Arabic face, so the headline reads the way the screens do.
+    # DejaVu drew the full stop as an empty box and merged the dots on ث.
+    "ar": (os.path.join(ROOT, "assets", "fonts", "Almarai-Bold.ttf"),
+           os.path.join(ROOT, "assets", "fonts", "Almarai-Regular.ttf")),
     "es": ("/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf", "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"),
 }
 
@@ -52,81 +101,152 @@ def bg(top=NAVY, mid=BLUE, bot=BRIGHT):
     img = img.convert("RGBA")
     # soft glow behind phone
     g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
-    gd.ellipse([W / 2 - 520, 700, W / 2 + 520, 1700], fill=(120, 190, 255, 70))
-    g = g.filter(ImageFilter.GaussianBlur(120))
+    gd.ellipse([W / 2 - s(520), s(700), W / 2 + s(520), s(1700)],
+               fill=(120, 190, 255, 70))
+    g = g.filter(ImageFilter.GaussianBlur(s(120)))
     img.alpha_composite(g)
     return img
 
 def fit(d, text, lang, maxw, size):
-    while size > 24:
+    while size > s(24):
         f = F(lang, size)
-        w = d.textbbox((0, 0), text, font=f, direction="rtl" if lang == "ar" else None, language="ar" if lang == "ar" else None)
-        if w[2] - w[0] <= maxw: return f
-        size -= 4
+        w = d.textlength(text, font=f,
+                         direction="rtl" if lang == "ar" else None,
+                         language="ar" if lang == "ar" else None)
+        if w <= maxw: return f
+        size -= s(4)
     return F(lang, size)
 
 def tw(d, text, f, lang):
     b = d.textbbox((0, 0), text, font=f, direction="rtl" if lang == "ar" else None, language="ar" if lang == "ar" else None)
     return b[2] - b[0], b
 
-def draw_center(d, y, text, f, fill, lang, cx=W // 2):
-    w, b = tw(d, text, f, lang)
-    d.text((cx - w / 2 - b[0], y), text, font=f, fill=fill,
-           direction="rtl" if lang == "ar" else None, language="ar" if lang == "ar" else None)
+LATIN_RUN = re.compile(r"[A-Za-z0-9][A-Za-z0-9+/\-.,%]*")
+
+
+def isolate(text):
+    """Keep a Latin run inside an Arabic line LTR, so "Security+" keeps its
+    plus on the right instead of flipping to the start of the line."""
+    return LATIN_RUN.sub(lambda m: "\u2066" + m.group(0) + "\u2069", text)
+
+
+def draw_center(d, y, text, f, fill, lang, cx=None, isolate_text=True):
+    # cx must be read at call time: a default of W // 2 binds the 1080 canvas
+    # at import and shifts every wider canvas off-centre.
+    cx = W // 2 if cx is None else cx
+    # Centred by the text engine (anchor "ma"), not by a measured bbox: a
+    # mixed Arabic/Latin line reorders under bidi, and the measured width put
+    # the line off the edge on the wider canvases.
+    has_ar = any('\u0600' <= ch <= '\u06ff' for ch in text)
+    rtl = lang == "ar" and has_ar   # a Latin-only line ("Security+") stays LTR
+    if rtl and isolate_text:
+        text = isolate(text)
+    d.text((cx, y), text, font=f, fill=fill, anchor="ma",
+           direction="rtl" if rtl else None, language="ar" if rtl else None)
 
 def headline(base, lines, lang, y=96, size=124):
     d = ImageDraw.Draw(base)
-    sz = size
-    fonts = [fit(d, l, lang, 940, sz) for l in lines]
+    sz = s(size)
+    fonts = [fit(d, l, lang, s(940), sz) for l in lines]
     sz = min(f.size for f in fonts)
     f = F(lang, sz)
     lh = int(sz * (1.28 if lang == "ar" else 1.1))
-    draw_center(d, y, lines[0], f, WHITE, lang)
-    draw_center(d, y + lh, lines[1], f, AMBER, lang)
-    return y + lh * 2
+    draw_center(d, s(y), lines[0], f, WHITE, lang)
+    draw_center(d, s(y) + lh, lines[1], f, AMBER, lang)
+    return s(y) + lh * 2
+
+def stat_row(base, y, items, lang, w=560):
+    """One or two stat badges in a band of their own, under the headline.
+
+    They used to float over the lower half of the screen and cover the app's
+    own text (owner review 2026-12-18, finding 3), so they now sit in the
+    empty band between the headline and the device and touch neither.
+    """
+    d = ImageDraw.Draw(base)
+    n = len(items)
+    gap = s(28)
+    cw = s(w) if n == 1 else (W - s(120) - gap) // 2
+    total = cw * n + gap * (n - 1)
+    x = (W - total) // 2
+    bottom = y
+    colors = [BLUE, GREEN]
+    for i, item in enumerate(items):
+        big, small = item
+        box = card(base, x + i * (cw + gap), y / S, big, small, lang,
+                   accent=colors[i % 2], w=cw / S, bigsize=64, smallsize=34)
+        bottom = max(bottom, box[3])
+    return bottom + s(6)
+
 
 def shadow_rr(base, box, rad, alpha=120, blur=26, off=(0, 18)):
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rounded_rectangle([box[0] + off[0], box[1] + off[1], box[2] + off[0], box[3] + off[1]], rad, fill=(0, 10, 40, alpha))
-    base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)))
+    oy = s(off[1])
+    ImageDraw.Draw(sh).rounded_rectangle([box[0] + off[0], box[1] + oy, box[2] + off[0], box[3] + oy], rad, fill=(0, 10, 40, alpha))
+    base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(s(blur))))
 
-def phone(base, shot, lang="en", pw=880, py=470, src_top=0, px=None):
+def trim_flat(img, floor=0.25, keep=90):
+    """Crop the flat band a short screen leaves under its content.
+
+    Inside a device body an even field of background reads as dead space, so
+    the body stops where the content does, never above `floor` of the capture.
+    """
+    px_ = img.load(); w_, h_ = img.size
+    last = h_ - 1
+    ref = [px_[x, last] for x in range(0, w_, 24)]
+    while last > h_ * floor and [px_[x, last] for x in range(0, w_, 24)] == ref:
+        last -= 1
+    return img.crop((0, 0, w_, min(h_, last + keep)))
+
+
+def phone(base, shot, lang="en", pw=880, py=470, src_top=0, px=None, bleed=True):
     """Screenshot in a dark bezel, cropped by the canvas bottom."""
-    s = Image.open(shot_path(shot, lang)).convert("RGB")
-    s = s.crop((0, src_top, s.width, s.height))
-    r = pw / s.width
-    s = s.resize((pw, int(s.height * r)), Image.LANCZOS)
+    shot_img = Image.open(shot_path(shot, lang)).convert("RGB")
+    if DEVICE == "tablet":
+        shot_img = trim_flat(shot_img)
+    shot_img = shot_img.crop((0, s(src_top), shot_img.width, shot_img.height))
+    pw = int(s(pw) * PHONE_SCALE)
+    if DEVICE == "tablet":
+        pw = int(pw * 1.12)
+    r = pw / shot_img.width
+    shot_img = shot_img.resize((pw, int(shot_img.height * r)), Image.LANCZOS)
     px = (W - pw) // 2 if px is None else px
-    bz = 18
-    outer = [px - bz, py - bz, px + pw + bz, py + s.height + bz + 400]
-    shadow_rr(base, outer, 84)
+    py = s(py)
+    bz = s(22) if DEVICE == "tablet" else s(18)
+    radius = s(30) if DEVICE == "tablet" else s(84)
+    inner_radius = s(22) if DEVICE == "tablet" else s(66)
+    tail_ = bz if (DEVICE == "tablet" or not bleed) else bz + s(400)
+    outer = [px - bz, py - bz, px + pw + bz, py + shot_img.height + tail_]
+    shadow_rr(base, outer, radius)
     d = ImageDraw.Draw(base)
-    d.rounded_rectangle(outer, 84, fill=(12, 18, 32))
-    d.rounded_rectangle([outer[0] + 3, outer[1] + 3, outer[2] - 3, outer[3] - 3], 81, outline=(70, 86, 120), width=3)
-    m = Image.new("L", (pw, s.height), 0)
-    ImageDraw.Draw(m).rounded_rectangle([0, 0, pw, s.height + 200], 66, fill=255)
-    base.paste(s, (px, py), m)
+    d.rounded_rectangle(outer, radius, fill=(12, 18, 32))
+    d.rounded_rectangle([outer[0] + s(3), outer[1] + s(3), outer[2] - s(3), outer[3] - s(3)], radius - s(3), outline=(70, 86, 120), width=s(3))
+    m = Image.new("L", (pw, shot_img.height), 0)
+    ImageDraw.Draw(m).rounded_rectangle(
+        [0, 0, pw, shot_img.height + (s(200) if bleed else 0)], inner_radius, fill=255)
+    base.paste(shot_img, (px, py), m)
     return px, py
 
 def card(base, x, y, big, small, lang, accent=BLUE, w=None, bigsize=64, smallsize=36, icon=None):
     d = ImageDraw.Draw(base)
     bl = 'en' if not any('\u0600' <= ch <= '\u06ff' for ch in big) else lang   # Latin/number-only big text drawn LTR with the Latin font
+    bigsize, smallsize = s(bigsize), s(smallsize)
     fb, fs = F(bl, bigsize), F(lang, smallsize, heavy=False)
     wb, bb = tw(d, big, fb, bl); ws, bs = tw(d, small, fs, lang)
-    pad = 36
-    cw = (w or max(wb, ws) + pad * 2)
-    ch = bigsize + smallsize + pad * 2 + (14 if lang == "ar" else 6)
+    pad = s(36)
+    cw = (s(w) if w else max(wb, ws) + pad * 2)
+    ch = bigsize + smallsize + pad * 2 + s(14 if lang == "ar" else 6)
+    y = s(y)
     if x <= 0:
-        x = 1052 + x - cw  # x=-k means right edge at 1052-k
+        x = W - s(28) + x - cw  # x=-k means the right edge sits 28 design px in
     box = [x, y, x + cw, y + ch]
-    shadow_rr(base, box, 38, alpha=140, blur=22, off=(0, 14))
+    shadow_rr(base, box, s(38), alpha=140, blur=22, off=(0, 14))
     d = ImageDraw.Draw(base)
-    d.rounded_rectangle(box, 38, fill=WHITE)
-    d.rounded_rectangle([x, y + 26, x + 12, y + ch - 26], 6, fill=accent)
+    d.rounded_rectangle(box, s(38), fill=WHITE)
+    d.rounded_rectangle([x, y + s(26), x + s(12), y + ch - s(26)], s(6), fill=accent)
     cx = x + cw / 2
-    ty = y + pad - 8
+    ty = y + pad - s(8)
     draw_center(d, ty, big, fb, accent, bl, cx=cx)
-    draw_center(d, ty + bigsize + (22 if lang == "ar" else 14), small, fs, (60, 72, 96), lang, cx=cx)
+    draw_center(d, ty + bigsize + s(22 if lang == "ar" else 14), small, fs, (60, 72, 96), lang, cx=cx)
     return box
 
 def save(base, name):
@@ -147,15 +267,18 @@ T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained')
         'note': 'Original practice questions. Not official exam questions. Questions are in English.',
         'fg1': 'Pass your Security+ exam',
         'fg2': '2,300+ original questions'},
- 'ar': {'h': [('اجتز اختبار', 'Security+ بثقة'), ('كل إجابة', 'مع شرحها'), ('تدرّب كأنه', 'يوم الامتحان'), ('تابع', 'جاهزيتك'), ('مصادر حقيقية.', 'تحضير حقيقي.')],
-        'c1': [('٢٣٠٠+', 'سؤال تدريب أصلي'), ('المجالات الخمسة', 'كلها مغطاة')],
+ 'ar': {'h': [('Security+', 'اجتز الاختبار بثقة'), ('كل إجابة', 'مع شرحها'), ('تدرّب كأنه', 'يوم الامتحان'), ('تابع', 'جاهزيتك'), ('مصادر حقيقية.', 'تحضير حقيقي.'), ('تدرّب', 'مجالاً بمجال'), ('ابحث عن', 'أي مصطلح'), ('قاموس', 'المصطلحات'),
+                     ('الواجهة', 'بثلاث لغات'), ('سؤال جديد', 'كل يوم'),
+                     ('الوضع الليلي', 'مريح للعين')],
+        # Latin digits only, in the app and in the art (owner rule 2026-12-15).
+        'c1': [('2,300+', 'سؤال تدريب أصلي'), ('المجالات الخمسة', 'كلها مغطاة')],
         'c2': [('SY0-801 V8', 'أهداف الاختبار مذكورة')],
-        'c3': [('٧٥٠/٩٠٠', 'درجة النجاح الحقيقية')],
-        'c4': [('٧٤٪', 'نسبة الدقة'), ('٧٥/٩٠', 'محاكاة كاملة ناجحة')],
-        't5': [('٢٣٠٠+', 'سؤال تدريب أصلي'), ('SY0-801', 'مصدر لكل إجابة'), ('بدون إنترنت', 'ولا حاجة لحساب'), ('العربية والإسبانية', 'لغتا الواجهة')],
+        'c3': [('750/900', 'درجة النجاح الحقيقية')],
+        'c4': [('74%', 'نسبة الدقة'), ('75/90', 'محاكاة كاملة ناجحة')],
+        't5': [('2,300+', 'سؤال تدريب أصلي'), ('SY0-801', 'مصدر لكل إجابة'), ('بدون إنترنت', 'ولا حاجة لحساب'), ('الأسئلة بالإنجليزية', 'الواجهة: عربي وإنجليزي وإسباني')],
         'note': 'أسئلة تدريب أصلية وليست أسئلة الامتحان الرسمية. والأسئلة بالإنجليزية.',
         'fg1': 'اجتز اختبار Security+',
-        'fg2': 'أكثر من ٢٣٠٠ سؤال تدريب أصلي'},
+        'fg2': 'أكثر من 2,300 سؤال تدريب أصلي'},
  'es': {'h': [('Pasa tu', 'examen Security+'), ('Cada respuesta', 'explicada'), ('Practica como', 'el día del examen'), ('Sigue tu', 'preparación'), ('Fuentes reales.', 'Preparación real.')],
         'c1': [('2,300+', 'preguntas originales'), ('Cinco dominios', 'todos cubiertos')],
         'c2': [('SY0-801 V8', 'objetivos citados')],
@@ -169,38 +292,84 @@ T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained')
 def frames(lang):
     t = T[lang]; sfx = lang
     # 1 hook: home
-    b = bg(); headline(b, t["h"][0], lang)
-    phone(b, "01_home.png", lang, py=470)
-    card(b, 0, 1250, *t["c1"][0], lang, accent=BLUE, bigsize=78)
+    b = bg(); yb = headline(b, t["h"][0], lang)
+    yb = stat_row(b, yb + s(26), [t["c1"][0]], lang)
+    # The main image: the device fills the frame instead of sitting small in a
+    # field of navy (owner review, Telegram 175572705).
+    if lang == "ar":
+        # The main image: the device is prominent but whole, with a margin on
+        # every side (owner review, Telegram 175572705).
+        py_d = yb / S + 18
+        room = H / S - 70 - py_d
+        phone(b, "01_home.png", lang, py=py_d, bleed=False,
+              pw=int(min(960, room / (2532 / 1170))))
+    else:
+        phone(b, "01_home.png", lang, py=yb / S + 18, pw=820)
     save(b, f"{sfx}_1_hook.png")
-    # 2 explanation
+    # 2 explanation: the whole question stays inside the frame (finding 2)
     b = bg(); headline(b, t["h"][1], lang)
-    phone(b, "02_quiz_answered.png", lang, py=450, src_top=285)
+    phone(b, "02_quiz.png", lang, py=430, src_top=140, pw=820)
     save(b, f"{sfx}_2_explained.png")
     # 3 exam
-    b = bg(); headline(b, t["h"][2], lang)
-    phone(b, "04_exam.png", lang, py=470, src_top=0)
-    card(b, 0, 1330, *t["c3"][0], lang, accent=BLUE, bigsize=70)
+    b = bg(); yb = headline(b, t["h"][2], lang)
+    yb = stat_row(b, yb + s(26), [t["c3"][0]], lang)
+    phone(b, "04_exam.png", lang, py=yb / S + 18, pw=820)
     save(b, f"{sfx}_3_exam.png")
     # 4 progress
-    b = bg(); headline(b, t["h"][3], lang)
-    phone(b, "05_stats.png", lang, py=470, src_top=0)
-    card(b, 0, 1180, *t["c4"][0], lang, accent=BLUE, bigsize=78)
-    card(b, 0, 1580, *t["c4"][1], lang, accent=GREEN, bigsize=70)
+    b = bg(); yb = headline(b, t["h"][3], lang)
+    if lang == "ar":
+        # The screen already carries the accuracy and the counters, so the band
+        # repeated them: duplicated words in one frame (owner review,
+        # Telegram 175572705).
+        phone(b, "05_stats.png", lang, py=yb / S + 24, pw=1040)
+    else:
+        yb = stat_row(b, yb + s(26), t["c4"], lang)
+        phone(b, "05_stats.png", lang, py=yb / S + 18, pw=820)
     save(b, f"{sfx}_4_progress.png")
-    # 5 trust (no phone): 4 trust tiles
-    b = bg(); y = headline(b, t["h"][4], lang)
+    # 5 trust: a real screen of the practice list, two claims in their own
+    # band and the honesty note under the headline (findings 4 and 3).
+    b = bg(); yb = headline(b, t["h"][4], lang)
     d = ImageDraw.Draw(b)
-    colors = [BLUE, GREEN, BLUE, GREEN]
-    yy = 480
-    for (big, small), col in zip(t["t5"], colors):
-        box = card(b, 90, yy, big, small, lang, accent=col, w=900, bigsize=92, smallsize=46)
-        yy = box[3] + 56
-    d = ImageDraw.Draw(b)
-    draw_center(d, 1780, t["note"], F(lang, 34, heavy=False), (225, 238, 255), lang)
+    nf = F(lang, s(30), heavy=False)
+    words = t["note"].split()
+    line, lines = "", []
+    for word in words:
+        probe = (line + " " + word).strip()
+        if tw(d, probe, nf, lang)[0] <= W - s(120):
+            line = probe
+        else:
+            lines.append(line); line = word
+    if line:
+        lines.append(line)
+    for i, l in enumerate(lines):
+        draw_center(d, yb + s(10) + i * s(42), l, nf, (225, 238, 255), lang)
+    yb = yb + s(10) + len(lines) * s(42)
+    claims = t["t5"][:2]
+    cw = (W - s(160) - s(20)) // 2
+    for i, (big, small) in enumerate(claims):
+        x = (W - (cw * 2 + s(20))) // 2 + i * (cw + s(20))
+        card(b, x, (yb + s(20)) / S, big, small, lang,
+             accent=BLUE if i == 0 else GREEN, w=cw / S, bigsize=54, smallsize=30)
+    phone(b, "06_practice.png", lang, py=(yb + s(220)) / S, pw=780)
     save(b, f"{sfx}_5_trust.png")
+    if lang == "ar":
+        # Five more slides, from screens the five above do not show, so the
+        # Arabic Apple set reaches the ten Apple takes and no two slides carry
+        # the same topic.
+        # Slides 6-10, each from a screen the five above do not show. The
+        # glossary screen was dropped: one definition on an empty page is an
+        # empty screenshot, and every frame here has to show filled content.
+        for idx, (shot, lines) in enumerate((("09_search.png", t["h"][6]),
+                                             ("11_daily.png", t["h"][9]),
+                                             ("10_settings.png", t["h"][8]),
+                                             ("08_dark_home.png", t["h"][10]),
+                                             ("07_dark_quiz.png", ("تدرّب", "في الوضع الليلي"))), start=6):
+            b = bg(); headline(b, lines, lang)
+            phone(b, shot, lang, py=470, pw=820)
+            save(b, f"{sfx}_{SLIDES[idx - 1]}.png")
 
 def feature(lang):
+    set_canvas(1080, 1920)
     t = T[lang]
     FW, FH = 1024, 500
     img = Image.new("RGB", (FW, FH)); d = ImageDraw.Draw(img)
@@ -226,8 +395,10 @@ def feature(lang):
     cx = (tx0 + tx1) / 2; mw = tx1 - tx0
     f1 = fit(d, t["fg1"], lang, mw, 92)
     f2 = fit(d, t["fg2"], lang, mw, 38)
-    draw_center(d, 150, t["fg1"], f1, WHITE, lang, cx=cx)
-    draw_center(d, 150 + f1.size + 40, t["fg2"], f2, AMBER, lang, cx=cx)
+    # The feature graphic is approved as it stands, so it keeps the original
+    # text rendering; only the Apple frames take the bidi fix.
+    draw_center(d, 150, t["fg1"], f1, WHITE, lang, cx=cx, isolate_text=False)
+    draw_center(d, 150 + f1.size + 40, t["fg2"], f2, AMBER, lang, cx=cx, isolate_text=False)
     d.rounded_rectangle([cx - 60, 150 + f1.size + 40 + f2.size + 40, cx + 60, 150 + f1.size + 40 + f2.size + 48], 4, fill=AMBER)
     save(img, f"{lang}_feature_graphic.png")
 
@@ -273,7 +444,166 @@ def ship():
     print("wrote", MANIFEST)
 
 
+SLIDES = ["1_hook", "2_explained", "3_exam", "4_progress", "5_trust",
+          "6_search", "7_daily", "8_language", "9_dark", "10_dark_quiz"]
+
+
+def wide(lang, w, h, out_path, shot="01_home.png"):
+    """Header and search art: the copy in one column, the app's screen in the
+    other. The device is as tall as the frame allows (it is the subject), sits
+    whole inside a safe margin, and the copy takes the rest of the width.
+    """
+    set_canvas(w, h)
+    t = T[lang]
+    b = bg()
+    d = ImageDraw.Draw(b)
+    im = Image.open(shot_path(shot, lang)).convert("RGB")
+    aspect = im.width / im.height
+    bz = s(16)
+    side = w * 0.045
+    ph = int(h - 2 * h * 0.02 - 2 * bz)
+    pw = int(ph * aspect)
+    if lang == "ar":
+        px = int(side)
+        tx0, tx1 = px + pw + 2 * bz + w * 0.04, w - side
+    else:
+        px = int(w - side - pw)
+        tx0, tx1 = side, px - 2 * bz - w * 0.04
+    cx, maxw = (tx0 + tx1) / 2, tx1 - tx0
+    f1 = fit(d, t["fg1"], lang, int(maxw), s(150))
+    f2 = fit(d, t["fg2"], lang, int(maxw), s(64))
+    block = f1.size * 1.2 + s(40) + f2.size
+    y = (h - block) / 2
+    draw_center(d, y, t["fg1"], f1, WHITE, lang, cx=cx)
+    draw_center(d, y + f1.size * 1.2 + s(40), t["fg2"], f2, AMBER, lang, cx=cx)
+    py = int((h - ph) / 2)
+    shot_img = im.resize((pw, ph), Image.LANCZOS)
+    outer = [px - bz, py - bz, px + pw + bz, py + ph + bz]
+    shadow_rr(b, outer, s(70))
+    d = ImageDraw.Draw(b)
+    d.rounded_rectangle(outer, s(70), fill=(12, 18, 32))
+    d.rounded_rectangle([outer[0] + s(3), outer[1] + s(3), outer[2] - s(3), outer[3] - s(3)],
+                        s(67), outline=(70, 86, 120), width=s(3))
+    m = Image.new("L", (pw, ph), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, pw, ph], s(54), fill=255)
+    b.paste(shot_img, (px, py), m)
+    b.convert("RGB").save(out_path, "PNG")
+    print("wrote", out_path, "device", pw, "x", ph, "of", w, h)
+
+
+def tablet_frames(lang):
+    """iPad frames: the copy across the top, the app's own tablet layout on a
+    tablet body filling the frame under it. Same ten topics as the phone set,
+    each from its own screen.
+
+    The app's tablet layout uses the width (two columns on the home screen, a
+    full-width reading column), so the body is shown wide and whole rather than
+    as a phone column in a field of navy (owner review, Telegram 175572705).
+    """
+    t = T[lang]
+    shots = [("01_home.png", t["h"][0]), ("02_quiz.png", t["h"][1]),
+             ("04_exam.png", t["h"][2]), ("05_stats.png", t["h"][3]),
+             ("06_practice.png", t["h"][4]), ("09_search.png", t["h"][6]),
+             ("11_daily.png", t["h"][9]), ("10_settings.png", t["h"][8]),
+             ("08_dark_home.png", t["h"][10]),
+             ("07_dark_quiz.png", ("تدرّب", "في الوضع الليلي"))]
+    for idx, (shot, lines) in enumerate(shots, start=1):
+        b = bg()
+        d = ImageDraw.Draw(b)
+        tx0, tx1 = W * 0.06, W * 0.94
+        cx = (tx0 + tx1) / 2
+        f = fit(d, max(lines, key=len), lang, int(tx1 - tx0), s(150))
+        y = s(96)
+        draw_center(d, y, lines[0], f, WHITE, lang, cx=cx)
+        draw_center(d, y + int(f.size * 1.25), lines[1], f, AMBER, lang, cx=cx)
+        head_bottom = y + int(f.size * 2.35)
+        # the device: whole, wide, filling what the copy leaves
+        shot_img = trim_flat(Image.open(shot_path(shot, lang)).convert("RGB"))
+        if idx == 2:
+            # the whole question, no clipping (finding 2)
+            shot_img = shot_img.crop((0, int(shot_img.height * 0.055),
+                                      shot_img.width, shot_img.height))
+        bz = s(26)
+        avail_h = H - head_bottom - s(90) - 2 * bz
+        if idx == 5:
+            # the honesty note sits under the device on this frame; reserve its
+            # line so the device cannot push it onto the bottom edge
+            avail_h -= s(90)
+        dw = int(min(W * 0.90, avail_h * shot_img.width / shot_img.height)) - 2 * bz
+        dw = int(dw)
+        dh = int(dw * shot_img.height / shot_img.width)
+        shot_img = shot_img.resize((dw, dh), Image.LANCZOS)
+        dx = (W - dw) // 2
+        top = int(head_bottom + s(90) + max(0, (avail_h - dh) / 2))
+        outer = [dx - bz, top - bz, dx + dw + bz, top + dh + bz]
+        shadow_rr(b, outer, s(34))
+        d = ImageDraw.Draw(b)
+        d.rounded_rectangle(outer, s(34), fill=(12, 18, 32))
+        d.rounded_rectangle([outer[0] + s(3), outer[1] + s(3), outer[2] - s(3), outer[3] - s(3)], s(31), outline=(70, 86, 120), width=s(3))
+        m = Image.new("L", (dw, dh), 0)
+        ImageDraw.Draw(m).rounded_rectangle([0, 0, dw, dh], s(24), fill=255)
+        b.paste(shot_img, (dx, top), m)
+        if idx == 5:
+            nf = F(lang, s(34), heavy=False)
+            draw_center(ImageDraw.Draw(b), H - s(120), t["note"], nf, (225, 238, 255), lang)
+        save(b, f"{lang}_{SLIDES[idx - 1]}.png")
+
+
+def apple_ar():
+    """The Arabic Apple set, from the same design and the same captures.
+
+    Apple takes 1320x2868, 1179x2556 and 2064x2752, plus the header and search
+    creative assets. Every slide is rendered at each size rather than scaled
+    from the Play file, so nothing is stretched and the text stays crisp.
+    """
+    out_root = os.path.join(ROOT, "fastlane", "screenshots", "ar-SA")
+    for (w, h), folder, kind in (((1320, 2868), "designed", "phone"),
+                                 ((1179, 2556), "designed-1179x2556", "phone"),
+                                 ((2752, 2064), "ipad13", "tablet")):
+        set_device(kind)
+        set_shots(os.path.join(ROOT, "test", "screenshots") +
+                  ("/tablet" if kind == "tablet" else ""))
+        set_canvas(w, h)
+        tmp = os.path.join(ROOT, "store", "out", "apple", f"{w}x{h}")
+        set_out(tmp)
+        if kind == "tablet":
+            tablet_frames("ar")
+        else:
+            frames("ar")
+        dst = os.path.join(out_root, folder)
+        os.makedirs(dst, exist_ok=True)
+        for i, key in enumerate(SLIDES, start=1):
+            src = os.path.join(tmp, f"ar_{key}.png")
+            shutil.copyfile(src, os.path.join(dst, f"{i:02d}.png"))
+        print("apple ar", folder, len(SLIDES))
+    set_device("phone")
+    set_shots(os.path.join(ROOT, "test", "screenshots"))
+    wide("ar", 3840, 1646, os.path.join(out_root, "designed", "header-3840x1646.png"))
+    # The search asset shows the search screen, not the home screen.
+    wide("ar", 3840, 2560, os.path.join(out_root, "designed", "search-3840x2560.png"),
+         shot="09_search.png")
+
+
+def play_ar():
+    """The eight Arabic Play screenshots.
+
+    This set is approved (owner review, Telegram 175419866: the eight Google
+    frames at 1080x1920 are sound). It is frozen at the reviewed commit and
+    the generator does not overwrite it: the Apple fixes of that review apply
+    to the Apple sets only.
+    """
+    dst = os.path.join(ROOT, "fastlane", "metadata", "android", "ar", "images",
+                       "phoneScreenshots", "designed")
+    have = sorted(f for f in os.listdir(dst) if f.endswith(".png"))
+    if have != [f"{i:02d}.png" for i in range(1, 9)]:
+        raise SystemExit(f"Play set is not the approved eight: {have}")
+    print("play ar 8 (approved set, not regenerated)")
+
+
 if __name__ == "__main__":
     for l in ("en", "ar", "es"):
+        set_canvas(1080, 1920)
         frames(l); feature(l)
     ship()
+    play_ar()
+    apple_ar()

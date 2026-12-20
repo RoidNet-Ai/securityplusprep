@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../core/ui/page_body.dart';
 
 import '../../core/ads/fullscreen_ads.dart';
 import '../../core/billing/billing.dart';
@@ -53,7 +54,7 @@ class ResultsPage extends ConsumerWidget {
         title: Text(outcome.config.title),
         automaticallyImplyLeading: false,
       ),
-      body: ListView(
+      body: PageBody(maxWidth: 1100, child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Card(
@@ -205,7 +206,7 @@ class ResultsPage extends ConsumerWidget {
             }),
           ],
         ],
-      ),
+      )),
     );
   }
 }

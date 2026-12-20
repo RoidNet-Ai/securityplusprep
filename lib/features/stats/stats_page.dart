@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../core/ui/page_body.dart';
 
 import '../../core/l10n/digits.dart';
 import '../../core/data/question_repository.dart';
@@ -27,7 +29,7 @@ class StatsPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('statsTitle'))),
-      body: ListView(
+      body: PageBody(maxWidth: 1100, child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Row(
@@ -35,7 +37,8 @@ class StatsPage extends ConsumerWidget {
               Expanded(
                 child: _StatCard(
                   label: context.tr('statsAnswered'),
-                  value: localizeDigits('${progress.answeredCount}/${all.length}',
+                  value: localizeDigits(
+                      '${_thousands(progress.answeredCount)}/${_thousands(all.length)}',
                       Localizations.localeOf(context).languageCode),
                 ),
               ),
@@ -104,7 +107,7 @@ class StatsPage extends ConsumerWidget {
               ),
             ),
         ],
-      ),
+      )),
     );
   }
 }
@@ -178,3 +181,7 @@ class _CategoryStatTile extends ConsumerWidget {
     );
   }
 }
+
+/// Counts read as 2,328, not 2328: the store art prints 2,300+ and the screens
+/// next to it used to print the bare number, which reads as a different figure.
+String _thousands(int value) => NumberFormat.decimalPattern('en').format(value);

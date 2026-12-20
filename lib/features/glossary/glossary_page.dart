@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../core/ui/page_body.dart';
 
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
@@ -52,7 +53,7 @@ class _GlossaryPageState extends ConsumerState<GlossaryPage> {
             .toList();
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('glossaryTitle'))),
-      body: Column(
+      body: PageBody(maxWidth: 1100, child: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -103,7 +104,7 @@ class _GlossaryPageState extends ConsumerState<GlossaryPage> {
                   ),
           ),
         ],
-      ),
+      )),
     );
   }
 }
