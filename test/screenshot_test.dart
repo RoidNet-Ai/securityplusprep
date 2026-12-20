@@ -133,11 +133,24 @@ void main() {
     final catB = catIds.length > 1
         ? all.where((q) => q.categoryId == catIds[1]).toList()
         : <Question>[];
+    // The exam below says 75 of 90, and the app writes an attempt for every
+    // question an exam asked before it writes the result. So the 90 questions
+    // the exam asked are answered, 75 of them right, spread across the bank
+    // rather than in one block: a 90-question result with 27 attempts behind
+    // it is a learner who cannot exist.
+    const examTaken = '2026-12-18';
+    final step = (all.length / 90).ceil().clamp(1, all.length);
+    final examQs = <Question>[];
+    for (var i = 0; i < all.length && examQs.length < 90; i += step) {
+      examQs.add(all[i]);
+    }
     final demoAttempts = <String, int>{
+      for (final q in examQs) q.id: 1,
       for (final q in catA.take(15)) q.id: 1,
       for (final q in catB.take(12)) q.id: 1,
     };
     final demoCorrect = <String, int>{
+      for (final q in examQs.take(75)) q.id: 1,
       for (final q in catA.take(12)) q.id: 1,
       for (final q in catB.take(8)) q.id: 1,
     };
@@ -155,7 +168,7 @@ void main() {
             'total': 90,
             'passed': true,
             'secondsUsed': 4200,
-            'dateIso': today,
+            'dateIso': examTaken,
           },
         ],
         'daily': {today: 14},
