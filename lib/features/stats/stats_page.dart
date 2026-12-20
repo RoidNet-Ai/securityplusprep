@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/digits.dart';
 import '../../core/data/question_repository.dart';
+import '../../core/l10n/dates.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
@@ -97,7 +98,8 @@ class StatsPage extends ConsumerWidget {
                     : e.categoryId == 'challenge'
                         ? context.tr('smartChallenge')
                         : catTitle(e.categoryId)),
-                subtitle: Text(e.dateIso.substring(0, 10)),
+                subtitle: Text(readableIsoDate(
+                    e.dateIso, Localizations.localeOf(context).languageCode)),
                 trailing: Text(localizeDigits(
                     '${e.correct}/${e.total}  ·  ${context.tr(e.passed ? 'statsPassed' : 'statsFailed')}',
                     Localizations.localeOf(context).languageCode)),
