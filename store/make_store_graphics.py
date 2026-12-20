@@ -79,7 +79,10 @@ GREEN = (27, 115, 64)
 
 FONTS = {
     "en": ("/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf", "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"),
-    "ar": ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+    # The app's own Arabic face, so the headline reads the way the screens do.
+    # DejaVu drew the full stop as an empty box and merged the dots on ث.
+    "ar": (os.path.join(ROOT, "assets", "fonts", "Almarai-Bold.ttf"),
+           os.path.join(ROOT, "assets", "fonts", "Almarai-Regular.ttf")),
     "es": ("/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf", "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"),
 }
 
@@ -353,12 +356,15 @@ def frames(lang):
         # Five more slides, from screens the five above do not show, so the
         # Arabic Apple set reaches the ten Apple takes and no two slides carry
         # the same topic.
-        for idx, (shot, key) in enumerate((("09_search.png", 6),
-                                           ("12_glossary.png", 7),
-                                           ("10_settings.png", 8),
-                                           ("11_daily.png", 9),
-                                           ("07_dark_quiz.png", 10)), start=6):
-            b = bg(); headline(b, t["h"][key], lang)
+        # Slides 6-10, each from a screen the five above do not show. The
+        # glossary screen was dropped: one definition on an empty page is an
+        # empty screenshot, and every frame here has to show filled content.
+        for idx, (shot, lines) in enumerate((("09_search.png", t["h"][6]),
+                                             ("11_daily.png", t["h"][9]),
+                                             ("10_settings.png", t["h"][8]),
+                                             ("08_dark_home.png", t["h"][10]),
+                                             ("07_dark_quiz.png", ("تدرّب", "في الوضع الليلي"))), start=6):
+            b = bg(); headline(b, lines, lang)
             phone(b, shot, lang, py=470, pw=820)
             save(b, f"{sfx}_{SLIDES[idx - 1]}.png")
 
@@ -439,7 +445,7 @@ def ship():
 
 
 SLIDES = ["1_hook", "2_explained", "3_exam", "4_progress", "5_trust",
-          "6_practice", "7_search", "8_glossary", "9_daily", "10_dark"]
+          "6_search", "7_daily", "8_language", "9_dark", "10_dark_quiz"]
 
 
 def wide(lang, w, h, out_path, shot="01_home.png"):
@@ -495,14 +501,15 @@ def tablet_frames(lang):
     as a phone column in a field of navy (owner review, Telegram 175572705).
     """
     t = T[lang]
-    shots = [("01_home.png", 0), ("02_quiz.png", 1), ("04_exam.png", 2),
-             ("05_stats.png", 3), ("06_practice.png", 4), ("09_search.png", 6),
-             ("12_glossary.png", 7), ("10_settings.png", 8), ("11_daily.png", 9),
-             ("07_dark_quiz.png", 10)]
-    for idx, (shot, key) in enumerate(shots, start=1):
+    shots = [("01_home.png", t["h"][0]), ("02_quiz.png", t["h"][1]),
+             ("04_exam.png", t["h"][2]), ("05_stats.png", t["h"][3]),
+             ("06_practice.png", t["h"][4]), ("09_search.png", t["h"][6]),
+             ("11_daily.png", t["h"][9]), ("10_settings.png", t["h"][8]),
+             ("08_dark_home.png", t["h"][10]),
+             ("07_dark_quiz.png", ("تدرّب", "في الوضع الليلي"))]
+    for idx, (shot, lines) in enumerate(shots, start=1):
         b = bg()
         d = ImageDraw.Draw(b)
-        lines = t["h"][key]
         tx0, tx1 = W * 0.06, W * 0.94
         cx = (tx0 + tx1) / 2
         f = fit(d, max(lines, key=len), lang, int(tx1 - tx0), s(150))
@@ -535,7 +542,7 @@ def tablet_frames(lang):
         if idx == 5:
             nf = F(lang, s(34), heavy=False)
             draw_center(ImageDraw.Draw(b), H - s(70), t["note"], nf, (225, 238, 255), lang)
-        save(b, f"{lang}_{idx}_{SLIDES[idx - 1].split('_')[1]}.png")
+        save(b, f"{lang}_{SLIDES[idx - 1]}.png")
 
 
 def apple_ar():
