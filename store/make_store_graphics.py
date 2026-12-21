@@ -357,6 +357,10 @@ def frames_ar():
         ("09_search.png", 6, False),
         ("10_settings.png", 8, False),
         ("07_dark_quiz.png", 10, False),
+        # The glossary screen is one definition on an otherwise empty page. It
+        # is the weakest frame in the set and it is here because nothing
+        # denser is left that is not already in it - and because a named weak
+        # frame is honest where a home screen carrying «مجاني» is not.
         ("12_glossary.png", 7, False),
     ]
     for idx, (shot, hk, note) in enumerate(plan, start=1):
@@ -385,6 +389,20 @@ def frames_ar():
         save(b, f"ar_{AR_SLIDES[idx - 1]}.png")
 
 
+def play(lang):
+    """The Play screenshots for one language, from its clean frames."""
+    keys = AR_SLIDES if lang == "ar" else ["1_exam", "2_quiz", "3_stats"]
+    dst = os.path.join(ROOT, "fastlane", "metadata", "android", PLAY_LOCALE[lang],
+                       "images", "phoneScreenshots", "designed")
+    os.makedirs(dst, exist_ok=True)
+    for old in glob.glob(os.path.join(dst, "*.png")):
+        os.remove(old)
+    for i, key in enumerate(keys, start=1):
+        shutil.copyfile(os.path.join(OUT, f"{lang}_{key}.png"),
+                        os.path.join(dst, f"{i:02d}.png"))
+    print("play", lang, len(keys))
+
+
 def play_ar():
     """The eight Arabic Play screenshots, from the same eight clean frames.
 
@@ -406,6 +424,35 @@ def play_ar():
 def frames(lang):
     if lang == "ar":
         return frames_ar()
+    # English and Spanish lose the same two screens for the same reason: the
+    # home screen and the practice list print "100 free / 448 locked" for a
+    # free account, and a store image may not carry the word in any language.
+    # Both have five headlines, not eleven, so the set is the three screens
+    # whose headlines they do have.
+    t = T[lang]; lang_keys = ["1_exam", "2_quiz", "3_stats"]
+    plan = [("04_exam.png", 0, False), ("02_quiz.png", 1, True), ("05_stats.png", 3, False)]
+    for idx, (shot, hk, note) in enumerate(plan, start=1):
+        b = bg(); yb = headline(b, t["h"][hk], lang)
+        if idx == 1:
+            yb = stat_row(b, yb + s(26), [t["c1"][0]], lang)
+        if note:
+            d = ImageDraw.Draw(b)
+            nf = F(lang, s(30), heavy=False)
+            line, lines = "", []
+            for word in t["note"].split():
+                probe = (line + " " + word).strip()
+                if tw(d, probe, nf, lang)[0] <= W - s(120):
+                    line = probe
+                else:
+                    lines.append(line); line = word
+            if line:
+                lines.append(line)
+            for i, l in enumerate(lines):
+                draw_center(d, yb + s(10) + i * s(42), l, nf, (225, 238, 255), lang)
+            yb = yb + s(10) + len(lines) * s(42)
+        phone(b, shot, lang, py=(yb + s(24)) / S, pw=820)
+        save(b, f"{lang}_{lang_keys[idx - 1]}.png")
+    return
     t = T[lang]; sfx = lang
     # 1 hook: home
     b = bg(); yb = headline(b, t["h"][0], lang)
@@ -713,8 +760,7 @@ if __name__ == "__main__":
     for l in ("en", "ar", "es"):
         set_canvas(1080, 1920)
         frames(l); feature(l)
-        if l == "ar":
-            play_ar()
+        play(l)
     ship()
     play_ar()
     apple_ar()
