@@ -1,0 +1,26 @@
+name: Tablet layout proof (guard test + captures)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Tablet guard test
+        run: flutter test test/tablet_layout_test.dart
+      - name: Capture iPad and phone home
+        run: flutter test tool/tablet_capture_test.dart --update-goldens
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tablet-proof
+          path: |
+            test/screenshots/tablet-home-ar.png
+            test/screenshots/phone-home-ar.png
+          if-no-files-found: error

@@ -126,7 +126,7 @@ class CdlPrepApp extends ConsumerWidget {
           Theme.of(context),
           Localizations.localeOf(context),
         ),
-        child: _FirstRunGate(child: child!),
+        child: TabletLayout(child: _FirstRunGate(child: child!)),
       ),
     );
   }
