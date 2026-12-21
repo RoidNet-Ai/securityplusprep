@@ -300,7 +300,7 @@ def save(base, name):
 # screenshots on every content change, and a shipped listing would show a
 # stale number between releases. The exact number belongs in the text fields,
 # which cost nothing to update. test/store_art_count_test.dart holds this.
-T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained'), ('Practice like', 'exam day'), ('Track your', 'readiness'), ('Real sources.', 'Real prep.')],
+T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained'), ('Practice like', 'exam day'), ('Track your', 'readiness'), ('Real sources.', 'Real prep.'), ('Practice', 'one domain at a time'), ('Search any', 'term'), ('Glossary', 'of terms'), ('The interface', 'in three languages'), ('A new question', 'every day'), ('Night mode', 'easy on the eyes')],
         'c1': [('2,300+', 'original questions'), ('Five domains', 'all covered')],
         'c2': [('SY0-801 V8', 'objectives cited')],
         'c3': [('750/900', 'the real pass mark')],
@@ -348,50 +348,12 @@ def frames_ar():
     where it belongs anyway: it says the questions are original practice and
     not the exam's own, and that the questions are in English.
     """
-    t = T["ar"]; lang = "ar"
-    plan = [
-        ("04_exam.png", 0, False),
-        ("02_quiz.png", 1, True),
-        ("05_stats.png", 3, False),
-        ("11_daily.png", 9, False),
-        ("09_search.png", 6, False),
-        ("10_settings.png", 8, False),
-        ("07_dark_quiz.png", 10, False),
-        # The glossary screen is one definition on an otherwise empty page. It
-        # is the weakest frame in the set and it is here because nothing
-        # denser is left that is not already in it - and because a named weak
-        # frame is honest where a home screen carrying «مجاني» is not.
-        ("12_glossary.png", 7, False),
-    ]
-    for idx, (shot, hk, note) in enumerate(plan, start=1):
-        b = bg(); yb = headline(b, t["h"][hk], lang)
-        if idx == 1:
-            # The question count keeps its own band above the device, never a
-            # chip floating over the screen: on the old first frame the chip
-            # covered the text of the first domain row (review, musa #3).
-            yb = stat_row(b, yb + s(26), [t["c1"][0]], lang)
-        if note:
-            d = ImageDraw.Draw(b)
-            nf = F(lang, s(30), heavy=False)
-            line, lines = "", []
-            for word in t["note"].split():
-                probe = (line + " " + word).strip()
-                if tw(d, probe, nf, lang)[0] <= W - s(120):
-                    line = probe
-                else:
-                    lines.append(line); line = word
-            if line:
-                lines.append(line)
-            for i, l in enumerate(lines):
-                draw_center(d, yb + s(10) + i * s(42), l, nf, (225, 238, 255), lang)
-            yb = yb + s(10) + len(lines) * s(42)
-        phone(b, shot, lang, py=(yb + s(24)) / S, pw=820)
-        save(b, f"ar_{AR_SLIDES[idx - 1]}.png")
+    return _compose("ar", EIGHT_PLAN, AR_SLIDES)
 
 
 def play(lang):
     """The Play screenshots for one language, from its clean frames."""
-    keys = AR_SLIDES if lang == "ar" else ["1_exam", "2_quiz", "3_stats"]
+    keys = AR_SLIDES if lang in ("ar", "en") else AR_SLIDES[:3]
     dst = os.path.join(ROOT, "fastlane", "metadata", "android", PLAY_LOCALE[lang],
                        "images", "phoneScreenshots", "designed")
     os.makedirs(dst, exist_ok=True)
@@ -421,16 +383,13 @@ def play_ar():
     print("play ar", len(AR_SLIDES))
 
 
-def frames(lang):
-    if lang == "ar":
-        return frames_ar()
-    # English and Spanish lose the same two screens for the same reason: the
-    # home screen and the practice list print "100 free / 448 locked" for a
-    # free account, and a store image may not carry the word in any language.
-    # Both have five headlines, not eleven, so the set is the three screens
-    # whose headlines they do have.
-    t = T[lang]; lang_keys = ["1_exam", "2_quiz", "3_stats"]
-    plan = [("04_exam.png", 0, False), ("02_quiz.png", 1, True), ("05_stats.png", 3, False)]
+def _compose(lang, plan, keys):
+    """Render one language's set from a plan of (capture, headline index, note).
+
+    One body for every language: the frames differ in copy, never in geometry,
+    so the halves of a pair cannot drift apart.
+    """
+    t = T[lang]
     for idx, (shot, hk, note) in enumerate(plan, start=1):
         b = bg(); yb = headline(b, t["h"][hk], lang)
         if idx == 1:
@@ -451,85 +410,45 @@ def frames(lang):
                 draw_center(d, yb + s(10) + i * s(42), l, nf, (225, 238, 255), lang)
             yb = yb + s(10) + len(lines) * s(42)
         phone(b, shot, lang, py=(yb + s(24)) / S, pw=820)
-        save(b, f"{lang}_{lang_keys[idx - 1]}.png")
-    return
-    t = T[lang]; sfx = lang
-    # 1 hook: home
-    b = bg(); yb = headline(b, t["h"][0], lang)
-    yb = stat_row(b, yb + s(26), [t["c1"][0]], lang)
-    # The main image: the device fills the frame instead of sitting small in a
-    # field of navy (owner review, Telegram 175572705).
+        save(b, f"{lang}_{keys[idx - 1]}.png")
+
+
+# The eight frames, in the order the Arabic set established. The two screens the
+# set leaves out print the free/locked split on every row for a free account
+# ("100 free · 448 locked"), and a store image may not carry that word inside
+# the app screen either (review on musa #3, 2026-12-21).
+#
+# The question count keeps its own band above the device on frame 1, never a
+# chip floating over the screen: on the old first frame the chip covered the
+# text of the first domain row (review, musa #3). The honesty note sits on the
+# explanation frame, where it belongs: it says the questions are original
+# practice and not the exam's own, and that the questions are in English.
+#
+# The glossary frame is one definition on an otherwise empty page. It is the
+# weakest frame in the set and it is here because nothing denser is left that
+# is not already in it - and because a named weak frame is honest where a home
+# screen carrying «مجاني» is not.
+EIGHT_PLAN = [("04_exam.png", 0, False), ("02_quiz.png", 1, True),
+              ("05_stats.png", 3, False), ("11_daily.png", 9, False),
+              ("09_search.png", 6, False), ("10_settings.png", 8, False),
+              ("07_dark_quiz.png", 10, False), ("12_glossary.png", 7, False)]
+
+
+def frames(lang):
+    """English carries all eight frames now, the same eight as the Arabic set.
+
+    It stopped at three because it had five headlines and the other two screens
+    were the free/locked ones; the five headlines the set was missing are in T
+    now, one per screen, so English is the same length and the same topics as
+    Arabic (review on musa #3). Spanish still has five headlines, so it keeps
+    the three screens whose headlines it has until its copy is written.
+    """
     if lang == "ar":
-        # The main image: the device is prominent but whole, with a margin on
-        # every side (owner review, Telegram 175572705).
-        py_d = yb / S + 18
-        room = H / S - 70 - py_d
-        phone(b, "01_home.png", lang, py=py_d, bleed=False,
-              pw=int(min(960, room / (2532 / 1170))))
-    else:
-        phone(b, "01_home.png", lang, py=yb / S + 18, pw=820)
-    save(b, f"{sfx}_1_hook.png")
-    # 2 explanation: the whole question stays inside the frame (finding 2)
-    b = bg(); headline(b, t["h"][1], lang)
-    phone(b, "02_quiz.png", lang, py=430, src_top=140, pw=820)
-    save(b, f"{sfx}_2_explained.png")
-    # 3 exam
-    b = bg(); yb = headline(b, t["h"][2], lang)
-    yb = stat_row(b, yb + s(26), [t["c3"][0]], lang)
-    phone(b, "04_exam.png", lang, py=yb / S + 18, pw=820)
-    save(b, f"{sfx}_3_exam.png")
-    # 4 progress
-    b = bg(); yb = headline(b, t["h"][3], lang)
-    if lang == "ar":
-        # The screen already carries the accuracy and the counters, so the band
-        # repeated them: duplicated words in one frame (owner review,
-        # Telegram 175572705).
-        phone(b, "05_stats.png", lang, py=yb / S + 24, pw=1040)
-    else:
-        yb = stat_row(b, yb + s(26), t["c4"], lang)
-        phone(b, "05_stats.png", lang, py=yb / S + 18, pw=820)
-    save(b, f"{sfx}_4_progress.png")
-    # 5 trust: a real screen of the practice list, two claims in their own
-    # band and the honesty note under the headline (findings 4 and 3).
-    b = bg(); yb = headline(b, t["h"][4], lang)
-    d = ImageDraw.Draw(b)
-    nf = F(lang, s(30), heavy=False)
-    words = t["note"].split()
-    line, lines = "", []
-    for word in words:
-        probe = (line + " " + word).strip()
-        if tw(d, probe, nf, lang)[0] <= W - s(120):
-            line = probe
-        else:
-            lines.append(line); line = word
-    if line:
-        lines.append(line)
-    for i, l in enumerate(lines):
-        draw_center(d, yb + s(10) + i * s(42), l, nf, (225, 238, 255), lang)
-    yb = yb + s(10) + len(lines) * s(42)
-    claims = t["t5"][:2]
-    cw = (W - s(160) - s(20)) // 2
-    for i, (big, small) in enumerate(claims):
-        x = (W - (cw * 2 + s(20))) // 2 + i * (cw + s(20))
-        card(b, x, (yb + s(20)) / S, big, small, lang,
-             accent=BLUE if i == 0 else GREEN, w=cw / S, bigsize=54, smallsize=30)
-    phone(b, "06_practice.png", lang, py=(yb + s(220)) / S, pw=780)
-    save(b, f"{sfx}_5_trust.png")
-    if lang == "ar":
-        # Five more slides, from screens the five above do not show, so the
-        # Arabic Apple set reaches the ten Apple takes and no two slides carry
-        # the same topic.
-        # Slides 6-10, each from a screen the five above do not show. The
-        # glossary screen was dropped: one definition on an empty page is an
-        # empty screenshot, and every frame here has to show filled content.
-        for idx, (shot, lines) in enumerate((("09_search.png", t["h"][6]),
-                                             ("11_daily.png", t["h"][9]),
-                                             ("10_settings.png", t["h"][8]),
-                                             ("08_dark_home.png", t["h"][10]),
-                                             ("07_dark_quiz.png", ("تدرّب", "في الوضع الليلي"))), start=6):
-            b = bg(); headline(b, lines, lang)
-            phone(b, shot, lang, py=470, pw=820)
-            save(b, f"{sfx}_{SLIDES[idx - 1]}.png")
+        return frames_ar()
+    if lang == "en":
+        return _compose(lang, EIGHT_PLAN, AR_SLIDES)
+    return _compose(lang, EIGHT_PLAN[:3], AR_SLIDES[:3])
+
 
 def feature(lang):
     set_canvas(1080, 1920)

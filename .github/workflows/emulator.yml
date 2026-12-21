@@ -7,6 +7,13 @@ name: Emulator screens
 
 on:
   workflow_dispatch:
+    inputs:
+      profile:
+        description: 'AVD profile: pixel_6 for the phone set, pixel_tablet for the iPad set'
+        default: 'pixel_6'
+      out_dir:
+        description: 'Where the captures land'
+        default: 'emulator-shots'
 
 concurrency:
   group: emulator-screens
@@ -15,7 +22,8 @@ concurrency:
 jobs:
   emulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # A tablet AVD boots slower than a phone one and the walk is the same length.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -41,15 +49,15 @@ jobs:
           api-level: 34
           target: default   # AOSP image: no Pixel Launcher to throw "isn't responding" dialogs
           arch: x86_64
-          profile: pixel_6
+          profile: ${{ inputs.profile || 'pixel_6' }}
           disable-animations: true
           emulator-boot-timeout: 600
           script: |
             adb install -r build/app/outputs/flutter-apk/app-debug.apk
-            bash tool/emulator_screens.sh
+            OUT=${{ inputs.out_dir || 'emulator-shots' }} bash tool/emulator_screens.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: securityplusprep-emulator-screens
-          path: emulator-shots/
+          name: securityplusprep-emulator-screens-${{ inputs.profile || 'pixel_6' }}
+          path: ${{ inputs.out_dir || 'emulator-shots' }}/
           if-no-files-found: warn

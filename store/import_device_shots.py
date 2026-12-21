@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Point the frame generator at the device walk's captures.
+
+The eight frames are built from screens of the running app, not from the
+widget renders in test/screenshots. The difference is not cosmetic: a golden
+run has no system fonts, so the Arabic meaning line on the glossary screen
+draws as a row of boxes there and as Arabic on a phone. A frame made from a
+golden would ship the boxes.
+
+tool/emulator_screens.sh names its shots after the walk step, the generator
+asks for them by screen, so this copies one into the other:
+
+    python3 store/import_device_shots.py --from emulator-shots --to test/screenshots/en
+
+A screen with no capture is an error, and a capture is never used for two
+frames: the point of the set is eight different screens.
+"""
+import argparse
+import os
+import shutil
+import sys
+
+# screen the frame needs -> walk shots that can supply it, best first
+EN = [
+    ("04_exam.png", ["24_exam_en.png"]),
+    # The answered question is the "every answer explained" frame: without the
+    # verdict and the explanation the screen does not carry that claim.
+    ("02_quiz.png", ["36_quiz_light_answered_en.png", "03_answer_en.png"]),
+    ("05_stats.png", ["21_stats_en.png"]),
+    ("11_daily.png", ["34_daily_en.png"]),
+    ("09_search.png", ["32_search_results_en.png", "22_search_en.png"]),
+    ("10_settings.png", ["04_settings_en.png"]),
+    ("07_dark_quiz.png", ["02_quiz_en.png"]),
+    ("12_glossary.png", ["05_glossary_en.png"]),
+]
+
+WALKS = {"en": EN}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--from", dest="src", required=True, help="directory of emulator captures")
+    ap.add_argument("--to", dest="dst", required=True, help="screenshot dir the generator reads")
+    ap.add_argument("--lang", default="en", choices=sorted(WALKS))
+    ap.add_argument("--check-only", action="store_true")
+    args = ap.parse_args()
+
+    plan = WALKS[args.lang]
+    chosen, missing = {}, []
+    for screen, candidates in plan:
+        for cand in candidates:
+            path = os.path.join(args.src, cand)
+            if os.path.exists(path):
+                chosen[screen] = cand
+                break
+        else:
+            missing.append((screen, candidates))
+
+    for screen, cand in chosen.items():
+        print(f"{screen:18s} <- {cand}")
+    if missing:
+        for screen, candidates in missing:
+            print(f"MISSING {screen}: none of {', '.join(candidates)}", file=sys.stderr)
+        sys.exit(f"{len(missing)} screen(s) have no capture; nothing was copied")
+
+    used = [c for c in chosen.values()]
+    if len(set(used)) != len(used):
+        sys.exit("a capture was used for two frames")
+
+    if args.check_only:
+        return
+    os.makedirs(args.dst, exist_ok=True)
+    for screen, cand in chosen.items():
+        shutil.copyfile(os.path.join(args.src, cand), os.path.join(args.dst, screen))
+        print("copied", os.path.join(args.dst, screen))
+
+
+if __name__ == "__main__":
+    main()
