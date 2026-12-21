@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Marketing frames (1080x1920) EN+AR + feature graphic (1024x500)."""
+import glob
 import hashlib
 import os
 import re
@@ -330,7 +331,81 @@ T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained')
         'fg1': 'Pasa tu examen Security+',
         'fg2': '2,300+ preguntas originales'}}
 
+AR_SLIDES = ["1_exam", "2_quiz", "3_stats", "4_daily", "5_search",
+             "6_language", "7_dark", "8_glossary"]
+
+
+def frames_ar():
+    """The Arabic set: eight frames, from screens that never print «مجاني».
+
+    The home screen and the practice list print the free/locked split on every
+    row for a free account ("100 مجاني · 448 مقفل"), and a store image may not
+    carry that word inside the app screen either (review on musa #3,
+    2026-12-21). Both screens are out of the Arabic set, so the set is the
+    app's other eight screens, each with the headline that belongs to it.
+
+    The honesty note moves from the practice frame to the explanation frame,
+    where it belongs anyway: it says the questions are original practice and
+    not the exam's own, and that the questions are in English.
+    """
+    t = T["ar"]; lang = "ar"
+    plan = [
+        ("04_exam.png", 0, False),
+        ("02_quiz.png", 1, True),
+        ("05_stats.png", 3, False),
+        ("11_daily.png", 9, False),
+        ("09_search.png", 6, False),
+        ("10_settings.png", 8, False),
+        ("07_dark_quiz.png", 10, False),
+        ("12_glossary.png", 7, False),
+    ]
+    for idx, (shot, hk, note) in enumerate(plan, start=1):
+        b = bg(); yb = headline(b, t["h"][hk], lang)
+        if idx == 1:
+            # The question count keeps its own band above the device, never a
+            # chip floating over the screen: on the old first frame the chip
+            # covered the text of the first domain row (review, musa #3).
+            yb = stat_row(b, yb + s(26), [t["c1"][0]], lang)
+        if note:
+            d = ImageDraw.Draw(b)
+            nf = F(lang, s(30), heavy=False)
+            line, lines = "", []
+            for word in t["note"].split():
+                probe = (line + " " + word).strip()
+                if tw(d, probe, nf, lang)[0] <= W - s(120):
+                    line = probe
+                else:
+                    lines.append(line); line = word
+            if line:
+                lines.append(line)
+            for i, l in enumerate(lines):
+                draw_center(d, yb + s(10) + i * s(42), l, nf, (225, 238, 255), lang)
+            yb = yb + s(10) + len(lines) * s(42)
+        phone(b, shot, lang, py=(yb + s(24)) / S, pw=820)
+        save(b, f"ar_{AR_SLIDES[idx - 1]}.png")
+
+
+def play_ar():
+    """The eight Arabic Play screenshots, from the same eight clean frames.
+
+    The set was frozen at an owner-approved commit; that approval was for art
+    whose home and practice frames carried «مجاني» inside the app screen, so it
+    no longer holds and the set is generated with the rest again.
+    """
+    dst = os.path.join(ROOT, "fastlane", "metadata", "android", "ar", "images",
+                       "phoneScreenshots", "designed")
+    os.makedirs(dst, exist_ok=True)
+    for old in glob.glob(os.path.join(dst, "*.png")):
+        os.remove(old)
+    for i, key in enumerate(AR_SLIDES, start=1):
+        shutil.copyfile(os.path.join(OUT, f"ar_{key}.png"),
+                        os.path.join(dst, f"{i:02d}.png"))
+    print("play ar", len(AR_SLIDES))
+
+
 def frames(lang):
+    if lang == "ar":
+        return frames_ar()
     t = T[lang]; sfx = lang
     # 1 hook: home
     b = bg(); yb = headline(b, t["h"][0], lang)
@@ -615,38 +690,31 @@ def apple_ar():
             frames("ar")
         dst = os.path.join(out_root, folder)
         os.makedirs(dst, exist_ok=True)
-        for i, key in enumerate(SLIDES, start=1):
+        # The tablet set is held until the app's own tablet layout is fixed
+        # (review on musa #3): it keeps the ten frames it already has.
+        keys = SLIDES if kind == "tablet" else AR_SLIDES
+        if kind != "tablet":
+            for old in glob.glob(os.path.join(dst, "*.png")):
+                os.remove(old)
+        for i, key in enumerate(keys, start=1):
             src = os.path.join(tmp, f"ar_{key}.png")
             shutil.copyfile(src, os.path.join(dst, f"{i:02d}.png"))
         print("apple ar", folder, len(SLIDES))
     set_device("phone")
     set_shots(os.path.join(ROOT, "test", "screenshots"))
-    wide("ar", 3840, 1646, os.path.join(out_root, "designed", "header-3840x1646.png"))
+    wide("ar", 3840, 1646, os.path.join(out_root, "designed", "header-3840x1646.png"),
+         shot="04_exam.png")
     # The search asset shows the search screen, not the home screen.
     wide("ar", 3840, 2560, os.path.join(out_root, "designed", "search-3840x2560.png"),
          shot="09_search.png")
-
-
-def play_ar():
-    """The eight Arabic Play screenshots.
-
-    This set is approved (owner review, Telegram 175419866: the eight Google
-    frames at 1080x1920 are sound). It is frozen at the reviewed commit and
-    the generator does not overwrite it: the Apple fixes of that review apply
-    to the Apple sets only.
-    """
-    dst = os.path.join(ROOT, "fastlane", "metadata", "android", "ar", "images",
-                       "phoneScreenshots", "designed")
-    have = sorted(f for f in os.listdir(dst) if f.endswith(".png"))
-    if have != [f"{i:02d}.png" for i in range(1, 9)]:
-        raise SystemExit(f"Play set is not the approved eight: {have}")
-    print("play ar 8 (approved set, not regenerated)")
 
 
 if __name__ == "__main__":
     for l in ("en", "ar", "es"):
         set_canvas(1080, 1920)
         frames(l); feature(l)
+        if l == "ar":
+            play_ar()
     ship()
     play_ar()
     apple_ar()

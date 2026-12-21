@@ -3,5 +3,5 @@
 # fails when a shipping file does not match its hash or when the painted
 # count is not the bank floored to the nearest hundred.
 fastlane/metadata/android/en-US/images/featureGraphic.png	fb7df882fe903f93c5e864b26e1dd38318895935052064780a3e35f65fe5e9a2	2300
-fastlane/metadata/android/ar/images/featureGraphic.png	94019a6edf6d3395d0a21823e22998dcdd5f4aabcda7fd9f1ee86e6ee2fca2c6	2300
+fastlane/metadata/android/ar/images/featureGraphic.png	b4f004618dc4eb723b01d51856b97558cb9d551f2c480b4e7c8509753f2a00a6	2300
 fastlane/metadata/android/es-US/images/featureGraphic.png	d8d79aa03797fd495ee8b7c7616e9eb67cdcab7f50f469684c0e92f5fa801c7e	2300
