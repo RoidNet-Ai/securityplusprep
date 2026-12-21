@@ -29,7 +29,7 @@ EN = [
     ("05_stats.png", ["21_stats_en.png"]),
     ("11_daily.png", ["34_daily_en.png"]),
     ("09_search.png", ["32_search_results_en.png", "22_search_en.png"]),
-    ("10_settings.png", ["04_settings_en.png"]),
+    ("13_mock.png", ["30_fullmock_t0_en.png"]),
     ("07_dark_quiz.png", ["02_quiz_en.png"]),
     ("12_glossary.png", ["05_glossary_en.png"]),
 ]

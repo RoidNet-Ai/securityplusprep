@@ -326,6 +326,16 @@ if tap_text "سؤال اليوم"; then
   if ui_has "سؤال اليوم"; then shot 34_daily_ar; fi
 fi
 
+# The full-length mock in Arabic: the same screen the English set takes, with
+# its own countdown. The app-bar title is the guard.
+seed_progress ar
+launch_with ar light /exam
+if tap_text "المحاكاة الكاملة"; then
+  sleep 4
+  if ui_has "المحاكاة الكاملة"; then shot 30_fullmock_t0_ar; fi
+fi
+seed_progress ar
+
 launch_with ar light
 nav_settings_rtl; shot 13_settings_ar_light
 

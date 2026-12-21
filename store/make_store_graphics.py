@@ -309,7 +309,7 @@ def save(base, name):
 # screenshots on every content change, and a shipped listing would show a
 # stale number between releases. The exact number belongs in the text fields,
 # which cost nothing to update. test/store_art_count_test.dart holds this.
-T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained'), ('Practice like', 'exam day'), ('Track your', 'readiness'), ('Real sources.', 'Real prep.'), ('Practice', 'one domain at a time'), ('Search any', 'term'), ('Glossary', 'of terms'), ('The interface', 'in three languages'), ('A new question', 'every day'), ('Night mode', 'easy on the eyes')],
+T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained'), ('Practice like', 'exam day'), ('Track your', 'readiness'), ('Real sources.', 'Real prep.'), ('Practice', 'one domain at a time'), ('Search any', 'term'), ('Glossary', 'of terms'), ('Review what', 'you missed'), ('A new question', 'every day'), ('Night mode', 'easy on the eyes')],
         'c1': [('2,300+', 'original questions'), ('Five domains', 'all covered')],
         'c2': [('SY0-801 V8', 'objectives cited')],
         'c3': [('750/900', 'the real pass mark')],
@@ -319,7 +319,7 @@ T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained')
         'fg1': 'Pass your Security+ exam',
         'fg2': '2,300+ original questions'},
  'ar': {'h': [('Security+', 'اجتز الاختبار بثقة'), ('كل إجابة', 'مع شرحها'), ('تدرّب كأنه', 'يوم الامتحان'), ('تابع', 'جاهزيتك'), ('مصادر حقيقية.', 'تحضير حقيقي.'), ('تدرّب', 'مجالاً بمجال'), ('ابحث عن', 'أي مصطلح'), ('قاموس', 'المصطلحات'),
-                     ('الواجهة', 'بثلاث لغات'), ('سؤال جديد', 'كل يوم'),
+                     ('راجع ما', 'أخطأت فيه'), ('سؤال جديد', 'كل يوم'),
                      ('الوضع الليلي', 'مريح للعين')],
         # Latin digits only, in the app and in the art (owner rule 2026-12-15).
         'c1': [('2,300+', 'سؤال تدريب أصلي'), ('المجالات الخمسة', 'كلها مغطاة')],
@@ -341,7 +341,7 @@ T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained')
         'fg2': '2,300+ preguntas originales'}}
 
 AR_SLIDES = ["1_exam", "2_quiz", "3_stats", "4_daily", "5_search",
-             "6_language", "7_dark", "8_glossary"]
+             "6_review", "7_dark", "8_glossary"]
 
 
 def frames_ar():
@@ -452,7 +452,7 @@ def _compose(lang, plan, keys):
 # screen carrying «مجاني» is not.
 EIGHT_PLAN = [("04_exam.png", 0, False), ("02_quiz.png", 1, True),
               ("05_stats.png", 3, False), ("11_daily.png", 9, False),
-              ("09_search.png", 6, False), ("10_settings.png", 8, False),
+              ("09_search.png", 6, False), ("13_mock.png", 2, False),
               ("07_dark_quiz.png", 10, False), ("12_glossary.png", 7, False)]
 
 
