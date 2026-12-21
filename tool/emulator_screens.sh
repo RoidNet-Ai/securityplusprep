@@ -216,10 +216,30 @@ launch_with en light /search
 # results button that appears once a query runs. This is the search frame: the
 # results list, keyboard hidden.
 adb shell input text "which"
-sleep 3
-adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
-sleep 2
-if ui_has "Start practice"; then shot 22_search_en; dump_ui 22; fi
+sleep 4
+# Hide the IME only while it is actually on screen: a BACK with no IME up pops
+# the pushed route and loses the frame.
+if adb shell dumpsys input_method 2>/dev/null | grep -q "mInputShown=true"; then
+  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+  sleep 2
+fi
+if ui_has "Start practice"; then
+  shot 22_search_en
+  dump_ui 22
+else
+  # Second attempt: reach the same screen from home through the app bar icon.
+  launch_with en light
+  if tap_text "Search"; then
+    sleep 2
+    adb shell input text "which"
+    sleep 4
+    if adb shell dumpsys input_method 2>/dev/null | grep -q "mInputShown=true"; then
+      adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+      sleep 2
+    fi
+    if ui_has "Start practice"; then shot 22_search_en; dump_ui 22; fi
+  fi
+fi
 
 launch_with en light
 nav_settings_ltr; shot 04_settings_en
