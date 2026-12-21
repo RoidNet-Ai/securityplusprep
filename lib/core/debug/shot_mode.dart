@@ -63,6 +63,12 @@ Future<void> applyShotExtras(SharedPreferences prefs) async {
       'dailyGoal': 20,
     });
     await prefs.setString('progress_v1', jsonEncode(merged));
+    // The banner collapses for a subscriber (see core/ads/banner_ad_bar.dart),
+    // so a capture run marks the entitlement cached. Without this every shell
+    // screen photographs with Google's test banner across the bottom, which is
+    // not a frame that can go in a store listing. The key is BillingState's
+    // cached-Pro flag; a real entitlement check still runs and still wins.
+    await prefs.setBool('pro_cached', true);
   } on Exception {
     // No host channel (tests, release): nothing to seed.
   }
