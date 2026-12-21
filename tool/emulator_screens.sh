@@ -90,18 +90,25 @@ dismiss_system_dialogs() {
 
 # Bottom-nav taps by position: a label like "التدريب" also appears inside the
 # home page ("مزيد من التدريب"), so text matching can hit a heading instead of
-# the tab. The device is always 1080x2400 here.
-NAV_Y=2220  # nav centre now the banner sits above the bar, not below it
-nav_home_ltr() { adb shell input tap 113 $NAV_Y; sleep 3; }
-nav_practice_ltr() { adb shell input tap 324 $NAV_Y; sleep 3; }
-nav_exam_ltr() { adb shell input tap 538 $NAV_Y; sleep 3; }
-nav_review_ltr() { adb shell input tap 751 $NAV_Y; sleep 3; }
-nav_settings_ltr() { adb shell input tap 961 $NAV_Y; sleep 3; }
-nav_home_rtl() { adb shell input tap 961 $NAV_Y; sleep 3; }
-nav_practice_rtl() { adb shell input tap 751 $NAV_Y; sleep 3; }
-nav_exam_rtl() { adb shell input tap 538 $NAV_Y; sleep 3; }
-nav_review_rtl() { adb shell input tap 324 $NAV_Y; sleep 3; }
-nav_settings_rtl() { adb shell input tap 113 $NAV_Y; sleep 3; }
+# the tab. The coordinates below are the phone's (1080x2400) and are scaled to
+# whatever the booted device reports, so the same walk runs on the tablet
+# profile the iPad set needs instead of a second copy that drifts.
+DEV_W=1080; DEV_H=2400
+_wm=$(adb shell wm size 2>/dev/null | sed -n 's/.*: \([0-9]*\)x\([0-9]*\).*/\1 \2/p' | head -1)
+if [ -n "${_wm:-}" ]; then set -- $_wm; DEV_W=$1; DEV_H=$2; fi
+echo "device geometry ${DEV_W}x${DEV_H}"
+nav_x() { echo $(( $1 * DEV_W / 1080 )); }
+NAV_Y=$(( 2220 * DEV_H / 2400 ))  # nav centre now the banner sits above the bar
+nav_home_ltr() { adb shell input tap $(nav_x 113) $NAV_Y; sleep 3; }
+nav_practice_ltr() { adb shell input tap $(nav_x 324) $NAV_Y; sleep 3; }
+nav_exam_ltr() { adb shell input tap $(nav_x 538) $NAV_Y; sleep 3; }
+nav_review_ltr() { adb shell input tap $(nav_x 751) $NAV_Y; sleep 3; }
+nav_settings_ltr() { adb shell input tap $(nav_x 961) $NAV_Y; sleep 3; }
+nav_home_rtl() { adb shell input tap $(nav_x 961) $NAV_Y; sleep 3; }
+nav_practice_rtl() { adb shell input tap $(nav_x 751) $NAV_Y; sleep 3; }
+nav_exam_rtl() { adb shell input tap $(nav_x 538) $NAV_Y; sleep 3; }
+nav_review_rtl() { adb shell input tap $(nav_x 324) $NAV_Y; sleep 3; }
+nav_settings_rtl() { adb shell input tap $(nav_x 113) $NAV_Y; sleep 3; }
 
 # Is a string on screen right now? Used to confirm a tap really landed.
 ui_has() {
