@@ -400,6 +400,14 @@ def _compose(lang, plan, keys):
     """
     t = T[lang]
     for idx, (shot, hk, note) in enumerate(plan, start=1):
+        try:
+            shot_path(shot, lang)
+        except FileNotFoundError:
+            # A screen the capture never reached is skipped by name, not filled
+            # with another screen: a set that is one short and says so is
+            # honest, a set padded with a repeat is not.
+            print(f"SKIP {lang} {shot}: no capture")
+            continue
         b = bg(); yb = headline(b, t["h"][hk], lang)
         if idx == 1:
             yb = stat_row(b, yb + s(26), [t["c1"][0]], lang)

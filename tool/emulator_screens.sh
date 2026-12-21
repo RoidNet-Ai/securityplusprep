@@ -208,20 +208,22 @@ nav_review_ltr; shot 25_review_en
 nav_home_ltr
 if tap_text "Your stats"; then sleep 2; shot 21_stats_en; fi
 
-launch_with en light
-if tap_text "Search"; then
-  sleep 2
+# The search screen is a pushed route, so it is opened by name. Tapping "Search"
+# from the home page hit the home page's own search field and photographed the
+# home screen instead.
+launch_with en light /search
+if ui_has "Search questions, ports, acronyms"; then
   shot 22_search_en
-  # The empty state above proves nothing about direction: a screen with no text
-  # in it cannot show which way text runs. Typing a query puts English stems in
-  # the results list, which is the layout the direction fix is about.
+  # A screen with no text in it cannot show which way text runs: typing a query
+  # puts English stems in the results list, which is the layout the direction
+  # fix is about.
   adb shell input text "which"
   sleep 3
-  # The on-screen keyboard covers the bottom of the results; BACK closes it
+  # The on-screen keyboard covers the bottom of the results; BACK hides it
   # without leaving the search screen.
   adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
   sleep 2
-  shot 32_search_results_en
+  if ui_has "Start practice"; then shot 32_search_results_en; fi
 fi
 
 launch_with en light
@@ -305,12 +307,23 @@ if tap_text "إحصاءاتك"; then sleep 2; shot 20_stats_ar_light; fi
 # an English stem keeps its own direction when it is listed in an Arabic layout,
 # and it is the one screen the direction fix could not be shown on before: the
 # walk captured search in English only, and only the empty state.
-launch_with ar light
-if tap_text "بحث"; then
-  sleep 2
+launch_with ar light /search
+if ui_has "ابحث في الأسئلة والمنافذ والاختصارات"; then
   adb shell input text "which"
   sleep 3
-  shot 33_search_results_ar_light
+  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+  sleep 2
+  if ui_has "ابدأ التدريب"; then shot 33_search_results_ar_light; fi
+fi
+
+# The Arabic daily question: the English capture proved the route, so the same
+# two swipes and the same guard run here. The button sits below the domain list.
+launch_with ar light
+adb shell input swipe 540 1800 540 800 300; sleep 2
+adb shell input swipe 540 1800 540 800 300; sleep 2
+if tap_text "سؤال اليوم"; then
+  sleep 3
+  if ui_has "سؤال اليوم"; then shot 34_daily_ar; fi
 fi
 
 launch_with ar light

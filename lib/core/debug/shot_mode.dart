@@ -40,18 +40,29 @@ Future<void> applyShotExtras(SharedPreferences prefs) async {
     if (extras == null || extras['shot'] != true) return;
     final locale = (extras['shot_locale'] as String?) ?? 'en';
     setShotRoute(extras['shot_route'] as String?);
-    await prefs.setString(
-      'progress_v1',
-      jsonEncode({
-        'onboarded': true,
-        'disclaimerAccepted': true,
-        'welcomeShown': true,
-        'firstPaywallShown': true,
-        'themeCode': (extras['shot_theme'] as String?) ?? 'dark',
-        'localeCode': locale,
-        'dailyGoal': 20,
-      }),
-    );
+    // Merge over whatever history is already in prefs. Writing a fresh map
+    // here would throw away the answered history a capture run seeds, and the
+    // stats screen would photograph as empty no matter what was seeded.
+    Map<String, dynamic> merged = <String, dynamic>{};
+    final existing = prefs.getString('progress_v1');
+    if (existing != null) {
+      try {
+        final decoded = jsonDecode(existing);
+        if (decoded is Map<String, dynamic>) merged = Map.of(decoded);
+      } on FormatException {
+        // An unreadable value is replaced, not merged into.
+      }
+    }
+    merged.addAll(<String, dynamic>{
+      'onboarded': true,
+      'disclaimerAccepted': true,
+      'welcomeShown': true,
+      'firstPaywallShown': true,
+      'themeCode': (extras['shot_theme'] as String?) ?? 'dark',
+      'localeCode': locale,
+      'dailyGoal': 20,
+    });
+    await prefs.setString('progress_v1', jsonEncode(merged));
   } on Exception {
     // No host channel (tests, release): nothing to seed.
   }
