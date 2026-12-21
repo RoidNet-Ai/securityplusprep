@@ -26,6 +26,10 @@ jobs:
             https://github.com/googlefonts/roboto/raw/main/src/hinted/Roboto-Regular.ttf || true
       - name: Render screenshots
         run: flutter test test/screenshot_test.dart --update-goldens
+      - name: Tablet guard test
+        run: flutter test test/tablet_layout_test.dart
+      - name: Capture iPad and phone home
+        run: flutter test tool/tablet_capture_test.dart --update-goldens
       - uses: actions/upload-artifact@v4
         with:
           name: securityplusprep-screenshots

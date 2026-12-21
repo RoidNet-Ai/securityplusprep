@@ -13,7 +13,14 @@ import '../../core/l10n/plural.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
+import '../../core/theme/app_theme.dart';
 import '../quiz/session.dart';
+
+/// True on a tablet-width screen, where home spacing and row heights
+/// grow so the five domains fill the tall canvas instead of ending at
+/// half height. Phone values stay exactly as shipped.
+bool _tablet(BuildContext context) =>
+    AppTheme.isTabletWidth(MediaQuery.sizeOf(context).width);
 
 /// Mastery of a domain: share of its questions answered correctly at least
 /// once. Honest and simple; accuracy is shown elsewhere (stats).
@@ -70,6 +77,7 @@ class HomePage extends ConsumerWidget {
     final allAsync = ref.watch(allQuestionsProvider);
     final all = allAsync.value ?? const <Question>[];
     final theme = Theme.of(context);
+    final tablet = _tablet(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -88,22 +96,24 @@ class HomePage extends ConsumerWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+        padding: tablet
+            ? const EdgeInsets.fromLTRB(32, 32, 32, 40)
+            : const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
           _WeakDomainCard(cats: cats, all: all),
-          const SizedBox(height: 12),
+          SizedBox(height: tablet ? 24 : 12),
           // Rewarded entry, visible before the free quota is used up:
           // watching one video opens 10 more questions in a domain.
           if (cats.isNotEmpty) _RewardedCard(domainId: cats.first.id),
-          const SizedBox(height: 20),
+          SizedBox(height: tablet ? 36 : 20),
           Text(context.tr('homeStepPick').toUpperCase(),
               style: theme.textTheme.labelSmall
                   ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-          const SizedBox(height: 6),
+          SizedBox(height: tablet ? 12 : 6),
           _TableHeader(),
           for (final c in cats) _DomainRow(category: c),
           Divider(color: theme.colorScheme.outline),
-          const SizedBox(height: 20),
+          SizedBox(height: tablet ? 36 : 20),
           // One thing after the domain list, not three. The exam simulator and the
           // missed questions list are both bottom-navigation destinations on this
           // same screen, so those two buttons offered a second way to two places the
@@ -207,7 +217,7 @@ class _WeakDomainCard extends ConsumerWidget {
             Container(width: 5, color: scheme.primary),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(18),
+                padding: EdgeInsets.all(_tablet(context) ? 30 : 18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -322,8 +332,10 @@ class _DomainRow extends ConsumerWidget {
     return InkWell(
       onTap: empty ? null : () => _startDrill(context, ref, category, qs),
       child: Container(
-        constraints: const BoxConstraints(minHeight: 56),
-        padding: const EdgeInsets.symmetric(vertical: 8),
+        constraints:
+            BoxConstraints(minHeight: _tablet(context) ? 100 : 56),
+        padding:
+            EdgeInsets.symmetric(vertical: _tablet(context) ? 18 : 8),
         decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
         ),
@@ -369,7 +381,7 @@ class _DomainRow extends ConsumerWidget {
             Expanded(
               flex: 4,
               child: Container(
-                height: 6,
+                height: _tablet(context) ? 10 : 6,
                 color: scheme.outlineVariant,
                 alignment: AlignmentDirectional.centerStart,
                 child: FractionallySizedBox(
@@ -410,13 +422,14 @@ class _MoreButton extends StatelessWidget {
   Widget build(BuildContext context) {
     // Fixed height so a two-line label never makes one button taller than
     // the two beside it.
+    final height = _tablet(context) ? 110.0 : 76.0;
     return SizedBox(
-      height: 76,
+      height: height,
       child: OutlinedButton(
       onPressed: onTap,
       style: OutlinedButton.styleFrom(
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
-        minimumSize: const Size(0, 76),
+        minimumSize: Size(0, height),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

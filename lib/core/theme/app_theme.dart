@@ -68,9 +68,21 @@ class AppTheme {
     );
   }
 
+  /// Width at which the layout stops being a phone layout. An iPad in
+  /// portrait is 768-1024 logical pixels wide; a large phone stays under
+  /// 500, so 600 separates them without catching foldables half-open.
+  static const double tabletBreakpoint = 600;
+
+  static bool isTabletWidth(double width) => width >= tabletBreakpoint;
+
   /// Serious exam tool: dark slate, one electric accent, sharp corners,
   /// flat surfaces with hairline borders, dense type. No pastel anywhere.
-  static ThemeData build(Brightness brightness) {
+  ///
+  /// On a tablet the density relaxes and the type scale grows 1.3x:
+  /// compact density, dense tiles and phone type are what left the iPad
+  /// screens huddled in the top half with small text. The system text
+  /// scale is never pinned; it still applies on top of these sizes.
+  static ThemeData build(Brightness brightness, {bool tablet = false}) {
     final dark = brightness == Brightness.dark;
     final scheme = dark
         ? const ColorScheme(
@@ -119,27 +131,28 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: scheme.surface,
-      visualDensity: VisualDensity.compact,
+      visualDensity: tablet ? VisualDensity.standard : VisualDensity.compact,
       dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1, thickness: 1),
     );
     final tt = base.textTheme;
+    final scale = tablet ? 1.3 : 1.0;
     return base.copyWith(
       // Tighter, more technical scale than the default Material one.
       textTheme: tt.copyWith(
         headlineSmall: tt.headlineSmall?.copyWith(
-            fontSize: 21, fontWeight: FontWeight.w700, letterSpacing: -0.3, height: 1.2),
+            fontSize: 21 * scale, fontWeight: FontWeight.w700, letterSpacing: -0.3, height: 1.2),
         titleLarge: tt.titleLarge?.copyWith(
-            fontSize: 17, fontWeight: FontWeight.w700, letterSpacing: -0.2),
+            fontSize: 17 * scale, fontWeight: FontWeight.w700, letterSpacing: -0.2),
         titleMedium: tt.titleMedium?.copyWith(
-            fontSize: 15, fontWeight: FontWeight.w600, letterSpacing: 0),
-        titleSmall: tt.titleSmall?.copyWith(fontSize: 13, fontWeight: FontWeight.w600),
-        bodyLarge: tt.bodyLarge?.copyWith(fontSize: 15, height: 1.35),
-        bodyMedium: tt.bodyMedium?.copyWith(fontSize: 13.5, height: 1.35),
-        bodySmall: tt.bodySmall?.copyWith(fontSize: 12, height: 1.3),
+            fontSize: 15 * scale, fontWeight: FontWeight.w600, letterSpacing: 0),
+        titleSmall: tt.titleSmall?.copyWith(fontSize: 13 * scale, fontWeight: FontWeight.w600),
+        bodyLarge: tt.bodyLarge?.copyWith(fontSize: 15 * scale, height: 1.35),
+        bodyMedium: tt.bodyMedium?.copyWith(fontSize: 13.5 * scale, height: 1.35),
+        bodySmall: tt.bodySmall?.copyWith(fontSize: 12 * scale, height: 1.3),
         labelLarge: tt.labelLarge?.copyWith(
-            fontSize: 13, fontWeight: FontWeight.w700, letterSpacing: 0.4),
+            fontSize: 13 * scale, fontWeight: FontWeight.w700, letterSpacing: 0.4),
         labelSmall: tt.labelSmall?.copyWith(
-            fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.8),
+            fontSize: 11 * scale, fontWeight: FontWeight.w700, letterSpacing: 0.8),
       ),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -162,7 +175,7 @@ class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(sharp)),
-          minimumSize: const Size(64, 46), // not fromHeight: infinity breaks buttons in a Column
+          minimumSize: Size(64, tablet ? 58 : 46), // not fromHeight: infinity breaks buttons in a Column
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -175,7 +188,8 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(sharp)),
         side: BorderSide(color: scheme.outline),
       ),
-      listTileTheme: const ListTileThemeData(dense: true),
+      listTileTheme: ListTileThemeData(dense: !tablet),
+      iconTheme: IconThemeData(size: tablet ? 30 : 24),
       dialogTheme: DialogThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(sharp)),
       ),
@@ -187,6 +201,39 @@ class AppTheme {
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(sharp),
             borderSide: BorderSide(color: scheme.outline)),
+      ),
+    );
+  }
+}
+
+
+/// Tablet layout wrapper, applied once in the app builder so every route
+/// gets it: larger type, relaxed density, and the content column
+/// centred at a readable width instead of stretching edge to edge.
+///
+/// Below the breakpoint the child is returned untouched, so the phone
+/// layout is byte-for-byte the one that shipped.
+class TabletLayout extends StatelessWidget {
+  const TabletLayout({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    if (!AppTheme.isTabletWidth(media.size.width)) return child;
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context);
+    return ColoredBox(
+      color: theme.colorScheme.surface,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 960),
+          child: Theme(
+            data: AppTheme.forLocale(
+                AppTheme.build(theme.brightness, tablet: true), locale),
+            child: child,
+          ),
+        ),
       ),
     );
   }
