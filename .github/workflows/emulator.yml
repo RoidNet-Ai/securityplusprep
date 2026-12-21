@@ -23,7 +23,7 @@ jobs:
   emulator:
     runs-on: ubuntu-latest
     # A tablet AVD boots slower than a phone one and the walk is the same length.
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
