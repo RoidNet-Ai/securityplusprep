@@ -418,7 +418,12 @@ def _compose(lang, plan, keys):
             for i, l in enumerate(lines):
                 draw_center(d, yb + s(10) + i * s(42), l, nf, (225, 238, 255), lang)
             yb = yb + s(10) + len(lines) * s(42)
-        phone(b, shot, lang, py=(yb + s(24)) / S, pw=820)
+        # The phone never starts above the shipped 470px line. On the Arabic
+        # search frame the headline's ي dots ran under the bezel because the
+        # phone was placed straight under the text (review, musa #3): a frame
+        # whose headline is tall now pushes the phone down instead of the
+        # headline losing its dots.
+        phone(b, shot, lang, py=max(470, (yb + s(24)) / S), pw=820)
         save(b, f"{lang}_{keys[idx - 1]}.png")
 
 
