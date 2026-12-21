@@ -179,14 +179,14 @@ if tap_text "Drill this domain"; then
   if tap_text "A strong BIOS"; then sleep 1; shot 03_answer_en; fi
 fi
 
-launch en
+launch_with en light
 nav_practice_ltr; shot 23_practice_en
 nav_exam_ltr; shot 24_exam_en
 nav_review_ltr; shot 25_review_en
 nav_home_ltr
 if tap_text "Your stats"; then sleep 2; shot 21_stats_en; fi
 
-launch en
+launch_with en light
 if tap_text "Search"; then
   sleep 2
   shot 22_search_en
@@ -198,7 +198,7 @@ if tap_text "Search"; then
   shot 32_search_results_en
 fi
 
-launch en
+launch_with en light
 nav_settings_ltr; shot 04_settings_en
 if tap_text "Acronym glossary"; then
   sleep 2
@@ -211,7 +211,7 @@ fi
 # Both are pushed routes, so each gets a fresh launch. The guard on every shot
 # is a string that only that screen carries: a frame is only captured once the
 # destination is on screen, never after a tap that silently did nothing.
-launch en
+launch_with en light
 if tap_text "Question of the day"; then
   sleep 3
   # The pushed route carries the button's own words as its app-bar title, so
@@ -225,12 +225,13 @@ if tap_text "Drill this domain"; then
   # "Check" is the question screen's submit button and nothing else on the way
   # there carries it.
   if ui_has "Check"; then shot 35_quiz_light_en; fi
-  if tap_text "A strong BIOS"; then
-    sleep 2
-    if tap_text "Check"; then
-      sleep 2
-      if ui_has "SY0-801"; then shot 36_quiz_light_answered_en; fi
-    fi
+  # The options are the wide tiles in the lower half; the first one is at a
+  # fixed row on this device (1080x2400). Tapping it and then Check puts the
+  # verdict and the explanation on screen, which is what the frame claims.
+  adb shell input tap 540 670; sleep 2
+  if tap_text "Check"; then
+    sleep 3
+    if ui_has "SY0-801"; then shot 36_quiz_light_answered_en; fi
   fi
 fi
 
