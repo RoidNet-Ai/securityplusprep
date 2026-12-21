@@ -219,6 +219,9 @@ fi
 # is a string that only that screen carries: a frame is only captured once the
 # destination is on screen, never after a tap that silently did nothing.
 launch_with en light
+# The quick action sits under the domain list, so on a phone it is below the
+# fold and a tap on its coordinates hits whatever is on screen instead.
+adb shell input swipe 540 1700 540 900 300; sleep 2
 if tap_text "Question of the day"; then
   sleep 3
   # The pushed route carries the button's own words as its app-bar title, so
