@@ -99,10 +99,6 @@ class SettingsPage extends ConsumerWidget {
                         child: Text('English'),
                       ),
                       const DropdownMenuItem(
-                        value: 'es',
-                        child: Text('Español'),
-                      ),
-                      const DropdownMenuItem(
                         value: 'ar',
                         child: Text('العربية'),
                       ),

@@ -31,15 +31,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Home'), findsWidgets,
         reason: 'initial en label visible');
-    expect(find.text('Inicio'), findsNothing);
+    expect(find.text('الرئيسية'), findsNothing);
 
     final element = tester.element(find.byType(CdlPrepApp));
     final container = ProviderScope.containerOf(element);
-    await container.read(progressProvider.notifier).setLocale('es');
+    await container.read(progressProvider.notifier).setLocale('ar');
     await tester.pumpAndSettle();
 
-    expect(find.text('Inicio'), findsWidgets,
-        reason: 'es label visible after switch');
+    expect(find.text('الرئيسية'), findsWidgets,
+        reason: 'ar label visible after switch');
     expect(find.text('Home'), findsNothing,
         reason: 'old en label gone after switch');
   });

@@ -159,7 +159,6 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 for (final (code, label) in [
                   ('system', context.tr('langSystem')),
                   ('en', 'English'),
-                  ('es', 'Español'),
                   ('ar', 'العربية'),
                 ])
                   SizedBox(

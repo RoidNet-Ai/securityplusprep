@@ -119,7 +119,11 @@ class CdlPrepApp extends ConsumerWidget {
       locale: progress.localeCode == 'system'
           ? null
           : Locale(progress.localeCode),
-      supportedLocales: const [Locale('en'), Locale('es'), Locale('ar')],
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      // Spanish is not offered: the app has no Spanish explanations for its
+      // 2328 questions, so a Spanish session would show English explanations
+      // with nothing saying so. Offering a language the app cannot serve is a
+      // claim it cannot keep (same decision as einburgerung, 2026-12-21).
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (context, child) => Theme(
         data: AppTheme.forLocale(

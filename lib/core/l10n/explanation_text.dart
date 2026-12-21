@@ -12,7 +12,7 @@ import 'direction.dart';
 /// source text stored in the question itself.
 final explanationsProvider =
     FutureProvider.family<Map<String, String>, String>((ref, lang) async {
-  if (lang != 'es' && lang != 'ar') return const {};
+  if (lang != 'ar') return const {};
   try {
     final raw = await rootBundle.loadString('assets/questions/i18n/$lang.json');
     return (jsonDecode(raw) as Map<String, dynamic>)
