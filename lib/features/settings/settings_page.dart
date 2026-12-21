@@ -18,6 +18,12 @@ import '../paywall/paywall_page.dart';
 import '../../core/state/app_state.dart';
 
 import '../../core/widgets/roidnet_settings_section.dart';
+
+/// One platform lookup for the life of the process: a future made inside
+/// build() starts again on every rebuild, so the widget behind it drops back to
+/// waiting on a theme change, a rotation or a keyboard opening.
+final Future<PackageInfo> _roidnetPackageInfo = PackageInfo.fromPlatform();
+
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
@@ -321,7 +327,7 @@ class SettingsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
           FutureBuilder<PackageInfo>(
-            future: PackageInfo.fromPlatform(),
+            future: _roidnetPackageInfo,
             builder: (context, snap) => Center(
               child: Text(
                 context.tr('version', {'v': snap.data?.version ?? ''}),
