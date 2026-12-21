@@ -212,19 +212,14 @@ if tap_text "Your stats"; then sleep 2; shot 21_stats_en; fi
 # from the home page hit the home page's own search field and photographed the
 # home screen instead.
 launch_with en light /search
-if ui_has "Search questions, ports, acronyms"; then
-  shot 22_search_en
-  # A screen with no text in it cannot show which way text runs: typing a query
-  # puts English stems in the results list, which is the layout the direction
-  # fix is about.
-  adb shell input text "which"
-  sleep 3
-  # The on-screen keyboard covers the bottom of the results; BACK hides it
-  # without leaving the search screen.
-  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
-  sleep 2
-  if ui_has "Start practice"; then shot 32_search_results_en; fi
-fi
+# The field's hint is not exposed as a node on this screen, so the guard is the
+# results button that appears once a query runs. This is the search frame: the
+# results list, keyboard hidden.
+adb shell input text "which"
+sleep 3
+adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+sleep 2
+if ui_has "Start practice"; then shot 22_search_en; dump_ui 22; fi
 
 launch_with en light
 nav_settings_ltr; shot 04_settings_en

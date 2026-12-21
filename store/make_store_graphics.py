@@ -341,7 +341,7 @@ T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained')
         'fg2': '2,300+ preguntas originales'}}
 
 AR_SLIDES = ["1_exam", "2_quiz", "3_stats", "4_daily", "5_search",
-             "6_review", "7_dark", "8_glossary"]
+             "6_mock", "7_dark", "8_glossary"]
 
 
 def frames_ar():
@@ -424,8 +424,8 @@ def _compose(lang, plan, keys):
             if line:
                 lines.append(line)
             for i, l in enumerate(lines):
-                draw_center(d, yb + s(10) + i * s(42), l, nf, (225, 238, 255), lang)
-            yb = yb + s(10) + len(lines) * s(42)
+                draw_center(d, yb + s(26) + i * s(44), l, nf, (225, 238, 255), lang)
+            yb = yb + s(26) + len(lines) * s(44)
         # The phone never starts above the shipped 470px line. On the Arabic
         # search frame the headline's ي dots ran under the bezel because the
         # phone was placed straight under the text (review, musa #3): a frame
@@ -453,7 +453,10 @@ def _compose(lang, plan, keys):
 EIGHT_PLAN = [("04_exam.png", 0, False), ("02_quiz.png", 1, True),
               ("05_stats.png", 3, False), ("11_daily.png", 9, False),
               ("09_search.png", 6, False), ("13_mock.png", 2, False),
-              ("07_dark_quiz.png", 10, False), ("12_glossary.png", 7, False)]
+              ("07_dark_quiz.png", 10, False), ("10_review.png", 8, False)]
+# The glossary screen focuses its search field when it opens, so its frame
+# carries a blinking caret over an empty field. The review screen makes the
+# same point with a populated list and no caret.
 
 
 def frames(lang):

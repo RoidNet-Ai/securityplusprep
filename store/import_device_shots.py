@@ -30,8 +30,11 @@ EN = [
     ("11_daily.png", ["34_daily_en.png"]),
     ("09_search.png", ["32_search_results_en.png", "22_search_en.png"]),
     ("13_mock.png", ["30_fullmock_t0_en.png"]),
+    # The glossary screen focuses its search field on open and the frame shows
+    # a blinking caret over an empty field; the review screen carries the same
+    # claim with a populated list.
+    ("10_review.png", ["25_review_en.png"]),
     ("07_dark_quiz.png", ["02_quiz_en.png"]),
-    ("12_glossary.png", ["05_glossary_en.png"]),
 ]
 
 WALKS = {"en": EN}
