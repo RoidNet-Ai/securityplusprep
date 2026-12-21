@@ -30,6 +30,10 @@ def s(v):
 # screen larger rather than a phone-sized picture in the middle of a tablet
 # canvas. A tablet layout of its own is an app change, not an art change.
 PHONE_SCALE = 1.0
+
+# Pixels of the device's own chrome to drop from a capture (0 for a render).
+SHOT_TOP = int(os.environ.get("SHOT_TOP", "0"))
+SHOT_BOTTOM = int(os.environ.get("SHOT_BOTTOM", "0"))
 # Inputs and outputs live in the repo, so anyone can regenerate the art.
 # Override with SHOTS=<dir> to use a real device capture set instead.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -245,7 +249,12 @@ def phone(base, shot, lang="en", pw=880, py=470, src_top=0, px=None, bleed=True)
     shot_img = Image.open(shot_path(shot, lang)).convert("RGB")
     if DEVICE == "tablet":
         shot_img = trim_flat(shot_img)
-    shot_img = shot_img.crop((0, s(src_top), shot_img.width, shot_img.height))
+    # A device capture carries the phone's own status bar and gesture pill; a
+    # widget render carries neither. SHOT_TOP/SHOT_BOTTOM drop them, so a frame
+    # made from a device screen has the same framing as the rest of the set.
+    top = s(src_top) + SHOT_TOP
+    bottom = shot_img.height - SHOT_BOTTOM
+    shot_img = shot_img.crop((0, top, shot_img.width, bottom))
     pw = int(s(pw) * PHONE_SCALE)
     if DEVICE == "tablet":
         pw = int(pw * 1.12)

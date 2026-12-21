@@ -32,9 +32,12 @@ wait_focus() {
 # unparseable, and Android then starts the app on default preferences with the
 # onboarding flags gone.
 seed_progress() {
-  local locale="$1" clock_sec="${2:-}"
+  local locale="$1" clock_sec="${2:-}" theme="${3:-dark}"
   local json esc extra xml b64
-  json=$(printf '{"onboarded":true,"disclaimerAccepted":true,"welcomeShown":true,"firstPaywallShown":true,"themeCode":"dark","localeCode":"%s","dailyGoal":20}' "$locale")
+  # The history is seeded from the app's own question bank (tool/seed_progress.py):
+  # an emulator starts with nothing answered, and a store frame may not show an
+  # empty stats screen.
+  json=$(python3 tool/seed_progress.py "$locale" "$theme")
   esc=$(printf '%s' "$json" | sed 's/&/\&amp;/g; s/"/\&quot;/g')
   extra=""
   if [ -n "$clock_sec" ]; then
@@ -202,6 +205,10 @@ if tap_text "Search"; then
   # the results list, which is the layout the direction fix is about.
   adb shell input text "which"
   sleep 3
+  # The on-screen keyboard covers the bottom of the results; BACK closes it
+  # without leaving the search screen.
+  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+  sleep 2
   shot 32_search_results_en
 fi
 
