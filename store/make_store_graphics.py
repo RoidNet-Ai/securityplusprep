@@ -198,6 +198,47 @@ def trim_flat(img, floor=0.25, keep=90):
     return img.crop((0, 0, w_, min(h_, last + keep)))
 
 
+def trim_partial_row(img, bg=None, min_gap=6, flat=0.98):
+    """End a capture on a whole card instead of a row sliced by the screen edge.
+
+    A scrolling list runs to the bottom of the screen, so the last row of a
+    capture is cut mid-line. In a store asset that reads as a sliced card. The
+    capture is cropped back to the gap above that partial row, so the screen
+    ends where a card ends. A capture whose content already ends on background
+    comes back unchanged.
+    """
+    w, h = img.size
+    px = img.load()
+    bg = bg or px[0, 0]
+
+    def is_bg_row(y):
+        same = n = 0
+        for x in range(0, w, 4):
+            p = px[x, y]
+            n += 1
+            if (abs(p[0] - bg[0]) <= 6 and abs(p[1] - bg[1]) <= 6
+                    and abs(p[2] - bg[2]) <= 6):
+                same += 1
+        return same / n >= flat
+
+    y = h - 1
+    while y > 0 and is_bg_row(y):
+        y -= 1
+    if y <= 0:
+        return img
+    while y > 0 and not is_bg_row(y):
+        y -= 1
+    if y <= 0:
+        return img
+    gap_end = y
+    while y > 0 and is_bg_row(y):
+        y -= 1
+    gap_start = y + 1
+    if gap_end - gap_start + 1 < min_gap:
+        return img
+    return img.crop((0, 0, w, (gap_start + gap_end) // 2))
+
+
 def phone(base, shot, lang="en", pw=880, py=470, src_top=0, px=None, bleed=True):
     """Screenshot in a dark bezel, cropped by the canvas bottom."""
     shot_img = Image.open(shot_path(shot, lang)).convert("RGB")
@@ -457,11 +498,14 @@ def wide(lang, w, h, out_path, shot="01_home.png"):
     t = T[lang]
     b = bg()
     d = ImageDraw.Draw(b)
-    im = Image.open(shot_path(shot, lang)).convert("RGB")
+    im = trim_partial_row(Image.open(shot_path(shot, lang)).convert("RGB"))
     aspect = im.width / im.height
     bz = s(16)
     side = w * 0.045
-    ph = int(h - 2 * h * 0.02 - 2 * bz)
+    # A clear margin above and below the device, not the 2% that left the
+    # phone sitting on the image edge (owner review 2026-12-18, finding 5).
+    margin = h * 0.055
+    ph = int(h - 2 * margin - 2 * bz)
     pw = int(ph * aspect)
     if lang == "ar":
         px = int(side)
@@ -517,24 +561,23 @@ def tablet_frames(lang):
         draw_center(d, y, lines[0], f, WHITE, lang, cx=cx)
         draw_center(d, y + int(f.size * 1.25), lines[1], f, AMBER, lang, cx=cx)
         head_bottom = y + int(f.size * 2.35)
-        # the device: whole, wide, filling what the copy leaves
-        shot_img = trim_flat(Image.open(shot_path(shot, lang)).convert("RGB"))
-        if idx == 2:
-            # the whole question, no clipping (finding 2)
-            shot_img = shot_img.crop((0, int(shot_img.height * 0.055),
-                                      shot_img.width, shot_img.height))
+        # The device is the whole screen of the app at tablet width: nothing
+        # trimmed off the bottom (that hid the layout's own empty space and
+        # left a squat device in a field of navy) and nothing cropped off the
+        # top (that sliced the progress bar). It fills what the copy leaves,
+        # with a margin on every side.
+        shot_img = Image.open(shot_path(shot, lang)).convert("RGB")
         bz = s(26)
-        avail_h = H - head_bottom - s(90) - 2 * bz
+        avail_h = H - head_bottom - s(70) - s(70) - 2 * bz
         if idx == 5:
             # the honesty note sits under the device on this frame; reserve its
             # line so the device cannot push it onto the bottom edge
             avail_h -= s(90)
-        dw = int(min(W * 0.90, avail_h * shot_img.width / shot_img.height)) - 2 * bz
-        dw = int(dw)
+        dw = int(min(W * 0.94 - 2 * bz, avail_h * shot_img.width / shot_img.height))
         dh = int(dw * shot_img.height / shot_img.width)
         shot_img = shot_img.resize((dw, dh), Image.LANCZOS)
         dx = (W - dw) // 2
-        top = int(head_bottom + s(90) + max(0, (avail_h - dh) / 2))
+        top = int(head_bottom + s(70) + max(0, (avail_h - dh) / 2))
         outer = [dx - bz, top - bz, dx + dw + bz, top + dh + bz]
         shadow_rr(b, outer, s(34))
         d = ImageDraw.Draw(b)
