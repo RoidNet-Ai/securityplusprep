@@ -207,6 +207,33 @@ if tap_text "Acronym glossary"; then
   shot 05_glossary_en
 fi
 
+# ---- English: the two screens the store frames still need ------------------
+# Both are pushed routes, so each gets a fresh launch. The guard on every shot
+# is a string that only that screen carries: a frame is only captured once the
+# destination is on screen, never after a tap that silently did nothing.
+launch en
+if tap_text "Question of the day"; then
+  sleep 3
+  # The pushed route carries the button's own words as its app-bar title, so
+  # this string proves the daily question opened and not the home screen.
+  if ui_has "Question of the day"; then shot 34_daily_en; fi
+fi
+
+launch_with en light
+if tap_text "Drill this domain"; then
+  sleep 3
+  # "Check" is the question screen's submit button and nothing else on the way
+  # there carries it.
+  if ui_has "Check"; then shot 35_quiz_light_en; fi
+  if tap_text "A strong BIOS"; then
+    sleep 2
+    if tap_text "Check"; then
+      sleep 2
+      if ui_has "SY0-801"; then shot 36_quiz_light_answered_en; fi
+    fi
+  fi
+fi
+
 # ---- Arabic pass: same screens in Arabic ----------------------------------
 launch ar
 shot 06_home_ar
