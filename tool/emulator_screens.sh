@@ -100,18 +100,30 @@ DEV_W=1080; DEV_H=2400
 _wm=$(adb shell wm size 2>/dev/null | sed -n 's/.*: \([0-9]*\)x\([0-9]*\).*/\1 \2/p' | head -1)
 if [ -n "${_wm:-}" ]; then set -- $_wm; DEV_W=$1; DEV_H=$2; fi
 echo "device geometry ${DEV_W}x${DEV_H}"
-nav_x() { echo $(( $1 * DEV_W / 1080 )); }
-NAV_Y=$(( 2220 * DEV_H / 2400 ))  # nav centre now the banner sits above the bar
-nav_home_ltr() { adb shell input tap $(nav_x 113) $NAV_Y; sleep 3; }
-nav_practice_ltr() { adb shell input tap $(nav_x 324) $NAV_Y; sleep 3; }
-nav_exam_ltr() { adb shell input tap $(nav_x 538) $NAV_Y; sleep 3; }
-nav_review_ltr() { adb shell input tap $(nav_x 751) $NAV_Y; sleep 3; }
-nav_settings_ltr() { adb shell input tap $(nav_x 961) $NAV_Y; sleep 3; }
-nav_home_rtl() { adb shell input tap $(nav_x 961) $NAV_Y; sleep 3; }
-nav_practice_rtl() { adb shell input tap $(nav_x 751) $NAV_Y; sleep 3; }
-nav_exam_rtl() { adb shell input tap $(nav_x 538) $NAV_Y; sleep 3; }
-nav_review_rtl() { adb shell input tap $(nav_x 324) $NAV_Y; sleep 3; }
-nav_settings_rtl() { adb shell input tap $(nav_x 113) $NAV_Y; sleep 3; }
+
+# The tab bar is full width on a phone and centred on a tablet, so a fixed x
+# hits the right tab on one and the wrong one on the other: the first tablet run
+# tapped home five times and every frame came back the home screen. The tab is
+# found by its label in the bottom band, with the old coordinates as a fallback.
+nav_tap() { # fallback_x labels...
+  local fx="$1"; shift
+  local coords
+  adb shell uiautomator dump /sdcard/nav.xml >/dev/null 2>&1
+  adb pull /sdcard/nav.xml /tmp/nav.xml >/dev/null 2>&1
+  coords=$(python3 tool/nav_tap.py /tmp/nav.xml "$DEV_H" "$@" 2>/dev/null || true)
+  if [ -n "$coords" ]; then adb shell input tap $coords; else adb shell input tap "$fx" $(( 2220 * DEV_H / 2400 )); fi
+  sleep 3
+}
+nav_home_ltr() { nav_tap $(( 113 * DEV_W / 1080 )) "Home" "الرئيسية"; }
+nav_practice_ltr() { nav_tap $(( 324 * DEV_W / 1080 )) "Practice" "التدريب"; }
+nav_exam_ltr() { nav_tap $(( 538 * DEV_W / 1080 )) "Exam" "الاختبار"; }
+nav_review_ltr() { nav_tap $(( 751 * DEV_W / 1080 )) "Review" "المراجعة"; }
+nav_settings_ltr() { nav_tap $(( 961 * DEV_W / 1080 )) "Settings" "الإعدادات"; }
+nav_home_rtl() { nav_tap $(( 961 * DEV_W / 1080 )) "الرئيسية" "Home"; }
+nav_practice_rtl() { nav_tap $(( 751 * DEV_W / 1080 )) "التدريب" "Practice"; }
+nav_exam_rtl() { nav_tap $(( 538 * DEV_W / 1080 )) "الاختبار" "Exam"; }
+nav_review_rtl() { nav_tap $(( 324 * DEV_W / 1080 )) "المراجعة" "Review"; }
+nav_settings_rtl() { nav_tap $(( 113 * DEV_W / 1080 )) "الإعدادات" "Settings"; }
 
 # Is a string on screen right now? Used to confirm a tap really landed.
 ui_has() {
