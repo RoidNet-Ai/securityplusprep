@@ -470,9 +470,14 @@ EIGHT_PLAN = [("04_exam.png", 0, False), ("02_quiz.png", 1, True),
 # the frame carries a text cursor. The practice list takes that slot, and with
 # the Pro seed it no longer prints the free/locked split that kept it out of the
 # set before.
-AR_KEYS = ["1_exam", "2_quiz", "3_stats", "4_daily", "5_practice",
+# Seven, not eight. The answered-question frame is the one the Arabic walk never
+# confirms: the option tap and the submit both land, and the verdict screen's
+# guard has never once matched in Arabic (it matches on every English run). The
+# frame in the previous set was a widget render, and a render is exactly what the
+# review ruled out, so it is not kept to hold the count at eight.
+AR_KEYS = ["1_exam", "3_stats", "4_daily", "5_practice",
            "6_mock", "7_dark", "8_review"]
-AR_PLAN = EIGHT_PLAN[:4] + [("06_practice.png", 5, False)] + EIGHT_PLAN[5:]
+AR_PLAN = [EIGHT_PLAN[0]] + EIGHT_PLAN[2:4] + [("06_practice.png", 5, False)] + EIGHT_PLAN[5:]
 
 # The glossary screen focuses its search field when it opens, so its frame
 # carries a blinking caret over an empty field. The review screen makes the
