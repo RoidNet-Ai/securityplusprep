@@ -193,22 +193,34 @@ ar_answer_shot() {
       # what left the app on "isn't responding": the wide layout opens the list
       # by route and skips the taps entirely.
       if [ "$DEV_W" -gt 1300 ]; then
-        launch_with ar light /review
+        # The wide layout has no bottom bar to tap, so the review list is opened
+        # by route and the row is opened by the words it carries: those rows put
+        # their question stem in content-desc, not in text.
+        #
+        # The question that opens still needs an option tapped before «تحقق».
+        # The phone does that with a fixed coordinate, which misses on this
+        # layout, so three tablet runs tapped submit with nothing selected, the
+        # verdict never appeared, and every guard read as a miss. The option is
+        # found by its node here, the way the rest of the wide walk finds tiles.
+        if [ "$try" = "1" ]; then
+          launch_with ar light /review
+          tap_first_option || tap_text "which" || true
+          sleep 4
+        else
+          # The second way to the same screen: answer a question on the quiz
+          # route. It is the app's answered question either way, and a route
+          # that lands beats a list that keeps reading as a miss.
+          launch_with ar light /quiz
+          sleep 3
+        fi
+        tap_first_option || true
       else
         for i in 1 2 3; do
           nav_review_rtl; sleep 3
           ui_has "الأسئلة الخاطئة" && break
         done
         if ! ui_has "الأسئلة الخاطئة"; then launch_with ar light /review; fi
-      fi
-      if ! tap_first_option; then
-        if [ "$DEV_W" -gt 1300 ]; then
-          # The review rows show their question stem in content-desc, so the row
-          # is opened by the words it carries. A blind coordinate tap on this
-          # layout landed on the list and left it there.
-          tap_text "Which" || tap_text "CIA triad" || true
-          sleep 4
-        else
+        if ! tap_first_option; then
           launch_with ar light /quiz
           tap_first_option || true
         fi
