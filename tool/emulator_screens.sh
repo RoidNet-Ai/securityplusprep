@@ -203,8 +203,10 @@ ar_answer_shot() {
       fi
       if ! tap_first_option; then
         if [ "$DEV_W" -gt 1300 ]; then
-          # The first row of the list, by place, still behind the guard below.
-          adb shell input tap $(( DEV_W / 2 )) $(( 470 * DEV_H / 1600 ))
+          # The review rows show their question stem in content-desc, so the row
+          # is opened by the words it carries. A blind coordinate tap on this
+          # layout landed on the list and left it there.
+          tap_text "Which" || tap_text "CIA triad" || true
           sleep 4
         else
           launch_with ar light /quiz
@@ -229,11 +231,22 @@ ar_answer_shot() {
 }
 
 # Is a string on screen right now? Used to confirm a tap really landed.
+# A dump that times out leaves the last file in place, so a miss and a slow
+# screen look the same; the file is removed first and the dump retried, and only
+# a fresh hierarchy counts as an answer.
 ui_has() {
-  local needle="$1" xml=/tmp/ui_has.xml
-  timeout 25 adb shell uiautomator dump /sdcard/ui_has.xml >/dev/null 2>&1
-  timeout 20 adb pull /sdcard/ui_has.xml "$xml" >/dev/null 2>&1
-  grep -q "$needle" "$xml"
+  local needle="$1" xml=/tmp/ui_has.xml i
+  for i in 1 2 3; do
+    rm -f "$xml"
+    timeout 45 adb shell uiautomator dump /sdcard/ui_has.xml >/dev/null 2>&1
+    timeout 25 adb pull /sdcard/ui_has.xml "$xml" >/dev/null 2>&1
+    if [ -s "$xml" ] && grep -q "<hierarchy" "$xml"; then
+      grep -q "$needle" "$xml" && return 0
+      return 1
+    fi
+    sleep 2
+  done
+  return 1
 }
 
 tap_text() {
