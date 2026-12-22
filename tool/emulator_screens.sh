@@ -166,6 +166,16 @@ shot_via_route() { # route, a string only the destination carries, shot name
   return 1
 }
 
+# A system dialog that says the app is not responding blocks every dump under
+# it, and the tablet answered-question step read as "no option found" thirteen
+# times while the dialog sat on screen. Clear it and let the app run on.
+clear_anr() {
+  if ui_has "isn't responding"; then
+    tap_text "Wait" >/dev/null 2>&1 || adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+    sleep 3
+  fi
+}
+
 # A question that has been answered and is showing its verdict, reached the way
 # a person reaches it: open a missed question from the review list. Every step is
 # confirmed and the whole route is retried, because a dump that times out reads
@@ -178,22 +188,27 @@ ar_answer_shot() {
   local try i
   for try in 1 2 3; do
     if ! ui_has "أبلغ عن مشكلة"; then
-      for i in 1 2 3; do
-        nav_review_rtl; sleep 3
-        ui_has "الأسئلة الخاطئة" && break
-      done
-      # The tablet's landscape rail has no tab to tap; open the list by route.
-      if ! ui_has "الأسئلة الخاطئة"; then launch_with ar light /review; fi
+      clear_anr
+      # The tablet's landscape rail has no tab to tap, and a blind tap there is
+      # what left the app on "isn't responding": the wide layout opens the list
+      # by route and skips the taps entirely.
+      if [ "$DEV_W" -gt 1300 ]; then
+        launch_with ar light /review
+      else
+        for i in 1 2 3; do
+          nav_review_rtl; sleep 3
+          ui_has "الأسئلة الخاطئة" && break
+        done
+        if ! ui_has "الأسئلة الخاطئة"; then launch_with ar light /review; fi
+      fi
       if ! tap_first_option; then
-        # The wide review list exposes each row as a clickable container with
-        # no text node of its own, so no tile can be found there. The quiz
-        # opens a question with the tiles the phone taps, and the screen after
-        # the verdict is the same one either way.
-        launch_with ar light /quiz
-        if ! tap_first_option; then
-          # Still nothing: take the first tile by place, then confirm the
-          # submit button that a selection brings up before going further.
-          adb shell input tap $(( DEV_W / 2 )) $(( 700 * DEV_H / 2400 ))
+        if [ "$DEV_W" -gt 1300 ]; then
+          # The first row of the list, by place, still behind the guard below.
+          adb shell input tap $(( DEV_W / 2 )) $(( 470 * DEV_H / 1600 ))
+          sleep 4
+        else
+          launch_with ar light /quiz
+          tap_first_option || true
         fi
       fi
       sleep 4
