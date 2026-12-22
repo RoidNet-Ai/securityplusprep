@@ -579,5 +579,22 @@ fi
 
 
 
+# The practice and review lists run past the bottom of the screen, and the
+# tablet's own bottom bar slices whichever row is under it. Both are scrolled to
+# their end, where the cut falls in empty space, and each frame is still kept
+# only behind its screen's own title.
+for pair in "practice|أوضاع سريعة|17b_practice_ar_light" \
+            "review|الأسئلة الخاطئة|19b_review_ar_light"; do
+  route=${pair%%|*}; rest=${pair#*|}; guard=${rest%%|*}; name=${rest#*|}
+  launch_with ar light "/$route"
+  wait_node "$guard" 45 || true
+  for i in 1 2 3 4 5; do
+    adb shell input swipe $(( DEV_W / 2 )) $(( 1200 * DEV_H / 1600 )) \
+      $(( DEV_W / 2 )) $(( 400 * DEV_H / 1600 )) 250 >/dev/null 2>&1 || true
+    sleep 1
+  done
+  if ui_has "$guard"; then shot "$name"; fi
+done
+
 echo "--- screens ---"
 ls -l "$OUT"

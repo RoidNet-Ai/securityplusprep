@@ -586,6 +586,10 @@ def ship():
 SLIDES = ["1_hook", "2_explained", "3_exam", "4_progress", "5_trust",
           "6_search", "7_daily", "8_language", "9_dark", "10_dark_quiz"]
 
+# The tablet set has no answered-question frame, so its names are the phone
+# set's without the one that frame filled.
+TABLET_SLIDES = [k for k in SLIDES if k != "2_explained"]
+
 
 def wide(lang, w, h, out_path, shot="01_home.png"):
     """Header and search art: the copy in one column, the app's screen in the
@@ -635,8 +639,10 @@ def wide(lang, w, h, out_path, shot="01_home.png"):
 
 def tablet_frames(lang):
     """iPad frames: the copy across the top, the app's own tablet layout on a
-    tablet body filling the frame under it. Same ten topics as the phone set,
-    each from its own screen.
+    tablet body filling the frame under it. Same topics as the phone set, each
+    from its own screen. The answered question is not here: the tablet walk
+    reaches the review list but has never opened a question from it, so the
+    frame it would fill is left out rather than filled with something else.
 
     The app's tablet layout uses the width (two columns on the home screen, a
     full-width reading column), so the body is shown wide and whole rather than
@@ -648,7 +654,7 @@ def tablet_frames(lang):
     # its results list keeps the field focused, so the frame carries a caret.
     # The review list takes the slot, under the headline about the questions
     # answered wrong, and the domains list takes "one domain at a time".
-    shots = [("01_home.png", t["h"][0]), ("02_quiz.png", t["h"][1]),
+    shots = [("01_home.png", t["h"][0]),
              ("04_exam.png", t["h"][5]), ("05_stats.png", t["h"][3]),
              ("06_practice.png", t["h"][4]), ("13_mock.png", t["h"][2]),
              ("11_daily.png", t["h"][9]), ("10_review.png", t["h"][8]),
@@ -682,7 +688,7 @@ def tablet_frames(lang):
         # chrome, not the app, and a store image may not show them, so the
         # capture is cut where the app's window ends.
         shot_img = shot_img.crop(
-            (0, 0, shot_img.width, int(shot_img.height * 1514 / 1600)))
+            (0, 0, shot_img.width, int(shot_img.height * 1490 / 1600)))
         bz = s(26)
         avail_h = H - head_bottom - s(70) - s(70) - 2 * bz
         if idx == 5:
@@ -705,7 +711,7 @@ def tablet_frames(lang):
         if idx == 5:
             nf = F(lang, s(34), heavy=False)
             draw_center(ImageDraw.Draw(b), H - s(120), t["note"], nf, (225, 238, 255), lang)
-        save(b, f"{lang}_{SLIDES[idx - 1]}.png")
+        save(b, f"{lang}_{(TABLET_SLIDES if DEVICE == 'tablet' else SLIDES)[idx - 1]}.png")
 
 
 def apple_ar():
@@ -733,10 +739,11 @@ def apple_ar():
         os.makedirs(dst, exist_ok=True)
         # The tablet set is held until the app's own tablet layout is fixed
         # (review on musa #3): it keeps the ten frames it already has.
-        keys = SLIDES if kind == "tablet" else AR_SLIDES
-        if kind != "tablet":
-            for old in glob.glob(os.path.join(dst, "*.png")):
-                os.remove(old)
+        # The tablet set has no answered-question frame, so its keys are the
+        # phone set's without the one that frame filled.
+        keys = TABLET_SLIDES if kind == "tablet" else AR_SLIDES
+        for old in glob.glob(os.path.join(dst, "*.png")):
+            os.remove(old)
         for i, key in enumerate(keys, start=1):
             src = os.path.join(tmp, f"ar_{key}.png")
             shutil.copyfile(src, os.path.join(dst, f"{i:02d}.png"))
