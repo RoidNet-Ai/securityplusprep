@@ -12,6 +12,7 @@ import '../../core/config/app_config.dart';
 import '../../core/data/question_repository.dart';
 import '../../core/monetization/free_tier.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/l10n/source_text.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_theme.dart';
@@ -602,7 +603,8 @@ class _ExplanationCard extends StatelessWidget {
                                         .onSurfaceVariant)),
                         Expanded(
                           child: Text(
-                            question.source,
+                            localizedSource(question.source,
+                                Localizations.localeOf(context).languageCode),
                             textDirection: directionFor(question.source),
                             style: Theme.of(context)
                                 .textTheme
