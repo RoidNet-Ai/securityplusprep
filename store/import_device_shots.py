@@ -37,7 +37,21 @@ EN = [
     ("07_dark_quiz.png", ["02_quiz_en.png"]),
 ]
 
-WALKS = {"en": EN}
+# The Arabic walk captures the same eight screens with RTL layouts. Its answered
+# question and its search results are the two the walk only learned to reach
+# later, so they keep their own candidates here.
+AR = [
+    ("04_exam.png", ["18_exam_ar_light.png"]),
+    ("02_quiz.png", ["36_quiz_ar_light_answered.png"]),
+    ("05_stats.png", ["20_stats_ar_light.png"]),
+    ("11_daily.png", ["34_daily_ar.png"]),
+    ("09_search.png", ["33_search_results_ar_light.png"]),
+    ("13_mock.png", ["30_fullmock_t0_ar.png"]),
+    ("10_review.png", ["19_review_ar_light.png"]),
+    ("07_dark_quiz.png", ["07_quiz_ar.png"]),
+]
+
+WALKS = {"en": EN, "ar": AR}
 
 
 def main():
