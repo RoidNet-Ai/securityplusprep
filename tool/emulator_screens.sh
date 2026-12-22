@@ -156,10 +156,10 @@ shot_after_nav() { # nav function, a string only the destination carries, shot n
 # confirmed and the whole route is retried, because a dump that times out reads
 # as a miss, and a silent miss is how the eighth frame went missing twice.
 ar_answer_shot() {
-  # A missed question opened from the review list is already answered: the screen
-  # carries the option that was chosen, the right one, the verdict and the
-  # explanation. That is the state to photograph, and it needs no option tap and
-  # no submit, which is what kept failing.
+  # A question that has been answered. Reached the way a person reaches it:
+  # open a missed question from the review list, choose an answer, submit. The
+  # review list shows source lines of its own, so the screen is confirmed by the
+  # report-a-problem row, which only the answered question carries.
   local try i
   for try in 1 2 3; do
     if ! ui_has "أبلغ عن مشكلة"; then
@@ -169,10 +169,12 @@ ar_answer_shot() {
       done
       tap_first_option || true
       sleep 4
+      if ui_has "تحقق"; then
+        adb shell input tap 540 740; sleep 2
+        tap_text "تحقق" || true
+        sleep 4
+      fi
     fi
-    # The review list carries source lines too, so "المصدر" would match the list
-    # itself and photograph it instead of the question. The answered question is
-    # the only screen with the report-a-problem row on it.
     if ui_has "أبلغ عن مشكلة"; then
       shot 36_quiz_ar_light_answered
       return 0
