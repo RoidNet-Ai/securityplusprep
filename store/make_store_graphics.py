@@ -350,7 +350,7 @@ T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained')
         'fg1': 'Pasa tu examen Security+',
         'fg2': '2,300+ preguntas originales'}}
 
-AR_SLIDES = ["1_exam", "2_quiz", "3_stats", "4_daily", "5_search",
+AR_SLIDES = ["1_exam", "2_quiz", "3_stats", "4_daily", "5_practice",
              "6_mock", "7_dark", "8_review"]
 
 

@@ -162,7 +162,7 @@ ar_answer_shot() {
   # no submit, which is what kept failing.
   local try i
   for try in 1 2 3; do
-    if ! ui_has "المصدر" && ! ui_has "خطأ"; then
+    if ! ui_has "أبلغ عن مشكلة"; then
       for i in 1 2 3; do
         nav_review_rtl; sleep 3
         ui_has "الأسئلة الخاطئة" && break
@@ -170,7 +170,10 @@ ar_answer_shot() {
       tap_first_option || true
       sleep 4
     fi
-    if ui_has "المصدر" || ui_has "خطأ" || ui_has "SY0-801"; then
+    # The review list carries source lines too, so "المصدر" would match the list
+    # itself and photograph it instead of the question. The answered question is
+    # the only screen with the report-a-problem row on it.
+    if ui_has "أبلغ عن مشكلة"; then
       shot 36_quiz_ar_light_answered
       return 0
     fi
