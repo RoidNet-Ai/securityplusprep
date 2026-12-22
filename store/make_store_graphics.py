@@ -670,6 +670,19 @@ def tablet_frames(lang):
         # top (that sliced the progress bar). It fills what the copy leaves,
         # with a margin on every side.
         shot_img = Image.open(shot_path(shot, lang)).convert("RGB")
+        # The iPad set is composed from the tablet walk's landscape captures.
+        # A phone capture here would be silently pasted into a tablet body -
+        # the same screen, the wrong device - so the shape is checked, not
+        # assumed.
+        if shot_img.width <= shot_img.height:
+            raise SystemExit(
+                f"tablet frame {idx:02d}: {shot} is {shot_img.size}, not a landscape capture")
+        # The tablet capture carries the launcher's taskbar and the system
+        # navigation row under the app's own bottom bar. They are the emulator's
+        # chrome, not the app, and a store image may not show them, so the
+        # capture is cut where the app's window ends.
+        shot_img = shot_img.crop(
+            (0, 0, shot_img.width, int(shot_img.height * 1514 / 1600)))
         bz = s(26)
         avail_h = H - head_bottom - s(70) - s(70) - 2 * bz
         if idx == 5:
