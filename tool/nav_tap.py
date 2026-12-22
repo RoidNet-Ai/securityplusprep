@@ -20,7 +20,12 @@ def main():
         xml = open(path, encoding="utf-8", errors="ignore").read()
     except OSError:
         return
-    found = {}
+    # Every match for each label, kept with its top edge. The tab is the
+    # bottom-most one: a heading can carry the same word ("مزيد من التدريب"),
+    # and on a tablet the bar sits lower relative to the screen than on a phone,
+    # so the band is a lower bound and the pick is by position, not the first
+    # node in the dump.
+    matches = {label: [] for label in labels}
     for m in re.finditer(r"<node[^>]*>", xml):
         tag = m.group(0)
         texts = re.findall(r'(?:text|content-desc)="([^"]*)"', tag)
@@ -28,14 +33,15 @@ def main():
         if not b:
             continue
         x0, y0, x1, y1 = map(int, b.groups())
-        if y0 < height * 0.85:
+        if y0 < height * 0.75:
             continue
         for label in labels:
-            if any(t.strip() == label for t in texts if t) and label not in found:
-                found[label] = ((x0 + x1) // 2, (y0 + y1) // 2)
+            if any(t.strip() == label for t in texts if t):
+                matches[label].append((y0, (x0 + x1) // 2, (y0 + y1) // 2))
     for label in labels:
-        if label in found:
-            print(found[label][0], found[label][1])
+        if matches[label]:
+            _, x, y = max(matches[label])
+            print(x, y)
             return
     sys.exit(1)
 

@@ -113,10 +113,16 @@ echo "device geometry ${DEV_W}x${DEV_H}"
 # found by its label in the bottom band, with the old coordinates as a fallback.
 nav_tap() { # fallback_x labels...
   local fx="$1"; shift
-  local coords
-  timeout 25 adb shell uiautomator dump /sdcard/nav.xml >/dev/null 2>&1
-  timeout 20 adb pull /sdcard/nav.xml /tmp/nav.xml >/dev/null 2>&1
-  coords=$(python3 tool/nav_tap.py /tmp/nav.xml "$DEV_H" "$@" 2>/dev/null || true)
+  local coords="" i
+  # A dump that times out on a big tablet screen reads as "label not found",
+  # which is how the tablet walk tapped the home tab for three screens in a row.
+  for i in 1 2 3; do
+    timeout 40 adb shell uiautomator dump /sdcard/nav.xml >/dev/null 2>&1
+    timeout 20 adb pull /sdcard/nav.xml /tmp/nav.xml >/dev/null 2>&1
+    coords=$(python3 tool/nav_tap.py /tmp/nav.xml "$DEV_H" "$@" 2>/dev/null || true)
+    [ -n "$coords" ] && break
+    sleep 2
+  done
   if [ -n "$coords" ]; then adb shell input tap $coords; else adb shell input tap "$fx" $(( 2220 * DEV_H / 2400 )); fi
   sleep 3
 }
