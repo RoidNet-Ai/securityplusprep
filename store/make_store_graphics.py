@@ -258,10 +258,20 @@ def phone(base, shot, lang="en", pw=880, py=470, src_top=0, px=None, bleed=True)
     pw = int(s(pw) * PHONE_SCALE)
     if DEVICE == "tablet":
         pw = int(pw * 1.12)
+    # A canvas taller than 9:16 (Apple's 1320x2868 is) leaves the phone ending
+    # well above the bottom edge, so the frame shows the phone's own chin and
+    # the system navigation bar instead of running off the canvas the way the
+    # 1080x1920 frames do. Widen the phone to the frame's margins, then drop it
+    # far enough that it bleeds again.
+    if bleed and DEVICE != "tablet":
+        pw = min(pw, W - 2 * s(60) - 2 * s(18))
     r = pw / shot_img.width
     shot_img = shot_img.resize((pw, int(shot_img.height * r)), Image.LANCZOS)
     px = (W - pw) // 2 if px is None else px
     py = s(py)
+    if bleed and DEVICE != "tablet":
+        scaled_h = int(shot_img.height * (pw / shot_img.width))
+        py = max(py, H + s(60) - scaled_h)
     bz = s(22) if DEVICE == "tablet" else s(18)
     radius = s(30) if DEVICE == "tablet" else s(84)
     inner_radius = s(22) if DEVICE == "tablet" else s(66)
