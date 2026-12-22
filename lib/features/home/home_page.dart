@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../core/ui/category_icons.dart';
 
 import '../../core/ads/rewarded_ad.dart';
 import '../../core/billing/billing.dart';
@@ -341,6 +342,9 @@ class _DomainRow extends ConsumerWidget {
         ),
         child: Row(
           children: [
+            Icon(categoryIcon(category.icon),
+                size: 20, color: scheme.primary),
+            const SizedBox(width: 8),
             Expanded(
               flex: 5,
               child: Padding(
