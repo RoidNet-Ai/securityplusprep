@@ -236,6 +236,15 @@ if adb shell dumpsys input_method 2>/dev/null | grep -q "mInputShown=true"; then
   adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
   sleep 2
 fi
+# A focused field carries a blinking caret into the frame, which the review
+# rejects. Opening one result and coming back leaves the query in place with the
+# field unfocused.
+if ui_has "Start practice"; then
+  tap_first_option || true
+  sleep 2
+  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+  sleep 2
+fi
 if ui_has "Start practice"; then
   shot 22_search_en
   dump_ui 22
@@ -347,6 +356,14 @@ ar_search_shot() {
   adb shell input text "which"
   sleep 4
   if adb shell dumpsys input_method 2>/dev/null | grep -q "mInputShown=true"; then
+    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+    sleep 2
+  fi
+  if ui_has "ابدأ التدريب"; then
+    # Drop the caret the same way as the English capture: open a result, come
+    # back, keep the query.
+    tap_first_option || true
+    sleep 2
     adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
     sleep 2
   fi

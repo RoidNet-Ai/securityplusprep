@@ -12,7 +12,7 @@ dump where the first tile actually is.
 import re
 import sys
 
-MIN_CHARS = 15
+MIN_CHARS = 40
 MIN_HEIGHT = 80
 MIN_TOP = 400
 
@@ -36,6 +36,8 @@ def main(path):
             continue
         left, top, right, bottom = (int(b.group(i)) for i in (1, 2, 3, 4))
         if bottom - top < MIN_HEIGHT or top < MIN_TOP:
+            continue
+        if right - left < 700:
             continue
         if best is None or top < best[0]:
             best = (top, (left + right) // 2, top, bottom)
