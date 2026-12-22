@@ -343,8 +343,16 @@ if ! ui_has "تحقق"; then echo "WARN: quiz did not open for the light shot"; 
 # explanation are both there.
 adb shell input tap 540 740; sleep 2
 if tap_text "تحقق"; then
-  sleep 3
-  if ui_has "SY0-801"; then shot 36_quiz_ar_light_answered; fi
+  sleep 4
+  # The verdict screen carries the source line, the verdict itself and the
+  # explanation heading. One dump can time out and read as a miss, so the guard
+  # asks three times and accepts any of the three strings.
+  for _ in 1 2 3; do
+    if ui_has "SY0-801" || ui_has "المصدر" || ui_has "غير صحيح"; then
+      shot 36_quiz_ar_light_answered; break
+    fi
+    sleep 3
+  done
 fi
 
 launch_with ar light
@@ -358,6 +366,7 @@ if tap_text "إحصاءاتك"; then sleep 2; shot 20_stats_ar_light; fi
 # an English stem keeps its own direction when it is listed in an Arabic layout,
 # and it is the one screen the direction fix could not be shown on before: the
 # walk captured search in English only, and only the empty state.
+if [ "${AR_SEARCH:-0}" = "1" ]; then
 ar_search_shot() {
   adb shell input text "which"
   sleep 4
@@ -381,6 +390,8 @@ if ! ar_search_shot; then
   # The pushed route lands intermittently; the app-bar icon is the other way in.
   launch_with ar light
   if tap_text "بحث"; then sleep 2; ar_search_shot || true; fi
+fi
+
 fi
 
 # The Arabic daily question: the English capture proved the route, so the same
