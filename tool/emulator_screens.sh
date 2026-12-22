@@ -184,7 +184,18 @@ ar_answer_shot() {
       done
       # The tablet's landscape rail has no tab to tap; open the list by route.
       if ! ui_has "الأسئلة الخاطئة"; then launch_with ar light /review; fi
-      tap_first_option || true
+      if ! tap_first_option; then
+        # The wide review list exposes each row as a clickable container with
+        # no text node of its own, so no tile can be found there. The quiz
+        # opens a question with the tiles the phone taps, and the screen after
+        # the verdict is the same one either way.
+        launch_with ar light /quiz
+        if ! tap_first_option; then
+          # Still nothing: take the first tile by place, then confirm the
+          # submit button that a selection brings up before going further.
+          adb shell input tap $(( DEV_W / 2 )) $(( 700 * DEV_H / 2400 ))
+        fi
+      fi
       sleep 4
       if ui_has "تحقق"; then
         [ "$DEV_W" -lt 1300 ] && adb shell input tap 540 740; sleep 2
@@ -242,11 +253,17 @@ tap_first_option() {
   # The answer tiles are the long, clickable text nodes under the question. A
   # fixed tap coordinate works on the English layout and misses on the Arabic
   # one, where the question wraps to more lines and the tiles sit lower.
-  timeout 25 adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1
-  timeout 20 adb pull /sdcard/ui2.xml /tmp/ui2.xml >/dev/null 2>&1
+  # A wide screen dumps slower than a phone one, and a dump that times out
+  # reads as "no tile on this screen".
+  timeout 45 adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1
+  timeout 25 adb pull /sdcard/ui2.xml /tmp/ui2.xml >/dev/null 2>&1
   local x y
   read -r x y < <(python3 "$(dirname "$0")/tap_first_option.py" /tmp/ui2.xml) || true
-  if [ -z "${x:-}" ]; then echo "no option found"; return 1; fi
+  if [ -z "${x:-}" ]; then
+    # Keep the dump with the captures so a miss can be read instead of guessed.
+    cp /tmp/ui2.xml "$OUT/ui2_failed_$(date +%s).xml" 2>/dev/null || true
+    echo "no option found"; return 1
+  fi
   adb shell input tap "$x" "$y"
   sleep 2
 }
@@ -436,7 +453,9 @@ shot_after_nav nav_home_rtl "أضعف مجال" 15_home_ar_after || true
 # title.
 stats_tapped=0
 if [ "$DEV_W" -gt 1300 ]; then
-  adb shell input tap $(( 219 * DEV_W / 2560 )) $(( 111 * DEV_H / 1600 )) && stats_tapped=1
+  # The wide home keeps its statistics behind an icon; the screen has its own
+  # route, which is the same screen without a blind tap.
+  launch_with ar light /stats && stats_tapped=1
 else
   tap_text "إحصاءاتك" && stats_tapped=1
 fi
