@@ -359,6 +359,18 @@ launch_with ar light
 nav_practice_rtl; shot 17_practice_ar_light
 nav_exam_rtl; shot 18_exam_ar_light
 nav_review_rtl; shot 19_review_ar_light
+
+# The answered question, reached the way a person reaches one: open a missed
+# question from the review list, answer it, and keep the verdict. The tap on the
+# option is the row the Arabic layout puts the first answer on.
+tap_first_option || true
+sleep 4
+if ui_has "تحقق"; then
+  adb shell input tap 540 740; sleep 2
+  tap_text "تحقق" || true
+  sleep 4
+  shot 36_quiz_ar_light_answered
+fi
 nav_home_rtl
 if tap_text "إحصاءاتك"; then sleep 2; shot 20_stats_ar_light; fi
 

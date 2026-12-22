@@ -271,7 +271,32 @@ class _QuizPageState extends ConsumerState<QuizPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(config.title),
+          // The countdown lives in the title row, not in the actions: with the
+          // title, two icon buttons and the clock all in the bar, the actions
+          // row ran past the screen edge in Arabic and the clock was cut in
+          // half. In the title row the title takes what is left and ellipsizes,
+          // so the clock is always whole, in both directions.
+          title: Row(
+            children: [
+              Expanded(
+                child: Text(config.title,
+                    maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
+              if (_secondsLeft != null)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 12),
+                  child: Text(
+                    _fmtTime(_secondsLeft!),
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: (_secondsLeft! < 60)
+                          ? AppColors.wrong(context)
+                          : Theme.of(context).colorScheme.onSurface,
+                    ),
+                  ),
+                ),
+            ],
+          ),
           actions: [
             IconButton(
               tooltip: context.tr('glossaryTitle'),
@@ -289,21 +314,6 @@ class _QuizPageState extends ConsumerState<QuizPage> {
               onPressed: () =>
                   ref.read(progressProvider.notifier).toggleBookmark(q.id),
             ),
-            if (_secondsLeft != null)
-              Padding(
-                padding: const EdgeInsets.only(right: 16),
-                child: Center(
-                  child: Text(
-                    _fmtTime(_secondsLeft!),
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: (_secondsLeft! < 60)
-                          ? AppColors.wrong(context)
-                          : Theme.of(context).colorScheme.onSurface,
-                    ),
-                  ),
-                ),
-              ),
           ],
         ),
         body: PageBody(maxWidth: 1100, child: Column(
