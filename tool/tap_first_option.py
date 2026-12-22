@@ -17,6 +17,21 @@ MIN_HEIGHT = 80
 MIN_TOP = 400
 
 
+def label(tag):
+    """The words on a node: its text, or its content-desc when it has none.
+
+    The tablet's answer tiles carry no text attribute at all: the answer is the
+    tile's content-desc. A pass that reads text only finds no tile on that
+    layout, which is how the wide walk kept reporting "no option found" on a
+    screen showing four of them.
+    """
+    t = re.search(r'text="([^"]*)"', tag)
+    if t and t.group(1).strip():
+        return t.group(1)
+    d = re.search(r'content-desc="([^"]*)"', tag)
+    return d.group(1) if d else ""
+
+
 def main(path):
     try:
         xml = open(path, encoding="utf-8", errors="ignore").read()
@@ -72,6 +87,26 @@ def main(path):
                 tl >= left and tr <= right and tt >= top and tb <= bottom
                 for tl, tt, tr, tb in texts)
             if not inside:
+                continue
+            if best is None or top < best[0]:
+                best = (top, (left + right) // 2, top, bottom)
+    if best is None:
+        # A wide question screen puts each answer in a full-width tile that has
+        # no text attribute: the answer is the tile's content-desc. Every pass
+        # above reads text only, so the tablet answered-question step found no
+        # option on a screen showing four of them. The tiles are wide and sit
+        # under the question; the chrome above them (back, glossary, save, read
+        # aloud) is narrower and higher up, and the topmost one is the answer.
+        for m in re.finditer(r"<node[^>]*>", xml):
+            tag = m.group(0)
+            if 'clickable="true"' not in tag:
+                continue
+            words = label(tag)
+            b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+            if not (words and b):
+                continue
+            left, top, right, bottom = (int(b.group(i)) for i in (1, 2, 3, 4))
+            if top < MIN_TOP or bottom - top < 60 or right - left < 700:
                 continue
             if best is None or top < best[0]:
                 best = (top, (left + right) // 2, top, bottom)
