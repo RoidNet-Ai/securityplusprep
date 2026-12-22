@@ -73,6 +73,11 @@ TABLET = [
 
 WALKS = {"en": EN, "ar": AR, "tablet": TABLET}
 
+# A screen the set no longer draws a frame from. The walk still tries it (the
+# search creative asset uses it when it lands), but a pass that does not reach
+# it must not block the eight frames that do not need it.
+OPTIONAL = {"en": set(), "ar": {"09_search.png"}, "tablet": set()}
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -83,6 +88,7 @@ def main():
     args = ap.parse_args()
 
     plan = WALKS[args.lang]
+    optional = OPTIONAL[args.lang]
     chosen, missing = {}, []
     for screen, candidates in plan:
         for cand in candidates:
@@ -91,7 +97,8 @@ def main():
                 chosen[screen] = cand
                 break
         else:
-            missing.append((screen, candidates))
+            if screen not in optional:
+                missing.append((screen, candidates))
 
     for screen, cand in chosen.items():
         print(f"{screen:18s} <- {cand}")
@@ -104,6 +111,8 @@ def main():
     if len(set(used)) != len(used):
         sys.exit("a capture was used for two frames")
 
+    for screen in sorted(optional - set(chosen)):
+        print(f"optional {screen}: no capture this pass")
     if args.check_only:
         return
     os.makedirs(args.dst, exist_ok=True)

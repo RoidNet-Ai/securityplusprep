@@ -475,9 +475,16 @@ EIGHT_PLAN = [("04_exam.png", 0, False), ("02_quiz.png", 1, True),
 # guard has never once matched in Arabic (it matches on every English run). The
 # frame in the previous set was a widget render, and a render is exactly what the
 # review ruled out, so it is not kept to hold the count at eight.
-AR_KEYS = ["1_exam", "3_stats", "4_daily", "5_practice",
+# Eight, with the answered question back in the set. It is a real capture now:
+# the walk opens a question it got wrong from the review list, taps the option
+# and «تحقق», and the screen shows the wrong option marked, the right one marked,
+# the verdict and its explanation. The search screen stays out (its results list
+# keeps the field focused, so the frame carries a caret) and the practice list
+# keeps that slot.
+AR_KEYS = ["1_exam", "2_quiz", "3_stats", "4_daily", "5_practice",
            "6_mock", "7_dark", "8_review"]
-AR_PLAN = [EIGHT_PLAN[0]] + EIGHT_PLAN[2:4] + [("06_practice.png", 5, False)] + EIGHT_PLAN[5:]
+AR_PLAN = [EIGHT_PLAN[0], EIGHT_PLAN[1]] + EIGHT_PLAN[2:4] + \
+    [("06_practice.png", 5, False)] + EIGHT_PLAN[5:]
 
 # The glossary screen focuses its search field when it opens, so its frame
 # carries a blinking caret over an empty field. The review screen makes the
