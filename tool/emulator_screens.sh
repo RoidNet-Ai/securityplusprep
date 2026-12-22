@@ -620,5 +620,26 @@ for pair in "practice|أوضاع سريعة|17b_practice_ar_light" \
   done
 done
 
+# The practice list's own end leaves the last line of the row above peeking
+# under the app bar by a few pixels, and the list cannot scroll further: eight
+# upward drags from its end return the same frame, and every stop below the end
+# cuts a row at the bottom bar instead. The length of the list is what decides
+# where its end falls, so a domain row is opened inline and the list is scrolled
+# to its end again: a different length, a different stop. The capture is kept
+# only while the practice screen is still the screen on display.
+launch_with ar light /practice
+wait_node "أوضاع سريعة" 45 || true
+if tap_text "المفاهيم الأمنية العامة"; then
+  sleep 3
+  if ui_has "أوضاع سريعة" && ! ui_has "تحقق"; then
+    for i in 1 2 3 4 5 6; do
+      adb shell input swipe $(( DEV_W / 2 )) $(( 1200 * DEV_H / 1600 )) \
+        $(( DEV_W / 2 )) $(( 400 * DEV_H / 1600 )) 250 >/dev/null 2>&1 || true
+      sleep 1
+    done
+    if ui_has "أوضاع سريعة"; then shot 17d_practice_ar_light; fi
+  fi
+fi
+
 echo "--- screens ---"
 ls -l "$OUT"
