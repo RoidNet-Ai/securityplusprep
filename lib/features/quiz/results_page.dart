@@ -9,6 +9,7 @@ import '../../core/data/question_repository.dart';
 import '../../core/monetization/free_tier.dart';
 import '../../core/state/app_state.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/l10n/source_text.dart';
 import '../../core/l10n/explanation_text.dart';
 import '../../core/l10n/plural.dart';
 import '../../core/theme/app_theme.dart';
@@ -146,7 +147,7 @@ class ResultsPage extends ConsumerWidget {
                           style: Theme.of(context).textTheme.bodySmall),
                       const SizedBox(height: 6),
                       Text(
-                        '${context.tr('sourceLabel')}: ${outcome.config.questions[i].source}',
+                        '${context.tr('sourceLabel')}: ${localizedSource(outcome.config.questions[i].source, Localizations.localeOf(context).languageCode)}',
                         style: Theme.of(context).textTheme.labelSmall,
                       ),
                     ],
