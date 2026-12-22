@@ -14,6 +14,9 @@ on:
       out_dir:
         description: 'Where the captures land'
         default: 'emulator-shots'
+      skip_extra:
+        description: '1 skips the paywall, welcome and Spanish frames, which no store set uses'
+        default: '1'
 
 concurrency:
   group: emulator-screens
@@ -54,7 +57,7 @@ jobs:
           emulator-boot-timeout: 600
           script: |
             adb install -r build/app/outputs/flutter-apk/app-debug.apk
-            OUT=${{ inputs.out_dir || 'emulator-shots' }} bash tool/emulator_screens.sh
+            SKIP_EXTRA=${{ inputs.skip_extra || '1' }} OUT=${{ inputs.out_dir || 'emulator-shots' }} bash tool/emulator_screens.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:

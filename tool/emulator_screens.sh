@@ -9,7 +9,13 @@ mkdir -p "$OUT"
 
 shot() {
   dismiss_system_dialogs
-  adb exec-out screencap -p > "$OUT/$1.png"; echo "captured $1";
+  # A screencap that never returns stalls every frame behind it; the run that
+  # hit the 60 minute cap stopped exactly here.
+  if timeout 40 adb exec-out screencap -p > "$OUT/$1.png"; then
+    echo "captured $1"
+  else
+    echo "screencap failed for $1"; rm -f "$OUT/$1.png"
+  fi
 }
 
 # Wait until our activity is the focused window (dismisses stray dialogs).
@@ -335,7 +341,7 @@ if ! ui_has "تحقق"; then echo "WARN: quiz did not open for the light shot"; 
 # The answered state, the same one the English set uses on its second frame:
 # tap the first option, submit, and keep the frame only if the verdict and the
 # explanation are both there.
-tap_first_option || true
+adb shell input tap 540 740; sleep 2
 if tap_text "تحقق"; then
   sleep 3
   if ui_has "SY0-801"; then shot 36_quiz_ar_light_answered; fi
@@ -400,6 +406,7 @@ seed_progress ar
 launch_with ar light
 nav_settings_rtl; shot 13_settings_ar_light
 
+if [ "${SKIP_EXTRA:-0}" != "1" ]; then
 # ---- Purchase screen: the paywall a locked item opens ----------------------
 # An emulator has no Play Store, so the plan cards here carry placeholder
 # prices from a debug-only path. The layout, copy and tap targets are the real
@@ -427,6 +434,7 @@ seed_progress es
 launch_with es dark
 shot 27_home_es
 if tap_text "Practicar este dominio"; then sleep 3; shot 28_quiz_es; fi
+fi
 
 
 
