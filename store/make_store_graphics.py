@@ -341,7 +341,7 @@ T = {'en': {'h': [('Pass your', 'Security+ exam'), ('Every answer', 'explained')
         'fg2': '2,300+ preguntas originales'}}
 
 AR_SLIDES = ["1_exam", "2_quiz", "3_stats", "4_daily", "5_search",
-             "6_mock", "7_dark", "8_glossary"]
+             "6_mock", "7_dark", "8_review"]
 
 
 def frames_ar():
