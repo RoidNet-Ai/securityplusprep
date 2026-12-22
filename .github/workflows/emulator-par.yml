@@ -1,0 +1,63 @@
+# Real-device proof: boots an Android emulator, installs the app, walks the
+# main flow and captures screenshots from the running app.
+# Manual only (workflow_dispatch): the owner pays per Actions minute on a
+# private repo, so this never runs on push. This copy carries no concurrency
+# group, so a phone pass and a tablet pass can run at the same time instead of
+# one waiting out the other's hour.
+name: Emulator screens (parallel passes)
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'AVD profile: pixel_6 for the phone set, pixel_tablet for the iPad set'
+        default: 'pixel_6'
+      out_dir:
+        description: 'Where the captures land'
+        default: 'emulator-shots'
+      skip_extra:
+        description: '1 skips the paywall, welcome and Spanish frames, which no store set uses'
+        default: '1'
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    # A tablet AVD boots slower than a phone one and the walk is the same length.
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --debug
+      # KVM is required for a fast boot; GitHub's Linux runners expose it.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Boot emulator, install and capture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default   # AOSP image: no Pixel Launcher to throw "isn't responding" dialogs
+          arch: x86_64
+          profile: ${{ inputs.profile || 'pixel_6' }}
+          disable-animations: true
+          emulator-boot-timeout: 600
+          script: |
+            adb install -r build/app/outputs/flutter-apk/app-debug.apk
+            SKIP_EXTRA=${{ inputs.skip_extra || '1' }} OUT=${{ inputs.out_dir || 'emulator-shots' }} bash tool/emulator_screens.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: securityplusprep-emulator-screens-${{ inputs.profile || 'pixel_6' }}
+          path: ${{ inputs.out_dir || 'emulator-shots' }}/
+          if-no-files-found: warn
