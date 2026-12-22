@@ -770,23 +770,32 @@ class _MatchEditor extends StatelessWidget {
                       child: Text(question.pairs[left][0],
                           textDirection: TextDirection.ltr)),
                   const SizedBox(width: 10),
-                  DropdownButton<int>(
-                    value: selection[left],
-                    hint: Text(context.tr('matchPick')),
-                    underline: const SizedBox.shrink(),
-                    items: [
-                      for (final r in rightsOrder)
-                        DropdownMenuItem<int>(
-                          value: r,
-                          child: Text(question.pairs[r][1],
-                              textDirection: TextDirection.ltr),
-                        ),
-                    ],
-                    onChanged: showResult
-                        ? null
-                        : (v) {
-                            if (v != null) onPick(left, v);
-                          },
+                  // The right-hand values are full sentences. Given its own
+                  // intrinsic width the menu pushed the row 107px past the
+                  // card and drew the overflow stripes over the screen (the
+                  // Arabic mock capture, musa #3). It gets half the row and
+                  // ellipsizes instead of overflowing.
+                  Flexible(
+                    child: DropdownButton<int>(
+                      value: selection[left],
+                      isExpanded: true,
+                      hint: Text(context.tr('matchPick')),
+                      underline: const SizedBox.shrink(),
+                      items: [
+                        for (final r in rightsOrder)
+                          DropdownMenuItem<int>(
+                            value: r,
+                            child: Text(question.pairs[r][1],
+                                textDirection: TextDirection.ltr,
+                                overflow: TextOverflow.ellipsis),
+                          ),
+                      ],
+                      onChanged: showResult
+                          ? null
+                          : (v) {
+                              if (v != null) onPick(left, v);
+                            },
+                    ),
                   ),
                 ],
               ),
