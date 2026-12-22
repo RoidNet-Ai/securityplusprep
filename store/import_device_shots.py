@@ -49,6 +49,9 @@ AR = [
     ("13_mock.png", ["30_fullmock_t0_ar.png"]),
     ("10_review.png", ["19_review_ar_light.png"]),
     ("07_dark_quiz.png", ["07_quiz_ar.png"]),
+    # The Arabic set's fifth frame: the search screen is out of it (the field
+    # keeps focus and the caret shows), so the practice list takes the slot.
+    ("06_practice.png", ["17_practice_ar_light.png"]),
 ]
 
 WALKS = {"en": EN, "ar": AR}

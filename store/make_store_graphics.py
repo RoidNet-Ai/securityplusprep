@@ -354,6 +354,7 @@ AR_SLIDES = ["1_exam", "2_quiz", "3_stats", "4_daily", "5_search",
              "6_mock", "7_dark", "8_review"]
 
 
+
 def frames_ar():
     """The Arabic set: eight frames, from screens that never print «مجاني».
 
@@ -367,7 +368,7 @@ def frames_ar():
     where it belongs anyway: it says the questions are original practice and
     not the exam's own, and that the questions are in English.
     """
-    return _compose("ar", EIGHT_PLAN, AR_SLIDES)
+    return _compose("ar", AR_PLAN, AR_KEYS)
 
 
 def play(lang):
@@ -396,10 +397,10 @@ def play_ar():
     os.makedirs(dst, exist_ok=True)
     for old in glob.glob(os.path.join(dst, "*.png")):
         os.remove(old)
-    for i, key in enumerate(AR_SLIDES, start=1):
+    for i, key in enumerate(AR_KEYS, start=1):
         shutil.copyfile(os.path.join(OUT, f"ar_{key}.png"),
                         os.path.join(dst, f"{i:02d}.png"))
-    print("play ar", len(AR_SLIDES))
+    print("play ar", len(AR_KEYS))
 
 
 def _compose(lang, plan, keys):
@@ -464,6 +465,15 @@ EIGHT_PLAN = [("04_exam.png", 0, False), ("02_quiz.png", 1, True),
               ("05_stats.png", 3, False), ("11_daily.png", 9, False),
               ("09_search.png", 6, False), ("13_mock.png", 2, False),
               ("07_dark_quiz.png", 10, False), ("10_review.png", 8, False)]
+# The Arabic set keeps the same eight topics except the search screen: its
+# results list exposes no clickable node, so the field cannot be unfocused and
+# the frame carries a text cursor. The practice list takes that slot, and with
+# the Pro seed it no longer prints the free/locked split that kept it out of the
+# set before.
+AR_KEYS = ["1_exam", "2_quiz", "3_stats", "4_daily", "5_practice",
+           "6_mock", "7_dark", "8_review"]
+AR_PLAN = EIGHT_PLAN[:4] + [("06_practice.png", 5, False)] + EIGHT_PLAN[5:]
+
 # The glossary screen focuses its search field when it opens, so its frame
 # carries a blinking caret over an empty field. The review screen makes the
 # same point with a populated list and no caret.
