@@ -5,7 +5,7 @@ import hashlib
 import os
 import re
 import shutil, sys
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1080, 1920
 # Every coordinate below is written in the 1080x1920 design space. Apple takes
@@ -637,6 +637,42 @@ def wide(lang, w, h, out_path, shot="01_home.png"):
     print("wrote", out_path, "device", pw, "x", ph, "of", w, h)
 
 
+def _bar_white_frac(a, y):
+    """Share of a row that is the system navigation bar's own white."""
+    row = a.crop((0, y, a.width, y + 1))
+    r, g, b = row.split()
+    m = ImageChops.multiply(r.point(lambda v: 255 if v >= 246 else 0),
+                            g.point(lambda v: 255 if v >= 246 else 0))
+    m = ImageChops.multiply(m, b.point(lambda v: 255 if v >= 252 else 0))
+    return m.histogram()[255] / a.width
+
+
+def app_window_bottom(img):
+    """The last row of the app's own window in a tablet capture.
+
+    A fixed fraction of the height is not safe: the light captures end their
+    window at y=1464 and the dark ones at y=1480, and the system gesture bar
+    under it is the same white on both. A flat 1490px crop therefore left an
+    11px white strip along the bottom of every dark frame - a system bar, not
+    the app, glaring under a dark theme. The bar is the last band of the
+    system's own white, so the crop is that band's first row: the window's
+    bottom, with the launcher's taskbar and navigation row below it gone.
+    """
+    a = img.convert("RGB")
+    h = a.height
+    # The gesture bar is the first run of the system's white above the
+    # launcher's taskbar; the taskbar's own row of icons sits under it, so the
+    # band is found from the top of the chrome, not the bottom of the image.
+    for y in range(max(0, h - 300), h - 8):
+        if _bar_white_frac(a, y) <= 0.98:
+            continue
+        if _bar_white_frac(a, y - 1) > 0.98:
+            continue                  # not the top of the band
+        if all(_bar_white_frac(a, y + k) > 0.98 for k in range(1, 9)):
+            return y
+    return h                          # no system bar in this capture
+
+
 def tablet_frames(lang):
     """iPad frames: the copy across the top, the app's own tablet layout on a
     tablet body filling the frame under it. Same topics as the phone set, each
@@ -688,7 +724,7 @@ def tablet_frames(lang):
         # chrome, not the app, and a store image may not show them, so the
         # capture is cut where the app's window ends.
         shot_img = shot_img.crop(
-            (0, 0, shot_img.width, int(shot_img.height * 1490 / 1600)))
+            (0, 0, shot_img.width, app_window_bottom(shot_img)))
         bz = s(26)
         avail_h = H - head_bottom - s(70) - s(70) - 2 * bz
         if idx == 5:
