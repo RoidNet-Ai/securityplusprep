@@ -59,7 +59,7 @@ AR = [
 # is not clean: the results list keeps the field focused and the frame carries a
 # caret, which the review rejects.
 TABLET = [
-    ("01_home.png", ["11_home_ar_light.png"]),
+    ("01_home.png", ["15_home_ar_after.png", "11_home_ar_light.png"]),
     ("02_quiz.png", ["36_quiz_ar_light_answered.png"]),
     ("04_exam.png", ["18_exam_ar_light.png"]),
     ("05_stats.png", ["20_stats_ar_light.png"]),

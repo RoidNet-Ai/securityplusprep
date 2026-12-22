@@ -131,6 +131,20 @@ nav_exam_rtl() { nav_tap $(( 538 * DEV_W / 1080 )) "الاختبار" "Exam"; }
 nav_review_rtl() { nav_tap $(( 324 * DEV_W / 1080 )) "المراجعة" "Review"; }
 nav_settings_rtl() { nav_tap $(( 113 * DEV_W / 1080 )) "الإعدادات" "Settings"; }
 
+# Navigate, then keep the frame only when the screen it should have opened is
+# actually on display. A uiautomator dump can time out and read as a miss, so
+# the tap is retried; a shot with no guard is how the tablet pass came back with
+# three frames of the home screen.
+shot_after_nav() { # nav function, a string only the destination carries, shot name
+  local nav=$1 needle=$2 name=$3
+  for _ in 1 2 3; do
+    "$nav"; sleep 3
+    if ui_has "$needle"; then shot "$name"; return 0; fi
+  done
+  echo "WARN: $name never reached its screen"
+  return 1
+}
+
 # Is a string on screen right now? Used to confirm a tap really landed.
 ui_has() {
   local needle="$1" xml=/tmp/ui_has.xml
@@ -356,9 +370,9 @@ if tap_text "تحقق"; then
 fi
 
 launch_with ar light
-nav_practice_rtl; shot 17_practice_ar_light
-nav_exam_rtl; shot 18_exam_ar_light
-nav_review_rtl; shot 19_review_ar_light
+shot_after_nav nav_practice_rtl "أوضاع سريعة" 17_practice_ar_light || true
+shot_after_nav nav_exam_rtl "مدى الاختيار" 18_exam_ar_light || true
+shot_after_nav nav_review_rtl "الأسئلة الخاطئة" 19_review_ar_light || true
 
 # The answered question, reached the way a person reaches one: open a missed
 # question from the review list, answer it, and keep the verdict. The tap on the
@@ -371,7 +385,10 @@ if ui_has "تحقق"; then
   sleep 4
   shot 36_quiz_ar_light_answered
 fi
-nav_home_rtl
+# The home screen again, after the answering above: its weakest-domain figure
+# moves when a question is answered, so the frame that ships next to the stats
+# screen has to be taken after that, not before it.
+shot_after_nav nav_home_rtl "أضعف مجال" 15_home_ar_after || true
 if tap_text "إحصاءاتك"; then sleep 2; shot 20_stats_ar_light; fi
 
 # The same search inside the Arabic screen. This is the frame that shows whether
