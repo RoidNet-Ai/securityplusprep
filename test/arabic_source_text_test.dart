@@ -42,8 +42,11 @@ void main() {
   test('open/locked counts carry no free wording in any locale', () {
     final table = Strings.debugTable;
     expect(table['ar']!['freeLockedCounts'], isNot(contains('مجاني')));
-    expect(table['en']!['freeLockedCounts']!.toLowerCase(),
-        isNot(contains('free')));
+    // Strip the {free}/{locked} placeholders before checking the wording.
+    final en = table['en']!['freeLockedCounts']!
+        .replaceAll(RegExp(r'\{\w+\}'), '')
+        .toLowerCase();
+    expect(en, isNot(contains('free')));
     expect(table['es']!['freeLockedCounts'], isNot(contains('gratis')));
   });
 }
