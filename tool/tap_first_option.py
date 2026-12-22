@@ -42,6 +42,40 @@ def main(path):
         if best is None or top < best[0]:
             best = (top, (left + right) // 2, top, bottom)
     if best is None:
+        # A wide screen lays the list out as full-width rows: the question text
+        # sits inside a clickable row that carries no text of its own, so the
+        # strict pass finds nothing and the tablet answered-question frame was
+        # never reached. Take the topmost clickable row that contains a long
+        # text node - the row, never the short "start practice" button above
+        # it, which would open a session instead of a question.
+        texts = []
+        for m in re.finditer(r"<node[^>]*>", xml):
+            tag = m.group(0)
+            t = re.search(r'text="([^"]*)"', tag)
+            b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+            if not (t and b):
+                continue
+            if len(t.group(1)) < 25:
+                continue
+            texts.append(tuple(int(b.group(i)) for i in (1, 2, 3, 4)))
+        for m in re.finditer(r"<node[^>]*>", xml):
+            tag = m.group(0)
+            if 'clickable="true"' not in tag:
+                continue
+            b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+            if not b:
+                continue
+            left, top, right, bottom = (int(b.group(i)) for i in (1, 2, 3, 4))
+            if bottom - top < 60 or right - left < 500:
+                continue
+            inside = any(
+                tl >= left and tr <= right and tt >= top and tb <= bottom
+                for tl, tt, tr, tb in texts)
+            if not inside:
+                continue
+            if best is None or top < best[0]:
+                best = (top, (left + right) // 2, top, bottom)
+    if best is None:
         return 1
     print(best[1], (best[2] + best[3]) // 2)
     return 0

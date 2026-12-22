@@ -430,7 +430,20 @@ ar_answer_shot || true
 # moves when a question is answered, so the frame that ships next to the stats
 # screen has to be taken after that, not before it.
 shot_after_nav nav_home_rtl "أضعف مجال" 15_home_ar_after || true
-if tap_text "إحصاءاتك"; then sleep 2; shot 20_stats_ar_light; fi
+# The wide home has no "your statistics" card: on a tablet the same screen
+# opens from the chart button in the home page's top corner, so that is where
+# the tap goes there, and the frame is still kept only behind the screen's own
+# title.
+stats_tapped=0
+if [ "$DEV_W" -gt 1300 ]; then
+  adb shell input tap $(( 219 * DEV_W / 2560 )) $(( 111 * DEV_H / 1600 )) && stats_tapped=1
+else
+  tap_text "إحصاءاتك" && stats_tapped=1
+fi
+if [ "$stats_tapped" = 1 ]; then
+  sleep 3
+  if ui_has "إحصاءاتك"; then shot 20_stats_ar_light; fi
+fi
 
 # The same search inside the Arabic screen. This is the frame that shows whether
 # an English stem keeps its own direction when it is listed in an Arabic layout,
