@@ -78,6 +78,14 @@ def shot_path(shot, lang):
             print("WARN: using", cand, "for", shot)
             return cand
     raise FileNotFoundError(shot)
+
+
+def has_shot(shot, lang):
+    """Whether this frame's own screen was captured, with no fallback: a frame
+    is in a set because its screen was captured, never because another screen
+    was there to stand in for it."""
+    return (os.path.exists(os.path.join(SH, lang, shot)) or
+            os.path.exists(os.path.join(SH, shot)))
 NAVY = (8, 36, 94); BLUE = (21, 101, 192); BRIGHT = (41, 139, 255)
 AMBER = (255, 191, 59); WHITE = (255, 255, 255); INK = (14, 30, 60)
 GREEN = (27, 115, 64)
@@ -591,6 +599,19 @@ SLIDES = ["1_hook", "2_explained", "3_exam", "4_progress", "5_trust",
 TABLET_SLIDES = [k for k in SLIDES if k != "2_explained"]
 
 
+def tablet_keys(lang):
+    """The tablet set's frame names, in order.
+
+    The answered question is the tenth frame. The tablet walk reaches it now,
+    and while its capture is missing the set is the nine screens that were
+    captured: the slot is left out rather than filled with another screen.
+    """
+    keys = list(TABLET_SLIDES)
+    if has_shot("02_quiz_answered.png", lang):
+        keys.insert(1, "2_explained")
+    return keys
+
+
 def wide(lang, w, h, out_path, shot="01_home.png"):
     """Header and search art: the copy in one column, the app's screen in the
     other. The device is as tall as the frame allows (it is the subject), sits
@@ -690,13 +711,23 @@ def tablet_frames(lang):
     # its results list keeps the field focused, so the frame carries a caret.
     # The review list takes the slot, under the headline about the questions
     # answered wrong, and the domains list takes "one domain at a time".
-    shots = [("01_home.png", t["h"][0]),
-             ("04_exam.png", t["h"][5]), ("05_stats.png", t["h"][3]),
-             ("06_practice.png", t["h"][4]), ("13_mock.png", t["h"][2]),
-             ("11_daily.png", t["h"][9]), ("10_review.png", t["h"][8]),
-             ("08_dark_home.png", t["h"][10]),
-             ("07_dark_quiz.png", ("تدرّب", "في الوضع الليلي"))]
+    shots = [("01_home.png", t["h"][0])]
+    # The answered question is the tenth frame, and it is only in the set when
+    # the walk actually captured it: a missing capture takes the slot out rather
+    # than filling it with a screen that is already in the set.
+    if has_shot("02_quiz_answered.png", lang):
+        shots.append(("02_quiz_answered.png", t["h"][1]))
+    shots += [("04_exam.png", t["h"][5]), ("05_stats.png", t["h"][3]),
+              ("06_practice.png", t["h"][4]), ("13_mock.png", t["h"][2]),
+              ("11_daily.png", t["h"][9]), ("10_review.png", t["h"][8]),
+              ("08_dark_home.png", t["h"][10]),
+              ("07_dark_quiz.png", ("تدرّب", "في الوضع الليلي"))]
+    keys = tablet_keys(lang)
+    if len(keys) != len(shots):
+        raise SystemExit(
+            f"tablet frames: {len(shots)} shots but {len(keys)} frame names")
     for idx, (shot, lines) in enumerate(shots, start=1):
+        key = keys[idx - 1]
         b = bg()
         d = ImageDraw.Draw(b)
         tx0, tx1 = W * 0.06, W * 0.94
@@ -727,7 +758,7 @@ def tablet_frames(lang):
             (0, 0, shot_img.width, app_window_bottom(shot_img)))
         bz = s(26)
         avail_h = H - head_bottom - s(70) - s(70) - 2 * bz
-        if idx == 5:
+        if key == "5_trust":
             # the honesty note sits under the device on this frame; reserve its
             # line so the device cannot push it onto the bottom edge
             avail_h -= s(90)
@@ -744,10 +775,10 @@ def tablet_frames(lang):
         m = Image.new("L", (dw, dh), 0)
         ImageDraw.Draw(m).rounded_rectangle([0, 0, dw, dh], s(24), fill=255)
         b.paste(shot_img, (dx, top), m)
-        if idx == 5:
+        if key == "5_trust":
             nf = F(lang, s(34), heavy=False)
             draw_center(ImageDraw.Draw(b), H - s(120), t["note"], nf, (225, 238, 255), lang)
-        save(b, f"{lang}_{(TABLET_SLIDES if DEVICE == 'tablet' else SLIDES)[idx - 1]}.png")
+        save(b, f"{lang}_{key}.png")
 
 
 def apple_ar():
@@ -777,7 +808,7 @@ def apple_ar():
         # (review on musa #3): it keeps the ten frames it already has.
         # The tablet set has no answered-question frame, so its keys are the
         # phone set's without the one that frame filled.
-        keys = TABLET_SLIDES if kind == "tablet" else AR_SLIDES
+        keys = tablet_keys("ar") if kind == "tablet" else AR_SLIDES
         for old in glob.glob(os.path.join(dst, "*.png")):
             os.remove(old)
         for i, key in enumerate(keys, start=1):
