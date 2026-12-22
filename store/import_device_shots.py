@@ -59,15 +59,15 @@ AR = [
 # is not clean: the results list keeps the field focused and the frame carries a
 # caret, which the review rejects.
 TABLET = [
-    ("01_home.png", ["11_home_ar_light.png", "01_home_en.png"]),
+    ("01_home.png", ["11_home_ar_light.png"]),
     ("02_quiz.png", ["36_quiz_ar_light_answered.png"]),
     ("04_exam.png", ["18_exam_ar_light.png"]),
     ("05_stats.png", ["20_stats_ar_light.png"]),
     ("06_practice.png", ["17_practice_ar_light.png"]),
-    ("09_search.png", ["33_search_results_ar_light.png"]),
+    ("13_mock.png", ["30_fullmock_t0_ar.png"]),
     ("11_daily.png", ["34_daily_ar.png"]),
-    ("10_settings.png", ["13_settings_ar_light.png", "04_settings_en.png"]),
-    ("08_dark_home.png", ["06_home_ar.png", "01_home_en.png"]),
+    ("10_review.png", ["19_review_ar_light.png"]),
+    ("08_dark_home.png", ["06_home_ar.png"]),
     ("07_dark_quiz.png", ["07_quiz_ar.png"]),
 ]
 

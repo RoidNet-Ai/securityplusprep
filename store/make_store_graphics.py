@@ -636,10 +636,15 @@ def tablet_frames(lang):
     as a phone column in a field of navy (owner review, Telegram 175572705).
     """
     t = T[lang]
+    # Each screen carries the headline that names what it shows. The search
+    # screen is out of this set for the same reason it is out of the phone set:
+    # its results list keeps the field focused, so the frame carries a caret.
+    # The review list takes the slot, under the headline about the questions
+    # answered wrong, and the domains list takes "one domain at a time".
     shots = [("01_home.png", t["h"][0]), ("02_quiz.png", t["h"][1]),
-             ("04_exam.png", t["h"][2]), ("05_stats.png", t["h"][3]),
-             ("06_practice.png", t["h"][4]), ("09_search.png", t["h"][6]),
-             ("11_daily.png", t["h"][9]), ("10_settings.png", t["h"][8]),
+             ("04_exam.png", t["h"][5]), ("05_stats.png", t["h"][3]),
+             ("06_practice.png", t["h"][4]), ("13_mock.png", t["h"][2]),
+             ("11_daily.png", t["h"][9]), ("10_review.png", t["h"][8]),
              ("08_dark_home.png", t["h"][10]),
              ("07_dark_quiz.png", ("تدرّب", "في الوضع الليلي"))]
     for idx, (shot, lines) in enumerate(shots, start=1):
