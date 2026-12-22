@@ -108,8 +108,8 @@ echo "device geometry ${DEV_W}x${DEV_H}"
 nav_tap() { # fallback_x labels...
   local fx="$1"; shift
   local coords
-  adb shell uiautomator dump /sdcard/nav.xml >/dev/null 2>&1
-  adb pull /sdcard/nav.xml /tmp/nav.xml >/dev/null 2>&1
+  timeout 25 adb shell uiautomator dump /sdcard/nav.xml >/dev/null 2>&1
+  timeout 20 adb pull /sdcard/nav.xml /tmp/nav.xml >/dev/null 2>&1
   coords=$(python3 tool/nav_tap.py /tmp/nav.xml "$DEV_H" "$@" 2>/dev/null || true)
   if [ -n "$coords" ]; then adb shell input tap $coords; else adb shell input tap "$fx" $(( 2220 * DEV_H / 2400 )); fi
   sleep 3
@@ -128,15 +128,15 @@ nav_settings_rtl() { nav_tap $(( 113 * DEV_W / 1080 )) "الإعدادات" "Set
 # Is a string on screen right now? Used to confirm a tap really landed.
 ui_has() {
   local needle="$1" xml=/tmp/ui_has.xml
-  adb shell uiautomator dump /sdcard/ui_has.xml >/dev/null 2>&1
-  adb pull /sdcard/ui_has.xml "$xml" >/dev/null 2>&1
+  timeout 25 adb shell uiautomator dump /sdcard/ui_has.xml >/dev/null 2>&1
+  timeout 20 adb pull /sdcard/ui_has.xml "$xml" >/dev/null 2>&1
   grep -q "$needle" "$xml"
 }
 
 tap_text() {
   local needle="$1" xml=/tmp/ui.xml
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-  adb pull /sdcard/ui.xml "$xml" >/dev/null 2>&1
+  timeout 25 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  timeout 20 adb pull /sdcard/ui.xml "$xml" >/dev/null 2>&1
   python3 - "$needle" "$xml" <<'PY' > /tmp/tap.txt
 import re,sys
 needle,path=sys.argv[1],sys.argv[2]
@@ -165,8 +165,8 @@ tap_first_option() {
   # The answer tiles are the long, clickable text nodes under the question. A
   # fixed tap coordinate works on the English layout and misses on the Arabic
   # one, where the question wraps to more lines and the tiles sit lower.
-  adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1
-  adb pull /sdcard/ui2.xml /tmp/ui2.xml >/dev/null 2>&1
+  timeout 25 adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1
+  timeout 20 adb pull /sdcard/ui2.xml /tmp/ui2.xml >/dev/null 2>&1
   local x y
   read -r x y < <(python3 "$(dirname "$0")/tap_first_option.py" /tmp/ui2.xml) || true
   if [ -z "${x:-}" ]; then echo "no option found"; return 1; fi
