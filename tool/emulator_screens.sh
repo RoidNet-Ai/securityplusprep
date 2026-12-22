@@ -161,6 +161,19 @@ PY
   sleep 2
 }
 
+tap_first_option() {
+  # The answer tiles are the long, clickable text nodes under the question. A
+  # fixed tap coordinate works on the English layout and misses on the Arabic
+  # one, where the question wraps to more lines and the tiles sit lower.
+  adb shell uiautomator dump /sdcard/ui2.xml >/dev/null 2>&1
+  adb pull /sdcard/ui2.xml /tmp/ui2.xml >/dev/null 2>&1
+  local x y
+  read -r x y < <(python3 "$(dirname "$0")/tap_first_option.py" /tmp/ui2.xml) || true
+  if [ -z "${x:-}" ]; then echo "no option found"; return 1; fi
+  adb shell input tap "$x" "$y"
+  sleep 2
+}
+
 adb shell settings put global window_animation_scale 0 >/dev/null 2>&1 || true
 adb shell settings put global transition_animation_scale 0 >/dev/null 2>&1 || true
 adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
@@ -313,7 +326,7 @@ if ! ui_has "تحقق"; then echo "WARN: quiz did not open for the light shot"; 
 # The answered state, the same one the English set uses on its second frame:
 # tap the first option, submit, and keep the frame only if the verdict and the
 # explanation are both there.
-adb shell input tap 540 670; sleep 2
+tap_first_option || true
 if tap_text "تحقق"; then
   sleep 3
   if ui_has "SY0-801"; then shot 36_quiz_ar_light_answered; fi
