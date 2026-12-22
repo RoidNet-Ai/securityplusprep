@@ -10,6 +10,7 @@ import '../paywall/locked_sheet.dart';
 import '../../core/l10n/direction.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/l10n/source_text.dart';
 import '../../core/models/question.dart';
 import '../../core/state/app_state.dart';
 import '../quiz/session.dart';
@@ -129,7 +130,9 @@ class _QuestionList extends ConsumerWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   textDirection: directionFor(q.question)),
-              subtitle: Text(q.source,
+              subtitle: Text(
+                  localizedSource(
+                      q.source, Localizations.localeOf(context).languageCode),
                   textDirection: directionFor(q.source),
                   style: Theme.of(context).textTheme.labelSmall),
               trailing: gate.isKnownLocked(q)

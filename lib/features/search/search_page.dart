@@ -9,6 +9,7 @@ import '../../core/monetization/free_tier.dart';
 import '../../core/state/app_state.dart';
 import '../paywall/locked_sheet.dart';
 import '../../core/l10n/direction.dart';
+import '../../core/l10n/source_text.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/models/question.dart';
 import '../quiz/session.dart';
@@ -144,7 +145,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                                           overflow: TextOverflow.ellipsis,
                                           textDirection:
                                               directionFor(q.question)),
-                                      subtitle: Text(q.source,
+                                      subtitle: Text(
+                                          localizedSource(
+                                              q.source,
+                                              Localizations.localeOf(context)
+                                                  .languageCode),
                                           textDirection:
                                               directionFor(q.source),
                                           style: Theme.of(context)

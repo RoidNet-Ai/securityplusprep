@@ -24,7 +24,9 @@ class StatsPage extends ConsumerWidget {
       for (final c in cats) {
         if (c.id == id) return context.cat(c.id, c.title);
       }
-      return id;
+      // A stored record can carry a scope id with no category ('all',
+      // 'mixed', a removed id). Never show the raw id on screen.
+      return context.tr('examAllMixed');
     }
 
     return Scaffold(
@@ -95,7 +97,7 @@ class StatsPage extends ConsumerWidget {
                   e.passed ? Icons.check_circle : Icons.cancel,
                   color: e.passed ? AppColors.correct(context) : AppColors.wrong(context),
                 ),
-                title: Text(e.categoryId == 'mixed'
+                title: Text(e.categoryId == 'mixed' || e.categoryId == 'all'
                     ? context.tr('examAllMixed')
                     : e.categoryId == 'challenge'
                         ? context.tr('smartChallenge')
