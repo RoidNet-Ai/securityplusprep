@@ -145,6 +145,37 @@ shot_after_nav() { # nav function, a string only the destination carries, shot n
   return 1
 }
 
+# A question that has been answered and is showing its verdict, reached the way
+# a person reaches it: open a missed question from the review list, tap an
+# answer, submit. Every step is confirmed and the whole route is retried, because
+# a dump that times out reads as a miss and a silent miss is how the eighth
+# frame went missing from the last pass.
+ar_answer_shot() {
+  local try i
+  for try in 1 2 3; do
+    if ! ui_has "تحقق"; then
+      for i in 1 2 3; do
+        nav_review_rtl; sleep 3
+        ui_has "الأسئلة الخاطئة" && break
+      done
+      tap_first_option || true
+      sleep 4
+    fi
+    if ui_has "تحقق"; then
+      adb shell input tap 540 740; sleep 2
+      tap_text "تحقق" || true
+      sleep 4
+      if ui_has "SY0-801" || ui_has "الهدف" || ui_has "المصدر" || ui_has "خطأ"; then
+        shot 36_quiz_ar_light_answered
+        return 0
+      fi
+    fi
+    sleep 2
+  done
+  echo "WARN: the Arabic answered question was not reached"
+  return 1
+}
+
 # Is a string on screen right now? Used to confirm a tap really landed.
 ui_has() {
   local needle="$1" xml=/tmp/ui_has.xml
@@ -355,19 +386,7 @@ if ! ui_has "تحقق"; then echo "WARN: quiz did not open for the light shot"; 
 # The answered state, the same one the English set uses on its second frame:
 # tap the first option, submit, and keep the frame only if the verdict and the
 # explanation are both there.
-adb shell input tap 540 740; sleep 2
-if tap_text "تحقق"; then
-  sleep 4
-  # The verdict screen carries the source line, the verdict itself and the
-  # explanation heading. One dump can time out and read as a miss, so the guard
-  # asks three times and accepts any of the three strings.
-  for _ in 1 2 3; do
-    if ui_has "SY0-801" || ui_has "المصدر" || ui_has "غير صحيح"; then
-      shot 36_quiz_ar_light_answered; break
-    fi
-    sleep 3
-  done
-fi
+ar_answer_shot || true
 
 launch_with ar light
 shot_after_nav nav_practice_rtl "أوضاع سريعة" 17_practice_ar_light || true
@@ -377,14 +396,7 @@ shot_after_nav nav_review_rtl "الأسئلة الخاطئة" 19_review_ar_light
 # The answered question, reached the way a person reaches one: open a missed
 # question from the review list, answer it, and keep the verdict. The tap on the
 # option is the row the Arabic layout puts the first answer on.
-tap_first_option || true
-sleep 4
-if ui_has "تحقق"; then
-  adb shell input tap 540 740; sleep 2
-  tap_text "تحقق" || true
-  sleep 4
-  shot 36_quiz_ar_light_answered
-fi
+ar_answer_shot || true
 # The home screen again, after the answering above: its weakest-domain figure
 # moves when a question is answered, so the frame that ships next to the stats
 # screen has to be taken after that, not before it.
