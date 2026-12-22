@@ -102,10 +102,16 @@ def main():
 
     for screen, cand in chosen.items():
         print(f"{screen:18s} <- {cand}")
-    if missing:
-        for screen, candidates in missing:
-            print(f"MISSING {screen}: none of {', '.join(candidates)}", file=sys.stderr)
-        sys.exit(f"{len(missing)} screen(s) have no capture; nothing was copied")
+    # A screen this pass did not reach keeps no file in the destination: a
+    # stale capture from an earlier pass is how the tablet set came back with
+    # three frames of the home screen. The set is copied as far as it goes and
+    # the run still ends non-zero, so a short set is loud and never silent.
+    for screen, candidates in missing:
+        print(f"MISSING {screen}: none of {', '.join(candidates)}", file=sys.stderr)
+        stale = os.path.join(args.dst, screen)
+        if os.path.exists(stale):
+            os.remove(stale)
+            print(f"removed stale {stale}", file=sys.stderr)
 
     used = [c for c in chosen.values()]
     if len(set(used)) != len(used):
@@ -119,6 +125,8 @@ def main():
     for screen, cand in chosen.items():
         shutil.copyfile(os.path.join(args.src, cand), os.path.join(args.dst, screen))
         print("copied", os.path.join(args.dst, screen))
+    if missing:
+        sys.exit(f"{len(missing)} screen(s) have no capture; the rest were copied")
 
 
 if __name__ == "__main__":
