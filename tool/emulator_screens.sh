@@ -152,14 +152,17 @@ shot_after_nav() { # nav function, a string only the destination carries, shot n
 }
 
 # A question that has been answered and is showing its verdict, reached the way
-# a person reaches it: open a missed question from the review list, tap an
-# answer, submit. Every step is confirmed and the whole route is retried, because
-# a dump that times out reads as a miss and a silent miss is how the eighth
-# frame went missing from the last pass.
+# a person reaches it: open a missed question from the review list. Every step is
+# confirmed and the whole route is retried, because a dump that times out reads
+# as a miss, and a silent miss is how the eighth frame went missing twice.
 ar_answer_shot() {
+  # A missed question opened from the review list is already answered: the screen
+  # carries the option that was chosen, the right one, the verdict and the
+  # explanation. That is the state to photograph, and it needs no option tap and
+  # no submit, which is what kept failing.
   local try i
   for try in 1 2 3; do
-    if ! ui_has "تحقق"; then
+    if ! ui_has "المصدر" && ! ui_has "خطأ"; then
       for i in 1 2 3; do
         nav_review_rtl; sleep 3
         ui_has "الأسئلة الخاطئة" && break
@@ -167,14 +170,9 @@ ar_answer_shot() {
       tap_first_option || true
       sleep 4
     fi
-    if ui_has "تحقق"; then
-      adb shell input tap 540 740; sleep 2
-      tap_text "تحقق" || true
-      sleep 4
-      if ui_has "SY0-801" || ui_has "الهدف" || ui_has "المصدر" || ui_has "خطأ"; then
-        shot 36_quiz_ar_light_answered
-        return 0
-      fi
+    if ui_has "المصدر" || ui_has "خطأ" || ui_has "SY0-801"; then
+      shot 36_quiz_ar_light_answered
+      return 0
     fi
     sleep 2
   done
@@ -396,7 +394,7 @@ ar_answer_shot || true
 
 launch_with ar light
 shot_after_nav nav_practice_rtl "أوضاع سريعة" 17_practice_ar_light || true
-shot_after_nav nav_exam_rtl "مدى الاختيار" 18_exam_ar_light || true
+shot_after_nav nav_exam_rtl "محاكي الاختبار" 18_exam_ar_light || true
 shot_after_nav nav_review_rtl "الأسئلة الخاطئة" 19_review_ar_light || true
 
 # The answered question, reached the way a person reaches one: open a missed
