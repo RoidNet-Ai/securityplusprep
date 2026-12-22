@@ -606,6 +606,18 @@ for pair in "practice|أوضاع سريعة|17b_practice_ar_light" \
     sleep 1
   done
   if ui_has "$guard"; then shot "$name"; fi
+  # At the end of the list the cut falls in the list's own bottom padding, so the
+  # bottom edge is clean - but the row under the app bar (practice) or under the
+  # tabs (review) is sliced by it, which the owner rejected on both frames.
+  # A slow drag down by a few pixels moves the whole list, so a series of them
+  # puts the top edge on a row boundary; the clean stop is picked by looking at
+  # the captures rather than guessed from one distance.
+  for k in 0 1 2 3 4 5 6 7; do
+    adb shell input swipe $(( DEV_W / 2 )) $(( 900 * DEV_H / 1600 )) \
+      $(( DEV_W / 2 )) $(( 926 * DEV_H / 1600 )) 400 >/dev/null 2>&1 || true
+    sleep 1
+    if ui_has "$guard"; then shot "${name}_n${k}"; fi
+  done
 done
 
 echo "--- screens ---"
