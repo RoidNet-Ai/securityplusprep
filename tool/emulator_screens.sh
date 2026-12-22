@@ -151,6 +151,21 @@ shot_after_nav() { # nav function, a string only the destination carries, shot n
   return 1
 }
 
+# The tablet profile boots in landscape, where the app has no bottom bar to tap:
+# every nav tap on it lands nowhere and three Arabic screens came back missing.
+# The app takes a debug route at launch, so the same screen is opened that way
+# and kept only when its own string is on display. The phone keeps the nav
+# capture; this is the second way to the same screen, never a substitute one.
+shot_via_route() { # route, a string only the destination carries, shot name
+  local route=$1 needle=$2 name=$3 i
+  for i in 1 2 3; do
+    launch_with ar light "$route"
+    if ui_has "$needle"; then shot "$name"; return 0; fi
+  done
+  echo "WARN: $name never reached its screen by route"
+  return 1
+}
+
 # A question that has been answered and is showing its verdict, reached the way
 # a person reaches it: open a missed question from the review list. Every step is
 # confirmed and the whole route is retried, because a dump that times out reads
@@ -167,10 +182,12 @@ ar_answer_shot() {
         nav_review_rtl; sleep 3
         ui_has "الأسئلة الخاطئة" && break
       done
+      # The tablet's landscape rail has no tab to tap; open the list by route.
+      if ! ui_has "الأسئلة الخاطئة"; then launch_with ar light /review; fi
       tap_first_option || true
       sleep 4
       if ui_has "تحقق"; then
-        adb shell input tap 540 740; sleep 2
+        [ "$DEV_W" -lt 1300 ] && adb shell input tap 540 740; sleep 2
         tap_text "تحقق" || true
         sleep 4
       fi
@@ -319,7 +336,7 @@ else
       adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
       sleep 2
     fi
-    if ui_has "Start practice"; then shot 22_search_en; dump_ui 22; fi
+    if ui_has "Start practice"; then shot 22_search_en; fi
   fi
 fi
 
@@ -398,9 +415,12 @@ if ! ui_has "تحقق"; then echo "WARN: quiz did not open for the light shot"; 
 ar_answer_shot || true
 
 launch_with ar light
-shot_after_nav nav_practice_rtl "أوضاع سريعة" 17_practice_ar_light || true
-shot_after_nav nav_exam_rtl "محاكي الاختبار" 18_exam_ar_light || true
-shot_after_nav nav_review_rtl "الأسئلة الخاطئة" 19_review_ar_light || true
+shot_after_nav nav_practice_rtl "أوضاع سريعة" 17_practice_ar_light ||
+  shot_via_route /practice "أوضاع سريعة" 17_practice_ar_light || true
+shot_after_nav nav_exam_rtl "محاكي الاختبار" 18_exam_ar_light ||
+  shot_via_route /exam "محاكي الاختبار" 18_exam_ar_light || true
+shot_after_nav nav_review_rtl "الأسئلة الخاطئة" 19_review_ar_light ||
+  shot_via_route /review "الأسئلة الخاطئة" 19_review_ar_light || true
 
 # The answered question, reached the way a person reaches one: open a missed
 # question from the review list, answer it, and keep the verdict. The tap on the
