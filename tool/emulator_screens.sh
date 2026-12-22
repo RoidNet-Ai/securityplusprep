@@ -310,6 +310,14 @@ if ! ui_has "تحقق"; then
 fi
 shot 12_quiz_ar_light
 if ! ui_has "تحقق"; then echo "WARN: quiz did not open for the light shot"; fi
+# The answered state, the same one the English set uses on its second frame:
+# tap the first option, submit, and keep the frame only if the verdict and the
+# explanation are both there.
+adb shell input tap 540 670; sleep 2
+if tap_text "تحقق"; then
+  sleep 3
+  if ui_has "SY0-801"; then shot 36_quiz_ar_light_answered; fi
+fi
 
 launch_with ar light
 nav_practice_rtl; shot 17_practice_ar_light
@@ -322,13 +330,21 @@ if tap_text "إحصاءاتك"; then sleep 2; shot 20_stats_ar_light; fi
 # an English stem keeps its own direction when it is listed in an Arabic layout,
 # and it is the one screen the direction fix could not be shown on before: the
 # walk captured search in English only, and only the empty state.
-launch_with ar light /search
-if ui_has "ابحث في الأسئلة والمنافذ والاختصارات"; then
+ar_search_shot() {
   adb shell input text "which"
-  sleep 3
-  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
-  sleep 2
-  if ui_has "ابدأ التدريب"; then shot 33_search_results_ar_light; fi
+  sleep 4
+  if adb shell dumpsys input_method 2>/dev/null | grep -q "mInputShown=true"; then
+    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+    sleep 2
+  fi
+  if ui_has "ابدأ التدريب"; then shot 33_search_results_ar_light; return 0; fi
+  return 1
+}
+launch_with ar light /search
+if ! ar_search_shot; then
+  # The pushed route lands intermittently; the app-bar icon is the other way in.
+  launch_with ar light
+  if tap_text "بحث"; then sleep 2; ar_search_shot || true; fi
 fi
 
 # The Arabic daily question: the English capture proved the route, so the same
