@@ -2,6 +2,8 @@ name: CI (analyze, test, debug-signed build)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
     inputs:
       lane:
         description: Which lane is running this build (keeps two pushers from cancelling each other)
