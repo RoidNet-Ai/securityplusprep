@@ -4,7 +4,7 @@ Modes: inspect | apply-es | apply-ipad | apply-footer | apply-metadata
 inspect: screenshot sets per locale (read-only).
 apply-es: create es-ES version+appInfo localizations from fastlane es-MX
   metadata (with Terms/Privacy footer), upload 10 es screenshots from
-  store/fastlane/screenshots/es-MX (display type by image size).
+  store/frames/apple/es (display type by image size).
 apply-ipad: if APP_IPAD_PRO_3GEN_129 set missing/short per locale, generate
   2048x2732 framed images from the locale designed iPhone set (en/ar) or
   es frames, upload 10. TARGETED_DEVICE_FAMILY is 1,2 so iPad set required.
@@ -96,7 +96,7 @@ def apply_es(app,ver):
             attrs={'locale':'es-ES','name':read_meta('es-MX','name.txt'),'subtitle':read_meta('es-MX','subtitle.txt'),'privacyPolicyUrl':'https://roidnet.com/links/app-privacy.html'}
             st,d=call('POST','/v1/appInfoLocalizations',{'data':{'type':'appInfoLocalizations','attributes':attrs,'relationships':{'appInfo':{'data':{'type':'appInfos','id':infos[0]['id']}}}}})
             print('CREATE es-ES appInfo loc',st)
-    files=sorted(glob.glob('store/fastlane/screenshots/es-MX/*.png'))[:10]
+    files=sorted(glob.glob('store/frames/apple/es/*.png'))[:10]
     print('ES_FILES',files)
     if len(files)<10: print('BLOCKER es frames <10'); return 1
     # Group by display type from actual dimensions; resize to IPHONE_67 if needed.
@@ -125,7 +125,7 @@ def apply_ipad(app,ver):
     from PIL import Image
     src={'en-US':sorted(glob.glob('fastlane/screenshots/en-US/designed/*.png')),
          'ar-SA':sorted(glob.glob('fastlane/screenshots/ar-SA/designed/*.png')),
-         'es-ES':sorted(glob.glob('store/fastlane/screenshots/es-MX/*.png'))}
+         'es-ES':sorted(glob.glob('store/frames/apple/es/*.png'))}
     # designed dirs also contain header/search; keep numbered only
     for k in src: src[k]=[f for f in src[k] if os.path.basename(f)[0].isdigit()][:10]
     ok=True
@@ -200,7 +200,7 @@ def apply_metadata(app,ver):
         print('ES_IPHONE_61 existing=',cur)
         if cur<10:
             from PIL import Image
-            files=sorted(glob.glob('store/fastlane/screenshots/es-MX/*.png'))[:10]
+            files=sorted(glob.glob('store/frames/apple/es/*.png'))[:10]
             sset,shots=ensure_set(L['es-ES']['id'],'APP_IPHONE_61')
             if sset is None: ok=False
             else:
