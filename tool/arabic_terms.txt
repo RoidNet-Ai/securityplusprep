@@ -89,3 +89,10 @@ CTR CBC
 QoS
 SNMPv1 SNMPv2c
 seccomp
+
+# HTTP headers and product names the exam prints in Latin, and that a candidate
+# says in Latin inside an Arabic sentence. Added 26 Dec when the bank guard
+# named them: df-113 Accept-Encoding ETag, pt-047 Java, pt-101 Windows Web
+# Services, pt-117 kubelet, sp-155 homomorphic encryption.
+Accept-Encoding ETag Java kubelet homomorphic encryption
+Windows Web Services
