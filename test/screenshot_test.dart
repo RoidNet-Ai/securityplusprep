@@ -1,3 +1,8 @@
+// STATUS 26 Dec 2026: these frames were RE-CUT, not failing. The five domain
+// rows gained a small icon, which takes width from the label, so "General
+// Security Concepts" and "Security Architecture" wrap to two lines and
+// everything below moves. Counts unchanged: 422 questions, 100 free, 322
+// locked, 7% mastery.
 // Screenshot GENERATOR, not a test: it writes the store screenshots and
 // compares nothing. Run with:
 //   flutter test test/screenshot_test.dart --update-goldens
