@@ -16,7 +16,7 @@ mkdir -p "$OUT"
 FAIL=0
 APK="${APK:-build/app/outputs/flutter-apk/app-release.apk}"
 
-shot() { adb exec-out screencap -p > "$OUT/$1.png" || true; echo "captured $1"; }
+shot() { local f="$OUT/$1.png"; for i in 1 2; do adb exec-out screencap -p > "$f" 2>/dev/null; [ -s "$f" ] && break; sleep 2; done; [ -s "$f" ] || { echo "::error::screencap wrote nothing for $1 after two attempts; this lane's evidence would be missing that frame"; exit 1; }; echo "captured $1"; }
 log_has() { adb logcat -d 2>/dev/null | grep -q "$1"; }
 wait_log() {
   local pat="$1" secs="$2" label="$3" i

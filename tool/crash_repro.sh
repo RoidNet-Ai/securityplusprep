@@ -21,7 +21,8 @@ sleep 20
 PID=$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' || true)
 echo "PID after 20s: ${PID:-DEAD}"
 adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' | head -5 || true
-adb exec-out screencap -p > "$OUT/01_cold_launch.png" || true
+for i in 1 2; do adb exec-out screencap -p > "$OUT/01_cold_launch.png" 2>/dev/null; [ -s "$OUT/01_cold_launch.png" ] && break; sleep 2; done
+[ -s "$OUT/01_cold_launch.png" ] || { echo "::error::screencap wrote nothing for 01_cold_launch.png after two attempts"; exit 1; }
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
 adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1 || true
 grep -oE 'text="[^"]+"' "$OUT/ui.xml" 2>/dev/null | head -40 || true
@@ -52,7 +53,7 @@ PYEOF
   if [ -z "${x:-}" ]; then echo "tap not found: $needle"; return 1; fi
   echo "tap $needle at $x $y"; adb shell input tap "$x" "$y"; sleep 3
 }
-shot() { adb exec-out screencap -p > "$OUT/$1.png" || true; echo "captured $1"; }
+shot() { local f="$OUT/$1.png"; for i in 1 2; do adb exec-out screencap -p > "$f" 2>/dev/null; [ -s "$f" ] && break; sleep 2; done; [ -s "$f" ] || { echo "::error::screencap wrote nothing for $1 after two attempts; this lane's evidence would be missing that frame"; exit 1; }; echo "captured $1"; }
 if [ -n "$PID" ]; then
   shot 02_onboarding
   tap_text "Continue" || true; shot 03_onboarding2
